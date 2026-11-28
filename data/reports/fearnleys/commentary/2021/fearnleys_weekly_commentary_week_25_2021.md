@@ -6,7 +6,7 @@ week: 25
 date_range: "2021-06-21 to 2021-06-25"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-11-28 00:38:10"
+generated_at: "2026-11-28 16:18:14"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 25, 2021
