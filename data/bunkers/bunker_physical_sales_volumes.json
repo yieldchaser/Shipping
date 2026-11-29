@@ -648,51 +648,6 @@
     "source":"BunkerIndex_Indicators"
   },
   {
-    "indicator_id":45,
-    "period":"2021",
-    "port":"Singapore",
-    "metric":"Sales_CY_MT",
-    "volume_mt":50039990.0,
-    "frequency":"CY",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
-    "indicator_id":45,
-    "period":"2022",
-    "port":"Singapore",
-    "metric":"Sales_CY_MT",
-    "volume_mt":47896590.0,
-    "frequency":"CY",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
-    "indicator_id":45,
-    "period":"2023",
-    "port":"Singapore",
-    "metric":"Sales_CY_MT",
-    "volume_mt":51824020.0,
-    "frequency":"CY",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
-    "indicator_id":45,
-    "period":"2024",
-    "port":"Singapore",
-    "metric":"Sales_CY_MT",
-    "volume_mt":54920600.0,
-    "frequency":"CY",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
-    "indicator_id":45,
-    "period":"2025",
-    "port":"Singapore",
-    "metric":"Sales_CY_MT",
-    "volume_mt":56774886.0,
-    "frequency":"CY",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
     "indicator_id":3,
     "period":"2023-12",
     "port":"Rotterdam",
