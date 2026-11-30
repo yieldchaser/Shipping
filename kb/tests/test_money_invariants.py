@@ -77,7 +77,10 @@ ACCESSORS: dict[str, tuple[str, ...]] = {
     # the guard on the render/JSON writers, so a poisoned row cannot raise the pass, print `inf` in a
     # question, or make `p7_discovery.json` unparseable. NOT in GRADE_READERS: `stat`/`p` are
     # correlations on [-1, 1], not `[0, 1]` grades, so `money.unit_score` is the wrong rule here.
-    "p7_discovery.py": ("_r", "_text", "_json_safe", "_stat", "_count"),
+    # `_operand` renders a frozen-gate operand for the console: bools as `true`/`false`, anything else
+    # through the shared finite guard. It is a numeric read of a gate operand, so it belongs here --
+    # unregistered it could re-implement the read and print a poisoned operand as if measured.
+    "p7_discovery.py": ("_r", "_text", "_json_safe", "_stat", "_count", "_operand"),
     "p7_report.py": ("_cap_num", "pipeline_cap", "_mean", "_count"),
     # Defect 32: the P4c gate's *count* operands (`sampled >= 200`, `chunks > 0`) read out of
     # `audit.json` and the coverage dict. Same rule as `p7_report._count` (Defect 27), so the same
