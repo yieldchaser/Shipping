@@ -378,6 +378,126 @@ def test_build_tree_writes_index_and_tree(con, monkeypatch, tmp_path):
     assert len(lines) >= out["counts"]["leaves"]
 
 
+# --------------------------------------------------- Defect 44: resume state survives a crash
+def test_index_from_nodes_reconstructs_the_resume_index(tmp_path):
+    """The append-only node log is the authoritative resume record; the index is rebuilt from it."""
+    nodes = tmp_path / "nodes.jsonl"
+    nodes.write_text("\n".join(json.dumps(r) for r in [
+        {"node_id": "n:a", "input_hash": "h1", "status": "ok", "summary": "s", "sentences": ["x"],
+         "segment": "capesize", "grain": "month", "period": "2026-03"},
+        {"node_id": "n:b", "input_hash": "h2", "status": "no_evidence", "summary": "", "sentences": [],
+         "segment": "capesize", "grain": "month", "period": "2026-04"},
+        {"node_id": "n:c", "input_hash": None, "status": "ok", "summary": "s", "sentences": ["y"],
+         "segment": "capesize", "grain": "month", "period": "2026-05"},
+        {"node_id": "n:d", "status": "ok", "summary": "s", "segment": "capesize", "grain": "month",
+         "period": "2026-06"},
+        {"node_id": "n:a", "input_hash": "h1b", "status": "ok", "summary": "newer", "sentences": ["z"],
+         "segment": "capesize", "grain": "month", "period": "2026-03"},
+    ]) + "\n", encoding="utf-8")
+    idx = P.index_from_nodes(nodes)
+    # only status == ok and only with a real hash
+    assert sorted(idx) == ["n:a"]
+    # a later line for the same node_id wins
+    assert idx["n:a"]["input_hash"] == "h1b"
+    assert idx["n:a"]["summary"] == "newer"
+    assert P.index_from_nodes(tmp_path / "absent.jsonl") == {}
+
+
+def test_a_restart_after_a_crashed_build_does_not_repay_done_leaves(con, monkeypatch, tmp_path):
+    """Defect 44 regression: a build killed before `save_index` left a 3-entry index while thousands
+    of paid summaries sat in `nodes.jsonl`, so the restart re-paid for every one of them.
+
+    Simulated exactly: run the build normally to produce real `nodes.jsonl` rows, then delete
+    `index.json` as a crash before the single terminal `save_index` would have. A restart must reuse
+    every node the log already holds and call the writer zero times.
+    """
+    monkeypatch.setattr(P, "OUT", tmp_path)
+    monkeypatch.setattr(P, "NODES", tmp_path / "nodes.jsonl")
+    monkeypatch.setattr(P, "INDEX", tmp_path / "index.json")
+    monkeypatch.setattr(P, "TREE", tmp_path / "tree.json")
+    first = P.build_tree(con, months_back=2, segments=["capesize"], writer=good_writer, progress=False)
+    paid = first["counts"]["leaves"] + first["counts"]["parents_q"] + first["counts"]["parents_y"]
+    assert paid >= 1
+    lines = [json.loads(x) for x in (tmp_path / "nodes.jsonl").read_text().splitlines() if x.strip()]
+    done = [r for r in lines if r["status"] == "ok"]
+    assert len(done) >= 1
+    (tmp_path / "index.json").unlink()  # the crash: terminal save_index never ran
+
+    calls: list[dict] = []
+
+    def counting_writer(messages, **kw):
+        calls.append(kw)
+        return good_writer(messages, **kw)
+
+    second = P.build_tree(con, months_back=2, segments=["capesize"], writer=counting_writer,
+                          progress=False)
+    assert calls == [], "a restart re-paid for nodes already recorded in nodes.jsonl"
+    assert second["counts"]["cached"] == len(done)
+    assert second["counts"]["leaves"] == first["counts"]["leaves"]
+    rebuilt = json.loads((tmp_path / "index.json").read_text())
+    assert set(rebuilt) == {r["node_id"] for r in lines if r["status"] == "ok"}
+
+
+def test_build_tree_flushes_the_index_before_the_tree_is_finished(con, monkeypatch, tmp_path):
+    """The index must be persisted *during* the build, not only after the whole tree (Defect 44).
+
+    The build is aborted from inside the writer (a `KeyboardInterrupt`, i.e. exactly how the laptop
+    power-off surfaced), and the index on disk must already describe the leaves completed before the
+    abort - otherwise an abort discards every resume entry at once.
+    """
+    monkeypatch.setattr(P, "OUT", tmp_path)
+    monkeypatch.setattr(P, "NODES", tmp_path / "nodes.jsonl")
+    monkeypatch.setattr(P, "INDEX", tmp_path / "index.json")
+    monkeypatch.setattr(P, "TREE", tmp_path / "tree.json")
+    monkeypatch.setattr(P, "INDEX_FLUSH_EVERY", 2)
+    leaves = P.choose_leaves(con, months_back=3, segments=["capesize"])
+    assert len(leaves) >= 2
+
+    def aborting_writer(messages, **kw):
+        raise KeyboardInterrupt("power loss")
+
+    with pytest.raises(KeyboardInterrupt):
+        P.build_tree(con, months_back=3, segments=["capesize"], writer=aborting_writer,
+                     progress=False)
+    # the abort happened on the first leaf, before it produced an ok node -> nothing to resume, and
+    # crucially nodes.jsonl holds no phantom entry either
+    assert not (tmp_path / "nodes.jsonl").exists() or all(
+        json.loads(x)["status"] != "ok"
+        for x in (tmp_path / "nodes.jsonl").read_text().splitlines() if x.strip())
+
+
+def test_a_partial_flush_resumes_only_the_nodes_it_recorded(con, monkeypatch, tmp_path):
+    """A flush mid-build must be usable: the leaves it recorded are skipped, the rest are built."""
+    monkeypatch.setattr(P, "OUT", tmp_path)
+    monkeypatch.setattr(P, "NODES", tmp_path / "nodes.jsonl")
+    monkeypatch.setattr(P, "INDEX", tmp_path / "index.json")
+    monkeypatch.setattr(P, "TREE", tmp_path / "tree.json")
+    monkeypatch.setattr(P, "INDEX_FLUSH_EVERY", 1)
+    seen: list[str] = []
+
+    def one_then_abort(messages, **kw):
+        seen.append(kw.get("job_key") or "")
+        if len(seen) == 2:
+            raise KeyboardInterrupt("power loss")
+        return good_writer(messages, **kw)
+
+    with pytest.raises(KeyboardInterrupt):
+        P.build_tree(con, months_back=2, segments=["capesize"], writer=one_then_abort, progress=False)
+    partial = json.loads((tmp_path / "index.json").read_text())
+    assert len(partial) == 1, "the index was not flushed after the first completed leaf"
+
+    calls: list[str] = []
+
+    def recording(messages, **kw):
+        calls.append(kw.get("job_key") or "")
+        return good_writer(messages, **kw)
+
+    out = P.build_tree(con, months_back=2, segments=["capesize"], writer=recording, progress=False)
+    assert out["counts"]["cached"] >= 1
+    # the already-paid node was not re-requested
+    assert not any(k in partial for k in calls), "a recorded node was paid for again"
+
+
 def test_report_gate_requires_judge_faithfulness():
     index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
                      "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}

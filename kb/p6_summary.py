@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 import sys
@@ -55,6 +56,10 @@ REPORTS = ROOT / "kb/reports"
 NODES = OUT / "nodes.jsonl"
 INDEX = OUT / "index.json"
 TREE = OUT / "tree.json"
+# Defect 44: how often the resume index is flushed during a build. `nodes.jsonl` is flushed per node,
+# so the index only has to keep up often enough that a crash discards at most this many cheap
+# `load_index` reads' worth of resume entries; it is written atomically and costs ~1 MB at 5 k nodes.
+INDEX_FLUSH_EVERY = 25
 
 WRITER_MODEL = "DeepSeek-V4.1-Flash"  # AMD Token Lab bulk model (owner amendment to D10): PAID but family deepseek
 JUDGE_MODEL = "Gemma-4-31B-IT"                       # AMD Token Lab, family gemma != deepseek
@@ -793,9 +798,61 @@ def load_index() -> dict:
     return {}
 
 
+def index_from_nodes(path: Path | None = None) -> dict:
+    """Reconstruct the resume index from `nodes.jsonl` (Defect 44).
+
+    `nodes.jsonl` is append-only and flushed per node, so it is the authoritative record of what was
+    already built; `index.json` was written only once, at the end of the whole tree. When a build died
+    mid-tree the index still described a handful of nodes while thousands of paid summaries sat in
+    `nodes.jsonl`, and a restart re-paid for every one of them. Rebuilding the index from the node log
+    costs no model calls and cannot invent a resume entry for a node that was never written.
+
+    Only nodes whose `status` is `ok` become resume entries, matching what `build_leaf`/`build_parent`
+    accept (`prior.get("input_hash") == ih and prior.get("status") == "ok"`), so this cannot mark a
+    failed or unfinished node as cached. A node without an `input_hash` is skipped rather than keyed
+    under `None`, which would silently match any node that also lacked a hash.
+    """
+    out: dict[str, dict] = {}
+    for node in iter_nodes(path or NODES):
+        nid = node.get("node_id")
+        ih = node.get("input_hash")
+        if not nid or not ih or node.get("status") != "ok":
+            continue
+        out[nid] = {"input_hash": ih, "status": "ok", "summary": node.get("summary", ""),
+                    "sentences": node.get("sentences", []), "segment": node.get("segment"),
+                    "grain": node.get("grain"), "period": node.get("period")}
+    return out
+
+
+def merge_index(disk: dict, nodes: dict) -> dict:
+    """Union of the persisted index and the node-log reconstruction (Defect 44).
+
+    The on-disk index is kept because it may hold a node the log does not (a crash between the two
+    writes); the log wins on a key collision because it is written first and is therefore at least as
+    new. Both halves only ever contain `status == "ok"` entries, so a merge cannot promote an
+    unfinished node into a resume entry.
+    """
+    out = dict(disk or {})
+    for nid, entry in (nodes or {}).items():
+        if out.get(nid, {}).get("input_hash") == entry.get("input_hash"):
+            continue
+        out[nid] = entry
+    return out
+
+
 def save_index(index: dict) -> None:
+    """Persist the resume index atomically.
+
+    `write_text` truncates first, so a crash inside it (or a read racing it) can leave a partial file
+    that `load_index` treats as `{}` - losing every resume entry at once. Write to a temp file in the
+    same directory and `os.replace` it, which is atomic on the same filesystem, so a reader sees
+    either the old index or the new one and never a truncated one.
+    """
     INDEX.parent.mkdir(parents=True, exist_ok=True)
-    INDEX.write_text(json.dumps(index, indent=0, sort_keys=True), encoding="utf-8")
+    text = json.dumps(index, indent=0, sort_keys=True)
+    tmp = INDEX.with_name(INDEX.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, INDEX)
 
 
 def append_node(node: dict) -> None:
@@ -903,7 +960,17 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
     """Build leaves then parents. Resumable: `INDEX` skips nodes whose input_hash matches."""
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
+    # Defect 44: reconstruct resume state from the append-only node log as well as the persisted
+    # index, so an interrupted build resumes instead of re-paying for work already on disk.
     index = load_index()
+    on_disk = len(index)
+    # `NODES` is passed explicitly: it is monkeypatched in tests and re-pointed by callers, and a
+    # default argument would have been bound to the original path at import time (the same defect
+    # class as the P7 `TARGETS` NameError).
+    index = merge_index(index, index_from_nodes(NODES))
+    if progress and len(index) > on_disk:
+        print(f"[p6] resume index rebuilt from {NODES.name}: {len(index)} nodes "
+              f"(index.json held {on_disk})", flush=True)
     segmap = series_segment_map(con)
     fp = set_corpus(con)
     cached = load_chunk_cache(force=force)
@@ -940,6 +1007,11 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
         if progress and i % 50 == 0:
             print(f"[p6] leaves {i}/{len(leaves)} sentences={counts['sentences']} "
                   f"empty={counts['empty']} wall={time.time() - t0:.0f}s", flush=True)
+        # Defect 44: flush the resume index periodically instead of only after the whole tree.
+        # Without this a crash mid-tree left index.json describing a handful of nodes (the file was
+        # written once, at the end) while thousands of paid summaries sat unusable in nodes.jsonl.
+        if not dry and i % INDEX_FLUSH_EVERY == 0:
+            save_index(index)
 
     quarter_nodes: dict[tuple[str, str], dict] = {}
     for seg in {s for s, _m in leaves}:
@@ -964,6 +1036,8 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
                                               "summary": node["summary"],
                                               "sentences": node["sentences"], "segment": seg,
                                               "grain": "quarter", "period": qp}
+        if not dry:
+            save_index(index)  # Defect 44: a finished segment's parents are resume state too
 
     for seg in {s for s, _m in leaves}:
         year_nodes: dict[str, dict] = {}
