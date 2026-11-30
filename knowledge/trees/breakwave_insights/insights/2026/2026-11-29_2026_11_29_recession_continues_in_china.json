@@ -1,0 +1,118 @@
+{
+  "node_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__root",
+  "doc_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china",
+  "parent_id": null,
+  "title": "Recession Continues in China",
+  "section_path": [
+    "Recession Continues in China"
+  ],
+  "section_path_text": "Recession Continues in China",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nBy Jeffrey Landsberg\nAs we discussed in Commodore Research's most recent Weekly China Report, China's retail sales in October grew year-on-year by 0.4%. Taking October's 0.7% inflation into account, retail sales adjusted for inflation achieved contracted year-on-year by 0.3%. Inflation has now exceeded retail sales growth in two of the last three months.",
+  "keywords": [
+    "china",
+    "sales",
+    "asset",
+    "image",
+    "year-on-year",
+    "contracted",
+    "inflation",
+    "linked",
+    "retail",
+    "basis",
+    "last",
+    "months."
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 603,
+  "source_path": "reports/breakwave/2026/2026-11-29_recession-continues-in-china.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/11/29/recession-continues-in-china",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china",
+      "parent_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "By Jeffrey Landsberg\nAs we discussed in Commodore Research's most recent Weekly China Report, China's retail sales in October grew year-on-year by 0.4%. Taking October's 0.7% inflation into account, retail sales adjusted for inflation achieved contracted year-on-year by 0.3%.",
+      "keywords": [
+        "china",
+        "sales",
+        "year-on-year",
+        "contracted",
+        "basis",
+        "inflation",
+        "last",
+        "months."
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 273,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__s02_linked_asset_2026_11_29_recession_continues_in_china_img_chart1_f8ddf293d2fa_jpg",
+      "doc_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china",
+      "parent_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__root",
+      "title": "Linked asset: 2026-11-29_recession-continues-in-china_img_chart1_f8ddf293d2fa.jpg",
+      "section_path": [
+        "Linked asset: 2026-11-29_recession-continues-in-china_img_chart1_f8ddf293d2fa.jpg"
+      ],
+      "section_path_text": "Linked asset: 2026-11-29_recession-continues-in-china_img_chart1_f8ddf293d2fa.jpg",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-11-29_recession-continues-in-china_img_chart1_f8ddf293d2fa.jpg\n\nLinked image asset: 2026-11-29_recession-continues-in-china_img_chart1_f8ddf293d2fa.jpg\n\nImage metadata: JPEG 1196x735 mode=RGB\n\nOCR text:\nChinese Retail Sales Growth Adjusted For Inflation\n20%\n10%\n0%\n-10%\n20% -_---- OO\n2022 2023 2024 2025 2026",
+      "keywords": [
+        "china",
+        "asset",
+        "image",
+        "adjusted",
+        "chinese",
+        "growth",
+        "inflation",
+        "jpeg"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 125,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__s03_linked_asset_2026_11_29_recession_continues_in_china_img_chart2_2fde300302df_jpg",
+      "doc_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china",
+      "parent_id": "breakwave_insights_insights_2026-11-29_2026_11_29_recession_continues_in_china__root",
+      "title": "Linked asset: 2026-11-29_recession-continues-in-china_img_chart2_2fde300302df.jpg",
+      "section_path": [
+        "Linked asset: 2026-11-29_recession-continues-in-china_img_chart2_2fde300302df.jpg"
+      ],
+      "section_path_text": "Linked asset: 2026-11-29_recession-continues-in-china_img_chart2_2fde300302df.jpg",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-11-29_recession-continues-in-china_img_chart2_2fde300302df.jpg\n\nLinked image asset: 2026-11-29_recession-continues-in-china_img_chart2_2fde300302df.jpg\n\nImage metadata: JPEG 1197x732 mode=RGB\n\nOCR text:\nDomestic Automobile Sales\n6000\n5000 - : :\n4000 Td. : tio otal 3\n3000 (HAHA\n2000\n2022 2023 2024 2025 2026\nUnit: 100 million yuan",
+      "keywords": [
+        "china",
+        "asset",
+        "image",
+        "automobile",
+        "domestic",
+        "haha",
+        "jpeg",
+        "linked"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 141,
+      "section_type": "linked_image_asset",
+      "children": []
+    }
+  ]
+}
