@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2988,
-      "untracked_bytes": 2297503049
+      "untracked_files": 2998,
+      "untracked_bytes": 2299152897
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,31 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/carriers/2026/carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.md",
+      "bytes": 8767,
+      "sha256": "a5b4e6ff1418e22c9e0b1b8a5c4080663bf05965228c7e8fe948512d8d8d956c"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ism/2026/ism_30_11_2026_ism_coasters_and_mini_bulkers_week_48.md",
+      "bytes": 7519,
+      "sha256": "79157752900bea02f3e6485a92935a6bc7696d31157de7df9d3c778e7869933e"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ssy/2026/ssy_30_11_2026_ssy_atlantic_capesize_index_30_november_2026.md",
+      "bytes": 3152,
+      "sha256": "42eed981d258867cc03e0ab60830d25f262a5c86607c4a90b453846fc0cf7a5c"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md",
+      "bytes": 3137,
+      "sha256": "f16450c460844a19c534f34752d1f8a2153c12101577f83415c077df9c32148f"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/star_asia/2026/star_asia_30_11_2026_star_asia_shipbroking_weekly_market_report_week_48.md",
+      "bytes": 32130,
+      "sha256": "53011a6049aacfe70f969ec708fb22cce27188d2f748d210d8f204606708dc66"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -5608,6 +5633,11 @@
       "sha256": "d15bafa10bd54633a7b5285d9e264caae96f172e69648994576a3cc5b6f0a774"
     },
     {
+      "path": "corpus/01-brokers/carriers/2026/carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf",
+      "bytes": 329635,
+      "sha256": "3bbb74aed6149eab8ee5053a3ee02ddf6ee16503276a5707239d268b69898e67"
+    },
+    {
       "path": "corpus/01-brokers/carriers/2026/general_broker_28_09_2026_carriers_sales_purchase_market_report_week_39.pdf",
       "bytes": 322974,
       "sha256": "d15bafa10bd54633a7b5285d9e264caae96f172e69648994576a3cc5b6f0a774"
@@ -9743,6 +9773,11 @@
       "sha256": "f86b9372365acc1c84b173b9c93b85fd7d5b7eeeae00b44e0e962d6b429b07ff"
     },
     {
+      "path": "corpus/01-brokers/ism/2026/ism_30_11_2026_ism_coasters_and_mini_bulkers_week_48.pdf",
+      "bytes": 198293,
+      "sha256": "4fc847cbae6e23055c17dea0f49fd28fed56c2fe45dafaf54bca0b08fbb8f9b8"
+    },
+    {
       "path": "corpus/01-brokers/lion/2025/lion_2025_W40_Lion-Weekly-Report-03-October-2025-W40.pdf",
       "bytes": 1813090,
       "sha256": "16481da3d4334fd3f379253f51a74be45e011f1422a8980132df62651f10270e"
@@ -12633,6 +12668,16 @@
       "sha256": "f0fbb8ae76960171fa1d93a79aa36fe31e920cf1f262194c7d5e7c3efc7e9e8c"
     },
     {
+      "path": "corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_atlantic_capesize_index_30_november_2026.pdf",
+      "bytes": 193354,
+      "sha256": "0f6b1ba950705b5d28b4cbe9ba59e8c00df2fa9f640b586045b134b7f8739e2e"
+    },
+    {
+      "path": "corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf",
+      "bytes": 193235,
+      "sha256": "27ee9644f3035a6e2872f7627648ddf47d6f54ee03e157240753ded0d2f13f8e"
+    },
+    {
       "path": "corpus/01-brokers/star_asia/2022/star_asia_2022_W29_Market-report-Week-29.pdf",
       "bytes": 1912006,
       "sha256": "b3ad4ead9aca2d85e7d440db94c20272b620dcb898cb60e814be34fb41340f9e"
@@ -13631,6 +13676,11 @@
       "path": "corpus/01-brokers/star_asia/2026/star_asia_28_09_2026_star_asia_shipbroking_weekly_market_report_week_39.pdf",
       "bytes": 657605,
       "sha256": "68555d113f74f7565a853f684f49757aa41b72908541d4437695e75c310b1c8e"
+    },
+    {
+      "path": "corpus/01-brokers/star_asia/2026/star_asia_30_11_2026_star_asia_shipbroking_weekly_market_report_week_48.pdf",
+      "bytes": 680626,
+      "sha256": "a62e10121e8122a5e558dd82c896d61922d6e9c0eb7431294a6f343f370e7d85"
     },
     {
       "path": "corpus/01-brokers/xclusiv/2021/xclusiv_2021_xclusiv_weekly_2021_07_26.pdf",

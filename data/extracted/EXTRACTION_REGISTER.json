@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 19:39:06Z",
+  "updated_at": "2026-11-30 20:00:10Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1231,7 +1231,7 @@
     {
       "file": "carriers_bda_series.csv",
       "target_metric": "Subcontinent scrap price assessments ($/LDT)",
-      "rows": 414,
+      "rows": 417,
       "columns": [
         "issue_date",
         "report_week",
@@ -1247,7 +1247,7 @@
     {
       "file": "carriers_bspa_series.csv",
       "target_metric": "Secondhand 5Y price assessments () with visual sentiment",
-      "rows": 839,
+      "rows": 847,
       "columns": [
         "issue_date",
         "report_week",
@@ -1284,7 +1284,7 @@
     {
       "file": "carriers_dry_tc_period_series.csv",
       "target_metric": "Dry bulk time charter period indicative ideas ($/day)",
-      "rows": 3312,
+      "rows": 3336,
       "columns": [
         "issue_date",
         "report_week",
@@ -1301,7 +1301,7 @@
     {
       "file": "carriers_dry_weighted_routes_series.csv",
       "target_metric": "Dry BC Baltic TC weighted average routes ($/day)",
-      "rows": 690,
+      "rows": 695,
       "columns": [
         "issue_date",
         "report_week",
@@ -1316,7 +1316,7 @@
     {
       "file": "carriers_indices_series.csv",
       "target_metric": "DSPA, BSPA, TSPA, DSRA, TSRA, BSRA, BNBI, DNBI, TNBI & Baltic Dry indices",
-      "rows": 1932,
+      "rows": 1946,
       "columns": [
         "issue_date",
         "report_week",
@@ -1333,7 +1333,7 @@
     {
       "file": "carriers_newbuilding_series.csv",
       "target_metric": "Newbuilding reported contracting orders",
-      "rows": 315,
+      "rows": 317,
       "columns": [
         "issue_date",
         "report_week",
@@ -1354,7 +1354,7 @@
     {
       "file": "carriers_sales_series.csv",
       "target_metric": "Secondhand sales transactions () with sister-ship en bloc",
-      "rows": 3282,
+      "rows": 3307,
       "columns": [
         "issue_date",
         "report_week",
@@ -1376,7 +1376,7 @@
     {
       "file": "carriers_tanker_tce_series.csv",
       "target_metric": "Baltic dirty/clean tanker indices & VLCC/Suez/Afra TCE ($/day)",
-      "rows": 843,
+      "rows": 849,
       "columns": [
         "issue_date",
         "report_week",
@@ -2971,7 +2971,7 @@
     {
       "file": "ism_coaster_freight_series.csv",
       "target_metric": "Coaster / Mini-bulker freight rates ($/t, TCE $/day)",
-      "rows": 12491,
+      "rows": 12734,
       "columns": [
         "date",
         "segment",
@@ -3499,7 +3499,7 @@
     {
       "file": "ssy_capesize_index_series.csv",
       "target_metric": "SSY Capesize Index, spot routes, 1Y T/C",
-      "rows": 932,
+      "rows": 934,
       "columns": [
         "route",
         "basis",
@@ -3516,7 +3516,7 @@
     {
       "file": "ssy_capesize_index_time_series.csv",
       "target_metric": "SSY Capesize Index, historical changes, and T/C day rates",
-      "rows": 533,
+      "rows": 535,
       "columns": [
         "issue_date",
         "report_week",
@@ -3541,7 +3541,7 @@
     {
       "file": "ssy_route_rates_series.csv",
       "target_metric": "SSY assessed route freight rates ($/t) across Atlantic & Pacific",
-      "rows": 5330,
+      "rows": 5350,
       "columns": [
         "issue_date",
         "report_week",
@@ -3562,7 +3562,7 @@
     {
       "file": "star_asia_5y_history_series.csv",
       "target_metric": "5-Year historical bunker, freight & demolition trends",
-      "rows": 804,
+      "rows": 808,
       "columns": [
         "issue_date",
         "report_week",
@@ -3579,7 +3579,7 @@
     {
       "file": "star_asia_bunker_series.csv",
       "target_metric": "Star Asia Bunker",
-      "rows": 3029,
+      "rows": 3044,
       "columns": [
         "issue_date",
         "report_week",
@@ -3593,7 +3593,7 @@
     {
       "file": "star_asia_deals_series.csv",
       "target_metric": "Demolition beaching & arrival deals ($/LDT)",
-      "rows": 3618,
+      "rows": 3626,
       "columns": [
         "issue_date",
         "report_week",
@@ -3625,7 +3625,7 @@
     {
       "file": "star_asia_demolition_series.csv",
       "target_metric": "Indicative scrap prices by subcontinent yard ($/LDT)",
-      "rows": 3232,
+      "rows": 3248,
       "columns": [
         "issue_date",
         "report_week",
@@ -3643,7 +3643,7 @@
     {
       "file": "star_asia_ferrous_scrap_series.csv",
       "target_metric": "Ferrous scrap market insights ($/t HMS, billets, rebars)",
-      "rows": 1368,
+      "rows": 1381,
       "columns": [
         "issue_date",
         "report_week",
@@ -3666,7 +3666,7 @@
     {
       "file": "star_asia_fx_series.csv",
       "target_metric": "Star Asia Fx",
-      "rows": 1008,
+      "rows": 1012,
       "columns": [
         "issue_date",
         "report_week",
@@ -3682,7 +3682,7 @@
     {
       "file": "star_asia_iron_ore_series.csv",
       "target_metric": "Iron ore spot and derivative price benchmarks ($/t)",
-      "rows": 398,
+      "rows": 400,
       "columns": [
         "issue_date",
         "report_week",
@@ -3714,7 +3714,7 @@
     {
       "file": "star_asia_metals_energy_series.csv",
       "target_metric": "Metals and energy commodity market indicators",
-      "rows": 1427,
+      "rows": 1436,
       "columns": [
         "issue_date",
         "report_week",
@@ -3732,7 +3732,7 @@
     {
       "file": "star_asia_snp_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 3795,
+      "rows": 3808,
       "columns": [
         "issue_date",
         "report_week",
@@ -3772,7 +3772,7 @@
     {
       "file": "star_asia_valuation_matrix_series.csv",
       "target_metric": "Dry, tanker, container secondhand matrices ()",
-      "rows": 2592,
+      "rows": 2605,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 713432,
+  "total_master_stacked_rows": 713883,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 713432,
+  "total_stacked_rows": 713883,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 713737,
+  "total_rows_extracted": 714188,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 611,
     "advanced_shipping_demolition_series.csv": 2072,
@@ -3984,15 +3984,15 @@
     "best_oasis_market_commentary_series.csv": 1031,
     "breakwave_fundamentals_series.csv": 3438,
     "breakwave_insights_metadata.csv": 3280,
-    "carriers_bda_series.csv": 414,
-    "carriers_bspa_series.csv": 839,
+    "carriers_bda_series.csv": 417,
+    "carriers_bspa_series.csv": 847,
     "carriers_demolition_series.csv": 174,
-    "carriers_dry_tc_period_series.csv": 3312,
-    "carriers_dry_weighted_routes_series.csv": 690,
-    "carriers_indices_series.csv": 1932,
-    "carriers_newbuilding_series.csv": 315,
-    "carriers_sales_series.csv": 3282,
-    "carriers_tanker_tce_series.csv": 843,
+    "carriers_dry_tc_period_series.csv": 3336,
+    "carriers_dry_weighted_routes_series.csv": 695,
+    "carriers_indices_series.csv": 1946,
+    "carriers_newbuilding_series.csv": 317,
+    "carriers_sales_series.csv": 3307,
+    "carriers_tanker_tce_series.csv": 849,
     "clarksons_demolition_sales_series.csv": 70,
     "clarksons_demolition_series.csv": 123,
     "clarksons_desk_talk_series.csv": 352,
@@ -4068,7 +4068,7 @@
     "intermodal_sales_series.csv": 3916,
     "intermodal_tanker_spot_series.csv": 4005,
     "intermodal_tc_rates_series.csv": 5393,
-    "ism_coaster_freight_series.csv": 12491,
+    "ism_coaster_freight_series.csv": 12734,
     "ism_handy_freight_series.csv": 17851,
     "lion_deals_series.csv": 1531,
     "lion_demo_sales_series.csv": 119,
@@ -4095,21 +4095,21 @@
     "signal_reports_metadata.csv": 467,
     "signal_vessel_counts_series.csv": 120,
     "singletons_sales_series.csv": 46,
-    "ssy_capesize_index_series.csv": 932,
-    "ssy_capesize_index_time_series.csv": 533,
-    "ssy_route_rates_series.csv": 5330,
-    "star_asia_5y_history_series.csv": 804,
-    "star_asia_bunker_series.csv": 3029,
-    "star_asia_deals_series.csv": 3618,
-    "star_asia_demolition_series.csv": 3232,
-    "star_asia_ferrous_scrap_series.csv": 1368,
-    "star_asia_fx_series.csv": 1008,
-    "star_asia_iron_ore_series.csv": 398,
+    "ssy_capesize_index_series.csv": 934,
+    "ssy_capesize_index_time_series.csv": 535,
+    "ssy_route_rates_series.csv": 5350,
+    "star_asia_5y_history_series.csv": 808,
+    "star_asia_bunker_series.csv": 3044,
+    "star_asia_deals_series.csv": 3626,
+    "star_asia_demolition_series.csv": 3248,
+    "star_asia_ferrous_scrap_series.csv": 1381,
+    "star_asia_fx_series.csv": 1012,
+    "star_asia_iron_ore_series.csv": 400,
     "star_asia_ldt_comparison_series.csv": 1320,
-    "star_asia_metals_energy_series.csv": 1427,
-    "star_asia_snp_sales_series.csv": 3795,
+    "star_asia_metals_energy_series.csv": 1436,
+    "star_asia_snp_sales_series.csv": 3808,
     "star_asia_tc_rates_series.csv": 999,
-    "star_asia_valuation_matrix_series.csv": 2592,
+    "star_asia_valuation_matrix_series.csv": 2605,
     "xclusiv_baltic_indices_series.csv": 1897,
     "xclusiv_demo_sales_series.csv": 626,
     "xclusiv_demolition_series.csv": 2168,

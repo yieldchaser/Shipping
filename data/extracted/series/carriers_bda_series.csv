@@ -413,3 +413,6 @@ issue_date,report_week,segment,place,ldt_range,price_usd_per_ldt,sentiment_arrow
 2026-11-23,47,Tankers,Subcontinent,15000 - 25000,534.25,UP,carriers_2026_W47_WK-47-26-CARRIERS_SP-MARKET-REPORT.pdf
 2026-11-23,47,Containers,Subcontinent,6000 - 10000,,,carriers_2026_W47_WK-47-26-CARRIERS_SP-MARKET-REPORT.pdf
 2026-11-23,47,Bulkers,Subcontinent,7000 - 12000,521.52,UP,carriers_2026_W47_WK-47-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-11-30,48,Tankers,Subcontinent,15000 - 25000,531.36,DOWN,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
+2026-11-30,48,Containers,Subcontinent,6000 - 10000,,,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
+2026-11-30,48,Bulkers,Subcontinent,7000 - 12000,518.02,DOWN,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
