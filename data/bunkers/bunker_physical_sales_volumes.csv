@@ -71,6 +71,11 @@ indicator_id,period,port,metric,volume_mt,frequency,source
 4,2026-07,Singapore,Sales_TTM_MT,57871826.0,TTM,BunkerIndex_Indicators
 4,2026-08,Singapore,Sales_TTM_MT,57679246.0,TTM,BunkerIndex_Indicators
 4,2026-09,Singapore,Sales_TTM_MT,57643846.0,TTM,BunkerIndex_Indicators
+45,2021,Singapore,Sales_CY_MT,50039990.0,CY,BunkerIndex_Indicators
+45,2022,Singapore,Sales_CY_MT,47896590.0,CY,BunkerIndex_Indicators
+45,2023,Singapore,Sales_CY_MT,51824020.0,CY,BunkerIndex_Indicators
+45,2024,Singapore,Sales_CY_MT,54920600.0,CY,BunkerIndex_Indicators
+45,2025,Singapore,Sales_CY_MT,56774886.0,CY,BunkerIndex_Indicators
 3,2023-12,Rotterdam,Sales_Quarterly_MT,2152793.0,Quarterly,BunkerIndex_Indicators
 3,2024-03,Rotterdam,Sales_Quarterly_MT,2418512.0,Quarterly,BunkerIndex_Indicators
 3,2024-06,Rotterdam,Sales_Quarterly_MT,2456998.0,Quarterly,BunkerIndex_Indicators
