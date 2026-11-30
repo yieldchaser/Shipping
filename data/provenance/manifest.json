@@ -126,7 +126,7 @@
         "2002-07-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-11-30T16:40:36Z",
+      "last_fetched_utc": "2026-11-30T18:55:05.985754+00:00",
       "unit": "Throughput MT",
       "is_derived": false,
       "derivation": null,
@@ -2137,12 +2137,12 @@
       "fetch_method": "Multi-Source National Statistics Harvesters",
       "fetch_script": "scripts/scrapers/fetch_minor_bulks.py",
       "output_file": "data/commodities/minor_bulks_monthly.csv",
-      "row_count": 676,
+      "row_count": 679,
       "date_span": [
         "2013-01-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-11-23T18:06:10.383167+00:00",
+      "last_fetched_utc": "2026-11-30T19:09:39.975793+00:00",
       "unit": "Tonnes / USD FOB/CIF",
       "is_derived": false,
       "derivation": null
@@ -2156,16 +2156,16 @@
       "fetch_method": "Official Monthly Production Press Releases Harvester",
       "fetch_script": "scripts/scrapers/fetch_world_steel_production.py",
       "output_file": "data/commodities/world_crude_steel_monthly.csv",
-      "row_count": 31,
+      "row_count": 32,
       "date_span": [
         "2024-01-01",
-        "2026-09-01"
+        "2026-10-01"
       ],
-      "last_fetched_utc": "2026-11-23T18:06:23.738039+00:00",
+      "last_fetched_utc": "2026-11-30T19:09:58.243917+00:00",
       "unit": "Mt / month",
       "is_derived": false,
       "derivation": null,
-      "notes": "Monthly world crude steel production across 70 reporting countries (~98% global output) spanning 2024-01-01 to 2026-09-01 (31 months). Key macro demand indicator for iron ore (Capesize) and coking coal (Panamax)."
+      "notes": "Monthly world crude steel production across 70 reporting countries (~98% global output) spanning 2024-01-01 to 2026-10-01 (32 months). Key macro demand indicator for iron ore (Capesize) and coking coal (Panamax)."
     },
     {
       "series_id": "commodities_argentina_grain_exports_monthly",
