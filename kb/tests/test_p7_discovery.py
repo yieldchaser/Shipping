@@ -529,3 +529,135 @@ def test_graded_mean_divides_by_graded_questions_only(con):
     assert empty["questions_f1"] is None and empty["graded"] == 0
     assert empty["ungraded"] == len(qs) and all(r["status"] == "ungraded" for r in empty["rows"])
 
+
+def _agg_db(path: Path) -> Path:
+    """One reported table row stored as three aggregate columns (Defect 46 shape)."""
+    con = duckdb.connect(str(path))
+    con.execute("CREATE TABLE series (series_id VARCHAR, name VARCHAR, unit VARCHAR,"
+                " currency VARCHAR, basis VARCHAR, frequency VARCHAR,"
+                " entity_ids VARCHAR[], source_csv VARCHAR, definition JSON)")
+    con.execute("CREATE TABLE observation (series_id VARCHAR, period_from DATE, value DOUBLE,"
+                " doc_id VARCHAR)")
+    con.execute("CREATE TABLE event (event_id VARCHAR, type VARCHAR, occurred_from DATE)")
+    con.execute("CREATE TABLE claim (claim_id VARCHAR, subject_ids VARCHAR[], published_at DATE)")
+    # `src_agg` is one wide reported row: `entity_signature` identical, `measurement` column differs.
+    defs = {"A1": "value", "A2": "min", "A3": "max"}
+    for sid, meas in defs.items():
+        con.execute("INSERT INTO series VALUES (?, 'Capesize TC Average', 'usd', 'usd', 'spot',"
+                    " 'monthly', NULL, 'src_agg', ?)",
+                    [sid, json.dumps({"mode": "wide", "provenance": "reported_table",
+                                      "measurement": meas, "entity_signature": "PACIFIC\x1f2015-07-17"})])
+    # A genuinely different reported row in the same connector, plus an unrelated series.
+    for sid, meas, sig in (("B1", "price_usd_mill", "VLCC"), ("C1", "price_usd_mill", "Aframax")):
+        con.execute("INSERT INTO series VALUES (?, 'Newbuild resale price', 'usd', 'usd', 'spot',"
+                    " 'monthly', NULL, 'src_other', ?)",
+                    [sid, json.dumps({"mode": "wide", "measurement": meas, "entity_signature": sig})])
+    con.execute("INSERT INTO series VALUES ('Z1', 'VLCC 300k TD3', 'usd', 'usd', 'spot', 'monthly',"
+                " NULL, 'src_wet', '{}')")
+    rows = []
+    for i, (y, m) in enumerate(MONTHS):
+        # A2 <= A1 <= A3 per month: arithmetic near-perfect co-movement by construction.
+        v = 100.0 + 10.0 * math.sin(i / 3.0)
+        for sid, val in (("A1", v), ("A2", v - 1.0), ("A3", v + 1.0),
+                         ("B1", 50.0 + 5.0 * math.sin(i / 3.0)),
+                         ("C1", 50.0 + 5.0 * math.sin(i / 3.0) + 0.001 * i),
+                         ("Z1", 70.0 + 0.3 * math.sin(i / 5.0))):
+            rows.append([sid, date(y, m, 1), round(val, 3), f"doc:{sid}"])
+    con.executemany("INSERT INTO observation VALUES (?, ?, ?, ?)", rows)
+    con.close()
+    return path
+
+
+@pytest.fixture()
+def agg_con(tmp_path):
+    c = duckdb.connect(str(_agg_db(tmp_path / "agg.duckdb")), read_only=True)
+    yield c
+    c.close()
+
+
+def test_self_aggregate_detects_only_same_reported_row_aggregate_columns():
+    """Defect 46 predicate: same connector + same entity signature + different measurement column."""
+    row = {"source_csv": "src_agg", "entity_signature": "P\x1fR", "measurement": "value"}
+    assert D.self_aggregate(row, {**row, "measurement": "max"}) is True
+    # different entity signature (a genuinely different reported row) is NOT a tautology
+    assert D.self_aggregate(row, {**row, "measurement": "max", "entity_signature": "other"}) is False
+    # same row, same column is the same series, not a pair at all
+    assert D.self_aggregate(row, dict(row)) is False
+    # different connector, same row name: not one reported row
+    assert D.self_aggregate(row, {**row, "measurement": "max", "source_csv": "src_other"}) is False
+    # unreadable identity can never match => never silently demoted
+    assert D.self_aggregate(row, {"measurement": "max"}) is False
+    assert D.self_aggregate({}, {}) is False
+    assert D.self_aggregate(None, row) is False
+
+
+def test_load_monthly_carries_the_reported_row_identity(agg_con):
+    """The identity must reach the series records or `comovement` cannot flag the pair at source."""
+    series = D.load_monthly(agg_con)["series"]
+    assert series["A1"]["source_csv"] == "src_agg"
+    assert series["A1"]["entity_signature"] == "PACIFIC\x1f2015-07-17"
+    assert series["A1"]["measurement"] == "value"
+    assert series["A3"]["measurement"] == "max"
+    # a series with no definition is UNMEASURED identity, not dropped and not a fake match
+    assert series["Z1"]["source_csv"] == "src_wet"
+    assert series["Z1"]["measurement"] is None
+
+
+def test_comovement_flags_same_row_aggregate_pairs_and_findings_ranks_them_last(agg_con):
+    """Defect 46: the |r|~1 aggregate pairs must not crowd the top findings, but must survive + write.
+
+    Falsifiable on both limbs: without the `self_aggregate` flag the pairs rank first on `stat`, and
+    without the final sort tier in `findings` the demoted flag alone would not reorder them.
+    """
+    series = D.load_monthly(agg_con)["series"]
+    comov = D.comovement(series)
+    by_key = {(c["a"], c["b"]): c for c in comov}
+    taunts = [c for c in comov if c["self_aggregate"]]
+    assert taunts, "the A1/A2/A3 aggregate pairs must be produced at all"
+    for c in taunts:
+        assert {c["a"], c["b"]} <= {"A1", "A2", "A3"}
+        assert abs(c["stat"]) > 0.99                      # tautological by construction
+    # the genuinely different connector rows are NOT flagged
+    for c in comov:
+        involves_agg = c["a"] in {"A1", "A2", "A3"} or c["b"] in {"A1", "A2", "A3"}
+        if not involves_agg:
+            assert c["self_aggregate"] is False
+    assert by_key[("A1", "A2")]["self_aggregate"] is True
+
+    links = D.add_ids(D.survive(comov))
+    ranked = D.findings(links, n=len(links))
+    demoted = [i for i, ln in enumerate(ranked) if ln["self_aggregate"]]
+    kept = [i for i, ln in enumerate(ranked) if not ln["self_aggregate"]]
+    assert demoted and max(kept) < min(demoted), "flagged pairs must rank after every genuine link"
+    # and with a truncated top-N they are the ones pushed out, not the genuine links
+    top = D.findings(links, n=len(kept))
+    assert top and all(not ln["self_aggregate"] for ln in top)
+    # ranking-only: every survivor is still present and still written as `computed`
+    assert len(links) == len(comov)
+    assert all(ln["label"] == "computed" for ln in links)
+
+
+def test_build_reports_self_aggregate_counts_without_touching_the_counts_arm(agg_con, monkeypatch):
+    """The demotion is reported (§3 rule 9) and changes no frozen operand or count."""
+    monkeypatch.setattr(D, "bridges", lambda *a, **k: [])
+    monkeypatch.setattr(D, "event_study", lambda *a, **k: [])
+    monkeypatch.setattr(D, "claims_cross_domain", lambda *a, **k: [])
+    monkeypatch.setattr(D, "grade_questions", lambda *a, **k: {
+        "questions_f1": 1.0, "graded": 0, "ungraded": 0, "rows": []})
+    report = D.build(agg_con, write=False)
+    c = report["counts"]
+    assert c["self_aggregate_links"] > 0
+    # this fixture is smaller than MAX_FINDINGS, so the demoted pairs are still *in* the top 30 --
+    # the invariant is ordering, not exclusion: no aggregate pair may precede a genuine link
+    fnd = report["findings"]
+    demoted = [i for i, ln in enumerate(fnd) if ln["self_aggregate"]]
+    kept = [i for i, ln in enumerate(fnd) if not ln["self_aggregate"]]
+    assert demoted and max(kept) < min(demoted)
+    assert c["self_aggregate_findings"] == len(demoted)
+    # ranking-only: the survivor set the BH-FDR family is computed over is unchanged by the sort,
+    # and every survivor is still a written `computed` row
+    assert c["survivors"] == len(report["links"])
+    assert all(ln["label"] == "computed" for ln in report["links"])
+    assert c["findings"] == len(fnd)
+
+

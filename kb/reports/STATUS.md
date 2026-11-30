@@ -2499,4 +2499,96 @@ Ledger-measured (`kb/state/ledger.sqlite`, table `jobs`), 33,918 rows:
 (owner authorized $95 operationally; the frozen `gates.yaml` value is untouched). P5 itself added
 $0. P6/P7 judge spend is still near zero because the P6 judge has only run smoke probes so far.
 
+### Spend after P6/P7 in-flight work (current)
+
+Ledger-measured via `runner.spent_exact()`: **total $39.776280** of the frozen $82 pipeline cap
+(owner authorized raising to $95 for downstream phases; the frozen `gates.yaml` value is untouched).
+Pass breakdown: `p6_summary $2.299514`, `p6_judge $0.000133`, `p7_ask $0.456166`, and
+`p7_judge`/`p7_rubric`/`p7_eval`/`p7_backtest` all **`None`** — the tri-state contract: `None` means
+the judge/client spend for those passes is genuinely UNMEASURED (their calls are booked against their
+own pass names, and the rubric/backtest/eval slices have not yet run to completion), never a false
+measured `$0.0000`.
+
+### Defect 43 (`e51521641a`) — inline `CONFIDENCE:`/`COUNTER_ARGUMENT:` and the 900-token ceiling
+
+Two independent faults in the P7 analyst's *escalation* path (`glm-5.3`), both of which turned a good
+answer into a gate-visible `malformed`:
+
+1. `glm-5.3` emits `CONFIDENCE: 0.6` inline after a paragraph, not on its own line. The parser only
+   matched the own-line form, so `confidence` read `None` and the record was bucketed `malformed`
+   even though `facts_cited`/`indicators_correct` were fine. Fixed with `CONFIDENCE_INLINE` /
+   `COUNTER_INLINE` recovery patterns.
+2. The escalation call was capped at a hardcoded 900 output tokens, which silently truncated the
+   answer. Raised to `COMPOSER_MAX_TOKENS = 1600` (`kb/p7_analyst.py:75`) and made truncation
+   *observable*: `output_truncated(usage, max_tokens)` (`:487-498`) sets `parsed["truncated"]`
+   (`:715`), recorded per attempt (`:719`, `:723`).
+
+Read tolerance is a **read**, not a coercion: an absent or off-scale confidence still yields `None`
+⇒ `malformed`, so `CONFIDENCE: nan` can never score maximum (Defect 22 preserved).
+
+### Defect 44 (`c58d06ab07`) — resume state was silently discarded
+
+The end-of-run `save_index()` was the only durable write of resume state, so a crash (here: the
+laptop powering off) lost every paid leaf even though `nodes.jsonl` held them all. `index.json`
+described 2,862 nodes while ~4,700 paid summaries sat unusable in the append-only log — a restart
+would have re-paid all of them. Fixed by making `nodes.jsonl` authoritative: `index_from_nodes()`
+rebuilds resume entries from it, `merge_index` unions on `node_id` (the log wins on collision), and
+`save_index` writes atomically via `os.replace` with `INDEX_FLUSH_EVERY = 25`. The skip rule is
+untouched: only `status == "ok"` rows carrying `input_hash` are resumable, so `no_evidence` and
+`no_sentences` are correctly re-attempted.
+
+### Defect 45 (`bad2ddca4d`) — the P7 analyst was dropping its own faithful prose
+
+`evidence_numbers(inds)` built the "have" pool from indicator *values* only, but `_evidence_lines` —
+the block the writer is actually shown — also prints `period_to` dates (`2021-08-16`), book-quote
+figures (`$14,000`) and ledger hit-rate ratios. Any sentence echoing one of those readable, cited,
+*shown* numbers failed `A.number_ok`, so **every** sentence was dropped and the record was relabelled
+`not_in_data` — which the rubric then scored as "the analyst found nothing". The instrument, not the
+analyst, was being graded.
+
+Fixed: the pool is now `shown_numbers(inds, rules, ledger)` = `evidence_numbers(...)` + every number
+in the cite-stripped evidence block, symmetric with what the writer sees. Cite-handle hex is
+deliberately **not** pooled (`evidence_numbers` gained an optional `rules` argument covering verbatim
+rule quotes only). Third limb: `check_analyst` no longer clobbers an explicit writer abstention —
+`if not kept and parsed.get("status") != "not_enough_data"`, with
+`parsed["all_sentences_dropped"] = bool(produced) and not kept`.
+
+Falsifiability held after widening: fabricated `999.5`/`7777777`, a 400-digit unreadable literal and
+off-pool values are still rejected; the cite hex `45521.0`/`76592.0` is absent from the pool while a
+shown `8500.0` is present (proven by `git show HEAD:kb/p7_analyst.py` ⇒ `4 failed, 39 deselected`).
+
+Live verification on the exact 14 questions attempt 2 left non-`ok` (`kb/state/tmp/p7_smoke.py`, no
+gate value read): **13/14 now `ok`** (0/14 before); the one miss (`A-005 vlcc`) was
+`HTTPError: HTTP Error 429` from the router, not a data failure. Drops are now mostly 0. Wall 525 s,
+$0.0089.
+
+### P6 tree build — leaves complete, parents in flight
+
+`p6_summary` resumed as PID 25276. All **4,968 leaves** are now in the log (unique month nodes =
+4,968 exactly), and the parents phase is running: unique nodes 5,217 = 4,968 month + 248 quarter + 1
+year. Per-status, by unique `node_id` (latest row per node wins): month `{ok 3,099, no_evidence
+1,848, no_sentences 21}`, quarter `{ok 154, no_evidence 78, no_sentences 16}`, year `{ok 1}`.
+Progress prints every 50 leaves: last line `leaves 4950/4968 sentences=8517 empty=1869 wall=8429s`.
+
+**Duplicate-row audit closed — no defect, no re-payment.** `nodes.jsonl` is append-only and holds
+4,764 unique `node_id`s in 9,446 rows at audit time. The ordered per-node patterns are exactly
+`2637 PAID:ok -> CACHE`, `1848 FREE:no_evidence -> FREE:no_evidence`,
+`180 PAID:no_sentences -> PAID:ok`, `17 PAID:no_sentences -> PAID:no_sentences`. The
+`PAID:ok -> CACHE` rows are the proof the rebuilt index is being honoured: those leaves were paid
+once and re-appended as `cached: True` with **no `call` key**, i.e. zero model calls. The only 197
+double-*paid* nodes are the `no_sentences` retries the resume contract deliberately re-attempts, and
+180 of them recovered to `ok`. **No `ok` leaf was ever paid twice.** The log's duplicates must still
+be de-duplicated before judging; the judge path already does so — `judge_sample` samples `index` keys
+(unique ids) and `load_nodes` keeps the latest row per `node_id` — so `summary_nodes_judged` cannot
+be inflated by the echo rows.
+
+### Money scanner: `_operand` registered (`8b22eac969`)
+
+`kb/p7_discovery.py::_operand` renders a frozen-gate operand for the console (bools as `true`/`false`,
+everything else through `money.as_float`). That is a numeric read of a gate operand, so it belongs in
+`ACCESSORS["p7_discovery"]` under rule R3; unregistered it could re-implement the read and print a
+poisoned operand as if measured. Falsifiability checked directly — mutating `_operand`'s
+`M.as_float(v)` to `float(v)` makes `_rule_r3` report
+`p7_discovery.py:1068: accessor `_operand` never reaches money.as_float`. Full bundle **639 passed**.
+
 

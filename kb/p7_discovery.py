@@ -147,25 +147,73 @@ def series_domains(names: dict[str, str]) -> dict[str, str]:
     return out
 
 
+def _series_identity(sid, source_csv, definition) -> tuple[str | None, str | None, str | None]:
+    """Reported-row identity of one series: `(source_csv, entity_signature, measurement)`.
+
+    Defect 46: a `wide`/`reported_table` connector stores ONE printed table row as several series
+    that differ only in which aggregate column they carry (`value`/`min`/`max`/`printed_index`,
+    `prior_value`/`latest_value`). Their monthly series are then arithmetically the same row -- and in
+    the `min <= value <= max` case literally ordered by construction -- so co-movement between them is a
+    tautology, not a discovered link. To rank those out of the top findings the loader must hand the
+    identity down to `comovement`; the three raw fields are the ones the connector actually wrote
+    (`series.source_csv` plus `definition.entity_signature`/`definition.measurement`). Every read is
+    guarded: an unreadable definition yields `None`, which can never match, so a degraded row is
+    ranked on its statistic exactly as before rather than being silently demoted.
+    """
+    src = str(source_csv) if source_csv else None
+    entsig = meas = None
+    try:
+        d = json.loads(definition) if definition else None
+    except (TypeError, ValueError):
+        d = None
+    if isinstance(d, dict):
+        if d.get("entity_signature") is not None:
+            entsig = str(d["entity_signature"])
+        if d.get("measurement") is not None:
+            meas = str(d["measurement"])
+    return src, entsig, meas
+
+
+def self_aggregate(a_rec: dict, b_rec: dict) -> bool:
+    """True iff the two series are aggregate columns of the SAME reported table row.
+
+    Same connector, same entity signature, different measurement column. Different entity signatures
+    are genuinely different rows (`xclusiv_newbuilding_prices_series` hull-type pairs), so they stay.
+    """
+    if not isinstance(a_rec, dict) or not isinstance(b_rec, dict):
+        return False
+    if str(a_rec.get("source_csv") or "") != str(b_rec.get("source_csv") or "") or not a_rec.get(
+            "source_csv"):
+        return False
+    if not a_rec.get("entity_signature") or a_rec.get("entity_signature") != b_rec.get(
+            "entity_signature"):
+        return False
+    ma, mb = a_rec.get("measurement"), b_rec.get("measurement")
+    return bool(ma) and bool(mb) and ma != mb
+
+
 def load_monthly(con, min_months: int = MIN_MONTHS) -> dict:
     """Monthly mean per series, restricted to mapped domains with enough history."""
     rows = con.execute(
         "SELECT s.series_id, s.name, date_trunc('month', o.period_from) AS m,"
         "       avg(o.value) AS v, count(*) AS n,"
-        "       min(o.doc_id) AS doc_id"
+        "       min(o.doc_id) AS doc_id, s.source_csv, s.definition"
         "  FROM series s JOIN observation o USING (series_id)"
         " WHERE o.value IS NOT NULL AND o.period_from IS NOT NULL"
-        " GROUP BY 1, 2, 3").fetchall()
+        " GROUP BY 1, 2, 3, 7, 8").fetchall()
     names = {}
     by_series: dict[str, dict] = {}
-    for sid, name, m, v, _n, doc_id in rows:
+    for sid, name, m, v, _n, doc_id, source_csv, definition in rows:
         dom = classify_series(name)
         if not dom:
             continue
         names[sid] = name
         d = m if isinstance(m, date) else datetime.fromisoformat(str(m)).date()
-        by_series.setdefault(sid, {"domain": dom, "name": name, "points": {}})["points"][d] = (
-            float(v), doc_id)
+        src, entsig, meas = _series_identity(sid, source_csv, definition)
+        rec = by_series.setdefault(sid, {"domain": dom, "name": name, "points": {},
+                                         "source_csv": src, "entity_signature": entsig,
+                                         "measurement": meas})
+        rec["points"][d] = (float(v), doc_id)
     kept = {sid: rec for sid, rec in by_series.items() if len(rec["points"]) >= min_months}
     return {"series": kept, "names": names}
 
@@ -338,6 +386,10 @@ def lead_lag(series: dict) -> list[dict]:
                             "window_from": _text(str(min(common))), "window_to": _text(str(max(common))),
                             "evidence": [f"domain:{a}", f"domain:{b}"],
                             "hops": 2,
+                            # Never degenerate by construction: a `lead_lag` row is keyed by two
+                            # *domains*, not two series columns, but the key is present on every
+                            # finding so `findings` reads one schema rather than branching on `kind`.
+                            "self_aggregate": False,
                             "oos": oos_ok(xs, ys)}
             if best:
                 out.append(best)
@@ -361,6 +413,10 @@ def comovement(series: dict) -> list[dict]:
                     "lag": 0, "n": _count(n),
                     "window_from": _text(str(min(common))), "window_to": _text(str(max(common))),
                     "evidence": [a, b], "hops": 2, "oos": oos_ok(x, y),
+                    # Defect 46: recorded, not computed later, because `findings`/`bridge_questions`
+                    # receive survivors that have already lost the series records these two ends came
+                    # from.
+                    "self_aggregate": self_aggregate(series[a], series[b]),
                     "names": [series[a]["name"], series[b]["name"]]})
     return out
 
@@ -622,8 +678,26 @@ def _score(ln: dict) -> float:
     return math.sqrt(max(1, n)) * (1.0 + 0.1 * s)
 
 
+def _degenerate(ln: dict) -> bool:
+    """True for a row whose two endpoints are aggregate columns of one reported row (Defect 46)."""
+    return bool(ln.get("self_aggregate"))
+
+
 def findings(links: list[dict], n: int = MAX_FINDINGS) -> list[dict]:
-    ranked = sorted(links, key=lambda d: (-_score(d), d["kind"], d["a"], d["b"]))
+    """Top `n` survivors by score, with same-reported-row aggregate pairs ranked last.
+
+    Defect 46: `comovement` is ranked by |r|*sqrt(n), and the `wide` connectors hand it pairs whose
+    two series are the `value`/`min`/`max` columns of one printed table row. Those pairs reach |r|~1
+    by arithmetic (max >= value >= min on the same month, per the same source row) and, all else
+    equal, crowded genuine links out of the top 30 that §5(6)/task §5 asks to be "non-obvious": on the
+    real KB 10 of the 30 findings were this shape.
+
+    This is a RANKING change only. The survivor set, the BH-FDR family, `counts` and therefore the
+    `written == survivors` arm are untouched, and no frozen threshold moves -- the pairs are still
+    written to `discovered_link`, still carry `label='computed'`, and remain discoverable. The flag is
+    kept on the returned dicts so the C2 packet can state the demotion instead of hiding it (§3 rule 9).
+    """
+    ranked = sorted(links, key=lambda d: (_degenerate(d), -_score(d), d["kind"], d["a"], d["b"]))
     return ranked[:n]
 
 
@@ -1052,6 +1126,12 @@ def build(con, min_months: int = MIN_MONTHS, write: bool = False) -> dict:
                          "stat_tests": len(stats_tests), "survivors": len(links),
                          "by_kind": {k: sum(1 for l in links if l["kind"] == k) for k in LINK_KINDS},
                          "written": written, "findings": len(fnd), "questions": len(qs),
+                         # Defect 46, reported not hidden: how many survivors are same-reported-row
+                         # aggregate pairs, and how many of those would have made the top 30 before the
+                         # ranking demotion. Neither number gates anything; they exist so the C2 packet
+                         # can be honest about what was demoted and why (§3 rule 9).
+                         "self_aggregate_links": sum(1 for l in links if _degenerate(l)),
+                         "self_aggregate_findings": sum(1 for l in fnd if _degenerate(l)),
                          "questions_graded": grading["graded"],
                          "events": 0 if not any(l["kind"] == "event" for l in links) else
                                    sum(1 for l in links if l["kind"] == "event"),
