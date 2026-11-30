@@ -308,6 +308,115 @@ def test_evidence_numbers_drops_unreadable_members():
         {"indicators": [{"a": float("inf")}]})) is False
 
 
+def test_a_faithful_echo_of_the_shown_evidence_is_not_dropped_as_fabrication():
+    """Defect 45: the `have` pool held only indicator values, not what the writer was shown.
+
+    `_evidence_lines` hands the writer `period_to=2021-08-16` and the verbatim BOOK quote, so a writer
+    that faithfully echoed its own evidence line had the date token `2021`/`8`/`16` and every quote
+    figure counted as fabricated. `check_analyst` then dropped all of its sentences and the run was
+    reported as `not_in_data` — the same status as "the corpus holds nothing for this segment".
+    """
+    inds = {"ok": 1, "indicators": [{"name": "earnings", "status": "ok", "period_to": "2021-08-16",
+                                     "value": 1101.0, "n": 500, "cites": ["obs:1"]}]}
+    rules = [{"topic": "earnings", "quote": "collapsed from $14,000 to $8,500 per day",
+              "cite": "[cite:chunk:1e749d87fa76ad76592e7d17df45521a]"}]
+    have = P.shown_numbers(inds, rules, {})
+    # every line the writer was handed must be supportable, or the contract is testing its own prompt
+    for line in P._evidence_lines(inds, rules, {}):
+        assert P.A.numbers_supported(line, have)[0] is True, line
+    text = ("FACTS: " + P._evidence_lines(inds, rules, {})[0] + "\n"
+            "INDICATORS: " + P._evidence_lines(inds, rules, {})[1] + "\n"
+            "JUDGMENT: The view is judgment that earnings are depressed.\n"
+            "CONFIDENCE: 0.55\nCOUNTER_ARGUMENT: They may recover.")
+    parsed, drops = P.check_analyst(P.parse_analyst(text), have, resolve=lambda h: True)
+    assert drops == {"no_cite": 0, "cite_unresolved": 0, "number_not_in_evidence": 0}
+    assert parsed["status"] == "ok" and len(parsed["sentences"]) == 3
+
+
+def test_shown_numbers_reads_evidence_with_cites_stripped_so_hex_ids_do_not_enter_the_pool():
+    """Defect 45, symmetric-tightening arm: the pool must not become a bypass.
+
+    `numbers_supported` strips cite handles before tokenising the answer, so a hex id in the pool is
+    never a legitimate match — but a writer could still restate an id's digits as a fabricated figure
+    and be certified if the `have` side tokenised the handle. The pool reads the evidence text the same
+    way the answer is read, so an id contributes nothing while the quote it belongs to still counts.
+    """
+    inds = {"ok": 1, "indicators": [{"name": "earnings", "status": "ok", "value": 1101.0,
+                                     "cites": ["obs:1"]}]}
+    rules = [{"topic": "earnings", "quote": "collapsed to $8,500 per day",
+              "cite": "[cite:chunk:1e749d87fa76ad76592e7d17df45521a]"}]
+    have = P.shown_numbers(inds, rules, {})
+    assert 45521.0 not in have and 76592.0 not in have          # hex id digits are not evidence
+    assert 8500.0 in have                                       # the quote's figure still is
+    assert P.A.numbers_supported("it fell to 45521 a day [cite:obs:1]", have)[0] is False
+
+
+def test_shown_numbers_still_rejects_a_fabricated_figure_and_an_unreadable_literal():
+    """Defect 45 must widen the pool to the shown evidence, not widen it to everything."""
+    inds = {"ok": 1, "indicators": [{"name": "earnings", "status": "ok", "value": 1101.0,
+                                     "cites": ["obs:1"]}]}
+    have = P.shown_numbers(inds, [], {})
+    assert P.A.numbers_supported("the value is 1101.0 [cite:obs:1]", have)[0] is True
+    assert P.A.numbers_supported("the value is 999.5 [cite:obs:1]", have)[0] is False
+    assert P.A.numbers_supported("the value is " + "9" * 400 + " [cite:obs:1]", have)[0] is False
+
+
+def test_the_evidence_block_is_self_supporting_for_representative_payloads():
+    """Defect 45 invariant: `shown_numbers` is derived from `_evidence_lines`, so this must hold for
+    every payload the prompt builder can emit — otherwise the contract rejects the very text it printed.
+
+    A date in `period_to`, a ledger hit rate that exists in no indicator key, and a BOOK quote carrying
+    a formatted figure are the three shapes that actually broke it. This test pins the invariant instead
+    of pinning one fixture, so a future change to `_evidence_lines` that prints a new number without
+    widening the pool fails here rather than silently dropping analyst answers at run time.
+    """
+    cases = [
+        ({"ok": 1, "indicators": [{"name": "earnings", "status": "ok", "period_to": "2021-08-16",
+                                   "value": 3566.0, "percentile": 0.43, "n": 500,
+                                   "median": 12080.0, "cites": ["obs:1"]}]},
+         [], {}),
+        ({"ok": 1, "indicators": [{"name": "sentiment", "status": "ok", "up": 27, "down": 30,
+                                   "net": -0.0526, "window_days": 90, "cites": ["ev:2"]}]},
+         [], {}),
+        ({"ok": 1, "indicators": [{"name": "earnings", "status": "ok", "value": 1101.0,
+                                   "cites": ["obs:1"]}]},
+         [{"topic": "earnings", "quote": "rates collapsed from $14,000 to $8,500 per day",
+           "cite": "[cite:chunk:1e749d87fa76ad76592e7d17df45521a]"}],
+         {"publisher": "TradeWinds", "right": 2, "scored": 3, "hit_rate": 0.333}),
+    ]
+    for inds, rules, ledger in cases:
+        have = P.shown_numbers(inds, rules, ledger)
+        lines = P._evidence_lines(inds, rules, ledger)
+        assert lines, "fixture must actually produce evidence"
+        for line in lines:
+            ok, missing = P.A.numbers_supported(line, have)
+            assert ok, (line, missing, have)
+
+
+def test_analyse_separates_an_abstention_from_all_sentences_being_dropped(db, monkeypatch):
+    """Defect 45 status arm: one `not_in_data` used to mean two different findings.
+
+    "the writer abstained because the evidence block was thin" and "every sentence the writer produced
+    was rejected by the contract filter" are different facts about the pipeline; only the second is a
+    statement about the writer, and neither is a statement that the corpus holds nothing.
+    """
+    monkeypatch.setattr(P.A, "_resolver", lambda con, cache: (lambda h: True))
+    monkeypatch.setattr(P.A, "_chat", _chat(["NOT_ENOUGH_DATA"]))
+    rec = P.analyse("q", "capesize", date(2026, 1, 1), db=db)
+    # the writer's own abstention must survive `check_analyst`, not be relabelled as a corpus verdict
+    assert rec["status"] == "not_enough_data"
+    assert rec["all_sentences_dropped"] is False and rec["no_sentences_parsed"] is False
+
+    fabricated = ("FACTS: Earnings sit at 99999 usd/day [cite:obs:160].\n"
+                  "INDICATORS: earnings value 88888 [cite:obs:160].\n"
+                  "JUDGMENT: Judgment: the 77777 level is decisive.\n"
+                  "CONFIDENCE: 0.6\nCOUNTER_ARGUMENT: Demand could surprise.")
+    monkeypatch.setattr(P.A, "_chat", _chat([fabricated]))
+    rec2 = P.analyse("q", "capesize", date(2026, 1, 1), db=db)
+    assert rec2["all_sentences_dropped"] is True and rec2["no_sentences_parsed"] is False
+    assert rec2["status"] == "not_in_data" and rec2["dropped"]["number_not_in_evidence"] == 3
+
+
 def test_analyse_happy_path(db, monkeypatch):
     monkeypatch.setattr(P.A, "_resolver", lambda con, cache: (lambda h: True))
     monkeypatch.setattr(P.A, "_chat", _chat([GOOD]))

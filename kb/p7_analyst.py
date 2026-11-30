@@ -501,11 +501,16 @@ def output_truncated(usage: dict, max_tokens: int) -> bool:
 
 
 def check_analyst(parsed: dict, have_numbers: list[float], resolve) -> tuple[dict, dict]:
-    """Every number in the narrative must exist in computed evidence; every fact/indicator
-    sentence must carry a resolvable cite. Judgment sentences are exempt from number checks
-    (they may reference the computed values only)."""
+    """Every number in the narrative must exist in the evidence the writer was handed; every
+    fact/indicator sentence must also carry a resolvable cite.
+
+    Defect 45 (documentation): the old docstring claimed judgment sentences were "exempt from
+    number checks" while the code below applied `numbers_supported` to every sentence alike. The
+    code was the correct side of that disagreement — an exempt judgment sentence is a free
+    channel for a fabricated figure — so the claim is dropped rather than the check."""
     drops = {"no_cite": 0, "cite_unresolved": 0, "number_not_in_evidence": 0}
     kept = []
+    produced = len(parsed.get("sentences", []))
     for s in parsed.get("sentences", []):
         cites = A.CITE.findall(s["sentence"])
         handles = list(cites)
@@ -522,15 +527,20 @@ def check_analyst(parsed: dict, have_numbers: list[float], resolve) -> tuple[dic
             drops["number_not_in_evidence"] += 1
             continue
         kept.append(s)
+    # Defect 45: provenance of the verdict, recorded where it is actually known. `not_in_data` is
+    # overloaded: it is set below for "the corpus holds nothing for this segment" and here for "the
+    # writer produced sentences and every one was rejected". `check_analyst` only ever sees the second,
+    # so it labels it explicitly instead of leaving the artefact to guess from `dropped`.
     parsed = dict(parsed)
     parsed["sentences"] = kept
     parsed["dropped"] = drops
-    if not kept:
+    parsed["all_sentences_dropped"] = bool(produced) and not kept
+    if not kept and parsed.get("status") != "not_enough_data":
         parsed["status"] = "not_in_data"
     return parsed, drops
 
 
-def evidence_numbers(inds: dict) -> list[float]:
+def evidence_numbers(inds: dict, rules: list[dict] | None = None) -> list[float]:
     """Finite numbers carried by the analyst's own indicators.
 
     Defect 29 twin: this read is the `have` side of `A.numbers_supported`, so a present-but-unreadable
@@ -538,6 +548,17 @@ def evidence_numbers(inds: dict) -> list[float]:
     that pool is not merely inert: `abs(v - inf) <= ...` is False, but `number_ok(inf, have)` is True,
     so a broken pool member could *certify* a sentence and a finite one could `abs(inf - v) == inf` its
     way into a false negative. Unreadable members are dropped from the pool entirely.
+
+    Defect 45: the pool used to hold only the indicator *values*, which is not the evidence the writer
+    was shown. `_evidence_lines` prints each indicator as `name: k=v, ... [cite:...]` (so `period_to`
+    dates reach the writer as `2021-08-16`), and BOOK rules are printed with their verbatim quote, which
+    is where a fractal like `14,000` becomes `14000` and `76592e7d17df45521a` becomes a twelve-digit
+    number. A writer that faithfully echoed its own evidence line therefore had every date token and
+    every quote figure counted as fabricated, `check_analyst` dropped all of its sentences, and the
+    result was reported as `not_in_data` — indistinguishable from "there is no evidence for this
+    segment". The pool is now the union of the indicator payload and the exact text the writer was
+    shown, so the instrument tests fabrication rather than date-and-hex coincidence. `rules` stays
+    optional so the purely numeric contract remains available (and unchanged) without a rulebook.
     """
     vals = []
     for i in inds["indicators"]:
@@ -550,6 +571,29 @@ def evidence_numbers(inds: dict) -> list[float]:
                     fx = M.as_float(x)
                     if fx is not None:
                         vals.append(fx)
+    # the parts of the prompt that are themselves evidence: the rule's verbatim quote. Its cite handle
+    # is deliberately NOT scanned — a handle is a pointer, not evidence, and tokenising one would let a
+    # writer restate an id's hex digits as a figure and have them certified.
+    for r in rules or []:
+        if r.get("quote"):
+            vals.extend(A.numbers_in(str(r["quote"])))
+    return vals
+
+
+def shown_numbers(inds: dict, rules: list[dict] | None, ledger: dict | None) -> list[float]:
+    """Every finite number in the evidence block the writer was handed, plus the indicator payload.
+
+    Defect 45 `have` side. `_evidence_lines` is the single place that decides what the writer sees, so
+    scanning its output keeps the supported-number pool in step with the prompt instead of
+    re-deriving it field by field. Ledger hit rates in particular reach the writer as `0.333`-style
+    ratios that no indicator key carries.
+    """
+    text = "\n".join(_evidence_lines(inds, rules or [], ledger or {}))
+    vals = evidence_numbers(inds, rules)
+    # `numbers_supported` runs `strip_cites` on the answer before tokenising it, so the `have` side has
+    # to be read the same way: without this, every cite handle's hex id would enter the pool as a
+    # twelve-digit number and a writer could "support" a fabricated figure by restating an id.
+    vals.extend(A.numbers_in(A.strip_cites(text)))
     return vals
 
 
@@ -678,8 +722,12 @@ def analyse(question: str, segment: str, as_of: date | None = None, model: str =
             record["escalated"] = attempt_model != model
             record["truncated"] = parsed["truncated"]
         resolve = A._resolver(con, {})
-        parsed, drops = check_analyst(parsed, evidence_numbers(inds), resolve)
+        parsed, drops = check_analyst(parsed, shown_numbers(inds, rules, ledger), resolve)
         parsed["dropped"] = drops
+        # Defect 45: `not_in_data` is overloaded — it is set both when the corpus holds nothing for the
+        # segment and when `check_analyst` dropped every sentence the writer produced. Those are
+        # different findings and only one of them is a corpus statement, so the artefact has to carry
+        # which one it is instead of collapsing both into one status.
         record.update({"status": parsed["status"],
                        "answer": render(parsed) if parsed["status"] == "ok" else A.NOT_IN_DATA,
                        "facts": parsed.get("facts", ""), "indicators_text": parsed.get("indicators", ""),
@@ -687,6 +735,9 @@ def analyse(question: str, segment: str, as_of: date | None = None, model: str =
                        "counter_argument": parsed.get("counter_argument", ""),
                        "cites": [], "cost_usd": (None if cost is None else round(cost, 6)),
                        "truncated": bool(parsed.get("truncated")),
+                       "all_sentences_dropped": bool(parsed.get("all_sentences_dropped")),
+                       "no_sentences_parsed": parsed["status"] == "not_in_data"
+                       and not parsed.get("all_sentences_dropped"),
                        "indicators": inds,
                        "rules": rules, "ledger": ledger, "dropped": drops})
         for s in parsed.get("sentences", []):
