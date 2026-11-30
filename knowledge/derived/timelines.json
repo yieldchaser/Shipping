@@ -5443,5 +5443,23 @@
     "baltic_gas": "baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas",
     "baltic_container": "baltic_container_2026-11-13_2026_11_13_w46_container_report_week_46_container",
     "baltic_ningbo": "baltic_ningbo_2026-11-13_2026_11_13_ningbo_containerised_freight_index_13112_ningbo"
+  },
+  "2026-W47": {
+    "breakwave_drybulk": null,
+    "breakwave_tankers": "breakwave_tankers_2026-11-17",
+    "baltic_dry": "baltic_dry_2026-11-20_2026_11_20_w47_bulk_report_week_47_dry",
+    "baltic_tanker": "baltic_tanker_2026-11-20_2026_11_20_w47_tanker_report_week_47_tanker",
+    "baltic_gas": "baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas",
+    "baltic_container": "baltic_container_2026-11-20_2026_11_20_w47_container_report_week_47_container",
+    "baltic_ningbo": "baltic_ningbo_2026-11-20_2026_11_20_ningbo_containerised_freight_index_20112_ningbo"
+  },
+  "2026-W48": {
+    "breakwave_drybulk": "breakwave_drybulk_2026-11-24",
+    "breakwave_tankers": null,
+    "baltic_dry": "baltic_dry_2026-11-27_2026_11_27_w48_bulk_report_week_48_dry",
+    "baltic_tanker": "baltic_tanker_2026-11-27_2026_11_27_w48_tanker_report_week_48_tanker",
+    "baltic_gas": "baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas",
+    "baltic_container": "baltic_container_2026-11-27_2026_11_27_w48_container_report_week_48_container",
+    "baltic_ningbo": "baltic_ningbo_2026-11-27_2026_11_27_ningbo_containerised_freight_index_27112_ningbo"
   }
 }

@@ -58,7 +58,7 @@ jobs:
           python scripts/verify/build_corpus_inventory.py --merge-existing || echo "::warning::build_corpus_inventory failed; the sync itself is committed, the extract/audit refresh waits for the next run"
           python scripts/sync_extraction_register.py || echo "::warning::sync_extraction_register failed; the sync itself is committed, the extract/audit refresh waits for the next run"
           # rejoin sentences the conversion split into paragraphs (only the MDs this run wrote)
-          python scripts/md_cleanup/join_wrapped_paragraphs.py --changed --apply || true
+          python scripts/md_cleanup/join_wrapped_paragraphs.py --changed --apply || echo "::warning::join_wrapped_paragraphs failed; the sync itself is committed, the paragraph clean-up waits for the next run"
           python scripts/audit/generate_cadence_audit.py || echo "::warning::generate_cadence_audit failed; the sync itself is committed, the extract/audit refresh waits for the next run"
 
       - name: Commit and push
@@ -70,7 +70,10 @@ jobs:
                        data/extracted/EXTRACTION_REGISTER.json docs/EXTRACTION_REGISTER.md \
                        corpus/_inventory_untracked.json corpus/CORPUS_REGISTRY_AND_CADENCE_AUDIT.md \
                        docs/CORPUS_CADENCE_AND_AUDIT.md corpus/CORPUS_PUBLICATION_CADENCE_AND_AUDIT.xlsx; do
-            if [ -e "$tpath" ]; then git add "$tpath"; fi
+            # data/extracted/charts matches the data/extracted/* ignore rule (its
+            # 1,795 files are tracked anyway), so a plain add exits 1 and failed
+            # every sync since 2026-11-19; -u refreshes the tracked files.
+            if [ -e "$tpath" ]; then git add "$tpath" 2>/dev/null || git add -u "$tpath"; fi
           done
           git add data/derived/fearnleys_broker_comments.csv \
                   data/derived/fearnleys_comments_tanker.json data/derived/fearnleys_comments_dry.json \

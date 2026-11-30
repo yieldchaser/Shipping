@@ -2,10 +2,10 @@
 categories:
 - gas
 - shipbuilding
-document_count: 130
+document_count: 133
 evidence_count: 250
-generated_at: '2026-11-16T23:53:37Z'
-latest_evidence_date: '2026-11-13'
+generated_at: '2026-11-27T18:58:03Z'
+latest_evidence_date: '2026-11-27'
 page_type: topic_wiki
 related_topics:
 - tanker_market
@@ -17,41 +17,41 @@ topic_id: lng_and_lpg_shipping
 ---
 
 ## Summary
-Gas carrier market structure, LNG and LPG trade patterns, route disruptions, and vessel availability across the gas shipping complex. The current wiki page is grounded in 250 cited sections from 130 documents across baltic, hellenic. Recent evidence runs through 2026-11-13, with the strongest recurring markers being lng, lpg, gas, atlantic, spot. Primary coverage comes from categories such as gas, shipbuilding.
+Gas carrier market structure, LNG and LPG trade patterns, route disruptions, and vessel availability across the gas shipping complex. The current wiki page is grounded in 250 cited sections from 133 documents across baltic, hellenic. Recent evidence runs through 2026-11-27, with the strongest recurring markers being lng, lpg, gas, atlantic, spot. Primary coverage comes from categories such as gas, shipbuilding.
 
 ## Why It Matters
 Gas carrier market structure, LNG and LPG trade patterns, route disruptions, and vessel availability across the gas shipping complex.
 
 ## Recent Evidence
+- 2026-11-27 | baltic gas | LNG: The LNG market softened further this week, with rates easing across all regions as hopes of a winter uplift continued to fade. The Atlantic remained particularly weak, with the arbitrage into Asia firmly closed and limited tonne-mile demand adding further pressure to freight. [doc_id: baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas | section_id: baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas__s01_lng | pages n/a]
+- 2026-11-27 | baltic gas | LPG: The LPG market remained relatively quiet this week, with limited fixtures being done. Despite the slower activity, limited vessel availability continued to support freight rates, with activity expected to pick up following the Thanksgiving holidays. [doc_id: baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas | section_id: baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas__s02_lpg | pages n/a]
+- 2026-11-27 | hellenic shipbuilding | Main: This week, attacks around Hormuz have reached their highest levels since the war began, with 17 tankers struck so far this month.Diplomacy offers little near-term relief: Iran insists the strait stays closed until its demands are met, while Washington has widened sanctions on Iranian networks. Saudi infrastructure was also targeted again, with the Jazan and Ras Tanura refineries hit this week. [doc_id: hellenic_shipbuilding_2026-11-27_2026_11_27_clarksons_hellas_snp_weekly_20 | section_id: hellenic_shipbuilding_2026-11-27_2026_11_27_clarksons_hellas_snp_weekly_20__s01_main | pages n/a]
+- 2026-11-24 | hellenic shipbuilding | Linked asset: 2026-11-24_breakwave-dry-bulk-shipping-report-11-24-2026_breakwavedrynovember242026report_32c3f8a82a6d.pdf: Source asset: reports/hellenic/shipbuilding/pdfs/2026-11-24_breakwave-dry-bulk-shipping-report-11-24-2026_breakwavedrynovember242026report_32c3f8a82a6d.pdf ||Dry Bulk Shipping||||||| |---|---|---|---|---|---|---|---| ||Bi-Weekly Industry Report||||||November 24, 2026| |•|Capesize Spot Rates Approaching $40,000 Once Again - to a close, Capesize spot rates remain|upper end of their recent range at roughly $40,000 per day despite subdued macroeconomic data and compressed steel margins that are gradually eroding iron|historically elevated|As November draws, hovering near the||Momentum: Sentiment:|Short-term Indicators Neutral Neutral| |ore demand. While|December has seasonal rate corrections|the recent compression in volatility alongside highly profitable charter levels underscores the underlying tightness in the dry bulk market. [doc_id: hellenic_shipbuilding_2026-11-24_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026 | section_id: hellenic_shipbuilding_2026-11-24_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026__s02_linked_asset_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026_breakwavedrynovember242026report_32c3f8a82a6d_pdf | pages n/a]
+- 2026-11-24 | hellenic shipbuilding | Main: Capesize Spot Rates Approaching $40,000 Once Again - As November draws to a close, Capesize spot rates remain historically elevated, Source: Breakwave Advisors [doc_id: hellenic_shipbuilding_2026-11-24_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026 | section_id: hellenic_shipbuilding_2026-11-24_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026__s01_main | pages n/a]
+- 2026-11-20 | baltic gas | LNG: The LNG market remained under pressure this week, with an abundance of prompt vessel availability in the Atlantic continuing to weigh on freight rates. Increased fixing activity and firmer requirements offered little support to rates, as ample tonnage allowed charterers to maintain aggressive bids. [doc_id: baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas | section_id: baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas__s01_lng | pages n/a]
+- 2026-11-20 | baltic gas | LPG: The LPG market firmed this week, with a notable pick-up in activity in the US Gulf. Close to around 10 cargoes were fixed or worked for the upcoming month, steadily absorbing available tonnage and tightening the position list. [doc_id: baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas | section_id: baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas__s02_lpg | pages n/a]
 - 2026-11-13 | baltic gas | LNG: The LNG spot market saw a mixed week, with the East remaining active and rates holding at a premium to the Atlantic. In the Atlantic, activity picked up across the US Gulf and West Africa, but extensive vessel availability and subdued cargo liquidity continue to limit upside. [doc_id: baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas | section_id: baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas__s01_lng | pages n/a]
-- 2026-11-13 | baltic gas | LPG: The LPG market came under pressure this week, with narrowing arbitrage economics and a lengthening tonnage list weighing on sentiment across the board. Reduced cargo economics and softer fixing interest contributed to a general downward correction in freight rates. [doc_id: baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas | section_id: baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas__s02_lpg | pages n/a]
-- 2026-11-11 | hellenic shipbuilding | Main: Capesize Spot Rates Back Above 30,000 as Seasonality Kicks In - Although November has traditionally served as a strong period for dry Source: Breakwave Advisors [doc_id: hellenic_shipbuilding_2026-11-11_2026_11_11_breakwave_dry_bulk_shipping_report_11_11_2026 | section_id: hellenic_shipbuilding_2026-11-11_2026_11_11_breakwave_dry_bulk_shipping_report_11_11_2026__s01_main | pages n/a]
-- 2026-11-06 | baltic gas | LNG: The LNG market strengthened this week, with relatively high fixing activity east of Suez helping to tighten vessel availability. The Atlantic also saw a gradual improvement in spot rates, although cargo demand remains relatively subdued and the tonnage list continues to limit further upside. [doc_id: baltic_gas_2026-11-06_2026_11_06_w45_gas_report_week_45_gas | section_id: baltic_gas_2026-11-06_2026_11_06_w45_gas_report_week_45_gas__s01_lng | pages n/a]
-- 2026-11-06 | baltic gas | LPG: The LPG market firmed this week, with a healthy level of fixture activity in the West supporting rates. With further cargoes still being worked and vessel availability broadly balanced against demand, sentiment remains positive. [doc_id: baltic_gas_2026-11-06_2026_11_06_w45_gas_report_week_45_gas | section_id: baltic_gas_2026-11-06_2026_11_06_w45_gas_report_week_45_gas__s02_lpg | pages n/a]
-- 2026-10-30 | baltic gas | LNG: The LNG market strengthened this week, with increased fixing activity helping to reduce some of the available tonnage in both basins. The Atlantic market firmed following a number of fixtures and a slight drawdown in the position list, although further cargo requirements will be needed to maintain the momentum. [doc_id: baltic_gas_2026-10-30_2026_10_30_w44_gas_report_week_44_gas | section_id: baltic_gas_2026-10-30_2026_10_30_w44_gas_report_week_44_gas__s01_lng | pages n/a]
-- 2026-10-30 | baltic gas | LPG: The LPG market remained relatively subdued this week. The East-West arbitrage remains open and continues to support cargo economics, while vessel availability remains broadly balanced against demand. [doc_id: baltic_gas_2026-10-30_2026_10_30_w44_gas_report_week_44_gas | section_id: baltic_gas_2026-10-30_2026_10_30_w44_gas_report_week_44_gas__s02_lpg | pages n/a]
-- 2026-10-27 | hellenic shipbuilding | Main: Capesize Spot Index Stabilizes but Risk Remain Abound - The recent correction in Capesize spot rates appears to have established Source: Breakwave Advisors [doc_id: hellenic_shipbuilding_2026-10-27_2026_10_27_breakwave_dry_bulk_shipping_report_10_27_2026 | section_id: hellenic_shipbuilding_2026-10-27_2026_10_27_breakwave_dry_bulk_shipping_report_10_27_2026__s01_main | pages n/a]
 
 ## Historical Patterns
-- Coverage span: 2026-01-16 to 2026-11-13 across 1 calendar years.
+- Coverage span: 2026-01-30 to 2026-11-27 across 1 calendar years.
 - Most-covered years: 2026: 250
 - Recurring evidence markers: lng, lpg, gas, atlantic, spot, europe
 
 ## Cross-Source View
-- Source coverage: baltic: 211, hellenic: 39
-- Category coverage: gas: 211, shipbuilding: 39
-- Tone distribution: neutral: 109, constructive: 93, cautiously_bearish: 48
+- Source coverage: baltic: 200, hellenic: 50
+- Category coverage: gas: 200, shipbuilding: 50
+- Tone distribution: neutral: 107, constructive: 101, cautiously_bearish: 42
 - Related topics: tanker_market
 
 ## Key Documents
+- 2026-11-27 | Gas report - Week 48 [doc_id: baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas | section_id: baltic_gas_2026-11-27_2026_11_27_w48_gas_report_week_48_gas__s01_lng | pages n/a]
+- 2026-11-27 | CLARKSONS HELLAS - SnP WEEKLY [doc_id: hellenic_shipbuilding_2026-11-27_2026_11_27_clarksons_hellas_snp_weekly_20 | section_id: hellenic_shipbuilding_2026-11-27_2026_11_27_clarksons_hellas_snp_weekly_20__s01_main | pages n/a]
+- 2026-11-24 | Breakwave Dry Bulk Shipping Report 11.24.2026 [doc_id: hellenic_shipbuilding_2026-11-24_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026 | section_id: hellenic_shipbuilding_2026-11-24_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026__s02_linked_asset_2026_11_24_breakwave_dry_bulk_shipping_report_11_24_2026_breakwavedrynovember242026report_32c3f8a82a6d_pdf | pages n/a]
+- 2026-11-20 | Gas report - Week 47 [doc_id: baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas | section_id: baltic_gas_2026-11-20_2026_11_20_w47_gas_report_week_47_gas__s01_lng | pages n/a]
 - 2026-11-13 | Gas report - Week 46 [doc_id: baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas | section_id: baltic_gas_2026-11-13_2026_11_13_w46_gas_report_week_46_gas__s01_lng | pages n/a]
+- 2026-11-13 | CLARKSONS HELLAS - SnP WEEKLY [doc_id: hellenic_shipbuilding_2026-11-13_2026_11_13_clarksons_hellas_snp_weekly_18 | section_id: hellenic_shipbuilding_2026-11-13_2026_11_13_clarksons_hellas_snp_weekly_18__s01_main | pages n/a]
 - 2026-11-11 | Breakwave Dry Bulk Shipping Report 11.11.2026 [doc_id: hellenic_shipbuilding_2026-11-11_2026_11_11_breakwave_dry_bulk_shipping_report_11_11_2026 | section_id: hellenic_shipbuilding_2026-11-11_2026_11_11_breakwave_dry_bulk_shipping_report_11_11_2026__s01_main | pages n/a]
 - 2026-11-06 | Gas report - Week 45 [doc_id: baltic_gas_2026-11-06_2026_11_06_w45_gas_report_week_45_gas | section_id: baltic_gas_2026-11-06_2026_11_06_w45_gas_report_week_45_gas__s01_lng | pages n/a]
-- 2026-10-30 | Gas report - Week 44 [doc_id: baltic_gas_2026-10-30_2026_10_30_w44_gas_report_week_44_gas | section_id: baltic_gas_2026-10-30_2026_10_30_w44_gas_report_week_44_gas__s01_lng | pages n/a]
-- 2026-10-27 | Breakwave Dry Bulk Shipping Report 10.27.2026 [doc_id: hellenic_shipbuilding_2026-10-27_2026_10_27_breakwave_dry_bulk_shipping_report_10_27_2026 | section_id: hellenic_shipbuilding_2026-10-27_2026_10_27_breakwave_dry_bulk_shipping_report_10_27_2026__s01_main | pages n/a]
-- 2026-10-23 | Gas report - Week 43 [doc_id: baltic_gas_2026-10-23_2026_10_23_w43_gas_report_week_43_gas | section_id: baltic_gas_2026-10-23_2026_10_23_w43_gas_report_week_43_gas__s01_lng | pages n/a]
-- 2026-10-16 | Gas report - Week 42 [doc_id: baltic_gas_2026-10-16_2026_10_16_w42_gas_report_week_42_gas | section_id: baltic_gas_2026-10-16_2026_10_16_w42_gas_report_week_42_gas__s01_lng | pages n/a]
-- 2026-10-09 | Gas report - Week 41 [doc_id: baltic_gas_2026-10-09_2026_10_09_w41_gas_report_week_41_gas | section_id: baltic_gas_2026-10-09_2026_10_09_w41_gas_report_week_41_gas__s01_lng | pages n/a]
 
 ## Related Topics
 - tanker_market

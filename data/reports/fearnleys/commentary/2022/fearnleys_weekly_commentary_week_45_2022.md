@@ -6,7 +6,7 @@ week: 45
 date_range: "2022-11-07 to 2022-11-11"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-11-16 14:00:00"
+generated_at: "2026-11-29 23:15:07"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 45, 2022
