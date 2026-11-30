@@ -232,14 +232,45 @@ def _rule_r2(name: str, src: str) -> list[str]:
     return out
 
 
-def _delegates(node: ast.AST, allowed: set[str]) -> bool:
+def _delegates(node: ast.AST, allowed: set[str], tree: ast.AST | None = None) -> bool:
     """True when the body reaches `money.as_float`, directly or through a sibling accessor.
 
     `p7_report.pipeline_cap` calls `_cap_num`, which calls `money.as_float`; a one-hop chain still
     ends at the single-sourced guard, so following it is not a hole in the rule. `tolerance_or_exact`
     reaches the guard only on its non-`None` arm - that arm is the one that must not be a local
     re-implementation, and the `None` arm is the declared-exact-match convention.
+
+    When `tree` is given, a call to a *sibling function defined in the same module* is followed
+    (bounded, cycle-safe) so that extracting a guard into a helper - as Defect 43 did with
+    `_read_confidence` - still counts as reaching the shared guard. This cannot launder a local
+    re-implementation: the followed callee is itself inspected for the guard, and the exact-call
+    cycle is bounded so a mutual-recursion pair cannot pass by never terminating.
     """
+    named = {s.func.id for s in ast.walk(node)
+             if isinstance(s, ast.Call) and isinstance(s.func, ast.Name)}
+    follows = named if tree is not None else set()
+    if _reaches(node, allowed):
+        return True
+    seen: set[str] = set()
+    while follows:
+        fn = follows.pop()
+        if fn in seen:
+            continue
+        seen.add(fn)
+        callee = next((n for n in ast.walk(tree)
+                       if isinstance(n, ast.FunctionDef) and n.name == fn), None)
+        if callee is None:
+            continue
+        if _reaches(callee, allowed):
+            return True
+        for s in ast.walk(callee):
+            if isinstance(s, ast.Call) and isinstance(s.func, ast.Name):
+                follows.add(s.func.id)
+    return False
+
+
+def _reaches(node: ast.AST, allowed: set[str]) -> bool:
+    """True when this exact body calls one of `allowed` (no module-level following)."""
     for sub in ast.walk(node):
         if not isinstance(sub, ast.Call):
             continue
@@ -267,7 +298,7 @@ def _rule_r3(name: str, src: str) -> list[str]:
         if node is None:
             out.append(f"{name}: accessor `{fn}` is gone - the module no longer reads its config "
                        f"value through a guarded accessor")
-        elif fn != "as_float" and not _delegates(node, set(wanted) | {"as_float"}):
+        elif fn != "as_float" and not _delegates(node, set(wanted) | {"as_float"}, tree):
             out.append(f"{name}:{node.lineno}: accessor `{fn}` never reaches money.as_float - a "
                        f"per-module numeric guard can re-admit the bool/NaN defect")
     return out
@@ -295,7 +326,7 @@ def _rule_r4(name: str, src: str) -> list[str]:
         if node is None:
             out.append(f"{name}: grade reader `{fn}` is gone - either renamed or the score is no "
                        f"longer read through money.unit_score")
-        elif not _delegates(node, {"unit_score", "as_float"}):
+        elif not _delegates(node, {"unit_score", "as_float"}, tree):
             out.append(f"{name}:{node.lineno}: grade reader `{fn}` never reaches money.unit_score - "
                        f"a per-module score guard can re-admit the off-scale/non-finite defect")
     for node in ast.walk(tree):
@@ -385,6 +416,32 @@ def test_the_scanner_catches_r4_when_reintroduced():
              "    return float(v) if math.isfinite(float(v)) else None\n")
     got2 = scan([("p6_summary.py", local)])
     assert any("never reaches money.unit_score" in m for m in got2["R4"]), got2["R4"]
+    # Defect 43: extracting the guard into a sibling helper must not read as a bypass, but the same
+    # shape must still fail when the helper itself does not reach the shared guard. The first case is
+    # the real p7_analyst shape (`parse_analyst` -> `_read_confidence` -> `M.unit_score`).
+    hopped = ("def parse_analyst(t):\n"
+              "    out = {}\n"
+              "    out['confidence'] = _read_confidence(t)\n"
+              "    return out\n"
+              "def _read_confidence(v):\n"
+              "    return M.unit_score(float(v))\n")
+    assert scan([("p7_analyst.py", hopped)])["R4"] == []
+    laundered = ("def parse_analyst(t):\n"
+                 "    return {'confidence': _read_confidence(t)}\n"
+                 "def _read_confidence(v):\n"
+                 "    import math\n"
+                 "    return float(v) if math.isfinite(float(v)) else None\n")
+    got3 = scan([("p7_analyst.py", laundered)])
+    assert any("never reaches money.unit_score" in m for m in got3["R4"]), got3["R4"]
+    # A mutual-recursion pair must terminate and be reported, never followed forever.
+    cycle = ("def parse_analyst(t):\n"
+             "    return _a(t)\n"
+             "def _a(v):\n"
+             "    return _b(v)\n"
+             "def _b(v):\n"
+             "    return _a(v)\n")
+    got4 = scan([("p7_analyst.py", cycle)])
+    assert any("never reaches money.unit_score" in m for m in got4["R4"]), got4["R4"]
 
 
 def test_the_scanner_catches_each_rule_when_reintroduced():

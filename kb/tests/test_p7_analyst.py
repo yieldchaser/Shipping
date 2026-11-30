@@ -226,6 +226,48 @@ def test_parse_analyst_rejects_an_off_scale_confidence():
     assert P.parse_analyst(GOOD.replace("CONFIDENCE: 0.6", "CONFIDENCE: 0.0"))["confidence"] == 0.0
 
 
+def test_parse_analyst_recovers_an_inline_confidence():
+    """Defect 43 (measured, 2026-11-17): the prompt told the writer to put `CONFIDENCE: <0-1>` inside
+    a JUDGMENT sentence while the format block showed it on its own line, and the parser only accepted
+    a label at the start of a line. A fully compliant answer therefore parsed `confidence None` ->
+    `malformed` -> escalation on 28/30 rubric questions. The inline read is now recovered, and it is
+    still a *read*: an absent or off-scale value stays `None` and the record stays `malformed`.
+    """
+    inline = GOOD.replace("CONFIDENCE: 0.6\n", "").replace(
+        "vulnerable.", "vulnerable. CONFIDENCE: 0.6")
+    parsed = P.parse_analyst(inline)
+    assert parsed["confidence"] == 0.6, inline
+    assert "CONFIDENCE" not in parsed["judgment"]
+    assert parsed["status"] == "ok"
+    # An off-scale inline read is still a failed read, never coerced.
+    bad = inline.replace("CONFIDENCE: 0.6", "CONFIDENCE: nan")
+    assert P.parse_analyst(bad)["confidence"] is None
+    assert P.parse_analyst(bad)["status"] == "malformed"
+
+
+def test_parse_analyst_recovers_an_inline_counter_argument():
+    inline = GOOD.replace("\nCOUNTER_ARGUMENT: Demand could surprise on the upside.", "").replace(
+        "vulnerable.", "vulnerable. COUNTER_ARGUMENT: Demand could surprise on the upside.")
+    parsed = P.parse_analyst(inline)
+    assert parsed["counter_argument"] == "Demand could surprise on the upside."
+    assert parsed["status"] == "ok"
+
+
+def test_a_truncated_writer_answer_is_reported_as_truncated_not_as_a_refusal():
+    """Defect 43: the glm-5.3 escalation hit exactly its output cap on 12 recorded calls and lost
+    `COUNTER_ARGUMENT` off the end. Truncated, refused and badly-answered are three different
+    conditions; the record must not conflate the first with the other two. Unreadable usage is
+    `False` (UNMEASURED), never a claim of truncation.
+    """
+    assert P.output_truncated({"completion_tokens": 1600}, 1600) is True
+    assert P.output_truncated({"completion_tokens": 900}, 900) is True
+    assert P.output_truncated({"completion_tokens": 1599}, 1600) is False
+    assert P.output_truncated({"completion_tokens": 105}, 900) is False
+    assert P.output_truncated({}, 900) is False
+    assert P.output_truncated({"completion_tokens": None}, 900) is False
+    assert P.output_truncated({"completion_tokens": "abc"}, 900) is False
+
+
 def test_check_analyst_drops_uncited_and_bad_numbers():
     parsed = P.parse_analyst(GOOD)
     parsed["sentences"].append({"part": "facts", "sentence": "Rates hit 99999 usd/day [cite:obs:160]."})

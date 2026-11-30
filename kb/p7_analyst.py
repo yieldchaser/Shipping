@@ -62,6 +62,17 @@ SEGMENT_ALIASES = {
     "bunkers": ["bunker", "vlsfo", "hfo"],
 }
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+# Defect 43 (measured, 2026-11-17): the writer prompt asked for `CONFIDENCE: <0-1>` inside the
+# judgment text and the escalation route really does emit it that way, while `parse_analyst` only
+# accepted a label beginning a line -- so a compliant answer parsed `confidence None` -> `malformed`
+# and escalated needlessly. The prompt now demands the label begin a line AND the parser tolerates
+# the inline form the prompt used to request. `COMPOSER_MAX_TOKENS` is the cap the writer is given;
+# glm-5.3 hit it exactly (12 recorded calls), truncating `COUNTER_ARGUMENT` off the end of the
+# answer, so the cap is now large enough for the requested five sections and the usage is inspected
+# for the cut-off (`output_truncated`) instead of the truncation being read as a malformed answer.
+CONFIDENCE_INLINE = re.compile(r"\bCONFIDENCE\s*:\s*([0-9]*\.?[0-9]+)", re.I)
+COUNTER_INLINE = re.compile(r"\bCOUNTER[_\s]?ARGUMENT\s*:\s*(.+)$", re.I | re.S)
+COMPOSER_MAX_TOKENS = 1600
 
 
 def split_sentences(text: str) -> list[str]:
@@ -97,8 +108,12 @@ the supplied computed facts, indicators and book quotes. Rules:
   evidence. Never print a number that is not in the evidence.
 - (b) INDICATORS: 1-3 sentences naming the computed indicators, with the printed values; each ends
   with the matching [cite:...] handle.
-- (c) JUDGMENT: 2-4 sentences. State the view, the reasoning, then CONFIDENCE: <0-1>.
-  Then COUNTER_ARGUMENT: the strongest argument against the view. Label the view "judgment".
+- (c) JUDGMENT: 2-4 sentences. State the view and the reasoning. Label the view "judgment".
+- (d) CONFIDENCE: <0-1>.
+- (e) COUNTER_ARGUMENT: the strongest argument against the view.
+- The five section labels FACTS, INDICATORS, JUDGMENT, CONFIDENCE and COUNTER_ARGUMENT must each
+  begin a line, in that order, and CONFIDENCE and COUNTER_ARGUMENT must each be on their own line.
+  Do NOT write CONFIDENCE inside a JUDGMENT sentence.
 - If the evidence is too thin to judge, answer exactly NOT_ENOUGH_DATA.
 Format exactly:
 FACTS: ...
@@ -394,7 +409,8 @@ def _evidence_lines(inds: dict, rules: list[dict], ledger: dict) -> list[str]:
 
 
 def compose_analyst(question: str, segment: str, as_of: date | None, inds: dict,
-                    rules: list[dict], ledger: dict, model: str, chat=None
+                    rules: list[dict], ledger: dict, model: str, chat=None,
+                    max_tokens: int = COMPOSER_MAX_TOKENS
                     ) -> tuple[str, dict, float | None]:
     chat = chat or A._chat
     val = valuation_label(inds)
@@ -402,7 +418,7 @@ def compose_analyst(question: str, segment: str, as_of: date | None, inds: dict,
             f"Valuation read: {val or 'unknown'}\n\nEvidence:\n" + "\n".join(_evidence_lines(inds, rules, ledger))
             + "\n\n" + ANALYST_PROMPT)
     text, usage, cost = chat(model, [{"role": "system", "content": ANALYST_PROMPT},
-                                     {"role": "user", "content": user}], 900)
+                                     {"role": "user", "content": user}], max_tokens)
     return text, usage or {}, (None if cost is None else float(cost))
 
 
@@ -427,14 +443,30 @@ def parse_analyst(text: str) -> dict:
                 # Defect 22: `max(0.0, min(1.0, ...))` coerced an off-scale CONFIDENCE into a usable
                 # one and, because `min(1.0, nan)` is 1.0, silently scored a non-finite read as
                 # maximum confidence. Out-of-scale means the read failed -> ungraded (`None`).
-                try:
-                    out["confidence"] = M.unit_score(float(val.split()[0]))
-                except (ValueError, IndexError):
-                    out["confidence"] = None
+                out["confidence"] = _read_confidence(val)
             else:
                 out[cur] = (out[cur] + " " + val).strip()
         elif cur and cur not in ("confidence",):
             out[cur] = (out[cur] + " " + line).strip()
+    # Defect 43 (measured, 2026-11-17): the prompt's rule (c) told the writer to put
+    # `CONFIDENCE: <0-1>` INSIDE a JUDGMENT sentence while the format block showed it on its own
+    # line, and this parser only recognises a label that begins a line. A fully compliant answer
+    # whose confidence trailed the judgment text therefore parsed `confidence None` -> `malformed`
+    # -> escalation on EVERY question (28/30 in the failed rubric run), and the tolerated inline read
+    # below recovers the value the writer actually produced without weakening the field: a value that
+    # is absent or off-scale is still `None`. The prompt was fixed in the same change so the strict
+    # and tolerant paths agree.
+    if out["confidence"] is None:
+        m = CONFIDENCE_INLINE.search(out["judgment"] or "")
+        if m:
+            out["confidence"] = _read_confidence(m.group(1))
+            if out["confidence"] is not None:
+                out["judgment"] = CONFIDENCE_INLINE.sub("", out["judgment"]).strip()
+    if not out["counter_argument"]:
+        m = COUNTER_INLINE.search(out["judgment"] or "")
+        if m:
+            out["counter_argument"] = m.group(1).strip()
+            out["judgment"] = out["judgment"][:m.start()].strip()
     ok = bool(out["facts"] and out["indicators"] and out["judgment"] and out["counter_argument"]
               and out["confidence"] is not None)
     out["status"] = "ok" if ok else "malformed"
@@ -442,6 +474,30 @@ def parse_analyst(text: str) -> dict:
         for s in split_sentences(out[part]):
             out["sentences"].append({"part": part, "sentence": s})
     return out
+
+
+def _read_confidence(val: str) -> float | None:
+    """First token of a CONFIDENCE payload as a unit score, or `None` when unreadable."""
+    try:
+        return M.unit_score(float(val.split()[0]))
+    except (ValueError, IndexError):
+        return None
+
+
+def output_truncated(usage: dict, max_tokens: int) -> bool:
+    """True when a writer call stopped exactly at its output cap -- the answer is cut off.
+
+    Defect 43 (measured, 2026-11-17): the glm-5.3 escalation hit exactly its 900-token cap on 12
+    recorded calls, so `COUNTER_ARGUMENT` (the last section) never arrived and the answer parsed
+    `malformed`. A truncated answer is a *cut-off* answer, not a refused or a bad one, and the
+    record has to say which: a reader who cannot tell them apart would report a transport/cap
+    artefact as an analyst quality failure. Derived from the measured usage only, never a guess:
+    an absent or unreadable completion count is `False` (UNMEASURED, not "truncated").
+    """
+    try:
+        return int(usage.get("completion_tokens")) >= int(max_tokens)
+    except (TypeError, ValueError):
+        return False
 
 
 def check_analyst(parsed: dict, have_numbers: list[float], resolve) -> tuple[dict, dict]:
@@ -608,12 +664,19 @@ def analyse(question: str, segment: str, as_of: date | None = None, model: str =
                                              attempt_model, chat=chat)
             cost = None if (cost is None or c is None) else cost + c
             parsed = parse_analyst(text)
+            # Defect 43: a writer call that stopped exactly at its output cap has had its last
+            # sections cut off, so `malformed` there means TRUNCATED, not "the writer refused" or
+            # "the writer answered badly". Recorded per attempt so the artefact distinguishes a cap
+            # artefact from an analyst quality failure instead of blaming the model for both.
+            parsed["truncated"] = output_truncated(_usage, COMPOSER_MAX_TOKENS)
             if parsed["status"] in ("ok", "not_enough_data"):
                 record["model"] = attempt_model
                 record["escalated"] = attempt_model != model
+                record["truncated"] = parsed["truncated"]
                 break
             record["model"] = attempt_model
             record["escalated"] = attempt_model != model
+            record["truncated"] = parsed["truncated"]
         resolve = A._resolver(con, {})
         parsed, drops = check_analyst(parsed, evidence_numbers(inds), resolve)
         parsed["dropped"] = drops
@@ -623,6 +686,7 @@ def analyse(question: str, segment: str, as_of: date | None = None, model: str =
                        "judgment": parsed.get("judgment", ""), "confidence": parsed.get("confidence"),
                        "counter_argument": parsed.get("counter_argument", ""),
                        "cites": [], "cost_usd": (None if cost is None else round(cost, 6)),
+                       "truncated": bool(parsed.get("truncated")),
                        "indicators": inds,
                        "rules": rules, "ledger": ledger, "dropped": drops})
         for s in parsed.get("sentences", []):
