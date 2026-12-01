@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 290,
-      "untracked_bytes": 547690554
+      "untracked_files": 288,
+      "untracked_bytes": 547682493
     },
     {
       "path": "corpus/07-signal",
@@ -42186,16 +42186,6 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week39_2026.pdf",
       "bytes": 1692736,
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
-    },
-    {
-      "path": "corpus/06-drewry/opinions/2026/2026-11-30_floating-lng-solutions-gain-traction-across-the-value-chain-from-liquefaction-to-storage-and-bunkering.md",
-      "bytes": 3512,
-      "sha256": "4c343ec7a5b18333f59a57bf38cbe8b6bc6c268a691015f85593e122a21ee942"
-    },
-    {
-      "path": "corpus/06-drewry/opinions/2026/2026-11-30_geopolitical-tensions-create-opportunity-for-algerias-lpg-sector.md",
-      "bytes": 4549,
-      "sha256": "0b45b02ef977f263b34cb377d2a1a38ed34ee71fd18ce4421b8f1a5034f3a7a6"
     },
     {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
