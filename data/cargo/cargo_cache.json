@@ -1,15 +1,15 @@
 {
   "metadata": {
-    "generated_at": "2026-11-30T19:16:44Z",
-    "as_of": "2026-11-30",
+    "generated_at": "2026-12-01T23:32:58Z",
+    "as_of": "2026-12-01",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
   },
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-11-30T19:16:44Z",
-      "as_of": "2026-11-30",
+      "generated_at": "2026-12-01T23:32:58Z",
+      "as_of": "2026-12-01",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
     },
