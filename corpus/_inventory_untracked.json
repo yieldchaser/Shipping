@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 288,
-      "untracked_bytes": 547682493
+      "untracked_files": 290,
+      "untracked_bytes": 547688559
     },
     {
       "path": "corpus/07-signal",
@@ -42186,6 +42186,16 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week39_2026.pdf",
       "bytes": 1692736,
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
+    },
+    {
+      "path": "corpus/06-drewry/opinions/2026/2026-12-01_drewry-maritime-equity-indices-01-december-2026.md",
+      "bytes": 2670,
+      "sha256": "12b025394fd7b52c040c2a62a7c82ffdbe89ee38e1abb1396faebb2bb373be9b"
+    },
+    {
+      "path": "corpus/06-drewry/opinions/2026/2026-12-01_nzf-is-almost-stalled-so-what-next.md",
+      "bytes": 3396,
+      "sha256": "96113d960c333afba80c0484726622a46cebcffb31bfc0cc3731c9f244946c7b"
     },
     {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
