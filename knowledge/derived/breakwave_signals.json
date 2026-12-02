@@ -2689,5 +2689,14 @@
     "momentum": "neutral",
     "fundamentals": "neutral",
     "doc_id": "breakwave_drybulk_2026-11-24"
+  },
+  {
+    "date": "2026-12-01",
+    "source": "breakwave",
+    "category": "tankers",
+    "sentiment": "neutral",
+    "momentum": "positive",
+    "fundamentals": "positive",
+    "doc_id": "breakwave_tankers_2026-12-01"
   }
 ]

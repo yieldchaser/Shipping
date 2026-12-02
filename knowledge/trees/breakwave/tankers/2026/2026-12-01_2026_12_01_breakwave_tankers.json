@@ -1,0 +1,90 @@
+{
+  "node_id": "breakwave_tankers_2026-12-01__root",
+  "doc_id": "breakwave_tankers_2026-12-01",
+  "parent_id": null,
+  "title": "Tanker Shipping - December 1, 2026",
+  "section_path": [
+    "Tanker Shipping - December 1, 2026"
+  ],
+  "section_path_text": "Tanker Shipping - December 1, 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "AG Spot VLCC Rates Steady as Futures Still in Steep Backwardation - The Short-term Indicators November correction in crude tanker freight has moderated, with prompt VLCC Momentum: Positive availability tightening in the East amid renewed security concerns. Following the Sentiment: Neutral accumulation of eastbound ballasters in recent weeks, late-November cargo requirements in the Arabian Gulf and Red Sea have absorbed some of the available Fundamentals: Positive tonnage, strengthening owners' negotiating position. Arabian Gulf-China earnings closed the week at near $1.1 million/day, more than three times the equivalent Breakwave Tanker 14547 earnings from the Gulf of Oman and approximately four times those from the US Futures Index: Gulf.",
+  "keywords": [
+    "vlcc",
+    "suezmax",
+    "china",
+    "brazil",
+    "atlantic",
+    "meg",
+    "west_africa",
+    "europe",
+    "us_gulf",
+    "crude_oil",
+    "gas",
+    "yoy"
+  ],
+  "page_start": 1,
+  "page_end": 2,
+  "token_count": 1022,
+  "source_path": "reports/tankers/2026/2026-12-01_Breakwave_Tankers.pdf",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "breakwave_tankers_2026-12-01__s01_overview",
+      "doc_id": "breakwave_tankers_2026-12-01",
+      "parent_id": "breakwave_tankers_2026-12-01__root",
+      "title": "Overview",
+      "section_path": [
+        "Overview"
+      ],
+      "section_path_text": "Overview",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "- AG Spot VLCC Rates Steady as Futures Still in Steep Backwardation - The Short-term Indicators November correction in crude tanker freight has moderated, with prompt VLCC Momentum: Positive availability tightening in the East amid renewed security concerns. Following the Sentiment: Neutral accumulation of eastbound ballasters in recent weeks, late-November cargo requirements in the Arabian Gulf and Red Sea have absorbed some of the available Fundamentals: Positive tonnage, strengthening owners' negotiating position.",
+      "keywords": [
+        "vlcc",
+        "suezmax",
+        "china",
+        "brazil",
+        "atlantic",
+        "meg",
+        "us_gulf",
+        "crude_oil"
+      ],
+      "page_start": 1,
+      "page_end": 1,
+      "token_count": 741,
+      "section_type": "overview",
+      "children": []
+    },
+    {
+      "node_id": "breakwave_tankers_2026-12-01__s02_fundamentals",
+      "doc_id": "breakwave_tankers_2026-12-01",
+      "parent_id": "breakwave_tankers_2026-12-01__root",
+      "title": "Fundamentals",
+      "section_path": [
+        "Fundamentals"
+      ],
+      "section_path_text": "Fundamentals",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "- World Oil Demand (YTD: 106,082 kbpd, YOY: 0.6%)\n- Oil Supply, OPEC (YTD: 22,800 kbpd, YOY: -21.6%)\n- Oil Supply, non-OPEC (YTD: 79,604 kbpd, YOY: 8.6%)\n- OECD Total Crude Oil Stocks (YTD: 1064.3 MMbls, YOY: 2.7%)\n- US Crude Oil Exports (YTD: 40.0 MMbls, YOY: 13.4%)\n- China Oil Imports (YTD: 400.4 MMbls, YOY: -15.2%)\n- Global Crude Oil On Water (YTD: 1262.4 MMbls, YOY: -8.5%)\n- Tanker Fleet (YTD: 740.9 mdwt, YOY: 4.7%)\n- VLCC Middle East-Asia, USD/ton (YTD: 113.98, YOY: 648.0%)\n- Suezmax West Africa-Europe, USD/ton (YTD: 54.14, YOY: 194.1%)",
+      "keywords": [
+        "vlcc",
+        "suezmax",
+        "china",
+        "west_africa",
+        "europe",
+        "crude_oil",
+        "yoy",
+        "ytd"
+      ],
+      "page_start": 2,
+      "page_end": 2,
+      "token_count": 280,
+      "section_type": "fundamentals",
+      "children": []
+    }
+  ]
+}
