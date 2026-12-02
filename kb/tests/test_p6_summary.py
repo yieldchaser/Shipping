@@ -672,6 +672,61 @@ def test_p6_gate_fails_closed_when_a_frozen_arm_is_unreadable():
             setattr(P, arm, keep)
 
 
+def test_p6_gate_fails_closed_on_a_poisoned_frozen_value(tmp_path):
+    """Defect 40/48 family: a doctored yaml must not widen the arm -- the read has to be guarded.
+
+    `kb/gates.py` routes every operand through `money.as_float`/`count_threshold`, which reject a
+    bool, a string, `NaN`, `inf` and a non-integral count. This pins that end to end through the P6
+    verdict: `summary_number_check_rate: inf` would otherwise clear a 1.0 rate (any finite number is
+    below `inf`), and `summary_faithfulness_judge: true` would otherwise compare against `1`. Both
+    must be UNMEASURED => fail closed.
+    """
+    import subprocess
+
+    def verdict(gates_text: str) -> bool:
+        doc = tmp_path / "gates.yaml"
+        doc.write_text(gates_text, encoding="utf-8")
+        probe = tmp_path / "poison.py"
+        probe.write_text(
+            "import sys, pathlib\n"
+            f"sys.path.insert(0, r'{ROOT / 'kb'}')\n"
+            "import gates as G\n"
+            f"G.GATES = pathlib.Path(r'{doc}')\n"
+            "import p6_summary as P\n"
+            "index = {'n:a': {'grain': 'month', 'segment': 'capesize', 'period': '2026-03',\n"
+            "                 'input_hash': 'x', 'summary': 's',\n"
+            "                 'sentences': [{'sentence': 's', 'cites': ['obs:1']}]}}\n"
+            "build = {'counts': {'leaves': 1, 'parents_q': 0, 'parents_y': 0, 'cached': 0,\n"
+            "                    'empty': 0, 'sentences': 1, 'dropped': 0,\n"
+            "                    'sentences_kept_no_number': 0},\n"
+            "         'wall_seconds': 1.0,\n"
+            "         'published': {'sentences': 1, 'number_failures': 0, 'unknown_cites': 0,\n"
+            "                       'pass_rate': 1.0}}\n"
+            "judge = {'sampled': 60, 'ungraded': 0, 'mean_score': 1.0, 'faithful_rate': 1.0}\n"
+            "print('RESULT', P.build_report(index, build, judge)['gate_passed'])\n",
+            encoding="utf-8")
+        out = subprocess.run([sys.executable, "-X", "utf8", str(probe)],
+                             capture_output=True, text=True, cwd=str(ROOT))
+        assert out.returncode == 0, out.stderr[-800:]
+        line = [ln for ln in out.stdout.splitlines() if ln.startswith("RESULT")][-1]
+        return line.split()[-1] == "True"
+
+    assert verdict("P6:\n  summary_number_check_rate: 1.0\n"
+                   "  summary_faithfulness_judge: 0.95\n  summary_nodes_judged: 60\n") is True
+    for label, text in (
+        ("inf rate", "P6:\n  summary_number_check_rate: .inf\n"
+                     "  summary_faithfulness_judge: 0.95\n  summary_nodes_judged: 60\n"),
+        ("bool judge arm", "P6:\n  summary_number_check_rate: 1.0\n"
+                           "  summary_faithfulness_judge: true\n  summary_nodes_judged: 60\n"),
+        ("string rate", "P6:\n  summary_number_check_rate: '1.0'\n"
+                        "  summary_faithfulness_judge: 0.95\n  summary_nodes_judged: 60\n"),
+        ("fractional count", "P6:\n  summary_number_check_rate: 1.0\n"
+                             "  summary_faithfulness_judge: 0.95\n  summary_nodes_judged: 60.5\n"),
+        ("missing judge key", "P6:\n  summary_number_check_rate: 1.0\n  summary_nodes_judged: 60\n"),
+    ):
+        assert verdict(text) is False, f"a poisoned frozen arm must fail closed: {label}"
+
+
 def test_p6_gate_echoes_the_frozen_arms_it_was_read_against():
     """A verdict is only auditable if the artefact names the values it compared against."""
     index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",

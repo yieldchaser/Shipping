@@ -2704,8 +2704,8 @@ the evidence shows a fall), or a core claim found in no cited item** is unsuppor
 Attempt 2 counts: `{leaves 4,968, parents_q 1,674, parents_y 432, cached 4,787, empty 2,268,
 sentences 14,405, sentences_kept_no_number 14, dropped 29, cached_months 276}`, `scope published`.
 
-Instrument tests: `kb/tests/test_p6_summary.py` **74 passed** (69 + 5 Defect-48 tests); full suite
-**657 passed** (exit 0) after the Defect-48 fix. New tests cover the child-pack surface, own-pack
+Instrument tests: `kb/tests/test_p6_summary.py` **75 passed** (69 + 6 Defect-48 tests); full suite
+**658 passed** (exit 0) after the Defect-48 fix. New tests cover the child-pack surface, own-pack
 precedence over a shadowing child,
 leaf/no-child behaviour, that sampling and the seed are unchanged by the evidence fix, the prompt's
 `claim:`/forecast/reversed-direction clauses, and the published-surface recount/fail-closed paths. No
@@ -2739,12 +2739,13 @@ which is a crash, not a closed FAIL); the verdict now echoes the operands it was
 replaced, so attempt 3's arithmetic is bit-for-bit what attempt 2 measured
 (`0.9333 < 0.95` ⇒ `gate_passed false`). `kb/gates.yaml` was **not** edited.
 
-Tests (`kb/tests/test_p6_summary.py`, **74 passed**; full suite **657 passed**, exit 0): the frozen-file
+Tests (`kb/tests/test_p6_summary.py`, **75 passed**; full suite **658 passed**, exit 0): the frozen-file
 binding for all three operands, a **falsifiability** probe that doctors a temp `gates.yaml` and reloads
 the module in a subprocess (a value-equal literal passes the `== 0.95` assertion but cannot follow a
 frozen `0.99`/`1.5`), a verdict-flip probe proving the *comparison* is not a literal either, fail-closed
-`None` arms without `TypeError`, and the `frozen_gates` echo. Mutation-proved: reverting any one operand
-or the comparison literal now fails the module (`5/5` mutations caught).
+`None` arms without `TypeError`, a **poisoned-value** probe (`inf`/`true`/`'1.0'`/`60.5`/missing key
+must each fail closed and never widen the arm), and the `frozen_gates` echo. Mutation-proved: reverting
+any one operand or the comparison literal now fails the module (`5/5` mutations caught).
 
 ## 2026-11-17 — P7 discovery: gate PASSED (artefact now stale, re-run queued)
 

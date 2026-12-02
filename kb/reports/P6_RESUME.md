@@ -13,7 +13,7 @@
 
 ## Committed this pause
 
-`kb/p6_summary.py` + `kb/tests/test_p6_summary.py` only. `74 passed`, full suite `657 passed`,
+`kb/p6_summary.py` + `kb/tests/test_p6_summary.py` only. `75 passed`, full suite `658 passed`,
 `tripwire clean`.
 
 ### Defect 47 (number arm, attempt 1)
@@ -39,9 +39,9 @@ Instrument defect, not a threshold issue. Three sub-causes, each contradicting t
 - `gate_passed` compares those constants `None`-guarded (an unreadable arm fails closed; it must not raise `TypeError`).
 - New `frozen_gates` report field echoes the operands the verdict was read against.
 - Verified unchanged verdict: reads resolve to `0.95 / 60 / 1.0` -> attempt 2's `0.9333 < 0.95` ⇒ `gate_passed false` still.
-- Tests: `test_p6_gate_arms_come_from_the_frozen_gate_file`, `test_p6_gate_arms_follow_the_frozen_file_when_it_changes` (doctors a temp yaml + reloads in a subprocess), `test_p6_verdict_follows_the_frozen_file_not_a_value_equal_literal` (verdict-flip probe), `test_p6_gate_fails_closed_when_a_frozen_arm_is_unreadable`, `test_p6_gate_echoes_the_frozen_arms_it_was_read_against`. Mutation-proved 5/5 (any reverted operand or comparison literal fails the module).
+- Tests: `test_p6_gate_arms_come_from_the_frozen_gate_file`, `test_p6_gate_arms_follow_the_frozen_file_when_it_changes` (doctors a temp yaml + reloads in a subprocess), `test_p6_verdict_follows_the_frozen_file_not_a_value_equal_literal` (verdict-flip probe), `test_p6_gate_fails_closed_when_a_frozen_arm_is_unreadable`, `test_p6_gate_fails_closed_on_a_poisoned_frozen_value` (`inf`/`true`/`'1.0'`/`60.5`/missing key), `test_p6_gate_echoes_the_frozen_arms_it_was_read_against`. Mutation-proved 5/5 (any reverted operand or comparison literal fails the module).
 
-### Tests added (74 pass)
+### Tests added (75 pass)
 `test_judge_evidence_adds_child_packs_the_writer_was_shown`, `..._keeps_own_pack_first_and_never_lets_a_child_shadow_it`, `..._is_the_own_pack_for_a_leafless_node_and_tolerates_a_missing_child`, `test_run_judge_shows_the_judge_a_cited_child_pack`, `test_run_judge_sample_and_seed_are_unchanged_by_the_evidence_fix`, `test_judge_prompt_admits_claim_and_forecast_evidence`, plus the Defect 47 number-arm additions and the five Defect 48 gate-plumbing tests. Existing `test_run_judge_streams_evidence_and_scores` still asserts own-only `ev` for a childless node -> stays valid post-fix.
 
 ## NEXT COMMAND (paid; attempt 3, LAST of 3)
