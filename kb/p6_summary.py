@@ -43,6 +43,7 @@ if str(ROOT / "kb") not in sys.path:
 
 import duckdb  # noqa: E402
 
+import gates as G  # noqa: E402
 import money as M  # noqa: E402
 
 from extract_gates import numbers_ok  # noqa: E402 (kept for reference/parity in reports)
@@ -73,11 +74,21 @@ MAX_SENTENCES_LEAF = 3
 MAX_SENTENCES_PARENT = 5
 CHUNK_SCAN_CAP = 20_000
 JUDGE_SAMPLE = 60
-# `kb/gates.yaml` P6.summary_nodes_judged (frozen): the judge must cover 60 nodes. Named here so the
-# gate operand is explicit rather than a magic number inside `build_report`.
-MIN_JUDGE_NODES = 60
 
 PHASE = "P6"
+
+# Defect 48: the three frozen P6 arms were module literals (`faithful_rate >= 0.95`, `MIN_JUDGE_NODES
+# 60`, `nc_rate == 1.0`), so this instrument graded itself against its own copy of the threshold and a
+# change to `kb/gates.yaml` would never have reached the slice -- while `docs/GRAPHRAG_AGENT_TASK.md:254`
+# requires "gate scripts must read thresholds from that file, never hard-code them". Read them, per the
+# `p7_*` precedent. An unreadable arm is `None` and the gate fails closed; `None` must never reach a
+# comparison (Defect 40's P7 fix documented exactly that `TypeError`).
+#   summary_faithfulness_judge   -> MIN_FAITHFUL_RATE  (frozen 0.95)
+#   summary_nodes_judged         -> MIN_JUDGE_NODES    (frozen 60)
+#   summary_number_check_rate    -> REQUIRED_NUMBER_CHECK_RATE (frozen 1.0)
+MIN_FAITHFUL_RATE = G.threshold(PHASE, "summary_faithfulness_judge")
+MIN_JUDGE_NODES = G.count_threshold(PHASE, "summary_nodes_judged")
+REQUIRED_NUMBER_CHECK_RATE = G.threshold(PHASE, "summary_number_check_rate")
 
 
 def seed_for(phase: str = PHASE) -> int:
@@ -1481,6 +1492,14 @@ def build_report(index: dict, build: dict, judge: dict | None = None) -> dict:
         "judge_family": _family(JUDGE_MODEL),
         "judge_family_differs_from_writer": _family(JUDGE_MODEL) != _family(WRITER_MODEL),
         "spend_usd": phase_spend_usd(),
+        # Defect 48: the frozen arms this verdict was actually read against, echoed into the artefact.
+        # A report that only says "PASSED" cannot be audited against the values in the gate file.
+        "frozen_gates": {
+            "summary_number_check_rate": REQUIRED_NUMBER_CHECK_RATE,
+            "summary_faithfulness_judge": MIN_FAITHFUL_RATE,
+            "summary_nodes_judged": MIN_JUDGE_NODES,
+            "source": str(G.GATES),
+        },
         "sample_nodes": nodes[:10],
     }
     # Defect 17: ungraded rows must block the gate. `run_judge` reports them; a judge that answered
@@ -1489,11 +1508,17 @@ def build_report(index: dict, build: dict, judge: dict | None = None) -> dict:
     # Defect 40 (limb 2): `gates.yaml` P6 requires `summary_nodes_judged: 60`. The gate tested the
     # rate but never the sample size, so a judge that answered 3 nodes could have certified P6.
     judged = None if judge is None else _count((judge or {}).get("sampled"))
-    report["gate_passed"] = bool(judge and judge.get("faithful_rate") is not None
-                                 and judge["faithful_rate"] >= 0.95
-                                 and judged is not None and judged >= MIN_JUDGE_NODES
-                                 and nc_rate == 1.0
-                                 and not judge_ungraded)
+    faithful = None if judge is None else M.as_float((judge or {}).get("faithful_rate"))
+    # Defect 48: every comparison is guarded for `None` first, so an unreadable frozen arm fails the
+    # gate closed instead of raising `TypeError: '>=' not supported between 'NoneType' and 'float'`.
+    # `nc_rate == 1.0` was also a literal; the frozen `summary_number_check_rate` is read instead.
+    report["gate_passed"] = bool(
+        judge and faithful is not None and MIN_FAITHFUL_RATE is not None
+        and faithful >= MIN_FAITHFUL_RATE
+        and judged is not None and MIN_JUDGE_NODES is not None and judged >= MIN_JUDGE_NODES
+        and nc_rate is not None and REQUIRED_NUMBER_CHECK_RATE is not None
+        and nc_rate >= REQUIRED_NUMBER_CHECK_RATE
+        and not judge_ungraded)
     return report
 
 
@@ -1534,7 +1559,8 @@ def _md(report: dict) -> str:
         f"{_r(report['number_check'].get('sentences_proposed'))} proposed "
         f"{_r(report['number_check'].get('rejected_by_reason'))}",
         f"- judge faithfulness: {_r(j.get('faithful_rate'))} over {_r(j.get('sampled'))} nodes "
-        f"(mean score {_r(j.get('mean_score'))}, need >= 0.95 over >= {MIN_JUDGE_NODES} judged nodes)",
+        f"(mean score {_r(j.get('mean_score'))}, need >= {_r(MIN_FAITHFUL_RATE)} over >= "
+        f"{_r(MIN_JUDGE_NODES)} judged nodes)",
         f"- judge graded {_r(j.get('graded', j.get('sampled')))} · "
         f"ungraded {_r(j.get('ungraded', 0))} "
         f"(rate {_r(j.get('ungraded_rate'))}; ungraded rows block the gate)",

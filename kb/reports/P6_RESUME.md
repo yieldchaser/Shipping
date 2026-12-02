@@ -7,10 +7,14 @@
   - Attempt 2 FAILED `summary_faithfulness_judge` `faithful_rate` 0.9333 < 0.95 -> Defect 47b (judge arm).
 - Both fixes are now written, unit-tested and committed as WIP. Neither has been gate-run.
 - `kb/reports/P6.json` + `P6.md` on disk still hold **attempt 2** numbers (a FAIL). Untracked.
+- Defect 48 (non-paid, 2026-12-02): the gate compared three **literals** instead of reading
+  `kb/gates.yaml`. Fixed; resolved values identical (`0.95 / 60 / 1.0`), verdict arithmetic unchanged,
+  `kb/gates.yaml` unedited.
 
 ## Committed this pause
 
-`kb/p6_summary.py` + `kb/tests/test_p6_summary.py` only. `69 passed`, `tripwire clean`.
+`kb/p6_summary.py` + `kb/tests/test_p6_summary.py` only. `74 passed`, full suite `657 passed`,
+`tripwire clean`.
 
 ### Defect 47 (number arm, attempt 1)
 - `published_number_check(path=None)` re-derives the contract over `nodes.jsonl` (latest-wins, append-only, authoritative) instead of `tree.json` (`ok` nodes only, `sentences` stripped).
@@ -26,11 +30,19 @@ Instrument defect, not a threshold issue. Three sub-causes, each contradicting t
 2. **`claim:`-kind evidence rejected.** `n:6a20f1a5114a43ab` (own 2, judge 2) and `n:dd85fb59f990030e` (own 2, judge 2) cite `claim:c:...` whose text IS the claim; `n:f62e6747f91e6215` judge said "cites a 'forecast claim' instead of provided evidence chunks" though Plan:456 admits `claim_id` cites. Fix: `JUDGE_PROMPT` now states the EVIDENCE block may hold `obs:`/`chunk:`/`claim:` and child packs, that a `claim:` (incl. quoted forecast) is citable evidence, that wording differences are not "unsupported", and that a changed/reversed number is.
 3. **Genuine writer faults — must stay visible, NOT papered over.** `n:ed8a3f1143f52a43` (mr_lr/month/2023-08) claims tonnage "rose 5.573 -> 4.647" (actually a decrease) + corrupt literal `legend9.915`; `n:c5ce9104c7590bb1` and `n:d7c912266522dd51` are paraphrase/qualifier losses. Preflight shows all three get **no** extra evidence from the scope fix (`newly_resolved=0`).
 
-### Frozen operands — untouched
+### Frozen operands — untouched, and now actually READ
 `sampled 60`, `seed 706797773`, sample ids, `JUDGE_MODEL` Gemma-4-31B-IT / `JUDGE_FALLBACK_MODEL` Qwen3.8-27B, scores 1.0/0.5/0.0, thresholds 1.0 / 0.95 / 60 (`kb/gates.yaml` frozen on main 2026-11-08). `kb/gates.yaml`, `kb/gates.py` unmodified.
 
-### Tests added (69 pass)
-`test_judge_evidence_adds_child_packs_the_writer_was_shown`, `..._keeps_own_pack_first_and_never_lets_a_child_shadow_it`, `..._is_the_own_pack_for_a_leafless_node_and_tolerates_a_missing_child`, `test_run_judge_shows_the_judge_a_cited_child_pack`, `test_run_judge_sample_and_seed_are_unchanged_by_the_evidence_fix`, `test_judge_prompt_admits_claim_and_forecast_evidence`, plus the Defect 47 number-arm additions. Existing `test_run_judge_streams_evidence_and_scores` still asserts own-only `ev` for a childless node -> stays valid post-fix.
+### Defect 48 (gate plumbing, 2026-12-02, non-paid)
+`docs/GRAPHRAG_AGENT_TASK.md:254`: "Gate scripts must read thresholds from that file, never hard-code them." P6 hardcoded all three (`faithful_rate >= 0.95`, `MIN_JUDGE_NODES = 60`, `nc_rate == 1.0`), so the freeze never reached this slice. Now:
+- `import gates as G`; `MIN_FAITHFUL_RATE = G.threshold("P6", "summary_faithfulness_judge")`, `MIN_JUDGE_NODES = G.count_threshold("P6", "summary_nodes_judged")`, `REQUIRED_NUMBER_CHECK_RATE = G.threshold("P6", "summary_number_check_rate")`.
+- `gate_passed` compares those constants `None`-guarded (an unreadable arm fails closed; it must not raise `TypeError`).
+- New `frozen_gates` report field echoes the operands the verdict was read against.
+- Verified unchanged verdict: reads resolve to `0.95 / 60 / 1.0` -> attempt 2's `0.9333 < 0.95` ⇒ `gate_passed false` still.
+- Tests: `test_p6_gate_arms_come_from_the_frozen_gate_file`, `test_p6_gate_arms_follow_the_frozen_file_when_it_changes` (doctors a temp yaml + reloads in a subprocess), `test_p6_verdict_follows_the_frozen_file_not_a_value_equal_literal` (verdict-flip probe), `test_p6_gate_fails_closed_when_a_frozen_arm_is_unreadable`, `test_p6_gate_echoes_the_frozen_arms_it_was_read_against`. Mutation-proved 5/5 (any reverted operand or comparison literal fails the module).
+
+### Tests added (74 pass)
+`test_judge_evidence_adds_child_packs_the_writer_was_shown`, `..._keeps_own_pack_first_and_never_lets_a_child_shadow_it`, `..._is_the_own_pack_for_a_leafless_node_and_tolerates_a_missing_child`, `test_run_judge_shows_the_judge_a_cited_child_pack`, `test_run_judge_sample_and_seed_are_unchanged_by_the_evidence_fix`, `test_judge_prompt_admits_claim_and_forecast_evidence`, plus the Defect 47 number-arm additions and the five Defect 48 gate-plumbing tests. Existing `test_run_judge_streams_evidence_and_scores` still asserts own-only `ev` for a childless node -> stays valid post-fix.
 
 ## NEXT COMMAND (paid; attempt 3, LAST of 3)
 
@@ -62,7 +74,7 @@ If attempt 3 FAILS: gate-fail budget exhausted (3/3) -> per §6 write `kb/report
 
 ## Open hygiene items at this pause
 
-- Tripwire needs re-running before push (it was green at pause; upstream `origin/main` auto-polls ~10 min and dirties `data/ffa_live/**` -> fetch + merge, resolve `data/**` conflicts with `git checkout --theirs`).
+- Tripwire needs re-running before push (green at this write: `tripwire clean`, `behind 0` after merging upstream `origin/main`; upstream auto-polls ~10 min and dirties `data/ffa_live/**` -> fetch + merge, resolve `data/**` conflicts with `git checkout --theirs`).
 - Untracked, decide whether to commit: `kb/reports/P6.json`, `kb/reports/P6.md`, `kb/reports/P7_STATUS_NOTE.md`, `kb/reports/p7_discovery.json` (101 MB), `kb/reports/p7_rubric.json`.
 - Excused non-mine modification: `data/extracted/llamaparse_banchero/_run_state.json`.
 - Scratch probes (gitignored, read-only): `kb/state/tmp/judge_surface_preflight.py`, `judge_fail_dump.py`, `judge_cited_items.py`, `judge_verbatim_probe.py`, `p6fix_probe.py`.

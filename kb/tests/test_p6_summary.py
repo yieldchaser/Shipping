@@ -526,6 +526,7 @@ def test_report_gate_requires_the_frozen_judged_sample_size():
              "wall_seconds": 1.0,
              "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0, "pass_rate": 1.0}}
     assert P.MIN_JUDGE_NODES == 60, "the frozen P6 operand is summary_nodes_judged: 60"
+    assert P.MIN_JUDGE_NODES == __import__("gates").count_threshold("P6", "summary_nodes_judged")
     for n in (0, 1, 3, 59):
         rep = P.build_report(index, build, {"sampled": n, "ungraded": 0,
                                             "mean_score": 1.0, "faithful_rate": 1.0})
@@ -538,6 +539,155 @@ def test_report_gate_requires_the_frozen_judged_sample_size():
         rep = P.build_report(index, build, {"sampled": bad, "ungraded": 0,
                                             "mean_score": 1.0, "faithful_rate": 1.0})
         assert rep["gate_passed"] is False, f"sampled={bad!r} is not a measured 60"
+
+
+def test_p6_gate_arms_come_from_the_frozen_gate_file():
+    """Defect 48: the three P6 arms were module literals, so the freeze never reached this slice.
+
+    `docs/GRAPHRAG_AGENT_TASK.md:254` is explicit: "Thresholds live only in `kb/gates.yaml` ... Gate
+    scripts must read thresholds from that file, never hard-code them." This module hardcoded all
+    three (`faithful_rate >= 0.95`, `MIN_JUDGE_NODES = 60`, `nc_rate == 1.0`), so editing the frozen
+    file would not have moved the verdict and the code could have silently lowered a gate. The `p7_*`
+    slices already read theirs; the test pins the read path *and* the frozen values together.
+    """
+    import gates as G
+    assert P.PHASE == "P6"
+    assert P.MIN_FAITHFUL_RATE == G.threshold(P.PHASE, "summary_faithfulness_judge") == 0.95
+    assert P.MIN_JUDGE_NODES == G.count_threshold(P.PHASE, "summary_nodes_judged") == 60
+    assert (P.REQUIRED_NUMBER_CHECK_RATE
+            == G.threshold(P.PHASE, "summary_number_check_rate") == 1.0)
+
+
+def test_p6_gate_arms_follow_the_frozen_file_when_it_changes(tmp_path):
+    """Defect 48 falsifiability: a VALUE-EQUAL literal passes every `== 0.95` assertion above.
+
+    The equality test alone is vacuous -- `MIN_FAITHFUL_RATE = 0.95` satisfies it while the file is
+    never read. The only way to prove the read is live is to change the frozen file and watch the arm
+    move. Runs in a subprocess because it reloads `p6_summary` against a doctored `GATES` path and
+    must not leave that module state behind for the rest of the suite.
+    """
+    import subprocess
+    doc = tmp_path / "gates.yaml"
+    doc.write_text("P6:\n  summary_number_check_rate: 0.5\n"
+                   "  summary_faithfulness_judge: 0.42\n"
+                   "  summary_nodes_judged: 7\n", encoding="utf-8")
+    probe = tmp_path / "probe.py"
+    probe.write_text(
+        "import sys, pathlib\n"
+        f"sys.path.insert(0, r'{ROOT / 'kb'}')\n"
+        "import gates as G\n"
+        f"G.GATES = pathlib.Path(r'{doc}')\n"
+        "import p6_summary as P\n"
+        "print(P.MIN_FAITHFUL_RATE, P.MIN_JUDGE_NODES, P.REQUIRED_NUMBER_CHECK_RATE)\n",
+        encoding="utf-8")
+    out = subprocess.run([sys.executable, "-X", "utf8", str(probe)],
+                         capture_output=True, text=True, cwd=str(ROOT))
+    assert out.returncode == 0, out.stderr[-800:]
+    assert out.stdout.strip().splitlines()[-1] == "0.42 7 0.5", (
+        "the arms must be READ from the frozen file; a hardcoded 0.95/60/1.0 would print "
+        f"'0.95 60 1.0' here. got: {out.stdout.strip()!r}")
+
+
+def test_p6_verdict_follows_the_frozen_file_not_a_value_equal_literal(tmp_path):
+    """Defect 48, second limb: the CONSTANT can be read while the COMPARISON stays a literal.
+
+    Swapping `nc_rate >= REQUIRED_NUMBER_CHECK_RATE` back to `nc_rate == 1.0` leaves every constant
+    assertion above green (the frozen value *is* 1.0), re-hardcoding the 100% arm. So this probe
+    doctors the frozen file in the direction that FLIPS a verdict and watches the verdict move: 0.97
+    clears a real 0.95 arm but must fail a frozen 0.99, and a clean 1.0 surface clears the real 1.0
+    arm but must fail a frozen 1.5.
+    """
+    import subprocess
+
+    def verdicts(gates_text: str) -> dict:
+        doc = tmp_path / "gates.yaml"
+        doc.write_text(gates_text, encoding="utf-8")
+        probe = tmp_path / "verdicts.py"
+        probe.write_text(
+            "import json, sys, pathlib\n"
+            f"sys.path.insert(0, r'{ROOT / 'kb'}')\n"
+            "import gates as G\n"
+            f"G.GATES = pathlib.Path(r'{doc}')\n"
+            "import p6_summary as P\n"
+            "index = {'n:a': {'grain': 'month', 'segment': 'capesize', 'period': '2026-03',\n"
+            "                 'input_hash': 'x', 'summary': 's',\n"
+            "                 'sentences': [{'sentence': 's', 'cites': ['obs:1']}]}}\n"
+            "build = {'counts': {'leaves': 1, 'parents_q': 0, 'parents_y': 0, 'cached': 0,\n"
+            "                    'empty': 0, 'sentences': 1, 'dropped': 0,\n"
+            "                    'sentences_kept_no_number': 0},\n"
+            "         'wall_seconds': 1.0,\n"
+            "         'published': {'sentences': 1, 'number_failures': 0, 'unknown_cites': 0,\n"
+            "                       'pass_rate': 1.0}}\n"
+            "def j(sampled, rate):\n"
+            "    return {'sampled': sampled, 'ungraded': 0, 'mean_score': 1.0,\n"
+            "            'faithful_rate': rate}\n"
+            "print(json.dumps({\n"
+            "    'half': P.build_report(index, build, j(60, 0.97))['gate_passed'],\n"
+            "    'clean': P.build_report(index, build, j(60, 1.0))['gate_passed'],\n"
+            "    'short': P.build_report(index, build, j(3, 1.0))['gate_passed'],\n"
+            "}))\n",
+            encoding="utf-8")
+        out = subprocess.run([sys.executable, "-X", "utf8", str(probe)],
+                             capture_output=True, text=True, cwd=str(ROOT))
+        assert out.returncode == 0, out.stderr[-800:]
+        return json.loads(out.stdout.strip().splitlines()[-1])
+
+    real = verdicts("P6:\n  summary_number_check_rate: 1.0\n"
+                    "  summary_faithfulness_judge: 0.95\n  summary_nodes_judged: 60\n")
+    assert real["half"] is True, "control: 0.97 clears the real frozen 0.95"
+    assert real["clean"] is True, "control: a clean surface clears the real 1.0"
+    assert real["short"] is False, "control: 3 judged nodes cannot clear the frozen 60"
+
+    tight = verdicts("P6:\n  summary_number_check_rate: 1.5\n"
+                     "  summary_faithfulness_judge: 0.99\n  summary_nodes_judged: 60\n")
+    assert tight["half"] is False, (
+        "a frozen 0.99 must fail 0.97 -- a hardcoded 0.95 literal would have passed it")
+    assert tight["clean"] is False, (
+        "a frozen 1.5 must fail a 1.0 rate -- `nc_rate == 1.0` would have passed it")
+
+
+
+def test_p6_gate_fails_closed_when_a_frozen_arm_is_unreadable():
+    """An unreadable frozen arm is unmeasured: the gate must fail, never pass on a stale literal.
+
+    `None` must also never reach a comparison -- `faithful_rate >= None` raises `TypeError`, which is
+    a crash rather than the closed failure the contract requires (the Defect-40 P7 fix documented the
+    same trap).
+    """
+    index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
+                     "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}
+    build = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
+                        "sentences": 1, "dropped": 0, "sentences_kept_no_number": 0},
+             "wall_seconds": 1.0,
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0,
+                           "pass_rate": 1.0}}
+    judge = {"sampled": 60, "ungraded": 0, "mean_score": 1.0, "faithful_rate": 1.0}
+    assert P.build_report(index, build, judge)["gate_passed"] is True, "control: the reads are live"
+    for arm in ("MIN_FAITHFUL_RATE", "MIN_JUDGE_NODES", "REQUIRED_NUMBER_CHECK_RATE"):
+        keep = getattr(P, arm)
+        try:
+            setattr(P, arm, None)
+            assert P.build_report(index, build, judge)["gate_passed"] is False, f"{arm} unreadable"
+        finally:
+            setattr(P, arm, keep)
+
+
+def test_p6_gate_echoes_the_frozen_arms_it_was_read_against():
+    """A verdict is only auditable if the artefact names the values it compared against."""
+    index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
+                     "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}
+    build = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
+                        "sentences": 1, "dropped": 0, "sentences_kept_no_number": 0},
+             "wall_seconds": 1.0,
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0,
+                           "pass_rate": 1.0}}
+    rep = P.build_report(index, build, {"sampled": 60, "ungraded": 0, "mean_score": 1.0,
+                                        "faithful_rate": 1.0})
+    fg = rep["frozen_gates"]
+    assert fg["summary_number_check_rate"] == 1.0
+    assert fg["summary_faithfulness_judge"] == 0.95
+    assert fg["summary_nodes_judged"] == 60
+    assert fg["source"].endswith("gates.yaml")
 
 
 def test_report_number_check_rate_measures_the_published_surface_not_a_literal():

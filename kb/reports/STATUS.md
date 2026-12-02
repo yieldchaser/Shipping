@@ -2596,6 +2596,8 @@ poisoned operand as if measured. Falsifiability checked directly — mutating `_
 Gate-fail budget for `P6` is **3 attempts**, consumed 2. Attempt 3 is the last. Frozen arms
 (`kb/gates.yaml` P6, approved on `main` 2026-11-08, unedited): `summary_number_check_rate 1.0`,
 `summary_faithfulness_judge 0.95`, `summary_nodes_judged 60`. No threshold moved, no slice cut.
+Defect 48 (below) then made the gate actually **read** those three operands instead of comparing
+literals, without changing any resolved value.
 
 ### Attempt 1 — FAIL `summary_number_check_rate` 0.986241 < 1.0
 
@@ -2702,17 +2704,47 @@ the evidence shows a fall), or a core claim found in no cited item** is unsuppor
 Attempt 2 counts: `{leaves 4,968, parents_q 1,674, parents_y 432, cached 4,787, empty 2,268,
 sentences 14,405, sentences_kept_no_number 14, dropped 29, cached_months 276}`, `scope published`.
 
-Instrument tests: `kb/tests/test_p6_summary.py` **69 passed**; full suite **652 passed** (exit 0) at
-this pause. New tests cover the child-pack surface, own-pack precedence over a shadowing child,
+Instrument tests: `kb/tests/test_p6_summary.py` **74 passed** (69 + 5 Defect-48 tests); full suite
+**657 passed** (exit 0) after the Defect-48 fix. New tests cover the child-pack surface, own-pack
+precedence over a shadowing child,
 leaf/no-child behaviour, that sampling and the seed are unchanged by the evidence fix, the prompt's
 `claim:`/forecast/reversed-direction clauses, and the published-surface recount/fail-closed paths. No
-gate value was changed and `kb/gates.yaml` was not edited.
+gate value was changed and `kb/gates.yaml` was not edited. Defect 48 (above) then replaced the three
+module literals with reads of the same frozen operands and added the falsifiability probes.
 
 ### Attempt 3 — NOT RUN (owner paused all paid calls 2026-12-02)
 
 Resume command, state and acceptance criteria are written verbatim in `kb/reports/P6_RESUME.md`.
 A failure would exhaust the budget (3/3) ⇒ §6 `kb/reports/BLOCKED.md`, commit, push, end — the
 threshold stays 0.95.
+
+### Defect 48 — the P6 gate hardcoded its three frozen arms (FIXED, 2026-12-02, non-paid)
+
+Found while pausing: `kb/p6_summary.py` compared against **literals** — `faithful_rate >= 0.95`,
+`MIN_JUDGE_NODES = 60`, `nc_rate == 1.0`. `docs/GRAPHRAG_AGENT_TASK.md:254` is explicit: "Thresholds
+live only in `kb/gates.yaml`, which is frozen; the tripwire diffs it … **Gate scripts must read
+thresholds from that file, never hard-code them.**" The `p7_*` slices already read their operands via
+`kb/gates.py`; P6 did not, so the freeze never reached this slice and the code could have silently
+lowered the arm it claims to enforce. The tripwire diffs the yaml, not the readers, so nothing else
+would have caught it.
+
+Fix: `import gates as G`; the three module constants are now
+`G.threshold(PHASE, "summary_faithfulness_judge")`, `G.count_threshold(PHASE, "summary_nodes_judged")`
+and `G.threshold(PHASE, "summary_number_check_rate")`; the comparison reads those constants
+`None`-guarded (an unreadable arm must fail closed — `faithful_rate >= None` would raise `TypeError`,
+which is a crash, not a closed FAIL); the verdict now echoes the operands it was read against in a
+`frozen_gates` report field.
+
+**Verdict unchanged, verified:** the reads resolve to `0.95 / 60 / 1.0`, identical to the literals they
+replaced, so attempt 3's arithmetic is bit-for-bit what attempt 2 measured
+(`0.9333 < 0.95` ⇒ `gate_passed false`). `kb/gates.yaml` was **not** edited.
+
+Tests (`kb/tests/test_p6_summary.py`, **74 passed**; full suite **657 passed**, exit 0): the frozen-file
+binding for all three operands, a **falsifiability** probe that doctors a temp `gates.yaml` and reloads
+the module in a subprocess (a value-equal literal passes the `== 0.95` assertion but cannot follow a
+frozen `0.99`/`1.5`), a verdict-flip probe proving the *comparison* is not a literal either, fail-closed
+`None` arms without `TypeError`, and the `frozen_gates` echo. Mutation-proved: reverting any one operand
+or the comparison literal now fails the module (`5/5` mutations caught).
 
 ## 2026-11-17 — P7 discovery: gate PASSED (artefact now stale, re-run queued)
 
