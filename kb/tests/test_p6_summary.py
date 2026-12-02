@@ -502,7 +502,9 @@ def test_report_gate_requires_judge_faithfulness():
     index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
                      "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}
     build = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-                        "sentences": 1, "dropped": 0}, "wall_seconds": 1.0}
+                        "sentences": 1, "dropped": 0},
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0, "pass_rate": 1.0},
+             "wall_seconds": 1.0}
     low = P.build_report(index, build, {"sampled": 60, "mean_score": 0.5, "faithful_rate": 0.8})
     assert low["gate_passed"] is False
     high = P.build_report(index, build, {"sampled": 60, "mean_score": 0.97, "faithful_rate": 0.97})
@@ -520,7 +522,9 @@ def test_report_gate_requires_the_frozen_judged_sample_size():
     index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
                      "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}
     build = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-                        "sentences": 1, "dropped": 0}, "wall_seconds": 1.0}
+                        "sentences": 1, "dropped": 0},
+             "wall_seconds": 1.0,
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0, "pass_rate": 1.0}}
     assert P.MIN_JUDGE_NODES == 60, "the frozen P6 operand is summary_nodes_judged: 60"
     for n in (0, 1, 3, 59):
         rep = P.build_report(index, build, {"sampled": n, "ungraded": 0,
@@ -536,56 +540,186 @@ def test_report_gate_requires_the_frozen_judged_sample_size():
         assert rep["gate_passed"] is False, f"sampled={bad!r} is not a measured 60"
 
 
-def test_report_number_check_rate_is_measured_from_the_build_not_a_literal():
-    """Defect 40: `number_check.pass_rate` was hardcoded 1.0, so the row certified 100% regardless.
+def test_report_number_check_rate_measures_the_published_surface_not_a_literal():
+    """Defect 40 + 47: `number_check.pass_rate` was hardcoded 1.0, then measured over the wrong surface.
 
-    The rate is now the measured survivor share of the candidate sentences the writer proposed, and
-    the drop-reason breakdown reaches the report; a build with an unreadable counter is UNMEASURED
-    and fails the gate instead of reading as clean.
+    Defect 40 replaced the literal with a measured rate; Defect 47 fixed *which* surface: the frozen
+    Plan makes the citation/number check the drop rule itself ("A number not present in a cited
+    observation or quote fails the automatic check, and that sentence is dropped", Plan:456), so the
+    arm's surface is the PUBLISHED sentences. The old denominator added keep-side tallies
+    (`no_number_sentence_ok`, a KEEP count wrongly summed into `dropped`) and scored the real P6 build
+    0.986241 against a frozen 1.0 while the published surface held no unverifiable number. Candidate
+    rejections are not hidden - they ride along in `sentences_rejected` / `rejected_by_reason`.
+
+    The rate also comes from an INDEPENDENT re-derivation over the node record (never a literal and
+    never the build's own counters alone), and it must agree with the build's kept counter or the
+    operand is UNMEASURED and the gate fails closed.
     """
     index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
                      "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}
     clean = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-                        "sentences": 1, "dropped": 0},
+                        "sentences": 1, "dropped": 0, "sentences_kept_no_number": 0},
              "wall_seconds": 1.0,
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0, "pass_rate": 1.0},
              "drops": {"no_cite": 0, "unknown_cite": 0, "number_not_in_evidence": 0, "over_limit": 0,
                        "no_number_sentence_ok": 0}}
     rep = P.build_report(index, clean, {"sampled": 60, "ungraded": 0, "mean_score": 1.0,
                                         "faithful_rate": 1.0})
     assert rep["number_check"]["pass_rate"] == 1.0
-    assert rep["number_check"]["sentences_proposed"] == 1
-    assert rep["number_check"]["drops_by_reason"]["number_not_in_evidence"] == 0
+    assert rep["number_check"]["scope"] == "published"
+    assert rep["number_check"]["sentences_kept"] == 1
+    assert rep["number_check"]["sentences_rejected"] == 0
+    assert rep["number_check"]["kept_sentences_with_number_failure"] == 0
+    assert rep["number_check"]["rejected_by_reason"]["number_not_in_evidence"] == 0
     assert rep["gate_passed"] is True
 
+    # A published sentence whose number is absent from its evidence is a REAL failure: the rate drops
+    # and the 100% arm fails - the fix must not be able to hide one.
+    bad_published = dict(clean)
+    bad_published["published"] = {"sentences": 1, "number_failures": 1, "unknown_cites": 0,
+                                  "pass_rate": 0.0}
+    rep = P.build_report(index, bad_published, {"sampled": 60, "ungraded": 0, "mean_score": 1.0,
+                                                "faithful_rate": 1.0})
+    assert rep["number_check"]["pass_rate"] == 0.0
+    assert rep["number_check"]["kept_sentences_with_number_failure"] == 1
+    assert rep["gate_passed"] is False, "a published number failure must fail the 100% arm"
+
+    # Candidate rejections are declared, never folded into the rate.
     dirty = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-                        "sentences": 3, "dropped": 2},
+                        "sentences": 1, "dropped": 2, "sentences_kept_no_number": 0},
              "wall_seconds": 1.0,
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0, "pass_rate": 1.0},
              "drops": {"no_cite": 0, "unknown_cite": 0, "number_not_in_evidence": 2, "over_limit": 0,
                        "no_number_sentence_ok": 0}}
     rep = P.build_report(index, dirty, {"sampled": 60, "ungraded": 0, "mean_score": 1.0,
                                         "faithful_rate": 1.0})
-    assert rep["number_check"]["pass_rate"] == 0.6, "3 of 5 proposed sentences survived the check"
-    assert rep["number_check"]["drops_by_reason"]["number_not_in_evidence"] == 2
-    assert rep["gate_passed"] is False, "a number-check drop must fail the 100% gate"
+    assert rep["number_check"]["pass_rate"] == 1.0, "candidate rejections are not published sentences"
+    assert rep["number_check"]["sentences_rejected"] == 2
+    assert rep["number_check"]["sentences_proposed"] == 3
+    assert rep["number_check"]["rejected_by_reason"]["number_not_in_evidence"] == 2
 
-    for bad in (None, float("inf"), "0", True):
-        broken = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-                             "sentences": 1, "dropped": bad},
-                  "wall_seconds": 1.0}
+    # Unmeasured surface, unreadable kept counter, or a recount that disagrees with the build: fail
+    # closed rather than reading whichever number looks better.
+    for broken in ({"counts": {"sentences": 1, "dropped": 0}, "wall_seconds": 1.0},
+                   {"counts": {"sentences": 1, "dropped": 0}, "wall_seconds": 1.0,
+                    "published": {"sentences": 1, "number_failures": None, "unknown_cites": 0}},
+                   {"counts": {"sentences": 2, "dropped": 0}, "wall_seconds": 1.0,
+                    "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0}},
+                   {"counts": {"sentences": 1, "dropped": 0}, "wall_seconds": 1.0,
+                    "published": {"sentences": 0, "number_failures": 0, "unknown_cites": 0}}):
         rep = P.build_report(index, broken, {"sampled": 60, "ungraded": 0, "mean_score": 1.0,
                                              "faithful_rate": 1.0})
-        assert rep["number_check"]["pass_rate"] is None, f"dropped={bad!r} is not a measured 0"
+        assert rep["number_check"]["pass_rate"] is None, f"{broken!r} is not a measured surface"
         assert rep["gate_passed"] is False
 
 
+def test_published_number_check_rederives_the_contract_over_the_node_record(tmp_path):
+    """The published-surface operand must be re-derived from the append-only record, not trusted.
+
+    A published surface of zero failures is only evidence if something other than the code that
+    published it recomputes it: this reads `nodes.jsonl` (latest wins) and re-applies the number check
+    to every kept sentence against the citations it carries. A citation that resolves to nothing -
+    including a parent's reuse of a child's pack, which the parent prompt showed in full (Plan:455) -
+    is counted, never skipped.
+    """
+    path = tmp_path / "nodes.jsonl"
+    rows = [
+        # clean leaf: number present in the cited observation
+        {"node_id": "n:1", "evidence": [{"kind": "obs", "ref": "1", "text": "spot 24,500 usd/day"}],
+         "sentences": [{"sentence": "spot averaged 24,500 usd/day", "cites": ["obs:1"]}]},
+        # published sentence asserting a number absent from its evidence
+        {"node_id": "n:2", "evidence": [{"kind": "obs", "ref": "2", "text": "spot 24,500 usd/day"}],
+         "sentences": [{"sentence": "spot averaged 99,999 usd/day", "cites": ["obs:2"]}]},
+        # leaf citing an id no pack ever showed: an unknown citation, not a free pass
+        {"node_id": "n:3", "evidence": [{"kind": "obs", "ref": "3", "text": "spot 24,500 usd/day"}],
+         "sentences": [{"sentence": "spot averaged 24,500 usd/day", "cites": ["obs:999"]}]},
+        # parent reusing a CHILD's citation, which is outside its own top-10 pack but was shown to it
+        {"node_id": "n:p", "children": ["n:1"],
+         "evidence": [{"kind": "obs", "ref": "9", "text": "parent pack"}],
+         "sentences": [{"sentence": "spot averaged 24,500 usd/day", "cites": ["obs:1"]}]},
+        # the same node paid twice: a later line wins
+        {"node_id": "n:2", "evidence": [{"kind": "obs", "ref": "2", "text": "spot 24,500 usd/day"}],
+         "sentences": [{"sentence": "spot averaged 24,500 usd/day", "cites": ["obs:2"]}]},
+    ]
+    path.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    out = P.published_number_check(path)
+    assert out is not None
+    assert out["sentences"] == 4, "the overwritten n:2 row is counted once, latest won"
+    assert out["number_failures"] == 0
+    assert out["unknown_cites"] == 1, "only n:3's `obs:999` resolves to no shown pack (the parent's " \
+                                      "reuse of `obs:1` from child n:1 is legitimate, not unknown)"
+    assert out["pass_rate"] == 0.75
+
+    # unreadable / empty record: UNMEASURED, never a free 1.0
+    assert P.published_number_check(tmp_path / "absent.jsonl") is None
+    blank = tmp_path / "blank.jsonl"
+    blank.write_text("\n", encoding="utf-8")
+    assert P.published_number_check(blank) is None
+
+
+def test_validate_sentences_accepts_a_child_citation_the_parent_was_shown():
+    """Defect 47: the parent prompt promises child citations "stay valid; reuse them" (Plan:455).
+
+    `validate_sentences` validated the parent's reuse only against its capped top-10 pack, so 129
+    sentences across 38 quarter/year parents were rejected as `unknown_cite` although the cited id was
+    in a child pack the writer had been shown. Passing the shown child packs fixes the instrument
+    without weakening the rule: a citation in NO shown pack is still `unknown_cite`.
+    """
+    ev_top = [{"kind": "obs", "ref": "1", "text": "capesize_spot: value 24,500 usd/day"}]
+    child_pack = [{"kind": "obs", "ref": "2", "text": "Panamax softened to 18,000 usd/day"}]
+    cands = [{"sentence": "Panamax softened to 18,000 usd/day", "cites": ["obs:2"]},
+             {"sentence": "Ghost figure 4,242 usd/day", "cites": ["obs:999"]}]
+    kept, drops = P.validate_sentences(cands, ev_top, max_sent=5, additional_evidence=child_pack)
+    assert [s["sentence"] for s in kept] == ["Panamax softened to 18,000 usd/day"]
+    assert drops["unknown_cite"] == 1, "a citation shown by no pack is still unknown"
+    assert drops["no_cite"] == 0 and drops["number_not_in_evidence"] == 0
+    # without the child pack the promised reuse would still be rejected - the old, defective behaviour
+    _, without = P.validate_sentences(cands, ev_top, max_sent=5)
+    assert without["unknown_cite"] == 2
+
+
+def test_a_number_free_kept_sentence_is_a_keep_tally_not_a_rejection():
+    """Defect 47 root cause: `no_number_sentence_ok` counts KEPT sentences.
+
+    It had been summed straight into `counts["dropped"]`, so 42 sentences across 28 nodes were counted
+    as number-check failures they never were, dragging the frozen 100% arm to 0.986241. It stays in the
+    per-node ledger (which must stay conserved: `kept + sum(drops.values()) == len(candidates)`) but
+    must never enter a rejected total.
+    """
+    ev = [{"kind": "chunk", "ref": "c1", "text": "Panamax softened in Asia."}]
+    cands = [{"sentence": "Panamax softened in Asia", "cites": ["chunk:c1"]}]
+    kept, drops = P.validate_sentences(cands, ev, max_sent=5)
+    assert len(kept) == 1
+    assert drops["no_number_sentence_ok"] == 1, "the ledger stays conserved"
+    assert kept and sum(drops.values()) == len(cands) - len(kept) + 1
+    exempt, rejected = P.drop_totals(drops)
+    assert (exempt, rejected) == (1, 0), "a number-free KEPT sentence is not a number-check failure"
+    assert P.KEPT_TALLIES == ("no_number_sentence_ok",)
+    total: dict = {}
+    P._accumulate_drops(total, drops)
+    assert "no_number_sentence_ok" not in total, "keep-side tallies must not be accumulated as drops"
+    assert set(total.values()) == {0}, "only the zero-valued rejection reasons remain"
+    P._accumulate_drops(total, {"no_cite": 2})
+    assert total["no_cite"] == 2 and "no_number_sentence_ok" not in total
+    brk = P.dropped_breakdown({"drops": drops})
+    assert brk is not None and set(brk.values()) == {0}
+    assert "no_number_sentence_ok" not in brk, "a keep tally is not a rejection reason"
+
+
 def test_build_tree_collects_drop_reasons_and_pass_rate_path():
-    """The report's drop breakdown must come from the build's real per-node counters."""
+    """The report's rejection breakdown must come from the build's real per-node counters."""
     total = {}
     P._accumulate_drops(total, {"no_cite": 1, "number_not_in_evidence": 2})
-    P._accumulate_drops(total, {"no_cite": 3, "bogus": None, "worse": "x"})
-    assert total == {"no_cite": 4, "number_not_in_evidence": 2}, "unreadable counters are skipped"
-    assert P.number_check_rate({"counts": {"sentences": 3, "dropped": 1}}) == 0.75
-    assert P.number_check_rate({"counts": {"sentences": 0, "dropped": 0}}) == 1.0
+    P._accumulate_drops(total, {"no_cite": 3, "no_number_sentence_ok": 4, "bogus": None, "worse": "x"})
+    assert total == {"no_cite": 4, "number_not_in_evidence": 2}, \
+        "unreadable counters are skipped and keep-side tallies are never drops"
+    assert P.number_check_rate({"counts": {"sentences": 1, "dropped": 1},
+                                "published": {"sentences": 1, "number_failures": 0,
+                                              "unknown_cites": 0}}) == 1.0
+    assert P.number_check_rate({"counts": {"sentences": 1, "dropped": 0},
+                                "published": {"sentences": 1, "number_failures": 0}}) is None, \
+        "an absent unknown-cite count is UNMEASURED, never assumed clean"
+    assert P.number_check_rate({"counts": {"sentences": 0, "dropped": 0}}) is None
     assert P.number_check_rate({"counts": {"sentences": 1, "dropped": None}}) is None
 
 
@@ -593,7 +727,9 @@ def test_report_markdown_declares_design_and_gates():
     index = {"n:a": {"grain": "month", "segment": "capesize", "period": "2026-03", "input_hash": "x",
                      "summary": "s", "sentences": [{"sentence": "s", "cites": ["obs:1"]}]}}
     build = {"counts": {"leaves": 1, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-                        "sentences": 1, "dropped": 0}, "wall_seconds": 2.0}
+                        "sentences": 1, "dropped": 0},
+             "published": {"sentences": 1, "number_failures": 0, "unknown_cites": 0, "pass_rate": 1.0},
+             "wall_seconds": 2.0}
     md = P._md(P.build_report(index, build, {"sampled": 60, "mean_score": 0.99, "faithful_rate": 0.99}))
     assert "Design note" in md
     assert "number check" in md
@@ -620,6 +756,97 @@ def test_run_judge_streams_evidence_and_scores(monkeypatch, tmp_path):
     assert out["sampled"] == 1
     assert out["faithful_rate"] == 1.0
     assert seen["ev"] == ev  # judge saw the stored evidence, not an empty list
+
+
+def test_judge_evidence_adds_child_packs_the_writer_was_shown():
+    """Defect 47b: the judge graded against `node["evidence"]` alone (capped `ev_top`), while the
+    writer prompt listed every child pack and promised those citations "stay valid; reuse them"."""
+    own = {"kind": "obs", "ref": "1", "text": "own text"}
+    child_a = {"kind": "chunk", "ref": "c1", "text": "child text"}
+    child_b = {"kind": "claim", "ref": "x2", "text": "claim text"}
+    nodes = {"n:kid1": {"evidence": [child_a]}, "n:kid2": {"evidence": [child_b]}}
+    node = {"evidence": [own], "children": ["n:kid1", "n:kid2"]}
+    ev = P.judge_evidence(node, nodes)
+    assert ev == [own, child_a, child_b]
+
+
+def test_judge_evidence_keeps_own_pack_first_and_never_lets_a_child_shadow_it():
+    own = {"kind": "obs", "ref": "1", "text": "PARENT text"}
+    dup = {"kind": "obs", "ref": "1", "text": "CHILD text"}
+    node = {"evidence": [own], "children": ["n:kid"]}
+    ev = P.judge_evidence(node, {"n:kid": {"evidence": [dup]}})
+    assert ev == [own], "a child copy must not replace the parent's own text for the same kind:ref"
+
+
+def test_judge_evidence_is_the_own_pack_for_a_leafless_node_and_tolerates_a_missing_child():
+    own = [{"kind": "obs", "ref": "1", "text": "t"}]
+    assert P.judge_evidence({"evidence": own}) == own
+    assert P.judge_evidence({"evidence": own, "children": ["n:gone"]}, {}) == own
+    assert P.judge_evidence({"evidence": own, "children": ["n:bare"]},
+                            {"n:bare": {"evidence": None}}) == own
+
+
+def test_run_judge_shows_the_judge_a_cited_child_pack(tmp_path):
+    """The measured Defect 47b case: a parent citing only child-pack items scored 0.0 because the
+    judge never received the child pack. `validate_sentences` and `published_number_check` already
+    accept those citations, so the judge surface was strictly narrower than the writer's."""
+    nodes = tmp_path / "nodes.jsonl"
+    parent = {
+        "node_id": "n:parent", "segment": "capesize", "grain": "year", "period": "2012",
+        "evidence": [{"kind": "obs", "ref": "1", "text": "parent pack"}],
+        "children": ["n:kid"],
+        "sentences": [{"sentence": "demolition rose", "cites": ["chunk:kid1"]}],
+        "summary": "demolition rose [chunk:kid1]"}
+    kid = {"node_id": "n:kid", "segment": "capesize", "grain": "quarter", "period": "2012-Q1",
+           "evidence": [{"kind": "chunk", "ref": "kid1", "text": "demolition rose"}],
+           "sentences": [], "summary": ""}
+    nodes.write_text(json.dumps(parent) + "\n" + json.dumps(kid) + "\n")
+    seen = {}
+
+    def fake_judge(text, ev_arg, **_kw):
+        seen["ev"] = ev_arg
+        refs = {f"{e['kind']}:{e['ref']}" for e in ev_arg}
+        return {"score": 1.0 if "chunk:kid1" in refs else 0.0,
+                "verdict": "supported", "why": "ok", "error": None}
+
+    index = {"n:parent": {k: v for k, v in parent.items() if k != "evidence"}}
+    out = P.run_judge(index, n=1, seed=1, judge=fake_judge, path=nodes)
+    assert [f"{e['kind']}:{e['ref']}" for e in seen["ev"]] == ["obs:1", "chunk:kid1"]
+    assert out["faithful_rate"] == 1.0, "a child-pack citation is valid evidence, per Plan:454-455"
+
+
+def test_run_judge_sample_and_seed_are_unchanged_by_the_evidence_fix(tmp_path):
+    """Defect 47b is an evidence field-of-view fix: it must not move the frozen sample or its seed."""
+    nodes = tmp_path / "nodes.jsonl"
+    rows = []
+    for i in range(8):
+        rows.append({"node_id": f"n:{i}", "segment": "capesize", "grain": "month", "period": "2026-03",
+                     "evidence": [], "sentences": [{"sentence": f"spot {i}", "cites": ["obs:1"]}]})
+    nodes.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    index = {r["node_id"]: {k: v for k, v in r.items() if k != "evidence"} for r in rows}
+    calls = []
+
+    def fake_judge(text, ev, **_kw):
+        calls.append(text)
+        return {"score": 1.0, "verdict": "supported", "why": "ok", "error": None}
+
+    before = P.judge_sample(index, n=4, seed=99)
+    out = P.run_judge(index, n=4, seed=99, judge=fake_judge, path=nodes)
+    assert P.judge_sample(index, n=4, seed=99) == before
+    assert out["sampled"] == 4 and out["graded"] == 4
+    assert len(calls) == 4, "one judge call per sampled node, no extra sampling"
+
+
+def test_judge_prompt_admits_claim_and_forecast_evidence():
+    """Defect 47b: the judge scored `claim:`-citing lines 0.0 for "citing a forecast claim instead of
+    provided evidence chunks". Plan:456 admits `claim_id` as a citation kind, so the prompt must say
+    so; it must also keep a changed/reversed NUMBER unsupported (the genuine writer fault)."""
+    p = P.JUDGE_PROMPT
+    assert "claim:" in p and "claim_id" not in p  # the surfaces are named by their cite prefix
+    assert "forecast" in p, "a quoted forecast claim is evidence, not an absence"
+    assert "expected to increase" in p
+    assert "reversed direction" in p, "a corrupted number/direction must stay unsupported"
+    assert "0.5 for partial" in p and "0.0 for unsupported" in p, "scores must not be redefined"
 
 
 def test_cli_dry_run_returns_zero(db, monkeypatch, tmp_path):

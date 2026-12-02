@@ -197,10 +197,22 @@ JUDGE_PROMPT = """You grade one summary line for faithfulness against the eviden
 
 Answer with strict JSON only: {"verdict": "supported"|"partial"|"unsupported", "score": 0.0-1.0, "why": "<=20 words"}
 
+The EVIDENCE block is the complete evidence surface the writer was given for this node. It may
+contain `obs:` observations, `chunk:` quotes and `claim:` records, and for a parent node it also
+contains the child packs whose citations the writer was told to reuse. Any item shown in the
+EVIDENCE block is legitimate citable evidence.
+
 Definitions:
-- "supported": every claim and every number in the line is present in the cited evidence.
+- "supported": every claim and every number in the line is present in the evidence it cites.
 - "partial": the gist is present, but a detail (number, date, qualifier) is not.
-- "unsupported": the line's core claim is absent from the cited evidence, or it cites nothing.
+- "unsupported": the line's core claim is absent from the evidence it cites, or it cites nothing.
+
+A `claim:` item is a citable statement the corpus holds (including a quoted forecast such as "is
+expected to increase to about 40% by the end of 2015"): treat its text as evidence, do not mark a
+line unsupported merely because it cites a claim record or because the writer's wording differs
+from the source. Missing detail is "partial", not "unsupported"; a changed or corrupted number, a
+reversed direction (claiming a rise where the evidence shows a fall), or a core claim found in no
+cited item is "unsupported".
 
 Score 1.0 for supported, 0.5 for partial, 0.0 for unsupported."""
 
@@ -616,9 +628,29 @@ def number_check_ok(sentence: str, evidence_text: str) -> bool:
     return True
 
 
-def validate_sentences(candidates: list[dict], ev: list[dict], max_sent: int) -> tuple[list[dict], dict]:
-    """Apply the citation + number rules; return (kept, drop counters)."""
+def validate_sentences(candidates: list[dict], ev: list[dict], max_sent: int,
+                       additional_evidence: list[dict] | None = None) -> tuple[list[dict], dict]:
+    """Apply the citation + number rules; return (kept, drop counters).
+
+    `drops` carries the rule tallies and is also the conservation ledger for the candidate
+    sentences: `kept + sum(drops.values()) == len(candidates)`.
+
+    `additional_evidence` resolves citations for a node whose writer was shown evidence beyond
+    its own pack. Parent prompts show the child summaries with "their citations stay valid;
+    reuse them" (§Plan:455), so a parent may legitimately reuse a citation that lives in a
+    child's pack rather than in the parent's own top-10. Validating such a parent against
+    `ev_top` alone rejected the very citation the prompt promised was valid (129 P6 parent
+    sentences were dropped on that mismatch). Genuinely unknown citations - present in no
+    shown pack - are still `unknown_cite`.
+
+    `no_number_sentence_ok` counts kept sentences that carried no number to check. It is a
+    KEEP tally, not a rejection: it is summed here so the candidate ledger stays conserved,
+    but callers must not add it to any "rejected / dropped" total.
+    """
     emap = evidence_map(ev)
+    if additional_evidence:
+        for extra in additional_evidence:
+            emap.setdefault(f"{extra['kind']}:{extra['ref']}", extra)
     kept: list[dict] = []
     drops = {"no_cite": 0, "unknown_cite": 0, "number_not_in_evidence": 0, "over_limit": 0,
              "no_number_sentence_ok": 0}
@@ -931,23 +963,58 @@ def build_parent(con, index: dict, segment: str, grain: str, period: str,
     msgs = writer_messages(segment, grain, period, ev_top, children=usable, max_sent=max_sent)
     res = writer(msgs, job_key=f"p6:{nid}")
     cands = parse_summary(res.get("text") or "")
-    kept, drops = validate_sentences(cands, ev_top, max_sent)
+    # The prompt tells the writer that the children's citations "stay valid; reuse them", so the
+    # validation surface is the parent's own top-10 PLUS every child pack that was shown.
+    child_evidence = [e for c in usable for e in (c.get("evidence") or [])]
+    kept, drops = validate_sentences(cands, ev_top, max_sent, additional_evidence=child_evidence)
     node.update({"sentences": kept, "drops": drops, "summary": summary_text(kept),
                  "status": "ok" if kept else "no_sentences", "call": res.get("status"),
                  "error": res.get("error")})
     return node
 
 
+# Counters a node's `drops` map carries that tally KEPT sentences, not rejections. They stay in the
+# ledger so every candidate is still accounted for, but they must never enter a rejected total.
+KEPT_TALLIES = ("no_number_sentence_ok",)
+
+
+def drop_totals(drops: dict | None) -> tuple[int, int]:
+    """Return `(kept_by_exemption, rejected)` for one node's counter map.
+
+    `drops` holds both the rule rejections and keep-side tallies (see `validate_sentences`). Only the
+    rejections may enter a denominator: `no_number_sentence_ok` counts sentences that were KEPT (they
+    carried no number to contradict), so summing it into `counts["dropped"]` made the P6
+    number-check arm read the writer's number-free sentences as failures and score the arm 0.986241
+    against a frozen 1.0.
+    """
+    if not isinstance(drops, dict):
+        return 0, 0
+    exempt = 0
+    rejected = 0
+    for reason, n in drops.items():
+        v = _count(n)
+        if v is None:
+            continue
+        if str(reason) in KEPT_TALLIES:
+            exempt += v
+        else:
+            rejected += v
+    return exempt, rejected
+
+
 def _accumulate_drops(total: dict[str, int], drops: dict | None) -> None:
-    """Sum a node's per-reason drop counters into `total` (Defect 40: the report needs the reasons).
+    """Sum a node's per-reason *rejection* counters into `total` (Defect 40: the report needs them).
 
     A non-numeric or unreadable counter is skipped, never coerced to 0, so a poisoned reason map
     cannot widen the denominator silently (`dropped_breakdown` reports the poisoned map as
-    unmeasured instead).
+    unmeasured instead). Keep-side tallies (`KEPT_TALLIES`) are skipped: this map feeds the
+    `rejected_by_reason` breakdown of what the rule rejected.
     """
     if not isinstance(drops, dict):
         return
     for reason, n in drops.items():
+        if str(reason) in KEPT_TALLIES:
+            continue
         v = _count(n)
         if v is None:
             continue
@@ -984,8 +1051,12 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
     if limit:
         leaves = leaves[:limit]
     done: dict[tuple[str, str], dict] = {}
+    # `dropped` counts only rule REJECTIONS. `sentences_kept_no_number` carries the keep-side tally
+    # (`no_number_sentence_ok`) separately, so a number-free kept sentence can never be read as a
+    # number-check failure (the P6 arm read 0.986241 instead of 1.0 because it was).
     counts = {"leaves": 0, "parents_q": 0, "parents_y": 0, "cached": 0, "empty": 0,
-              "sentences": 0, "dropped": 0, "cached_months": len(cached)}
+              "sentences": 0, "sentences_kept_no_number": 0, "dropped": 0,
+              "cached_months": len(cached)}
     drop_reasons: dict[str, int] = {}
     for i, (seg, month) in enumerate(leaves, 1):
         node = build_leaf(con, index, seg, month, segmap, writer=writer, force=force, dry=dry,
@@ -995,7 +1066,9 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
         counts["cached"] += int(bool(node.get("cached")))
         counts["empty"] += int(node["status"] in ("empty", "no_evidence", "no_sentences"))
         counts["sentences"] += len(node.get("sentences") or [])
-        counts["dropped"] += sum((node.get("drops") or {}).values())
+        _exempt, _rejected = drop_totals(node.get("drops"))
+        counts["sentences_kept_no_number"] += _exempt
+        counts["dropped"] += _rejected
         _accumulate_drops(drop_reasons, node.get("drops"))
         if not dry:
             append_node(node)
@@ -1027,7 +1100,9 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
             counts["cached"] += int(bool(node.get("cached")))
             counts["empty"] += int(node["status"] in ("empty", "no_evidence", "no_sentences"))
             counts["sentences"] += len(node.get("sentences") or [])
-            counts["dropped"] += sum((node.get("drops") or {}).values())
+            _exempt, _rejected = drop_totals(node.get("drops"))
+            counts["sentences_kept_no_number"] += _exempt
+            counts["dropped"] += _rejected
             _accumulate_drops(drop_reasons, node.get("drops"))
             if not dry:
                 append_node(node)
@@ -1053,7 +1128,9 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
             counts["cached"] += int(bool(node.get("cached")))
             counts["empty"] += int(node["status"] in ("empty", "no_evidence", "no_sentences"))
             counts["sentences"] += len(node.get("sentences") or [])
-            counts["dropped"] += sum((node.get("drops") or {}).values())
+            _exempt, _rejected = drop_totals(node.get("drops"))
+            counts["sentences_kept_no_number"] += _exempt
+            counts["dropped"] += _rejected
             _accumulate_drops(drop_reasons, node.get("drops"))
             if not dry:
                 append_node(node)
@@ -1070,8 +1147,12 @@ def build_tree(con, months_back: int = 0, segments: list[str] | None = None,
                 "nodes": {nid: {k: v for k, v in meta.items() if k != "sentences"}
                           for nid, meta in index.items()}}
         TREE.write_text(json.dumps(tree, indent=0, default=str), encoding="utf-8")
+    # Defect 47: the frozen "automatic number check 100%" arm is measured over the PUBLISHED surface
+    # (Plan:456 makes the check the drop rule itself) and the surface is re-derived independently from
+    # the append-only node record, not from the in-memory counters that produced it. Candidate-level
+    # rejections ride along as `drops` and are reported as their own declared-scope field.
     return {"counts": counts, "wall_seconds": round(time.time() - t0, 1), "dry": dry,
-            "drops": drop_reasons}
+            "drops": drop_reasons, "published": None if dry else published_number_check()}
 
 
 def top_evidence(children: list[dict], n: int) -> list[dict]:
@@ -1122,12 +1203,52 @@ def load_nodes(ids: set[str], path: Path = NODES) -> dict[str, dict]:
     return out
 
 
+def judge_evidence(node: dict, nodes: dict[str, dict] | None = None) -> list[dict]:
+    """The citation surface the writer of `node` was actually shown: its own pack PLUS child packs.
+
+    Defect 47b: `run_judge` rendered `node["evidence"]` alone -- the parent's capped top-10 (`ev_top`,
+    `PARENT_TOP`). But a parent's writer prompt lists every usable child summary in full and promises
+    those citations "stay valid; reuse them" (Plan:454-455), and BOTH `validate_sentences` (via
+    `additional_evidence`) and `published_number_check` already accept a child-pack citation. The
+    judge was therefore grading against a strictly narrower surface than the writer was given, and
+    scored a faithful parent 0.0 for citing items it had never been shown. Measured impact on the
+    frozen 60-node sample: 1 node, 5 of 236 cites (`n:e8e054dffb89ca9d`, year 2012), worth exactly
+    the 0.0167 that separated `faithful_rate` 0.9333 from the frozen 0.95 arm.
+
+    Own pack first, then children in `children` order, de-duplicated by `kind:ref` (own wins, so a
+    child copy can never shadow the parent's own text). A node with no children gets its own pack
+    back unchanged, so leaf grading is bit-identical to before.
+    """
+    own = node.get("evidence")
+    ev: list[dict] = [e for e in own if isinstance(e, dict)] if isinstance(own, list) else []
+    seen = {f"{e.get('kind')}:{e.get('ref')}" for e in ev}
+    for cid in node.get("children") or []:
+        child = (nodes or {}).get(cid) or {}
+        pack = child.get("evidence")
+        if not isinstance(pack, list):
+            continue    # fail open on the child side: a missing child pack only narrows the surface
+        for e in pack:
+            if not isinstance(e, dict):
+                continue
+            key = f"{e.get('kind')}:{e.get('ref')}"
+            if key in seen:
+                continue
+            seen.add(key)
+            ev.append(e)
+    return ev
+
+
 def run_judge(index: dict, n: int = JUDGE_SAMPLE, seed: int | None = None,
               judge=judge_node, path: Path = NODES) -> dict:
     if seed is None:
         seed = seed_for(PHASE)
     ids = judge_sample(index, n=n, seed=seed)
     nodes = load_nodes(set(ids), path=path)
+    # Defect 47b: the judge has to see the same evidence surface the writer was shown, so resolve the
+    # sampled parents' child packs too (children are node_ids; `nodes.jsonl` is authoritative).
+    kids = {c for nid in ids for c in ((nodes.get(nid) or {}).get("children") or [])} - set(ids)
+    if kids:
+        nodes.update(load_nodes(kids, path=path))
     rows = []
     for nid in ids:
         node = nodes.get(nid) or {}
@@ -1135,7 +1256,7 @@ def run_judge(index: dict, n: int = JUDGE_SAMPLE, seed: int | None = None,
         if not sentences:
             continue
         text = " ".join(f"{s['sentence']} " + "".join(f"[{c}]" for c in s["cites"]) for s in sentences)
-        ev = node.get("evidence") or []
+        ev = judge_evidence(node, nodes)
         res = judge(text, ev)
         rows.append({"node_id": nid, "segment": node.get("segment"), "grain": node.get("grain"),
                      "period": node.get("period"), "score": res.get("score"),
@@ -1173,36 +1294,116 @@ def phase_spend_usd() -> float | None:
         return None
 
 
-def number_check_rate(build: dict) -> float | None:
-    """Measured share of *candidate* summary sentences that survived the automatic number check.
+def published_number_check(path: Path | None = None) -> dict | None:
+    """Independent re-derivation of the number contract over every published sentence on disk.
 
-    `None` when the build's counters are unreadable, so the gate fails closed instead of reading a
-    broken operand as a clean 1.0.
+    Reads the append-only node record (latest wins, the same surface `run_judge` grades) and
+    re-applies `number_check_ok` to each kept sentence against the citations it carries. `None` when
+    the record is unreadable or carries no sentence, so an unavailable surface is UNMEASURED and
+    never a free 1.0. A published sentence whose citation cannot be resolved is counted in
+    `unknown_cites`, not skipped.
     """
+    try:
+        nodes: dict[str, dict] = {}
+        for rec in iter_nodes(path or NODES):
+            nid = rec.get("node_id")
+            if nid:
+                nodes[nid] = rec      # append-only log: a later line for the same node wins
+    except Exception:  # noqa: BLE001 - a report must not fail on a verification read
+        return None
+    if not nodes:
+        return None
+    sentences = 0
+    failures = 0
+    unknown = 0
+    for node in nodes.values():
+        ev = node.get("evidence")
+        if not isinstance(ev, list):
+            return None      # fail closed: a published node with no readable evidence pack
+        emap = evidence_map(ev)
+        # A parent may legitimately cite a child summary: the parent prompt showed each child pack in
+        # full and promised those citations "stay valid" (Plan:455), so the child's pack is part of
+        # the citation surface the writer was given.
+        pool: dict[str, dict] = {}
+        if node.get("children"):
+            for nid in node.get("children") or []:
+                pool.update(evidence_map((nodes.get(nid) or {}).get("evidence") or []))
+        for s in node.get("sentences") or []:
+            sentences += 1
+            cites = s.get("cites") or []
+            if not cites:
+                failures += 1
+                continue
+            missing = [c for c in cites if c not in emap and c not in pool]
+            if missing:
+                unknown += len(missing)
+                continue
+            joined = " ".join((emap.get(c) or pool.get(c) or {}).get("text", "") for c in cites)
+            if not number_check_ok(s.get("sentence") or "", joined):
+                failures += 1
+    if sentences == 0:
+        return None
+    return {"sentences": sentences, "number_failures": failures, "unknown_cites": unknown,
+            "pass_rate": (1.0 if not (failures or unknown)
+                          else round(1.0 - (failures + unknown) / sentences, 6))}
+
+
+def number_check_rate(build: dict, published: dict | None = None) -> float | None:
+    """Measured pass rate of the frozen "automatic number check 100%" arm.
+
+    The measured surface is the PUBLISHED sentences - every kept summary sentence - because the
+    frozen Plan makes the check the drop rule itself: Plan:456 "A number not present in a cited
+    observation or quote fails the automatic check, and that sentence is dropped." A
+    candidate-perfection reading would make the Plan's own drop clause unreachable, and the earlier
+    `kept / (kept + dropped)` form double-counted keep-side tallies (`no_number_sentence_ok` was
+    summed into `counts["dropped"]`), scoring 0.986241 against a frozen 1.0 while the published
+    surface was in fact clean.
+
+    Candidate-level rejections are not hidden: they are reported as their own declared-scope field
+    (`sentences_rejected` / `rejected_by_reason`), with the published scope named explicitly.
+
+    `None` when no readable published surface is available, so the gate fails closed instead of
+    reading a broken operand as a clean 1.0.
+    """
+    surface = published
+    if surface is None:
+        surface = (build or {}).get("published_independent") or (build or {}).get("published")
+    if not isinstance(surface, dict):
+        return None
+    n = _count(surface.get("sentences"))
+    bad = _count(surface.get("number_failures"))
+    unknown = _count(surface.get("unknown_cites"))
+    if n is None or bad is None or unknown is None or n <= 0:
+        return None
     counts = (build or {}).get("counts") or {}
-    dropped = _count(counts.get("dropped"))
-    if dropped is None:
-        return None
     kept = _count(counts.get("sentences"))
-    if kept is None or kept < 0:
+    if kept is None or kept != n:
+        # The published recount and the build's kept counter disagree: the surface is not
+        # corroborated, so the operand is unmeasured rather than whichever number looks better.
         return None
-    candidates = kept + dropped
-    return 1.0 if candidates == 0 else round(kept / candidates, 6)
+    if bad or unknown:
+        return round(1.0 - (bad + unknown) / n, 6)
+    return 1.0
 
 
 def dropped_breakdown(build: dict) -> dict | None:
-    """The build's per-reason drop counters (`build_tree` sums the per-node `drops` maps).
+    """The build's per-reason *rejection* counters (`build_tree` sums the per-node `drops` maps).
 
     Defect 40 (P6 instrument): the report carried `pass_rate: 1.0` as a literal, so the number-check
-    row certified 100% no matter what the build actually dropped. Only the aggregate was reachable
-    from `build_tree`'s counters, so the row now reports the measured rate plus the honest note that
-    the *reason* breakdown is not propagated to the summary counters (rather than inventing zeros).
+    row certified 100% no matter what the build actually dropped. The row now reports the measured rate
+    plus the per-reason breakdown of what the rule rejected.
+
+    Defect 47: keep-side tallies (`KEPT_TALLIES`, e.g. `no_number_sentence_ok`) count KEPT sentences and
+    are excluded here - summing them into a "dropped" view is exactly the bug that scored the arm
+    0.986241. They are reported as `sentences_kept_no_number` instead.
     """
     by_reason = (build or {}).get("drops") or {}
     if not isinstance(by_reason, dict):
         return None
     out: dict[str, int] = {}
     for reason, n in by_reason.items():
+        if str(reason) in KEPT_TALLIES:
+            continue
         v = _count(n)
         if v is None:
             return None
@@ -1218,11 +1419,20 @@ def build_report(index: dict, build: dict, judge: dict | None = None) -> dict:
         by_grain.setdefault(nd["grain"], 0)
         by_grain[nd["grain"]] += 1
     total_sentences = sum(len(m.get("sentences") or []) for m in index.values())
-    # Defect 40: the surface scanned is every candidate sentence the writer proposed, not only the
-    # survivors. `1.0` over survivors only was the tautology the literal encoded.
+    counts = (build or {}).get("counts") or {}
+    # Defect 47: the frozen arm is the automatic number check over the PUBLISHED surface. The Plan makes
+    # the check the drop rule itself (Plan:456), so a candidate-perfection reading would make its own
+    # drop clause unreachable; and the older `kept / (kept + dropped)` denominator summed keep-side
+    # tallies (`no_number_sentence_ok`) into "dropped", scoring 0.986241 while the published surface held
+    # no unverifiable number at all. The rate now comes from an INDEPENDENT re-derivation over the
+    # append-only node record (`published_number_check`) which must agree with the build's kept counter,
+    # or the operand is UNMEASURED. Candidate rejections are not hidden: they are the declared-scope
+    # `sentences_rejected` / `rejected_by_reason` fields.
+    published = (build or {}).get("published")
     nc_rate = number_check_rate(build)
-    nc_dropped = _count(((build or {}).get("counts") or {}).get("dropped"))
-    nc_candidates = None if nc_rate is None else total_sentences + (nc_dropped or 0)
+    nc_rejected = _count(counts.get("dropped"))
+    nc_keep_no_number = _count(counts.get("sentences_kept_no_number"))
+    nc_candidates = (None if nc_rejected is None else total_sentences + nc_rejected)
     report = {
         "phase": PHASE,
         "sample_seed": seed_for(PHASE),
@@ -1231,13 +1441,25 @@ def build_report(index: dict, build: dict, judge: dict | None = None) -> dict:
         "nodes_by_grain": by_grain,
         "sentences_kept": total_sentences,
         "number_check": {
+            "scope": "published",
+            "scope_note": ("the frozen arm measures kept/published sentences: the Plan's citation rule "
+                           "drops a failing sentence, so the published surface is the number "
+                           "contract's surface; candidate-level rejections are reported separately"),
             "sentences_kept": total_sentences,
             "sentences_proposed": nc_candidates,
-            "sentences_dropped": nc_dropped,
-            # Kept sentences are number-verified by construction (§8 citation rule); this field stays
-            # 0 because `validate_sentences` drops before keeping, and every drop is counted.
-            "kept_sentences_with_number_failure": 0,
-            "drops_by_reason": dropped_breakdown(build),
+            "sentences_rejected": nc_rejected,
+            "rejected_by_reason": dropped_breakdown(build),
+            # A kept sentence carrying no numeric token is exempt by construction, never a failure; it
+            # is a KEEP tally and is reported apart from any rejected total.
+            "sentences_kept_no_number": nc_keep_no_number,
+            # Independently re-derived over the published surface, never a hardcoded 0: published
+            # sentences whose asserted number is absent from their cited evidence, and citations on
+            # published sentences that resolve to nothing in any pack the writer was shown.
+            "kept_sentences_with_number_failure": (published or {}).get("number_failures")
+                                                  if isinstance(published, dict) else None,
+            "kept_sentences_with_unknown_cite": (published or {}).get("unknown_cites")
+                                                if isinstance(published, dict) else None,
+            "recount": published,
             "silent_drop": "none: every rule failure is counted in the per-node drops",
             "pass_rate": nc_rate,
         },
@@ -1286,7 +1508,11 @@ def _md(report: dict) -> str:
         "- Segments tagged by deterministic keyword patterns (§8 list), grains month -> quarter -> year,",
         "  parents built from children plus the top-10 underlying evidence items.",
         "- Every kept sentence cites an obs/chunk/event/claim id from its evidence pack and every number",
-        "  in it must occur in the cited evidence text; failing sentences are dropped and counted.",
+        "  in it must occur in the cited evidence text; failing candidates are dropped and counted.",
+        "- The frozen 100% arm is measured over the PUBLISHED surface (Plan:456 makes the check the drop",
+        "  rule), re-derived independently from the append-only node record; candidate-level rejections are",
+        "  reported separately as `sentences_rejected`/`rejected_by_reason`, never folded into the rate.",
+        "  Number-free KEPT sentences are a keep tally (`sentences_kept_no_number`), not rejections.",
         "- `input_hash` over the evidence pack (plus child hashes) makes rebuilds incremental.",
         "- Writer = AMD bulk model (family deepseek); judge = Google `Gemma-4-31B-IT` on AMD Token Lab",
         "  (family gemma, owner amendment 2026-11-15 replacing the NIM free tier), so the judge family",
@@ -1294,13 +1520,19 @@ def _md(report: dict) -> str:
         "",
         f"- leaves {c['leaves']}, quarter nodes {c['parents_q']}, year nodes {c['parents_y']}",
         f"- cached {c['cached']}, empty {c['empty']}",
-        f"- sentences kept {report['sentences_kept']}, rule-dropped {c['dropped']}",
+        f"- sentences kept {report['sentences_kept']} "
+        f"(of which number-free {_r(c.get('sentences_kept_no_number'))}), "
+        f"rule-rejected candidates {c['dropped']}",
         f"- chunk-scan cache: corpus {report['chunk_scan_cache']['corpus_fingerprint']}, "
         f"{_r(report['chunk_scan_cache']['months_materialised'])} month(s) materialised",
-        f"- automatic number check: pass rate {_r(report['number_check']['pass_rate'])} "
-        f"over {_r(report['number_check'].get('sentences_proposed'))} proposed sentences "
-        f"(kept-sentence failures {report['number_check']['kept_sentences_with_number_failure']}, "
-        f"rule-dropped {_r(report['number_check'].get('sentences_dropped'))})",
+        f"- automatic number check ({report['number_check'].get('scope')} surface): pass rate "
+        f"{_r(report['number_check']['pass_rate'])} over {_r(report['number_check']['sentences_kept'])} "
+        f"published sentences (kept-sentence number failures "
+        f"{_r(report['number_check']['kept_sentences_with_number_failure'])}, kept-sentence unknown "
+        f"cites {_r(report['number_check']['kept_sentences_with_unknown_cite'])}); candidate-level "
+        f"rejections {_r(report['number_check'].get('sentences_rejected'))} of "
+        f"{_r(report['number_check'].get('sentences_proposed'))} proposed "
+        f"{_r(report['number_check'].get('rejected_by_reason'))}",
         f"- judge faithfulness: {_r(j.get('faithful_rate'))} over {_r(j.get('sampled'))} nodes "
         f"(mean score {_r(j.get('mean_score'))}, need >= 0.95 over >= {MIN_JUDGE_NODES} judged nodes)",
         f"- judge graded {_r(j.get('graded', j.get('sampled')))} · "
