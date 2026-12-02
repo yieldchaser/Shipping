@@ -2438,3 +2438,12 @@ issue_date,report_week,sector,vessel_type,price_usd_mill,source_file
 2026-11-23,47,Tanker,Aframax,78.0,xclusiv_24_11_2026_xclusiv_shipbrokers_weekly_23rd_november_2026.pdf
 2026-11-23,47,Tanker,Panamax,62.5,xclusiv_24_11_2026_xclusiv_shipbrokers_weekly_23rd_november_2026.pdf
 2026-11-23,47,Tanker,MR2,52.5,xclusiv_24_11_2026_xclusiv_shipbrokers_weekly_23rd_november_2026.pdf
+2026-11-30,48,Dry,Capesize,76.5,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,Kamsarmax,39.5,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,Ultramax,36.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,Handysize,31.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Tanker,VLCC,131.8,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Tanker,Suezmax,90.8,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Tanker,Aframax,78.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Tanker,Panamax,62.5,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Tanker,MR2,52.5,xclusiv_2026_xclusiv-2026_11_30.pdf

@@ -1896,3 +1896,10 @@ issue_date,report_week,sector,index_name,index_value,prev_value,change_pct,avg_y
 2026-11-23,47,Dry,BHSI,1072.0,1047.0,2.4%,846.0,661.0,704.0,xclusiv_24_11_2026_xclusiv_shipbrokers_weekly_23rd_november_2026.pdf
 2026-11-23,47,Wet,BDTI,5081.0,4483.0,13.3%,3205.0,1068.0,1094.0,xclusiv_24_11_2026_xclusiv_shipbrokers_weekly_23rd_november_2026.pdf
 2026-11-23,47,Wet,BCTI,2581.0,2592.0,-0.4%,1634.0,667.0,821.0,xclusiv_24_11_2026_xclusiv_shipbrokers_weekly_23rd_november_2026.pdf
+2026-11-30,48,Dry,BDI,3137.0,2898.0,8.2%,2631.0,1676.0,1756.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,BCI,5023.0,4502.0,11.6%,4127.0,2557.0,2724.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,BPI,2315.0,2140.0,8.2%,2059.0,1483.0,1570.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,BSI,1818.0,1810.0,0.4%,1525.0,1128.0,1243.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Dry,BHSI,1087.0,1072.0,1.4%,851.0,661.0,704.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Wet,BDTI,5109.0,5081.0,0.6%,3245.0,1068.0,1094.0,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-11-30,48,Wet,BCTI,2478.0,2581.0,-4.0%,1652.0,667.0,821.0,xclusiv_2026_xclusiv-2026_11_30.pdf

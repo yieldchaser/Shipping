@@ -5269,3 +5269,22 @@ issue_date,report_week,record_type,sector,vessel_type,size,price_current_usd_m,p
 2026-11-24,47,reported_order,,Gas Carrier,"90,000 cbm",,,,2,"HD Hyundai Samho, S. Korea",2030,2030,Japanese (K Line),$ 116.0m,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
 2026-11-24,47,reported_order,,Offshore,"4,000 dwt",,,,7,"Fujian Shipbuilding, China",2028-2030,2028-2030,Chinese (COSL),undisclosed,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
 2026-11-24,47,reported_order,,PCTC,"7,000 ceu",,,,2,"GSI, China",2031,2031,Singapore based (Singapore Shipping Corp),undisclosed,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Bulkers,Newcastlemax,205k,80.0,80.0,0.0%,,,,,$80.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Bulkers,Capesize,180k,76.5,76.5,0.0%,,,,,$76.5m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Bulkers,Kamsarmax,82k,38.5,38.5,0.0%,,,,,$38.5m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Bulkers,Ultramax,63k,36.0,36.0,0.0%,,,,,$36.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Bulkers,Handysize,38k,31.0,31.0,0.0%,,,,,$31.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Tankers,VLCC,300k,132.0,132.0,0.0%,,,,,$132.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Tankers,Suezmax,160k,91.0,91.0,0.0%,,,,,$91.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Tankers,Aframax,115k,79.5,79.5,0.0%,,,,,$79.5m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Tankers,MR,50k,52.5,52.5,0.0%,,,,,$52.5m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Gas,LNG 174k cbm,,245.0,245.0,0.0%,,,,,$245.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Gas,MGC LPG 55k cbm,,86.0,86.0,0.0%,,,,,$86.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,indicative_price,Gas,SGC LPG 25k cbm,,62.0,62.0,0.0%,,,,,$62.0m,,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Bulker,"211,000 dwt",81.0,,,2,"Jiangsu Haitong Offshore Engineering, China",2030,HK based (TCC Group),$ 81.0m,eco,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Bulker,"82,000 dwt",,,,1,"CSSC Huangpu Wenchong Shipbuilding, China",,,Chinese (Shenzhen Energy Transport),$ 44.4m,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Tanker,"50,000 dwt",,,,2,"K SB Jinhae, China",2029,Vietnamese (VOSCO),undisclosed,"LNG Ready, Methanol Ready",intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Containership,"24,000 teu",230.0,,,12,"Hengli Heavy Industries, China",2030-2031,Danish (AP Moller-Maersk),$ 230.0m,LNG dual fuel,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Gas Carrier,"174,000 cbm",,,,2,"Hudong-Zhonghua, China",2030,Nigerian (Bonny Gas),undisclosed,Option exercise,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Gas Carrier,"86,700 cbm",116.0,,,1,"KHI, Japan",2029,Japanese (Kumiai Navigation),$ 116.0m,"LPG dual fuel, against 10-year charter to AltaGas",intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,reported_order,,Gas Carrier,"45,000 cbm",,,,2,"HD Hyundai Heavy, S. Korea",2029,Turkish (Yasa Holding),undisclosed,LPG,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf

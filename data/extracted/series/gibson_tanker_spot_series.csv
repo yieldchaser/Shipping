@@ -3681,3 +3681,17 @@ issue_date,report_week,category,market_type,route_code,vessel_class,route_descri
 2026-11-20,47,Dirty Tanker Spot,Spot Worldscale,TD20,Suezmax,Suezmax WAF-UKC,23.0,331.0,307.0,731.0,531.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-20_cracks-are-showing.html
 2026-11-20,47,Dirty Tanker Spot,Spot Worldscale,TD25,Aframax,Aframax USG-UKC,302.0,597.0,294.0,652.0,582.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-20_cracks-are-showing.html
 2026-11-20,47,Dirty Tanker Spot,Spot Worldscale,TD3C,VLCC,VLCC AG-China,1.0,1016.0,1014.0,1208.0,1081.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-20_cracks-are-showing.html
+2026-11-27,48,Clean Tanker Spot,$/day TCE,TC1,LR2,LR2 AG-Japan,2250.0,326000.0,323750.0,304000.0,,,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,$/day TCE,TC18,MR,MR USG-Brazil,17500.0,52750.0,35250.0,84750.0,50250.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,$/day TCE,TC5,LR1,LR1 AG-Japan,1000.0,221000.0,220000.0,223000.0,210000.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,$/day TCE,TC7,MR,MR Singapore-EC Aus,-10750.0,36000.0,46750.0,75500.0,60250.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,Spot Worldscale,TC1,LR2,LR2 AG-Japan,4.0,1053.0,1049.0,1003.0,,,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,Spot Worldscale,TC18,MR,MR USG-Brazil,98.0,394.0,296.0,582.0,398.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,Spot Worldscale,TC5,LR1,LR1 AG-Japan,0.0,994.0,993.0,1021.0,963.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Clean Tanker Spot,Spot Worldscale,TC7,MR,MR Singapore-EC Aus,-66.0,326.0,392.0,579.0,473.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Dirty Tanker Spot,$/day TCE,TD20,Suezmax,Suezmax WAF-UKC,32500.0,209750.0,177250.0,417750.0,298750.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Dirty Tanker Spot,$/day TCE,TD25,Aframax,Aframax USG-UKC,-35250.0,157000.0,192250.0,229750.0,181500.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Dirty Tanker Spot,$/day TCE,TD3C,VLCC,VLCC AG-China,22250.0,1152250.0,1130000.0,1408750.0,1224500.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Dirty Tanker Spot,Spot Worldscale,TD20,Suezmax,Suezmax WAF-UKC,49.0,380.0,331.0,714.0,532.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Dirty Tanker Spot,Spot Worldscale,TD25,Aframax,Aframax USG-UKC,-96.0,501.0,597.0,707.0,584.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Dirty Tanker Spot,Spot Worldscale,TD3C,VLCC,VLCC AG-China,18.0,1034.0,1016.0,1263.0,1104.0,Q4,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html

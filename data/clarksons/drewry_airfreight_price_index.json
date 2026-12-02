@@ -1,12 +1,5 @@
 [
   {
-    "date": "2024-11-01",
-    "composite_airfreight_rate_usd_kg": 4.0,
-    "asia_us_eastbound_usd_kg": 6.57,
-    "asia_europe_westbound_usd_kg": 5.95,
-    "europe_us_westbound_usd_kg": 1.16
-  },
-  {
     "date": "2024-12-01",
     "composite_airfreight_rate_usd_kg": 4.78,
     "asia_us_eastbound_usd_kg": 8.08,
@@ -166,5 +159,12 @@
     "asia_us_eastbound_usd_kg": 8.12,
     "asia_europe_westbound_usd_kg": 5.32,
     "europe_us_westbound_usd_kg": 1.94
+  },
+  {
+    "date": "2026-11-01",
+    "composite_airfreight_rate_usd_kg": 4.47,
+    "asia_us_eastbound_usd_kg": 8.83,
+    "asia_europe_westbound_usd_kg": 6.13,
+    "europe_us_westbound_usd_kg": 2.07
   }
 ]

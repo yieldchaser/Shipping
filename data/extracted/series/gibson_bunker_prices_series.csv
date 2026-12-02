@@ -1051,3 +1051,7 @@ issue_date,report_week,port,grade,change_wow,price_current,price_prev,price_last
 2026-11-20,47,Rotterdam,LSMGO,-86.0,1126.0,1213.0,1401.0,corpus/01-brokers/gibson/html/2026/2026-11-20_cracks-are-showing.html
 2026-11-20,47,Rotterdam,VLSFO,-46.0,688.0,734.0,747.0,corpus/01-brokers/gibson/html/2026/2026-11-20_cracks-are-showing.html
 2026-11-20,47,Singapore,VLSFO,12.0,839.0,827.0,926.0,corpus/01-brokers/gibson/html/2026/2026-11-20_cracks-are-showing.html
+2026-11-27,48,Fujairah,VLSFO,-17.0,791.0,808.0,988.0,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Rotterdam,LSMGO,-66.0,1061.0,1126.0,1401.0,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Rotterdam,VLSFO,-21.0,667.0,688.0,768.0,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html
+2026-11-27,48,Singapore,VLSFO,-38.0,801.0,839.0,985.0,corpus/01-brokers/gibson/html/2026/2026-11-27_long-haul-by-default.html

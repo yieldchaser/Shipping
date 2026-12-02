@@ -2357,3 +2357,12 @@ issue_date,report_week,fuel_grade,port,price_usd_per_mt,prior_price_usd_per_mt,c
 2026-11-24,47,VLSFO,Rotterdam,705.5,743.5,-5.1%,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
 2026-11-24,47,VLSFO,Houston,720.5,737.0,-2.2%,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
 2026-11-24,47,VLSFO,Singapore,842.0,882.5,-4.6%,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
+2026-12-01,48,MGO,Rotterdam,1079.0,1159.5,-6.9%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,MGO,Houston,1159.5,1202.0,-3.5%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,MGO,Singapore,1090.0,1115.5,-2.3%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,380cst,Rotterdam,564.0,549.5,2.6%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,380cst,Houston,482.5,486.5,-0.8%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,380cst,Singapore,612.5,603.5,1.5%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,VLSFO,Rotterdam,687.0,705.5,-2.6%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,VLSFO,Houston,734.5,720.5,1.9%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,VLSFO,Singapore,831.5,842.0,-1.2%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf

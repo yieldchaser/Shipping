@@ -2103,3 +2103,7 @@ issue_date,report_week,sector,country,price_current_usd_per_ldt,price_previous_u
 2026-11-24,47,Dry Bulk,India,470.0,0.0,470,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
 2026-11-24,47,Dry Bulk,Pakistan,480.0,-1.0,485,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
 2026-11-24,47,Dry Bulk,Turkey,280.0,0.0,280,intermodal_25_11_2026_intermodal_weekly_market_report_week_47_2026_broker_s_insi.pdf
+2026-12-01,48,Tanker,India,480.0,480.0,0.0%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,Tanker,Pakistan,505.0,500.0,1.0%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,Tanker,Turkey,290.0,290.0,0.0%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-01,48,Tanker,Bangladesh,510.0,510.0,0.0%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
