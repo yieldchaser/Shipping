@@ -144,6 +144,75 @@ def test_segment_terms_and_like():
     assert sql.count("ILIKE") == 2 and params == ["%a%", "%b%"]
 
 
+# ------------------------------------------------------------------ Defect 50: suezmax alias
+def test_suezmax_alias_covers_corpus_vessel_names_without_bare_suez():
+    """Defect 50. The `suezmax` alias must reach the corpus's named suezmax tonnage, but must not
+    fall back to a bare `suez` substring: `GDF Suez North Sea` is a utility (no suezmax label) and the
+    `FRONT SPARTA / ... / FRONT SUEZ / ...` row is a multi-vessel fleet list, so a bare `suez` would
+    admit 10+ non-suezmax names into the asset-pe sale set."""
+    terms = P.segment_terms("suezmax")
+    for named in ("suez ice", "suez protopia", "suez enchanted", "suez max"):
+        assert named in terms, named
+    assert "suez" not in terms, "bare 'suez' over-matches GDF Suez North Sea and the FRONT SUEZ row"
+
+
+def test_suezmax_asset_pe_reaches_priced_corpus_rows(tmp_path):
+    """Defect 50, the failing-gate case. P7 rubric attempt 3 abstained `not_enough_data` on A-024
+    (suezmax / asset_pe) because `indicator_asset_pe`'s `len(sales) < 5` limb saw only 4 priced rows
+    under the literal-only alias. The corpus does carry the tonnage and `v_sale` carries its prices --
+    `Suez Protopia | Suezmax | 160,400 DWT | 82.0`, `Suez Ice Supreme | Suezmax | 146,500 DWT | 56.0`,
+    `M/T SUEZ ENCHANTED ... note: suezmax` -- so the instrument, not the corpus, was at fault. Prices
+    are deliberately extreme (>= 1e6 USD) so the earnings*365 denominator stays tiny, exactly as for
+    real suezmax tonnage (pe_years ~ 1e5)."""
+    named = [
+        ("Suez Protopia", 82.0), ("Suez Protopia", 82.0), ("SUEZ PROTOPIA", 82.0),
+        ("Suez Ice Supreme", 56.0), ("SUEZ ICE SUPREME", 57.0), ("Suez Ice Supreme", 56.0),
+        ("M/T SUEZ ENCHANTED", 48.0), ("SUEZ ENCHANTED", 48.0), ("SUEZ ENCHANTED", 50.0),
+        ("Suezmax Sienna & Cap Felix", 95.0), ("Suezmax Brugge & Brest", 220.0),
+        ("Suezmax Sienna", 91.0), ("Suezmax Brest", 210.0),
+    ]
+    # Namesakes a bare `suez` alias would wrongly admit: a utility and a multi-vessel fleet-list row.
+    namesakes = ("GDF Suez North Sea", "FRONT SUEZ")
+
+    p = tmp_path / "kb.duckdb"
+    make_db(p)
+    w = duckdb.connect(str(p))      # `P.connect` is read-only; seed through a writer first.
+    rows = named + [(n, 999.0) for n in namesakes]
+    for i, (name, usd_m) in enumerate(rows):
+        w.execute("INSERT INTO transaction VALUES (?,?,?,?,?,?,?,?)",
+                  [f"txn:sz{i}", "sale", f"vessel:imo:sz{i}", "[]", date(2026, 3, 1),
+                   date(2026, 3, 5),
+                   json.dumps({"price": str(usd_m), "price_unit": "usd_m",
+                               "vessel": {"name": name}}), "active"])
+    # Control: the literal-only alias this defect was about reaches too few rows to clear the
+    # `len(sales) < 5` floor, which is precisely why the arm abstained.
+    literal = w.execute(
+        "SELECT count(*) FROM v_sale WHERE vessel_name ILIKE '%suezmax%'").fetchone()[0]
+    assert literal < 5, literal
+    w.close()
+
+    c = P.connect(p)
+    try:
+        earn = {"name": "earnings", "status": "ok", "value": 1.3, "cites": ["obs:sz"]}
+        pe = P.indicator_asset_pe(c, "suezmax", date(2026, 12, 1), earn)
+
+        assert pe["status"] == "ok", pe
+        assert pe["n"] == len(named), pe
+        expected = P.median([p * 1e6 for _n, p in named])
+        assert pe["secondhand_usd"] == pytest.approx(expected, rel=1e-9), pe
+        # The namesakes must not have entered the sale set (999m x2 would swamp the median).
+        assert pe["secondhand_usd"] < 300e6, pe
+        assert pe["pe_years"] > 1.0, pe
+        assert len(pe["cites"]) >= 4 and pe["cites"][0].startswith("txn:")
+
+        # And the floor still fails closed for a segment with no priced rows: the repair widened one
+        # alias, it did not remove the `len(sales) < 5` guard.
+        insufficient = P.indicator_asset_pe(c, "lng", date(2026, 12, 1), earn)
+        assert insufficient["status"] == "insufficient"
+    finally:
+        c.close()
+
+
 def test_earnings_indicator(con):
     ind = P.indicator_earnings(con, "capesize", date(2026, 1, 1))
     assert ind["status"] == "ok"

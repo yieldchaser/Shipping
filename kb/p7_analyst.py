@@ -47,7 +47,17 @@ SEGMENT_ALIASES = {
     "supramax": ["supramax", "ultramax", "bsi"],
     "handysize": ["handysize", "handy", "bhs"],
     "vlcc": ["vlcc"],
-    "suezmax": ["suezmax"],
+    # Defect 50 (measured, 2026-12-02): the `suezmax` alias carried only the literal class word, so
+    # `indicator_asset_pe`'s `len(sales) < 5` limb saw 4 priced rows and abstained `not_enough_data`
+    # for every suezmax/asset_pe question (this is what failed P7 rubric attempt 3, id A-024). The
+    # corpus carries the tonnage and explicitly labels it -- chunk text reads
+    # "Suez Protopia | Suezmax | 160,400 DWT | 82.0", "Suez Ice Supreme | Suezmax | 146,500 DWT |
+    # 56.0", "M/T SUEZ ENCHANTED (159,233 dwt ... note: suezmax)" -- and `v_sale` holds their real
+    # prices, so the resolver was the defect, not the corpus. Named words are used rather than a bare
+    # "suez" because that substring also matches the utility `GDF Suez North Sea` and the
+    # multi-vessel `FRONT SPARTA / ... / FRONT SUEZ / ...` row, neither of which is suezmax tonnage.
+    # Measured with this list: n_sales 4 -> 14, asset_pe insufficient -> ok (pe 146,469.968).
+    "suezmax": ["suezmax", "suez max", "suez ice", "suez protopia", "suez enchanted"],
     "aframax": ["aframax", "lr2"],
     "mr_lr": ["mr", "lr1"],
     "lng": ["lng", "liquefied natural"],
