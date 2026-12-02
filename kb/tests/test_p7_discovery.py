@@ -221,6 +221,84 @@ def test_a_poisoned_row_degrades_to_sql_null_instead_of_raising(db):
     assert row[3] is None and row[4] is None
 
 
+def test_write_links_is_all_or_nothing_when_a_row_fails_mid_write(db):
+    """Defect 49: a failure part-way through the write must not leave a partial survivor set.
+
+    Observed live (2026-12-02): a DuckDB WAL checkpoint `Allocation failure` on a memory-exhausted
+    host killed the pass at `kb/p7_discovery.py:799` while `discovered_link` held 36,008 of the
+    intended 294,440 rows. The old DELETE-then-row-by-row-autocommit shape made a truncated table
+    indistinguishable from a complete one, and `written == survivors` is a §12 gate arm.
+    """
+    good = D.add_ids([{"kind": "comovement", "a": "a", "b": "b", "stat": 0.5, "p": 1e-9,
+                       "lag": 0, "n": 30, "evidence": ["a", "b"]},
+                      {"kind": "comovement", "a": "c", "b": "d", "stat": 0.4, "p": 1e-9,
+                       "lag": 0, "n": 30, "evidence": ["c", "d"]}])
+    w = duckdb.connect(str(db))
+    try:
+        assert D.write_links(w, good) == 2
+        # a duplicate primary key: DuckDB raises part-way through the batch, after inserting
+        poisoned = [dict(good[0]), dict(good[0])]
+        with pytest.raises(Exception):
+            D.write_links(w, poisoned)
+        rows = w.execute("SELECT link_id FROM discovered_link ORDER BY link_id").fetchall()
+        n = w.execute("SELECT count(*) FROM discovered_link").fetchone()[0]
+    finally:
+        w.close()
+    assert n == 2, f"a failed write left {n} rows instead of the previous complete set"
+    assert [r[0] for r in rows] == [r["link_id"] for r in good]
+
+
+def test_write_links_replaces_the_previous_set_exactly(db):
+    """Defect 49: atomic does not mean additive; a successful write is still a full replacement."""
+    w = duckdb.connect(str(db))
+    try:
+        assert D.write_links(w, D.add_ids([{"kind": "comovement", "a": "a", "b": "b", "stat": 0.5,
+                                            "p": 1e-9, "lag": 0, "n": 30, "evidence": ["a"]}])) == 1
+        assert D.write_links(w, D.add_ids(
+            [{"kind": "comovement", "a": "x", "b": "y", "stat": 0.5, "p": 1e-9, "lag": 0,
+              "n": 30, "evidence": ["x"]},
+             {"kind": "comovement", "a": "y", "b": "z", "stat": 0.5, "p": 1e-9, "lag": 0,
+              "n": 30, "evidence": ["y"]}])) == 2
+        rows = w.execute("SELECT a FROM discovered_link ORDER BY a").fetchall()
+    finally:
+        w.close()
+    assert [r[0] for r in rows] == ["x", "y"]
+
+
+class _NoCheckpointSetting:
+    """A connection whose backend rejects `checkpoint_threshold` (an older DuckDB).
+
+    Used to pin Defect 49 limb 5: the deferral and its restore are BOTH optional, so a backend that
+    does not know the setting must still complete a full, committed, atomic write rather than raising
+    out of the pass on a knob it never needed.
+    """
+
+    def __init__(self, con):
+        self._con = con
+
+    def execute(self, sql, *a, **k):
+        if "checkpoint_threshold" in str(sql):
+            raise NotImplementedError("checkpoint_threshold not supported")
+        return self._con.execute(sql, *a, **k)
+
+    def executemany(self, sql, *a, **k):
+        return self._con.executemany(sql, *a, **k)
+
+
+def test_write_links_still_writes_when_checkpoint_threshold_is_unsupported(db):
+    """Defect 49: a backend that rejects the setting must not fail the write (or its restore)."""
+    links = D.add_ids([{"kind": "comovement", "a": "a", "b": "b", "stat": 0.5, "p": 1e-9,
+                        "lag": 0, "n": 30, "evidence": ["a"]}])
+    raw = duckdb.connect(str(db))
+    w = _NoCheckpointSetting(raw)
+    try:
+        assert D.write_links(w, links) == 1
+        n = raw.execute("SELECT count(*) FROM discovered_link").fetchone()[0]
+    finally:
+        raw.close()
+    assert n == 1
+
+
 def test_main_writes_strict_json_when_a_stat_is_non_finite(db, tmp_path, monkeypatch):
     """Defect 35, end-to-end: the writer, not just the helper, must keep the artefact parseable.
 

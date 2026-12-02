@@ -791,22 +791,72 @@ def bridge_questions(links: list[dict], n: int = N_QUESTIONS) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- write
+INSERT_LINK = (
+    "INSERT INTO discovered_link (link_id, kind, a, b, stat, p_value, q_value,"
+    " lag_months, n, window_from, window_to, evidence_ids, method, label)"
+    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'computed')")
+
+
+INSERT_LINK_BATCH = 5000
+
+
+def _link_row(ln: dict) -> list:
+    """One survivor as bind parameters. A poisoned field degrades to SQL NULL, never a raise."""
+    return [ln["link_id"], ln["kind"], ln["a"], ln["b"], _stat(ln.get("stat")),
+            _stat(ln.get("p")), _stat(ln.get("q")),
+            _count(ln.get("lag") or 0), _count(ln.get("n")),
+            ln.get("window_from"), ln.get("window_to"),
+            list(ln.get("evidence") or []),
+            "pearson_monthly_pct_change_bh_fdr_oos" if ln["kind"] in ("lead_lag", "comovement")
+            else "descriptive_evidence"]
+
+
 def write_links(con, links: list[dict]) -> int:
-    """Persist computed links; a poisoned row degrades to SQL NULL, it never raises out of the pass."""
-    con.execute(DDL)
-    con.execute("DELETE FROM discovered_link")
-    for ln in links:
-        con.execute(
-            "INSERT INTO discovered_link (link_id, kind, a, b, stat, p_value, q_value,"
-            " lag_months, n, window_from, window_to, evidence_ids, method, label)"
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'computed')",
-            [ln["link_id"], ln["kind"], ln["a"], ln["b"], _stat(ln.get("stat")),
-             _stat(ln.get("p")), _stat(ln.get("q")),
-             _count(ln.get("lag") or 0), _count(ln.get("n")),
-             ln.get("window_from"), ln.get("window_to"),
-             list(ln.get("evidence") or []),
-             "pearson_monthly_pct_change_bh_fdr_oos" if ln["kind"] in ("lead_lag", "comovement")
-             else "descriptive_evidence"])
+    """Persist computed links atomically; a poisoned row degrades to SQL NULL, it never raises out of
+    the pass.
+
+    Defect 49 (2026-12-02): the write used to `DELETE` then `INSERT` row by row on autocommit, so a
+    failure part-way through — a DuckDB WAL checkpoint `Allocation failure` on a memory-exhausted
+    host, in the observed case — left `discovered_link` holding a *partial* survivor set while
+    `main()` exited non-zero. A later reader cannot tell a truncated table from a complete one, and
+    `written == survivors` is a §12 gate arm, so the table must be all-or-nothing. One explicit
+    transaction makes it so: a failure rolls back to the previous complete set.
+    """
+    # Defect 49 (second half): the default `wal_autocheckpoint` is 16 MiB, and this pass writes
+    # hundreds of thousands of rows, so the checkpoint fires *inside* the insert loop. On a
+    # memory-exhausted host that allocation is what failed. Defer it past COMMIT, where the
+    # transaction is already durable, so the flush can no longer truncate the survivor set.
+    try:
+        con.execute("SET checkpoint_threshold='1GB'")
+    except Exception:  # noqa: BLE001 - an older DuckDB without the setting must still write
+        pass
+    con.execute("BEGIN TRANSACTION")
+    try:
+        con.execute(DDL)
+        con.execute("DELETE FROM discovered_link")
+        # Defect 49 (third limb, measured 2026-12-02): materialising every bind row up front AND
+        # handing DuckDB one 294k-row batch both died with `Allocation failure` on this 7.7 GB host
+        # (640 MB free at the time) -- the probe shows the insert shape is fine in a small DB, so the
+        # pressure is the fully-built Python row list plus one oversized bind array. Stream the
+        # survivors: build one chunk at a time and let each chunk go before the next is built. The
+        # surrounding transaction still makes the whole batch all-or-nothing.
+        for i in range(0, len(links), INSERT_LINK_BATCH):
+            con.executemany(INSERT_LINK, [_link_row(ln)
+                                          for ln in links[i:i + INSERT_LINK_BATCH]])
+    except BaseException:
+        con.execute("ROLLBACK")
+        raise
+    con.execute("COMMIT")
+    try:
+        con.execute("CHECKPOINT")
+    except Exception:  # noqa: BLE001 - a failed flush leaves a recoverable WAL, not a bad table
+        pass
+    try:
+        # restore the stock default exactly; unreadable is the same licence as above, and a restore
+        # failure must not turn a completed, committed write into a reported failure
+        con.execute("SET checkpoint_threshold='16.0MiB'")
+    except Exception:  # noqa: BLE001
+        pass
     return len(links)
 
 
@@ -1075,8 +1125,18 @@ def build(con, min_months: int = MIN_MONTHS, write: bool = False) -> dict:
         if pubs:
             ln["publishers"] = pubs
     desc_tests = bridges(series, con) + event_study(series, con) + claims_cross_domain(series, con)
+    # Defect 49 (fourth limb, measured 2026-12-02): `survive` hands back references into the two
+    # test lists and `add_ids` deep-copies them into fresh dicts, so at write time this process was
+    # holding THREE generations of the 294,440-row survivor/test set at once (`stats_tests`,
+    # `desc_tests`, `kept`, `links`) on a 7.7 GB host with ~640 MB free -- the recorded
+    # `OutOfMemoryException: Allocation failure`. `counts` only needs the two totals, so take them
+    # now and drop every generation the artefact does not embed. `survivors`(len) and every
+    # `by_kind` figure below are still computed from `links`, so no reported number moves.
+    n_stat, n_desc = len(stats_tests), len(desc_tests)
     kept = survive(stats_tests + desc_tests)
+    del stats_tests, desc_tests
     links = add_ids(kept)
+    del kept
     written = write_links(con, links) if write else 0
     fnd = findings(links)
     qs = bridge_questions(links)
@@ -1122,8 +1182,8 @@ def build(con, min_months: int = MIN_MONTHS, write: bool = False) -> dict:
                          "oos": f"two halves, same sign, |r|>={OOS_MIN_R}",
                          "metric": "monthly pct change, clipped to [-1,1]"},
               "counts": {"series": len(series), "domains": len({r["domain"] for r in series.values()}),
-                         "tests": len(stats_tests) + len(desc_tests),
-                         "stat_tests": len(stats_tests), "survivors": len(links),
+                         "tests": n_stat + n_desc,
+                         "stat_tests": n_stat, "survivors": len(links),
                          "by_kind": {k: sum(1 for l in links if l["kind"] == k) for k in LINK_KINDS},
                          "written": written, "findings": len(fnd), "questions": len(qs),
                          # Defect 46, reported not hidden: how many survivors are same-reported-row
