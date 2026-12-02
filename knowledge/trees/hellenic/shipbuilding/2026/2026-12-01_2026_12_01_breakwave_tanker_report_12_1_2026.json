@@ -1,0 +1,90 @@
+{
+  "node_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026__root",
+  "doc_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026",
+  "parent_id": null,
+  "title": "Breakwave Tanker Report 12.1.2026",
+  "section_path": [
+    "Breakwave Tanker Report 12.1.2026"
+  ],
+  "section_path_text": "Breakwave Tanker Report 12.1.2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nAG Spot VLCC Rates Steady as Futures Still in Steep Backwardation - The November correction in crude tanker freight\nSource: Breakwave Advisors\n\nLinked asset: 2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf\nSource asset: reports/hellenic/shipbuilding/pdfs/2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf\n\n# Tanker Shipping\n\n## Bi-Weekly Industry Report\n\n### December 1, 2026\n\n- **AG Spot VLCC Rates Steady as Futures Still in Steep Backwardation** - The November correction in crude tanker freight has moderated, with prompt VLCC availability tightening in the East amid renewed security concerns. Following the accumulation of eastbound ballasters in recent weeks, late-November cargo requirements in the Arabian Gulf and Red Sea have absorbed some of the available tonnage, strengthening owners' negotiating position. Arabian Gulf-China earnings closed the week at **near $1.1 million/day**, more than **three times the equivalent** **earnings from the Gulf of Oman** and approximately four times those from the US Gulf.",
+  "keywords": [
+    "vlcc",
+    "suezmax",
+    "china",
+    "brazil",
+    "atlantic",
+    "meg",
+    "west_africa",
+    "europe",
+    "us_gulf",
+    "crude_oil",
+    "gas",
+    "oil"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1873,
+  "source_path": "reports/hellenic/shipbuilding/2026/2026-12-01_breakwave-tanker-report-12-1-2026.html",
+  "source_url": "https://www.hellenicshippingnews.com/breakwave-tanker-report-12-1-2026",
+  "children": [
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026__s01_main",
+      "doc_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026",
+      "parent_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "AG Spot VLCC Rates Steady as Futures Still in Steep Backwardation - The November correction in crude tanker freight\nSource: Breakwave Advisors",
+      "keywords": [
+        "vlcc",
+        "backwardation",
+        "correction",
+        "crude",
+        "november",
+        "source",
+        "steady",
+        "steep"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 30,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026__s02_linked_asset_2026_12_01_breakwave_tanker_report_12_1_2026_breakwavetankersdecember12026report_732cd6fed797_pdf",
+      "doc_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026",
+      "parent_id": "hellenic_shipbuilding_2026-12-01_2026_12_01_breakwave_tanker_report_12_1_2026__root",
+      "title": "Linked asset: 2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/shipbuilding/pdfs/2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf\n\n# Tanker Shipping\n\n## Bi-Weekly Industry Report\n\n### December 1, 2026\n\n- **AG Spot VLCC Rates Steady as Futures Still in Steep Backwardation** - The November correction in crude tanker freight has moderated, with prompt VLCC availability tightening in the East amid renewed security concerns. Following the accumulation of eastbound ballasters in recent weeks, late-November cargo requirements in the Arabian Gulf and Red Sea have absorbed some of the available tonnage, strengthening owners' negotiating position.",
+      "keywords": [
+        "vlcc",
+        "suezmax",
+        "china",
+        "brazil",
+        "atlantic",
+        "meg",
+        "west_africa",
+        "europe"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 1800,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

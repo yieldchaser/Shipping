@@ -7,13 +7,13 @@
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4057,
-      "untracked_bytes": 2389108169
+      "untracked_files": 4066,
+      "untracked_bytes": 2393572921
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 9,
-      "untracked_bytes": 2035986
+      "untracked_files": 20,
+      "untracked_bytes": 2990776
     },
     {
       "path": "corpus/04-poten",
@@ -15003,6 +15003,11 @@
       "sha256": "0bba66ef4bd0790e891d2fa8957aff2678eaaf35df892acb039919ba36270d07"
     },
     {
+      "path": "corpus/02-hellenic/demolition/2026/2026-12-01_athenian-shipbrokers-s-a-demolition-quick-update-week-48-2026.html",
+      "bytes": 3122,
+      "sha256": "c6b2c61e491e040ed38d0825d30bb8ef67a5fb1ecc2f44a87a3efa62ae24895f"
+    },
+    {
       "path": "corpus/02-hellenic/demolition/pdfs/2024-04-15_Ship-recycling-market-insight-week-15-2024-Ramadan_Resurgence\u2026Or_Not.pdf",
       "bytes": 653148,
       "sha256": "a79a268821e132d8cdeb7fcd037d30c80ded62b9953ad0804fd3f7244207ab74"
@@ -15026,6 +15031,11 @@
       "path": "corpus/02-hellenic/demolition/pdfs/2026-08-15_best-oasis-weekly-recycling-market-report-14-august-2026_weekly-ship-recycling-report-08-augu_4ca6a14ecc27.pdf",
       "bytes": 1526416,
       "sha256": "52b23f9d42d155925f97c66cebc616237a05be249ba46e4de12f1473f63b3c70"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-01_athenian-shipbrokers-s-a-demolition-quick-update-week-48-2026_week-48-athenian-demolition-report-2_5ebbd74a56ec.pdf",
+      "bytes": 628514,
+      "sha256": "123ef2b7c9f296c3c277e52ff7b1094e1a42fea2d64ff350cb6736c3d8f079fb"
     },
     {
       "path": "corpus/02-hellenic/demolition/pdfs/athenian/2021-07-07_athenian-shipbrokers-s-a-demolition-quick-update-week-26-2021_ship-recycling-weekly-26-2021-atheni_3c137c5215b0.pdf",
@@ -16616,6 +16626,11 @@
       "path": "corpus/02-hellenic/demolition/pdfs/athenian/2026-09-08_athenian-shipbrokers-s-a-demolition-quick-update-week-36-2026_week-36-athenian-demolition-report-2_2c3e38bed81c.pdf",
       "bytes": 628085,
       "sha256": "030e062e3637cde71b5e63a1b0b8f0ff517d5d9562568a2f5c7054fda79775ed"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/athenian/2026-12-01_athenian-shipbrokers-s-a-demolition-quic_Week_48_Athenian_Demolition_Report_2026.pdf",
+      "bytes": 628514,
+      "sha256": "123ef2b7c9f296c3c277e52ff7b1094e1a42fea2d64ff350cb6736c3d8f079fb"
     },
     {
       "path": "corpus/02-hellenic/demolition/pdfs/best_oasis/2021-07-03_Weekly-Ship-Recycling-Report.pdf",
@@ -20451,6 +20466,16 @@
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-01_mmi-daily-iron-ore-index-report-december-1-2026.html",
+      "bytes": 5540,
+      "sha256": "dd1bd09230245fa6506520da6a5cef69b6853863f57a9b10fbb834cdbe79bd8c"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-01_mmi-daily-iron-ore-index-report-december-1-2026_1122026chinese255_9ce4ffc707f6.jpg",
+      "bytes": 179635,
+      "sha256": "bb61519cb0d73b3f7d10e16093d585b7880dfd3f38091d1f6e51b4cbea9d856f"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30448,6 +30473,11 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-01_mmi-daily-iron-ore-index-report-december-1-2026_mmi-daily-iron-ore-report-for-1th-de_5bc0bafc0331.pdf",
+      "bytes": 1248952,
+      "sha256": "cefc85260ee3b1ada8e05e8d3f549ae13f5c502b6062bedd621eccdbd9918926"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -31836,6 +31866,16 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-01_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-1th-December-2026.pdf",
+      "bytes": 1248952,
+      "sha256": "cefc85260ee3b1ada8e05e8d3f549ae13f5c502b6062bedd621eccdbd9918926"
+    },
+    {
+      "path": "corpus/02-hellenic/shipbuilding/2026/2026-12-01_breakwave-tanker-report-12-1-2026.html",
+      "bytes": 2951,
+      "sha256": "95fbc9298a3e17c6d2280a4ef13d87fabe31d016a9f16c2de1a4c36713e2327e"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35083,6 +35123,11 @@
       "sha256": "f9b17ac1d3d8345d08fa3e1dff456fbda1b177a8892fc18ae73fa9e8d055ee75"
     },
     {
+      "path": "corpus/02-hellenic/shipbuilding/pdfs/2026-12-01_breakwave-tanker-report-12-1-2026_breakwavetankersdecember12026report_732cd6fed797.pdf",
+      "bytes": 518572,
+      "sha256": "933319dc68117f27f39ed0387c60cc5ee5a4afc26d7e70399b97262ea07d4d6e"
+    },
+    {
       "path": "corpus/02-hellenic/shipbuilding/pdfs/2026/2026-01-09_Weekly-Sales-09th-Jan-2026.pdf",
       "bytes": 265051,
       "sha256": "1cfe3b032023eceffc182a223688d542594e1739a53bbd1c115511ef84ddfc52"
@@ -35273,6 +35318,36 @@
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
     },
     {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-01_1212026wetreportjki5470o.html",
+      "bytes": 6616,
+      "sha256": "4d67630813ba2db7f4247c2aa0f31722f4bc2bf6dc60ea3549342b1e4f652cbf"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-01_1212026wetreportjki5470o.md",
+      "bytes": 5089,
+      "sha256": "a0c48663c6c7bd360addd36f0f15c507d2b8bd6d1d8f5e8a3300e48c0fb94c2e"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-01_soybeans-are-where-the-consequences-of-managed-trade-are-most-visible.html",
+      "bytes": 11702,
+      "sha256": "ba19193c9c2c564d89268e204e3649f27e9cdf6af4df4addb7b05b02eababf09"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-01_soybeans-are-where-the-consequences-of-managed-trade-are-most-visible.md",
+      "bytes": 9948,
+      "sha256": "cea67f8630f0ef45b29fc50d751342324507a21aa57ff6d6ef513098ebf16847"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-01_venezuelas-oil-revival-a-new-driver-for-tanker-demand.html",
+      "bytes": 7040,
+      "sha256": "9fea5968bd5479cc090c4cc3cdeeb2b726cf10163daf089504b66e15a32593bd"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-01_venezuelas-oil-revival-a-new-driver-for-tanker-demand.md",
+      "bytes": 5371,
+      "sha256": "463d1cfdec414820ac4c7aa946c0ba168c559f10938ecc71fd89a92e0bde0324"
+    },
+    {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
       "bytes": 69365,
       "sha256": "9848c9a3aaba37a9e84f8cd2263fff62c7771135c466216f51114381d1621e5f"
@@ -35316,6 +35391,31 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-01_1212026wetreportjki5470o_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_0d9f1462a92c.png",
+      "bytes": 206228,
+      "sha256": "f420a8869cd300a667522530a6325a54665218a92552b71293ba8a16f22f9cdc"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-01_1212026wetreportjki5470o_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_2bed5b32103d.png",
+      "bytes": 89852,
+      "sha256": "6b708c645280f1cf971ab30712fe149a5834f8624de26038fc26357b897e8f5e"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-01_1212026wetreportjki5470o_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_c41e6e355381.png",
+      "bytes": 50763,
+      "sha256": "9eaa3fa73640b1b62c3195e0b7753b918012b874e370e83db37922891d62ae7c"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-01_venezuelas-oil-revival-a-new-driver-for-tanker-demand_img_istock-1250195413-500x333_f55c3a1f1139.jpg",
+      "bytes": 43609,
+      "sha256": "26a4f09ffe1e5df7525952615e853607ba97d85fdbd7fa130f0c81a4c1e950ed"
+    },
+    {
+      "path": "corpus/03-breakwave/tankers/2026/2026-12-01_Breakwave_Tankers.pdf",
+      "bytes": 518572,
+      "sha256": "933319dc68117f27f39ed0387c60cc5ee5a4afc26d7e70399b97262ea07d4d6e"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
