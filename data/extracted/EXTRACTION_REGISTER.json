@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 07:51:28Z",
+  "updated_at": "2026-12-02 03:57:19Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -929,7 +929,7 @@
     {
       "file": "bancosta_commodities_series.csv",
       "target_metric": "Energy, metals, agricultural benchmarks",
-      "rows": 8708,
+      "rows": 8735,
       "columns": [
         "issue_date",
         "report_week",
@@ -965,7 +965,7 @@
     {
       "file": "bancosta_demolition_series.csv",
       "target_metric": "Indicative demolition assessments ($/LDT)",
-      "rows": 1083,
+      "rows": 1089,
       "columns": [
         "issue_date",
         "report_week",
@@ -993,7 +993,7 @@
     {
       "file": "bancosta_ffa_series.csv",
       "target_metric": "Dry bulk FFA forward curve assessments ($/day)",
-      "rows": 7942,
+      "rows": 7978,
       "columns": [
         "issue_date",
         "report_week",
@@ -1011,7 +1011,7 @@
     {
       "file": "bancosta_freight_rates_series.csv",
       "target_metric": "Dry bulk & Tanker freight benchmark rates ($/day, WS)",
-      "rows": 21087,
+      "rows": 21181,
       "columns": [
         "issue_date",
         "report_week",
@@ -1029,7 +1029,7 @@
     {
       "file": "bancosta_fx_series.csv",
       "target_metric": "Foreign exchange rates (USD/EUR, JPY, KRW, CNY)",
-      "rows": 360,
+      "rows": 364,
       "columns": [
         "issue_date",
         "report_week",
@@ -1045,7 +1045,7 @@
     {
       "file": "bancosta_newbuilding_series.csv",
       "target_metric": "Indicative newbuilding prices ($/m)",
-      "rows": 2613,
+      "rows": 2630,
       "columns": [
         "issue_date",
         "report_week",
@@ -1073,7 +1073,7 @@
     {
       "file": "bancosta_sales_series.csv",
       "target_metric": "Secondhand sales transactions with 7-digit IMOs",
-      "rows": 3378,
+      "rows": 3393,
       "columns": [
         "issue_date",
         "report_week",
@@ -1098,7 +1098,7 @@
     {
       "file": "bancosta_secondhand_matrix_series.csv",
       "target_metric": "Baltic secondhand price assessment matrix ($/m)",
-      "rows": 1980,
+      "rows": 1987,
       "columns": [
         "issue_date",
         "report_week",
@@ -1115,7 +1115,7 @@
     {
       "file": "bancosta_vhss_series.csv",
       "target_metric": "VHSS Containership ConTex index & timecharter rates",
-      "rows": 679,
+      "rows": 686,
       "columns": [
         "issue_date",
         "report_week",
@@ -1949,7 +1949,7 @@
     {
       "file": "gibson_bunker_prices_series.csv",
       "target_metric": "Gibson Bunker Prices",
-      "rows": 1052,
+      "rows": 1056,
       "columns": [
         "issue_date",
         "report_week",
@@ -1966,7 +1966,7 @@
     {
       "file": "gibson_spot_chart_daily.csv",
       "target_metric": "Gibson Spot Chart Daily.Csv",
-      "rows": 9510,
+      "rows": 9555,
       "columns": [
         "date",
         "chart",
@@ -1979,7 +1979,7 @@
     {
       "file": "gibson_tanker_spot_series.csv",
       "target_metric": "Gibson Tanker Spot",
-      "rows": 3682,
+      "rows": 3696,
       "columns": [
         "issue_date",
         "report_week",
@@ -2660,7 +2660,7 @@
     {
       "file": "intermodal_baltic_indices_series.csv",
       "target_metric": "Baltic Dry indices (BDI, BCI, BPI, BSI, BHSI)",
-      "rows": 1295,
+      "rows": 1300,
       "columns": [
         "issue_date",
         "report_week",
@@ -2680,7 +2680,7 @@
     {
       "file": "intermodal_bunkers_series.csv",
       "target_metric": "Bunker prices across Rotterdam, Houston, Singapore ($/t)",
-      "rows": 2358,
+      "rows": 2367,
       "columns": [
         "issue_date",
         "report_week",
@@ -2696,7 +2696,7 @@
     {
       "file": "intermodal_currencies_series.csv",
       "target_metric": "Demolition cash currencies (BDT, INR, PKR, TRY)",
-      "rows": 716,
+      "rows": 720,
       "columns": [
         "issue_date",
         "report_week",
@@ -2712,7 +2712,7 @@
     {
       "file": "intermodal_demo_sales_series.csv",
       "target_metric": "Reported demolition scrap sales fixtures ($/LDT)",
-      "rows": 586,
+      "rows": 587,
       "columns": [
         "issue_date",
         "report_week",
@@ -2732,7 +2732,7 @@
     {
       "file": "intermodal_demolition_prices_series.csv",
       "target_metric": "Indicative demolition prices across subcontinent ($/LDT)",
-      "rows": 2104,
+      "rows": 2108,
       "columns": [
         "issue_date",
         "report_week",
@@ -2748,7 +2748,7 @@
     {
       "file": "intermodal_demolition_series.csv",
       "target_metric": "Indicative demolition prices & sales fixtures combined",
-      "rows": 2690,
+      "rows": 2695,
       "columns": [
         "issue_date",
         "report_week",
@@ -2775,7 +2775,7 @@
     {
       "file": "intermodal_indicative_values_series.csv",
       "target_metric": "Indicative secondhand 5Y asset values ()",
-      "rows": 2442,
+      "rows": 2451,
       "columns": [
         "issue_date",
         "report_week",
@@ -2795,7 +2795,7 @@
     {
       "file": "intermodal_macro_daily_series.csv",
       "target_metric": "Intermodal Macro Daily",
-      "rows": 23390,
+      "rows": 23480,
       "columns": [
         "issue_date",
         "report_week",
@@ -2813,7 +2813,7 @@
     {
       "file": "intermodal_macro_series.csv",
       "target_metric": "Macroeconomic indicators and energy commodity benchmarks",
-      "rows": 4960,
+      "rows": 4980,
       "columns": [
         "issue_date",
         "report_week",
@@ -2829,7 +2829,7 @@
     {
       "file": "intermodal_maritime_stocks_series.csv",
       "target_metric": "Maritime listed shipping equities & stock indices",
-      "rows": 3240,
+      "rows": 3251,
       "columns": [
         "issue_date",
         "report_week",
@@ -2846,7 +2846,7 @@
     {
       "file": "intermodal_newbuilding_orders_series.csv",
       "target_metric": "Reported newbuilding contracting orders & shipyard contracts",
-      "rows": 1985,
+      "rows": 1992,
       "columns": [
         "issue_date",
         "report_week",
@@ -2866,7 +2866,7 @@
     {
       "file": "intermodal_newbuilding_prices_series.csv",
       "target_metric": "Indicative newbuilding benchmark prices ()",
-      "rows": 3285,
+      "rows": 3297,
       "columns": [
         "issue_date",
         "report_week",
@@ -2883,7 +2883,7 @@
     {
       "file": "intermodal_newbuilding_series.csv",
       "target_metric": "Indicative newbuilding prices & reported orders combined",
-      "rows": 5270,
+      "rows": 5289,
       "columns": [
         "issue_date",
         "report_week",
@@ -2907,7 +2907,7 @@
     {
       "file": "intermodal_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 3916,
+      "rows": 3925,
       "columns": [
         "issue_date",
         "report_week",
@@ -2931,7 +2931,7 @@
     {
       "file": "intermodal_tanker_spot_series.csv",
       "target_metric": "Tanker spot market WS points & TCE ($/day)",
-      "rows": 4005,
+      "rows": 4020,
       "columns": [
         "issue_date",
         "report_week",
@@ -2951,7 +2951,7 @@
     {
       "file": "intermodal_tc_rates_series.csv",
       "target_metric": "Time charter rates across crude, product, and dry bulk",
-      "rows": 5393,
+      "rows": 5413,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 714079,
+  "total_master_stacked_rows": 714595,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 714079,
+  "total_stacked_rows": 714595,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 714384,
+  "total_rows_extracted": 714900,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 611,
     "advanced_shipping_demolition_series.csv": 2072,
@@ -3968,16 +3968,16 @@
     "athenian_yearly_demolition_volume_series.csv": 4170,
     "baltic_ncfi_series.csv": 2064,
     "baltic_reports_metadata.csv": 2269,
-    "bancosta_commodities_series.csv": 8708,
+    "bancosta_commodities_series.csv": 8735,
     "bancosta_container_fixtures_series.csv": 946,
-    "bancosta_demolition_series.csv": 1083,
-    "bancosta_ffa_series.csv": 7942,
-    "bancosta_freight_rates_series.csv": 21087,
-    "bancosta_fx_series.csv": 360,
-    "bancosta_newbuilding_series.csv": 2613,
-    "bancosta_sales_series.csv": 3378,
-    "bancosta_secondhand_matrix_series.csv": 1980,
-    "bancosta_vhss_series.csv": 679,
+    "bancosta_demolition_series.csv": 1089,
+    "bancosta_ffa_series.csv": 7978,
+    "bancosta_freight_rates_series.csv": 21181,
+    "bancosta_fx_series.csv": 364,
+    "bancosta_newbuilding_series.csv": 2630,
+    "bancosta_sales_series.csv": 3393,
+    "bancosta_secondhand_matrix_series.csv": 1987,
+    "bancosta_vhss_series.csv": 686,
     "best_oasis_deals_series.csv": 941,
     "best_oasis_demolition_series.csv": 894,
     "best_oasis_exchange_rates_series.csv": 177,
@@ -4015,9 +4015,9 @@
     "drewry_opinions_metadata.csv": 573,
     "drewry_wci_series.csv": 14,
     "fearnleys_drybulk_growth_series.csv": 180,
-    "gibson_bunker_prices_series.csv": 1052,
-    "gibson_spot_chart_daily.csv": 9510,
-    "gibson_tanker_spot_series.csv": 3682,
+    "gibson_bunker_prices_series.csv": 1056,
+    "gibson_spot_chart_daily.csv": 9555,
+    "gibson_tanker_spot_series.csv": 3696,
     "gms_demolition_rankings_series.csv": 1112,
     "gms_demolition_sales_series.csv": 161,
     "gms_market_commentary_series.csv": 1301,
@@ -4052,22 +4052,22 @@
     "hellenic_vv_benchmark_sales_series.csv": 124,
     "hellenic_vv_matrix_series.csv": 20335,
     "hellenic_vv_sales_series.csv": 2132,
-    "intermodal_baltic_indices_series.csv": 1295,
-    "intermodal_bunkers_series.csv": 2358,
-    "intermodal_currencies_series.csv": 716,
-    "intermodal_demo_sales_series.csv": 586,
-    "intermodal_demolition_prices_series.csv": 2104,
-    "intermodal_demolition_series.csv": 2690,
-    "intermodal_indicative_values_series.csv": 2442,
-    "intermodal_macro_daily_series.csv": 23390,
-    "intermodal_macro_series.csv": 4960,
-    "intermodal_maritime_stocks_series.csv": 3240,
-    "intermodal_newbuilding_orders_series.csv": 1985,
-    "intermodal_newbuilding_prices_series.csv": 3285,
-    "intermodal_newbuilding_series.csv": 5270,
-    "intermodal_sales_series.csv": 3916,
-    "intermodal_tanker_spot_series.csv": 4005,
-    "intermodal_tc_rates_series.csv": 5393,
+    "intermodal_baltic_indices_series.csv": 1300,
+    "intermodal_bunkers_series.csv": 2367,
+    "intermodal_currencies_series.csv": 720,
+    "intermodal_demo_sales_series.csv": 587,
+    "intermodal_demolition_prices_series.csv": 2108,
+    "intermodal_demolition_series.csv": 2695,
+    "intermodal_indicative_values_series.csv": 2451,
+    "intermodal_macro_daily_series.csv": 23480,
+    "intermodal_macro_series.csv": 4980,
+    "intermodal_maritime_stocks_series.csv": 3251,
+    "intermodal_newbuilding_orders_series.csv": 1992,
+    "intermodal_newbuilding_prices_series.csv": 3297,
+    "intermodal_newbuilding_series.csv": 5289,
+    "intermodal_sales_series.csv": 3925,
+    "intermodal_tanker_spot_series.csv": 4020,
+    "intermodal_tc_rates_series.csv": 5413,
     "ism_coaster_freight_series.csv": 12734,
     "ism_handy_freight_series.csv": 17851,
     "lion_deals_series.csv": 1531,

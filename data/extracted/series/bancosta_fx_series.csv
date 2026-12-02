@@ -359,3 +359,7 @@ issue_date,report_week,currency_pair,rate_current,rate_previous,pct_change_wow,p
 2026-11-16,47,JPY/USD,158.53,159.66,-0.7%,+2.6%,corpus/01-brokers/banchero_costa/2026/banchero_costa_25_11_2026_banchero_costa_weekly_market_report_week_47_2026.pdf
 2026-11-16,47,KRW/USD,1346.0,1335.0,+0.8%,-7.0%,corpus/01-brokers/banchero_costa/2026/banchero_costa_25_11_2026_banchero_costa_weekly_market_report_week_47_2026.pdf
 2026-11-16,47,CNY/USD,6.68,6.67,+0.1%,-5.9%,corpus/01-brokers/banchero_costa/2026/banchero_costa_25_11_2026_banchero_costa_weekly_market_report_week_47_2026.pdf
+2026-11-23,48,USD/EUR,1.09,1.1,-0.3%,-5.0%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-23,48,JPY/USD,159.55,158.53,+0.6%,+2.0%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-23,48,KRW/USD,1333.0,1346.0,-1.0%,-9.3%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-23,48,CNY/USD,6.65,6.68,-0.3%,-6.4%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
