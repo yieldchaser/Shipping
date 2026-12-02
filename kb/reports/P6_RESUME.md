@@ -1,6 +1,32 @@
-# P6 RESUME STATE — paused 2026-12-01, owner asked: no paid calls
+# P6 RESUME STATE — CLOSED 2026-12-02, gate PASSED on attempt 3
 
-## Where P6 stands
+## P6 IS DONE — gate passed, artefacts written
+
+- **Attempt 3 (last of 3) PASSED.** `python -X utf8 kb/p6_summary.py --judge --report` -> exit 0,
+  `gate_passed true`, wall 3,285.9 s, spend `$3.206642`.
+- `faithful_rate 0.9833` (59/60) `>= 0.95`; `graded 60`, `ungraded 0`, `ungraded_rate 0.0`;
+  `number_check.pass_rate 1.0` (recount `14414 == counts.sentences`, 0 failures, 0 unknown).
+- `sampled 60`, `seed 706797773` == `tripwire.seed_for("P6")`; sample list reproducible from the index.
+- One residual judge `0.0`: `n:22f79cf6da920f55` (`coal|month|2017-02`), `verdict unsupported`,
+  `error null` — a `claim:`-first summary, same strictness class as Defect 47b. Kept visible; the arm
+  passes with it. **No re-run** (budget exhausted, threshold not lowered).
+- History preserved: attempt 1 FAILED number arm (`0.986241`, Defect 47); attempt 2 FAILED judge arm
+  (`0.9333`, Defect 47b). Attempts 1 and 2 remain on the record in STATUS.md.
+- **Next phase is P7, not P6.** See "POST-P6 QUEUE" below.
+
+## Attempt-3 procedure notes (lessons that cost nothing)
+
+- `--report` alone does NOT run the gate: `p6_summary.py:1620` `judge = run_judge(index) if args.judge
+  else None`. A bare `--report` writes `judge {sampled 0}`, exits 1, spends nothing — a wiring check,
+  not an attempt. Always `--judge --report`.
+- `counts.sentences` is live (14,405 -> 14,406 -> 14,414): the number arm reads observation/event/claim
+  evidence live from the corpus while upstream auto-poll advances it. Assert the recount equals the
+  current `counts.sentences`; never a remembered literal.
+- Same seed, different sample: `judge_sample` is `sorted(index)` then `Random(seed).sample`; the ok-node
+  index grew 4,728 -> 4,810, so a new subset is correct, not resampling. Verified by recomputing
+  `judge_sample(load_index(), 60, seed_for("P6"))` == the artefact's row list exactly.
+
+## Where P6 stood before attempt 3 (historical)
 
 - Gate: `P6` — **2 of 3 attempts used**. Attempt 3 NOT run (owner paused before paid work).
   - Attempt 1 FAILED `summary_number_check_rate` 0.986241 < 1.0  -> Defect 47 (number arm).
@@ -49,15 +75,23 @@ Instrument defect, not a threshold issue. Three sub-causes, each contradicting t
 ```
 cd C:\Users\Dell\Github\Shipping
 python -X utf8 kb/tripwire.py
-python -X utf8 kb/p6_summary.py --report
+python -X utf8 kb/p6_summary.py --judge --report
 ```
+
+**`--report` ALONE DOES NOT RUN THE GATE.** `p6_summary.py:1620` reads
+`judge = run_judge(index) if args.judge else None`, so a bare `--report` writes `judge {sampled 0}`
+and exits 1 without sampling or spending — not an attempt, consumes no budget. The first post-resume
+`--report`-only run did exactly that (spend flat `$40.676931`, 1 paid writer call `$0.000148`) and is
+recorded in STATUS.md as a wiring check, not a gate attempt. Always pass `--judge --report`.
 
 Then read `kb/reports/P6.json`: require `gate_passed true`, i.e.
 `judge.faithful_rate >= 0.95`, `judge.graded == 60`, `judge.ungraded == 0`,
-`number_check.pass_rate == 1.0` (recount `sentences 14405`, 0 failures, 0 unknown).
-`--report` re-builds the tree from cache (no writer spend) and re-runs the judge on the frozen 60-node sample.
+`number_check.pass_rate == 1.0` (recount: `sentences == counts.sentences`, 0 failures, 0 unknown).
+`counts.sentences` moved 14405 -> 14406 between attempts because it counts **live** corpus evidence
+(upstream auto-poll advances it) — a count shift is not a slice cut; assert the recount matches
+`counts.sentences`, not a remembered literal.
 
-Watch: the judge now sees up to ~3x more evidence text per parent -> per-call input tokens and wall time rise. Expect roughly attempt-2 cost ($3.19 attempt 1; measure attempt 3 with `phase_spend_usd()`). Cap 82, owner-authorized raise to 95.
+Watch: the judge now sees up to ~3x more evidence text per parent -> per-call input tokens and wall time rise. Expect roughly attempt-2 cost (attempt 1/2 ≈ $3.19 incl. writer rebuild; attempt 3 measured with `phase_spend_usd()`). Cap 82, owner-authorized raise to 95.
 
 If attempt 3 FAILS: gate-fail budget exhausted (3/3) -> per §6 write `kb/reports/BLOCKED.md`, commit, push, end session. **Do not lower the threshold.**
 

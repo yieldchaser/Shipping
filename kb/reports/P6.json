@@ -1,0 +1,709 @@
+{
+  "phase": "P6",
+  "sample_seed": 706797773,
+  "counts": {
+    "leaves": 4968,
+    "parents_q": 1674,
+    "parents_y": 432,
+    "cached": 4807,
+    "empty": 2264,
+    "sentences": 14414,
+    "sentences_kept_no_number": 3,
+    "dropped": 6,
+    "cached_months": 276
+  },
+  "wall_seconds": 3285.9,
+  "nodes_by_grain": {
+    "year": 398,
+    "quarter": 1293,
+    "month": 3119
+  },
+  "sentences_kept": 14414,
+  "number_check": {
+    "scope": "published",
+    "scope_note": "the frozen arm measures kept/published sentences: the Plan's citation rule drops a failing sentence, so the published surface is the number contract's surface; candidate-level rejections are reported separately",
+    "sentences_kept": 14414,
+    "sentences_proposed": 14420,
+    "sentences_rejected": 6,
+    "rejected_by_reason": {
+      "no_cite": 0,
+      "unknown_cite": 0,
+      "number_not_in_evidence": 6,
+      "over_limit": 0
+    },
+    "sentences_kept_no_number": 3,
+    "kept_sentences_with_number_failure": 0,
+    "kept_sentences_with_unknown_cite": 0,
+    "recount": {
+      "sentences": 14414,
+      "number_failures": 0,
+      "unknown_cites": 0,
+      "pass_rate": 1.0
+    },
+    "silent_drop": "none: every rule failure is counted in the per-node drops",
+    "pass_rate": 1.0
+  },
+  "judge": {
+    "sampled": 60,
+    "seed": 706797773,
+    "graded": 60,
+    "ungraded": 0,
+    "ungraded_rate": 0.0,
+    "ungraded_errors": [],
+    "mean_score": 0.9833,
+    "faithful_rate": 0.9833,
+    "rows": [
+      {
+        "node_id": "n:d5877f76b956bae4",
+        "segment": "aframax",
+        "grain": "quarter",
+        "period": "2012-Q2",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:af2cd14cddc13adf",
+        "segment": "newbuilding",
+        "grain": "month",
+        "period": "2016-03",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:cc3eba083a443fbe",
+        "segment": "mr_lr",
+        "grain": "month",
+        "period": "2007-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:36dc201023d5178c",
+        "segment": "panamax",
+        "grain": "year",
+        "period": "2013",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:3fe062aaed683543",
+        "segment": "handysize",
+        "grain": "quarter",
+        "period": "2017-Q3",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:d48b852c548f139a",
+        "segment": "panamax",
+        "grain": "quarter",
+        "period": "2018-Q4",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:780917af77325491",
+        "segment": "bunkers",
+        "grain": "quarter",
+        "period": "2020-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:9150ed137a13c289",
+        "segment": "snp",
+        "grain": "month",
+        "period": "2017-11",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:5fe5d8d420517648",
+        "segment": "capesize",
+        "grain": "year",
+        "period": "2020",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:69f0944efce5b5f4",
+        "segment": "bunkers",
+        "grain": "month",
+        "period": "2019-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:a475931f387f0b2b",
+        "segment": "panamax",
+        "grain": "quarter",
+        "period": "2006-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:d37c719fadfa1b25",
+        "segment": "demolition",
+        "grain": "month",
+        "period": "2024-05",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:f0f58ebedf28a182",
+        "segment": "demolition",
+        "grain": "quarter",
+        "period": "2021-Q2",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:dd5ae20a09cc628f",
+        "segment": "capesize",
+        "grain": "month",
+        "period": "2014-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:38c96c3f400a6414",
+        "segment": "grains",
+        "grain": "month",
+        "period": "2022-08",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:e8970aa9d28092be",
+        "segment": "handysize",
+        "grain": "month",
+        "period": "2022-04",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:2146d2d43927cef8",
+        "segment": "suezmax",
+        "grain": "month",
+        "period": "2022-02",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:af028ab521606a3f",
+        "segment": "bunkers",
+        "grain": "month",
+        "period": "2021-03",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:f1b8246b817b26e7",
+        "segment": "aframax",
+        "grain": "month",
+        "period": "2025-03",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:936f54e4ffd52417",
+        "segment": "mr_lr",
+        "grain": "quarter",
+        "period": "2011-Q4",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:c5a976d44c8fe2c1",
+        "segment": "snp",
+        "grain": "year",
+        "period": "2023",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:cf62d22af0702248",
+        "segment": "suezmax",
+        "grain": "quarter",
+        "period": "2010-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:bab09a5ae29a030a",
+        "segment": "bunkers",
+        "grain": "quarter",
+        "period": "2021-Q4",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:b5538644a35ca960",
+        "segment": "coal",
+        "grain": "quarter",
+        "period": "2019-Q2",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:2ff85641d7e260e8",
+        "segment": "demolition",
+        "grain": "month",
+        "period": "2021-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:5c162d926a3dd981",
+        "segment": "newbuilding",
+        "grain": "month",
+        "period": "2004-02",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:6f874bef6607cce8",
+        "segment": "panamax",
+        "grain": "month",
+        "period": "2016-04",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:d73cd39dcee7e274",
+        "segment": "supramax",
+        "grain": "month",
+        "period": "2017-07",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:05a0d425c340c352",
+        "segment": "iron_ore",
+        "grain": "year",
+        "period": "2023",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:6a15197b3a9c3ab7",
+        "segment": "lpg",
+        "grain": "month",
+        "period": "2021-09",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:85f1cdd7fb864b7b",
+        "segment": "snp",
+        "grain": "month",
+        "period": "2015-07",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:bbe9ef19278871f6",
+        "segment": "suezmax",
+        "grain": "quarter",
+        "period": "2011-Q2",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:a7a34c3daa9f7b1d",
+        "segment": "newbuilding",
+        "grain": "month",
+        "period": "2010-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:94fbb9be5e2c7ece",
+        "segment": "capesize",
+        "grain": "month",
+        "period": "2025-11",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:22f79cf6da920f55",
+        "segment": "coal",
+        "grain": "month",
+        "period": "2017-02",
+        "score": 0.0,
+        "verdict": "unsupported",
+        "error": null
+      },
+      {
+        "node_id": "n:bd2a1a814a4ae700",
+        "segment": "mr_lr",
+        "grain": "month",
+        "period": "2022-02",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:dc13dea5b355bd92",
+        "segment": "handysize",
+        "grain": "month",
+        "period": "2018-04",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:76663c4c6e864f2e",
+        "segment": "panamax",
+        "grain": "month",
+        "period": "2025-10",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:b9d6ef2df50f467a",
+        "segment": "panamax",
+        "grain": "year",
+        "period": "2008",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:a552531c572162f8",
+        "segment": "lpg",
+        "grain": "quarter",
+        "period": "2019-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:ed78bda4ed16f1a6",
+        "segment": "vlcc",
+        "grain": "quarter",
+        "period": "2004-Q2",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:365b0b937723867c",
+        "segment": "mr_lr",
+        "grain": "quarter",
+        "period": "2015-Q3",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:fc10f8d405b7d0b0",
+        "segment": "panamax",
+        "grain": "quarter",
+        "period": "2009-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:359193518b0842b4",
+        "segment": "suezmax",
+        "grain": "month",
+        "period": "2013-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:f609db040880a243",
+        "segment": "lng",
+        "grain": "month",
+        "period": "2022-06",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:4d882607cf3ab14e",
+        "segment": "aframax",
+        "grain": "quarter",
+        "period": "2023-Q2",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:bc1c873a2299e2e0",
+        "segment": "panamax",
+        "grain": "quarter",
+        "period": "2025-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:ca7b1156488f79f1",
+        "segment": "grains",
+        "grain": "quarter",
+        "period": "2012-Q3",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:acd9769a034569ef",
+        "segment": "supramax",
+        "grain": "month",
+        "period": "2006-12",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:46e247d556899680",
+        "segment": "suezmax",
+        "grain": "month",
+        "period": "2013-02",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:aa4c5b6101869a8e",
+        "segment": "suezmax",
+        "grain": "month",
+        "period": "2016-04",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:41297bdbfc4001bd",
+        "segment": "grains",
+        "grain": "month",
+        "period": "2016-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:c0f01439acb19db0",
+        "segment": "aframax",
+        "grain": "quarter",
+        "period": "2022-Q1",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:0be27fc2b6b66bc2",
+        "segment": "vlcc",
+        "grain": "month",
+        "period": "2011-09",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:defed36d7ffb08e4",
+        "segment": "vlcc",
+        "grain": "month",
+        "period": "2015-07",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:455bdd2a7f2d2a76",
+        "segment": "coal",
+        "grain": "month",
+        "period": "2024-03",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:6d162f29108f67bf",
+        "segment": "aframax",
+        "grain": "month",
+        "period": "2014-08",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:8b08ad56082f7f68",
+        "segment": "suezmax",
+        "grain": "month",
+        "period": "2010-01",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:5a5f335fe4467525",
+        "segment": "bunkers",
+        "grain": "month",
+        "period": "2019-09",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      },
+      {
+        "node_id": "n:355a42f3d08e6f51",
+        "segment": "panamax",
+        "grain": "month",
+        "period": "2021-10",
+        "score": 1.0,
+        "verdict": "supported",
+        "error": null
+      }
+    ]
+  },
+  "writer_model": "DeepSeek-V4.1-Flash",
+  "writer_family": "deepseek",
+  "judge_model": "Gemma-4-31B-IT",
+  "chunk_scan_cache": {
+    "corpus_fingerprint": "fd2006d6eeda425c",
+    "months_materialised": 276,
+    "path": "C:\\Users\\Dell\\Github\\Shipping\\kb\\state\\p6\\chunk_scan\\fd2006d6eeda425c",
+    "note": "per-segment chunk rows are cached per corpus fingerprint; observations and event/claim rows are always read live from the corpus"
+  },
+  "judge_family": "gemma",
+  "judge_family_differs_from_writer": true,
+  "spend_usd": 3.206642056800002,
+  "frozen_gates": {
+    "summary_number_check_rate": 1.0,
+    "summary_faithfulness_judge": 0.95,
+    "summary_nodes_judged": 60,
+    "source": "C:\\Users\\Dell\\Github\\Shipping\\kb\\gates.yaml"
+  },
+  "sample_nodes": [
+    {
+      "node_id": "n:000df3be39534819",
+      "grain": "year",
+      "input_hash": "0aac99a7fb3076acb89144fc7d712423",
+      "period": "2021",
+      "segment": "lpg",
+      "status": "ok",
+      "summary": "Fearnleys Shipbrokers published LPG Western market weekly comments on 2021-01-04, 2021-01-11 and 2021-01-18 [chunk:5c3a0841b6d85924ab7c100756e7daef][chunk:11258a3d590a06546e9bfdbf2826fda9][chunk:593f2fc951b36a915e476fddff3602d5] Fearnleys Shipbrokers published LPG Eastern market weekly comments on 2021-01-18 and 2021-01-26 [chunk:29e045258622523d231102ce08b61eb0][chunk:262878e93bb38bef26dbd3aabc97f6b5] Dorian LPG announced an extension of and increase to its share repurchase program on January 5, 2021 [chunk:8b805242dc342c854154bfa17f53ee9f] Dorian LPG guided third quarter 2020 time charter equivalent revenues between USD 86,725,000 and USD 88,725,000 [event:ev:a8d44ca26bd5e4f2]"
+    },
+    {
+      "node_id": "n:0012590a07ad8869",
+      "grain": "quarter",
+      "input_hash": "e1322298efd2f315aceb592c9c4c791f",
+      "period": "2021-Q4",
+      "segment": "supramax",
+      "status": "ok",
+      "summary": "The Baltic Supramax Index weekly change was -13.39% for 2021-10-29 [obs:4670263543919651] The BSI 58 TC Avg was up +224.1% year on year in usd/day for 2021-10-29 [obs:83267474373211969] Supramax Q4 21 FFA was USD 34,513/day while Q1 22 fell 9.5% week on week and Q3 22 fell 10.6% week on week [obs:90540105304834960][obs:93360373655196741][obs:118382082840205164] A Supramax 52k 15 years secondhand unit was valued at USD 17.0 mill for 2021-10-29 [obs:43128408742239446]"
+    },
+    {
+      "node_id": "n:0015e3794bc45a1c",
+      "grain": "month",
+      "input_hash": "c88a0b65c73557af4d753f200534f1a4",
+      "period": "2005-08",
+      "segment": "coal",
+      "status": "ok",
+      "summary": "No coal market or grain figure appears in the cited evidence . [chunk:e7ebb34b2d06f5f66e59ce69ad125ae4]"
+    },
+    {
+      "node_id": "n:002a1cf691b629c6",
+      "grain": "month",
+      "input_hash": "b55422a6c3394890f9c4af2e0565bdb9",
+      "period": "2023-09",
+      "segment": "handysize",
+      "status": "ok",
+      "summary": "Handysize dry bulk tonnage at anchor in the East was 9.943 mdwt for 2023-09-04..2023-09-10 and 10.362 mdwt for 2023-09-25..2023-10-01 [obs:28622143824635250][obs:118964339199309699] Handysize dry bulk tonnage underway in the West was 22.861 mdwt for 2023-08-28..2023-09-03 and 21.64 mdwt for 2023-09-25..2023-10-01 [obs:275448497997805562][obs:152118647764940735] The BHSI-38 average of the 7 T/C Routes closed the week slightly up at USD 12,068/day with 33 consecutive positive sessions [chunk:cf23ec16aa0837f9330fcfe97ee4bee2][event:ev:039d5c14cdb01400]"
+    },
+    {
+      "node_id": "n:00319f7f1c681745",
+      "grain": "month",
+      "input_hash": "49d27bafd483762cede6902500f02cfc",
+      "period": "2025-11",
+      "segment": "bunkers",
+      "status": "ok",
+      "summary": "VLSFO in Singapore was USD 461.0/t on 14-Nov and USD 444.0/t on 21-Nov [chunk:a80a57b4a7c19194a183cd25fafad517][chunk:b2341bee4533087569a986363392ba54] IFO 380 in Rotterdam fell to USD 359.0/t on 21-Nov from USD 388.0/t on 14-Nov [chunk:b2341bee4533087569a986363392ba54] LSMGO in Singapore was USD 697.0/t on 21-Nov versus USD 730.0/t on 14-Nov [chunk:b2341bee4533087569a986363392ba54]"
+    },
+    {
+      "node_id": "n:00361b626449151c",
+      "grain": "quarter",
+      "input_hash": "73accdd30c79394c8884ff7967285520",
+      "period": "2013-Q2",
+      "segment": "vlcc",
+      "status": "ok",
+      "summary": "Norwegian and British crude exports to South Korea rose to approximately 110 kbpd in 2012 as a result of the EU-South Korea FTA [chunk:c088281c68bf2e4d8bef4a569f1516d2][claim:c:20f66663cb8c7410] This trade accounted for approximately six VLCCs' worth of tanker demand [chunk:c088281c68bf2e4d8bef4a569f1516d2][claim:c:20f66663cb8c7410] There are regularly well above 100 VLCCs available within 30 days in the Arabian Gulf [chunk:c088281c68bf2e4d8bef4a569f1516d2][claim:c:279d6719af52f60e] Lower imports from Norway and the United Kingdom will hurt VLCC demand in the near term [claim:c:3e15dbaadcc7177a]"
+    },
+    {
+      "node_id": "n:004bbdac4061a038",
+      "grain": "month",
+      "input_hash": "0eebbad9de640702998ba58e0378e329",
+      "period": "2011-12",
+      "segment": "suezmax",
+      "status": "ok",
+      "summary": "Suezmax (130kt) Bonny-Philadelphia tanker owner's earnings were $650/day in 2011 and $800/day in 2012 [chunk:3d3adb0157d9fde9ba908b613f4c8d6e]"
+    },
+    {
+      "node_id": "n:007e2f7f1b75cb9c",
+      "grain": "quarter",
+      "input_hash": "241d33718ac381647a82b20de2565389",
+      "period": "2006-Q1",
+      "segment": "bunkers",
+      "status": "ok",
+      "summary": "The 2006 edition of the Worldscale Book revised flat rates up considerably from previous years amid a significant increase in bunker prices [claim:c:84995ba4385bb8d1] The revision of the assumed bunker price is cited as responsible for a 15% increase on the long haul AG/LOOP flat rate [claim:c:85f6356f1320c7e9] The same bunker price revision is cited as responsible for an 11% increase on the short haul Carib/USGulf voyage [claim:c:85f6356f1320c7e9] Worldscale flat rate adjustments account for changes in port charges, bunker prices, and exchange rates [chunk:19f0313ca0cb7da98453c426933d8198]"
+    },
+    {
+      "node_id": "n:00866db59ce6d8d7",
+      "grain": "quarter",
+      "input_hash": "9e3b12ed94f40be562dee691f0a6c227",
+      "period": "2018-Q1",
+      "segment": "mr_lr",
+      "status": "ok",
+      "summary": "LR1 & LR2 markets held largely status quo with 55,000 tonnes Middle East Gulf/Japan steady close to WS 90 and 75,000 tonnes Middle East Gulf/Japan in the very low WS 80s [event:ev:236bae4975021d50][chunk:957742fe2b3b74c25a5e39a1203e7966] The 38,000 tonnes US Gulf/UKCont backhaul trade came under downward pressure with rates easing 22.75 points to WS 117.25 [chunk:957742fe2b3b74c25a5e39a1203e7966] The 37,000 tonnes Cont/USAC market lost around 3.5 WS points to WS 142.5 before rallying to the low WS 150s on strong enquiry [chunk:957742fe2b3b74c25a5e39a1203e7966]"
+    },
+    {
+      "node_id": "n:009d397b06b02aa0",
+      "grain": "year",
+      "input_hash": "08cbfa0eb9b5478cf2970c4b76f73d54",
+      "period": "2026",
+      "segment": "lpg",
+      "status": "ok",
+      "summary": "LPG laden speed in West was 12.827 knots for 2025-12-29..2026-01-04 [obs:49465011459216065] LPG ballast speed in West was 12.269 knots for 2026-01-12..2026-01-18 [obs:19962647352559469] LPG East % laden was 49.02 % for 2026-01-26..2026-02-01 and 53.72 % for 2026-01-05..2026-01-11 [obs:30102749829515326][obs:45480642786441194] LPG tonnage underway was 18.878 mdwt in East for 2026-01-12..2026-01-18 and 10.846 mdwt in West for 2026-01-05..2026-01-11 [obs:51462093567530560][obs:55038031439839388] LPG ballast tonnage at anchor in Atlantic was 1.51 mdwt for 2026-01-19..2026-01-25 [obs:67548305564589782]"
+    }
+  ],
+  "gate_passed": true
+}

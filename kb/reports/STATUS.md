@@ -2826,16 +2826,59 @@ wall 525 s, $0.0089. Attempt 3 is the last remaining attempt and is queued after
 queued (serialized against the other paid slices) and must produce `dates >= 20` and
 `hit_rate_reported true`; `run_backtest` now surfaces `spend_usd` = the sum of its row costs.
 
+## P6 PASSED — attempt 3 (2026-12-02)
+
+**Gate closed.** `kb/reports/P6.json` `gate_passed true`, exit 0, wall 3,285.9 s, spend `$3.206642`.
+
+| frozen arm (`kb/gates.yaml`) | required | measured | result |
+|---|---|---|---|
+| `summary_faithfulness_judge` | `>= 0.95` | `0.9833` (59/60) | PASS |
+| `summary_nodes_judged` | `>= 60` | `graded 60`, `ungraded 0`, `ungraded_rate 0.0` | PASS |
+| `summary_number_check_rate` | `1.0` | `1.0` (recount `14414 == counts.sentences`, 0 failures, 0 unknown) | PASS |
+
+Sample: `sampled 60`, `seed 706797773` == `tripwire.seed_for("P6")` (verified), `mean_score 0.9833`.
+`counts {leaves 4968, parents_q 1674, parents_y 432, cached 4807, empty 2264, sentences 14414,
+sentences_kept_no_number 3, dropped 6, cached_months 276}`; `rejected_by_reason
+{no_cite 0, unknown_cite 0, number_not_in_evidence 6, over_limit 0}`.
+
+### Attempt-3 notes, recorded rather than smoothed over
+
+* **Underspecified resume command, no budget consumed.** The first post-resume run was
+  `python kb/p6_summary.py --report` (no `--judge`). `p6_summary.py:1620` reads
+  `judge = run_judge(index) if args.judge else None`, so it wrote `judge {sampled 0}`, exited 1 and
+  spent nothing extra (lifetime flat at `$40.676931`; one paid writer call `$0.000148`). That is a
+  **wiring check, not a gate attempt** — it consumed no part of the 3-attempt budget. Correct command
+  is `--judge --report`; `P6_RESUME.md` corrected.
+* **`counts.sentences` drift is live-corpus, not a slice cut.** 14,405 -> 14,406 -> 14,414 across
+  attempts because the number arm reads observation/event/claim evidence **live** from the corpus while
+  upstream auto-poll advances it; leaves/parents/month cache are unchanged. The gate asserts the
+  independent recount equals the current `counts.sentences`, never a remembered literal.
+* **Sample membership moved with the same seed, and that is provably not resampling.**
+  `judge_sample` (`:1186-1189`) is `sorted(index)` then `random.Random(seed).sample`; the index grew
+  (4,728 -> 4,810 ok nodes), so the identical seed selects a different subset. Re-running
+  `judge_sample(load_index(), 60, seed_for("P6"))` reproduces the artefact's row list **exactly**
+  (`recomputed_matches_artefact True`), so the seed rule, sample size and score mapping are unchanged.
+* **One residual judge 0.0, kept visible.** `n:22f79cf6da920f55` `coal|month|2017-02`,
+  `score 0.0`, `verdict unsupported`, `error null` — a real judgement, not an ungraded error. Its
+  summary leads with `[claim:c:0ea6670db83141f6]`, i.e. the same strictness class as Defect 47b
+  (judge still discounting a Plan-admitted `claim_id` citation). `0.9833 >= 0.95`, so the arm passes
+  with the disagreement visible. **No re-run**: budget exhausted, threshold not lowered, fault not
+  buried.
+* Attempts 1 and 2 remain FAILED and on the record: attempt 1 number arm
+  (`summary_number_check_rate 0.986241`, defect 47); attempt 2 judge arm (`faithful_rate 0.9333`,
+  defect 47b). Attempt 3 is the last of the 3.
+
 ## Spend at 2026-12-02 pause
 
-Ledger-measured (`kb/state/ledger.sqlite`, table `jobs`, **39,037 rows**):
-`runner.spent_exact() = $40.676790`.
+Ledger-measured (`kb/state/ledger.sqlite`, table `jobs`, **39,099 rows**):
+`runner.spent_exact() = $40.684272` (was `$40.676790` at pause; P6 attempt 3 = **`$0.007342`**:
+`p6_judge $0.006797` on 60 fresh judge rows + `p6_summary $0.000545`).
 
 | pass | rows | USD |
 |---|---:|---:|
 | `p4c_bulk` | 28,470 | 24.144084 |
 | `p4c_esc` | 763 | 6.342838 |
-| `p6_summary` | 4,826 | 3.189588 |
+| `p6_summary` | 4,829 | 3.190013 |
 | `p4b_ref` | 341 | 3.114049 |
 | `p4c_audit` | 800 | 1.197532 |
 | `p4b_ref_sup` | 75 | 0.860778 |
@@ -2847,16 +2890,15 @@ Ledger-measured (`kb/state/ledger.sqlite`, table `jobs`, **39,037 rows**):
 | `p4b_adj` | 1,150 | 0.052701 |
 | `p4c_parity` | 20 | 0.013744 |
 | `p4c_esc_preflight` | 1 | 0.011052 |
-| `p6_judge` | 126 | 0.009573 |
+| `p6_judge` | 185 | 0.016629 |
 | `p4c_parity_real` | 8 | 0.006699 |
 | `p4c_dry` | 12 | 0.000000 |
 | `p4c_glean` | 2 | 0.000000 |
 
-**$40.676790 of the frozen $82 pipeline cap** (owner authorized raising to $95 for downstream phases;
+**$40.684272 of the frozen $82 pipeline cap** (owner authorized raising to $95 for downstream phases;
 the frozen `gates.yaml` value is untouched). `p7_judge`/`p7_rubric`/`p7_eval`/`p7_backtest` remain
-`None` — genuinely UNMEASURED, never a false measured `$0.0000`. P6 attempt 3 will re-pay the 60 judge
-calls because `judge_node`'s cache key hashes the full message list and `JUDGE_PROMPT` changed; the
-writer arm re-runs entirely from cache (`node_input_hash` unchanged), so there is no writer re-payment.
-The `p6_judge` route is cheap (`$0.009573` lifetime over 126 calls).
+`None` — genuinely UNMEASURED, never a false measured `$0.0000`. The 60 attempt-3 judge calls all
+booked fresh because `judge_node`'s cache key hashes the full message list and `JUDGE_PROMPT` changed;
+the writer arm re-ran from cache (`p6_summary` +3 rows for live-evidence node rebuilds).
 
 
