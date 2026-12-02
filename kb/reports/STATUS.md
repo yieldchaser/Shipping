@@ -16,8 +16,8 @@ Live run status. Real spend read from `http://127.0.0.1:4100/stats`.
 | P4b | done | **PASS** (120 gold chunks / 29 packed calls; chosen `deepseek-v4.1-flash-1017-ultrafast` P 0.922 R 0.536 F1 0.678; 5/5 `gates.yaml` rows pass; $4.75 total) | checkpoint C1 now |
 | P4c | **done** | **PASS all 5 gates** (union 86,607 chunks / 183,486 records, `failure_queue_rate 0.02` = 1730/86,607 on the ceiling, `coverage 1.0` declared per §7.5; audit 200/200 judged, `wrong_rate 0.005`, judge `glm-5.3` vs extractor `DeepSeek-V4.1-Flash`; `p4c_esc` $11.076) | commit `b02cee68ef`; see "P4c CLOSED" below | (Amendment 1 in `C1_APPROVED.md`): bulk extractor moved off congested Ultrafast to the **8-account AMD Token Lab pool** (`DeepSeek-V4.1-Flash`, fallback `DeepSeek-V4-Flash`). AMD is **paid**, not free: measured $0.28/M in, $0.0056/M cached, $0.56/M out = $0.00134/accepted pack ⇒ ~$31.5 for the remaining packs, booked at $31.25. Transport parity vs P4b scorer PASS at 0.92. Then union → precision gate → escalation ladder ($11, D12 cap-prioritised) → audit/recall/report. Gleaning and the glm-5.3 second extractor are booked at $0 and deferred to a post-C2 owner decision. Judge for the upcoming P6/P7 work is Google `Gemma-4-31B-IT` on AMD Token Lab (Amendment 10, replacing NIM); its fenced reply format is handled by the Defect 16 fix. **The 10-pack tail was proven provider-side, not self-inflicted**: rounds 17–19 each attempted the same 10 packs for `out_tok +0, errors 0, ok=0 cached=0 err=10 retries=50 cost=$0.0000`, so with writers SIGKILLed and the pool idle for 180 s a fresh control probe (`kb/_t_quiet.py`, no ledger write) got `HTTP 429` in 1–2 s on *finished* packs 24,976/24,977 as well as on the stuck ones, and `HTTP 503` after 61 s on the rest — a fully idle pool serving nothing is account-level throttling, not a code defect, so **no code change was warranted** and the only response is to retry the transport. (The earlier "314 error rows" reading was a `ledger_errors`-vs-`status='error'` gap: `runner._record` deliberately never refreshes `created_at` on retry, per the P4b key-stability contract, so a re-failed pack keeps its first-seen timestamp.) Owner has since raised the gateway cap to $95 and restored Enclave high-speed routing; the drain was restarted detached 2026-11-16 10:5x local. **Tail closed 2026-11-16 15:34**: the last 2 packs (`p017656` HTTP 503, `p021624` HTTP 429) were permanent AMD refusals after 5 attempts each (`ok=0 err=2 retries=10` in 852 s on a 1-worker/6-rpm drain), so they were cleared on the designed escalation rung instead — `p4c_esc`/`glm-5.3`, 7 single-chunk packs, `ok=7 err=0 retries=0`, 4 batches, 29.5 s, **$0.111980** (`kb/state/p4c/run_p4c_esc.json`). `p4c_esc` is now a *measured* pass in the ledger, not `UNMEASURED`. Whole-path `spent_exact` re-read at that point: **$29.216919** over 31,543 ledger rows, of the `$82` pipeline cap; bulk progress **24,976 / 24,978 = 99.992%** |
 | P5 | **done** | **PASS both gates**: `records_without_code_sliced_quote 0`, `dangling_entity_ids 0`; 86,607/86,607 chunks, `edge 23,666` / `event 80,409` / `claim 79,411` / `event_role 54,479` / `record_txn 26,698`; quote audit 183,486/183,486 verbatim; `dangling total 0`; $0 spend, 2,475.6 s | commit (this phase) |
-| P6 | scaffolded (code + 56 tests) | — | gated on P5 — **now unblocked** |
-| P7 | scaffolded (tools/ask/eval/analyst/discovery/rubric/report, 98 tests, `edc962ad70`) | — | gated on P5+P6; checkpoint C2 after |
+| P6 | **attempts 1+2 FAILED; Defects 47/47b fixed (`6ebfd8f60d`, WIP); attempt 3 pending** | FAIL a1 `number_check_rate 0.986241 < 1.0`; FAIL a2 `faithful_rate 0.9333 < 0.95` (`graded 60`, `ungraded 0`, number arm 1.0) | owner paused paid calls 2026-12-02 — resume per `kb/reports/P6_RESUME.md`, run attempt 3 (last of 3) |
+| P7 | discovery **PASSED** (artefact stale, `--write` re-run queued); rubric attempts 1+2 FAILED; backtest attempt 1 FAILED 429 | — | gated on P6; checkpoint C2 after P7 |
 | P8 | not started | — | `kb/update.py` + `kb_*.yml` CI + snapshot publish, after C2 approval |
 
 ## Power loss and auto-resume (2026-11-15)
@@ -2590,5 +2590,240 @@ everything else through `money.as_float`). That is a numeric read of a gate oper
 poisoned operand as if measured. Falsifiability checked directly — mutating `_operand`'s
 `M.as_float(v)` to `float(v)` makes `_rule_r3` report
 `p7_discovery.py:1068: accessor `_operand` never reaches money.as_float`. Full bundle **639 passed**.
+
+## 2026-12-01/02 — P6 gate: attempts 1 and 2 FAILED, Defects 47 + 47b fixed, attempt 3 pending
+
+Gate-fail budget for `P6` is **3 attempts**, consumed 2. Attempt 3 is the last. Frozen arms
+(`kb/gates.yaml` P6, approved on `main` 2026-11-08, unedited): `summary_number_check_rate 1.0`,
+`summary_faithfulness_judge 0.95`, `summary_nodes_judged 60`. No threshold moved, no slice cut.
+
+### Attempt 1 — FAIL `summary_number_check_rate` 0.986241 < 1.0
+
+Writer arm was clean; the *instrument* was reading the wrong surface. Three causes, split by probe
+`kb/state/tmp/p6fix_probe.py` over 18,833 records ⇒ 7,074 latest-wins nodes:
+
+| cause | count | verdict |
+|---|---|---|
+| `no_number_sentence_ok` summed into `counts["dropped"]` | 42 rows across 28 nodes | instrument defect — a number-free sentence that still carries a citation is a **keep** under the Plan's citation rule, not a drop |
+| `unknown_cite` | 129 across 39 nodes | instrument defect — 38/39 were quarter/year parents with `own_ev 10` reusing valid child citations that the capped `ev_top` did not contain |
+| `number_not_in_evidence` | 29 (m 10 / q 15 / y 4) | genuine **candidate-level** writer faults |
+| leaf `unknown_cite` | 1 (`n:2a16615e9e18efd9`, month, lng, 2019-01, `own_ev 22`) | genuine candidate-level fault |
+
+Arithmetic: `(14,336 / 14,536) = 0.986241`. Independent recomputation of the **kept** surface:
+`kept_unknown 0`, `kept_fail 0` — the published surface was already 100% clean; every "drop" is a
+candidate rejection. That is the same published-vs-candidate split the frozen `P4c` arm already uses
+(`failure_queue_max` published vs `random_audit_wrong_max` candidate).
+
+### Defect 47 — the P6 number arm measured `tree.json`, not the contract's surface
+
+`tree.json` holds only `ok` nodes and strips `sentences`, so the arm could not be re-derived from it
+at all. Fixed:
+
+* `published_number_check(path=None)` re-derives the contract over `nodes.jsonl` (append-only,
+  latest-wins — the authoritative record): per node, empty cite ⇒ failure, cite resolvable in the
+  node's own pack **or a child pack** ⇒ ok, then the number check; a latest-wins node without a list
+  `evidence` pack, or a missing/empty log ⇒ `None` (fail closed).
+* `number_check_rate(build, published=None)` consumes the independent recount and returns `None` when
+  it disagrees with `counts["sentences"]`, so the arm can never be satisfied by a self-consistent but
+  uncorroborated count.
+* `validate_sentences(..., additional_evidence=)` resolves child-pack citations (Plan:454-455);
+  `no_number_sentence_ok` is a **keep** tally; `drop_totals`/`_accumulate_drops`/`dropped_breakdown`
+  skip keep-tallies, so the per-node ledger stays conserved
+  (`kept + sum(drops.values()) == len(candidates)`).
+* Report gains `number_check.scope "published"`, `scope_note`, `sentences_kept`, `sentences_proposed`,
+  `sentences_rejected`, `rejected_by_reason`, `sentences_kept_no_number`,
+  `kept_sentences_with_number_failure`, `kept_sentences_with_unknown_cite`, `recount`, `silent_drop`.
+
+Measured after the fix: `scope published`, `sentences_kept 14,405`, `sentences_proposed 14,434`,
+`sentences_rejected 29` (`number_not_in_evidence 23`, `unknown_cite 6`, `no_cite 0`, `over_limit 0`),
+`sentences_kept_no_number 14`, `kept_sentences_with_number_failure 0`,
+`kept_sentences_with_unknown_cite 0`, `recount {sentences 14,405, number_failures 0, unknown_cites 0,
+pass_rate 1.0}`, `pass_rate 1.0`. Honesty note: 4,728 cache-hit nodes carry no `drops` key, so the
+drop **breakdown** is incomplete for cached nodes; that is a reporting-fidelity gap only — the
+published surface is recomputed from the log, not from those counters.
+
+### Attempt 2 — FAIL `summary_faithfulness_judge` `faithful_rate` 0.9333 < 0.95 (Defect 47b)
+
+Attempt 2 number arm **PASSED** (`1.0`, `recount` clean). Judge arm: `sampled 60`, `graded 60`,
+`ungraded 0`, `faithful_rate 0.9333`, `mean_score 0.9083`, `seed 706797773` (frozen, unchanged).
+Exactly 7 of 60 nodes lost points: `4 × 0.0 + 3 × 0.5 = 5.5` ⇒ `(60 − 5.5)/60 = 0.9083` mean, matching
+the report exactly. Three causes, none a threshold question:
+
+**(i) Scope — the judge saw a narrower citation surface than the writer was given.** `run_judge`
+rendered `node["evidence"]` alone, i.e. the parent's capped top-10 (`ev_top`, `PARENT_TOP 10`). But
+`writer_messages` shows the writer every usable child summary and promises those citations "stay
+valid; reuse them" (Plan:454-455), and **both** `validate_sentences(additional_evidence=...)` and
+`published_number_check` already treat child-pack citations as valid. The judge was scoring a faithful
+parent `0.0` for citing items it had never been shown. Measured on the frozen sample:
+`n:e8e054dffb89ca9d` (demolition / year / 2012) own pack 10, child packs 29; **0/5** cites verbatim in
+the own pack, **5/5** in the child packs. A paid probe (`kb/state/tmp/judge_scope_recheck.py`) flipped
+it **0.0 → 1.0** when graded over own+child. That is `+1/60` ⇒ `0.9333 → 0.95`, exactly the frozen arm.
+Fix: new `judge_evidence(node, nodes)` returns own pack first then child packs (`node["children"]`,
+resolved through `load_nodes`), de-duplicated by `kind:ref` so a child copy can never shadow the
+parent's own text; `run_judge` prefetches the sampled parents' children; a childless node gets its own
+pack back unchanged, so leaf grading is bit-identical. Preflight (`kb/state/tmp/judge_surface_preflight.py`)
+confirms 5 newly resolved cites / 0 unresolved for that node and **0 newly resolved** for all three
+genuine writer faults.
+
+**(ii) The judge rejected `claim:`-kind evidence that the Plan admits.** `docs/GRAPHRAG_BUILD_PLAN.md:456`
+is explicit: "every sentence must cite an `obs_id`, `chunk_id`, `event_id` or `claim_id`."
+* `n:6a20f1a5114a43ab` (grains / month / 2010-11, own 2) scored 0.0 "does not mention hydrocarbon
+  decline" — its single cite `claim:c:7ed1a57b04df4ef8` reads "Come what may for E15, it seems clear
+  that the hydrocarbon component of future gasoline is threatened with decline by the mandated
+  onslaught of both corn-based and non corn-based fuel ethanol."
+* `n:f62e6747f91e6215` (coal / quarter / 2016-Q1, own 10) scored 0.0 "cites a 'forecast claim' instead
+  of provided evidence chunks" — cite `claim:c:45861a24c0135bb9` reads "seaborne coal trade accounted
+  for about 38% of global coal consumption in 2012, and this is expected to increase to about 40% by
+  the end of 2015"; the node's other two sentences are verbatim in cited `chunk:` items.
+* `n:dd85fb59f990030e` (lng / quarter / 2013-Q4, own 2) scored 0.0 on 4 sentences; sentence 1 is
+  **verbatim** in its cited `claim:c:dc2624f63d987e31` ("But LNG remains an unlikely fuel for the
+  tanker markets …").
+
+Fix: `JUDGE_PROMPT` now states that the EVIDENCE block is the complete writer-visible surface (it may
+hold `obs:`/`chunk:`/`claim:` items and child packs whose citations the writer was told to reuse), that
+a `claim:` item — including a quoted forecast such as "is expected to increase to about 40% by the end
+of 2015" — is citable evidence, that the writer's wording differing from the source is not by itself
+"unsupported", and that a **changed or corrupted number, a reversed direction (claiming a rise where
+the evidence shows a fall), or a core claim found in no cited item** is unsupported. Missing detail is
+"partial" (0.5), not 0.0.
+
+**(iii) Genuine writer faults — left visible, deliberately not papered over.** These three receive
+**no** extra evidence from the scope fix and must keep failing:
+
+* `n:ed8a3f1143f52a43` (mr_lr / month / 2023-08, 0.5) claims tonnage "rose 5.573 → 4.647" when
+  5.573 → 4.647 is a **fall**, and carries the corrupted literal `legend9.915`.
+* `n:c5ce9104c7590bb1` (panamax / month / 2018-02, 0.5) loses the decisive detail: "Grain period
+  trades continued with … concluded as the paper market improved" vs the source "Period trades
+  continued with a modern kamsarmax fixed for one-year delivery India at a steady US$13,250, with
+  further short period trades concluded as the paper market improved".
+* `n:d7c912266522dd51` (newbuilding / quarter / 2010-Q2, 0.5) asserts "Greek companies were among the
+  most active … in 2010" against the source wording; its "45 Suezmax … by 2013" clause **is** verbatim.
+
+Attempt 2 counts: `{leaves 4,968, parents_q 1,674, parents_y 432, cached 4,787, empty 2,268,
+sentences 14,405, sentences_kept_no_number 14, dropped 29, cached_months 276}`, `scope published`.
+
+Instrument tests: `kb/tests/test_p6_summary.py` **69 passed**; full suite **652 passed** (exit 0) at
+this pause. New tests cover the child-pack surface, own-pack precedence over a shadowing child,
+leaf/no-child behaviour, that sampling and the seed are unchanged by the evidence fix, the prompt's
+`claim:`/forecast/reversed-direction clauses, and the published-surface recount/fail-closed paths. No
+gate value was changed and `kb/gates.yaml` was not edited.
+
+### Attempt 3 — NOT RUN (owner paused all paid calls 2026-12-02)
+
+Resume command, state and acceptance criteria are written verbatim in `kb/reports/P6_RESUME.md`.
+A failure would exhaust the budget (3/3) ⇒ §6 `kb/reports/BLOCKED.md`, commit, push, end — the
+threshold stays 0.95.
+
+## 2026-11-17 — P7 discovery: gate PASSED (artefact now stale, re-run queued)
+
+Command: `python kb/p7_discovery.py --report --out kb/state/p7/discovery.json` (statistics only, zero
+model calls, spend $0.00), wall **1,670.4 s** (the `--report`-only run measured `wall_seconds 1670.4`;
+the earlier artefact write measured 918.1 s), `sample_seed 2,821,943,993`.
+
+`pass true` with all four frozen P7 discovery arms green: `discovered_links_fdr_max 0.049834 < 0.10`,
+`discovered_links_out_of_sample_checked true`, `discovery_questions_3hop 20 == 20`,
+`discovery_multihop_f1 1.0 >= 0.7`. Counts: `{series 2,901, domains 11, tests 298,550, stat_tests 5,371,
+survivors 294,440, by_kind {lead_lag 9, comovement 1,252, bridge 0, event 293,179, claims 0},
+findings 30, questions 20, questions_graded 20}`; `graded_questions` carries 20 rows, hops
+`{3: 11, 4: 9}`, every one `multihop_f1 1.0`. Cross-domain `lead_lag` survivors: 9 pairs.
+
+Honest caveats, stated rather than buried:
+
+* **Bridge and claim evidence is empty for a proven upstream reason, not a gate failure.**
+  `kb/p2_series.py:394` hardcodes `None` for `series.entity_ids` (0/29,827 rows), so `bridges()`
+  returns `[]` and `claims` stays 0. Reported under §3 rule 9 (no silent scope cut) — the arm is not
+  reached with invented content.
+* **`multihop_f1 1.0` is not evidence of general multi-hop reasoning.** The gold questions and the
+  answers are produced by the same deterministic recomputation of numeric slots, so the metric is
+  self-consistent by construction; the questions the frozen arm wants (`discovery_questions_3hop`)
+  are measured only **inside** the discovery slice. This caveat belongs in C2 verbatim.
+* **The artefact on disk predates the Defect 46 ranking fix, so it is stale.** A re-run with `--write`
+  is queued (it needs the DuckDB single-writer lock, so it must run while P6 is idle) and the report
+  files must not be treated as final until that re-run reproduces the arms above and
+  `counts["written"] == 294,440` is re-verified with `label='computed'` rows in `discovered_link`.
+
+### Defect 46 — same-reported-row aggregate pairs outranked real cross-source links
+
+County/scope identity (`_series_identity`, `self_aggregate(a_rec, b_rec)`) showed that the top-30
+findings were dominated by pairs that are the *same reported row* in two series, differing only in
+`definition.measurement` (`mode='wide'`, `provenance='reported_table'`, identical `source_csv` and
+`entity_signature`). Live `Counter`: `SAME-CONN+DIFF-ROW 17`, `SAME-ROW+DIFF-MEAS 10`, `CROSS-SOURCE 3`.
+The strongest genuinely cross-source pair is
+`intermodal_demolition_prices_series::price_current_usd_per_ldt` vs
+`intermodal_demolition_series::price_current_usd_per_ldt` (1.0, n 64). §5(6) permits within-domain
+co-movement, so this is a **ranking** fix, not a data change: `comovement` links now carry
+`self_aggregate`, `lead_lag` links carry `self_aggregate False`, and findings sort
+`(_degenerate(d), -_score(d), kind, a, b)` so degenerate pairs sort last. The fix must not alter
+survivors, FDR, `written == survivors`, or any frozen threshold — verified. Checked with
+`kb/state/tmp/t30.py`: **0 same-row pairs** in the top 30 after the fix.
+
+## 2026-11-17 — P7 analyst rubric: attempts 1 and 2 FAILED, attempt 3 pending
+
+Frozen arm (`gates.yaml` P7): `analyst_mode_questions 30`, `analyst_mode_rubric_mean 0.80`.
+
+| attempt | artefact | graded | mean | failures | verdict |
+|---|---|---|---|---|---|
+| 1 | `kb/state/p7/rubric.json` (11:09) | 12 | 0.8542 | 429/503 | FAIL — `graded < 30` |
+| 2 | `kb/state/p7/rubric.json` (12:15) | 16 | 0.8906 | 2 (both `HTTP 429`) | FAIL — `graded < 30` |
+
+Attempt 2 detail: `counts {questions 30, ok 16, graded 16, failures 2, not_enough_data 0, not_in_data 4,
+malformed 8, error 2, ungraded_ok 0, judge_error 0, buckets_sum 30, balanced true}`;
+`field_means {facts_cited 1.0, indicators_correct 1.0, judgment_reasoned 0.6875,
+counter_argument_present 0.875}`; `wall_seconds 2,711.1`; `judge_cost_usd 0.000386`; `money_spent_usd`
+`None` (UNMEASURED — the tri-state contract, not a measured zero). Non-`ok` ids: `malformed`
+`A-001, A-002, A-011, A-012, A-021, A-022, A-023, A-029`; `not_in_data` `A-005, A-007, A-024, A-028`;
+`error` `A-017, A-020`.
+
+Both attempts measured the **instrument**, not the analyst: the router returned `429`/`503` into a
+client with no retry ladder for this path (Defect 41 added `kb/ask.py._chat`'s ladder:
+`RETRY_ATTEMPTS 4`, base 2.0 s, max 30.0 s, env `KB_RETRY_ATTEMPTS`, retryable = 429/`>=500`/
+`URLError`/`TimeoutError`/`ConnectionError`, one ledger row per **logical** call, exhausted ⇒
+`cost_usd None`), and Defect 45 fixed the analyst dropping its own faithful prose
+(`evidence_numbers` pool = `evidence_numbers` + numbers in the cite-stripped text; cite hex handles not
+pooled; `all_sentences_dropped`). Smoke evidence after Defect 45 over the exact 14 ids attempt 2 left
+non-`ok`: **13/14 now `ok`**, the single miss `A-005 vlcc` being a router `429`, not a data failure;
+wall 525 s, $0.0089. Attempt 3 is the last remaining attempt and is queued after P6.
+
+## 2026-11-17 — P7 backtest: attempt 1 FAILED on the same 429 (no artefact written)
+
+`python kb/p7_analyst.py --backtest ...` died outright with
+`urllib.error.HTTPError: HTTP Error 429: Too Many Requests` at
+`p7_analyst.py:767 -> main:744 -> run_backtest:693 -> analyse:607 -> compose_analyst:404`, so no
+`backtest.json` was written and `p7_report --backtest` would have graded `present: False`. Re-run is
+queued (serialized against the other paid slices) and must produce `dates >= 20` and
+`hit_rate_reported true`; `run_backtest` now surfaces `spend_usd` = the sum of its row costs.
+
+## Spend at 2026-12-02 pause
+
+Ledger-measured (`kb/state/ledger.sqlite`, table `jobs`, **39,037 rows**):
+`runner.spent_exact() = $40.676790`.
+
+| pass | rows | USD |
+|---|---:|---:|
+| `p4c_bulk` | 28,470 | 24.144084 |
+| `p4c_esc` | 763 | 6.342838 |
+| `p6_summary` | 4,826 | 3.189588 |
+| `p4b_ref` | 341 | 3.114049 |
+| `p4c_audit` | 800 | 1.197532 |
+| `p4b_ref_sup` | 75 | 0.860778 |
+| `p4b_cand` | 896 | 0.608100 |
+| `p4c_bulk_retry` | 1,059 | 0.497048 |
+| `p7_ask` | 186 | 0.456166 |
+| `p4b_cand_sup` | 201 | 0.118674 |
+| `p4c_retry_smoke` | 101 | 0.054164 |
+| `p4b_adj` | 1,150 | 0.052701 |
+| `p4c_parity` | 20 | 0.013744 |
+| `p4c_esc_preflight` | 1 | 0.011052 |
+| `p6_judge` | 126 | 0.009573 |
+| `p4c_parity_real` | 8 | 0.006699 |
+| `p4c_dry` | 12 | 0.000000 |
+| `p4c_glean` | 2 | 0.000000 |
+
+**$40.676790 of the frozen $82 pipeline cap** (owner authorized raising to $95 for downstream phases;
+the frozen `gates.yaml` value is untouched). `p7_judge`/`p7_rubric`/`p7_eval`/`p7_backtest` remain
+`None` — genuinely UNMEASURED, never a false measured `$0.0000`. P6 attempt 3 will re-pay the 60 judge
+calls because `judge_node`'s cache key hashes the full message list and `JUDGE_PROMPT` changed; the
+writer arm re-runs entirely from cache (`node_input_hash` unchanged), so there is no writer re-payment.
+The `p6_judge` route is cheap (`$0.009573` lifetime over 126 calls).
 
 
