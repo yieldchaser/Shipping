@@ -85,6 +85,70 @@ def test_multihop_components_ignore_unreadable_numeric_members():
     assert E.found_components({"answer": {"n_docs": 5}},
                               {"status": "ok", "answer": "saw 5 docs"}) == {"n_docs"}
 
+
+def test_multihop_components_tolerate_the_build_d_bookkeeping_marker():
+    """Defect 51: `used_by_d` is one key with two producers, and the grader only read one of them.
+
+    `p7_discovery.gold_from_link` writes it as a BRIDGE entity id (a string: a real text
+    expectation). `gold_set.build_d` writes the *bookkeeping* boolean `True` onto the
+    `c_multihop_entity` item it consumed -- its answer carries no entity text at all. 25 of the 250
+    live gold items are marked that way, and iterating the value raised
+    `TypeError: 'bool' object is not iterable`, killing the entire §12 eval after its paid calls.
+    A bool is not a text expectation: it must leave the component ABSENT, never required and never
+    findable, exactly like the Defect 28 rule for unreadable numerics.
+    """
+    # The real live shape: G-116-style c_multihop_entity after build_d consumed it.
+    marked = item("G-116", "c_multihop_entity",
+                  {"price": 17.6, "price_unit": "usd_m", "date": "2024-08-26",
+                   "publishers": ["Banchero Costa"], "n_docs": 2, "used_by_d": True})
+    comps = E.multihop_components(marked)
+    assert comps == {"price", "n_docs", "date", "publishers"}, comps
+    assert "used_by_d" not in comps
+
+    # Both readers must survive the marker and agree it is not a component.
+    rec = {"status": "ok",
+           "answer": "Banchero Costa reported 17.6 usd_m on 2024-08-26 in 2 docs."}
+    assert "used_by_d" not in E.found_components(marked, rec)
+    assert "used_by_d" not in E.claimed_components(marked, rec)
+    # ...and the row now grades instead of raising.
+    assert E.multihop_f1(marked, rec) == 1.0
+
+    # Every non-text form is unreadable in both readers (no crash, no free component).
+    for bad in (True, False, 1, 0, {}, None, float("nan")):
+        it2 = item("b", "c_multihop_entity", {"price": 17.6, "used_by_d": bad})
+        assert "used_by_d" not in E.multihop_components(it2), bad
+        assert "used_by_d" not in E.found_components(
+            it2, {"status": "ok", "answer": "true 17.6 vessel:imo:1"}), bad
+
+    # A genuine BRIDGE id (the discovery producer) still counts -- the fix must not strand it.
+    bridge = item("b2", "c_multihop_entity", {"price": 0.9, "used_by_d": "vessel:imo:1"})
+    assert E.multihop_components(bridge) == {"price", "used_by_d"}
+    assert "used_by_d" in E.found_components(
+        bridge, {"status": "ok", "answer": "on vessel:imo:1 at 0.9"})
+
+
+def test_a_bare_string_publisher_is_one_term_not_a_character_bag():
+    """Defect 51 twin: an authored `publishers` string was iterated character by character.
+
+    215 of the 250 live gold items carry `publishers` as a bare string and 35 as a list. The old
+    `for p in pubs` loop over a string yielded `"b"`, `"a"`, ... so `"b" in low` awarded the
+    `publishers` slot to nearly any answer and inflated the precision denominator of `multihop_f1`.
+    """
+    it = item("p", "c_multihop_entity", {"price": 1.0, "publishers": "Banchero Costa"})
+    assert E.component_terms("Banchero Costa") == ["Banchero Costa"]
+    assert E.component_terms(["a", "b"]) == ["a", "b"]
+    assert E.component_terms("") == [] and E.component_terms(["", "  "]) == []
+    assert E.component_terms(True) == [] and E.component_terms(None) == []
+
+    # The literal full name is found...
+    assert "publishers" in E.found_components(
+        it, {"status": "ok", "answer": "Banchero Costa reported it at 1.0"})
+    # ...but a stray "b"/"a"/"n" is NOT a publisher claim any more.
+    assert "publishers" not in E.found_components(
+        it, {"status": "ok", "answer": "a bank noted it at 1.0"})
+    assert "publishers" not in E.claimed_components(
+        it, {"status": "ok", "answer": "a bank noted it at 1.0"})
+
     """Absent and unreadable must not be collapsed into one invented `0.0`.
 
     Every live `c_multihop_entity` item (35/35) has no `tolerance` key: for that type the authoring

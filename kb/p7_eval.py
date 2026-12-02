@@ -218,17 +218,41 @@ MH_COMPONENTS = ("price", "publishers", "n_docs", "used_by_d", "date")
 NUMERIC_COMPONENTS = ("price", "n_docs")
 
 
+def component_terms(value) -> list[str]:
+    """The literal strings a text component can be *found* by — or `[]` when it is unreadable.
+
+    Defect 51: `used_by_d` is one key with two producers and two meanings.
+    `p7_discovery.gold_from_link` writes it as a BRIDGE's shared entity id (a string, a real text
+    expectation); `gold_set.build_d` writes the *bookkeeping* boolean `True` onto the
+    `c_multihop_entity` item it consumed, whose answer carries no entity text at all. The grader
+    iterated the value directly, so the 25 bookkeeping items raised
+    `TypeError: 'bool' object is not iterable` and killed the whole §12 eval mid-run. A bool is not a
+    text expectation -- `str(True)` would search the answer for "true", which is the Defect 28 rule
+    (present but unreadable must not count as required).
+
+    `publishers` goes through the same rule for the mirror-image reason: an authored bare string used
+    to be iterated **character by character**, so `"b" in low` made almost any answer claim the
+    `publishers` slot and inflated the precision denominator. A string is one term, a list is many.
+    """
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, (list, tuple)):
+        return [str(v).strip() for v in value if str(v).strip()]
+    return []
+
+
 def multihop_components(it: dict) -> set[str]:
     """Which multihop components the gold item *requires*.
 
     Defect 28: presence used to be the only test, so a `n_docs`/`price` that is present but unreadable
     (`true`, `"5"`, `inf`) counted as a required component while the same value could never be
     *found*, deflating the §12 `multihop_f1` arm with a fabricated requirement. The numeric members
-    go through `M.as_float`; the string/list members stay presence-tested.
+    go through `M.as_float`; the text members go through `component_terms`, so a value that cannot be
+    read as text is likewise never required (Defect 51: `used_by_d: True`).
     """
     ans = answer_dict(it)
     out = {k for k in MH_COMPONENTS if k not in NUMERIC_COMPONENTS
-           and ans.get(k) not in (None, "", [], {})}
+           and component_terms(ans.get(k))}
     for k in NUMERIC_COMPONENTS:
         if M.as_float(ans.get(k)) is not None:
             out.add(k)
@@ -244,14 +268,14 @@ def found_components(it: dict, rec: dict) -> set[str]:
     price = M.as_float(ans.get("price"))
     if price is not None and numbers_match(price, tolerance_or_exact(it), found_nums):
         out.add("price")
-    pubs = ans.get("publishers") or []
-    if pubs and any(str(p).lower() in low for p in pubs):
+    pubs = component_terms(ans.get("publishers"))
+    if pubs and any(p.lower() in low for p in pubs):
         out.add("publishers")
     n_docs = M.as_float(ans.get("n_docs"))
     if n_docs is not None and numbers_match(n_docs, 0.0, found_nums):
         out.add("n_docs")
-    used = ans.get("used_by_d")
-    if used and any(str(u).lower() in low for u in ([used] if isinstance(used, str) else used)):
+    used = component_terms(ans.get("used_by_d"))
+    if used and any(u.lower() in low for u in used):
         out.add("used_by_d")
     if ans.get("date") and str(ans["date"]).lower()[:10] in low:
         out.add("date")
@@ -276,11 +300,11 @@ def claimed_components(it: dict, rec: dict) -> set[str]:
         out.add("price")
     if nums and M.as_float(ans.get("n_docs")) is not None:
         out.add("n_docs")
-    pubs = ans.get("publishers") or []
-    if pubs and any(str(p).lower() in low for p in pubs):
+    pubs = component_terms(ans.get("publishers"))
+    if pubs and any(p.lower() in low for p in pubs):
         out.add("publishers")
-    used = ans.get("used_by_d")
-    if used and any(str(u).lower() in low for u in ([used] if isinstance(used, str) else used)):
+    used = component_terms(ans.get("used_by_d"))
+    if used and any(u.lower() in low for u in used):
         out.add("used_by_d")
     if ans.get("date") and str(ans["date"]).lower()[:10] in low:
         out.add("date")
