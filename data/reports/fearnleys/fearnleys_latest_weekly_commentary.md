@@ -1,91 +1,61 @@
 ---
-title: "Fearnleys Weekly Broker Commentary - Week 48, 2026"
+title: "Fearnleys Weekly Broker Commentary - Week 49, 2026"
 source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
-week: 48
-date_range: "2026-11-25 to 2026-11-27"
-comments_count: 9
+week: 49
+date_range: "2026-12-02 to 2026-12-02"
+comments_count: 5
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-02 04:40:16"
+generated_at: "2026-12-02 14:32:51"
 ---
 
-# Fearnleys Weekly Broker Commentary - Week 48, 2026
-*Coverage Period: 2026-11-25 to 2026-11-27 | Total Notes: 9*
+# Fearnleys Weekly Broker Commentary - Week 49, 2026
+*Coverage Period: 2026-12-02 to 2026-12-02 | Total Notes: 5*
 
 ## Executive Summary
-Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 48 (2026).
+Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 49 (2026).
 
 ## 1. Dry Bulk Sector
-### Capesize Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
-
-This week we continue to see strong demand in the Pacific C5 West Australia/Qingdao as the rally extends again today. Baltic prints a tick up on C5 at USD 16.15 with Rio seeing offers in the USD 16s range with last done in the high USD 15s on a Newcastlemax. BHP saw offers in the USD 16.9s this morning and fixed in the USD 15.9-16.2 range yesterday. Tuesday fixtures concluded with eleven recorded West Australian fixtures for early December dates, and the bullish market today has only seen few fixtures conclude so far. C3 Brazil/China saw a handful of fixtures conclude yesterday within Brazil and West Africa. Koch took a Newcastlemax for mid-late December dates at mid-low USD 35 levels yesterday from West Africa to China. Today's ballasters from China are offering in the USD 35-36 range for late December and early January dates with few fixtures taking place. Last done today was at USD 36 flat for mid-December dates and in the USD 35s for late December. For now, the C3 index looks accurately forecast with the Baltic printing USD 35.26 today.
-
----
-
 ### Panamax Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+**Date:** 2026-12-02 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
 
-Both Atlantic and Pacific markets continue to show positive momentum, with sentiment firming and owners gaining confidence. In the Atlantic, healthy cargo volumes and tightening prompt tonnage are supporting rates, particularly in the transatlantic and ECSA. The Pacific is also strengthening, driven by East Australian minerals and improved NOPAC demand, with shorter tonnage lists and FFA support helping bids move. Overall, market fundamentals remain positive across both basins.
-
----
-
-### Supramax Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
-
-The market remained broadly steady, with the Atlantic showing a mixed picture. The USG continued to perform well, supported by healthy demand, while the South Atlantic retained a positive undertone for Supramax but showed some signs of losing momentum in the Handy segment. The Continent benefited from fresh scrap demand, whereas the Mediterranean remained largely subdued. In Asia, North China showed some improvement, although the South continued to face pressure from excess tonnage, particularly in the Indian Ocean. Handysize markets were generally stable, with firm conditions in the US Gulf and steady activity across Europe and the Pacific. Overall, sentiment remains mixed, with regional supply and demand dynamics continuing to drive the market.
+The Panamax market extended its gains this week, with the BPI continuing to move higher as prompt tonnage tightened in both basins and owners held firm against a steady flow of fresh cargo. In the Atlantic, the North remains the strongest area, where scarce nearby tonnage and weather-related delays have kept transatlantic and fronthaul business well bid on US mineral, coal and grain demand, while the South Atlantic has softened at the margin as late-December positions build and January demand remains untested. The Pacific has stayed firm, led by Australian minerals and coal alongside steady Indonesian and North Pacific business, with the South largely cleared of prompt ships and owners favoring longer voyages to carry them through the holidays. Our research shows fundamentals firmer than headline volumes suggest, as longer voyage durations offset cargo growth that still trails fleet growth, but our indicators point sideways in the near term and the FFA curve sits in marked backwardation into the new year. We therefore expect the market to stay supported into mid-December before the usual seasonal softening into January and February.
 
 ---
 
 ## 2. Tanker Sector (Crude & Products)
 ### VLCC Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Tank Weekly Comment | **Desk:** Fearnleys Research
+**Date:** 2026-12-02 | **Subtype:** Tank Weekly Comment | **Desk:** Fearnleys Research
 
-Activity has picked up this week, with several charterers having dipped their feet in for early December dates and a prompt end-Nov Fujairah/East cargo covered at WS 332.5 and end 1st decade Dec Fujairah/Korea at WS 335, up from last done. The front-end tonnage list has thinned considerably while uncovered cargoes continue to provide support, whilst still providing a cheaper alternative than Suezmaxes. While further upward risk is evident a Mexican standoff at the writing moment will test the resolve on both sides of the fence. The Atlantic has largely been left to Suez- and Aframaxes, with both segments having gained further momentum, and should charterers be tempted to scale up they’ll have few ships to choose from with natural positions in the current loading window, whilst potential ballasters from the East now benchmark a stronger Middle East market.
+The VLCC market the last couple of days has been up there with watching paint dry, although made a bit easier by sharing the odd beverage or two with industry friends from far and wide who’s made London their playground this week. And with inactivity, perceived or not, and lack of reported reference fixtures, the Baltic indices continue to inch down. Geopolitics and an increasingly precarious situation in the Strait of Hormuz do not help of course.  However, if charterers sit on their hands for too long, we could easily see a ketchup effect down the line with cargoes tumbling into the marketplace on top of each other - it is winter season after all. The VLCC’s smaller sisters Afra- and Suezmaxes continue to enjoy healthy returns, although dominated by inter-Atlantic business, but economy of scale has not died with Warran Buffet (RIP).
 
 ---
 
 ### Suezmax Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Tank Weekly Comment | **Desk:** Fearnleys Research
+**Date:** 2026-12-02 | **Subtype:** Tank Weekly Comment | **Desk:** Fearnleys Research
 
-With Suezmax impetus coming from USG spillover the market corrected up to align with TD25 which is now deflating. Suezmaxes are only competitive for USG/Transatlantic at WS 322 on a USD/BBL bss, the same TCE as a TD20 run bss circa WS 377. Whilst there was clear resistance on options cargoes ex West Africa, this changing dynamic brings UKCM tonnage back into play for TD20 for a window in which both West Africa & Brazil markets are fixed well forwards. Tonnage builds on VLCCs east of Suez undermine the prospect of Fujairah driving overall market resistance, and with circa 6 stems left up to the end of the 2nd decade ex West Africa and Thanksgiving pressing the pause button on Americas markets, charterers pouncing now on a market peak would be peculiar. Instead expect restraint. In the interim TD6 has remained in a WS 10 bandwidth with WS 450 last done, and Fujairah continues to work VLCC scraps prompt.
+Healthy activity has kept sentiment supported on both sides of the Atlantic, while a tighter front-end and improving activity have given the East some further momentum. Turkish Straits delays are pushing charterers to cover further forward. That said, with VLCCs currently better priced and a good number of eastern ballasters heading West, they may keep a lid on our upside unless they start to strengthen.
 
 ---
 
 ### Aframax Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Tank Weekly Comment | **Desk:** Fearnleys Research
+**Date:** 2026-12-02 | **Subtype:** Tank Weekly Comment | **Desk:** Fearnleys Research
 
-North Sea
-A shortening of available tonnage due to ballasting and vessels delaying especially in the Baltic has led to an active market for earlier dates than expected so far this week for end November/early December dates pushing rates up for those vessels with good itineraries. Early December on paper doesn’t look that busy stem wise but with some vessels remaining uncertain programming may not be as easy as it should be.
-  
-Mediterranean
-Big discrepancy in rates between the different cross-Mediterranean runs with owners trying to push, activity however has been moderate for the 01-05 Dec window. Dates are pushing further now with a few cargoes asking quietly in the 5-10 window and tonnage list is looking balanced. Weather is still tricky so itineraries should be closely monitored.
+NSEA
+Market fell to ws 305 which was repeated a few times for end 1st decade but after clearing of natural Nsea tonnage and surrounding markets rapidly firming the market has rebounded with ws 325 done forward in the 2nd decade.  Nsea list will remain under pressure from vessels heading out which will keep pressure on rates as charterers aim to secure the better itinerary vessels.  Owners sentiment firm as we head to the end of the week.
+
+MED
+Market in the Med jumped more than ws150 in on Tuesday as Charterers kept on pushing the window forward and paid higher to secure tonnage with good itineraries. There are still cargoes uncovered and the few prompt vessels are holding for higher rates. No downside potential for the time being with weather delays an active market and for opportunities to ballast to USG keeping the market firm.
 
 ---
 
 ## 3. Gas & LNG Markets
 ### LNG Market Report
-**Date:** 2026-11-25 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+**Date:** 2026-12-02 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
 
-With rates easing across all regions, hopes for a winter bump are looking a little forlorn. The arbitrage for trading Atlantic cargoes into JKTC, which has been closed for much of the year, has now firmly slammed shut. Cold weather in Europe is increasing demand and in an effort to limit send-out of limited storages, LNG pricing has risen accordingly. Conversely, storage levels in Asia are deemed sufficient and at current pricing, some markets have been switching to coal. The result is further downward pressure on tonne-mile demand, hence the softening freight market.
- 
-The relatively few requirements that have emerged are mainly East of Suez, and particularly in the Middle East – both for “conventional” loadings out of Qalhat and for premium business both sides of Hormuz. The geographical- and risk-based splitting of demand in the East has helped to maintain a premium to the Atlantic, but headline rates are gently dipping for all such requirements. The Atlantic market is unusually quiet for the time of year, and the few cargoes that are being discussed are often tentative and subject to potential FOB sales. With traders and portfolios who had taken on additional tonnage for winter remaining a little long, they’re able to either lift such FOB cargoes themselves or release ships at competitive levels.
+The LNG shipping market remains subdued as we enter the final month of the year, with activity easing further and very few firm requirements to jump start the market. The softening of rates that we have seen across basins has continued, particularly in the Atlantic where sub-letters have had to be increasingly aggressive to win business. The trends are spilling out towards the Middle East and Pacific regions though, with charterers very much holding the upper hand regardless of the laycan, location or period sought. There is unlikely to be much respite offered through the usual West-to-East arbitrage and the resulting long-haul voyages, as cold weather in Europe and the impending ban on Russian imports into the EU have effectively slammed the door shut. It seems that CWC in Istanbul has come at a very good time, we hope all attendees enjoy a very successful trip.
 
 ---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
-### SnP Weekly Comment
-**Date:** 2026-11-27 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
-
-No real change to the strong yet cautious tanker sentiment this week. Despite almost daily tanker strikes in the Strait of Hormuz, cargo is flowing freely enough to keep everything relatively balanced at these current levels. Buyers on large crude tonnage though, seem wary of transacting at the top of the market, and this has been reflected in the lack of recent sales. Sellers who are looking to cash in at these historic highs might have to lower their ideas in order to attract firm buying interest.
- 
-The dry market continues on trend, with consistent earnings still available. There has been a good level of activity in the second hand market this week with many older units changing hands. In a rare modern transaction post panamax GH AMBITION (88k dwt Wuhu 2026) was sold for USD 41.18M to CITIC Group. In the capesize market, OTSL 2 (180k dwt Tsuneishi Cebu 2012) has been sold for USD 45M, amid sustained confidence in the cape earnings to come.
-
----
-
-### Chartering Weekly Comment
-**Date:** 2026-11-25 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
-
-Shipping activity has slowed this week with discussions primarily focused on US FOBs and optimizations. Only two deals were reported ex Brazil and Port Said, both in the low USD 300s H-C eqv. We have registered 20 spot fixtures ex US for December (6/7/7 by decade) but no January deals at the time of writing. We expect freight to stay strong going forward given limited vessel availability, and activity to pick up after the Thanksgiving holidays.
-
----
+*No dedicated S&P commentary published this week.*
