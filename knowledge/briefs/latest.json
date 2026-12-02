@@ -1,54 +1,54 @@
 {
-  "generated_at": "2026-12-01T00:48:50.383846+00:00",
-  "brief_date": "2026-12-01",
+  "generated_at": "2026-12-02T06:46:42.589941+00:00",
+  "brief_date": "2026-12-02",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
-        "name": "Capesize 5TC FFA 180kt Timecharter Average M Nov 26",
-        "ticker": "C5TCM X26 INDEX",
-        "lots": 135.0,
-        "price": 37782.0,
-        "market_value": 5100570.0,
-        "weight": 19.09
-      },
-      "next_contract": {
         "name": "Capesize 5TC FFA 180kt Timecharter Average M Dec 26",
         "ticker": "C5TCM Z26 INDEX",
         "lots": 135.0,
-        "price": 36571.0,
-        "market_value": 4937085.0,
-        "weight": 18.48
+        "price": 37093.0,
+        "market_value": 5007555.0,
+        "weight": 18.5
       },
-      "implied_roll_yield_pct": 3.21,
+      "next_contract": {
+        "name": "Panamax 5TC FFA 82kt Timecharter Average M Dec 26",
+        "ticker": "P5TCM Z26 INDEX",
+        "lots": 200.0,
+        "price": 20536.0,
+        "market_value": 4107200.0,
+        "weight": 15.18
+      },
+      "implied_roll_yield_pct": 44.64,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Nov 26 settling above $37,782/day with 3.2% monthly backwardation carry.",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 9.6% cumulative 3-month backwardation carry.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $37,093/day with 44.6% monthly backwardation carry.",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 133.9% cumulative 3-month backwardation carry.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and 1.45% OER.",
-      "total_active_contracts": 15
+      "total_active_contracts": 12
     },
     "bwet": {
       "prompt_contract": {
-        "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Nov 26",
-        "ticker": "DD3CM X26 INDEX",
-        "lots": 127.0,
-        "price": 218.69,
-        "market_value": 27773630.0,
-        "weight": 23.56
+        "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
+        "ticker": "DD3CM F27 INDEX",
+        "lots": 175.0,
+        "price": 187.5,
+        "market_value": 32812500.0,
+        "weight": 24.77
       },
       "next_contract": {
-        "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26",
-        "ticker": "DD3CM Z26 INDEX",
-        "lots": 137.0,
-        "price": 196.821,
-        "market_value": 26964477.0,
-        "weight": 22.88
+        "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Feb 27",
+        "ticker": "DD3CM G27 INDEX",
+        "lots": 200.0,
+        "price": 147.232,
+        "market_value": 29446400.0,
+        "weight": 22.23
       },
-      "implied_roll_yield_pct": 10.0,
+      "implied_roll_yield_pct": 21.48,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Nov 26 settling above WS 218.7 (~$218,690/d) with 10.0% monthly backwardation carry.",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 30.0% cumulative 3-month backwardation carry.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27 settling above WS 187.5 (~$187,500/d) with 21.5% monthly backwardation carry.",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 64.4% cumulative 3-month backwardation carry.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and 1.45% OER.",
-      "total_active_contracts": 10
+      "total_active_contracts": 8
     }
   },
   "generation": {
@@ -171,13 +171,13 @@
       "momentum_grade": "UP",
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
-      "confluence_note": "Quant momentum and analyst signals align bullishly for tanker (Z=+1.28sigma). Of 6 Breakwave reports: Sentiment 5 pos/0 neg/1 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
-      "summary": "Tanker is in expansion regime at 2493.0, with z-score +1.28sigma and ROC60 +57.4%. Recent analyst sentiment skews positive (neutral:1, positive:5). Quant momentum and analyst signals align bullishly for tanker (Z=+1.28sigma). Of 6 Breakwave reports: Sentiment 5 pos/0 neg/1 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
+      "confluence_note": "Quant momentum and analyst signals align bullishly for tanker (Z=+1.28sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
+      "summary": "Tanker is in expansion regime at 2493.0, with z-score +1.28sigma and ROC60 +57.4%. Recent analyst sentiment skews positive (neutral:2, positive:4). Quant momentum and analyst signals align bullishly for tanker (Z=+1.28sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
       "key_signals": [
         "Quant: CLEAN_TANKER value=2493.0, z=+1.28sigma, 5Y percentile=97.7%.",
-        "Qual: last 6 reports sentiment mix -> neutral:1, positive:5.",
+        "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
         "Cross-check: DIRTY_TANKER value=5040.0, z=+1.11sigma.",
-        "Latest report 2026-11-17: momentum=negative, fundamentals=positive."
+        "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
       "outlook": "Bias stays constructive for tanker while momentum and sentiment remain aligned.",
@@ -185,12 +185,12 @@
       "watch": "Upcoming OPEC+ production quota decisions and Middle East route fixture volume are the near-term catalysts.",
       "risk_note": "A sudden compression in crude arbitrage margins or rapid fleet repositioning would invalidate the upside thesis.",
       "report_dates": [
+        "2026-12-01",
         "2026-11-17",
         "2026-11-03",
         "2026-10-20",
         "2026-10-06",
-        "2026-09-22",
-        "2026-09-08"
+        "2026-09-22"
       ]
     }
   },
@@ -207,11 +207,11 @@
     "breakwave_drybulk_2026-10-13",
     "breakwave_drybulk_2026-09-29",
     "breakwave_drybulk_2026-09-15",
+    "breakwave_tankers_2026-12-01",
     "breakwave_tankers_2026-11-17",
     "breakwave_tankers_2026-11-03",
     "breakwave_tankers_2026-10-20",
     "breakwave_tankers_2026-10-06",
-    "breakwave_tankers_2026-09-22",
-    "breakwave_tankers_2026-09-08"
+    "breakwave_tankers_2026-09-22"
   ]
 }
