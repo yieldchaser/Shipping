@@ -195,3 +195,71 @@ which `docs/GRAPHRAG_BUILD_PLAN.md:456` admits) is kept visible rather than re-r
 
 P6 no longer holds the DuckDB write lock; the discovery write above has since completed. The external
 router rate limit -- not local contention -- remains the real constraint on the paid P7 slices.
+
+## P7 rubric -- attempt 3 FAILED, 3-attempt budget exhausted, §6 stop (2026-12-02)
+
+`kb/state/p7/rubric.json` (also `kb/reports/p7_rubric.json`), wall 2,497.1 s:
+`pass False`, `questions 30, graded 29, mean 0.9914`, target 0.80.
+
+```
+counts      {questions 30, ok 29, graded 29, failures 0, not_enough_data 1, not_in_data 0,
+             malformed 0, error 0, ungraded_ok 0, judge_error 0, buckets_sum 30, balanced True}
+field_means {facts_cited 1.0, indicators_correct 1.0, judgment_reasoned 0.9655,
+             counter_argument_present 1.0}
+failures    []
+```
+
+The **mean cleared the frozen 0.80 by 0.19**; the arm fails on its second limb,
+`graded >= analyst_mode_questions (30)` (`kb/p7_report.py:261-272`). With one abstention, `graded` is
+capped at 29 by construction, so a single `not_enough_data` fails the gate while every other question
+scores at or near 1.0. The sole miss is **`A-024`** (segment `suezmax`, topic `asset_pe`),
+`status not_enough_data`, `answer "Not in the data."`, model `DeepSeek-V4.1-Flash`, `escalated False`,
+`cost_usd 0.00033`, `judged False`, `score None` -- `kb/p7_rubric.py:questions` puts it at index 22.
+
+**Not a flake.** With `KB_RETRY_ATTEMPTS=6` the ledger showed `p7_ask ok` climbing 15 -> 32 rows with
+**zero error rows** (no 429 pollution); a direct probe reproduced `not_enough_data`. The Defect 41
+ladder did its job -- attempt 3's abstention is a genuine refusal, not a transport failure.
+
+### Root cause -- instrument alias gap, NOT corpus absence
+
+The earlier "corpus absence" reading is **disproved**. `SEGMENT_ALIASES["suezmax"] = ["suezmax"]`
+(`kb/p7_analyst.py:44-63`) matches only 4 priced rows against `v_sale`, so `indicator_asset_pe`'s
+`if len(sales) < 5 or ...` limb (`kb/p7_analyst.py:226-236`) returns `insufficient` and the analyst
+abstains. The priced tonnage exists and the corpus **itself labels it suezmax** -- chunk evidence:
+
+```
+Suez Protopia   | Suezmax | 160,400 DWT | May 2008  | Samsung  | 82.0 | 74.34
+Suez Ice Supreme| Suezmax | 146,500 DWT | 2007      | Universal| 56.0 | 58.7
+M/T SUEZ ENCHANTED (159,233 dwt, blt 2007 Hyundai Samho/S. Korea, ... ) - Sold for $ 48 mill, note: suezmax
+```
+
+`v_sale` carries real `usd_m` prices for them (`SUEZ ENCHANTED` 48.0/48.0/50.0; `Suez Ice Supreme`
+56.0/57.0/56.0; `SUEZ PROTOPIA` 82.0 x4; plus `Suezmax Sienna & Cap Felix` 95.0,
+`Suezmax Brugge & Brest` 220.0). Measured in-process with the alias monkeypatched at runtime
+(`kb/state/tmp/p7r3_alias_measure.py`, no source file edited, gate budget untouched):
+
+| alias set | n_sales | asset_pe | pe_years | secondhand_usd |
+|---|---|---|---|---|
+| `["suezmax"]` (today) | 4 | insufficient | -- | -- |
+| `["suezmax","suez"]` | 22 | ok | 112,971.549 | 53,605,000 |
+| `["suezmax","suez max","suez ice","suez protopia","suez enchanted"]` | 14 | ok | 146,469.968 | 69,500,000 |
+
+The binding limb is `len(sales) < 5`, **not** earnings (`suezmax` earnings returns `ok` in the same
+probe). A bare `"suez"` is unsafe: it over-matches the utility `GDF Suez North Sea` and the
+multi-vessel `FRONT SPARTA / ... / FRONT SUEZ / ...` row, so the explicit word list is the correct
+shape. `pe_years` is far above 1 (earnings*365 ~ 1.3 against 53-69 m USD secondhand) -- numerically
+extreme but the judge accepted this frame elsewhere in the run.
+
+### Decision this needs (owner)
+
+Attempts 1, 2 and 3 are all FAILED, so §4 step 6 / §6 requires a stop: **`kb/reports/BLOCKED.md`** is
+the deliverable, not a fourth run. Any of these lifts the block, and all three are owner calls:
+
+1. **Approve the alias repair** (explicit suezmax word list above, + a unit test against the real priced
+   rows) and re-run the rubric slice -- this is implicitly a **4th attempt**.
+2. **Rule that a corpus/alias-driven abstention is an acceptable scope limit** for this arm.
+3. **Amend the frozen `analyst_mode_questions 30` / `graded >= 30` operand** -- the only operand here
+   that can change a 0.9914 mean into a pass, and the one I will not lower on my own.
+
+Nothing has been silently widened: the alias change was runtime-monkeypatched only, so
+`kb/p7_analyst.py` is byte-identical to the committed state and the frozen `kb/gates.yaml` is untouched.

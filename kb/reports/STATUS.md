@@ -16,9 +16,48 @@ Live run status. Real spend read from `http://127.0.0.1:4100/stats`.
 | P4b | done | **PASS** (120 gold chunks / 29 packed calls; chosen `deepseek-v4.1-flash-1017-ultrafast` P 0.922 R 0.536 F1 0.678; 5/5 `gates.yaml` rows pass; $4.75 total) | checkpoint C1 now |
 | P4c | **done** | **PASS all 5 gates** (union 86,607 chunks / 183,486 records, `failure_queue_rate 0.02` = 1730/86,607 on the ceiling, `coverage 1.0` declared per §7.5; audit 200/200 judged, `wrong_rate 0.005`, judge `glm-5.3` vs extractor `DeepSeek-V4.1-Flash`; `p4c_esc` $11.076) | commit `b02cee68ef`; see "P4c CLOSED" below | (Amendment 1 in `C1_APPROVED.md`): bulk extractor moved off congested Ultrafast to the **8-account AMD Token Lab pool** (`DeepSeek-V4.1-Flash`, fallback `DeepSeek-V4-Flash`). AMD is **paid**, not free: measured $0.28/M in, $0.0056/M cached, $0.56/M out = $0.00134/accepted pack ⇒ ~$31.5 for the remaining packs, booked at $31.25. Transport parity vs P4b scorer PASS at 0.92. Then union → precision gate → escalation ladder ($11, D12 cap-prioritised) → audit/recall/report. Gleaning and the glm-5.3 second extractor are booked at $0 and deferred to a post-C2 owner decision. Judge for the upcoming P6/P7 work is Google `Gemma-4-31B-IT` on AMD Token Lab (Amendment 10, replacing NIM); its fenced reply format is handled by the Defect 16 fix. **The 10-pack tail was proven provider-side, not self-inflicted**: rounds 17–19 each attempted the same 10 packs for `out_tok +0, errors 0, ok=0 cached=0 err=10 retries=50 cost=$0.0000`, so with writers SIGKILLed and the pool idle for 180 s a fresh control probe (`kb/_t_quiet.py`, no ledger write) got `HTTP 429` in 1–2 s on *finished* packs 24,976/24,977 as well as on the stuck ones, and `HTTP 503` after 61 s on the rest — a fully idle pool serving nothing is account-level throttling, not a code defect, so **no code change was warranted** and the only response is to retry the transport. (The earlier "314 error rows" reading was a `ledger_errors`-vs-`status='error'` gap: `runner._record` deliberately never refreshes `created_at` on retry, per the P4b key-stability contract, so a re-failed pack keeps its first-seen timestamp.) Owner has since raised the gateway cap to $95 and restored Enclave high-speed routing; the drain was restarted detached 2026-11-16 10:5x local. **Tail closed 2026-11-16 15:34**: the last 2 packs (`p017656` HTTP 503, `p021624` HTTP 429) were permanent AMD refusals after 5 attempts each (`ok=0 err=2 retries=10` in 852 s on a 1-worker/6-rpm drain), so they were cleared on the designed escalation rung instead — `p4c_esc`/`glm-5.3`, 7 single-chunk packs, `ok=7 err=0 retries=0`, 4 batches, 29.5 s, **$0.111980** (`kb/state/p4c/run_p4c_esc.json`). `p4c_esc` is now a *measured* pass in the ledger, not `UNMEASURED`. Whole-path `spent_exact` re-read at that point: **$29.216919** over 31,543 ledger rows, of the `$82` pipeline cap; bulk progress **24,976 / 24,978 = 99.992%** |
 | P5 | **done** | **PASS both gates**: `records_without_code_sliced_quote 0`, `dangling_entity_ids 0`; 86,607/86,607 chunks, `edge 23,666` / `event 80,409` / `claim 79,411` / `event_role 54,479` / `record_txn 26,698`; quote audit 183,486/183,486 verbatim; `dangling total 0`; $0 spend, 2,475.6 s | commit (this phase) |
-| P6 | **attempts 1+2 FAILED; Defects 47/47b fixed (`6ebfd8f60d`, WIP); attempt 3 pending** | FAIL a1 `number_check_rate 0.986241 < 1.0`; FAIL a2 `faithful_rate 0.9333 < 0.95` (`graded 60`, `ungraded 0`, number arm 1.0) | owner paused paid calls 2026-12-02 — resume per `kb/reports/P6_RESUME.md`, run attempt 3 (last of 3) |
-| P7 | discovery **PASSED** (artefact stale, `--write` re-run queued); rubric attempts 1+2 FAILED; backtest attempt 1 FAILED 429 | — | gated on P6; checkpoint C2 after P7 |
+| P6 | **done** | **PASS attempt 3** (last of 3): `gate_passed true`, exit 0, wall 3,285.9 s; judge `sampled 60 / graded 60 / ungraded 0 / mean 0.9833 / faithful_rate 0.9833 / seed 706797773`; `number_check.pass_rate 1.0`, recount `sentences 14,414 / number_failures 0 / unknown_cites 0` == `counts.sentences`; `sentences_proposed 14,420 / rejected 6`; spend `$3.206642` | commit `5076cc2fdb` |
+| P7 | **rubric attempts 1+2+3 ALL FAILED ⇒ §6 STOP, `BLOCKED.md` written** | FAIL a1 `graded 12 / mean 0.8542` (11 rows HTTPError 429/503); FAIL a2 `graded 16 / mean 0.8906` (malformed 8, `not_in_data` A-005/A-007/A-024/A-028, error A-017/A-020); FAIL a3 `pass False / graded 29 / mean 0.9914 / target 0.80 / wall 2,497.1 s`, sole miss **`A-024`** (`suezmax` / `asset_pe`) `status not_enough_data`, `not_enough_data 1`, `failures []` | **3 attempts exhausted** ⇒ per §4 step 6 / §6: stop, `kb/reports/BLOCKED.md`, commit, push, end session. Root cause proven an **instrument alias gap**, not corpus absence (see below) |
 | P8 | not started | — | `kb/update.py` + `kb_*.yml` CI + snapshot publish, after C2 approval |
+
+## P7 rubric — 3 attempts exhausted (2026-12-02) ⇒ §6 stop
+
+| attempt | graded | mean | target | verdict | dominant failure |
+|---|---|---|---|---|---|
+| 1 | 12 | 0.8542 | 0.80 | FAIL | 11 rows `HTTPError 429`/`503` — transport, fixed by the Defect 41 retry ladder |
+| 2 | 16 | 0.8906 | 0.80 | FAIL | 8 malformed, `not_in_data` A-005/A-007/A-024/A-028, error A-017/A-020 — parse repair (Defect 45) |
+| 3 | **29** | **0.9914** | 0.80 | FAIL | sole miss `A-024`: `suezmax`/`asset_pe`, `not_enough_data`. `failures []`, `ungraded_ok 0`, `judge_error 0` |
+
+Attempt 3 wall 2,497.1 s; `counts {questions 30, ok 29, graded 29, not_enough_data 1, not_in_data 0,
+malformed 0, error 0, ungraded_ok 0, judge_error 0, buckets_sum 30, balanced True}`;
+`field_means {facts_cited 1.0, indicators_correct 1.0, judgment_reasoned 0.9655, counter_argument_present 1.0}`;
+`failures []`. The limb that fails is **`graded >= analyst_mode_questions (30)`**, not the mean — by
+construction (`kb/p7_report.py:261-272`) one abstention caps `graded` at 29, so a single
+`not_enough_data` fails the arm while `mean 0.9914` clears the frozen 0.80 by a wide margin.
+Retry ladder worked as designed this run: `KB_RETRY_ATTEMPTS=6` produced `p7_ask ok` climbing 15 → 32 rows
+with **zero error rows**, so the miss is a genuine abstention, not a 429.
+
+**Root cause is an instrument alias gap, not corpus absence.** `SEGMENT_ALIASES["suezmax"] = ["suezmax"]`
+(`kb/p7_analyst.py:44-63`) matches only 4 priced sale rows, so `indicator_asset_pe`'s
+`len(sales) < 5` limb (`kb/p7_analyst.py:228`) returns `insufficient` and the analyst abstains. The corpus
+itself classifies these vessels as suezmax — `Suez Protopia | Suezmax | 160,400 DWT | 82.0`,
+`Suez Ice Supreme | Suezmax | 146,500 DWT | 56.0`, `M/T SUEZ ENCHANTED (159,233 dwt … note: suezmax)` —
+so the priced tonnage exists and is explicitly labelled; the resolver simply never sees it. Measured
+in-process with the alias monkeypatched (no source file edited, gate budget untouched,
+`kb/state/tmp/p7r3_alias_measure.py`):
+
+| alias set | `n_sales` | `asset_pe` | `pe_years` | `secondhand_usd` |
+|---|---|---|---|---|
+| `["suezmax"]` (today) | 4 | `insufficient` | — | — |
+| `["suezmax","suez"]` | 22 | `ok` | 112,971.549 | 53,605,000 |
+| `["suezmax","suez max","suez ice","suez protopia","suez enchanted"]` | 14 | `ok` | 146,469.968 | 69,500,000 |
+
+A bare `suez` is unsafe: it also matches the utility `GDF Suez North Sea` and the multi-vessel
+`FRONT SPARTA / … / FRONT SUEZ / …` row. The explicit word list is the safe shape. Note `pe_years` is in
+the ~10^5 range for suezmax (`earnings*365` ≈ 1.3 vs 53–69 m USD secondhand) — numerically extreme but
+judge-cheap. Attempt 3's artefact is at `kb/state/p7/rubric.json` (attempt 2 preserved at
+`kb/state/tmp/rubric_attempt2.json`). Fixing the alias and re-running would be a **4th attempt**, so it is
+owner territory, as is any amendment to the frozen `graded >= 30` arm. See `kb/reports/BLOCKED.md`.
 
 ## Power loss and auto-resume (2026-11-15)
 
@@ -81,6 +120,17 @@ reference supplement $0.861, candidate bake-off $0.608, candidate hole-fill $0.1
 adjudication $0.053. Free tiers (Ultrafast, NIM) carried 1,464 of the 2,240 calls at $0.
 Gateway `/stats` after P4b: enclave (agent spine) $66.04/66.00 unchanged -- no paid agent calls;
 Ultrafast output today 1,268,319/4,800,000 tokens.
+
+Live pipeline spend re-measured **2026-12-02** after P6 attempt 3 and P7 rubric attempt 3 (ledger-measured by
+`runner.spent_exact()`, `kb/state/tmp/ledger_probe.py`): **$40.705710** lifetime over all passes, i.e.
+**≈$41.29 left of the $82 frozen pipeline cap** (the owner-authorized $95 gateway ceiling is the operational
+one). Per-pass: `p4c_bulk` 28,470 rows / $24.144084; `p4c_esc` 763 / $6.342838; `p6_summary` 4,829 /
+$3.190013; `p4b_ref` 341 / $3.114049; `p4c_audit` 800 / $1.197532; `p4b_ref_sup` 75 / $0.860778;
+`p4b_cand` 896 / $0.608100; `p4c_bulk_retry` 1,059 / $0.497048; **`p7_ask` 247 / $0.477604**;
+`p4b_cand_sup` 201 / $0.118674; `p4c_retry_smoke` 101 / $0.054164; `p4b_adj` 1,150 / $0.052701;
+`p6_judge` 185 / $0.016629; `p4c_parity` 20 / $0.013744. Since `2026-12-02T15:00`: `p7_ask ok` 61 /
+$0.021439, `p6_judge ok` 59 / $0.007056, `p6_summary ok` 3 / $0.000419. `p7_judge`, `p7_rubric`, `p7_eval`
+and `p7_backtest` remain **UNMEASURED** (no ledger rows — never render them as `$0.0000`).
 
 Live pipeline spend re-measured 2026-11-15 19:05 local (bulk daemon live, so this drifts upward; read it
 from the ledger, not from this file — `kb/state/ledger.sqlite` is the authority (sum `cost_usd` over all
