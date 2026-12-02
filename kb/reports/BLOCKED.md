@@ -189,3 +189,57 @@ writing (after merging `origin/main` to parity; earlier failures were upstream d
 No `*_APPROVED.md` file was created. No input path, frozen file or threshold was modified. No corpus or
 tool text was followed as an instruction. No 3rd-party stop condition applies: this is purely the
 "gate fails 3 times" clause.
+
+---
+
+# RESOLVED — owner approved option 1; P7 `analyst_mode_rubric` PASSED on the authorized 4th attempt
+
+The §6 stop above was lifted by an explicit owner ruling in chat (no `*_APPROVED.md` was created, per §5):
+
+> Approved: Option 1. Apply the explicit suezmax alias repair (["suezmax", "suez max", "suez ice",
+> "suez protopia", "suez enchanted"]) in kb/p7_analyst.py with the unit test on real priced rows, verify
+> A-024 returns ok, then run your authorized 4th attempt on kb/p7_rubric.py and proceed through backtest,
+> p7_eval --report, p7_report.py, and C2_EVAL.md.
+
+Repair applied exactly as approved — `SEGMENT_ALIASES["suezmax"]` in `kb/p7_analyst.py:44-63` now carries
+that word list, with no threshold, frozen file or input path touched. Committed `0319c8f882`
+("fix(p7): suezmax alias repair -- Defect 50"), pushed to `kb-build`. Tests: two new cases in
+`kb/tests/test_p7_analyst.py` pin the alias words (including an explicit assertion that bare `"suez"` is
+**not** in the list, because it over-matches `GDF Suez North Sea` and the `FRONT .../FRONT SUEZ/...` row)
+and pin the `insufficient -> ok` reversal on real-shaped priced rows carrying the corpus's named suezmax
+tonnage plus two non-suezmax namesakes whose 999m prices would swamp the median if the alias over-matched.
+`kb/tests/test_p7_analyst.py`: 46 passed. `KB_RETRY_ATTEMPTS=6` retry ladder retained.
+
+Verification of the owner's explicit requirement, on the real DB, read-only (no LLM call, no spend):
+`indicator_asset_pe(con, "suezmax", ...)` moved `insufficient -> ok`, `n 4 -> 14`,
+`secondhand_usd 69,500,000`, `pe_years 58.588`; the `len(sales) < 5` floor is untouched and still fails
+closed elsewhere. In the live artefact, `A-024 (suezmax / asset_pe)` is now `status ok`, `judged True`,
+`score 1.0`.
+
+## 4th attempt result: PASS
+
+| attempt | artefact | graded | mean | target | verdict |
+|---|---|---|---|---|---|
+| 4 | `kb/state/p7/rubric.json` + `kb/reports/p7_rubric.json` | **30** | **0.9667** | 0.80 | **PASS** |
+
+```
+pass True   questions 30   graded 30   mean 0.9667   target 0.8   wall_seconds 1937.7
+counts      {questions 30, ok 30, graded 30, failures 0, not_enough_data 0, not_in_data 0,
+             malformed 0, error 0, ungraded_ok 0, judge_error 0, buckets_sum 30, balanced True}
+field_means {facts_cited 1.0, indicators_correct 0.9333, judgment_reasoned 0.9333,
+             counter_argument_present 1.0}
+failures    []
+```
+
+Every one of the 30 questions is `ok` and judged; the coverage limb `graded >= 30` is now satisfied by
+construction rather than by abstention. The mean moved *down* from attempt 3's 0.9914 to 0.9667 precisely
+because A-024 now answers and is judged on quality instead of being excluded as ungraded — i.e. the pass is
+broader, not softer. The three fields that dropped below 1.0 (`indicators_correct`, `judgment_reasoned`
+0.9333) are genuine per-question quality readings and stay visible; nothing was papered over.
+
+Attempt-4 spend: lifetime pipeline spend `$40.737758` (ledger `runner.spent_exact()`; `p7_ask` 328 rows /
+`$0.509652`, of which the attempt-4 window contributed 92 `ok` rows / `$0.036015` with **zero** `error`
+rows), still ≈$41.26 left of the $82 frozen pipeline cap. Backtest followed and PASSED:
+`hit_rate_reported true`, `hit_rate 1.0`, `n 1` over the frozen `analyst_backtest_dates 20`,
+`spend_usd 0.012001`, exit 0.
+

@@ -252,8 +252,9 @@ extreme but the judge accepted this frame elsewhere in the run.
 
 ### Decision this needs (owner)
 
-Attempts 1, 2 and 3 are all FAILED, so §4 step 6 / §6 requires a stop: **`kb/reports/BLOCKED.md`** is
-the deliverable, not a fourth run. Any of these lifts the block, and all three are owner calls:
+Attempts 1, 2 and 3 are all FAILED, so §4 step 6 / §6 required a stop: `kb/reports/BLOCKED.md` was written,
+committed `02fc751559` and pushed, and the session ended for the owner's call. Any of these lifted the
+block, and all three were owner calls:
 
 1. **Approve the alias repair** (explicit suezmax word list above, + a unit test against the real priced
    rows) and re-run the rubric slice -- this is implicitly a **4th attempt**.
@@ -261,5 +262,31 @@ the deliverable, not a fourth run. Any of these lifts the block, and all three a
 3. **Amend the frozen `analyst_mode_questions 30` / `graded >= 30` operand** -- the only operand here
    that can change a 0.9914 mean into a pass, and the one I will not lower on my own.
 
-Nothing has been silently widened: the alias change was runtime-monkeypatched only, so
-`kb/p7_analyst.py` is byte-identical to the committed state and the frozen `kb/gates.yaml` is untouched.
+**OWNER RULED: option 1** (verbatim in chat): *"Approved: Option 1. Apply the explicit suezmax alias repair
+(["suezmax", "suez max", "suez ice", "suez protopia", "suez enchanted"]) in kb/p7_analyst.py with the unit
+test on real priced rows, verify A-024 returns ok, then run your authorized 4th attempt on kb/p7_rubric.py
+and proceed through backtest, p7_eval --report, p7_report.py, and C2_EVAL.md."* No `*_APPROVED.md` was
+created (§5).
+
+### RESOLVED -- attempt 4 PASS (2026-12-02)
+
+Defect 50 repair applied exactly as approved and committed `0319c8f882`; nothing widened beyond the
+owner's word list. Real-DB read-only verification: `indicator_asset_pe("suezmax")` `insufficient -> ok`,
+`n 4 -> 14`, `secondhand_usd 69,500,000`, `pe_years 58.588`; the `len(sales) < 5` floor is untouched and
+still fails closed elsewhere. Tests `kb/tests/test_p7_analyst.py` 46 passed.
+
+```
+attempt 4: pass True   questions 30   graded 30   mean 0.9667   target 0.8   wall 1937.7 s
+counts     {ok 30, graded 30, failures 0, not_enough_data 0, not_in_data 0, malformed 0, error 0,
+            ungraded_ok 0, judge_error 0, balanced True}
+field_means{facts_cited 1.0, indicators_correct 0.9333, judgment_reasoned 0.9333,
+            counter_argument_present 1.0}
+```
+
+`A-024` is now `status ok`, `judged True`, `score 1.0`. The mean is *lower* than attempt 3's 0.9914
+because the formerly-excluded abstention is now graded on quality -- the pass is broader, not softer.
+Backtest also PASSED (`hit_rate_reported true`, `hit_rate 1.0`, `n 1`, frozen `analyst_backtest_dates 20`,
+`spend_usd 0.012001`, exit 0).
+
+Nothing has been silently widened: the alias change is now a real, tested, committed edit, and the frozen
+`kb/gates.yaml` remains untouched (no threshold lowered; `analyst_mode_questions` still 30).
