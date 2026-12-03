@@ -467,7 +467,19 @@ def _md(report: dict) -> str:
               "- D19: 30 analyst-mode questions on a segment × topic grid, rubric-graded by a "
               "different model family; all 30 must be graded to pass.",
               "- D20: this report only aggregates artefacts; it never re-runs models, so skipped "
-              "metrics fail the gate."]
+              "metrics fail the gate.",
+              "- D21: two `p7_eval --report` runs each died after their paid calls and wrote no "
+              "artefact (Defects 51/52; ~$0.96 and ~$2.57 priced, 18 further rows un-priced). "
+              "The eval artefact here is a single completed run whose answers and judgments were "
+              "journal-protected; the lost spend is counted in the pipeline total.",
+              "- D22: the discovery `multihop_f1` is 1.0 because the gold multi-hop components and "
+              "the graded answer are recomputed by the same deterministic numeric-slot reader, so "
+              "the metric measures that the reader agrees with itself on authored text, not that an "
+              "external model independently recovered the chain. Treat it as a consistency check.",
+              "- D23: the backtest covers all 20 frozen historical dates at the artefact level, but "
+              "the reported directional hit rate rests on `n 1` resolvable dated call — a thin "
+              "sample with no confidence interval. It is reported as required by the frozen "
+              "`analyst_backtest_hit_rate_reported` flag and must not be read as a track record."]
     return "\n".join(lines) + "\n"
 
 
@@ -523,7 +535,22 @@ def _c2_md(report: dict, dc: dict | None, rb: dict | None, bt: dict | None,
                      f": {q['question']}")
     if not (dc or {}).get("questions"):
         lines.append("- none produced")
-    lines += ["", "## 5. Recommendation", "",
+    lines += ["", "## 5. Honesty caveats (read before approving)", "",
+              # These are the two readings most likely to be over-claimed from the numbers above.
+              # They are stated here in the generated packet so no reviewer has to reconstruct them.
+              f"- The discovery multi-hop F1 of {_r(c['discovery'].get('f1'))} is a **consistency "
+              "check, not a capability claim**: the gold multi-hop components and the graded answer "
+              "are recomputed by the same deterministic numeric-slot reader, so agreement mainly "
+              "shows that reader is stable on authored text.",
+              f"- The backtest spans {_r(c['backtest']['dates'])} frozen dates, but the reported "
+              f"directional hit rate rests on a thin sample (`n` in "
+              f"`kb/state/p7/backtest.json`) and carries no confidence interval. It is reported "
+              "because the frozen `analyst_backtest_hit_rate_reported` flag requires it, not as a "
+              "track record.",
+              "- Two earlier `p7_eval --report` runs each spent real money and produced no artefact "
+              "(Defects 51/52: a grader crash and a host DNS outage). Both loses are counted in the "
+              "pipeline spend shown above; the eval numbers here come from one completed run.",
+              "", "## 6. Recommendation", "",
               f"- P7 gate: {'PASS' if report['pass'] else 'FAIL'}. "
               f"{'Recommend publishing the snapshot and starting P8.' if report['pass'] else 'Do not publish yet.'}",
               "- C2 needs the owner's chat approval before P8 and the release; this file is the "

@@ -900,3 +900,38 @@ def test_main_write_and_exit(tmp_path):
                    "--discovery", str(dc), "--out", str(out), "--md", str(md),
                    "--c2", str(c2), "--write"]) == 1
     assert "FAIL" in md.read_text(encoding="utf-8")
+
+
+def test_c2_packet_states_the_two_over_claiming_caveats():
+    """D22/D23: the two numbers a reader is most likely to over-read must carry their caveat.
+
+    `discovery.multihop_f1` is recomputed by the same deterministic numeric-slot reader that built
+    the gold components, so 1.0 is a consistency check, not evidence an external model recovered the
+    chain. And the backtest's reported hit rate rides on a very thin `n`. The owner approves from
+    this packet, so both readings have to be stated in it -- a bare PASS invites the wrong inference.
+    """
+    ev = good_eval()
+    dc = good_discovery()
+    dc["multihop_f1"] = 1.0
+    bt = good_backtest()
+    bt["n"] = 1
+    rep = P.build(ev, good_rubric(), bt, dc, 1.0, 1.0)
+    c2 = P._c2_md(rep, dc, good_rubric(), bt, ev)
+    assert "consistency check, not a capability claim" in c2
+    assert "same deterministic numeric-slot reader" in c2
+    # The thin-sample caveat must name the sample size and refuse the track-record reading.
+    assert "thin sample" in c2 and "no confidence interval" in c2
+    assert "not as a track record" in c2
+    # And the lost-spend disclosure must be present for the owner.
+    assert "produced no artefact" in c2
+    assert "Defects 51/52" in c2
+
+
+def test_deviations_list_the_lost_runs_and_the_f1_caveat():
+    """The same disclosures must survive in `p7.md`, which is the durable report, not just the packet."""
+    ev, dc, bt = good_eval(), good_discovery(), good_backtest()
+    md = P._md(P.build(ev, good_rubric(), bt, dc, 1.0, 1.0))
+    assert "D21" in md and "D22" in md and "D23" in md
+    assert "journal-protected" in md
+    assert "agrees with itself on authored text" in md
+    assert "must not be read as a track record" in md

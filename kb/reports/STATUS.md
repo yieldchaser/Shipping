@@ -17,7 +17,7 @@ Live run status. Real spend read from `http://127.0.0.1:4100/stats`.
 | P4c | **done** | **PASS all 5 gates** (union 86,607 chunks / 183,486 records, `failure_queue_rate 0.02` = 1730/86,607 on the ceiling, `coverage 1.0` declared per §7.5; audit 200/200 judged, `wrong_rate 0.005`, judge `glm-5.3` vs extractor `DeepSeek-V4.1-Flash`; `p4c_esc` $11.076) | commit `b02cee68ef`; see "P4c CLOSED" below | (Amendment 1 in `C1_APPROVED.md`): bulk extractor moved off congested Ultrafast to the **8-account AMD Token Lab pool** (`DeepSeek-V4.1-Flash`, fallback `DeepSeek-V4-Flash`). AMD is **paid**, not free: measured $0.28/M in, $0.0056/M cached, $0.56/M out = $0.00134/accepted pack ⇒ ~$31.5 for the remaining packs, booked at $31.25. Transport parity vs P4b scorer PASS at 0.92. Then union → precision gate → escalation ladder ($11, D12 cap-prioritised) → audit/recall/report. Gleaning and the glm-5.3 second extractor are booked at $0 and deferred to a post-C2 owner decision. Judge for the upcoming P6/P7 work is Google `Gemma-4-31B-IT` on AMD Token Lab (Amendment 10, replacing NIM); its fenced reply format is handled by the Defect 16 fix. **The 10-pack tail was proven provider-side, not self-inflicted**: rounds 17–19 each attempted the same 10 packs for `out_tok +0, errors 0, ok=0 cached=0 err=10 retries=50 cost=$0.0000`, so with writers SIGKILLed and the pool idle for 180 s a fresh control probe (`kb/_t_quiet.py`, no ledger write) got `HTTP 429` in 1–2 s on *finished* packs 24,976/24,977 as well as on the stuck ones, and `HTTP 503` after 61 s on the rest — a fully idle pool serving nothing is account-level throttling, not a code defect, so **no code change was warranted** and the only response is to retry the transport. (The earlier "314 error rows" reading was a `ledger_errors`-vs-`status='error'` gap: `runner._record` deliberately never refreshes `created_at` on retry, per the P4b key-stability contract, so a re-failed pack keeps its first-seen timestamp.) Owner has since raised the gateway cap to $95 and restored Enclave high-speed routing; the drain was restarted detached 2026-11-16 10:5x local. **Tail closed 2026-11-16 15:34**: the last 2 packs (`p017656` HTTP 503, `p021624` HTTP 429) were permanent AMD refusals after 5 attempts each (`ok=0 err=2 retries=10` in 852 s on a 1-worker/6-rpm drain), so they were cleared on the designed escalation rung instead — `p4c_esc`/`glm-5.3`, 7 single-chunk packs, `ok=7 err=0 retries=0`, 4 batches, 29.5 s, **$0.111980** (`kb/state/p4c/run_p4c_esc.json`). `p4c_esc` is now a *measured* pass in the ledger, not `UNMEASURED`. Whole-path `spent_exact` re-read at that point: **$29.216919** over 31,543 ledger rows, of the `$82` pipeline cap; bulk progress **24,976 / 24,978 = 99.992%** |
 | P5 | **done** | **PASS both gates**: `records_without_code_sliced_quote 0`, `dangling_entity_ids 0`; 86,607/86,607 chunks, `edge 23,666` / `event 80,409` / `claim 79,411` / `event_role 54,479` / `record_txn 26,698`; quote audit 183,486/183,486 verbatim; `dangling total 0`; $0 spend, 2,475.6 s | commit (this phase) |
 | P6 | **done** | **PASS attempt 3** (last of 3): `gate_passed true`, exit 0, wall 3,285.9 s; judge `sampled 60 / graded 60 / ungraded 0 / mean 0.9833 / faithful_rate 0.9833 / seed 706797773`; `number_check.pass_rate 1.0`, recount `sentences 14,414 / number_failures 0 / unknown_cites 0` == `counts.sentences`; `sentences_proposed 14,420 / rejected 6`; spend `$3.206642` | commit `5076cc2fdb` |
-| P7 | **rubric PASS attempt 4** (owner-approved alias repair); discovery PASS; backtest PASS | a1 FAIL `graded 12 / 0.8542` (429/503); a2 FAIL `graded 16 / 0.8906` (malformed 8); a3 FAIL `graded 29 / 0.9914` (sole miss `A-024`); ⇒ §6 stop `BLOCKED.md` `02fc751559`; owner approved Option 1 ⇒ **Defect 50** alias repair `0319c8f882` ⇒ **a4 PASS `graded 30 / mean 0.9667 / target 0.80 / wall 1,937.7 s`, 0 failures, `p7_ask` 92 ok / 0 error**; backtest `hit_rate_reported true / hit_rate 1.0 / n 1 / dates 20 / $0.012001` | P7 report + `p7_eval --report` pending |
+| P7 | **rubric PASS attempt 4** (owner-approved alias repair); discovery PASS; backtest PASS; **Defect 51 crash fixed `39294fbda3`; Defect 52 crash-resumable journal `2f169c7724`; `p7_eval --report` run 3 live (journal-protected)** | a1 FAIL `graded 12 / 0.8542` (429/503); a2 FAIL `graded 16 / 0.8906` (malformed 8); a3 FAIL `graded 29 / 0.9914` (sole miss `A-024`); ⇒ §6 stop `BLOCKED.md` `02fc751559`; owner approved Option 1 ⇒ **Defect 50** alias repair `0319c8f882` ⇒ **a4 PASS `graded 30 / mean 0.9667 / target 0.80 / wall 1,937.7 s`**, 0 failures, `p7_ask` 92 ok / 0 error; backtest `hit_rate_reported true / hit_rate 1.0 / n 1 / dates 20 / $0.012001`; eval run 1 crashed on **Defect 51** and run 2 on host DNS after spending — both artefacts lost (≈$0.96 + $2.57 priced), so **Defect 52** made the run resumable | P7 report + `p7_eval --report` run 3 pending |
 | P8 | not started | — | `kb/update.py` + `kb_*.yml` CI + snapshot publish, after C2 approval |
 
 ## P7 rubric — 3 attempts exhausted ⇒ §6 stop, then owner-approved repair ⇒ **PASS on attempt 4** (2026-12-02)
@@ -53,6 +53,48 @@ because `A-024` is now answered and judged on quality instead of being excluded 
 `ok` and judged, `failures []`, `ungraded_ok 0`, `judge_error 0`, `balanced True`; the sub-1.0 fields
 (`indicators_correct`, `judgment_reasoned` 0.9333) are genuine quality readings and stay visible.
 
+**Defect 51 fix** (`39294fbda3`), found when `p7_eval --report` died mid-run with
+`TypeError: 'bool' object is not iterable` at `kb/p7_eval.py:254` in `found_components`. `used_by_d` is
+one key with **two producers and two meanings**: `p7_discovery.gold_from_link:909` writes a BRIDGE's
+shared entity id (a string — a real text expectation), while `gold_set.build_d:535` writes the
+*bookkeeping* boolean `True` onto the `c_multihop_entity` item it consumed (that item's answer carries no
+entity text at all). 25 of the 250 live gold items are marked that way, so the grader iterated a bool and
+killed the whole §12 eval **after** its paid calls. Rule applied is the same as Defect 28 — present but
+unreadable must not count as required (nor as found); `str(True)` would search the answer for `"true"`.
+New single reader `component_terms()` also repairs the mirror bug in the same expression: a bare-string
+`publishers` value (215 of 250 items) was iterated **character by character**, so `"b" in low` awarded the
+`publishers` slot to nearly any answer and inflated the `multihop_f1` precision denominator.
+Three tests added: the real `G-116` shape (marker leaves the component absent, the row grades instead of
+raising), every non-text form in **both** readers, and a genuine BRIDGE id still counting. Verified against
+all 250 real gold items with no paid calls: **0 crashes, 35/35 multihop rows grade, authored text still
+1.0**. Full suite **665 passed**. No threshold, frozen file or input touched.
+
+**Defect 52 fix** (`2f169c7724`), found when two full `p7_eval --report` runs each died **after**
+spending and left **no artefact at all**. `evaluate` buffered all 250 paid answers in memory and only
+`main` serialised them once it returned, so any late fault discarded every purchase — and there is no
+answer cache to replay from (the SQLite ledger is cost telemetry only; `ask._resolver` caches citation
+handles, not answers), so the money was unrecoverable. Run 2 spent `717 ok / $2.573883` and then lost 18
+answers to a host DNS outage (`URLError: getaddrinfo failed`) — transient per the §6 rule, so the retry
+ladder was the sanctioned response and the missing artefact needed a **structural** fix, not a threshold
+change. Fix: a fingerprinted journal (`kb/state/p7/eval_journal.json`) written after every paid answer and
+every graded judgment via atomic `os.replace`, resumed by `evaluate(..., journal=…, resume=True)`; the
+fingerprint binds ids+questions+route+judge sample+seed, so a foreign or corrupt journal is discarded
+rather than merged. Only durable work is journalled — a `model_error` answer and an ungraded judgment
+(`None`, Defect 21) stay out and are re-bought/re-judged on the resumed pass, because freezing a
+transport outage would convert a recoverable failure into a permanent defect in the artefact; a resumed
+judgment replays its recorded `cost_usd`, so reported spend stays true production cost. The journal is
+deleted only once the artefact exists, keeping the window between `evaluate` and the write resumable.
+`journal` defaults to `None` so all existing tests stay pure. The judge loop is also trapped now: one
+unreadable judgment is an **ungraded row**, never a reason to lose the artefact. Nine tests added
+(crash mid-run leaves paid answers on disk; resume replays without re-buying; foreign/corrupt journal
+refused; transient failure not frozen; ungraded judgment not frozen; resumed judgment replays its cost;
+journal removed only after the artefact; crash between `evaluate` and the write still resumes; no journal
+means no disk side effects). `kb/tests` **673 → 682 passing**. No threshold, frozen file or input touched.
+
+**Two eval spends lost to Defect 51/52, recorded honestly:** run 1 ≈`$0.959073` (288 `p7_ask` rows,
+crashed on the `used_by_d` bool), run 2 `717 ok / $2.573883` priced plus **18 un-priced `error` rows**
+(host DNS, `04:37:09`–`04:59:25`; un-priced because `cost_usd` is `None` for a transport failure).
+Neither run wrote an artefact. Run 3 is the first run whose work is journal-protected.
 
 Attempt 3 wall 2,497.1 s; `counts {questions 30, ok 29, graded 29, not_enough_data 1, not_in_data 0,
 malformed 0, error 0, ungraded_ok 0, judge_error 0, buckets_sum 30, balanced True}`;
