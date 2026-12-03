@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 import sys
@@ -59,6 +60,14 @@ JUDGE_SAMPLE = 60
 RECALL_K = 20
 MAX_EVIDENCE = 3
 EVIDENCE_CHARS = 500
+# Defect 52: `evaluate` used to keep all 250 paid answers in RAM and serialise only from `main`
+# *after* it returned. Two full runs (one `TypeError` at the multihop limb, one host DNS loss during
+# the judge phase) therefore spent ~$4.9 and left NO artefact of any kind -- there is no answer cache
+# (`ask._resolver` caches citation handles only), so the answers cannot be replayed for free. This
+# journal is the durability fix: each paid answer and each paid judgment lands on disk as it is made,
+# keyed by item position and fingerprinted to the exact question set + route, so an interrupted run
+# resumes the untouched remainder instead of re-buying what it already paid for.
+JOURNAL = OUT / "eval_journal.json"
 
 JUDGE_PROMPT = """You are an auditor. Decide how much of the ANSWER is supported by the EVIDENCE.
 
@@ -482,6 +491,53 @@ def _json_safe(obj):
     return obj
 
 
+def _journal_fingerprint(items: list[dict], model: str, judge_sample: int,
+                         with_search: bool, with_judge: bool, seed: int) -> str:
+    """Identify the exact question set + route a journal belongs to.
+
+    A journal that does not match the current run must never be resumed: replaying a paid answer
+    against a different question would decorate the report with a fact nobody bought. The fingerprint
+    is content-addressed (ids, question text, model, sample size, arms, seed), so an edited gold set,
+    a changed subset, or a changed route invalidates it automatically.
+    """
+    blob = json.dumps({"ids": [it.get("id") for it in items],
+                       "questions": [it.get("question") for it in items],
+                       "model": model, "judge_sample": judge_sample,
+                       "with_search": with_search, "with_judge": with_judge, "seed": seed},
+                      sort_keys=True, default=str)
+    return sha256(blob.encode("utf-8")).hexdigest()
+
+
+def _journal_read(path: Path, fingerprint: str) -> dict:
+    """Answers/judgments already paid for under `fingerprint`; empty maps on anything unusable.
+
+    A corrupt or foreign journal is discarded, never merged: partial data silently folded into a
+    fresh run would misreport coverage. Reading is best-effort -- the journal exists to make a crash
+    survivable, so failing to read it must not itself kill the run.
+    """
+    try:
+        blob = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"answers": {}, "judgments": {}}
+    if not isinstance(blob, dict) or blob.get("fingerprint") != fingerprint:
+        return {"answers": {}, "judgments": {}}
+    answers, judgments = blob.get("answers"), blob.get("judgments")
+    return {"answers": answers if isinstance(answers, dict) else {},
+            "judgments": judgments if isinstance(judgments, dict) else {}}
+
+
+def _journal_write(path: Path, fingerprint: str, answers: dict, judgments: dict) -> None:
+    """Persist paid work atomically. A journal write must never be able to fail the run."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps({"fingerprint": fingerprint, "answers": answers,
+                                   "judgments": judgments}, default=str), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
 def build_report(items: list[dict], records: list[dict], recall_flags: list[bool],
                  mh_scores: list[float], faith_scores: list[float],
                  faith_ungraded: list[str] | None = None) -> dict:
@@ -536,23 +592,52 @@ def build_report(items: list[dict], records: list[dict], recall_flags: list[bool
 def evaluate(items: list[dict], con=None, chat=None, judge_chat=None, limit: int = 0,
              judge_sample: int = JUDGE_SAMPLE, with_search: bool = True,
              with_judge: bool = True, model: str = A.DEFAULT_MODEL,
-             seed: int | None = None) -> dict:
+             seed: int | None = None, journal: Path | None = None,
+             resume: bool = True) -> dict:
+    """Score the gold set. `journal` (Defect 52) makes the run crash-resumable.
+
+    When a `journal` path is given, every paid answer and every paid judgment is written to it before
+    the next call is made, fingerprinted to this exact question set + route. A resumed run replays
+    the paid work instead of re-buying it. `journal=None` (the default, and how the unit tests call
+    this) keeps the original pure behaviour with no disk side effects.
+    """
     t0 = time.time()
     if limit:
         items = items[:limit]
     own = con is None
     con = con or T.connect()
     seed = seed_for(PHASE) if seed is None else seed
+    fingerprint = None if journal is None else _journal_fingerprint(
+        items, model, judge_sample, with_search, with_judge, seed)
+    paid_answers = paid_judgments = {}
+    if fingerprint is not None:
+        blob = _journal_read(journal, fingerprint) if resume else {"answers": {}, "judgments": {}}
+        paid_answers, paid_judgments = blob["answers"], blob["judgments"]
     try:
         records, mh, recall_flags = [], [], []
-        for it in items:
-            try:
-                rec = A.answer_question(it.get("question") or "", model=model, con=con, chat=chat)
-            except Exception as exc:  # noqa: BLE001 - one bad item must not kill the run
-                rec = {"question": it.get("question"), "status": "model_error",
-                       "answer": A.NOT_IN_DATA, "error": f"{type(exc).__name__}: {exc}"}
-            rec["item_id"] = it.get("id")
-            rec["type"] = item_type(it)
+        resumed_answers = 0
+        for idx, it in enumerate(items):
+            key = f"{idx}:{it.get('id')}"
+            rec = paid_answers.get(key) if isinstance(paid_answers.get(key), dict) else None
+            if rec is not None:
+                resumed_answers += 1
+            else:
+                try:
+                    rec = A.answer_question(it.get("question") or "", model=model, con=con, chat=chat)
+                except Exception as exc:  # noqa: BLE001 - one bad item must not kill the run
+                    rec = {"question": it.get("question"), "status": "model_error",
+                           "answer": A.NOT_IN_DATA, "error": f"{type(exc).__name__}: {exc}"}
+                rec["item_id"] = it.get("id")
+                rec["type"] = item_type(it)
+                # Journal immediately: a paid answer must survive a later crash. But ONLY a final
+                # answer is durable. `model_error` means the paid call failed (run 2 lost 18 answers
+                # to a transient `getaddrinfo` outage); freezing that into the journal would turn a
+                # recoverable transport failure into a permanent defect in the artefact and make the
+                # retry ladder's work un-doable. Failed calls stay un-journaled and are re-bought on
+                # the resumed pass, which is the whole point of resuming after an outage.
+                if fingerprint is not None and rec.get("status") != "model_error":
+                    paid_answers[key] = rec
+                    _journal_write(journal, fingerprint, paid_answers, paid_judgments)
             records.append(rec)
             f1 = multihop_f1(it, rec)
             if f1 is not None:
@@ -567,12 +652,38 @@ def evaluate(items: list[dict], con=None, chat=None, judge_chat=None, limit: int
         # `0.0` = no paid judge call made yet (measured zero); a call that cannot be priced flips the
         # whole figure to `None` (UNMEASURED) instead of shrinking it (Defect 17/21 class).
         judge_cost: float | None = 0.0
+        resumed_judgments = 0
         if with_judge:
-            candidates = [r for r in records if r.get("status") == "ok"]
+            candidates = [(f"{idx}:{it.get('id')}", r)
+                          for idx, (it, r) in enumerate(zip(items, records))
+                          if r.get("status") == "ok"]
             rng = random.Random(seed)
             sample = rng.sample(candidates, min(judge_sample, len(candidates)))
-            for r in sample:
-                r["faithfulness"], spent = judge_faithful_cost(r, chat=judge_chat)
+            for key, r in sample:
+                # Defect 52: a judgment already paid for is replayed, not re-bought. It carries the
+                # cost it actually incurred, so the artefact's spend stays the true production cost.
+                cached = paid_judgments.get(key)
+                if isinstance(cached, dict) and "score" in cached:
+                    r["faithfulness"] = cached["score"]
+                    spent = cached.get("cost_usd")
+                    resumed_judgments += 1
+                else:
+                    # Defect 52: the judge loop used to call this bare. `judge_faithful_cost` already
+                    # traps its own chat failures, but it computes a score and touches the record
+                    # after the call -- an unexpected fault there aborted `evaluate` and discarded
+                    # every answer already paid for in this run. One unreadable judgment is an
+                    # UNGRADED row (Defect 21), never a reason to lose the whole artefact.
+                    try:
+                        r["faithfulness"], spent = judge_faithful_cost(r, chat=judge_chat)
+                    except Exception as exc:  # noqa: BLE001
+                        r["faithfulness"], spent = None, 0.0
+                        r["judge_error"] = f"{type(exc).__name__}: {exc}"
+                    # Same rule as the answers: only a GRADED judgment is durable. A `None` is an
+                    # ungraded judge outage (Defect 21); freezing it would make the outage permanent
+                    # across resumes. It stays un-journaled and is re-judged on the resumed pass.
+                    if fingerprint is not None and r["faithfulness"] is not None:
+                        paid_judgments[key] = {"score": r["faithfulness"], "cost_usd": spent}
+                        _journal_write(journal, fingerprint, paid_answers, paid_judgments)
                 judge_cost = None if (judge_cost is None or spent is None) else judge_cost + spent
                 # Defect 21: a None is an UNGRADED row (judge outage), never a graded zero. Keep it
                 # out of the mean so the gate reports the outage instead of a low score.
@@ -607,6 +718,7 @@ def evaluate(items: list[dict], con=None, chat=None, judge_chat=None, limit: int
                    "model": model, "judge_model": judge_model, "writer_family": w_family,
                    "judge_family": j_family, "judge_family_differs": j_differs,
                    "judged": len(faith_scores), "judged_ungraded": len(faith_ungraded),
+                   "resumed_answers": resumed_answers, "resumed_judgments": resumed_judgments,
                    "with_search": with_search,
                    "items": [{k: r.get(k) for k in ("item_id", "type", "question", "status",
                                                      "answer", "model", "escalated", "cost_usd")}
@@ -685,6 +797,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-search", action="store_true")
     ap.add_argument("--model", default=A.DEFAULT_MODEL)
     ap.add_argument("--out", default=str(OUT / "eval.json"))
+    ap.add_argument("--no-resume", action="store_true",
+                    help="ignore any existing journal and buy every answer again")
     ap.add_argument("--report", action="store_true", help="write kb/reports/p7_eval.json/.md")
     args = ap.parse_args(argv)
 
@@ -692,11 +806,17 @@ def main(argv: list[str] | None = None) -> int:
     if not items:
         print("no gold items")
         return 2
+    # Defect 52: the CLI runs journal by default, so an interrupted full run resumes instead of
+    # re-buying ~250 paid answers. `--no-resume` starts clean; the journal is only removed once the
+    # artefact has been written, so a crash between evaluate and write still resumes.
+    journal = None if args.no_resume else OUT / "eval_journal.json"
+    if journal is not None and Path(args.out).resolve() != (OUT / "eval.json").resolve():
+        journal = Path(args.out).with_suffix(".journal.json")
     con = T.connect(args.db or T.KB_DB)
     try:
         report = evaluate(items, con=con, limit=args.limit, judge_sample=args.judge_sample,
                           with_search=not args.no_search, with_judge=not args.no_judge,
-                          model=args.model)
+                          model=args.model, journal=journal, resume=not args.no_resume)
     finally:
         con.close()
     out = Path(args.out)
@@ -707,6 +827,13 @@ def main(argv: list[str] | None = None) -> int:
         (REPORTS / "p7_eval.json").write_text(json.dumps(_json_safe(report), indent=1, default=str),
                                               encoding="utf-8")
         (REPORTS / "p7_eval.md").write_text(_md(report), encoding="utf-8")
+    # The artefact now exists, so the journal has done its job. Leaving it would silently pin a stale
+    # answer set to this exact fingerprint and block a legitimate fresh run of the same gold set.
+    if journal is not None and out.exists():
+        try:
+            journal.unlink()
+        except OSError:
+            pass
     for k in METRIC_KEYS:
         print(f"{k}: {_r(report['metrics'].get(k))} target {_r(TARGETS.get(k))}")
     qc = report.get("question_count") or {}

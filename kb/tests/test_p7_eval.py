@@ -554,3 +554,240 @@ def test_main_json_artefact_never_writes_infinity(patched, monkeypatch, tmp_path
         assert "Infinity" not in text and "NaN" not in text, path
         assert json.loads(text)["items"][0]["cost_usd"] is None
     assert "n/a" in (tmp_path / "reports" / "p7_eval.md").read_text(encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- durability (Defect 52)
+def test_a_crash_mid_evaluate_leaves_every_paid_answer_on_disk(patched, tmp_path):
+    """Defect 52: a paid run that dies before `evaluate` returns used to leave NOTHING.
+
+    Two full runs were lost this way (`TypeError` at the multihop limb; host DNS loss in the judge
+    phase) for ~$4.9, unrecoverably -- there is no answer cache to replay. This asserts the weaker,
+    checkable half: everything bought before the crash is already durable.
+    """
+    journal = tmp_path / "eval_journal.json"
+    calls: list[str] = []
+    real = E.A.answer_question
+
+    def counting(q, model=None, con=None, chat=None):
+        calls.append(q)
+        if len(calls) == 3:            # the third question dies the way the real run did
+            raise KeyboardInterrupt("simulated mid-run death")
+        return dict(REPLIES[q.split()[-1]])
+
+    patched.setattr(E.A, "answer_question", counting)
+    with pytest.raises(KeyboardInterrupt):
+        E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert calls == ["question G-1", "question G-2", "question G-3"]
+    blob = json.loads(journal.read_text(encoding="utf-8"))
+    # Exactly the two paid answers survived -- the third died before it produced anything.
+    assert list(blob["answers"]) == ["0:G-1", "1:G-2"]
+    assert blob["answers"]["0:G-1"]["answer"] == REPLIES["G-1"]["answer"]
+    assert E.A.answer_question is counting and real is not None  # no accidental global rebind
+
+
+def test_a_resumed_run_replays_paid_answers_instead_of_rebuying_them(patched, tmp_path):
+    """The whole point of the journal: a second run must not be charged for work already done.
+
+    The measured quantity is the number of `answer_question` calls actually made on the resumed
+    pass. If the journal regressed, this is 3 instead of 0 and the run silently re-buys ~250 answers.
+    """
+    journal = tmp_path / "eval_journal.json"
+    first = E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert first["resumed_answers"] == 0 and first["counts"]["items"] == 4
+
+    calls: list[str] = []
+    patched.setattr(E.A, "answer_question",
+                    lambda q, model=None, con=None, chat=None: calls.append(q) or (_ for _ in ()).throw(
+                        AssertionError(f"re-bought {q}")))
+    second = E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert calls == [], "a resumed run re-bought answers it had already paid for"
+    assert second["resumed_answers"] == 4
+    # A replay must not just skip work -- it must reproduce the first run's verdict exactly.
+    assert second["metrics"] == first["metrics"]
+    assert second["gates"] == first["gates"] and second["counts"] == first["counts"]
+
+
+def test_a_foreign_or_corrupt_journal_is_never_merged(patched, tmp_path):
+    """A journal keyed to a different question set or route must be discarded, not reused.
+
+    Replaying a paid answer against a question it was not bought for would decorate the report with
+    a fact nobody purchased -- so a fingerprint mismatch must fall back to buying the answers.
+    """
+    journal = tmp_path / "eval_journal.json"
+    E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+
+    # (a) a journal bought under a different route: its fingerprint cannot match this run.
+    E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal, model="other-model")
+    other_fp = E._journal_fingerprint(GOLD, "other-model", E.JUDGE_SAMPLE, False, False,
+                                      E.seed_for("P7"))
+    default_fp = E._journal_fingerprint(GOLD, E.A.DEFAULT_MODEL, E.JUDGE_SAMPLE, False, False,
+                                        E.seed_for("P7"))
+    assert other_fp != default_fp
+    assert E._journal_read(journal, other_fp)["answers"] != {}
+    assert E._journal_read(journal, default_fp)["answers"] == {}, "a foreign-route journal was read"
+    rep = E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert rep["resumed_answers"] == 0, "a foreign-route journal was resumed"
+
+    # (b) truncated / unparseable file: no crash, no reuse.
+    journal.write_text("{not json", encoding="utf-8")
+    rep = E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert rep["resumed_answers"] == 0 and rep["counts"]["items"] == 4
+
+    # (c) a different question set invalidates the fingerprint even at the same route.
+    assert (E._journal_fingerprint(GOLD, E.A.DEFAULT_MODEL, E.JUDGE_SAMPLE, False, False, 1)
+            != E._journal_fingerprint(GOLD[:3], E.A.DEFAULT_MODEL, E.JUDGE_SAMPLE, False, False, 1))
+
+
+def test_a_resumed_run_replays_paid_judgments_and_their_cost(patched, tmp_path):
+    """A judgment is a paid call too. Its score AND its cost must survive a crash.
+
+    If only the score were replayed, the artefact would report a spend lower than what the run
+    actually cost -- the Defect 15b class (a paid phase invisible to its own report).
+    """
+    journal = tmp_path / "eval_journal.json"
+
+    def priced_chat(model, messages, max_tokens=400, **kw):
+        return '{"supported": 0.75}', {}, 0.25
+
+    patched.setattr(E.A, "answer_question",
+                    lambda q, model=None, con=None, chat=None: {**REPLIES[q.split()[-1]],
+                                                               "evidence": ["quote"]})
+    first = E.evaluate(GOLD, with_search=False, with_judge=True, journal=journal,
+                       judge_chat=priced_chat, judge_sample=4)
+    assert first["judged"] == 3 and first["judge_cost_usd"] == pytest.approx(0.75)
+    assert first["metrics"]["faithfulness"] == 0.75
+
+    def exploding_chat(*a, **k):
+        raise AssertionError("a resumed run re-bought a judgment it had already paid for")
+
+    second = E.evaluate(GOLD, with_search=False, with_judge=True, journal=journal,
+                        judge_chat=exploding_chat, judge_sample=4)
+    assert second["resumed_judgments"] == 3
+    assert second["judged"] == 3 and second["judged_ungraded"] == 0
+    assert second["metrics"]["faithfulness"] == first["metrics"]["faithfulness"]
+    # The replayed judgments carry the cost they really incurred, not $0.0000.
+    assert second["judge_cost_usd"] == pytest.approx(0.75)
+
+
+def test_a_transient_failure_is_not_frozen_into_the_journal(patched, tmp_path):
+    """A failed paid call must be re-bought on resume, never journalled as permanent.
+
+    Run 2 of the real eval lost 18 answers to a host DNS outage (`URLError: getaddrinfo failed`) --
+    transient by the task's §6 rule. If the journal recorded those as final `model_error` rows, a
+    resume would faithfully replay a transport failure as a permanent defect in the artefact.
+    """
+    journal = tmp_path / "eval_journal.json"
+    attempts: list[str] = []
+
+    def flaky(q, model=None, con=None, chat=None):
+        attempts.append(q)
+        if len(attempts) == 2:                      # one transient outage on G-2
+            return {"status": "model_error", "answer": "Not in the data.",
+                    "error": "URLError: getaddrinfo failed", "cost_usd": None}
+        return dict(REPLIES[q.split()[-1]])
+
+    patched.setattr(E.A, "answer_question", flaky)
+    first = E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert first["counts"]["items"] == 4
+    assert len(attempts) == 4
+    assert list(json.loads(journal.read_text(encoding="utf-8"))["answers"]) == [
+        "0:G-1", "2:G-3", "3:G-4"], "a failed answer was frozen into the journal"
+
+    # The resumed run re-buys only the failed question, and it now succeeds.
+    patched.setattr(E.A, "answer_question",
+                    lambda q, model=None, con=None, chat=None: dict(REPLIES[q.split()[-1]]))
+    second = E.evaluate(GOLD, with_search=False, with_judge=False, journal=journal)
+    assert second["resumed_answers"] == 3
+    assert [r["status"] for r in second["items"]] == ["ok", "ok", "ok", "not_in_data"]
+    assert second["metrics"]["exact_match_numeric"] == 1.0
+
+
+def test_an_ungraded_judgment_is_not_frozen_into_the_journal(patched, tmp_path):
+    """Defect 21 + Defect 52: a judge outage must stay re-judgeable, not become a permanent None."""
+    journal = tmp_path / "eval_journal.json"
+    patched.setattr(E.A, "answer_question",
+                    lambda q, model=None, con=None, chat=None: {**REPLIES[q.split()[-1]],
+                                                               "evidence": ["quote"]})
+
+    def dead_judge(model, messages, max_tokens=400, **kw):
+        raise RuntimeError("gateway 4100 down")
+
+    first = E.evaluate(GOLD, with_search=False, with_judge=True, journal=journal,
+                       judge_chat=dead_judge, judge_sample=4)
+    assert first["judged"] == 0 and first["judged_ungraded"] == 3
+    assert json.loads(journal.read_text(encoding="utf-8"))["judgments"] == {}
+
+    second = E.evaluate(GOLD, with_search=False, with_judge=True, journal=journal,
+                        judge_chat=_chat(['{"supported": 1.0}'] * 5), judge_sample=4)
+    assert second["resumed_judgments"] == 0
+    assert second["judged"] == 3 and second["judged_ungraded"] == 0
+
+
+def test_main_removes_the_journal_only_after_the_artefact_exists(patched, monkeypatch, tmp_path):
+    """The journal is a crash aid, not a permanent cache: once the artefact is written it must go.
+
+    Leaving it would pin a stale answer set to this fingerprint and make a later legitimate re-run of
+    the same gold set silently replay old answers.
+    """
+    gold = tmp_path / "gold.json"
+    gold.write_text(json.dumps({"items": GOLD}), encoding="utf-8")
+    monkeypatch.setattr(E, "OUT", tmp_path)
+    monkeypatch.setattr(E, "REPORTS", tmp_path / "reports")
+    monkeypatch.setattr(E.A, "answer_question",
+                        lambda q, model=None, con=None, chat=None: dict(REPLIES[q.split()[-1]]))
+    out = tmp_path / "eval.json"
+    journal = tmp_path / "eval.journal.json"   # `main` derives this from a redirected --out
+    assert E.main(["--gold", str(gold), "--out", str(out), "--report",
+                   "--no-search", "--no-judge"]) == 1
+    assert out.exists()
+    assert not journal.exists(), "the journal outlived the artefact it guarded"
+    # And the pure-default path: with --out left at the real default the journal is OUT's.
+    assert E.main(["--gold", str(gold), "--out", str(tmp_path / "eval.json"), "--report",
+                   "--no-search", "--no-judge"]) == 1
+    assert not (tmp_path / "eval.journal.json").exists()
+
+
+def test_a_crash_between_evaluate_and_the_write_still_resumes(patched, monkeypatch, tmp_path):
+    """The journal must outlive the crash window between `evaluate` returning and the artefact.
+
+    `evaluate` can succeed and the process still die before `out.write_text` -- the artefact would be
+    missing while every answer was already paid for. `main` must therefore delete the journal only
+    once the artefact is on disk, which is what makes that window resumable.
+    """
+    gold = tmp_path / "gold.json"
+    gold.write_text(json.dumps({"items": GOLD}), encoding="utf-8")
+    out = tmp_path / "eval.json"
+    monkeypatch.setattr(E, "REPORTS", tmp_path / "reports")
+    monkeypatch.setattr(E.A, "answer_question",
+                        lambda q, model=None, con=None, chat=None: dict(REPLIES[q.split()[-1]]))
+    real_write = Path.write_text
+
+    def dying_write(self, *a, **kw):
+        if self == out:                       # die exactly between evaluate and the artefact
+            raise OSError("disk went away")
+        return real_write(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "write_text", dying_write)
+    with pytest.raises(OSError):
+        E.main(["--gold", str(gold), "--out", str(out), "--no-search", "--no-judge"])
+    journal = Path(str(out.with_suffix("")) + ".journal.json")
+    assert journal.exists(), "the journal was deleted before the artefact existed"
+
+    monkeypatch.setattr(Path, "write_text", real_write)
+    calls: list[str] = []
+    monkeypatch.setattr(E.A, "answer_question",
+                        lambda q, model=None, con=None, chat=None: calls.append(q) or {})
+    assert E.main(["--gold", str(gold), "--out", str(out), "--no-search", "--no-judge"]) == 1
+    assert calls == [], "the resumed run re-bought answers the journal already held"
+    assert out.exists() and not journal.exists()
+
+
+def test_no_journal_means_no_disk_side_effects(patched, tmp_path):
+    """The unit-test call shape (`journal` omitted) must stay pure.
+
+    Every pre-existing `evaluate` test calls it with no journal; if the new default wrote to
+    `kb/state/p7/` from tests, the suite would be mutating real run state.
+    """
+    rep = E.evaluate(GOLD, with_search=False, with_judge=False)
+    assert (rep["resumed_answers"], rep["resumed_judgments"]) == (0, 0)
+    assert not list(tmp_path.glob("*.json"))
