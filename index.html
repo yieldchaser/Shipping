@@ -7082,6 +7082,37 @@ html.auth-locked body > *:not(#authGateModal) {
   color: #ff7b72;
 }
 
+/* ── PHONE LAYOUT (iPhone Pro Max = 440 CSS px and below) ──────────────────
+   Keep this block last so it overrides the desktop grids above. Root causes
+   fixed here: plain `1fr` tracks that size to their widest child (indices,
+   seasonality), a fixed 640px tracking pane, 4-up KPI grids with no phone
+   breakpoint (cargo, offshore) and a wide table in a non-scrolling wrapper
+   (bunkers). The guard rules stop any future grid child from re-widening
+   the page. */
+@media (max-width: 768px) {
+  html { overflow-x: clip; max-width: 100%; }
+  .main, .tab-panel { min-width: 0; max-width: 100%; }
+  .indices-grid, .season-grid-2col { grid-template-columns: minmax(0, 1fr); }
+  .cargo-hud-grid, .offshore-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tracking-workstation,
+  .tracking-workstation.pane-expanded,
+  .tracking-workstation.map-expanded { grid-template-columns: minmax(0, 1fr); }
+  .tracking-left-pane,
+  .tracking-workstation.pane-expanded .tracking-left-pane,
+  .tracking-workstation.map-expanded .tracking-left-pane { height: 560px; min-height: 0; max-height: 560px; }
+  .bix-movers-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .bix-strip-head { flex-wrap: wrap; row-gap: 4px; }
+  .index-stats-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-stats-strip .index-stat-mini { border-right: none; border-bottom: 1px solid var(--border); }
+  .index-stats-strip .index-stat-mini:nth-child(odd) { border-right: 1px solid var(--border); }
+  .index-stats-strip .index-stat-mini:nth-last-child(-n+2) { border-bottom: none; }
+  .bix-arch-badge { white-space: normal; max-width: 100%; margin-left: 0; }
+  .tab-panel [class*="grid"] > *,
+  .tab-panel [class*="-row"] > * { min-width: 0; }
+  .chart-section, .index-chart-card, .chokepoint-drawer { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .chokepoint-drawer { width: auto; }
+}
+
 </style>
 </head>
 
