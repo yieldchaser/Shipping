@@ -7,13 +7,13 @@
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4069,
-      "untracked_bytes": 2392162735
+      "untracked_files": 4061,
+      "untracked_bytes": 2391800414
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 20,
-      "untracked_bytes": 2508702
+      "untracked_files": 9,
+      "untracked_bytes": 2035986
     },
     {
       "path": "corpus/04-poten",
@@ -20488,34 +20488,19 @@
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
     },
     {
-      "path": "corpus/02-hellenic/dry_charter/2026/2026-12-02_weekly-dry-time-charter-estimates-december-2-2026.html",
-      "bytes": 2641,
-      "sha256": "7883289f30f062199a171064e2d67211ba85b7d22a4dc60a3fb999a02f83c1ae"
-    },
-    {
-      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-02_weekly-dry-time-charter-estimates-december-2-2026_02122026dry.jpg",
-      "bytes": 59128,
-      "sha256": "00c02ac4830618ce131effedb5eff578e2df4aa8ebcd31ae1cde90b07f587761"
-    },
-    {
-      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-02_weekly-dry-time-charter-estimates-december-2-2026_02122026dry_d34d716e6251.jpg",
-      "bytes": 59128,
-      "sha256": "00c02ac4830618ce131effedb5eff578e2df4aa8ebcd31ae1cde90b07f587761"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-02_mmi-daily-iron-ore-index-report-december-2-2026.html",
-      "bytes": 5555,
-      "sha256": "ded7eeab93688a5bfc5fe3d61078c9e28936a31eed6d8de26d8607841fd73626"
+      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-03_mmi-daily-iron-ore-index-report-december-3-2026.html",
+      "bytes": 5478,
+      "sha256": "e8016487d90b9498256239d0859b2d7b3f8dee14fe30d2967c427e051e5b315f"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-02_mmi-daily-iron-ore-index-report-december-2-2026_2122026chinese355_c1405ab01e55.jpg",
-      "bytes": 189806,
-      "sha256": "1767722bc49ef7543738ceb4f4b4b9dcade9e6b6b31b38b9b8bf4c1695e4e675"
+      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-03_mmi-daily-iron-ore-index-report-december-3-2026_3121991chineser_912f8163d605.jpg",
+      "bytes": 180699,
+      "sha256": "67f328b3d82085728b3c4c1a65631cc39067c709c03141ae476451765d103dfb"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30513,9 +30498,9 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-02_mmi-daily-iron-ore-index-report-december-2-2026_mmi-daily-iron-ore-report-for-2th-de_7494b157c9df.pdf",
-      "bytes": 1250223,
-      "sha256": "fd3c5cc8004206eaf4be8011347eda21d1b6d85ec66b0155f3d2d91d5cf24aa2"
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-03_mmi-daily-iron-ore-index-report-december-3-2026_io20261203-en_02074945cd4f.pdf",
+      "bytes": 1253034,
+      "sha256": "c14affa7a54afc35c1f690f4a7794701dec52adf2ed4e2ef2df10f8125af5b9b"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
@@ -31908,9 +31893,9 @@
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf",
-      "bytes": 1250223,
-      "sha256": "fd3c5cc8004206eaf4be8011347eda21d1b6d85ec66b0155f3d2d91d5cf24aa2"
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf",
+      "bytes": 1253034,
+      "sha256": "c14affa7a54afc35c1f690f4a7794701dec52adf2ed4e2ef2df10f8125af5b9b"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35343,54 +35328,9 @@
       "sha256": "5c5179782527d5b5d012add55657c36a653c42ef6af6b1216b205122d751e410"
     },
     {
-      "path": "corpus/02-hellenic/tanker_charter/2026/2026-12-02_weekly-tanker-time-charter-estimates-december-2-2026.html",
-      "bytes": 2668,
-      "sha256": "11c1e07b294ef0228c0adec594a382778ab23ba50224192cbf71583e1716add5"
-    },
-    {
-      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-02_weekly-tanker-time-charter-estimates-december-2-2026_02122026tanker.jpg",
-      "bytes": 69500,
-      "sha256": "c0cba8fb7b4ab2dc4c9345300084f054e99f4f2f647d813b1fb4b045dc63b9e1"
-    },
-    {
-      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-02_weekly-tanker-time-charter-estimates-december-2-2026_02122026tanker_39cfcbb4553e.jpg",
-      "bytes": 69500,
-      "sha256": "c0cba8fb7b4ab2dc4c9345300084f054e99f4f2f647d813b1fb4b045dc63b9e1"
-    },
-    {
       "path": "corpus/02-hellenic/vessel_valuations/2022/assets/2022-02-15_weekly-vessel-valuations-report-february-15-2022_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-4_8c0794a8805a.jpg",
       "bytes": 52460,
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
-    },
-    {
-      "path": "corpus/02-hellenic/vessel_valuations/2026/2026-12-02_weekly-vessel-valuations-report-december-1-2026.html",
-      "bytes": 2135,
-      "sha256": "f911f3e0c382edccb7599bac6ad96273e9b3cbe815eb80d22f601d554a0a5457"
-    },
-    {
-      "path": "corpus/02-hellenic/vessel_valuations/2026/assets/2026-12-02_weekly-vessel-valuations-report-december-1-2026_2122026matrix21.png",
-      "bytes": 94059,
-      "sha256": "98a58845d5807ecf1406db04104708301e072e0c78a4b6f4e90fceef1f951604"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-02_chinas-looming-coal-problem-for-dry-bulk-market.html",
-      "bytes": 4783,
-      "sha256": "db9807a5edcad1b7efeaad40551a3f1d15ee8a64c5f574d0628be4188c59668c"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-02_chinas-looming-coal-problem-for-dry-bulk-market.md",
-      "bytes": 3225,
-      "sha256": "0e64a636c90d7959637d593781e5a8d591c1fe49429a0f0185bef9da21cbbb93"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-02_the-changing-geography-of-middle-eastern-oil-exports.html",
-      "bytes": 9744,
-      "sha256": "ef5d0236769c75ec63ff8135e7505b0546f329f385c228af69c9f79182f835af"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-02_the-changing-geography-of-middle-eastern-oil-exports.md",
-      "bytes": 8430,
-      "sha256": "d482dc1abe21544d4080a791afae6de87dac6332ed85644456a3b58d49583700"
     },
     {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
@@ -35436,41 +35376,6 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_chinas-looming-coal-problem-for-dry-bulk-market_img_chart1_c6d6fe0afaab.jpg",
-      "bytes": 78277,
-      "sha256": "ee68a04d94b8a4ac4d13d37bc2ae20854e56056d06ff72569591ccdf2233fe40"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_chinas-looming-coal-problem-for-dry-bulk-market_img_chart2_e0bc8b9d35fa.jpg",
-      "bytes": 79399,
-      "sha256": "44a272214f237e74a4674c5a11f0746b5f477ba40349faa21c0ebb810ff3ec3e"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_chinas-looming-coal-problem-for-dry-bulk-market_img_chart3_f53325366544.jpg",
-      "bytes": 78519,
-      "sha256": "a102da1e1347353a8f3a13175afab1ecb1a3fd869c31bc1181924bab4d61b77d"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_the-changing-geography-of-middle-eastern-oil-exports_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_ae453d89d892.png",
-      "bytes": 13340,
-      "sha256": "1f2e2653795bf05571b8ca735e884ab8eb9f99c6fedcb8d4561ac40031afb35b"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_the-changing-geography-of-middle-eastern-oil-exports_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_d3224110daa8.png",
-      "bytes": 22361,
-      "sha256": "13d93e6a80959b7de2315293994cc27e5957bf423358897be5284fc24307bc50"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_the-changing-geography-of-middle-eastern-oil-exports_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_ebc59b36fff7.png",
-      "bytes": 13080,
-      "sha256": "da666a67c95621db526f236b67b2d6e5f237a1b28f50a4da2922ec4e38fe8598"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-02_the-changing-geography-of-middle-eastern-oil-exports_img_unsplash-image-i1vglhw7oac_7bd4e04f86f8.jpg",
-      "bytes": 161558,
-      "sha256": "ac005b3bcbe3954a1aaca98fc0b91ef7161cf2d722507d1b01622db0d1198f04"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",

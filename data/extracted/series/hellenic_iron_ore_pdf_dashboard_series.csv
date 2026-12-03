@@ -18193,3 +18193,14 @@ date,year,indicator,contract,value,unit,change,change_pct,as_of,source_file
 2026-12-02,2026,hot_metal_daily_avg_mt_million,,2.3349,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
 2026-12-02,2026,port_inventory_10_ports_mt_million,,107.4695,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
 2026-12-02,2026,port_inventory_35_ports_mt_million,,153.45,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-03,2026,DCE Iron Ore Most-traded I2701,,675.0,yuan/mt,0.5,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,MMi 58% Port Spot,,615.0,yuan/wmt,2.0,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,MMi 61% Port Spot,,652.0,yuan/wmt,3.0,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,MMi 61% Seaborne Index,,92.0,USD/dmt,0.0,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,MMi 65% Port Spot,,803.0,yuan/wmt,3.0,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,MMi 65% Seaborne Index,,107.45,USD/dmt,0.5,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,SGX Iron Ore Current-month FEFZ26,,92.25,USD/dmt,,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,SMM Domestic Ore Composite Index,,788.29,yuan/mt,-3.95,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,freight_c3_usd_mt,,34.76,USD/mt,,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,global_shipments_mt_million,,34.2833,mt_m,,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
+2026-12-03,2026,hot_metal_daily_avg_mt_million,,2.3349,mt_m,,,,2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf
