@@ -18179,3 +18179,17 @@ date,year,indicator,contract,value,unit,change,change_pct,as_of,source_file
 2026-12-01,2026,global_shipments_mt_million,,34.2833,mt_m,,,,2026-12-01_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-1th-December-2026.pdf
 2026-12-01,2026,hot_metal_daily_avg_mt_million,,2.3359,mt_m,,,,2026-12-01_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-1th-December-2026.pdf
 2026-12-01,2026,port_inventory_35_ports_mt_million,,153.45,mt_m,,,,2026-12-01_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-1th-December-2026.pdf
+2026-12-02,2026,DCE Iron Ore Most-traded I2701,,674.5,yuan/mt,10.0,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,MMi 58% Port Spot,,613.0,yuan/wmt,8.0,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,MMi 61% Port Spot,,649.0,yuan/wmt,6.0,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,MMi 61% Seaborne Index,,92.0,USD/dmt,1.0,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,MMi 65% Port Spot,,800.0,yuan/wmt,6.0,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,MMi 65% Seaborne Index,,106.95,USD/dmt,0.9,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,SGX Iron Ore Current-month FEFZ26,,92.05,USD/dmt,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,SMM Domestic Ore Composite Index,,788.29,yuan/mt,-3.95,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,daily_outbound_volume_mt_million,,3.025,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,freight_c3_usd_mt,,35.02,USD/mt,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,global_shipments_mt_million,,34.2833,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,hot_metal_daily_avg_mt_million,,2.3349,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,port_inventory_10_ports_mt_million,,107.4695,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
+2026-12-02,2026,port_inventory_35_ports_mt_million,,153.45,mt_m,,,,2026-12-02_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-2th-December-2026.pdf
