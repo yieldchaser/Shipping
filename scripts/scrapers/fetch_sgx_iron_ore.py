@@ -374,8 +374,19 @@ def build_continuous_front_month_series(fef_df, m65f_df, lpf_df):
     
     for d_str, day_group in fef_by_date:
         # Active contracts on date d_str are those where expiry_date >= d_str and price > 0
+        # SGX does not trade on weekends; stray weekend rows in the raw feed carry
+        # only a handful of far-dated, zero-volume contracts and would otherwise
+        # surface as a bogus "front month".
+        if pd.Timestamp(d_str).dayofweek >= 5:
+            continue
         active = day_group[(day_group['expiry_date'] >= d_str) & (day_group['price'] > 0)].sort_values('expiry_date')
         if active.empty:
+            continue
+        # The prompt FEF contract always expires within ~2 months. If the earliest
+        # priced contract is much further out, the near contracts are missing from
+        # that day's pull (partial download): skip it instead of publishing a
+        # far-dated contract as M1.
+        if (pd.Timestamp(active.iloc[0]['expiry_date']) - pd.Timestamp(d_str)).days > 75:
             continue
             
         # Total curve volume and open interest on that day
@@ -565,6 +576,7 @@ def save_merged_continuous(path, cont_df):
             existing = pd.read_csv(path)
             combined = pd.concat([existing, cont_df], ignore_index=True)
             combined = combined.drop_duplicates(subset=['date'], keep='last')
+            combined = combined[pd.to_datetime(combined['date']).dt.dayofweek < 5]
             combined = combined.sort_values('date').reset_index(drop=True)
             combined.to_csv(path, index=False, lineterminator="\n")
             return combined
@@ -679,7 +691,14 @@ def main():
         print("=" * 105)
 
     # 5. Construct Continuous Front-Month Series (M1/M2/M3)
-    cont_df = build_continuous_front_month_series(fef_df, m65f_df, lpf_df)
+    # Build from the merged full history, not just this run's download: a partial
+    # pull (e.g. only far-dated contracts returned for a day) must never be able to
+    # overwrite a previously good row.
+    cont_df = build_continuous_front_month_series(
+        full_fef_df if not full_fef_df.empty else fef_df,
+        full_m65f_df if not full_m65f_df.empty else m65f_df,
+        full_lpf_df if not full_lpf_df.empty else lpf_df,
+    )
     if not cont_df.empty:
         cont_path = os.path.join(COMMODITIES_DIR, 'sgx_iron_ore_continuous_daily.csv')
         full_cont_df = save_merged_continuous(cont_path, cont_df)

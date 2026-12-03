@@ -24,7 +24,7 @@
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.92em' font-size='95' style='filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.9));'%3E%3Cpath d='M50 15 a15 15 0 1 0 0 30 a15 15 0 1 0 0 -30 M50 45 v40 M25 65 h50 M25 65 a25 25 0 0 0 50 0' fill='none' stroke='%2358a6ff' stroke-width='8'/%3E/text%3E%3C/svg%3E">
   <script src="vendor/chart.umd.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+  <script src="vendor/papaparse.min.js" defer></script>
   <script src="data/etf/snapshots/scenario_snapshots.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" defer></script>
@@ -7080,6 +7080,37 @@ html.auth-locked body > *:not(#authGateModal) {
   background: rgba(248, 81, 73, 0.2);
   border-color: rgba(248, 81, 73, 0.5);
   color: #ff7b72;
+}
+
+/* ── PHONE LAYOUT (iPhone Pro Max = 440 CSS px and below) ──────────────────
+   Keep this block last so it overrides the desktop grids above. Root causes
+   fixed here: plain `1fr` tracks that size to their widest child (indices,
+   seasonality), a fixed 640px tracking pane, 4-up KPI grids with no phone
+   breakpoint (cargo, offshore) and a wide table in a non-scrolling wrapper
+   (bunkers). The guard rules stop any future grid child from re-widening
+   the page. */
+@media (max-width: 768px) {
+  html { overflow-x: clip; max-width: 100%; }
+  .main, .tab-panel { min-width: 0; max-width: 100%; }
+  .indices-grid, .season-grid-2col { grid-template-columns: minmax(0, 1fr); }
+  .cargo-hud-grid, .offshore-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tracking-workstation,
+  .tracking-workstation.pane-expanded,
+  .tracking-workstation.map-expanded { grid-template-columns: minmax(0, 1fr); }
+  .tracking-left-pane,
+  .tracking-workstation.pane-expanded .tracking-left-pane,
+  .tracking-workstation.map-expanded .tracking-left-pane { height: 560px; min-height: 0; max-height: 560px; }
+  .bix-movers-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .bix-strip-head { flex-wrap: wrap; row-gap: 4px; }
+  .index-stats-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-stats-strip .index-stat-mini { border-right: none; border-bottom: 1px solid var(--border); }
+  .index-stats-strip .index-stat-mini:nth-child(odd) { border-right: 1px solid var(--border); }
+  .index-stats-strip .index-stat-mini:nth-last-child(-n+2) { border-bottom: none; }
+  .bix-arch-badge { white-space: normal; max-width: 100%; margin-left: 0; }
+  .tab-panel [class*="grid"] > *,
+  .tab-panel [class*="-row"] > * { min-width: 0; }
+  .chart-section, .index-chart-card, .chokepoint-drawer { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .chokepoint-drawer { width: auto; }
 }
 
 </style>

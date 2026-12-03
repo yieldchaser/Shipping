@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T12:42:09.435008+00:00",
+  "generated_at": "2026-12-03T14:20:22.506683+00:00",
   "brief_date": "2026-12-03",
   "constituent_holdings": {
     "bdry": {
@@ -69,73 +69,73 @@
     ]
   },
   "executive_tldr": [
-    "Regime Split: Dry Bulk is in Neutral while Tankers exhibit Bull Confluence. Dry Bulk and Tanker sectors are closely balanced (Z-differential -0.28σ), favoring segment-specific selection over broad sector rotations.",
+    "Regime Split: Dry Bulk is in Neutral while Tankers exhibit Bull Confluence. Dry Bulk and Tanker sectors are closely balanced (Z-differential -0.10σ), favoring segment-specific selection over broad sector rotations.",
     "Tactical Desk Strategy: Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades.",
     "Catalyst & Risk Boundary: Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment. Invalidation Trigger: A rapid expansion beyond ±1.0σ Z-score would break the current range-bound regime."
   ],
   "market_snapshot": {
     "bdi": {
-      "value": 3049.0,
-      "z_score_252d": 0.882,
-      "pctl_5y": 0.943,
+      "value": 3140.0,
+      "z_score_252d": 1.06,
+      "pctl_5y": 0.963,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 2763.4,
-      "roc60": -14.93
+      "ma200": 2768.8,
+      "roc60": -13.26
     },
     "capesize": {
-      "value": 4956.0,
-      "z_score_252d": 0.854,
-      "pctl_5y": 0.954,
+      "value": 5155.0,
+      "z_score_252d": 1.058,
+      "pctl_5y": 0.972,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 4349.3,
-      "roc60": -22.56
+      "ma200": 4360.1,
+      "roc60": -15.8
     },
     "panamax": {
-      "value": 2368.0,
-      "z_score_252d": 1.133,
-      "pctl_5y": 0.978,
+      "value": 2400.0,
+      "z_score_252d": 1.231,
+      "pctl_5y": 0.984,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 2144.1,
-      "roc60": -1.91
+      "ma200": 2147.2,
+      "roc60": -0.58
     },
     "supramax": {
-      "value": 1818.0,
-      "z_score_252d": 1.142,
-      "pctl_5y": 0.982,
+      "value": 1830.0,
+      "z_score_252d": 1.179,
+      "pctl_5y": 0.984,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1608.6,
-      "roc60": 7.38
+      "ma200": 1611.9,
+      "roc60": 7.39
     },
     "handysize": {
-      "value": 1098.0,
-      "z_score_252d": 1.888,
-      "pctl_5y": 0.868,
+      "value": 1105.0,
+      "z_score_252d": 1.919,
+      "pctl_5y": 0.87,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 892.2,
-      "roc60": 20.26
+      "ma200": 894.2,
+      "roc60": 19.85
     },
     "clean_tanker": {
-      "value": 2512.0,
-      "z_score_252d": 1.466,
-      "pctl_5y": 0.979,
+      "value": 2537.0,
+      "z_score_252d": 1.492,
+      "pctl_5y": 0.98,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1790.7,
-      "roc60": 47.59
+      "ma200": 1799.4,
+      "roc60": 42.93
     },
     "dirty_tanker": {
-      "value": 5157.0,
+      "value": 5174.0,
       "z_score_252d": 1.164,
       "pctl_5y": 0.973,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 3549.9,
-      "roc60": 75.53
+      "ma200": 3567.0,
+      "roc60": 70.98
     }
   },
   "vessel_classes": {
@@ -144,12 +144,12 @@
       "momentum_grade": "UP",
       "positioning_bias": "NEUTRAL",
       "confidence_score": 0.45,
-      "confluence_note": "Signal alignment is mixed for dry bulk (Z=+0.88sigma); conviction remains limited. Of 6 Breakwave reports: Sentiment 3 pos/0 neg/3 neu; Momentum 0 pos/3 neg/3 neu; Fundamentals 0 pos/0 neg/6 neu.",
-      "summary": "Dry Bulk is in distribution regime at 3049.0, with z-score +0.88sigma and ROC60 -14.9%. Recent analyst sentiment skews neutral (neutral:3, positive:3). Signal alignment is mixed for dry bulk (Z=+0.88sigma); conviction remains limited. Of 6 Breakwave reports: Sentiment 3 pos/0 neg/3 neu; Momentum 0 pos/3 neg/3 neu; Fundamentals 0 pos/0 neg/6 neu.",
+      "confluence_note": "Signal alignment is mixed for dry bulk (Z=+1.06sigma); conviction remains limited. Of 6 Breakwave reports: Sentiment 3 pos/0 neg/3 neu; Momentum 0 pos/3 neg/3 neu; Fundamentals 0 pos/0 neg/6 neu.",
+      "summary": "Dry Bulk is in distribution regime at 3140.0, with z-score +1.06sigma and ROC60 -13.3%. Recent analyst sentiment skews neutral (neutral:3, positive:3). Signal alignment is mixed for dry bulk (Z=+1.06sigma); conviction remains limited. Of 6 Breakwave reports: Sentiment 3 pos/0 neg/3 neu; Momentum 0 pos/3 neg/3 neu; Fundamentals 0 pos/0 neg/6 neu.",
       "key_signals": [
-        "Quant: BDI value=3049.0, z=+0.88sigma, 5Y percentile=94.3%.",
+        "Quant: BDI value=3140.0, z=+1.06sigma, 5Y percentile=96.3%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
-        "Cross-check: CAPESIZE value=4956.0, z=+0.85sigma.",
+        "Cross-check: CAPESIZE value=5155.0, z=+1.06sigma.",
         "Latest report 2026-11-24: momentum=neutral, fundamentals=neutral."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
@@ -171,12 +171,12 @@
       "momentum_grade": "UP",
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
-      "confluence_note": "Quant momentum and analyst signals align bullishly for tanker (Z=+1.31sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
-      "summary": "Tanker is in expansion regime at 2512.0, with z-score +1.31sigma and ROC60 +47.6%. Recent analyst sentiment skews positive (neutral:2, positive:4). Quant momentum and analyst signals align bullishly for tanker (Z=+1.31sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
+      "confluence_note": "Quant momentum and analyst signals align bullishly for tanker (Z=+1.33sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
+      "summary": "Tanker is in expansion regime at 2537.0, with z-score +1.33sigma and ROC60 +42.9%. Recent analyst sentiment skews positive (neutral:2, positive:4). Quant momentum and analyst signals align bullishly for tanker (Z=+1.33sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
       "key_signals": [
-        "Quant: CLEAN_TANKER value=2512.0, z=+1.31sigma, 5Y percentile=97.9%.",
+        "Quant: CLEAN_TANKER value=2537.0, z=+1.33sigma, 5Y percentile=98.0%.",
         "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
-        "Cross-check: DIRTY_TANKER value=5157.0, z=+1.16sigma.",
+        "Cross-check: DIRTY_TANKER value=5174.0, z=+1.16sigma.",
         "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
@@ -196,7 +196,7 @@
   },
   "macro_note": "Cross-sector signals are mixed with no broad confluence across dry bulk and tanker segments.",
   "cross_sector_analysis": {
-    "relative_value": "Dry Bulk and Tanker sectors are closely balanced (Z-differential -0.28σ), favoring segment-specific selection over broad sector rotations.",
+    "relative_value": "Dry Bulk and Tanker sectors are closely balanced (Z-differential -0.10σ), favoring segment-specific selection over broad sector rotations.",
     "dominant_driver": "Global industrial commodity restocking cycles and regional geopolitical rerouting across key maritime choke points.",
     "positioning_recommendation": "Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades."
   },
