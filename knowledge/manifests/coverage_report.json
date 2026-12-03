@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T11:07:14Z",
+  "generated_at": "2026-12-03T12:29:19Z",
   "current_date": "2026-12-03",
   "corpus": {
-    "document_count": 11563,
-    "chunk_count": 114470,
-    "section_count": 39458,
+    "document_count": 11564,
+    "chunk_count": 114486,
+    "section_count": 39461,
     "topic_count": 10,
     "topic_evidence_count": 2500,
     "wiki_page_count": 10
@@ -146,11 +146,11 @@
       "category": "iron_ore",
       "status": "healthy",
       "cadence_days": 14,
-      "latest_date": "2026-12-02",
-      "age_days": 1,
+      "latest_date": "2026-12-03",
+      "age_days": 0,
       "latest_gap_days": 1,
       "max_recent_gap_days": 3,
-      "dated_doc_count": 1250,
+      "dated_doc_count": 1251,
       "undated_doc_count": 0
     },
     {
@@ -212,25 +212,25 @@
       "title": "Dry Bulk Market",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-02",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
+      "latest_evidence_date": "2026-12-03",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 77,
+      "document_count": 78,
       "source_counts": {
         "baltic": 12,
         "breakwave": 4,
-        "breakwave_insights": 138,
-        "hellenic": 96
+        "breakwave_insights": 137,
+        "hellenic": 97
       },
       "category_counts": {
         "demolition": 23,
         "dry": 12,
         "dry_charter": 8,
         "drybulk": 4,
-        "insights": 138,
-        "iron_ore": 54,
+        "insights": 137,
+        "iron_ore": 55,
         "shipbuilding": 11
       },
       "recent_sources_present": [
@@ -242,7 +242,7 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 10,
-        "constructive": 52,
+        "constructive": 53,
         "neutral": 15
       }
     },
@@ -289,12 +289,12 @@
       "title": "Capesize",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-02",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
+      "latest_evidence_date": "2026-12-03",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 130,
+      "document_count": 128,
       "source_counts": {
         "baltic": 16,
         "breakwave": 10,
@@ -303,11 +303,11 @@
       },
       "category_counts": {
         "dry": 16,
-        "dry_charter": 12,
+        "dry_charter": 11,
         "drybulk": 10,
         "insights": 79,
-        "iron_ore": 130,
-        "vessel_valuations": 3
+        "iron_ore": 132,
+        "vessel_valuations": 2
       },
       "recent_sources_present": [
         "baltic",
@@ -317,9 +317,9 @@
       ],
       "missing_recent_sources": [],
       "tone_distribution": {
-        "cautiously_bearish": 20,
-        "constructive": 89,
-        "neutral": 21
+        "cautiously_bearish": 19,
+        "constructive": 90,
+        "neutral": 19
       }
     },
     {
@@ -401,24 +401,24 @@
       "title": "China Steel and Iron Ore",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-02",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
+      "latest_evidence_date": "2026-12-03",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 91,
+      "document_count": 92,
       "source_counts": {
         "baltic": 19,
         "breakwave": 6,
-        "breakwave_insights": 129,
-        "hellenic": 96
+        "breakwave_insights": 126,
+        "hellenic": 99
       },
       "category_counts": {
         "dry": 19,
         "dry_charter": 6,
         "drybulk": 6,
-        "insights": 129,
-        "iron_ore": 90
+        "insights": 126,
+        "iron_ore": 93
       },
       "recent_sources_present": [
         "baltic",
@@ -429,7 +429,7 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 15,
-        "constructive": 63,
+        "constructive": 64,
         "neutral": 13
       }
     },

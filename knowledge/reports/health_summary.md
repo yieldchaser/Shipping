@@ -1,5 +1,5 @@
 ---
-generated_at: '2026-12-03T11:07:14Z'
+generated_at: '2026-12-03T12:29:19Z'
 high_severity_count: 4
 page_type: knowledge_health_summary
 warning_count: 7
@@ -8,9 +8,9 @@ warning_count: 7
 # Knowledge Health Summary
 
 ## Corpus Snapshot
-- Documents: 11563
-- Chunks: 114470
-- Sections: 39458
+- Documents: 11564
+- Chunks: 114486
+- Sections: 39461
 - Topic evidence rows: 2500
 - Wiki pages: 10
 
@@ -28,7 +28,7 @@ warning_count: 7
 | breakwave_insights/insights | 2026-12-02 | 1 | 14 | healthy | 0 | 0 |
 | hellenic/dry_charter | 2026-12-02 | 1 | 14 | healthy | 7 | 1 |
 | hellenic/tanker_charter | 2026-12-02 | 1 | 14 | healthy | 7 | 0 |
-| hellenic/iron_ore | 2026-12-02 | 1 | 14 | healthy | 1 | 0 |
+| hellenic/iron_ore | 2026-12-03 | 0 | 14 | healthy | 1 | 0 |
 | hellenic/vessel_valuations | 2026-09-29 | 65 | 14 | stale | 6 | 1 |
 | hellenic/demolition | 2026-12-01 | 2 | 21 | healthy | 3 | 2 |
 | hellenic/shipbuilding | 2026-12-01 | 2 | 21 | healthy | 4 | 0 |
@@ -38,12 +38,12 @@ warning_count: 7
 
 | Topic | Latest Evidence | Docs | Evidence | Recent Sources | Missing Sources | Status |
 |---|---|---:|---:|---|---|---|
-| Dry Bulk Market | 2026-12-02 | 77 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
+| Dry Bulk Market | 2026-12-03 | 78 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Tanker Market | 2026-12-02 | 82 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
-| Capesize | 2026-12-02 | 130 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
+| Capesize | 2026-12-03 | 128 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Panamax and Supramax | 2026-12-02 | 115 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | VLCC and Suezmax | 2026-12-02 | 106 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
-| China Steel and Iron Ore | 2026-12-02 | 91 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
+| China Steel and Iron Ore | 2026-12-03 | 92 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Coal and Grain Flows | 2026-12-02 | 113 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Oil and OPEC | 2026-12-02 | 103 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | LNG and LPG Shipping | 2026-12-01 | 132 | 250 | baltic, hellenic | - | healthy |
