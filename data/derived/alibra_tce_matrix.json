@@ -405,7 +405,7 @@
       "mom_1y": 55.0,
       "high_52w": 40000.0,
       "low_52w": 20000.0,
-      "pctile_10y": 96.3,
+      "pctile_10y": 95.9,
       "median_10y": 22000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -484,7 +484,7 @@
       "mom_1y": 47.7,
       "high_52w": 45000.0,
       "low_52w": 22000.0,
-      "pctile_10y": 93.4,
+      "pctile_10y": 93.1,
       "median_10y": 25000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -563,7 +563,7 @@
       "mom_1y": 134.7,
       "high_52w": 70000.0,
       "low_52w": 23500.0,
-      "pctile_10y": 98.5,
+      "pctile_10y": 98.2,
       "median_10y": 30000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -642,7 +642,7 @@
       "mom_1y": 82.7,
       "high_52w": 125000.0,
       "low_52w": 37500.0,
-      "pctile_10y": 96.3,
+      "pctile_10y": 96.0,
       "median_10y": 37500,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -721,7 +721,7 @@
       "mom_1y": 84.9,
       "high_52w": 125000.0,
       "low_52w": 36500.0,
-      "pctile_10y": 97.5,
+      "pctile_10y": 97.2,
       "median_10y": 30000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -800,7 +800,7 @@
       "mom_1y": 158.8,
       "high_52w": 195000.0,
       "low_52w": 42500.0,
-      "pctile_10y": 97.2,
+      "pctile_10y": 97.0,
       "median_10y": 35000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -879,7 +879,7 @@
       "mom_1y": 218.2,
       "high_52w": 300000.0,
       "low_52w": 50000.0,
-      "pctile_10y": 97.7,
+      "pctile_10y": 97.5,
       "median_10y": 44000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"

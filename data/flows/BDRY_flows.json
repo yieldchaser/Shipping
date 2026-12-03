@@ -1,6 +1,6 @@
 {
   "ticker": "BDRY",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "data": [
     {
       "date": "2018-03-23",
@@ -30471,6 +30471,20 @@
       "usd_flow": 0.0,
       "nav": 13.33,
       "perf_pct": 0.0096,
+      "cumulative_flow": -42407000.0,
+      "daily_inflow": 0.0,
+      "daily_outflow": 0.0,
+      "flow_zscore": 0.0684,
+      "flow_5d": -660000.0,
+      "flow_20d": 308000.0,
+      "regime": "BALANCED",
+      "pressure": -8.2911
+    },
+    {
+      "date": "2026-12-02",
+      "usd_flow": 0.0,
+      "nav": 13.57,
+      "perf_pct": 0.0181,
       "cumulative_flow": -42407000.0,
       "daily_inflow": 0.0,
       "daily_outflow": 0.0,
