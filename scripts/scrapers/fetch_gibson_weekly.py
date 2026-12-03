@@ -113,6 +113,64 @@ def parse_date_gibson(dstr):
             pass
     return None
 
+_SLASH_DATE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*$")
+
+
+def parse_chart_labels(labels, pub_date=None):
+    """Parse a chart's x-axis labels into ISO dates.
+
+    Gibson charts mix day-first (26/11/2026) and month-first (3/12/2026 = 12 Mar)
+    labels. Parsing every label day-first silently swaps day and month whenever
+    both parts are <= 12 (3/12/2026 -> 3 Dec instead of 12 Mar). The order is
+    therefore inferred per chart: a component > 12 settles it; otherwise pick the
+    order that keeps the (chronological) series monotonic, then the one that does
+    not run past the report's publication date, then default to day-first.
+    """
+    matches = [_SLASH_DATE.match(l) if isinstance(l, str) else None for l in labels]
+    if not any(matches):
+        return [parse_date_gibson(l) for l in labels]
+    firsts = [int(m.group(1)) for m in matches if m]
+    seconds = [int(m.group(2)) for m in matches if m]
+
+    def build(order):
+        out = []
+        for l, m in zip(labels, matches):
+            if not m:
+                out.append(parse_date_gibson(l))
+                continue
+            a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            day, month = (a, b) if order == "dmy" else (b, a)
+            try:
+                out.append(datetime(y, month, day).strftime("%Y-%m-%d"))
+            except ValueError:
+                out.append(None)
+        return out
+
+    if max(firsts) > 12 and max(seconds) <= 12:
+        return build("dmy")
+    if max(seconds) > 12 and max(firsts) <= 12:
+        return build("mdy")
+    if max(firsts) > 12 and max(seconds) > 12:
+        return build("dmy")
+
+    dmy, mdy = build("dmy"), build("mdy")
+
+    def violations(seq):
+        v = [d for d in seq if d]
+        return sum(1 for x, y in zip(v, v[1:]) if y < x)
+
+    vd, vm = violations(dmy), violations(mdy)
+    if vd != vm:
+        return dmy if vd < vm else mdy
+    if pub_date:
+        limit = str(pub_date)[:10]
+        late_d = sum(1 for d in dmy if d and d > limit)
+        late_m = sum(1 for d in mdy if d and d > limit)
+        if late_d != late_m:
+            return dmy if late_d < late_m else mdy
+    return dmy
+
+
 def fetch_latest_gibson_rates():
     print("Fetching latest Gibson reports...")
     api_url = "https://www.gibsons.co.uk/wp-json/wp/v2/report?_fields=id,date,slug,title,link&per_page=10"
@@ -184,7 +242,7 @@ def fetch_latest_gibson_rates():
                 raw_labels = json.loads(labels_m.group(1))
             except Exception:
                 continue
-            iso_dates = [parse_date_gibson(l) for l in raw_labels]
+            iso_dates = parse_chart_labels(raw_labels, rep.get("date"))
             # Ignore charts that are not daily time series (e.g. category bar charts)
             valid_dates = [d for d in iso_dates if d is not None]
             if not valid_dates or (len(valid_dates) / len(iso_dates)) < 0.8:

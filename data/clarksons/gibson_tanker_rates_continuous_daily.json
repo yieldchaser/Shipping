@@ -38640,66 +38640,6 @@
     "West MRs": null
   },
   {
-    "Date": "2026-01-03",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 816.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 709.0
-  },
-  {
-    "Date": "2026-01-04",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 856.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 674.0
-  },
-  {
     "Date": "2026-01-05",
     "COGH": null,
     "CPP": null,
@@ -39335,7 +39275,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 816.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -39357,7 +39297,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 150.0,
-    "West MRs": 709.0
+    "West MRs": null
   },
   {
     "Date": "2026-02-04",
@@ -39365,7 +39305,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 858.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -39387,7 +39327,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 150.0,
-    "West MRs": 672.0
+    "West MRs": null
   },
   {
     "Date": "2026-02-05",
@@ -39935,7 +39875,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 4.0,
-    "East MRs": null,
+    "East MRs": 816.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 7.0,
@@ -39957,7 +39897,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": null
+    "West MRs": 709.0
   },
   {
     "Date": "2026-03-02",
@@ -39965,7 +39905,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 0.0,
-    "East MRs": null,
+    "East MRs": 816.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -39987,18 +39927,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 225.0,
-    "West MRs": null
+    "West MRs": 709.0
   },
   {
     "Date": "2026-03-03",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
+    "Dark": 2.0,
     "East MRs": 816.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 308.75,
     "Mid East/China 270kt": 450.0,
     "Mid East/Japan 55kt": 325.0,
@@ -40025,7 +39965,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 0.0,
-    "East MRs": 861.0,
+    "East MRs": 822.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 2.0,
@@ -40047,7 +39987,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 300.0,
-    "West MRs": 669.0
+    "West MRs": 704.0
   },
   {
     "Date": "2026-03-05",
@@ -40055,7 +39995,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 0.0,
-    "East MRs": null,
+    "East MRs": 824.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -40077,18 +40017,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 320.0,
-    "West MRs": null
+    "West MRs": 702.0
   },
   {
     "Date": "2026-03-06",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": null,
+    "Dark": 1.0,
+    "East MRs": 819.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": 415.442,
-    "Mainstream": null,
+    "Mainstream": 1.0,
     "Med/Med 30kt": 335.0,
     "Mid East/China 270kt": 475.0,
     "Mid East/Japan 55kt": 300.0,
@@ -40107,7 +40047,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 320.0,
-    "West MRs": null
+    "West MRs": 708.0
   },
   {
     "Date": "2026-03-07",
@@ -40115,7 +40055,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 0.0,
-    "East MRs": null,
+    "East MRs": 821.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -40137,7 +40077,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": null
+    "West MRs": 706.0
   },
   {
     "Date": "2026-03-08",
@@ -40145,7 +40085,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 1.0,
-    "East MRs": null,
+    "East MRs": 823.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 0.0,
@@ -40167,18 +40107,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": null
+    "West MRs": 704.0
   },
   {
     "Date": "2026-03-09",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": null,
+    "Dark": 1.0,
+    "East MRs": 828.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 337.5,
     "Mid East/China 270kt": 460.0,
     "Mid East/Japan 55kt": 300.0,
@@ -40197,18 +40137,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 290.0,
-    "West MRs": null
+    "West MRs": 699.0
   },
   {
     "Date": "2026-03-10",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": null,
+    "Dark": 3.0,
+    "East MRs": 827.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 337.5,
     "Mid East/China 270kt": 470.0,
     "Mid East/Japan 55kt": 300.0,
@@ -40227,7 +40167,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 272.5,
-    "West MRs": null
+    "West MRs": 700.0
   },
   {
     "Date": "2026-03-11",
@@ -40235,7 +40175,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 1.0,
-    "East MRs": null,
+    "East MRs": 827.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -40257,18 +40197,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 260.0,
-    "West MRs": null
+    "West MRs": 700.0
   },
   {
     "Date": "2026-03-12",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": null,
+    "Dark": 0.0,
+    "East MRs": 828.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 1.0,
     "Med/Med 30kt": 335.0,
     "Mid East/China 270kt": 475.0,
     "Mid East/Japan 55kt": 325.0,
@@ -40287,7 +40227,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 260.0,
-    "West MRs": null
+    "West MRs": 699.0
   },
   {
     "Date": "2026-03-13",
@@ -40384,11 +40324,11 @@
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
+    "Dark": 3.0,
     "East MRs": 837.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 342.5,
     "Mid East/China 270kt": 675.0,
     "Mid East/Japan 55kt": 350.0,
@@ -40474,11 +40414,11 @@
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
+    "Dark": 3.0,
     "East MRs": 838.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 347.5,
     "Mid East/China 270kt": 600.0,
     "Mid East/Japan 55kt": 355.0,
@@ -40564,11 +40504,11 @@
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
+    "Dark": 1.0,
     "East MRs": 852.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": null,
     "Mid East/China 270kt": null,
     "Mid East/Japan 55kt": null,
@@ -40684,11 +40624,11 @@
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
+    "Dark": 3.0,
     "East MRs": 854.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 357.5,
     "Mid East/China 270kt": 600.0,
     "Mid East/Japan 55kt": 390.0,
@@ -40714,11 +40654,11 @@
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
+    "Dark": 3.0,
     "East MRs": 853.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": 415.064,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 415.0,
     "Mid East/China 270kt": 600.0,
     "Mid East/Japan 55kt": 400.0,
@@ -40865,7 +40805,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 0.0,
-    "East MRs": null,
+    "East MRs": 856.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 2.0,
@@ -40887,7 +40827,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 360.0,
-    "West MRs": null
+    "West MRs": 674.0
   },
   {
     "Date": "2026-04-02",
@@ -40895,7 +40835,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 2.0,
-    "East MRs": null,
+    "East MRs": 858.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 0.0,
@@ -40917,15 +40857,15 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 350.0,
-    "West MRs": null
+    "West MRs": 672.0
   },
   {
     "Date": "2026-04-03",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": 1.0,
-    "East MRs": 822.0,
+    "Dark": 4.0,
+    "East MRs": 861.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": 413.325,
     "Mainstream": 0.0,
@@ -40947,7 +40887,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 350.0,
-    "West MRs": 704.0
+    "West MRs": 669.0
   },
   {
     "Date": "2026-04-04",
@@ -40985,7 +40925,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 2.0,
-    "East MRs": null,
+    "East MRs": 852.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 3.0,
@@ -41007,7 +40947,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": null
+    "West MRs": 678.0
   },
   {
     "Date": "2026-04-06",
@@ -41015,7 +40955,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": null,
+    "East MRs": 855.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -41037,7 +40977,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 350.0,
-    "West MRs": null
+    "West MRs": 675.0
   },
   {
     "Date": "2026-04-07",
@@ -41045,7 +40985,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 3.0,
-    "East MRs": null,
+    "East MRs": 858.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -41067,18 +41007,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 310.0,
-    "West MRs": null
+    "West MRs": 672.0
   },
   {
     "Date": "2026-04-08",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": null,
+    "Dark": 1.0,
+    "East MRs": 857.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
-    "Mainstream": null,
+    "Mainstream": 0.0,
     "Med/Med 30kt": 422.5,
     "Mid East/China 270kt": 570.0,
     "Mid East/Japan 55kt": 550.0,
@@ -41097,7 +41037,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 310.0,
-    "West MRs": null
+    "West MRs": 673.0
   },
   {
     "Date": "2026-04-09",
@@ -41105,7 +41045,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 2.0,
-    "East MRs": null,
+    "East MRs": 852.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -41127,18 +41067,18 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 295.0,
-    "West MRs": null
+    "West MRs": 678.0
   },
   {
     "Date": "2026-04-10",
     "COGH": null,
     "CPP": null,
     "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": null,
+    "Dark": 2.0,
+    "East MRs": 853.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": 409.181,
-    "Mainstream": null,
+    "Mainstream": 1.0,
     "Med/Med 30kt": 415.0,
     "Mid East/China 270kt": 600.0,
     "Mid East/Japan 55kt": 550.0,
@@ -41157,7 +41097,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 285.0,
-    "West MRs": null
+    "West MRs": 677.0
   },
   {
     "Date": "2026-04-11",
@@ -41165,7 +41105,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 1.0,
-    "East MRs": null,
+    "East MRs": 856.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -41187,7 +41127,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": null
+    "West MRs": 674.0
   },
   {
     "Date": "2026-04-12",
@@ -41195,7 +41135,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 1.0,
-    "East MRs": null,
+    "East MRs": 851.0,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 2.0,
@@ -41217,7 +41157,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": null
+    "West MRs": 679.0
   },
   {
     "Date": "2026-04-13",
@@ -41825,7 +41765,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 1.0,
-    "East MRs": 824.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 0.0,
@@ -41847,7 +41787,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": null,
-    "West MRs": 702.0
+    "West MRs": null
   },
   {
     "Date": "2026-05-04",
@@ -41855,7 +41795,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": 0.0,
-    "East MRs": 852.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": 1.0,
@@ -41877,7 +41817,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 195.0,
-    "West MRs": 678.0
+    "West MRs": null
   },
   {
     "Date": "2026-05-05",
@@ -42605,7 +42545,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 819.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -42627,7 +42567,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 147.5,
-    "West MRs": 708.0
+    "West MRs": null
   },
   {
     "Date": "2026-06-04",
@@ -42635,7 +42575,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 855.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -42657,7 +42597,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 147.5,
-    "West MRs": 675.0
+    "West MRs": null
   },
   {
     "Date": "2026-06-05",
@@ -43265,7 +43205,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 821.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": 319.489,
     "Mainstream": null,
@@ -43287,37 +43227,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 241.39,
-    "West MRs": 706.0
-  },
-  {
-    "Date": "2026-07-04",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 858.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 672.0
+    "West MRs": null
   },
   {
     "Date": "2026-07-06",
@@ -43925,7 +43835,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 823.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -43947,7 +43857,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 207.5,
-    "West MRs": 704.0
+    "West MRs": null
   },
   {
     "Date": "2026-08-04",
@@ -43955,7 +43865,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 857.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -43977,7 +43887,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 176.94,
-    "West MRs": 673.0
+    "West MRs": null
   },
   {
     "Date": "2026-08-05",
@@ -44615,7 +44525,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 828.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -44637,7 +44547,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 210.0,
-    "West MRs": 699.0
+    "West MRs": null
   },
   {
     "Date": "2026-09-04",
@@ -44645,7 +44555,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 852.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -44667,7 +44577,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 245.0,
-    "West MRs": 678.0
+    "West MRs": null
   },
   {
     "Date": "2026-09-07",
@@ -45268,66 +45178,6 @@
     "Via Suez Canal": null,
     "WA/UKC 130kt": 835.0,
     "West MRs": null
-  },
-  {
-    "Date": "2026-10-03",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 827.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 700.0
-  },
-  {
-    "Date": "2026-10-04",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 853.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 677.0
   },
   {
     "Date": "2026-10-05",
@@ -45965,7 +45815,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 827.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -45987,7 +45837,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 555.0,
-    "West MRs": 700.0
+    "West MRs": null
   },
   {
     "Date": "2026-11-04",
@@ -45995,7 +45845,7 @@
     "CPP": null,
     "Crude/DPP": null,
     "Dark": null,
-    "East MRs": 856.0,
+    "East MRs": null,
     "LR2 Middle East - UK Cont (Clean)": null,
     "Last Quote Close": null,
     "Mainstream": null,
@@ -46017,7 +45867,7 @@
     "Unknown": null,
     "Via Suez Canal": null,
     "WA/UKC 130kt": 535.0,
-    "West MRs": 674.0
+    "West MRs": null
   },
   {
     "Date": "2026-11-05",
@@ -46498,65 +46348,5 @@
     "Via Suez Canal": null,
     "WA/UKC 130kt": 390.0,
     "West MRs": null
-  },
-  {
-    "Date": "2026-12-03",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 828.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 699.0
-  },
-  {
-    "Date": "2026-12-04",
-    "COGH": null,
-    "CPP": null,
-    "Crude/DPP": null,
-    "Dark": null,
-    "East MRs": 851.0,
-    "LR2 Middle East - UK Cont (Clean)": null,
-    "Last Quote Close": null,
-    "Mainstream": null,
-    "Med/Med 30kt": null,
-    "Mid East/China 270kt": null,
-    "Mid East/Japan 55kt": null,
-    "Mid East/Japan 75kt": null,
-    "Spore/Australia 35kt": null,
-    "TC1": null,
-    "TC1-TCE Eco": null,
-    "TD15-TCE": null,
-    "TD20-TCE Eco": null,
-    "TD22-TCE": null,
-    "TD3C": null,
-    "TD3C-TCE": null,
-    "UKC/UKC 30kt": null,
-    "USG/Brazil 38kt": null,
-    "USG/UKC 70kt": null,
-    "Unknown": null,
-    "Via Suez Canal": null,
-    "WA/UKC 130kt": null,
-    "West MRs": 679.0
   }
 ]
