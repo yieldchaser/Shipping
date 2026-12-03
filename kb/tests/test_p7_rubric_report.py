@@ -935,3 +935,68 @@ def test_deviations_list_the_lost_runs_and_the_f1_caveat():
     assert "journal-protected" in md
     assert "agrees with itself on authored text" in md
     assert "must not be read as a track record" in md
+
+
+def test_deviations_disclose_the_recall_surface_and_the_defect53_artefacts():
+    """Defect 53: two run-3 numbers were artefacts, and the recall surface is capped below target.
+
+    These disclosures exist so no reviewer can read `refusal_gap_accuracy 1.0` or `faithfulness 0.0`
+    as a capability, or read a sub-target `retrieval_recall_at_20` as a tuning opportunity. The
+    frozen target must NOT be restated as lowered here.
+    """
+    ev, dc, bt = good_eval(), good_discovery(), good_backtest()
+    md = P._md(P.build(ev, good_rubric(), bt, dc, 1.0, 1.0))
+    assert "D24" in md and "D25" in md
+    assert "0.4737" in md, "the measured chunk-search ceiling must be stated"
+    assert "complement" in md, "the series arm must not be sold as a replacement"
+    assert "was not lowered" in md, "the frozen recall target must be explicitly not lowered"
+    assert "abstention storm" in md, "refusal_gap_accuracy must be caveated as an artefact"
+    assert "no judge call" in md, "faithfulness 0.0 must be caveated as never judged"
+
+
+def test_c2_recommendation_names_each_failing_arm_and_never_lowers_it():
+    """Defect 53: a bare `FAIL` in the recommendation hides which arm is short and by how much.
+
+    The owner decides from this packet whether to fund a fix or publish with a recorded shortfall, so
+    the failing arms must be named with the frozen target printed beside the measured value. The
+    target string must come from the artefact's own gate record (itself read from `kb/gates.yaml`),
+    and the packet must state that nothing was waived.
+    """
+    ev = good_eval()
+    ev["metrics"]["exact_match_numeric"] = 0.44
+    ev["metrics"]["faithfulness"] = 0.5248
+    rep = P.build(ev, good_rubric(), good_backtest(), good_discovery(), 1.0, 1.0)
+    c2 = P._c2_md(rep, good_discovery(), good_rubric(), good_backtest(), ev)
+    assert rep["pass"] is False
+    assert "Do not publish yet." in c2
+    assert "Failing arms:" in c2
+    assert "exact_match_numeric 0.44 vs target 0.97" in c2
+    assert "faithfulness 0.5248 vs target 0.95" in c2
+    assert "Passing arms:" in c2
+    assert "no gate was waived" in c2
+
+
+def test_c2_states_the_judged_sample_beside_the_faithfulness_mean():
+    """Defect 53: `faithfulness` is a mean over a judge sample with ungraded items excluded.
+
+    Printing the mean without its denominator invites reading `0.5248` as if all 60 sampled items
+    were scored. The packet must carry both counts, and must render an absent count as n/a rather
+    than fabricating a zero.
+    """
+    ev = good_eval()
+    ev["judged"] = 43
+    ev["judged_ungraded"] = 17
+    rep = P.build(ev, good_rubric(), good_backtest(), good_discovery(), 1.0, 1.0)
+    c2 = P._c2_md(rep, good_discovery(), good_rubric(), good_backtest(), ev)
+    assert "43 judged, 17 ungraded" in c2
+    assert "excluded from the mean rather than scored as failures" in c2
+
+    ev2 = good_eval()          # no judge counts at all -> unmeasured, never 0
+    ev2.pop("judged", None)
+    ev2.pop("judged_ungraded", None)
+    c2b = P._c2_md(P.build(ev2, good_rubric(), good_backtest(), good_discovery(), 1.0, 1.0),
+                   good_discovery(), good_rubric(), good_backtest(), ev2)
+    assert "n/a judged, n/a ungraded" in c2b
+    assert "0 judged" not in c2b
+
+

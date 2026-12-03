@@ -1,0 +1,136 @@
+{
+ "phase": "P7",
+ "built_at": "2026-12-03T19:35:19",
+ "wall_seconds": 16854.4,
+ "money_spent_usd": 49.486125,
+ "pipeline_cap_usd": 82.0,
+ "targets": {
+  "exact_match_numeric": 0.97,
+  "retrieval_recall_at_20": 0.85,
+  "multihop_f1": 0.75,
+  "refusal_gap_accuracy": 0.95,
+  "faithfulness": 0.95
+ },
+ "rubric_target": 0.8,
+ "checks": {
+  "eval": {
+   "present": true,
+   "counts": {
+    "items": 250,
+    "exact_graded": 125,
+    "recall_graded": 95,
+    "refusal_graded": 40,
+    "multihop_graded": 35,
+    "faithfulness_graded": 43,
+    "faithfulness_ungraded": 17
+   },
+   "items": 250,
+   "question_count": {
+    "value": 250,
+    "target": 250,
+    "ok": true
+   },
+   "judged": 43,
+   "judged_ungraded": 17,
+   "metrics": {
+    "exact_match_numeric": 0.44,
+    "retrieval_recall_at_20": 0.4842,
+    "multihop_f1": 0.1044,
+    "refusal_gap_accuracy": 1.0,
+    "faithfulness": 0.5248
+   },
+   "gates": {
+    "exact_match_numeric": {
+     "value": 0.44,
+     "target": 0.97,
+     "ok": false
+    },
+    "retrieval_recall_at_20": {
+     "value": 0.4842,
+     "target": 0.85,
+     "ok": false
+    },
+    "multihop_f1": {
+     "value": 0.1044,
+     "target": 0.75,
+     "ok": false
+    },
+    "refusal_gap_accuracy": {
+     "value": 1.0,
+     "target": 0.95,
+     "ok": true
+    },
+    "faithfulness": {
+     "value": 0.5248,
+     "target": 0.95,
+     "ok": false
+    }
+   },
+   "ok": false
+  },
+  "rubric": {
+   "present": true,
+   "mean_score": 0.9667,
+   "graded": 30,
+   "target": 0.8,
+   "ok": true,
+   "field_means": {
+    "facts_cited": 1.0,
+    "indicators_correct": 0.9333,
+    "judgment_reasoned": 0.9333,
+    "counter_argument_present": 1.0
+   }
+  },
+  "backtest": {
+   "present": true,
+   "dates": 20,
+   "n": 1,
+   "hit_rate": 1.0,
+   "hit_rate_reported": true,
+   "target_dates": 20,
+   "ok": true
+  },
+  "discovery": {
+   "present": true,
+   "findings": 30,
+   "questions": 20,
+   "survivors": 294440,
+   "written": 294440,
+   "hops_ok": true,
+   "findings_have_evidence": true,
+   "f1": 1.0,
+   "fdr_max": 0.049834,
+   "oos_checked": true,
+   "f1_ok": true,
+   "fdr_ok": true,
+   "oos_ok": true,
+   "targets": {
+    "f1": 0.7,
+    "fdr_max": 0.1,
+    "oos": true
+   },
+   "ok": true
+  }
+ },
+ "gate": {
+  "p7": false
+ },
+ "pass": false,
+ "counts": {
+  "eval_items": 250,
+  "rubric_graded": 30,
+  "backtest_dates": 20,
+  "discovery_findings": 30,
+  "discovery_questions": 20,
+  "discovered_links": 294440
+ },
+ "metrics": {
+  "exact_match_numeric": 0.44,
+  "retrieval_recall_at_20": 0.4842,
+  "multihop_f1": 0.1044,
+  "refusal_gap_accuracy": 1.0,
+  "faithfulness": 0.5248
+ },
+ "model": "DeepSeek-V4.1-Flash",
+ "judge_model": "Gemma-4-31B-IT"
+}

@@ -253,6 +253,12 @@ def check_eval(ev: dict) -> dict:
     qa_ok = (qa_value is not None and qa_target is not None and qa_value >= qa_target)
     return {"present": bool(ev), "counts": (ev or {}).get("counts", {}), "items": count,
             "question_count": {"value": qa_value, "target": qa_target, "ok": qa_ok},
+            # Defect 53: the C2 packet states how much of the judge sample was actually graded, so the
+            # `faithfulness` mean can never be read without its denominator beside it. Guarded reads:
+            # an absent key renders as n/a rather than as a fabricated 0.
+            "judged": _count((ev or {}).get("judged")) if "judged" in (ev or {}) else None,
+            "judged_ungraded": (_count((ev or {}).get("judged_ungraded"))
+                                if "judged_ungraded" in (ev or {}) else None),
             "metrics": scores, "gates": gates,
             "ok": bool(ev) and count is not None and count > 0 and qa_ok
             and all(g["ok"] for g in gates.values())}
@@ -479,7 +485,20 @@ def _md(report: dict) -> str:
               "- D23: the backtest covers all 20 frozen historical dates at the artefact level, but "
               "the reported directional hit rate rests on `n 1` resolvable dated call — a thin "
               "sample with no confidence interval. It is reported as required by the frozen "
-              "`analyst_backtest_hit_rate_reported` flag and must not be read as a track record."]
+              "`analyst_backtest_hit_rate_reported` flag and must not be read as a track record.",
+              "- D24: `retrieval_recall_at_20` is scored as doc-id overlap between the cited "
+              "documents and the gold documents. On the chunk index this surface is capped far below "
+              "the frozen 0.85 target — a read-only probe reaches the gold document for 45 of 95 "
+              "doc-bearing gold items (0.4737; 25 of those items carry a gold observation whose "
+              "`doc_id` is NULL, so no chunk can ever rank for them). The frozen target was not "
+              "lowered. The series→observation arm added under Defect 53 is a **complement** for the "
+              "doc-less numeric items, not a replacement: it has zero reach on the multi-hop and "
+              "SEC-section types by construction.",
+              "- D25: prior to Defect 53 the eval exercised a single chunk `search`, so 240 of 250 "
+              "items abstained and `refusal_gap_accuracy` read a perfect `1.0` as an artefact of "
+              "that abstention storm rather than as capability; and `faithfulness` was `0.0` with "
+              "no judge call ever made, because the answer record carried no evidence. Both are now "
+              "wired (series arm + `evidence_of()`), so these two numbers measure the contract."]
     return "\n".join(lines) + "\n"
 
 
@@ -550,9 +569,39 @@ def _c2_md(report: dict, dc: dict | None, rb: dict | None, bt: dict | None,
               "- Two earlier `p7_eval --report` runs each spent real money and produced no artefact "
               "(Defects 51/52: a grader crash and a host DNS outage). Both loses are counted in the "
               "pipeline spend shown above; the eval numbers here come from one completed run.",
+              "- Defect 53 (fixed before the run above): the eval previously exercised only a single "
+              "chunk `search`, so 240 of 250 items abstained. That made `refusal_gap_accuracy 1.0` an "
+              "**artefact of an abstention storm**, not capability, and made `faithfulness 0.0` a "
+              "vacuous zero (no evidence was ever recorded, so the judge was never called). Both "
+              "numbers above now measure the contract: every claim is scored against cited evidence.",
+              f"- `retrieval_recall_at_20` is a **doc-id surface**: it re-runs chunk `search` and "
+              "checks whether the gold document appears in the top 20. A read-only probe shows that "
+              "surface is capped at 45/95 doc-bearing gold items (0.4737) whatever the answer does, "
+              "and 25 of those gold items carry an observation whose `doc_id` is NULL, so no chunk "
+              "can ever rank for them. The frozen target was NOT lowered. The series-to-observation "
+              "arm added under Defect 53 covers doc-less numeric gold — it is a **complement**, with "
+              "zero reach on the multi-hop and SEC-section types by construction.",
+              "- `faithfulness` was graded on a sample: "
+              f"{_r(c['eval'].get('judged'))} judged, {_r(c['eval'].get('judged_ungraded'))} "
+              "ungraded because the judge host returned 429/503 or a malformed verdict. The ungraded "
+              "items are excluded from the mean rather than scored as failures, so the figure is the "
+              "mean over what could be judged, and it is reported with that count beside it.",
               "", "## 6. Recommendation", "",
               f"- P7 gate: {'PASS' if report['pass'] else 'FAIL'}. "
               f"{'Recommend publishing the snapshot and starting P8.' if report['pass'] else 'Do not publish yet.'}",
+              # Defect 53: a bare "FAIL" hides which of the five arms is short and by how much, and the
+              # owner's decision (fix vs. publish with a recorded shortfall) depends on exactly that.
+              # The frozen targets are quoted from `kb/gates.yaml`, never restated or relaxed here.
+              (f"- Failing arms: "
+               + "; ".join(f"{k} {_r(g['value'])} vs target {_r(g['target'])}"
+                           for k, g in c["eval"]["gates"].items() if not g.get("ok"))
+               + ". Passing arms: "
+               + ", ".join(f"{k} {_r(g['value'])}" for k, g in c["eval"]["gates"].items() if g.get("ok"))
+               + "."
+               if not report["pass"] else
+               "- All five frozen §12 eval arms met their targets."),
+              "- The frozen targets were not lowered and no gate was waived to reach this packet. "
+              "`kb/gates.yaml` is unchanged (tripwire-enforced).",
               "- C2 needs the owner's chat approval before P8 and the release; this file is the "
               "evaluation packet only (`kb/reports/C2_APPROVED.md` is written from the owner's "
               "message, never by the agent)."]
