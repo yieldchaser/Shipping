@@ -47,6 +47,10 @@ DEFAULT_MODEL = "DeepSeek-V4.1-Flash"  # AMD Token Lab bulk model (owner amendme
 ESCALATION_MODEL = "glm-5.3"
 MAX_TOOL_CALLS = 4
 MAX_ANSWER_CHARS = 1200
+# How much of the observations arm survives the composer budget (Defect 53). `window` still carries
+# the full-window statistic, so trimming rows costs provenance breadth, never the answer's number.
+OBS_SERIES_KEEP = 3
+OBS_ROWS_KEEP = 6
 NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 CITE = re.compile(r"\[cite:([a-z]+:[^\]]+)\]")
 DATE = re.compile(r"\b(?:as (?:known|of)(?: on)?|on)\s+(\d{4}-\d{2}-\d{2})", re.I)
@@ -239,6 +243,33 @@ def contract_filter(parsed: dict, have: list[float], resolve) -> tuple[dict, dic
             dropped)
 
 
+def evidence_of(sentences: list[dict], limit: int = 12) -> list[str]:
+    """The evidence surface the answer actually cited, as `kind:id` + quote strings.
+
+    Defect 53: the faithfulness judge reads `rec["evidence"]` / `sentences[].quote`, and
+    `answer_question` wrote neither, so `p7_eval.cite_evidence` always returned `""` and
+    `judge_faithful_cost` short-circuited to `(0.0, 0.0)` without ever calling the judge. The result
+    looked like a measured `faithfulness 0.0` while nothing had been judged. Every kept sentence here
+    already carries the resolved `cite` dicts (path, locator, quote) that `contract_filter` demanded,
+    so the evidenced quotes are exactly what the answer is standing on -- no extra tool call, no
+    fabrication. De-duplicated by handle, order preserved.
+    """
+    out, seen = [], set()
+    for s in sentences or []:
+        for c in s.get("cites") or []:
+            if not isinstance(c, dict):
+                continue
+            handle = f"{c.get('kind')}:{c.get('id')}"
+            if handle in seen:
+                continue
+            seen.add(handle)
+            quote = " ".join(str(c.get("quote") or "").split())
+            out.append(f"{handle} :: {quote}" if quote else handle)
+            if len(out) >= limit:
+                return out
+    return out
+
+
 # ------------------------------------------------------------------ engine
 def _book(model: str, usage: dict, cost: float | None, *, status: str = "ok",
           prompt_version: str = "p7-v1",
@@ -406,9 +437,19 @@ def _log_call(rec: dict) -> None:
 
 
 def default_calls(question: str, as_of: str | None) -> list[dict]:
-    """Deterministic baseline tool calls that never depend on the model."""
+    """Deterministic baseline tool calls that never depend on the model.
+
+    Defect 53: `search` alone answers only the prose arms. The corpus's exact numbers live in
+    `observation` rows (`series` x `period_to` x `value`), and 63,456 of 1,762,388 observations have
+    no `doc_id` at all, so no chunk can ever rank for them -- measured, chunk search reaches the gold
+    document for 45/95 doc-bearing gold items at k=20 and for 63/95 at k=400. `observations` is the
+    series-catalog arm (see `tools.observations`): it matches the question's own vocabulary against
+    the published catalog and returns the rows as `obs:<id>` handles plus the window aggregate. Both
+    arms run by default, so the composer sees prose evidence and the numeric series at once.
+    """
     filters = {"published_to": as_of} if as_of else None
-    return [{"tool": "search", "args": {"query": question, "k": 12, "filters": filters}}]
+    return [{"tool": "search", "args": {"query": question, "k": 12, "filters": filters}},
+            {"tool": "observations", "args": {"question": question, "as_of": as_of}}]
 
 
 def plan_calls(question: str, as_of: str | None, model: str, chat=None) -> list[dict]:
@@ -448,11 +489,15 @@ def plan_calls_cost(question: str, as_of: str | None, model: str,
         args = item.get("args") if isinstance(item.get("args"), dict) else {}
         if name not in T.TOOL_NAMES:
             continue
-        if as_of and name in ("search", "graph", "ppr", "gaps"):
+        if as_of and name in ("search", "graph", "ppr", "gaps", "observations"):
             if name == "search":
                 fl = dict(args.get("filters") or {})
                 fl.setdefault("published_to", as_of)
                 args["filters"] = fl
+            elif name == "observations":
+                # Defect 53: the as-of cutoff is a parameter of this arm, not a prose hint -- rows
+                # published after the cutoff must not be selectable at all.
+                args.setdefault("as_of", as_of)
             else:
                 w = list(args.get("window") or [None, None])[:2]
                 w = [w[0], as_of]
@@ -474,6 +519,31 @@ def _run_calls(calls: list[dict], con) -> list[dict]:
     return out
 
 
+def _shrink_result(result):
+    """Shrink one oversized tool result in place-free fashion (returns a new dict or None)."""
+    if not isinstance(result, dict):
+        return None
+    out = dict(result)
+    for key in ("results", "rows", "nodes", "edges", "gaps"):
+        if isinstance(out.get(key), list):
+            out[key] = out[key][:5]
+    # Defect 53: the observations arm holds `matched_series[].rows`; without this the arm was not
+    # shrunk, so it either blew the whole budget or was dropped outright -- leaving the composer with
+    # search hits only and re-creating the exact abstention storm the arm exists to fix. Each matched
+    # series keeps enough rows to cite; `window` carries the full-window statistic independently.
+    if isinstance(out.get("matched_series"), list):
+        series = []
+        for item in out["matched_series"][:OBS_SERIES_KEEP]:
+            if not isinstance(item, dict):
+                continue
+            item = dict(item)
+            if isinstance(item.get("rows"), list):
+                item["rows"] = item["rows"][:OBS_ROWS_KEEP]
+            series.append(item)
+        out["matched_series"] = series
+    return out
+
+
 def _trim_results(results: list[dict], budget: int = 14000) -> list[dict]:
     """Keep tool results inside the composer's context budget (drop tail of long lists)."""
     out = []
@@ -481,15 +551,20 @@ def _trim_results(results: list[dict], budget: int = 14000) -> list[dict]:
     for r in results:
         txt = json.dumps(r.get("result"), ensure_ascii=False, default=str)
         if spent + len(txt) > budget:
-            if isinstance(r.get("result"), dict):
-                r = dict(r)
-                for key in ("results", "rows", "nodes", "edges", "gaps"):
-                    if isinstance(r["result"].get(key), list):
-                        r["result"] = dict(r["result"])
-                        r["result"][key] = r["result"][key][:5]
+            shrunk = _shrink_result(r.get("result"))
+            if shrunk is not None:
+                r = dict(r, result=shrunk)
             txt = json.dumps(r.get("result"), ensure_ascii=False, default=str)
             if spent + len(txt) > budget:
-                continue
+                # Last resort: keep the window statistics, which are what the question asks for,
+                # rather than dropping the arm and with it every citable number it found.
+                if isinstance(r.get("result"), dict) and r["result"].get("matched_series"):
+                    r = dict(r, result={**r["result"],
+                                        "matched_series": [{k: v for k, v in it.items() if k != "rows"}
+                                                           for it in r["result"]["matched_series"]]})
+                    txt = json.dumps(r.get("result"), ensure_ascii=False, default=str)
+                if spent + len(txt) > budget:
+                    continue
         spent += len(txt)
         out.append(r)
     return out
@@ -597,6 +672,7 @@ def answer_question(question: str, model: str = DEFAULT_MODEL, escalate: bool = 
     record.update(status=final["status"], answer=final["answer"],
                   sentences=final.get("sentences", []),
                   cites=[h for s in final.get("sentences", []) for h in s["cites"]],
+                  evidence=evidence_of(final.get("sentences", [])),
                   raw_reply=text[:2000], usage=usage,
                   cost_usd=_r6(spent),
                   elapsed_s=round(time.time() - t0, 2))

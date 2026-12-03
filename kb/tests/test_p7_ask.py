@@ -33,7 +33,7 @@ def make_db(path: Path) -> Path:
                    text_printed VARCHAR, horizon VARCHAR, direction VARCHAR, published_at DATE,
                    doc_id VARCHAR, chunk_id VARCHAR, "quote" VARCHAR)""")
     con.execute("""CREATE TABLE series (series_id VARCHAR PRIMARY KEY, name VARCHAR, unit VARCHAR,
-                   currency VARCHAR, basis VARCHAR, frequency VARCHAR)""")
+                   currency VARCHAR, basis VARCHAR, frequency VARCHAR, definition JSON)""")
     con.execute("""CREATE TABLE observation (obs_id BIGINT PRIMARY KEY, series_id VARCHAR, period_from DATE,
                    period_to DATE, value DOUBLE, unit VARCHAR, raw_cell VARCHAR, doc_id VARCHAR,
                    published_at DATE)""")
@@ -60,8 +60,16 @@ def make_db(path: Path) -> Path:
                    DATE '2024-08-27','d1','c1','Sold for USD 17.6m.')""")
     con.execute("""INSERT INTO claim VALUES ('c:1','forecast',['vessel:imo:1'],'Rates to stay firm',
                    '2026-Q2','up',DATE '2026-03-06','d1','c1','Rates to stay firm')""")
-    con.execute("INSERT INTO series VALUES ('s:cape','capesize_spot::rate | Capesize','$/day','USD','spot','daily')")
+    con.execute("""INSERT INTO series VALUES ('s:cape','capesize_spot::rate | Capesize','$/day','USD','spot','daily',
+                   '{"measurement":"capesize_spot","entity_signature":"rate\\u001fCapesize"}')""")
+    con.execute("""INSERT INTO series VALUES ('s:vlcc','vlcc_spot::rate | Middle East-China',NULL,NULL,'spot','daily',
+                   '{"measurement":"vlcc_spot","entity_signature":"rate\\u001fMiddle East-China"}')""")
     con.execute("INSERT INTO observation VALUES (101,'s:cape',DATE '2026-03-01',DATE '2026-03-07',24500.0,'$/day','24,500','d1',DATE '2026-03-06')")
+    # Three weekly VLCC prints (no doc_id: 63,456 of 1,762,388 live observations have none, so no chunk
+    # can ever rank for them -- the exact Defect-53 shape). Mean 51000, first 60000 last 41000.
+    con.execute("INSERT INTO observation VALUES (201,'s:vlcc',DATE '2026-03-01',DATE '2026-03-07',60000.0,'$/day','60,000',NULL,DATE '2026-03-06')")
+    con.execute("INSERT INTO observation VALUES (202,'s:vlcc',DATE '2026-03-08',DATE '2026-03-14',52000.0,'$/day','52,000',NULL,DATE '2026-03-13')")
+    con.execute("INSERT INTO observation VALUES (203,'s:vlcc',DATE '2026-03-15',DATE '2026-03-21',41000.0,'$/day','41,000',NULL,DATE '2026-03-20')")
     con.execute("INSERT INTO transaction VALUES ('txn:1','sale','vessel:imo:1',DATE '2024-08-26',NULL,'{}','confirmed')")
     con.close()
     return path
@@ -83,12 +91,12 @@ def con(db):
 def test_sql_select_on_view(con):
     out = T.sql("SELECT series_id, n FROM v_series", con=con)
     assert out["columns"] == ["series_id", "n"]
-    assert out["rows"] == [["s:cape", 1]]
+    assert sorted(out["rows"]) == [["s:cape", 1], ["s:vlcc", 3]]
 
 
 def test_sql_allows_with_and_caps_rows(con):
     out = T.sql("WITH x AS (SELECT obs_id FROM v_observation) SELECT * FROM x", con=con)
-    assert len(out["rows"]) == 1
+    assert len(out["rows"]) == 4
 
 
 @pytest.mark.parametrize("bad", [
@@ -224,7 +232,7 @@ def test_dispatch_unknown_tool():
 def test_dispatch_routes(con):
     assert T.dispatch("cite", {"handle": "obs:101"}, con=con)["kind"] == "obs"
     assert T.dispatch("gaps", {"scope": "rates"}, con=con)["gaps"]
-    assert T.dispatch("sql", {"query": "SELECT 1 AS x FROM v_series"}, con=con)["rows"] == [[1]]
+    assert T.dispatch("sql", {"query": "SELECT 1 AS x FROM v_series"}, con=con)["rows"] == [[1], [1]]
 
 
 # ------------------------------------------------------- ask: contract
@@ -365,7 +373,8 @@ def test_answer_question_plan_calls_used_and_clamped(tmp_path, db, monkeypatch):
     rec = A.answer_question("Capesize?", con=T.connect(db), chat=chat, escalate=False)
     names = [c["tool"] for c in rec["tool_calls"]]
     assert names[0] == "search"
-    assert names[1:] == ["cite", "gaps"]      # third planner call dropped by MAX_TOOL_CALLS
+    assert names[1] == "observations"         # Defect 53: the series arm always runs
+    assert names[2:] == ["cite", "gaps"]      # remaining planner call dropped by MAX_TOOL_CALLS
 
 
 def test_answer_question_as_of_filters_search(tmp_path, db, monkeypatch):
@@ -407,6 +416,214 @@ def test_trim_results_shrinks_lists():
     results = [{"tool": "search", "result": {"results": [{"x": i} for i in range(50)]}}]
     trimmed = A._trim_results(results, budget=200)
     assert len(trimmed[0]["result"]["results"]) <= 5
+
+
+def test_trim_results_keeps_the_observations_arm():
+    """Defect 53: an unrecognised payload shape was dropped whole, so the composer never saw it."""
+    big = {"query": "q", "window": {"shape": "range", "from": "a", "to": "b"},
+           "matched_series": [{"series_id": f"s:{i}", "name": "n", "unit": "$/day", "n_obs": 52,
+                               "match": 3, "window": {"n_periods": 52, "mean": 123.5},
+                               "rows": [{"handle": f"obs:{i}{j}", "value": j,
+                                         "raw_cell": "x" * 60} for j in range(52)]}
+                              for i in range(3)]}
+    results = [{"tool": "search", "args": {}, "result": {"query": "q", "results": []}},
+               {"tool": "observations", "args": {}, "result": big}]
+    trimmed = A._trim_results(results, budget=14000)
+    kept = [r["tool"] for r in trimmed]
+    assert "observations" in kept, "the series arm must survive the composer budget"
+    arm = next(r["result"] for r in trimmed if r["tool"] == "observations")
+    assert all(len(it["rows"]) <= A.OBS_ROWS_KEEP for it in arm["matched_series"])
+    assert arm["matched_series"][0]["window"]["mean"] == 123.5
+
+
+def test_trim_results_keeps_window_stats_when_forced_to_the_last_resort():
+    """Even past both shrinks, the statistic the question asks for outranks the display rows."""
+    huge = {"query": "q", "window": {}, "matched_series": [
+        {"series_id": "s:0", "name": "n" * 200, "unit": None, "n_obs": 52, "match": 1,
+         "window": {"n_periods": 52, "mean": 123.5},
+         "rows": [{"handle": "obs:1", "raw_cell": "y" * 500}]}]}
+    rows_only = len(json.dumps(huge))
+    window_only = len(json.dumps({**huge, "matched_series": [
+        {k: v for k, v in huge["matched_series"][0].items() if k != "rows"}]}))
+    assert window_only < 700 < rows_only, (window_only, rows_only)
+    trimmed = A._trim_results([{"tool": "observations", "args": {}, "result": huge}], budget=700)
+    assert trimmed, "a budget squeeze must not silently delete the only citable arm"
+    assert trimmed[0]["result"]["matched_series"][0]["window"]["mean"] == 123.5
+    assert "rows" not in trimmed[0]["result"]["matched_series"][0]
+
+
+# ------------------------------------------ observations arm (Defect 53)
+def test_observations_matches_by_question_vocabulary(con):
+    """Gold-independent: the question's own words must reach the series, and every row is citable."""
+    out = T.observations("What was the VLCC spot rate for Middle East-China in March 2026?",
+                         con=con, min_obs=1)
+    assert out["matched_series"], out
+    top = out["matched_series"][0]
+    assert top["series_id"] == "s:vlcc"
+    assert [r["handle"] for r in top["rows"]] == ["obs:203", "obs:202", "obs:201"]   # newest period first
+
+
+def test_observations_rejects_a_match_on_generic_vocabulary_alone(con, monkeypatch):
+    """A1/refusal guard: 'value' and 'rate' are catalog-wide, so they must not summon rows.
+
+    Measured before the guard: 19 of the 40 `h_unanswerable` gold items were handed a plausible series,
+    which risks trading a recall failure for fabrication on the items that grade abstention. One
+    discriminative shared token is the minimum evidence a match can rest on.
+    """
+    monkeypatch.setattr(T, "CATALOG_MIN_OBS", 1)
+    # `capesize_spot`/`vlcc_spot` are unique here; `rate`/`value` are shared-but-generic in the live DB.
+    assert T.observations("What was the value of the rate?", con=con)["matched_series"] == []
+    assert T.observations("What was the VLCC spot rate?", con=con)["matched_series"]
+
+
+def test_observations_requires_more_than_one_shared_token(con, monkeypatch):
+    """One rare token is a tie-breaker, not a match: require `OBS_MIN_OVERLAP` shared tokens."""
+    monkeypatch.setattr(T, "CATALOG_MIN_OBS", 1)
+    monkeypatch.setattr(T, "OBS_MIN_OVERLAP", 2)
+    assert T.observations("Capesize?", con=con)["matched_series"] == []
+    assert T.observations("Capesize spot", con=con)["matched_series"]
+
+
+def test_doc_freq_is_cached_with_the_catalog(con, monkeypatch):
+    """`_discriminative` must return the table built for this catalog, not an empty fallback.
+
+    Generic tokens ("rate") span series; distinctive ones ("capesize_spot") index exactly one. That
+    asymmetry is the whole guard, so pin both sides of it.
+    """
+    monkeypatch.setattr(T, "CATALOG_MIN_OBS", 1)
+    cat = T._catalog(con, 1)
+    df = T._doc_freq(cat)
+    assert df["capesize"] == 1 and df["vlcc"] == 1             # discriminative
+    assert df["rate"] == 2 and df["spot"] == 2                 # generic, both series' signatures
+    assert T._discriminative(con, 1)["rate"] == 2              # same table, from the cache
+
+
+def test_observations_rows_have_no_doc_id(con):
+    """Defect 53 shape: a gold observation with `doc_id IS NULL` is unreachable by chunk search."""
+    out = T.observations("VLCC Middle East-China spot rate", con=con, min_obs=1)
+    rows = out["matched_series"][0]["rows"]
+    assert all(r["doc_id"] is None for r in rows)
+    assert T.cite("obs:202", con=con)["quote"] == "52,000 $/day"
+
+
+def test_observations_computes_window_aggregates(con):
+    """b/f/d gold answers are computed statistics, not verbatim rows: expose mean/first/last/pct."""
+    out = T.observations("What was the average VLCC spot rate over the 3 periods "
+                         "from 2026-03-01 to 2026-03-21?", con=con, min_obs=1)
+    win = out["matched_series"][0]["window"]
+    assert win["n_periods"] == 3
+    assert win["mean"] == pytest.approx(51000.0)
+    assert win["first"] == 60000.0 and win["last"] == 41000.0
+    assert win["pct_change"] == pytest.approx(-31.6667, abs=1e-3)
+
+
+def test_window_stats_are_not_computed_from_the_display_sample(con):
+    """The mean must be the window's, not the first `rows_k` rows': a capped sample is not an average."""
+    full = T.observations("What was the average VLCC spot rate over the 3 periods "
+                          "from 2026-03-01 to 2026-03-21?", con=con, min_obs=1)
+    capped = T.observations("What was the average VLCC spot rate over the 3 periods "
+                            "from 2026-03-01 to 2026-03-21?", con=con, min_obs=1, rows_k=1)
+    assert len(capped["matched_series"][0]["rows"]) == 1
+    assert capped["matched_series"][0]["window"] == full["matched_series"][0]["window"]
+    assert capped["matched_series"][0]["window"]["n_periods"] == 3
+    assert capped["matched_series"][0]["window"]["mean"] == pytest.approx(51000.0)
+
+
+def test_observations_window_excludes_periods_outside_the_range(con):
+    out = T.observations("VLCC spot rate from 2026-03-08 to 2026-03-14", con=con, min_obs=1)
+    assert [r["handle"] for r in out["matched_series"][0]["rows"]] == ["obs:202"]
+    assert out["matched_series"][0]["window"] is None      # one period is not an aggregate
+
+
+def test_observations_as_of_cutoff_excludes_newer_rows(con):
+    """A1: 'as known on D' must not be able to select material published after D."""
+    out = T.observations("As known on 2026-03-10, what was the VLCC spot rate?", con=con,
+                         as_of="2026-03-10", min_obs=1)
+    handles = [r["handle"] for r in out["matched_series"][0]["rows"]]
+    assert handles == ["obs:201"]           # 202/203 were published after the cutoff
+    assert all(r["published_at"] is not None and r["published_at"] <= "2026-03-10"
+               for r in out["matched_series"][0]["rows"])
+
+
+def test_observations_unit_comes_from_the_observation_not_the_series(con):
+    """Live `series.unit` is often NULL while `observation.unit` is populated."""
+    out = T.observations("VLCC Middle East-China spot rate", con=con, min_obs=1)
+    assert out["matched_series"][0]["unit"] is None
+    assert out["matched_series"][0]["window"]["unit"] == "$/day"
+
+
+def test_observations_no_vocabulary_overlap_returns_no_series(con):
+    out = T.observations("Demolition prices for Bangladeshi yards", con=con, min_obs=1)
+    assert out["matched_series"] == []
+
+
+def test_observations_registered_in_dispatch(con, monkeypatch):
+    assert "observations" in T.TOOL_NAMES
+    assert any(t["name"] == "observations" for t in T.TOOLS)
+    monkeypatch.setattr(T, "CATALOG_MIN_OBS", 1)
+    out = T.dispatch("observations", {"question": "VLCC Middle East-China spot rate"}, con=con)
+    assert out["matched_series"]
+
+
+def test_catalog_threshold_is_read_at_call_time(con, monkeypatch):
+    """A module-level default bound at import time cannot be tightened or relaxed by the caller."""
+    monkeypatch.setattr(T, "CATALOG_MIN_OBS", 1)
+    assert T.observations("VLCC Middle East-China spot rate", con=con)["matched_series"]
+    monkeypatch.setattr(T, "CATALOG_MIN_OBS", 12)
+    assert T.observations("VLCC Middle East-China spot rate", con=con)["matched_series"] == []
+
+
+def test_observations_rejects_empty_question(con):
+    with pytest.raises(T.ToolError):
+        T.observations("   ", con=con)
+
+
+def test_default_calls_runs_both_arms(con):
+    """Defect 53: `search` alone cannot reach a doc-less observation, so the series arm is baseline."""
+    names = [c["tool"] for c in A.default_calls("VLCC rate?", None)]
+    assert names == ["search", "observations"]
+    assert A.default_calls("VLCC rate?", None)[0]["args"]["k"] == 12
+
+
+def test_plan_calls_injects_as_of_into_observations():
+    """The planner's own `observations` call must carry the cutoff, not just `search`."""
+    seen = {}
+
+    def fake_chat(model, messages, max_tokens=400, **kw):
+        return (json.dumps([{"tool": "observations", "args": {"question": "VLCC rate?"}}]), {}, 0.0)
+
+    calls, _cost = A.plan_calls_cost("As known on 2022-06-13, what was the VLCC rate?", "2022-06-13",
+                                     "m", chat=fake_chat)
+    seen["calls"] = calls
+    assert calls[0]["args"]["as_of"] == "2022-06-13"
+
+
+def test_answer_question_writes_evidence_for_the_judge(tmp_path, db, monkeypatch):
+    """Defect 53: `p7_eval.cite_evidence` reads `rec['evidence']`; empty meant an unmeasured 0.0."""
+    monkeypatch.setattr(A, "CALL_LOG", tmp_path / "calls.jsonl")
+    chat, _ = _fake_chat([
+        "[]",
+        "ANSWER: The VLCC Middle East-China rate averaged USD 51,000/day [cite:obs:201][cite:obs:202][cite:obs:203].",
+    ])
+    rec = A.answer_question("What was the average VLCC spot rate in March 2026?", con=T.connect(db), chat=chat)
+    assert rec["status"] == "ok", rec
+    assert rec["evidence"], rec
+    assert rec["evidence"][0].startswith("obs:201 :: ")
+    assert "60,000" in rec["evidence"][0]
+    assert len(rec["evidence"]) == 3
+
+
+def test_evidence_of_dedupes_handles_and_survives_missing_quotes():
+    out = A.evidence_of([{"cites": [{"kind": "obs", "id": 1, "quote": "a b"},
+                                    {"kind": "obs", "id": 1, "quote": "a b"},
+                                    {"kind": "obs", "id": 2, "quote": None},
+                                    "obs:3"]}])
+    assert out == ["obs:1 :: a b", "obs:2"]
+
+
+def test_evidence_of_is_empty_when_nothing_was_cited():
+    assert A.evidence_of([]) == []
+    assert A.evidence_of([{"cites": []}]) == []
 
 
 def test_cli_main_json(tmp_path, db, monkeypatch, capsys):

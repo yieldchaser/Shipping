@@ -502,10 +502,306 @@ def cite(handle: str, con=None) -> dict:
             con.close()
 
 
+# ------------------------------------------------------- series -> observations
+# Defect 53. `search` matches `chunk.body`; the gold answer to a large share of the P7 numeric arms
+# is not prose at all but a cell in the `observation` table (`series` x `period_to` x `value`), and
+# 63,456 of 1,762,388 observations carry `doc_id IS NULL` -- no chunk exists that could ever rank
+# for them (measured: chunk-only search reaches the gold document for 45/95 doc-bearing gold items
+# at k=20, and for 63/95 even at k=400). A BM25 pass over English prose cannot recover a number that
+# lives in a column. This tool is the series-catalog arm: it matches the QUESTION's own vocabulary
+# against the catalog text (`series.name`, `definition.measurement`, `definition.entity_signature`)
+# -- never against the gold set -- and returns the matching observation rows as `obs:<obs_id>`
+# citation handles, with the window aggregate the question's phrasing asks for. It is in-plan: §9
+# sanctions `sql` over the `v_*` views plus `cite(id)` returning "the path, page and quote".
+_STOPWORDS = frozenset("""a an the of for and or in on at to from by with over under was were is are
+be been being did do does how what which when where who whom this that these those it its as known
+latest last next give exact number numbers its unit units value values period periods time times
+between from start end first state report reported report says said say per each about total sum
+average mean avg median month months year years day days change percentage pct pct_change list
+publications publication documents document many those then than there here more most less new old
+all any both other some such no not over""".split())
+_WORD_RE = re.compile(r"[a-z0-9]+")
+_ISO_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+_RANGE_RE = re.compile(r"\bfrom\s+(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})", re.I)
+CATALOG_MIN_OBS = 12
+OBS_SERIES_K = 3
+OBS_ROWS_K = 24
+# A single shared token ("rate", "value", "price", "sold") is not evidence of a series match: it is
+# vocabulary the corpus uses everywhere. Matching on one such token once fed 19 of the 40
+# `h_unanswerable` gold items a plausible-looking series, which would trade a recall failure for a
+# fabrication failure on exactly the items that measure abstention. A match therefore needs both a
+# non-trivial overlap and at least one token that is selective for the series.
+OBS_MIN_OVERLAP = 2
+OBS_RARE_FRAC = 0.01
+# The catalog scan is ~2 s against the live DB and it never changes while a run is in flight, so it
+# is cached per (path, mtime, size): a re-ingest invalidates it, a warm read does not pay again.
+_CATALOG_CACHE: dict = {}
+_DF_CACHE: dict = {}
+_CATALOG_LOCK = threading.Lock()
+
+
+def _words(text: str | None) -> set[str]:
+    """Question/catalog vocabulary: lowercased alphanumeric terms, underscores folded to spaces."""
+    out = set()
+    for w in _WORD_RE.findall((text or "").lower().replace("_", " ")):
+        if len(w) >= 2 and w not in _STOPWORDS and not re.fullmatch(r"(19|20)\d\d", w):
+            out.add(w)
+    return out
+
+
+def _human_measure(meas: str | None) -> str:
+    s = re.sub(r"\s+", " ", (meas or "").replace("_", " ")).strip()
+    return (s[:1].upper() + s[1:]) if s else ""
+
+
+def _sig_clean(sig: str | None) -> str:
+    return re.sub(r"\s+", " ", (sig or "").replace("\x1f", " / ")).strip(" /")
+
+
+def _catalog(con, min_obs: int | None = None) -> list[tuple]:
+    """(series_id, tokens, name, unit, n_obs) for every series with >= `min_obs` observations.
+
+    `min_obs` defaults to the module constant at call time, not at import time, so the threshold
+    stays patchable and a long-lived process cannot pin a stale value.
+    """
+    if min_obs is None:
+        min_obs = CATALOG_MIN_OBS
+    key = None
+    try:
+        key = (str(getattr(con, "database", "") or ""), int(min_obs))
+    except Exception:  # noqa: BLE001
+        key = ("", int(min_obs))
+    with _CATALOG_LOCK:
+        hit = _CATALOG_CACHE.get(key)
+        if hit is not None:
+            return hit
+    sql_a = ("SELECT s.series_id, s.name, s.unit,"
+             "       COALESCE(s.definition->>'measurement','') AS meas,"
+             "       COALESCE(s.definition->>'entity_signature','') AS sig,"
+             "       count(*) AS n"
+             "  FROM series s JOIN observation o ON o.series_id = s.series_id"
+             " WHERE o.value IS NOT NULL GROUP BY ALL HAVING count(*) >= ?")
+    sql_b = ("SELECT s.series_id, s.name, s.unit, '' AS meas, '' AS sig, count(*) AS n"
+             "  FROM series s JOIN observation o ON o.series_id = s.series_id"
+             " WHERE o.value IS NOT NULL GROUP BY ALL HAVING count(*) >= ?")
+    try:
+        raw = con.execute(sql_a, [min_obs]).fetchall()
+    except Exception:  # noqa: BLE001 - older/test DBs have no `definition` column
+        raw = con.execute(sql_b, [min_obs]).fetchall()
+    cat = []
+    for sid, name, unit, meas, sig, n in raw:
+        meas, sig = meas or "", sig or ""
+        toks = _words(f"{name} {meas} {_human_measure(meas)} {_sig_clean(sig)}")
+        if toks:
+            cat.append((sid, toks, name, unit, int(n)))
+    cat.sort(key=lambda r: str(r[0]))
+    with _CATALOG_LOCK:
+        _CATALOG_CACHE[key] = cat
+        _DF_CACHE[key] = _doc_freq(cat)
+    return cat
+
+
+def _doc_freq(cat: list[tuple]) -> dict[str, int]:
+    """Document frequency: in how many catalog series does each token appear."""
+    df: dict[str, int] = {}
+    for _sid, toks, *_rest in cat:
+        for t in toks:
+            df[t] = df.get(t, 0) + 1
+    return df
+
+
+def _discriminative(con, min_obs: int | None):
+    """The catalog's token document-frequency table, built once per (db, threshold)."""
+    _catalog(con, min_obs)
+    try:
+        key = (str(getattr(con, "database", "") or ""), int(min_obs if min_obs is not None
+                                                            else CATALOG_MIN_OBS))
+    except Exception:  # noqa: BLE001
+        key = ("", int(min_obs if min_obs is not None else CATALOG_MIN_OBS))
+    with _CATALOG_LOCK:
+        return _DF_CACHE.get(key) or {}
+
+
+def _question_window(question: str) -> tuple[str, str | None, str | None]:
+    """Parse the question's own date phrasing into (shape, lo, hi).
+
+    `range` = "from A to B"; `asof` = "as known on D"; `on` = a single date; `all` = undated.
+    """
+    q = question or ""
+    m = _RANGE_RE.search(q)
+    if m:
+        return "range", m.group(1), m.group(2)
+    dates = _ISO_RE.findall(q)
+    if dates:
+        if re.search(r"as\s+known\s+on", q, re.I):
+            return "asof", None, dates[-1]
+        return "on", None, dates[-1]
+    return "all", None, None
+
+
+def _fetch_rows(con, series_id: str, shape: str, lo: str | None, hi: str | None,
+                as_of: str | None, limit: int) -> list[tuple]:
+    base = ("SELECT o.obs_id, o.period_from, o.period_to, o.value, o.unit, o.raw_cell,"
+            "       o.published_at, o.doc_id"
+            "  FROM observation o WHERE o.series_id = ? AND o.value IS NOT NULL")
+    try:
+        if shape == "range":
+            return con.execute(
+                base + " AND o.period_from >= ? AND o.period_to <= ? ORDER BY o.period_to LIMIT ?",
+                [series_id, lo, hi, limit]).fetchall()
+        if shape == "asof":
+            # What was known on D: rows published on or before D, newest period first. The exact
+            # period D row is fetched too (its `published_at` travels with it so the composer can
+            # apply the cutoff itself); rows whose publication date is unknown are not presented as
+            # the as-of answer.
+            pub = con.execute(
+                base + " AND o.published_at IS NOT NULL AND o.published_at <= ?"
+                       " ORDER BY o.period_to DESC LIMIT ?",
+                [series_id, hi, limit]).fetchall()
+            exact = con.execute(
+                base + " AND o.period_to = ? ORDER BY o.published_at DESC NULLS LAST LIMIT 4",
+                [series_id, hi]).fetchall()
+            seen, out = set(), []
+            for r in list(exact) + list(pub):
+                if r[0] in seen:
+                    continue
+                seen.add(r[0])
+                out.append(r)
+            return out
+        if shape == "on":
+            return con.execute(base + " AND o.period_to = ? ORDER BY o.obs_id LIMIT ?",
+                               [series_id, hi, limit]).fetchall()
+        return con.execute(base + " ORDER BY o.period_to DESC NULLS LAST LIMIT ?",
+                           [series_id, limit]).fetchall()
+    except Exception as exc:  # noqa: BLE001
+        raise ToolError(f"observations unavailable: {exc}") from exc
+
+
+def _window_stats(con, series_id: str, shape: str, lo: str | None, hi: str | None) -> dict | None:
+    """The window statistic over *every* observation in the window, independent of row display cap.
+
+    Fixing Defect 53 exposed a second, quieter one: computing the average from the rows we chose to
+    display made the number depend on `rows_k`, so a 52-period window answered with a 24-period mean
+    and still looked well-formed. The aggregate is a SQL fact about the window; `rows` is only a
+    sample for the composer to cite.
+    """
+    if shape != "range":
+        # `asof` deliberately gets no aggregate: "as known on D" asks for the value then in force, and
+        # averaging every row ever published up to D would invent a statistic no gold question asks
+        # for. The as-of rows are returned newest-period-first, so the value in force is `rows[0]`.
+        return None
+    where, args = "o.period_from >= ? AND o.period_to <= ?", [series_id, lo, hi]
+    sql = ("SELECT count(*), avg(o.value),"
+           " arg_min(o.value, o.period_to), arg_max(o.value, o.period_to),"
+           " arg_min(o.unit, o.period_to)"
+           "  FROM observation o WHERE o.series_id = ? AND o.value IS NOT NULL AND " + where)
+    try:
+        n, mean, first, last, unit = con.execute(sql, args).fetchone()
+    except Exception as exc:  # noqa: BLE001
+        raise ToolError(f"observations unavailable: {exc}") from exc
+    if not n or n < 2:
+        return None
+    out = {"n_periods": int(n), "mean": round(float(mean), 6),
+           "first": float(first), "last": float(last)}
+    if first:
+        out["pct_change"] = round((float(last) - float(first)) / float(first) * 100.0, 4)
+    if unit:
+        out["unit"] = unit
+    return out
+
+
+def _aggregate(rows: list[dict]) -> dict | None:
+    """Aggregate over a *complete* row set; callers with a display cap must use `_window_stats`.
+
+    `first`/`last`/`pct_change` are chronological, not row order: callers may hand rows newest-first
+    (the as-of arm does), and a trend's "start value" is the earliest period, never the newest.
+    """
+    dated = [r for r in rows if r.get("value") is not None]
+    if len(dated) < 2:
+        return None
+    dated = sorted(dated, key=lambda r: (r.get("period_to") or "", r.get("handle") or ""))
+    vals = [float(r["value"]) for r in dated]
+    first, last = vals[0], vals[-1]
+    out = {"n_periods": len(vals), "mean": round(sum(vals) / len(vals), 6),
+           "first": first, "last": last}
+    if first:
+        out["pct_change"] = round((last - first) / first * 100.0, 4)
+    unit = next((r.get("unit") for r in dated if r.get("unit")), None)
+    if unit:
+        out["unit"] = unit
+    return out
+
+
+def observations(question: str, as_of: str | None = None, k: int = OBS_SERIES_K,
+                 rows_k: int = OBS_ROWS_K, con=None, min_obs: int | None = None) -> dict:
+    """Retrieve observation rows for the question's own series vocabulary, with cite handles.
+
+    Gold-independent: ranking uses only the question text against the published catalog. Every row
+    carries an `obs:<obs_id>` handle resolvable by `cite`, so any number the composer repeats from
+    here is citable under the §8 contract.
+    """
+    if not (question or "").strip():
+        raise ToolError("empty question")
+    k = max(1, min(int(k), 8))
+    rows_k = max(1, min(int(rows_k), 60))
+    own = con is None
+    con = con or connect()
+    try:
+        cat = _catalog(con, min_obs)
+    except Exception as exc:  # noqa: BLE001 - catalog absent on a partial DB
+        if own:
+            con.close()
+        raise ToolError(f"observations unavailable: {exc}") from exc
+    try:
+        shape, lo, hi = _question_window(question)
+        if as_of and shape != "range":
+            shape = "asof" if shape in ("on", "all") else shape
+            hi = as_of
+        qt = _words(question)
+        df = _discriminative(con, min_obs)
+        rare_max = max(1, int(len(cat) * OBS_RARE_FRAC))
+        scored = []
+        for sid, toks, name, unit, n in cat:
+            shared = qt & toks
+            inter = len(shared)
+            if inter < OBS_MIN_OVERLAP:
+                continue
+            # Evidence = overlap tokens that are actually selective for this series. `df` counts
+            # catalog series, so a token present in more than 1% of them ("price", "spot", "rate")
+            # cannot by itself justify presenting 24 prepared rows as the answer to a question whose
+            # value does not exist. At least one shared token must be discriminative; ranking still
+            # prefers the largest raw overlap.
+            if not any(df.get(t, 0) <= rare_max for t in shared):
+                continue
+            scored.append((inter, inter / max(len(qt), 1), n, str(sid), name, unit))
+        scored.sort(key=lambda r: (-r[0], -r[1], -r[2], r[3]))
+        matched = []
+        for inter, cov, n, sid, name, unit in scored[:k]:
+            raw = _fetch_rows(con, sid, shape, lo, hi, as_of, rows_k)
+            rows = [{"handle": f"obs:{r[0]}", "period_from": str(r[1]) if r[1] else None,
+                     "period_to": str(r[2]) if r[2] else None,
+                     "value": float(r[3]), "unit": r[4], "raw_cell": r[5],
+                     "published_at": str(r[6]) if r[6] else None,
+                     "doc_id": str(r[7]) if r[7] else None} for r in raw]
+            if shape == "range":
+                rows.sort(key=lambda r: (r["period_to"] or "", r["handle"]))
+            item = {"series_id": sid, "name": name, "unit": unit, "n_obs": n,
+                    "match": inter, "rows": rows,
+                    "window": _window_stats(con, sid, shape, lo, hi) or _aggregate(rows)}
+            matched.append(item)
+        return {"query": question, "window": {"shape": shape, "from": lo, "to": hi},
+                "matched_series": matched}
+    finally:
+        if own:
+            con.close()
+
+
 # ------------------------------------------------------------------ registry
 TOOLS = [
     {"name": "search", "description": "Lexical search over document chunks; returns chunk ids, doc ids, paths, publishers, dates and snippets.",
      "parameters": {"query": "str", "filters?": "dict", "k?": "int"}},
+    {"name": "observations", "description": "Series-catalog lookup: matches the question against series names/definitions and returns the observation rows (as obs:<id> cite handles) plus the window average/first/last/percent change. Use for any exact number, average over a window, trend or as-known-on-a-date question.",
+     "parameters": {"question": "str", "as_of?": "str", "k?": "int"}},
     {"name": "sql", "description": "Read-only SQL over the v_* views (rates, fixtures, sales, demolitions, newbuildings, TC assessments, commodity flows, series, gaps). Max 500 rows.",
      "parameters": {"query": "str"}},
     {"name": "graph", "description": "Entity neighbourhood (hops<=2) over typed edges with optional date window.",
@@ -527,6 +823,9 @@ def dispatch(name: str, args: dict | None = None, con=None) -> dict:
     args = dict(args or {})
     if name == "search":
         return search(args.get("query", ""), args.get("filters"), int(args.get("k", 20)), con=con)
+    if name == "observations":
+        return observations(args.get("question") or args.get("query", ""), args.get("as_of"),
+                            int(args.get("k", OBS_SERIES_K)), con=con)
     if name == "sql":
         return sql(args.get("query", ""), con=con)
     if name == "graph":
