@@ -4,22 +4,36 @@ source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 49
 date_range: "2026-12-02 to 2026-12-02"
-comments_count: 5
+comments_count: 8
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-02 14:32:51"
+generated_at: "2026-12-03 05:31:23"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 49, 2026
-*Coverage Period: 2026-12-02 to 2026-12-02 | Total Notes: 5*
+*Coverage Period: 2026-12-02 to 2026-12-02 | Total Notes: 8*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 49 (2026).
 
 ## 1. Dry Bulk Sector
+### Capesize Weekly Comment
+**Date:** 2026-12-02 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+
+A slow start to the week gave way to a sudden rebound on C3 today, with a flurry of fixtures. End-December dates last traded in the USD 35s, and Mercuria took a mid-December stem at USD 34.75. C17 South Africa/China was also active, with a handful of fixtures, including Anglo fixing its 190/10 mid-December stem at sub USD 26. In the Pacific, C5 West Australia/Qingdao opened firmer than yesterday. Rio opened its 16–18 December stem with offers at USD 15.50 and USD 15.40–15.60. The bid/offer spread narrowed from USD 14.40 vs USD 15.40 to USD 14.60 vs USD 15.30, and Rio then fixed Cape Oasis direct at USD 15.00 (one report puts K Line to RTS at USD 15.25). Elsewhere, FMG was heard done in the low USD 15s and Zhejiang (int RTS) at USD 15.25 (rmr). Mercuria is bidding USD 15.20, BHP has been seen at USD 15.50, and Roy Hill is in the market for 16–18 with no levels yet. Yesterday Rio fixed a few at USD 14.50, BHP Newcastlemax was in the mid/high USD 14s and Mercuria paid USD 15.00. Today's levels are about 50 cents higher. Several West Australia charterers still have later-December cargoes to cover, so owners hold the leverage. As the market regained traction, the North Atlantic also saw a handful of transatlantic cargoes. Vitol fixed its Puerto Drummond/Rotterdam 24 December cargo in the high USD 22s.
+
+---
+
 ### Panamax Weekly Comment
 **Date:** 2026-12-02 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
 
 The Panamax market extended its gains this week, with the BPI continuing to move higher as prompt tonnage tightened in both basins and owners held firm against a steady flow of fresh cargo. In the Atlantic, the North remains the strongest area, where scarce nearby tonnage and weather-related delays have kept transatlantic and fronthaul business well bid on US mineral, coal and grain demand, while the South Atlantic has softened at the margin as late-December positions build and January demand remains untested. The Pacific has stayed firm, led by Australian minerals and coal alongside steady Indonesian and North Pacific business, with the South largely cleared of prompt ships and owners favoring longer voyages to carry them through the holidays. Our research shows fundamentals firmer than headline volumes suggest, as longer voyage durations offset cargo growth that still trails fleet growth, but our indicators point sideways in the near term and the FFA curve sits in marked backwardation into the new year. We therefore expect the market to stay supported into mid-December before the usual seasonal softening into January and February.
+
+---
+
+### Supramax Weekly Comment
+**Date:** 2026-12-02 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+
+The Handy market remains broadly balanced, although tonnage availability is gradually increasing, particularly in the Mediterranean and Pacific. Some very high transatlantic fixtures on some OHBS vessels from Baltic to Eastern Mediterranean from last week have held owners back from fixing, and continuously trying to hold out for better rates. The Supra/Ultra market remains competitive, with vessel supply generally outweighing visible cargo demand. However, several Panamax stems are currently being split into Supramax/Ultramax stems to accommodate December laycans giving demand another push.
 
 ---
 
@@ -58,4 +72,9 @@ The LNG shipping market remains subdued as we enter the final month of the year,
 ---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
-*No dedicated S&P commentary published this week.*
+### Chartering Weekly Comment
+**Date:** 2026-12-02 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+VLGC market activity remained subdued this week, largely due to the Thanksgiving holiday last week, resulting in limited trading interest and a relatively quiet spot market. The December position list currently stands at around 7–8 vessels, while the first decade of January is showing a tighter list of just 4–5 vessels. A total of 20 spot fixtures were concluded for December, marking the lowest monthly fixing count year to date. Meanwhile, Panama Canal auction prices have started to move upwards, reflecting early signs of tightening availability. We expect further upward pressure on freight as the market begins to absorb the remaining December positions alongside the January open tonnage. With a relatively limited forward position list, the coming weeks will be key in determining whether increased fixing activity translates into firmer freight sentiment and further upward momentum in Panama Canal costs.
+
+---
