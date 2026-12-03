@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "tickers": {
     "BDRY": {
       "last_30d_net": -931000.0,
       "zscore": 0.07,
       "regime": "BALANCED",
       "pressure": -8.0,
-      "latest_nav": 13.33,
+      "latest_nav": 13.57,
       "flow_5d": -660000.0,
       "flow_20d": 308000.0,
-      "latest_date": "2026-12-01"
+      "latest_date": "2026-12-02"
     },
     "BWET": {
-      "last_30d_net": -80458000.0,
-      "zscore": 0.74,
+      "last_30d_net": -68414000.0,
+      "zscore": 0.25,
       "regime": "BALANCED",
-      "pressure": 32.0,
-      "latest_nav": 851.33,
+      "pressure": 16.0,
+      "latest_nav": 841.46,
       "flow_5d": 20711000.0,
-      "flow_20d": -18312000.0,
-      "latest_date": "2026-12-01"
+      "flow_20d": -9822000.0,
+      "latest_date": "2026-12-02"
     }
   },
   "cross_etf": {
     "bdry_flow_30d": -931000.0,
-    "bwet_flow_30d": -80458000.0,
-    "combined_flow_30d": -81389000.0,
+    "bwet_flow_30d": -68414000.0,
+    "combined_flow_30d": -69345000.0,
     "sentiment": "BEARISH"
   },
   "ng_history": [
@@ -20079,7 +20079,11 @@
     },
     {
       "date": "2026-12-02",
-      "close": 3.507
+      "close": 3.552
+    },
+    {
+      "date": "2026-12-03",
+      "close": 3.499
     }
   ]
 }
