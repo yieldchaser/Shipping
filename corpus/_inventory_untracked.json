@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2993,
-      "untracked_bytes": 2297510062
+      "untracked_files": 2995,
+      "untracked_bytes": 2297976137
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,11 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/fearnleys/2026/fearnleys_03_12_2026_fearnleys_week_49_2026.md",
+      "bytes": 11045,
+      "sha256": "b318b1af3f0a8c7642b61495efa507a1460b9ed177043d6a9a6279648c92f5c9"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -6781,6 +6786,11 @@
       "path": "corpus/01-brokers/fearnleys/2026/fearnleys_01_10_2026_fearnleys_week_40_2026.pdf",
       "bytes": 463756,
       "sha256": "62cf00a3cc089f203f0f78bba113eae955cc570863e8e86f31ab61a0f3909015"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/2026/fearnleys_03_12_2026_fearnleys_week_49_2026.pdf",
+      "bytes": 455030,
+      "sha256": "af94bf3d6b7a5cffd2f5af06ea034dbb0ea67bc850e2147fb2aff39df92e4a90"
     },
     {
       "path": "corpus/01-brokers/fearnleys/2026/fearnleys_2026_W01_Fearnleys-Weekly-Report-_-Fearnpulse.pdf",
