@@ -1,0 +1,8 @@
+{
+ "shards": 2,
+ "rows": 3,
+ "book_rows": 0,
+ "dims": 2048,
+ "model": "nvidia/nemotron-3-embed-1b",
+ "phase": "P4a"
+}

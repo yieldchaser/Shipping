@@ -61,10 +61,26 @@ def api_key() -> str:
     return cred["refs"]["NVIDIA_API_KEY"]
 
 
-def load_rows(con: duckdb.DuckDBPyConnection, max_rows: int | None) -> pa.Table:
-    """One row per distinct text, ordered by norm_sha so the order is reproducible."""
-    sql = ("SELECT norm_sha, min(chunk_id) AS chunk_id, count(*) AS n_chunks "
-           "FROM chunk GROUP BY norm_sha ORDER BY norm_sha")
+def load_rows(con: duckdb.DuckDBPyConnection, max_rows: int | None,
+              shard: int | None = None, of: int = 1,
+              exclude_books: bool = False) -> pa.Table:
+    """One row per distinct text, ordered by norm_sha so the order is reproducible.
+
+    Sharding is applied to the representative `chunk_id` of each distinct text (not to raw
+    chunks), so every distinct text is embedded by exactly one shard and the dedup is preserved.
+    `exclude_books` drops book chunks at the source: PLAN 5.4 embeds books on the owner's laptop
+    and the CI artefact must contain no book content.
+    """
+    inner = ("SELECT norm_sha, min(chunk_id) AS chunk_id, count(*) AS n_chunks "
+             "FROM chunk")
+    if exclude_books:
+        inner += (" WHERE doc_id IS NULL OR doc_id NOT IN "
+                  "(SELECT doc_id FROM document WHERE doc_type = 'book')")
+    inner += " GROUP BY norm_sha"
+    sql = f"SELECT * FROM ({inner})"
+    if shard is not None:
+        sql += f" WHERE hash(chunk_id) % {int(of)} = {int(shard)}"
+    sql += " ORDER BY norm_sha"
     if max_rows:
         sql = f"SELECT * FROM ({sql}) LIMIT {int(max_rows)}"
     tbl = con.execute(sql).arrow()
@@ -137,48 +153,52 @@ def embed_batch(batch: list[str], key: str, stats: dict) -> np.ndarray:
     raise RuntimeError("embedding request failed after retries")
 
 
-def load_checkpoint() -> int:
-    f = VEC / "checkpoint.json"
+def load_checkpoint(vec_dir: Path | None = None) -> int:
+    f = (vec_dir or VEC) / "checkpoint.json"
     if f.exists():
         return int(json.loads(f.read_text(encoding="utf-8")).get("next_batch", 0))
     return 0
 
 
-def save_checkpoint(next_batch: int, stats: dict) -> None:
-    VEC.mkdir(parents=True, exist_ok=True)
-    (VEC / "checkpoint.json").write_text(json.dumps(
+def save_checkpoint(next_batch: int, stats: dict, vec_dir: Path | None = None) -> None:
+    d = vec_dir or VEC
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "checkpoint.json").write_text(json.dumps(
         {"next_batch": next_batch, "model": MODEL, "dims": DIMS,
          "requests": stats.get("requests", 0), "tokens": stats.get("tokens", 0),
          "updated": time.strftime("%Y-%m-%dT%H:%M:%S")}), encoding="utf-8")
 
 
-def run(max_rows: int | None) -> int:
-    VEC.mkdir(parents=True, exist_ok=True)
+def run(max_rows: int | None, shard: int | None = None, of: int = 1,
+        vec_dir: Path | None = None, exclude_books: bool = False) -> int:
+    D = vec_dir or VEC
+    D.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(DB), read_only=True)
     try:
         con.execute("SET memory_limit='700MB'")
         con.execute("SET threads=2")
-        rows = load_rows(con, max_rows)
-        pq.write_table(rows, VEC / "vec_rows.parquet")
+        rows = load_rows(con, max_rows, shard=shard, of=of, exclude_books=exclude_books)
+        pq.write_table(rows, D / "vec_rows.parquet")
         n = rows.num_rows
         batches = make_batches(rows, con)
     finally:
         con.close()
     log(f"{len(batches):,} batches for {n:,} rows (max {MAX_ITEMS} items / {MAX_TOKENS:,} est tokens each)")
 
-    vec_path = VEC / "vec_fp16.npy"
+    vec_path = D / "vec_fp16.npy"
     if vec_path.exists():
         mm = np.lib.format.open_memmap(vec_path, mode="r+")
         if mm.shape != (n, DIMS):
             raise SystemExit(f"existing memmap shape {mm.shape} != {(n, DIMS)}; delete {vec_path} to rebuild")
     else:
         mm = np.lib.format.open_memmap(vec_path, mode="w+", dtype=np.float16, shape=(n, DIMS))
-    (VEC / "meta.json").write_text(json.dumps(
+    (D / "meta.json").write_text(json.dumps(
         {"model": MODEL, "dims": DIMS, "rows": n, "dtype": "float16", "normalised": True,
+         "shard": shard, "of": of, "book_rows_removed": bool(exclude_books),
          "built": time.strftime("%Y-%m-%dT%H:%M:%S")}), encoding="utf-8")
 
-    start_batch = load_checkpoint()
-    prior = load_checkpoint_stats() if start_batch else {}
+    start_batch = load_checkpoint(D)
+    prior = load_checkpoint_stats(D) if start_batch else {}
     if start_batch:
         log(f"resume at batch {start_batch:,}/{len(batches):,}")
     key = api_key()
@@ -202,7 +222,7 @@ def run(max_rows: int | None) -> int:
             done += 1
             if done % 10 == 0 or done == len(batches):
                 mm.flush()
-                save_checkpoint(done, stats)
+                save_checkpoint(done, stats, D)
             if nxt < len(batches):
                 pending.append(pool.submit(work, nxt))
                 nxt += 1
@@ -213,25 +233,85 @@ def run(max_rows: int | None) -> int:
                 log(f"batch {done:,}/{len(batches):,} rows {row0 + len(vecs):,}/{n:,} "
                     f"{rate:.2f} batch/s eta {left / 60:.1f} min errors {stats.get('errors', 0)}")
     mm.flush()
-    save_checkpoint(done, stats)
+    save_checkpoint(done, stats, D)
     wall = time.time() - t0
     res = {"model": MODEL, "dims": DIMS, "rows": n, "batches": len(batches),
+           "shard": shard, "of": of, "book_rows_removed": bool(exclude_books),
            "requests_total": stats.get("requests", 0) + int(prior.get("requests", 0)),
            "tokens_total": stats.get("tokens", 0) + int(prior.get("tokens", 0)),
            "errors": stats.get("errors", 0), "wall_seconds": round(wall, 1),
            "rows_per_second": round((done - start_batch) / max(wall, 1e-9), 1),
            "vec_bytes": vec_path.stat().st_size, "money_spent_usd": 0.0,
            "provider": "NIM free tier", "phase": "P4a"}
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    rep_path = (D / "p4a_embed.json") if vec_dir is not None else REPORT
+    rep_path.parent.mkdir(parents=True, exist_ok=True)
+    rep_path.write_text(json.dumps(res, indent=1), encoding="utf-8")
     log(f"done: {res['rows']:,} rows, {res['requests_total']:,} requests, "
         f"{res['tokens_total']:,} tokens, {res['vec_bytes'] / 1e9:.2f} GB, {wall / 60:.1f} min")
     return 0
 
 
-def load_checkpoint_stats() -> dict:
-    f = VEC / "checkpoint.json"
+def load_checkpoint_stats(vec_dir: Path | None = None) -> dict:
+    f = (vec_dir or VEC) / "checkpoint.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def merge_shards(shards_dir: Path, out: Path) -> int:
+    """Concatenate `vec_<shard>/` outputs into one `vec/`, refusing to ship book rows.
+
+    PLAN 5.4: the release artefact must contain no book chunks. The check is on the merged text
+    ordering (every row's `chunk_id`), not on a filename, so a mis-sharded run fails loudly
+    instead of silently publishing.
+    """
+    shard_dirs = sorted(d for d in shards_dir.iterdir() if (d / "vec_rows.parquet").exists())
+    if not shard_dirs:
+        raise SystemExit(f"no shard outputs under {shards_dir}")
+    id_cols, mats, metas = [], [], []
+    for d in shard_dirs:
+        tbl = pq.read_table(d / "vec_rows.parquet")
+        id_cols.append(tbl.column("chunk_id").to_pylist())
+        meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+        if meta.get("dims") != DIMS:
+            raise SystemExit(f"{d.name}: dims {meta.get('dims')} != {DIMS}")
+        if meta.get("model") != MODEL:
+            raise SystemExit(f"{d.name}: model {meta.get('model')} != {MODEL}")
+        metas.append(meta)
+        mats.append(np.load(d / "vec_fp16.npy", mmap_mode="r"))
+    ids = [cid for part in id_cols for cid in part]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("shard outputs overlap: duplicate chunk_id across shards")
+
+    con = duckdb.connect(str(DB), read_only=True)
+    try:
+        con.execute("SET memory_limit='700MB'")
+        con.execute("SET threads=2")
+        marks = ",".join("?" * len(ids))
+        book = con.execute(
+            f"SELECT count(*) FROM chunk WHERE chunk_id IN ({marks}) AND doc_id IN "
+            "(SELECT doc_id FROM document WHERE doc_type = 'book')", ids).fetchone()[0]
+    finally:
+        con.close()
+    if book:
+        raise SystemExit(f"refusing to merge: {book} book chunk rows in the shard outputs")
+
+    out.mkdir(parents=True, exist_ok=True)
+    total = sum(m.shape[0] for m in mats)
+    mm = np.lib.format.open_memmap(out / "vec_fp16.npy", mode="w+",
+                                   dtype=np.float16, shape=(total, DIMS))
+    off = 0
+    for m in mats:
+        mm[off:off + m.shape[0]] = m[:]
+        off += m.shape[0]
+    mm.flush()
+    pq.write_table(pa.table({"chunk_id": ids}), out / "vec_rows.parquet")
+    (out / "meta.json").write_text(json.dumps(
+        {"model": MODEL, "dims": DIMS, "rows": total, "dtype": "float16", "normalised": True,
+         "shards": len(shard_dirs), "built": time.strftime("%Y-%m-%dT%H:%M:%S")}), encoding="utf-8")
+    log(f"merged {len(shard_dirs)} shards -> {total:,} rows, {(out / 'vec_fp16.npy').stat().st_size / 1e9:.2f} GB")
+    (REPORT.with_name("p4a_embed_merge.json")).write_text(json.dumps(
+        {"shards": len(shard_dirs), "rows": total, "book_rows": 0, "dims": DIMS,
+         "model": MODEL, "phase": "P4a"}, indent=1), encoding="utf-8")
+    return 0
 
 
 def link() -> int:
@@ -264,10 +344,22 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-rows", type=int, default=0)
     ap.add_argument("--link", action="store_true")
+    ap.add_argument("--shard", type=int, default=None, help="0-based shard index (PLAN 5.4 CI)")
+    ap.add_argument("--of", type=int, default=1, help="total shards")
+    ap.add_argument("--out", type=Path, default=None, help="output dir (default kb/state/vec)")
+    ap.add_argument("--exclude-books", action="store_true",
+                    help="drop book chunks at the source (CI release artefact)")
+    ap.add_argument("--merge-shards", type=Path, default=None,
+                    help="merge a directory of vec_<n>/ shard outputs into --out")
     args = ap.parse_args()
     if args.link:
         return link()
-    return run(args.max_rows or None)
+    if args.merge_shards:
+        return merge_shards(args.merge_shards, args.out or VEC)
+    if args.of < 1 or (args.shard is not None and not 0 <= args.shard < args.of):
+        ap.error("--shard must be in [0, --of)")
+    return run(args.max_rows or None, shard=args.shard, of=args.of,
+               vec_dir=args.out, exclude_books=args.exclude_books)
 
 
 if __name__ == "__main__":

@@ -120,3 +120,11 @@ kb/state/
 kb/.venv/
 # kb build scratch probes (local-only)
 kb/_t_*.py
+
+# Defect 54: `kb/reports/p7_discovery.json` is a byte-for-byte copy of `kb/state/p7/discovery.json`
+# (already ignored above) and is 101 MB because it embeds all 294,440 survivor rows. No consumer reads
+# its `links` key -- `kb/p7_report.py` reads only `counts`, `findings`, `questions` and the gate
+# operands -- so committing it would put a 101 MB blob in the kb-build tree and the P8 release for no
+# reader. The `discovery.json` state artefact stays the durable full record. Other report artefacts
+# (the small, owner-facing p7.json / p7.md / C2_EVAL.md / p7_eval.json) stay tracked deliberately.
+kb/reports/p7_discovery.json

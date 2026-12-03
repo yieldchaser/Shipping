@@ -1,0 +1,84 @@
+{
+  "phase": "P8",
+  "gate_key": "weekly_dry_run_cost_usd_max",
+  "gate_value": 1.0,
+  "pass": true,
+  "reasons": [],
+  "date": "2026-12-03",
+  "lookback_days": 14,
+  "plan": {
+    "new_or_changed_mds": 100,
+    "new_mds": 100,
+    "changed_mds": 0,
+    "duplicate_shas_collapsed": 0,
+    "known_shas_in_db": 1070,
+    "new_series_rows": 0,
+    "regression_subset_questions": 30,
+    "series_source_note": "read from observation.ingested_at (series has no created_at column)",
+    "steps": {
+      "1_mds_by_sha": 100,
+      "2_series_to_observations": 0,
+      "3_chunks_to_embed_then_extract": 100,
+      "4_new_aliases_to_resolve": 0,
+      "5_month_leaves_rebuilt_by_input_hash": 0,
+      "6_regression_subset": 30
+    },
+    "lookback_days": 14,
+    "note": "step 5 needs the parser's input_hash ledger; absent a changed input_hash it is 0 by construction, not by omission"
+  },
+  "rates": {
+    "extraction": {
+      "per_call_usd": 0.0008734810226438474,
+      "pass": "p4c_bulk",
+      "spend_usd": 24.032083376000173,
+      "calls": 27513,
+      "source": "kb/state/ledger.sqlite jobs WHERE status='ok'"
+    },
+    "resolver": {
+      "per_call_usd": 0.012296823714285714,
+      "pass": "p4b_ref_sup",
+      "spend_usd": 0.86077766,
+      "calls": 70,
+      "source": "kb/state/ledger.sqlite jobs WHERE status='ok'"
+    },
+    "regression": {
+      "per_call_usd": 0.0032958414464578124,
+      "pass": "p7_ask",
+      "spend_usd": 9.258018623099995,
+      "calls": 2809,
+      "source": "kb/state/ledger.sqlite jobs WHERE status='ok'"
+    }
+  },
+  "call_projection": {
+    "extract_calls": 100,
+    "resolve_calls": 0,
+    "regression_calls": 30,
+    "total_calls": 130,
+    "docs_per_call": 1,
+    "aliases_per_call": 50,
+    "include_regression": true
+  },
+  "cost_breakdown": {
+    "extraction": {
+      "calls": 100,
+      "per_call_usd": 0.0008734810226438474,
+      "cost_usd": 0.08734810226438473
+    },
+    "resolver": {
+      "calls": 0,
+      "per_call_usd": 0.012296823714285714,
+      "cost_usd": 0.0
+    },
+    "regression": {
+      "calls": 30,
+      "per_call_usd": 0.0032958414464578124,
+      "cost_usd": 0.09887524339373438
+    }
+  },
+  "projected_cost_usd": 0.1862233456581191,
+  "projected_cost_fmt": "$0.1862",
+  "spent_usd": 0.0,
+  "spent_fmt": "$0.0000",
+  "llm_step": "enabled",
+  "spend_policy": "dry run calls no model; projected cost is per-step rate x calls from the ledger"
+}

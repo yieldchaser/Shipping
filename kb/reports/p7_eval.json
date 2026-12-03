@@ -1,0 +1,2575 @@
+{
+ "phase": "P7",
+ "metrics": {
+  "exact_match_numeric": 0.44,
+  "retrieval_recall_at_20": 0.4842,
+  "multihop_f1": 0.1044,
+  "refusal_gap_accuracy": 1.0,
+  "faithfulness": 0.5248
+ },
+ "gates": {
+  "exact_match_numeric": {
+   "value": 0.44,
+   "target": 0.97,
+   "pass": false
+  },
+  "retrieval_recall_at_20": {
+   "value": 0.4842,
+   "target": 0.85,
+   "pass": false
+  },
+  "multihop_f1": {
+   "value": 0.1044,
+   "target": 0.75,
+   "pass": false
+  },
+  "refusal_gap_accuracy": {
+   "value": 1.0,
+   "target": 0.95,
+   "pass": true
+  },
+  "faithfulness": {
+   "value": 0.5248,
+   "target": 0.95,
+   "pass": false,
+   "ungraded": 17,
+   "ungraded_errors": [
+    "HTTPError: HTTP Error 429: Too Many Requests",
+    "HTTPError: HTTP Error 503: Service Temporarily Unavailable",
+    "bad_score:missing 'supported'"
+   ]
+  }
+ },
+ "question_count": {
+  "value": 250,
+  "target": 250,
+  "pass": true
+ },
+ "counts": {
+  "items": 250,
+  "exact_graded": 125,
+  "recall_graded": 95,
+  "refusal_graded": 40,
+  "multihop_graded": 35,
+  "faithfulness_graded": 43,
+  "faithfulness_ungraded": 17
+ },
+ "sample_seed": 2821943993,
+ "built_at": "2026-12-03T19:31:16",
+ "wall_seconds": 14022.6,
+ "money_spent_usd": 2.320368,
+ "judge_cost_usd": 0.001543,
+ "model": "DeepSeek-V4.1-Flash",
+ "judge_model": "Gemma-4-31B-IT",
+ "writer_family": "deepseek",
+ "judge_family": "gemma",
+ "judge_family_differs": true,
+ "judged": 43,
+ "judged_ungraded": 17,
+ "resumed_answers": 0,
+ "resumed_judgments": 0,
+ "with_search": true,
+ "items": [
+  {
+   "item_id": "G-001",
+   "type": "a_single_number",
+   "question": "What was the % of freight costs in CFR price for Handysize/Supramax / Ukrainian corn, CFR Egypt, Handy lot on 2026-04-06? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The % of freight costs in CFR price for Handysize/Supramax Ukrainian corn, CFR Egypt, Handy lot on 2026-04-06 was 12.3% [cite:obs:579677517325839903]. The series \"% of freight costs in CFR price | Handysize/Supramax Ukrainian corn, CFR Egypt, Handy lot\" is reported in % [cite:obs:579677517325839903]. The observation for period 2026-04-06 has raw cell 12.3 and unit % [cite:obs:579677517325839903].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001825
+  },
+  {
+   "item_id": "G-002",
+   "type": "a_single_number",
+   "question": "What was the 2021 year for Handysize/Supramax / Scrap (sf 55-58`), 25-30,000t, Damietta - Santos (8000x/7000c), $/t on 2021-08-30? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.000153
+  },
+  {
+   "item_id": "G-003",
+   "type": "a_single_number",
+   "question": "What was the Tce usd per day for TC2 / Cont / USAC / \u2191 Firmer on 2022-11-25? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The observation for period 2022-11-25 records a value of 45890.0 [cite:obs:244622787158182958].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001887
+  },
+  {
+   "item_id": "G-004",
+   "type": "a_single_number",
+   "question": "What was the 2024 year for Coaster / Urea, 5-6,000t, Damietta - Sevilla (2500x/2500x), $/t on 2024-10-14? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2024 year value for Coaster / Urea, 5-6,000t, Damietta - Sevilla (2500x/2500x), $/t on 2024-10-14 was 30.5 $/t [cite:obs:928354307812694337]. The observation for period 2024-10-14 to 2024-10-14 has value 30.5 with unit $/t [cite:obs:928354307812694337]. The prior observation for 2024-10-07 also shows 30.5 $/t [cite:obs:428524377207458713].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001923
+  },
+  {
+   "item_id": "G-005",
+   "type": "a_single_number",
+   "question": "What was the Change pct for Ultramax / 63k / Resale on 2021-11-19? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Change pct for Ultramax / 63k / Resale on 2021-11-19 was 0.0 [cite:obs:782493886631205282]. The observation for 2021-11-19 records a value of 0.0 with raw cell \"0.0\" [cite:obs:782493886631205282]. The series is named advanced_shipping_secondhand_matrix_series::change_pct | Ultramax\u241f63k\u241fResale [cite:obs:782493886631205282].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001959
+  },
+  {
+   "item_id": "G-006",
+   "type": "a_single_number",
+   "question": "What was the Price current usd m for indicative_price / $30.0m on 2023-07-04? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008593
+  },
+  {
+   "item_id": "G-007",
+   "type": "a_single_number",
+   "question": "What was the Laden for Capesize / Dry Bulk / Days at anchor, global- 4 week moving average / weekly on 2025-01-12? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Laden Capesize Dry Bulk Days at anchor, global 4 week moving average, weekly value for 2025-01-12 was 0.184 days [cite:obs:595056833739178380]. The observation covers the period 2025-01-06 to 2025-01-12 with raw cell 0.184 and unit days [cite:obs:595056833739178380]. The series is named \"Laden | Capesize\u241fDry Bulk\u241fDays at anchor, global- 4 week moving average\u241fweekly\" with unit days [cite:obs:595056833739178380].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001831
+  },
+  {
+   "item_id": "G-008",
+   "type": "a_single_number",
+   "question": "What was the 2024 year for Handysize/Supramax / Coal (sf 50-51`), 40,000, Samarinda - Guangzhou (6000c/10000c), $/t on 2024-05-20? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2024 value for Handysize/Supramax Coal (sf 50-51`), 40,000, Samarinda - Guangzhou (6000c/10000c) on 2024-05-20 was 14.0 $/t [cite:obs:723173827793037448]. The observation for period 2024-05-20 to 2024-05-20 shows value 14.0 with unit $/t [cite:obs:723173827793037448]. The prior week, 2024-05-13, also showed 14.0 $/t [cite:obs:166842676146034546]. The series is named \"2024 year | Handysize/Supramax Coal (sf 50-51`), 40,000, Samarinda - Guangzhou (6000c/10000c), $/t\" with unit $/t [cite:obs:723173827793037448].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001814
+  },
+  {
+   "item_id": "G-009",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Handysize/Supramax / Square billets, 5-6,000t, Novorossiysk - Marmara (2000x/2000x), $/t on 2023-06-26? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2023 value for Handysize/Supramax Square billets, 5-6,000t, Novorossiysk - Marmara (2000x/2000x) on 2023-06-26 was 19.0 $/t [cite:obs:685820849798770023]. The observation is dated period_from 2023-06-26 to 2023-06-26 with raw cell 19.0 [cite:obs:685820849798770023]. The series unit is $/t [cite:obs:685820849798770023].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001655
+  },
+  {
+   "item_id": "G-010",
+   "type": "a_single_number",
+   "question": "What was the Value for Handysize / Dry Bulk / Ballast tonnage at anchor in Pacific / seasonal on 2023-04-23? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008601
+  },
+  {
+   "item_id": "G-011",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Handysize/Supramax / Wheat, 25-30,000 t, Upriver - Bejaia (7000x/5000x), $/t on 2023-05-22? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2023 value for Handysize/Supramax / Wheat, 25-30,000 t, Upriver - Bejaia (7000x/5000x) on 2023-05-22 was 40.5 $/t [cite:obs:78469725887053421]. The observation for period 2023-05-22 to 2023-05-22 records a value of 40.5 with unit $/t [cite:obs:78469725887053421]. The series is named \"2023 year | Handysize/Supramax Wheat, 25-30,000 t, Upriver - Bejaia (7000x/5000x), $/t\" with unit $/t [cite:obs:78469725887053421].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001681
+  },
+  {
+   "item_id": "G-012",
+   "type": "a_single_number",
+   "question": "What was the Speed in West for Handysize / Dry Bulk / Laden speed vs bunker price / weekly on 2022-01-23? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Speed in West for Handysize / Dry Bulk / Laden speed vs bunker price / weekly for the week 2022-01-17 to 2022-01-23 was 10.564 knots [cite:obs:931729629386055532]. The series is \"Speed in West | Handysize Dry Bulk Laden speed vs bunker price weekly\" with unit Knots [cite:obs:931729629386055532]. The observation covers period_from 2022-01-17 to period_to 2022-01-23 with raw_cell 10.564 [cite:obs:931729629386055532].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001428
+  },
+  {
+   "item_id": "G-013",
+   "type": "a_single_number",
+   "question": "What was the Value for Handysize / Dry Bulk / Laden tonnage at anchor in China / seasonal on 2025-08-31? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.00686
+  },
+  {
+   "item_id": "G-014",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Handysize/Supramax / Soybeans, 50,000t, Paranagua - S.China (8000x/8000x), $/t on 2023-05-01? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01372
+  },
+  {
+   "item_id": "G-015",
+   "type": "a_single_number",
+   "question": "What was the Value for Aframax / Crude Tankers / Laden tonnage at anchor in Pacific / seasonal on 2023-01-01? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 9.8e-05
+  },
+  {
+   "item_id": "G-016",
+   "type": "a_single_number",
+   "question": "What was the 2022 year for Handysize/Supramax / Coal, 40,000t, Samarinda - Guangzhou (8000c/12000c), $/t on 2022-04-04? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-017",
+   "type": "a_single_number",
+   "question": "What was the 2021 year for Handysize/Supramax / Limestone, 50,000t, Mina Saqr - Paradip (15000c/10000c), $/t on 2021-11-01? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2021 value for Handysize/Supramax, Limestone, 50,000t, Mina Saqr - Paradip (15000c/10000c) on 2021-11-01 was 21.0 $/t [cite:obs:1029226706366605767]. The observation is dated 2021-11-01 with raw cell 21.0 and unit $/t [cite:obs:1029226706366605767]. The prior week, 2021-10-25, showed 23.5 $/t [cite:obs:369494056157896436]. The series is named \"2021 year | Handysize/Supramax Limestone, 50,000t, Mina Saqr - Paradip (15000c/10000c), $/t\" [cite:obs:1029226706366605767].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001623
+  },
+  {
+   "item_id": "G-018",
+   "type": "a_single_number",
+   "question": "What was the Change pct for Panamax 75k / 1YR TC on 2022-01-11? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Change pct for Panamax 75k / 1YR TC on 2022-01-11 was 0.0% [cite:obs:780907000926305602]. The observation for 2022-01-11 records a raw cell of 0.0% for this series [cite:obs:780907000926305602]. The corresponding current rate on 2022-01-11 was 14000.0 [cite:obs:57448206912321497].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.002004
+  },
+  {
+   "item_id": "G-019",
+   "type": "a_single_number",
+   "question": "What was the Price current usd m for Handysize / usd mln on 2022-06-27? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Price current usd m for Handysize / usd mln on 2022-06-27 was 29.1 [cite:obs:54781213734523981]. The observation for period 2022-06-27 to 2022-06-27 has raw cell 29.1 [cite:obs:54781213734523981]. This observation was published on 2022-06-27 [cite:obs:54781213734523981].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.002052
+  },
+  {
+   "item_id": "G-020",
+   "type": "a_single_number",
+   "question": "What was the 2024 year for Handysize/Supramax / Scrap (sf 55-58`), 40-45,000t, ARAG - Turkey (8000x/7000c), $/t on 2024-07-22? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2024 value for Handysize/Supramax Scrap (sf 55-58`), 40-45,000t, ARAG - Turkey (8000x/7000c) on 2024-07-22 was 19.0 $/t [cite:obs:51404147423673626]. The observation is dated 2024-07-22 with raw cell 19.0 and unit $/t [cite:obs:51404147423673626]. The prior week, 2024-07-15, shows 20.0 $/t for the same series [cite:obs:32911297500680580].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.000578
+  },
+  {
+   "item_id": "G-021",
+   "type": "a_single_number",
+   "question": "What was the Change pct for VLSFO / Rotterdam on 2025-11-11? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.017704
+  },
+  {
+   "item_id": "G-022",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Handysize/Supramax / Steel scrap (sf 55-58`), 40-45,000t, Ghent - Iskenderun (8000x/7000x), $/t on 2023-09-18? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2023 year value for Handysize/Supramax Steel scrap (sf 55-58`), 40-45,000t, Ghent - Iskenderun (8000x/7000x) on 2023-09-18 was 25.0 $/t [cite:obs:163613971933782515]. The observation is dated 2023-09-18 with raw cell 25.0 and unit $/t [cite:obs:163613971933782515]. The prior week's value was 22.0 $/t on 2023-09-11 [cite:obs:127185015232105606].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.00184
+  },
+  {
+   "item_id": "G-023",
+   "type": "a_single_number",
+   "question": "What was the Rus steel billets, calc. CFR Marmara, $/t for Coaster / Rus steel billets, CFR Marmara on 2022-02-07? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-024",
+   "type": "a_single_number",
+   "question": "What was the 2021 year for Handysize/Supramax / Soybeans / corn (sf 50-52`), 50,000t, New Orleans - S.China (10000x/8000x), $/t on 2021-10-18? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-025",
+   "type": "a_single_number",
+   "question": "What was the CVB - Marmara/Med RV, 10,000 DWCC minibulker for Coaster / Average round voyage TCEs (given backhaul leg in ballast), $/day on 2026-01-12? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-026",
+   "type": "a_single_number",
+   "question": "What was the Change pct for SGX / Sep. 25 / USD/DMT on 2025-08-21? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-027",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Coaster / Wheat, 3,000t, Rostov / Azov - Marmara (1000x/1000x), $/t on 2023-06-05? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-028",
+   "type": "a_single_number",
+   "question": "What was the Avg dayrate for PSVs < 900m2 on 2020-04-01? Give the exact number and its unit.",
+   "status": "model_error",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.0
+  },
+  {
+   "item_id": "G-029",
+   "type": "a_single_number",
+   "question": "What was the Azov - Marmara RV, 3,000 DWCC sea-river vsl for Handysize/Supramax / TCT rates dynamics, $/day on 2024-12-02? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Azov - Marmara RV, 3,000 DWCC sea-river vsl rate for Handysize/Supramax TCT rates dynamics was 1242.0 $/day on 2024-12-02 [cite:obs:554860815796855153]. The observation for period 2024-12-02 to 2024-12-02 has value 1242.0 with unit $/day [cite:obs:554860815796855153]. The prior observation for 2024-11-25 was 1357.9 $/day [cite:obs:433124211241298824].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001597
+  },
+  {
+   "item_id": "G-030",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Handysize/Supramax / markets, while USG area still dominated by uncertainty on 2023-10-23? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2023 Handysize/Supramax value for markets while the USG area was still dominated by uncertainty was 46.4 $/t on 2023-10-23 [cite:obs:32992843949225680]. The prior week's value was 48.0 $/t on 2023-10-16 [cite:obs:620828411474379785]. The value was 48.4 $/t on 2023-10-09 [cite:obs:529020928674213359]. The value was 48.4 $/t on 2023-10-02 [cite:obs:438724469572764451].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001389
+  },
+  {
+   "item_id": "G-031",
+   "type": "a_single_number",
+   "question": "What was the Change pct for USD/TRY on 2024-11-26? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013268
+  },
+  {
+   "item_id": "G-032",
+   "type": "a_single_number",
+   "question": "What was the Value for LR1 / Product Tankers / Ballast tonnage at anchor in Pacific / seasonal on 2025-12-07? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015868
+  },
+  {
+   "item_id": "G-033",
+   "type": "a_single_number",
+   "question": "What was the Change pct for Aframax / 70k CARIBS-USG on 2024-12-03? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.021006
+  },
+  {
+   "item_id": "G-034",
+   "type": "a_single_number",
+   "question": "What was the 2022 year for Handysize/Supramax / Scrap (sf 56-58`), 40-45,000t, ARAG - TurkMed (8000x/7000c), $/t on 2022-04-11? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2022 value for Handysize/Supramax Scrap (sf 56-58`), 40-45,000t, ARAG - TurkMed (8000x/7000c) on 2022-04-11 was 28.0 $/t [cite:obs:552726221607296878]. The observation is dated 2022-04-11 with raw cell 28.0 and unit $/t [cite:obs:552726221607296878]. The prior week's value on 2022-04-04 was also 28.0 $/t [cite:obs:295390771919004798]. The series is the 2022 year Handysize/Supramax Scrap (sf 56-58`), 40-45,000t, ARAG - TurkMed (8000x/7000c) series in $/t [cite:obs:552726221607296878].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001756
+  },
+  {
+   "item_id": "G-035",
+   "type": "a_single_number",
+   "question": "What was the 2023 year for Handysize/Supramax / Wheat / corn, 50,000t wheat, Chornomorsk - Cigading / Siwandan (10000x/7000x), $/t on 2023-05-29? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The 2023 value for Handysize/Supramax Wheat/corn, 50,000t wheat, Chornomorsk - Cigading / Siwandan (10000x/7000x) on 2023-05-29 was 48.0 $/t [cite:obs:635242930859061772]. The observation is dated 2023-05-29 with raw cell 48.0 and unit $/t [cite:obs:635242930859061772]. The prior week's value was 50.1 $/t on 2023-05-22 [cite:obs:134213410117055383].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001737
+  },
+  {
+   "item_id": "G-036",
+   "type": "a_single_number",
+   "question": "What was the Speed in West for Supramax / Dry Bulk / Ballast speed vs bunker price / weekly on 2025-03-02? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Speed in West for Supramax / Dry Bulk / Ballast speed vs bunker price (weekly) on 2025-03-02 was 9.248 knots [cite:obs:242011759690326887]. The observation covers the period from 2025-02-24 to 2025-03-02 with a raw cell value of 9.248 in the series \"Speed in West | Supramax Dry Bulk Ballast speed vs bunker price weekly\" [cite:obs:242011759690326887]. The series unit is knots, with 250 total observations [cite:obs:242011759690326887].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.02104
+  },
+  {
+   "item_id": "G-037",
+   "type": "a_single_number",
+   "question": "What was the Change pct for SGX iron ore 62% front month / SGX Iron Ore (CFR Qingdao) 62% Fe Fines, August 26 / USD/dmt on 2026-07-24? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015929
+  },
+  {
+   "item_id": "G-038",
+   "type": "a_single_number",
+   "question": "What was the Price current usd m for indicative_price / $79.0m on 2025-01-14? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The price current usd m for indicative_price / $79.0m on 2025-01-14 was 79.0 [cite:obs:685237836437853617]. The observation for period 2025-01-14 to 2025-01-14 has raw cell 79.0 [cite:obs:685237836437853617]. The series is intermodal_newbuilding_series::price_current_usd_m | indicative_price $79.0m [cite:obs:685237836437853617].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.00159
+  },
+  {
+   "item_id": "G-039",
+   "type": "a_single_number",
+   "question": "What was the Value for Capesize / Dry Bulk / Ballast tonnage at anchor in Oceania / seasonal on 2024-03-03? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Value for Capesize / Dry Bulk / Ballast tonnage at anchor in Oceania / seasonal on 2024-03-03 was 16.538 mdwt [cite:obs:1087330107001728189]. The observation covers the period from 2024-02-26 to 2024-03-03 with a raw cell value of 16.538 in unit mdwt [cite:obs:1087330107001728189]. The matched series is \"drewry_ais_chart_series::value | Capesize\u241fDry Bulk\u241fBallast tonnage at anchor in Oceania\u241fseasonal\" with unit mdwt [cite:obs:1087330107001728189].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.013768
+  },
+  {
+   "item_id": "G-040",
+   "type": "a_single_number",
+   "question": "What was the Avg dayrate for AHTS > 22,000 bhp on 2022-08-01? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Avg dayrate for AHTS > 22,000 bhp on 2022-08-01 was 8442.0 GBP/day [cite:obs:781742073009748857]. The observation for period 2022-08-01 records a value of 8442.0 in GBP/day [cite:obs:781742073009748857]. The series is seabrokers_osv_monthly_history_series::monthly_avg_spot_dayrate | 2021-01 AHTS > 22,000 bhp, unit GBP/day [cite:obs:781742073009748857].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001736
+  },
+  {
+   "item_id": "G-041",
+   "type": "a_single_number",
+   "question": "What was the Value for Suezmax / Crude Tankers / Ballast tonnage at anchor in China / seasonal on 2025-05-18? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.002039
+  },
+  {
+   "item_id": "G-042",
+   "type": "a_single_number",
+   "question": "What was the Price low for Gaddani, Pakistan / Pakistan / STABLE on 2022-11-13? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Price low for Gaddani, Pakistan / Pakistan / STABLE on 2022-11-13 was 520.0 [cite:obs:533421136913562402]. The observation for 2022-11-13 records a value of 520.0 [cite:obs:533421136913562402].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001832
+  },
+  {
+   "item_id": "G-043",
+   "type": "a_single_number",
+   "question": "What was the Change pct for Aframax 110k / 1YR TC on 2024-07-16? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The Change pct for Aframax 110k / 1YR TC on 2024-07-16 was -1.0% [cite:obs:600884882531592033]. The raw cell for that observation reads \"-1.0%\" with period 2024-07-16 [cite:obs:600884882531592033]. The prior week's value on 2024-07-09 was -1.5% [cite:obs:522133150326738517].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.002048
+  },
+  {
+   "item_id": "G-044",
+   "type": "a_single_number",
+   "question": "What was the Change pct for IOPI61 / RMB/t on 2026-08-03? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.017145
+  },
+  {
+   "item_id": "G-045",
+   "type": "a_single_number",
+   "question": "What was the Prev year dayrate for PSVs < 900m2 on 2019-05-01? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.001764
+  },
+  {
+   "item_id": "G-046",
+   "type": "a_single_number",
+   "question": "What was the % of freight costs in CFR price for Handysize/Supramax / Ukr corn, CFR Adriatic on 2024-07-15? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The % of freight costs in CFR price for Handysize/Supramax Ukr corn, CFR Adriatic on 2024-07-15 was 11.1% [cite:obs:1052192482538850896]. The series \"% of freight costs in CFR price | Handysize/Supramax\u241fUkr corn, CFR Adriatic\" is reported in unit % [cite:obs:1052192482538850896]. The observation for period 2024-07-15 to 2024-07-15 has raw cell \"11.1\" [cite:obs:1052192482538850896]. The prior week, 2024-07-08, shows 11.5% [cite:obs:323743738222099398].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001668
+  },
+  {
+   "item_id": "G-047",
+   "type": "a_single_number",
+   "question": "What was the 2022 year for Handysize/Supramax / Steel scrap (sf 55-58`), 40-45,000t, Ghent - Iskenderun (8000x/7000x), $/t on 2022-08-22? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The value for Handysize/Supramax Steel scrap (sf 55-58`), 40-45,000t, Ghent - Iskenderun (8000x/7000x) on 2022-08-22 was 22.5 $/t [cite:obs:497253540890917707]. The observation is dated period_from 2022-08-22 to 2022-08-22 with raw cell 22.5 and unit $/t [cite:obs:497253540890917707]. The prior week, 2022-08-15, also showed 22.5 $/t [cite:obs:749672698104502081]. The series is named \"2022 year | Handysize/Supramax Steel scrap (sf 55-58`), 40-45,000t, Ghent - Iskenderun (8000x/7000x), $/t\" [cite:obs:497253540890917707].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001683
+  },
+  {
+   "item_id": "G-048",
+   "type": "a_single_number",
+   "question": "What was the % of freight costs in CFR price for Coaster / Egyptian urea, CFR Spain on 2025-02-03? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The % of freight costs in CFR price for Coaster / Egyptian urea, CFR Spain on 2025-02-03 was 4.7% [cite:obs:331561155382256532]. The series \"% of freight costs in CFR price | Coaster Egyptian urea, CFR Spain\" is reported in % [cite:obs:331561155382256532]. The observation for the period 2025-02-03 has raw cell 4.7 [cite:obs:331561155382256532]. The prior period 2025-01-27 value was 4.9% [cite:obs:1041665382013752015].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001846
+  },
+  {
+   "item_id": "G-049",
+   "type": "a_single_number",
+   "question": "What was the % laden for LR1 / Product Tankers / East (% laden) vs TC5-TCE spot rate ($/day) / seasonal on 2024-09-22? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The % laden for LR1 / Product Tankers / East for the period 2024-09-16 to 2024-09-22 was 49.67 % [cite:obs:298791289122944752]. This value is recorded in the series \"% laden | LR1\u241fProduct Tankers\u241fEast (% laden) vs TC5-TCE spot rate ($/day)\u241fseasonal\" with unit % [cite:obs:298791289122944752]. The observation's period_from is 2024-09-16 and period_to is 2024-09-22 [cite:obs:298791289122944752]. No TC5-TCE spot rate ($/day) value for 2024-09-22 appears in the results [cite:obs:298791289122944752].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001796
+  },
+  {
+   "item_id": "G-050",
+   "type": "a_single_number",
+   "question": "What was the Price current usd m for indicative_price / $120.0m on 2022-12-13? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The price current usd m for indicative_price / $120.0m on 2022-12-13 was 120.0 [cite:obs:369593455574833348]. The observation for period 2022-12-13 records a value of 120.0 with raw cell \"120.0\" [cite:obs:369593455574833348]. The series is intermodal_newbuilding_series::price_current_usd_m | indicative_price $120.0m [cite:obs:369593455574833348].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001735
+  },
+  {
+   "item_id": "G-051",
+   "type": "b_window_aggregate",
+   "question": "What was the average 2023 year for Handysize/Supramax / Wheat / corn, 5-6,000t, Izmail / Odesa - Bari / Ortona (1500x/1500x), $/t over the 4 periods from 2023-02-20 to 2023-03-13? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average over the 4 periods from 2023-02-20 to 2023-03-13 was 53.5 $/t [cite:obs:1041033698994336291][cite:obs:15054920319911555][cite:obs:958360781202255128][cite:obs:334503479734725132]. The 2023-02-20 value was 53.5 $/t [cite:obs:1041033698994336291]. The 2023-02-27 value was 53.5 $/t [cite:obs:15054920319911555]. The 2023-03-06 and 2023-03-13 values were 53.5 $/t each [cite:obs:958360781202255128][cite:obs:334503479734725132].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001348
+  },
+  {
+   "item_id": "G-052",
+   "type": "b_window_aggregate",
+   "question": "What was the average 2023 year for Handysize/Supramax / Wheat/corn (sf 47-49`), 25-30,000t, Odesa - EgyptMed (8000x/5000x), $/t over the 4 periods from 2023-03-13 to 2023-04-03? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average over the 4 periods from 2023-03-13 to 2023-04-03 was 35.05 $/t [cite:obs:168347479264238069][cite:obs:538515219514254938][cite:obs:1151274677043323919][cite:obs:156896798268576219]. The 4 periods covered were 2023-03-13, 2023-03-20, 2023-03-27 and 2023-04-03 [cite:obs:168347479264238069][cite:obs:538515219514254938][cite:obs:1151274677043323919][cite:obs:156896798268576219]. The window reports n_periods of 4 and a mean of 35.05 $/t [cite:obs:168347479264238069][cite:obs:538515219514254938][cite:obs:1151274677043323919][cite:obs:156896798268576219]. The first value was 35.9 $/t and the last was 35.5 $/t [cite:obs:168347479264238069][cite:obs:156896798268576219].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001439
+  },
+  {
+   "item_id": "G-053",
+   "type": "b_window_aggregate",
+   "question": "What was the average Ukrainian corn, CFR Egypt, Handy lot for Handysize/Supramax / Ukrainian corn, CFR Egypt, Handy lot over the 4 periods from 2026-04-20 to 2026-05-11? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Ukrainian corn, CFR Egypt, Handy lot for Handysize/Supramax over the 4 periods from 2026-04-20 to 2026-05-11 was 266.125 $/t [cite:obs:909800836446703432][cite:obs:274631887874762189][cite:obs:356325190002195231][cite:obs:90254432068451310]. The 4 periods had values of 263.0 $/t, 264.1 $/t, 267.6 $/t, and 269.8 $/t [cite:obs:909800836446703432][cite:obs:274631887874762189][cite:obs:356325190002195231][cite:obs:90254432068451310]. The window mean over 4 periods was 266.125 $/t [cite:obs:909800836446703432][cite:obs:274631887874762189][cite:obs:356325190002195231][cite:obs:90254432068451310].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001605
+  },
+  {
+   "item_id": "G-054",
+   "type": "b_window_aggregate",
+   "question": "What was the average Freight rate, billets, 5-6,000t, Novo - Marmara, $/t for Coaster / Rus steel billets, CFR Marmara over the 4 periods from 2022-01-03 to 2022-01-24? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Freight rate, billets, 5-6,000t, Novo - Marmara, $/t for Coaster / Rus steel billets, CFR Marmara over the 4 periods from 2022-01-03 to 2022-01-24 was 30.45 $/t [cite:obs:1019061046861925744][cite:obs:691301503184449900][cite:obs:148480840253366958][cite:obs:829069237843027422]. The 4 periods had values of 31.1 $/t on 2022-01-03, 31.1 $/t on 2022-01-10, 31.1 $/t on 2022-01-17, and 28.5 $/t on 2022-01-24 [cite:obs:1019061046861925744][cite:obs:691301503184449900][cite:obs:148480840253366958][cite:obs:829069237843027422]. The window mean over 4 periods was 30.45 $/t, with first 31.1 $/t and last 28.5 $/t [cite:obs:1019061046861925744][cite:obs:829069237843027422].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001867
+  },
+  {
+   "item_id": "G-055",
+   "type": "b_window_aggregate",
+   "question": "What was the average Price current usd m for indicative_price / $248.0m over the 3 periods from 2025-11-11 to 2025-11-25? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Price current usd m for indicative_price / $248.0m over the 3 periods from 2025-11-11 to 2025-11-25 was 248.0 [cite:obs:634528781111588987][cite:obs:70038445124742623][cite:obs:1053808637314972569]. The window covered 3 periods with mean 248.0, first 248.0 and last 248.0 [cite:obs:634528781111588987][cite:obs:1053808637314972569]. The 2025-11-11 observation was 248.0 [cite:obs:634528781111588987]. The 2025-11-18 and 2025-11-25 observations were each 248.0 [cite:obs:70038445124742623][cite:obs:1053808637314972569].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001605
+  },
+  {
+   "item_id": "G-056",
+   "type": "b_window_aggregate",
+   "question": "What was the average Change pct for Capesize / 180k / 10 years over the 4 periods from 2022-02-25 to 2022-03-18? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Change pct for Capesize / 180k / 10 years over the 4 periods from 2022-02-25 to 2022-03-18 was 0.0 [cite:obs:917336711195082342][cite:obs:715382779190530212][cite:obs:646862326377047178][cite:obs:892069723364938825]. The window mean for change_pct was 0.0 across 4 periods [cite:obs:917336711195082342][cite:obs:715382779190530212][cite:obs:646862326377047178][cite:obs:892069723364938825]. Each period's change_pct value was 0.0, from 2022-02-25 through 2022-03-18 [cite:obs:917336711195082342][cite:obs:715382779190530212][cite:obs:646862326377047178][cite:obs:892069723364938825].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.000296
+  },
+  {
+   "item_id": "G-057",
+   "type": "b_window_aggregate",
+   "question": "What was the average Change pct for Suezmax / 150k / 15 years over the 4 periods from 2025-09-26 to 2025-10-17? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Change pct for Suezmax / 150k / 15 years over the 4 periods from 2025-09-26 to 2025-10-17 was 0.0 [cite:obs:1062133168370719975][cite:obs:71477671948791309][cite:obs:734355067913322290][cite:obs:512458557796285628]. The window covered 4 periods with a mean of 0.0 [cite:obs:1062133168370719975][cite:obs:71477671948791309][cite:obs:734355067913322290][cite:obs:512458557796285628]. The first value was 0.0 and the last value was 0.0 [cite:obs:1062133168370719975][cite:obs:512458557796285628]. Each period's value was 0.0 [cite:obs:1062133168370719975][cite:obs:71477671948791309][cite:obs:734355067913322290][cite:obs:512458557796285628].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001642
+  },
+  {
+   "item_id": "G-058",
+   "type": "b_window_aggregate",
+   "question": "What was the average Change pct for DCE / I2505 / RMB/WMT over the 4 periods from 2025-03-19 to 2025-03-24? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Change pct for DCE / I2505 / RMB/WMT over the 4 periods from 2025-03-19 to 2025-03-24 was -0.535 [cite:obs:787810819960462375][cite:obs:939859258540529072][cite:obs:514097377324569951][cite:obs:979460203735115707]. The 4 periods had values of -1.94, -0.33, -0.2, and 0.33 [cite:obs:787810819960462375][cite:obs:939859258540529072][cite:obs:514097377324569951][cite:obs:979460203735115707]. The window mean over 4 periods was -0.535 [cite:obs:787810819960462375][cite:obs:939859258540529072][cite:obs:514097377324569951][cite:obs:979460203735115707].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001942
+  },
+  {
+   "item_id": "G-059",
+   "type": "b_window_aggregate",
+   "question": "What was the average Vessel capacity for Handysize / Dry Bulk / Vessels At anchor, East / weekly over the 4 periods from 2023-04-24 to 2023-05-21? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Vessel capacity for Handysize / Dry Bulk / Vessels At anchor, East / weekly over the 4 periods from 2023-04-24 to 2023-05-21 was 9.4325 mdwt [cite:obs:893175939760064309][cite:obs:737580559853078260][cite:obs:635683953921076260][cite:obs:792759315697802569]. The 4 weekly values were 9.55 mdwt, 9.12 mdwt, 9.38 mdwt, and 9.68 mdwt [cite:obs:893175939760064309][cite:obs:737580559853078260][cite:obs:635683953921076260][cite:obs:792759315697802569]. The window covers 4 periods with mean 9.4325 mdwt [cite:obs:893175939760064309][cite:obs:737580559853078260][cite:obs:635683953921076260][cite:obs:792759315697802569].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001726
+  },
+  {
+   "item_id": "G-060",
+   "type": "b_window_aggregate",
+   "question": "What was the average Monthly avg spot dayrate for 2019-01 / PSVs > 900m2 over the 3 periods from 2019-06-01 to 2019-08-01? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010569
+  },
+  {
+   "item_id": "G-061",
+   "type": "b_window_aggregate",
+   "question": "What was the average CVB - Med RV, 10,000 DWCC minibulker for Handysize/Supramax / TCT rates dynamics, $/day over the 4 periods from 2024-02-12 to 2024-03-04? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average CVB - Med RV, 10,000 DWCC minibulker rate over the 4 periods from 2024-02-12 to 2024-03-04 was 3784.525 $/day [cite:obs:1130682440146439453][cite:obs:681261049971459141][cite:obs:1046988772609148479][cite:obs:897353457217306950]. The 4 periods had values of 3767.2 $/day, 3790.3 $/day, 3790.3 $/day, and 3790.3 $/day [cite:obs:1130682440146439453][cite:obs:681261049971459141][cite:obs:1046988772609148479][cite:obs:897353457217306950]. The window reports n_periods of 4 and a mean of 3784.525 $/day [cite:obs:1130682440146439453][cite:obs:681261049971459141][cite:obs:1046988772609148479][cite:obs:897353457217306950]. The first value was 3767.2 $/day and the last was 3790.3 $/day, a pct_change of 0.6132 [cite:obs:1130682440146439453][cite:obs:897353457217306950].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001848
+  },
+  {
+   "item_id": "G-062",
+   "type": "b_window_aggregate",
+   "question": "What was the average 2024 year for Coaster / Fertilizers, 4,000t, Klaipeda - Rotterdam (2000x/2000x), $/t over the 4 periods from 2024-05-20 to 2024-06-10? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average over the 4 periods from 2024-05-20 to 2024-06-10 was 23.5 $/t [cite:obs:778350368453906094][cite:obs:544859594242432692][cite:obs:846826662545086570][cite:obs:423063571424243673]. The 4 periods had values of 24.5 $/t, 24.0 $/t, 23.0 $/t, and 22.5 $/t [cite:obs:778350368453906094][cite:obs:544859594242432692][cite:obs:846826662545086570][cite:obs:423063571424243673]. The window mean is reported as 23.5 $/t with n_periods of 4 [cite:obs:778350368453906094][cite:obs:423063571424243673].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001345
+  },
+  {
+   "item_id": "G-063",
+   "type": "b_window_aggregate",
+   "question": "What was the average Ballast for VLCC / Crude Tankers / Days at anchor, global- 4 week moving average / weekly over the 4 periods from 2025-04-28 to 2025-05-25? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Ballast for VLCC / Crude Tankers / Days at anchor, global- 4 week moving average / weekly over the 4 periods from 2025-04-28 to 2025-05-25 was 0.639 days [cite:obs:1081611356114373419][cite:obs:1008967842073911147][cite:obs:100337114068683564][cite:obs:353825485628893927]. The four weekly values were 0.631 days, 0.643 days, 0.635 days, and 0.647 days [cite:obs:1081611356114373419][cite:obs:1008967842073911147][cite:obs:100337114068683564][cite:obs:353825485628893927]. The window mean over 4 periods was 0.639 days, with first 0.631 days and last 0.647 days [cite:obs:1081611356114373419][cite:obs:353825485628893927].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001877
+  },
+  {
+   "item_id": "G-064",
+   "type": "b_window_aggregate",
+   "question": "What was the average Value for Panamax / Dry Bulk / Ballast tonnage at anchor in Oceania / seasonal over the 4 periods from 2022-09-12 to 2022-10-09? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Value for Panamax / Dry Bulk / Ballast tonnage at anchor in Oceania / seasonal over the 4 periods from 2022-09-12 to 2022-10-09 was 3.792 mdwt [cite:obs:873508411522627685][cite:obs:520558935506421191][cite:obs:1064561003402491143][cite:obs:377265555618810753]. The 4 periods had values of 3.99 mdwt, 4.313 mdwt, 3.886 mdwt, and 2.979 mdwt [cite:obs:873508411522627685][cite:obs:520558935506421191][cite:obs:1064561003402491143][cite:obs:377265555618810753]. The window mean across n_periods 4 was 3.792 mdwt [cite:obs:873508411522627685][cite:obs:520558935506421191][cite:obs:1064561003402491143][cite:obs:377265555618810753].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.00182
+  },
+  {
+   "item_id": "G-065",
+   "type": "b_window_aggregate",
+   "question": "What was the average Change pct for SIMEC Fines 61% / seaborne_brand_usd / Fines / USD/dmt over the 3 periods from 2026-10-13 to 2026-10-15? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The three daily Change pct values were -0.23% on 2026-10-13, +0.06% on 2026-10-14, and -0.74% on 2026-10-15 [cite:obs:189715415314597352][cite:obs:910360294501252297][cite:obs:977749314478280492].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.002032
+  },
+  {
+   "item_id": "G-066",
+   "type": "b_window_aggregate",
+   "question": "What was the average 2022 year for Coaster / Urea, 5-6,000t, Damietta - SpanMed (2500x/2500x), $/t over the 4 periods from 2022-09-05 to 2022-09-26? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average over the 4 periods from 2022-09-05 to 2022-09-26 was 47.025 $/t [cite:obs:459682552984642865][cite:obs:539178935000459453][cite:obs:874022181192932868][cite:obs:919801086108994189]. The 4 periods had n_periods of 4 with a mean of 47.025 $/t [cite:obs:459682552984642865][cite:obs:539178935000459453][cite:obs:874022181192932868][cite:obs:919801086108994189]. The first value was 49.1 $/t and the last was 46.0 $/t [cite:obs:459682552984642865][cite:obs:919801086108994189]. The pct_change over the window was -6.3136 [cite:obs:459682552984642865][cite:obs:539178935000459453][cite:obs:874022181192932868][cite:obs:919801086108994189].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001606
+  },
+  {
+   "item_id": "G-067",
+   "type": "b_window_aggregate",
+   "question": "What was the average Price low for TURKEY / BULKER / stable / single over the 3 periods from 2026-05-08 to 2026-05-22? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Price low for TURKEY / BULKER / stable / single over the 3 periods from 2026-05-08 to 2026-05-22 was 290.0 [cite:obs:1000304598438116386][cite:obs:114640124465556387][cite:obs:860066600975946470]. The 2026-05-08 value was 290.0 [cite:obs:1000304598438116386]. The 2026-05-15 value was 290.0 [cite:obs:114640124465556387]. The 2026-05-22 value was 290.0 [cite:obs:860066600975946470].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001733
+  },
+  {
+   "item_id": "G-068",
+   "type": "b_window_aggregate",
+   "question": "What was the average Change pct for SGX iron ore 62% front month / SGX Iron Ore (CFR Qingdao) 62% Fe Fines, December 21 / USD/dmt over the 4 periods from 2022-03-14 to 2022-03-17? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Change pct over the 4 periods from 2022-03-14 to 2022-03-17 was -1.195 [cite:obs:346743534214304954][cite:obs:703721937266534637][cite:obs:139492310149569122][cite:obs:300974391955223939]. The four daily Change pct values were -6.30, -5.94, 7.36, and 0.10 [cite:obs:346743534214304954][cite:obs:703721937266534637][cite:obs:139492310149569122][cite:obs:300974391955223939]. The window mean for the change_pct series over 4 periods was -1.195 [cite:obs:346743534214304954][cite:obs:703721937266534637][cite:obs:139492310149569122][cite:obs:300974391955223939].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001985
+  },
+  {
+   "item_id": "G-069",
+   "type": "b_window_aggregate",
+   "question": "What was the average Monthly avg spot dayrate for 2022-01 / PSVs < 900m2 over the 3 periods from 2022-11-01 to 2023-01-01? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016343
+  },
+  {
+   "item_id": "G-070",
+   "type": "b_window_aggregate",
+   "question": "What was the average Value for Capesize / Dry Bulk / Laden tonnage at anchor in China / seasonal over the 4 periods from 2025-10-27 to 2025-11-23? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009889
+  },
+  {
+   "item_id": "G-071",
+   "type": "b_window_aggregate",
+   "question": "What was the average 2022 year for Handysize/Supramax / Coal, 40,000t, Samarinda - Guangzhou (7000c/10000c), $/t over the 4 periods from 2022-08-22 to 2022-09-12? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average over the 4 periods from 2022-08-22 to 2022-09-12 was 17.275 $/t [cite:obs:681893084623996476][cite:obs:706673239131868044][cite:obs:567775247223914881][cite:obs:852993941771748321]. The 4 periods had values of 20.2 $/t, 17.3 $/t, 15.8 $/t, and 15.8 $/t [cite:obs:681893084623996476][cite:obs:706673239131868044][cite:obs:567775247223914881][cite:obs:852993941771748321]. The window reports n_periods of 4 and a mean of 17.275 $/t [cite:obs:681893084623996476][cite:obs:706673239131868044][cite:obs:567775247223914881][cite:obs:852993941771748321].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001509
+  },
+  {
+   "item_id": "G-072",
+   "type": "b_window_aggregate",
+   "question": "What was the average Change pct for RTX Fines 61% / seaborne_brand_usd / Fines / USD/dmt over the 3 periods from 2026-10-16 to 2026-10-20? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average Change pct for RTX Fines 61% / seaborne_brand_usd / Fines / USD/dmt over the 3 periods from 2026-10-16 to 2026-10-20 was 0.616667 [cite:obs:389531998585110181][cite:obs:579338585387192165][cite:obs:796794656301766375]. The three period values were 0.6, 1.65, and -0.4 [cite:obs:389531998585110181][cite:obs:579338585387192165][cite:obs:796794656301766375]. The window mean over 3 periods was 0.616667 [cite:obs:389531998585110181][cite:obs:579338585387192165][cite:obs:796794656301766375].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001129
+  },
+  {
+   "item_id": "G-073",
+   "type": "b_window_aggregate",
+   "question": "What was the average 2021 year for Handysize/Supramax / Wheat (sf 46-47`), 25-30,000t, Odesa - SpanMed (8000x/8000x), $/t over the 4 periods from 2021-07-05 to 2021-07-26? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average over the 4 periods from 2021-07-05 to 2021-07-26 was 30.975 $/t [cite:obs:950636579621845599][cite:obs:838144809019121683][cite:obs:89176696980564188][cite:obs:550349839764068253]. The 2021-07-05 value was 28.6 $/t [cite:obs:950636579621845599]. The 2021-07-12 value was 28.6 $/t [cite:obs:838144809019121683]. The 2021-07-19 value was 33.1 $/t and the 2021-07-26 value was 33.6 $/t [cite:obs:89176696980564188][cite:obs:550349839764068253].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.00143
+  },
+  {
+   "item_id": "G-074",
+   "type": "b_window_aggregate",
+   "question": "What was the average % laden for Aframax / Crude Tankers / West (% laden) vsTD7 ($/tonne) / seasonal over the 4 periods from 2025-05-05 to 2025-06-01? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average % laden for Aframax / Crude Tankers / West (% laden) vs TD7 ($/tonne) / seasonal over the 4 periods from 2025-05-05 to 2025-06-01 was 43.1925 % [cite:obs:537021679350605464][cite:obs:773615240592654003][cite:obs:986211666344486261][cite:obs:1034559703044564335]. The 4 weekly values were 47.68 %, 40.0 %, 40.53 % and 44.56 % [cite:obs:537021679350605464][cite:obs:773615240592654003][cite:obs:986211666344486261][cite:obs:1034559703044564335]. The window mean is reported as 43.1925 % with unit % [cite:obs:537021679350605464][cite:obs:1034559703044564335]. The first value was 47.68 % and the last 44.56 %, a pct_change of -6.5436 [cite:obs:537021679350605464][cite:obs:1034559703044564335].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001964
+  },
+  {
+   "item_id": "G-075",
+   "type": "b_window_aggregate",
+   "question": "What was the average Tce usd per day for TC7 / Sing. / ECA / \u2193 Softer over the 4 periods from 2024-08-09 to 2024-09-20? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The average TCE for TC7 / Sing. / ECA / \u2193 Softer over the 4 periods from 2024-08-09 to 2024-09-20 was 16774.0 [cite:obs:305664658698480916][cite:obs:212557061269435951][cite:obs:778594624430581913][cite:obs:884735508864191704]. The 4 periods in the window had a mean of 16774.0 [cite:obs:305664658698480916][cite:obs:212557061269435951][cite:obs:778594624430581913][cite:obs:884735508864191704]. The first value was 18039.0 and the last was 15537.0 [cite:obs:305664658698480916][cite:obs:884735508864191704]. The window covered 4 periods with a pct_change of -13.8699 [cite:obs:305664658698480916][cite:obs:212557061269435951][cite:obs:778594624430581913][cite:obs:884735508864191704].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001946
+  },
+  {
+   "item_id": "G-076",
+   "type": "f_summary_trend",
+   "question": "How did the Value for Aframax / Crude Tankers / Tonne-miles index (base: week 1, 2024 =100) / seasonal change between 2025-03-16 and 2025-06-01? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016393
+  },
+  {
+   "item_id": "G-077",
+   "type": "f_summary_trend",
+   "question": "How did the Laden for LR2 / Product Tankers / Days at anchor, global- 4 week moving average / weekly change between 2026-04-26 and 2026-07-12? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The Laden LR2 Product Tankers Days at anchor, global 4-week moving average rose from 0.259 days to 0.307 days between 2026-04-26 and 2026-07-12, a percentage change of 18.5328 [cite:obs:422929641739543161]. The series is measured in days with 250 observations [cite:obs:422929641739543161]. The window's first value was 0.259 and last value was 0.307 [cite:obs:422929641739543161]. The window's pct_change was 18.5328 [cite:obs:422929641739543161].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001358
+  },
+  {
+   "item_id": "G-078",
+   "type": "f_summary_trend",
+   "question": "How did the Value for Handysize / Dry Bulk / Ballast tonnage at anchor in Oceania / seasonal change between 2022-04-03 and 2022-06-19? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010251
+  },
+  {
+   "item_id": "G-079",
+   "type": "f_summary_trend",
+   "question": "How did the Value for Handysize / Dry Bulk / Ballast tonnage at anchor in Indian / seasonal change between 2025-01-19 and 2025-04-06? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016979
+  },
+  {
+   "item_id": "G-080",
+   "type": "f_summary_trend",
+   "question": "How did the % laden for LR2 / Product Tankers / West (% laden) vs TC8 spot rate ($/tonne) / seasonal change between 2023-04-30 and 2023-07-16? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The results only provide the end value of 48.54 % for the period 2023-07-10 to 2023-07-16, with no start value for 2023-04-30 and no percentage change, so the requested comparison cannot be stated [cite:obs:204178218752919032]. The LR2 / Product Tankers / West (% laden) vs TC8 spot rate ($/tonne) / seasonal series shows a value of 48.54 % for 2023-07-10 to 2023-07-16 [cite:obs:204178218752919032]. No observation dated 2023-04-30 appears in the returned results [cite:obs:204178218752919032].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001287
+  },
+  {
+   "item_id": "G-081",
+   "type": "f_summary_trend",
+   "question": "How did the Tce usd day prev for Dirty / 55K UKC-USG change between 2025-01-21 and 2025-04-08? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The Tce usd day prev for Dirty / 55K UKC-USG fell from 9981.0 on 2025-01-21 to 9021.0 on 2025-04-08, a percentage change of -9.6183% [cite:series:s:412e2c3474687114]. The series intermodal_tanker_spot_series::tce_usd_day_prev | Dirty55K UKC-USG reported a window first value of 9981.0 and last value of 9021.0 with pct_change of -9.6183 [cite:series:s:412e2c3474687114]. The observation for 2025-04-08 in that series has value 9021.0 [cite:obs:255845547716313484].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.017187
+  },
+  {
+   "item_id": "G-082",
+   "type": "f_summary_trend",
+   "question": "How did the 2021 year for Handysize/Supramax / Wheat / corn, 5-6,000t, Reni / Izmail - Bari - Ortona (1250x/1250x), $/t change between 2021-01-11 and 2021-03-29? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2021 Handysize/Supramax Wheat/corn 5-6,000t Reni/Izmail - Bari - Ortona rate started at 23.6 $/t on 2021-01-11, ended at 29.2 $/t on 2021-03-29, a change of 23.7288 % [cite:obs:34326258439407376][cite:obs:1001691648201702198][cite:obs:843429936167875338] Start value on 2021-01-11 was 23.6 $/t [cite:obs:34326258439407376] End value on 2021-03-29 was 29.2 $/t [cite:obs:1001691648201702198] Percentage change over the window was 23.7288 % [cite:obs:843429936167875338]",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001796
+  },
+  {
+   "item_id": "G-083",
+   "type": "f_summary_trend",
+   "question": "How did the 2023 year for Handysize/Supramax / Limestone, 50,000t, Mina Saqr - Paradip (10000x/7000x), $/t change between 2023-02-27 and 2023-05-15? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2023 Handysize/Supramax Limestone, 50,000t, Mina Saqr - Paradip (10000x/7000x) rate started at 10.0 $/t and ended at 11.8 $/t, a percentage change of 18.0 [cite:obs:664418390603446907]. The 2023 series window shows first 10.0 $/t, last 11.8 $/t and pct_change 18.0 [cite:obs:664418390603446907]. The 2023-05-15 observation is 11.8 $/t [cite:obs:664418390603446907].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001611
+  },
+  {
+   "item_id": "G-084",
+   "type": "f_summary_trend",
+   "question": "How did the Value for Supramax / Dry Bulk / Ballast tonnage at anchor in East / seasonal change between 2025-11-02 and 2026-01-18? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014675
+  },
+  {
+   "item_id": "G-085",
+   "type": "f_summary_trend",
+   "question": "How did the French wheat, calc. CFR Algeria, $/t for Handysize/Supramax / French wheat, CFR Algeria change between 2024-06-10 and 2024-08-26? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The French wheat CFR Algeria price for Handysize/Supramax started at 240.2 $/t and ended at 250.5 $/t, a change of 4.2881 % [cite:obs:172434397684019991]. The end value on 2024-08-26 was 250.5 $/t [cite:obs:172434397684019991]. The window's first value was 240.2 $/t and its last was 250.5 $/t [cite:obs:172434397684019991]. The percentage change over the window was 4.2881 % [cite:obs:172434397684019991].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001622
+  },
+  {
+   "item_id": "G-086",
+   "type": "f_summary_trend",
+   "question": "How did the Utilisation for Aframax / Crude Tankers / Utilisation vs Baltic rates / weekly change between 2025-03-16 and 2025-06-01? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016336
+  },
+  {
+   "item_id": "G-087",
+   "type": "f_summary_trend",
+   "question": "How did the 2023 year for Handysize/Supramax / Wheat / corn, 25-30,000t, Constanta - SpanMed (8000x/8000x), $/t change between 2023-06-19 and 2023-09-04? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The end value on 2023-09-04 was 19.0 $/t [cite:obs:395839178423765233].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001666
+  },
+  {
+   "item_id": "G-088",
+   "type": "f_summary_trend",
+   "question": "How did the Change pct for IOPLI62 / Port Lump FOT Qingdao / RMB/wet tonne change between 2024-02-15 and 2024-03-01? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014625
+  },
+  {
+   "item_id": "G-089",
+   "type": "f_summary_trend",
+   "question": "How did the Change pct for USD/INR change between 2025-12-16 and 2026-03-17? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013454
+  },
+  {
+   "item_id": "G-090",
+   "type": "f_summary_trend",
+   "question": "How did the 2022 year for Handysize/Supramax / Wheat / corn, 25-30,000t wheat, Chornomorsk - SpanMed (8000x/8000x), $/t change between 2022-01-24 and 2022-09-12? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2022 Handysize/Supramax wheat/corn 25-30,000t Chornomorsk\u2013SpanMed rate started at 20.6 $/t on 2022-01-24 and ended at 45.6 $/t on 2022-09-12, but the percentage change is not stated in the results [cite:obs:83426987618507212][cite:obs:379658041085639914]. Start value: 20.6 $/t on 2022-01-24 [cite:obs:83426987618507212]. End value: 45.6 $/t on 2022-09-12 [cite:obs:379658041085639914]. No percentage change between these two dates appears in the results [cite:obs:83426987618507212][cite:obs:379658041085639914].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001909
+  },
+  {
+   "item_id": "G-091",
+   "type": "f_summary_trend",
+   "question": "How did the Tce usd per day for TC21 / USG / Caribs / \u2193 Softer change between 2024-11-29 and 2025-04-11? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2025-04-11 observation for this series was 12379.0 [cite:obs:1094989360544919].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001615
+  },
+  {
+   "item_id": "G-092",
+   "type": "f_summary_trend",
+   "question": "How did the 2026 year for Coaster / Steels, 5-6,000t, Nemrut - Sousse (2000x/1250x), $/t change between 2025-12-29 and 2026-03-16? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2026 year series for Coaster / Steels, 5-6,000t, Nemrut - Sousse (2000x/1250x), $/t started at 25.5 $/t and ended at 28.0 $/t, a percentage change of 9.8039 [cite:obs:484614321257015825][cite:obs:556064957604873936][cite:obs:235121935871921644]. The start value of 25.5 $/t is the first value in the 2026 year series window [cite:obs:484614321257015825]. The end value of 28.0 $/t is recorded on 2026-03-16 [cite:obs:556064957604873936]. The window reports a pct_change of 9.8039 for the 2026 year series [cite:obs:235121935871921644].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001611
+  },
+  {
+   "item_id": "G-093",
+   "type": "f_summary_trend",
+   "question": "How did the Tce usd day current for VLCC / 260k WAF-CHINA change between 2021-07-20 and 2021-10-12? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The TCE usd/day current for VLCC / 260k WAF-CHINA moved from -1930.0 to -16435.0 between 2021-07-20 and 2021-10-12, a percentage change of 751.5544 [cite:obs:791243013361098446][cite:obs:93160404988997453]. The end value on 2021-10-12 was -16435.0 [cite:obs:791243013361098446]. The window's first value was -1930.0 and last value was -16435.0, with pct_change 751.5544 [cite:obs:791243013361098446]. The prior-day series tce_usd_day_prev ended at -16009.0 on 2021-10-12 [cite:obs:93160404988997453].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001795
+  },
+  {
+   "item_id": "G-094",
+   "type": "f_summary_trend",
+   "question": "How did the Tce usd day prev for Aframax / 100k BALTIC/UKC change between 2021-12-28 and 2022-03-22? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The Tce usd day prev for Aframax / 100k BALTIC/UKC started at -218.0 and ended at 262312.0 between 2021-12-28 and 2022-03-22, with a reported percentage change of -120426.6055 [cite:series:s:2f40b659a0e28294]. The series window over this period has 24 periods with a first value of -218.0 and a last value of 262312.0 [cite:series:s:2f40b659a0e28294]. The end value of 262312.0 is recorded for period 2022-03-22 in the intermodal_tanker_spot_series::tce_usd_day_prev | Aframax/100k BALTIC/UKC series [cite:obs:1092911188502771101]. The reported pct_change for the window is -120426.6055 [cite:series:s:2f40b659a0e28294].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.01994
+  },
+  {
+   "item_id": "G-095",
+   "type": "f_summary_trend",
+   "question": "How did the 2023 year for Handysize/Supramax / Corn / soybeans, 10,000t, POC - Alexandria (3000x/2000x), $/t change between 2023-10-16 and 2023-12-25? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2023 Handysize/Supramax Corn/soybeans, 10,000t, POC - Alexandria (3000x/2000x) rate started at 64.1 $/t on 2023-10-16 and ended at 43.1 $/t on 2023-12-25 [cite:obs:858696508694818499][cite:obs:155821924592026670]. Start value on 2023-10-16 was 64.1 $/t [cite:obs:858696508694818499]. End value on 2023-12-25 was 43.1 $/t [cite:obs:155821924592026670].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001679
+  },
+  {
+   "item_id": "G-096",
+   "type": "f_summary_trend",
+   "question": "How did the 2023 year for Handysize/Supramax / Soybeans / corn, 5-6,000t, POC - Alexandria (1500x/1500x), $/t change between 2023-10-16 and 2023-12-25? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2023 Handysize/Supramax Soybeans/corn, 5-6,000t, POC - Alexandria (1500x/1500x) rate started at 61.9 $/t on 2023-10-16 and ended at 37.4 $/t on 2023-12-25 [cite:obs:160483138492746466][cite:obs:1022571268654162098]. Start value: 61.9 $/t on 2023-10-16 [cite:obs:160483138492746466]. End value: 37.4 $/t on 2023-12-25 [cite:obs:1022571268654162098].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001993
+  },
+  {
+   "item_id": "G-097",
+   "type": "f_summary_trend",
+   "question": "How did the Change pct for VLCC / 300k / 10 years change between 2026-01-30 and 2026-04-17? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The 2026-04-17 change_pct observation for VLCC / 300k / 10 years is 0.0 [cite:obs:661410888957065428].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001688
+  },
+  {
+   "item_id": "G-098",
+   "type": "f_summary_trend",
+   "question": "How did the Change pct for BPI change between 2024-03-26 and 2024-06-18? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013485
+  },
+  {
+   "item_id": "G-099",
+   "type": "f_summary_trend",
+   "question": "How did the 2020 year for Coaster / Fertilizers, 4,000t, Klaipeda - N.Spain (2500x/2500x), $/t change between 2020-09-07 and 2020-11-23? State the start value, the end value and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008362
+  },
+  {
+   "item_id": "G-100",
+   "type": "f_summary_trend",
+   "question": "How did the Tce usd day prev for VLCC / 260k WAF-CHINA change between 2023-05-30 and 2023-08-22? State the start value, the end value and the percentage change.",
+   "status": "ok",
+   "answer": "The TCE usd/day prev for VLCC / 260k WAF-CHINA moved from 47227.0 on 2023-05-30 to 28077.0 on 2023-08-22, a change of -40.5488% [cite:obs:123588794073439904]. The end value on 2023-08-22 was 28077.0 [cite:obs:123588794073439904]. The start value at the beginning of the 24-period window was 47227.0 [cite:obs:123588794073439904]. The percentage change over the window was -40.5488% [cite:obs:123588794073439904].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001783
+  },
+  {
+   "item_id": "G-101",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2022-06-13, what was the latest 2022 year for Coaster / Fertilizers, 4,000t, Klaipeda - ARA (2000c/2000x), \u20ac/t and for which period? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011292
+  },
+  {
+   "item_id": "G-102",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2026-09-30, what was the latest Change pct for Mac Fines 60.8% / port_stock_cny / Fines / yuan/wmt and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The report notes Qingdao port spot on SMM's basis rose 2 yuan/wmt across the board on the final session before the holiday, with Mac Fines at 667 yuan/wmt [cite:chunk:ed25f766da217b153ec67fbd06cc8427].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.017165
+  },
+  {
+   "item_id": "G-103",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2021-10-15, what was the latest Change pct for VLCC / 310k / 5 years and for which period? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015511
+  },
+  {
+   "item_id": "G-104",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2023-03-27, what was the latest 2023 year for Handysize/Supramax / Coal, 40,000t, Samarinda - Guangzhou (8000c/10000c), $/t and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest 2023 value for Handysize/Supramax Coal, 40,000t, Samarinda - Guangzhou (8000c/10000c) was 10.7 $/t for the period 2023-03-27 [cite:obs:659762757677128810]. The 2023 series observation for 2023-03-27 shows 10.7 $/t [cite:obs:659762757677128810]. The prior 2023 observation was 12.5 $/t for 2023-03-20 [cite:obs:1028540756245529009]. The 2023 series window as of 2023-03-27 had last value 10.7 $/t [cite:obs:659762757677128810].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001734
+  },
+  {
+   "item_id": "G-105",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2022-03-22, what was the latest Change pct for Handysize 32K 6mnt TC / 32K 6mnt TC and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "As known on 2022-03-22, the latest Change pct for Handysize 32K 6mnt TC / 32K 6mnt TC was 0.0% for the period 2022-03-22 [cite:obs:954688626804876617]. The observation for period 2022-03-22 shows a raw cell of 0.0% [cite:obs:954688626804876617]. That observation was published on 2022-03-22 [cite:obs:954688626804876617].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.002052
+  },
+  {
+   "item_id": "G-106",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2023-11-18, what was the latest Price high for Gaddani, Pakistan / Pakistan / IMPROVING and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest Price high for Gaddani, Pakistan / Pakistan / IMPROVING as known on 2023-11-18 was 530.0 for the period 2023-11-18 to 2023-11-18 [cite:obs:1112596289039629675][cite:obs:485277001636690284]. The observation with value 530.0 has period_from 2023-11-18 and period_to 2023-11-18 [cite:obs:1112596289039629675]. A second observation with value 530.0 also has period_from 2023-11-18 and period_to 2023-11-18 [cite:obs:485277001636690284]. Both observations were published_at 2023-11-18 [cite:obs:1112596289039629675][cite:obs:485277001636690284].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.00187
+  },
+  {
+   "item_id": "G-107",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2025-12-16, what was the latest Value for VLCC / Crude Tankers / Laden tonnage at anchor in Pacific / seasonal and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest Value for VLCC / Crude Tankers / Laden tonnage at anchor in Pacific / seasonal, as known on 2025-12-16, was 9.447 mdwt for 2025 week 50 [cite:chunk:1b30506bda553747bb9b8090c976b41a]. This value comes from the Drewry AIS Crude VLCC Week 50 2025 report, published on 2025-12-16, which is the latest document available on or before that date [cite:chunk:1b30506bda553747bb9b8090c976b41a]. The report presents one line per year 2023-2025, with the latest 2025 week 50 value recorded as 9.447 (mdwt) [cite:chunk:1b30506bda553747bb9b8090c976b41a].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.009504
+  },
+  {
+   "item_id": "G-108",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2022-11-01, what was the latest Monthly avg spot dayrate for 2022-01 / PSVs > 900m2 and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "As known on 2022-11-01, the latest Monthly avg spot dayrate for 2022-01 / PSVs > 900m2 was 6701.0 GBP/day, for the period 2022-11-01 to 2022-11-01 [cite:obs:365972394201457585]. The series is seabrokers_osv_monthly_history_series::monthly_avg_spot_dayrate | 2022-01 PSVs > 900m2, unit GBP/day [cite:obs:365972394201457585]. The observation for period 2022-11-01 has value 6701.0 GBP/day, published_at 2022-11-01 [cite:obs:365972394201457585]. The 2022-01-01 observation in the same series also shows 6701.0 GBP/day [cite:obs:283197913579363479].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001861
+  },
+  {
+   "item_id": "G-109",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2023-04-10, what was the latest 2023 year for Handysize/Supramax / Wheat / corn, 5-6,000t, Constanta - Alexandria (2500x/1750x), $/t and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest 2023 value for Handysize/Supramax / Wheat / corn, 5-6,000t, Constanta - Alexandria (2500x/1750x) was 31.5 $/t for the period 2023-04-10 [cite:obs:620008094014698323]. The 2023 series observation for 2023-04-10 shows a value of 31.5 $/t [cite:obs:620008094014698323]. The prior 2023 observation for 2023-04-03 was also 31.5 $/t [cite:obs:1065158125271865844]. The 2023 series is named \"2023 year | Handysize/Supramax\\u001fWheat / corn, 5-6,000t, Constanta - Alexandria (2500x/1750x), $/t\" with unit $/t [cite:obs:620008094014698323].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.000755
+  },
+  {
+   "item_id": "G-110",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2026-08-24, what was the latest Gulf of Finland (St-Pb) - ARA RV, 3,000 DWCC coaster for Coaster / Average round voyage TCEs (given backhaul leg in ballast), $/day and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest Gulf of Finland (St-Pb) - ARA RV, 3,000 DWCC coaster average round voyage TCE (given backhaul leg in ballast) was 1786.1 $/day for the period 2026-08-24 to 2026-08-24 [cite:obs:117363482986120835]. The series is \"Gulf of Finland (St-Pb) - ARA RV, 3,000 DWCC coaster | Coaster\u241fAverage round voyage TCEs (given backhaul leg in ballast), $/day\" with unit $/day [cite:obs:117363482986120835]. The prior observation was 1762.7 $/day for 2026-08-17 to 2026-08-17 [cite:obs:365419652059284430]. The observation was published on 2026-08-24 [cite:obs:117363482986120835].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.00194
+  },
+  {
+   "item_id": "G-111",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2024-04-01, what was the latest 2024 year for Handysize/Supramax / Scrap (sf 55-58`), 40-45,000 t, ARAG - TurkMed (8000x/7000c), $/t and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest 2024 value for Handysize/Supramax Scrap (sf 55-58`), 40-45,000 t, ARAG - TurkMed (8000x/7000c) was 41.0 $/t for the period 2024-04-01 [cite:obs:322796791806266974]. The series is named \"2024 year | Handysize/Supramax Scrap (sf 55-58`), 40-45,000 t, ARAG - TurkMed (8000x/7000c), $/t\" with unit $/t [cite:obs:322796791806266974]. The prior week's value was 43.0 $/t for the period 2024-03-25 [cite:obs:686168547832418178]. The 2024 window's last value is 41.0 $/t [cite:obs:322796791806266974].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001961
+  },
+  {
+   "item_id": "G-112",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2024-09-02, what was the latest 2024 year for Handysize/Supramax / Scrap, 40-45,000 (sf 55-58`), ARAG - Turkiye (8000x/7000c), $/t and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest 2024 value for Handysize/Supramax Scrap, 40-45,000 (sf 55-58`), ARAG - Turkiye (8000x/7000c) was 18.0 $/t for the period 2024-09-02 to 2024-09-02 [cite:obs:456098611193011699]. The 2024 series records 18.0 $/t on 2024-09-02, published 2024-09-02 [cite:obs:456098611193011699]. The prior week's value was 18.5 $/t for 2024-08-26 to 2024-08-26 [cite:obs:1086646214182200620]. The series unit is $/t with 52 observations [cite:obs:456098611193011699].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001736
+  },
+  {
+   "item_id": "G-113",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2022-11-07, what was the latest Gulf of Finland (St- Pb) - ARA RV, 3,000 DWCC for Coaster / Average round voyage TCE (given backhaul leg in ballast), $/day and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest Gulf of Finland (St-Pb) - ARA RV, 3,000 DWCC Coaster average round voyage TCE (given backhaul leg in ballast) was 9752.3 $/day for the period 2022-11-07 to 2022-11-07 [cite:obs:592055200580524012]. The series \"Gulf of Finland (St-Pb) - ARA RV, 3,000 DWCC coaster | Coaster Average round voyage TCE (given backhaul leg in ballast), $/day\" shows 9752.3 $/day for 2022-11-07 [cite:obs:592055200580524012]. A second matching series shows 9769.2 $/day for 2022-11-07 [cite:obs:920153017703438428]. A third matching series shows 9774.2 $/day for 2022-11-07 [cite:obs:1131816526918945378].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.000335
+  },
+  {
+   "item_id": "G-114",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2022-04-28, what was the latest Change pct for DCE / I2209 / RMB/WMT and for which period? Give the exact number and its unit.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016011
+  },
+  {
+   "item_id": "G-115",
+   "type": "g_as_known_on_date",
+   "question": "As known on 2024-06-24, what was the latest 2024 year for Handysize/Supramax / Soybeans, 50,000 t, New Orleans - ARAG (10000x/8000x), $/t and for which period? Give the exact number and its unit.",
+   "status": "ok",
+   "answer": "The latest 2024 value for Handysize/Supramax / Soybeans, 50,000 t, New Orleans - ARAG (10000x/8000x) was 27.5 $/t for the period 2024-06-24 [cite:obs:605918895721450773]. The 2024 series observation for 2024-06-24 shows value 27.5 with unit $/t [cite:obs:605918895721450773]. The prior week, 2024-06-17, also shows 27.5 $/t [cite:obs:507207610951967760].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.001846
+  },
+  {
+   "item_id": "G-116",
+   "type": "c_multihop_entity",
+   "question": "The vessel ROSCO POPLAR was reported sold on 2024-08-26 at 17.60 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.020254
+  },
+  {
+   "item_id": "G-117",
+   "type": "c_multihop_entity",
+   "question": "The vessel Western Fedora was reported sold on 2025-02-24 at 14 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008858
+  },
+  {
+   "item_id": "G-118",
+   "type": "c_multihop_entity",
+   "question": "The vessel Miao Xiang was reported sold on 2025-12-15 at 16 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "The vessel MIAO XIANG's sale was reported by Lion Shipbrokers in one document, the Lion Weekly Report published 2025-12-12 [cite:chunk:88c6f783875a11156c79ca7d98bb3bfd]. The Lion Shipbrokers weekly report lists M/V MIAO XIANG (81,983 dwt, blt 2013 Jiangsu Eastern/China) as sold for $ 16.2 mill to Greek buyers [cite:chunk:88c6f783875a11156c79ca7d98bb3bfd].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.02031
+  },
+  {
+   "item_id": "G-119",
+   "type": "c_multihop_entity",
+   "question": "The vessel SK Stellar was reported sent for demolition on 2024-11-18 at 469 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "SK Stellar's demolition sale was reported in 3 documents by 3 publications: Xclusiv Shipbrokers Inc., Star Asia Shipbroking, and Seasure Shipbroking (Blue Report, valuations by VesselsValue) [cite:chunk:1a867362c6c7e55e47b4b6768a2c86f9] [cite:chunk:f6b67706847c5d50916e3887388e7c94] [cite:chunk:206ec44166bbe6f91195130342dd6477]. Xclusiv Shipbrokers Inc. (published 2024-11-18) listed SK STELLAR, GAS, 2000, 75,135 DWT, 29,920 LDT, S. KOREA, at $469.0, AS IS SINGAPORE [cite:chunk:1a867362c6c7e55e47b4b6768a2c86f9]. Star Asia Shipbroking (published 2024-11-16) listed SK STELLAR, 29,202 LDT, 2000 / S.KOREA, LNG TANKER, at 469.50 USD/LDT LT, AS IS SINGAPORE [cite:chunk:f6b67706847c5d50916e3887388e7c94].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.019582
+  },
+  {
+   "item_id": "G-120",
+   "type": "c_multihop_entity",
+   "question": "The vessel Titanas was reported sold on 2026-03-07 at 14 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008403
+  },
+  {
+   "item_id": "G-121",
+   "type": "c_multihop_entity",
+   "question": "The vessel Atlantic Express was reported fixed on charter on 2022-11-14 at 10,250 usd_per_day. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009526
+  },
+  {
+   "item_id": "G-122",
+   "type": "c_multihop_entity",
+   "question": "The vessel AS Alva was reported sold on 2026-06-12 at 22.30 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "The AS Alva sale at 22.3 USD M was reported by one publication, Star Asia Shipbroking, in one document [cite:chunk:91c14b9dd8fa9f9bcd3c9948d51e72d4]. The Star Asia Shipbroking Week 24 Market Report, published 2026-06-12, lists AS ALVA as a SUB PMAX of 2,015 TEU built 2008 / CHINA sold at 22.3 USD M to an undisclosed buyer [cite:chunk:91c14b9dd8fa9f9bcd3c9948d51e72d4]. The only other document mentioning AS Alva is a Banchero Costa weekly from 2024-06-03, which reports a charter fixing to MSC at 15500 $ for 24 months, not a sale [cite:chunk:3444db8d1a632966f9e8ac8ec223cdd2].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.017537
+  },
+  {
+   "item_id": "G-123",
+   "type": "c_multihop_entity",
+   "question": "The vessel YM WARRANTY / YM WELLBEING / YM WELLSPRING was reported sold on 2023-08-19 at 306 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011196
+  },
+  {
+   "item_id": "G-124",
+   "type": "c_multihop_entity",
+   "question": "The vessel Cmb Permeke was reported sold on 2024-11-16 at 34 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.020004
+  },
+  {
+   "item_id": "G-125",
+   "type": "c_multihop_entity",
+   "question": "The vessel Wu Zhou 6 was reported sold on 2024-08-26 at 18.50 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015193
+  },
+  {
+   "item_id": "G-126",
+   "type": "c_multihop_entity",
+   "question": "The vessel Nord Nanami was reported sold on 2025-02-17 at 13.50 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009622
+  },
+  {
+   "item_id": "G-127",
+   "type": "c_multihop_entity",
+   "question": "The vessel Heung-A Tokyo was reported sent for demolition on 2024-05-14 at 581 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010472
+  },
+  {
+   "item_id": "G-128",
+   "type": "c_multihop_entity",
+   "question": "The vessel MEDKON QUO was reported fixed on charter on 2025-07-28 at 16,000 usd_per_day. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014203
+  },
+  {
+   "item_id": "G-129",
+   "type": "c_multihop_entity",
+   "question": "The vessel Ying Hao 03 was reported sold on 2024-05-27 at 17.20 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016781
+  },
+  {
+   "item_id": "G-130",
+   "type": "c_multihop_entity",
+   "question": "The vessel Nordic Malmoe was reported sold on 2021-10-29 at 16.70 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01117
+  },
+  {
+   "item_id": "G-131",
+   "type": "c_multihop_entity",
+   "question": "The vessel Osaka was reported sold on 2022-09-18 at 60 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "The vessel Osaka (PANAMAX, 4,506 TEU, built 2008 in S. KOREA) at 60.0 million USD was reported in 1 document, published by Star Asia Shipbroking [cite:chunk:2f9f23c63108f4fc5295dca5bbe5bb25]. The report appears in the Star Asia Shipbroking broker weekly published 2022-09-18, listing OSAKA at a price of 60.0 (MILLION) USD with undisclosed buyers [cite:chunk:2f9f23c63108f4fc5295dca5bbe5bb25]. No other publication in the search results published on or before 2022-09-18 reported this sale [cite:chunk:2f9f23c63108f4fc5295dca5bbe5bb25].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.016102
+  },
+  {
+   "item_id": "G-132",
+   "type": "c_multihop_entity",
+   "question": "The vessel Tomini Nobility was reported sold on 2024-09-30 at 30 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013328
+  },
+  {
+   "item_id": "G-133",
+   "type": "c_multihop_entity",
+   "question": "The vessel SK Splendor was reported sent for demolition on 2024-11-18 at 469 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.020246
+  },
+  {
+   "item_id": "G-134",
+   "type": "c_multihop_entity",
+   "question": "The vessel Joy was reported sold on 2026-05-19 at 31 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013797
+  },
+  {
+   "item_id": "G-135",
+   "type": "c_multihop_entity",
+   "question": "The vessel Seacon 9 was reported sold on 2024-08-26 at 14.70 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.012384
+  },
+  {
+   "item_id": "G-136",
+   "type": "c_multihop_entity",
+   "question": "The vessel Warnow Whale was reported sold on 2025-11-07 at 13 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.012949
+  },
+  {
+   "item_id": "G-137",
+   "type": "c_multihop_entity",
+   "question": "The vessel YK Sovereign was reported sent for demolition on 2024-05-14 at 620 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014812
+  },
+  {
+   "item_id": "G-138",
+   "type": "c_multihop_entity",
+   "question": "The vessel SDTR Dora was reported sold on 2025-06-09 at 24.65 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.019451
+  },
+  {
+   "item_id": "G-139",
+   "type": "c_multihop_entity",
+   "question": "The vessel Green Egersund was reported sent for demolition on 2025-07-19 at 440 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013659
+  },
+  {
+   "item_id": "G-140",
+   "type": "c_multihop_entity",
+   "question": "The vessel Atlantik Miracle was reported sold on 2022-09-02 at 7 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.012655
+  },
+  {
+   "item_id": "G-141",
+   "type": "c_multihop_entity",
+   "question": "The vessel Sky Pride was reported sold on 2023-02-14 at 8.50 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "The vessel Sky Pride's sale was reported by the publication VesselsValue (via Hellenic Shipping News) in a single document [cite:chunk:cd4c15cc29f4fe409667be775893d70c]. The document is the VesselsValue weekly report published on 2023-02-14, which lists Sky Pride as a Feedermax of 962 TE [cite:chunk:cd4c15cc29f4fe409667be775893d70c]. No other publication in the provided results dated on or before 2023-02-14 mentions the Sky Pride sale [cite:chunk:cd4c15cc29f4fe409667be775893d70c].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.01264
+  },
+  {
+   "item_id": "G-142",
+   "type": "c_multihop_entity",
+   "question": "The vessel Monemvasia was reported fixed on charter on 2022-11-14 at 17,300 usd_per_day. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.00895
+  },
+  {
+   "item_id": "G-143",
+   "type": "c_multihop_entity",
+   "question": "The vessel Interlink Affinity was reported sold on 2022-01-28 at 25 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014178
+  },
+  {
+   "item_id": "G-144",
+   "type": "c_multihop_entity",
+   "question": "The vessel Federal Iris was reported sold on 2023-05-23 at 30 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009064
+  },
+  {
+   "item_id": "G-145",
+   "type": "c_multihop_entity",
+   "question": "The vessel Pan Energen was reported sold on 2024-11-11 at 16.40 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "The sale of PAN ENERGEN at 16.4 million USD was reported by Star Asia Shipbroking, in a single document, its Week 45 market report published 2024-11-09 [cite:chunk:05e20ded9e02801f2d38ccdc7a9f008b]. The Star Asia Shipbroking Week 45 report lists PAN ENERGEN, KMAX, 81,170 dwt, built 2012 in China, sold at 16.4 million USD to Turkish buyers [cite:chunk:05e20ded9e02801f2d38ccdc7a9f008b]. The Advanced Shipping & Trading Week 45 report published 2024-11-08 mentions the \"Pan Energen\" 81/2012 New Times, China, but the provided snippet does not show a sale price of 16.4 [cite:chunk:f2f3e31bd78c11ed8552fb0206e3ccf6].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.014934
+  },
+  {
+   "item_id": "G-146",
+   "type": "c_multihop_entity",
+   "question": "The vessel Crude Centurion was reported sold on 2024-12-23 at 33.25 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014273
+  },
+  {
+   "item_id": "G-147",
+   "type": "c_multihop_entity",
+   "question": "The vessel Hamburg Trader was reported fixed on charter on 2023-10-02 at 12,000 usd_per_day. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014141
+  },
+  {
+   "item_id": "G-148",
+   "type": "c_multihop_entity",
+   "question": "The vessel RTM Cartier was reported sold on 2026-04-21 at 90 usd_m. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.018697
+  },
+  {
+   "item_id": "G-149",
+   "type": "c_multihop_entity",
+   "question": "The vessel DK 03 was reported sold on 2025-07-05 at 388 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014338
+  },
+  {
+   "item_id": "G-150",
+   "type": "c_multihop_entity",
+   "question": "The vessel Lady Cedros was reported sent for demolition on 2024-12-06 at 467 usd_per_ldt. Which publications reported it, and in how many documents? List the publication names.",
+   "status": "ok",
+   "answer": "Lady Cedros was reported sent for demolition at 467 $/ldt in 4 documents, published by Advanced Shipping & Trading, Star Asia Shipbroking, Intermodal Shipbrokers, and Seasure Shipbroking (Blue Report, valuations by VesselsValue) [cite:chunk:28e1e4abafb45a9c0c1aedcf9c1d0259] [cite:chunk:678c81783430542ccd47c7483a3be8de] [cite:chunk:04c503216b057a2e585b2dedaaa23535] [cite:chunk:6ff0b388c16399a7306d0b7300d9de50]. Advanced Shipping & Trading's Week 49 report lists Bulker Lady Cedros, 1998, 17.870 Ldt, at 467 $/ldt for Bangladesh, HKC recycling [cite:chunk:28e1e4abafb45a9c0c1aedcf9c1d0259]. Star Asia Shipbroking's Week 48 report lists LADY CEDROS, 17,823 LDT, 1998 / JAPAN, BULKER, at 467 USD/LDT LT [cite:chunk:678c81783430542ccd47c7483a3be8de]. Intermodal Shipbrokers' Week 48 report lists LADY CEDROS, 151,249 size, 17,870 Ldt, built 1998 NKK, Japan, at $ 467/Ldt [cite:chunk:04c503216b057a2e585b2dedaaa23535]. Seasure Shipbroking's WK-49-24 report lists LADY CEDROS, BC, 151249 DWT, 17823 LDT, built 1998 Nippon Kokan, at 467 $/LDT [cite:chunk:6ff0b388c16399a7306d0b7300d9de50].",
+   "model": "glm-5.3",
+   "escalated": true,
+   "cost_usd": 0.018582
+  },
+  {
+   "item_id": "G-151",
+   "type": "d_event_market",
+   "question": "After the 2026-03-07 report of the vessel sale (reported by Seasure Shipbroking (Blue Report, valuations by VesselsValue)), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2026-03-03 and on 2026-03-31 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016241
+  },
+  {
+   "item_id": "G-152",
+   "type": "d_event_market",
+   "question": "After the 2025-12-15 report of the vessel sale (reported by Seasure Shipbroking (Blue Report, valuations by VesselsValue)), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2025-12-09 and on 2026-01-13 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.0157
+  },
+  {
+   "item_id": "G-153",
+   "type": "d_event_market",
+   "question": "After the 2025-07-28 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2025-07-22 and on 2025-08-26 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.017233
+  },
+  {
+   "item_id": "G-154",
+   "type": "d_event_market",
+   "question": "After the 2024-11-18 report of the vessel sale (reported by Xclusiv Shipbrokers Inc.), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-11-12 and on 2024-12-17 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.018372
+  },
+  {
+   "item_id": "G-155",
+   "type": "d_event_market",
+   "question": "After the 2023-02-14 report of the vessel sale (reported by VesselsValue (via Hellenic Shipping News)), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2023-02-07 and on 2023-03-14 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016582
+  },
+  {
+   "item_id": "G-156",
+   "type": "d_event_market",
+   "question": "After the 2024-08-26 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-08-20 and on 2024-09-24 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01657
+  },
+  {
+   "item_id": "G-157",
+   "type": "d_event_market",
+   "question": "After the 2022-11-14 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2022-11-08 and on 2022-12-13 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01711
+  },
+  {
+   "item_id": "G-158",
+   "type": "d_event_market",
+   "question": "After the 2022-01-28 report of the vessel sale (reported by Clarksons Hellas), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2022-01-25 and on 2022-02-22 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.019926
+  },
+  {
+   "item_id": "G-159",
+   "type": "d_event_market",
+   "question": "After the 2022-09-18 report of the vessel sale (reported by Star Asia Shipbroking), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2022-09-13 and on 2022-10-18 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016918
+  },
+  {
+   "item_id": "G-160",
+   "type": "d_event_market",
+   "question": "After the 2024-08-26 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-08-20 and on 2024-09-24 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01966
+  },
+  {
+   "item_id": "G-161",
+   "type": "d_event_market",
+   "question": "After the 2024-09-30 report of the vessel sale (reported by Seasure Shipbroking (Blue Report, valuations by VesselsValue)), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-09-24 and on 2024-10-29 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015915
+  },
+  {
+   "item_id": "G-162",
+   "type": "d_event_market",
+   "question": "After the 2024-11-18 report of the vessel sale (reported by Xclusiv Shipbrokers Inc.), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-11-12 and on 2024-12-17 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.018758
+  },
+  {
+   "item_id": "G-163",
+   "type": "d_event_market",
+   "question": "After the 2026-06-12 report of the vessel sale (reported by Star Asia Shipbroking), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2026-06-09 and on 2026-07-07 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016765
+  },
+  {
+   "item_id": "G-164",
+   "type": "d_event_market",
+   "question": "After the 2025-11-07 report of the vessel sale (reported by Star Asia Shipbroking), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2025-11-04 and on 2025-12-02 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.017489
+  },
+  {
+   "item_id": "G-165",
+   "type": "d_event_market",
+   "question": "After the 2024-05-14 report of the vessel sale (reported by Intermodal Shipbrokers), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-04-30 and on 2024-06-11 and the percentage change.",
+   "status": "ok",
+   "answer": "The Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD was 4.8% on 2024-04-30, but no value for 2024-06-11 appears in the results, so the percentage change cannot be given [cite:obs:380605854888279838]. On 2024-04-30 the change_pct value was 4.8% [cite:obs:380605854888279838]. The results only cover documents published on or before 2024-04-30 and contain no 2024-06-11 observation [cite:obs:380605854888279838].",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": false,
+   "cost_usd": 0.002022
+  },
+  {
+   "item_id": "G-166",
+   "type": "d_event_market",
+   "question": "After the 2025-07-05 report of the vessel sale (reported by Star Asia Shipbroking), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2025-07-01 and on 2025-07-29 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.018224
+  },
+  {
+   "item_id": "G-167",
+   "type": "d_event_market",
+   "question": "After the 2024-05-27 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-05-21 and on 2024-06-25 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.018212
+  },
+  {
+   "item_id": "G-168",
+   "type": "d_event_market",
+   "question": "After the 2022-11-14 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2022-11-08 and on 2022-12-13 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016507
+  },
+  {
+   "item_id": "G-169",
+   "type": "d_event_market",
+   "question": "After the 2022-09-02 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2022-08-30 and on 2022-09-27 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.017312
+  },
+  {
+   "item_id": "G-170",
+   "type": "d_event_market",
+   "question": "After the 2025-02-17 report of the vessel sale (reported by Seasure Shipbroking (Blue Report, valuations by VesselsValue)), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2025-02-11 and on 2025-03-18 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015387
+  },
+  {
+   "item_id": "G-171",
+   "type": "d_event_market",
+   "question": "After the 2023-10-02 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2023-09-26 and on 2023-10-31 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016812
+  },
+  {
+   "item_id": "G-172",
+   "type": "d_event_market",
+   "question": "After the 2024-08-26 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-08-20 and on 2024-09-24 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.007364
+  },
+  {
+   "item_id": "G-173",
+   "type": "d_event_market",
+   "question": "After the 2023-05-23 report of the vessel sale (reported by VesselsValue (via Hellenic Shipping News)), how did the 2023 year for Coaster / Steel billets, 5-6,000t, Novorossiysk - Diliskelesi (2000c/2000x), $/t move over the following month? Give the value on 2023-05-22 and on 2023-06-19 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016669
+  },
+  {
+   "item_id": "G-174",
+   "type": "d_event_market",
+   "question": "After the 2024-11-11 report of the vessel sale (reported by Banchero Costa), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-11-05 and on 2024-12-10 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.017808
+  },
+  {
+   "item_id": "G-175",
+   "type": "d_event_market",
+   "question": "After the 2024-12-23 report of the vessel sale (reported by Xclusiv Shipbrokers Inc.), how did the Change pct for TSAKOS ENERGY NAVIGATION / NYSE / USD move over the following month? Give the value on 2024-12-17 and on 2025-01-21 and the percentage change.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.018138
+  },
+  {
+   "item_id": "G-176",
+   "type": "e_sec_section",
+   "question": "In Ardmore Shipping Corp's SEC 20F filed 2016-04-06, which section (Item 9) discusses Dilution? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009095
+  },
+  {
+   "item_id": "G-177",
+   "type": "e_sec_section",
+   "question": "In SFL Corporation Ltd's SEC 20F filed 2016-04-01, which section (Item 10) discusses Publicly-Traded? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008046
+  },
+  {
+   "item_id": "G-178",
+   "type": "e_sec_section",
+   "question": "In DHT Holdings, Inc.'s SEC 20F filed 2015-03-19, which section (Item 15) discusses Sponsoring? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008981
+  },
+  {
+   "item_id": "G-179",
+   "type": "e_sec_section",
+   "question": "In EuroDry Ltd.'s SEC 20F filed 2019-04-30, which section (Item 3) discusses Unlike? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008511
+  },
+  {
+   "item_id": "G-180",
+   "type": "e_sec_section",
+   "question": "In Seanergy Maritime Holdings Corp.'s SEC 20F filed 2015-04-30, which section (Item 7) discusses Atrion? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010716
+  },
+  {
+   "item_id": "G-181",
+   "type": "e_sec_section",
+   "question": "In Scorpio Tankers Inc.'s SEC 20F filed 2018-03-23, which section (Item 6) discusses Marianne? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008501
+  },
+  {
+   "item_id": "G-182",
+   "type": "e_sec_section",
+   "question": "In Golden Ocean Group Ltd's SEC 20F filed 2020-03-12, which section (Item 7) discusses Folketrygdfondet? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008591
+  },
+  {
+   "item_id": "G-183",
+   "type": "e_sec_section",
+   "question": "In Star Bulk Carriers Corp.'s SEC 20F filed 2025-03-19, which section (Item 11) discusses Expiry? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008733
+  },
+  {
+   "item_id": "G-184",
+   "type": "e_sec_section",
+   "question": "In Ardmore Shipping Corp's SEC 20F filed 2019-02-15, which section (Item 15) discusses Treadway? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009542
+  },
+  {
+   "item_id": "G-185",
+   "type": "e_sec_section",
+   "question": "In Globus Maritime Ltd's SEC 20F filed 2019-03-28, which section (Item 7) discusses Counsel? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009259
+  },
+  {
+   "item_id": "G-186",
+   "type": "e_sec_section",
+   "question": "In Star Bulk Carriers Corp.'s SEC 20F filed 2016-03-22, which section (Item 5) discusses Patents? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009735
+  },
+  {
+   "item_id": "G-187",
+   "type": "e_sec_section",
+   "question": "In Teekay Tankers Ltd.'s SEC 20F filed 2024-03-15, which section (Item 16) discusses Engagements? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008974
+  },
+  {
+   "item_id": "G-188",
+   "type": "e_sec_section",
+   "question": "In Navigator Holdings Ltd.'s SEC 20F filed 2018-03-05, which section (Item 11) discusses British? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008782
+  },
+  {
+   "item_id": "G-189",
+   "type": "e_sec_section",
+   "question": "In Seanergy Maritime Holdings Corp.'s SEC 20F filed 2015-04-21, which section (Item 10) discusses Non-Corporate? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010172
+  },
+  {
+   "item_id": "G-190",
+   "type": "e_sec_section",
+   "question": "In Star Bulk Carriers Corp.'s SEC 20F filed 2020-03-27, which section (Item 6) discusses Schmitz? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008843
+  },
+  {
+   "item_id": "G-191",
+   "type": "e_sec_section",
+   "question": "In Genco Shipping & Trading Ltd's SEC 10K filed 2015-04-30, which section (Item 13) discusses Omnibus? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008419
+  },
+  {
+   "item_id": "G-192",
+   "type": "e_sec_section",
+   "question": "In Genco Shipping & Trading Ltd's SEC 10K filed 2017-03-28, which section (Item 1a) discusses Reform? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008512
+  },
+  {
+   "item_id": "G-193",
+   "type": "e_sec_section",
+   "question": "In International Seaways, Inc.'s SEC 10K filed 2024-02-29, which section (Item 8) discusses Unrecognized? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008136
+  },
+  {
+   "item_id": "G-194",
+   "type": "e_sec_section",
+   "question": "In Star Bulk Carriers Corp.'s SEC 20F filed 2017-03-22, which section (Item 8) discusses Dollar-for-Dollar? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011969
+  },
+  {
+   "item_id": "G-195",
+   "type": "e_sec_section",
+   "question": "In Ardmore Shipping Corp's SEC 20F filed 2023-03-24, which section (Item 15) discusses Treadway? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010257
+  },
+  {
+   "item_id": "G-196",
+   "type": "e_sec_section",
+   "question": "In Nordic American Tankers Ltd's SEC 20F filed 2022-05-11, which section (Item 15) discusses Sponsoring? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.00857
+  },
+  {
+   "item_id": "G-197",
+   "type": "e_sec_section",
+   "question": "In Seanergy Maritime Holdings Corp.'s SEC 20F filed 2016-04-20, which section (Item 10) discusses Attached? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013223
+  },
+  {
+   "item_id": "G-198",
+   "type": "e_sec_section",
+   "question": "In Seanergy Maritime Holdings Corp.'s SEC 20F filed 2017-04-28, which section (Item 10) discusses Publicly-Traded? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009946
+  },
+  {
+   "item_id": "G-199",
+   "type": "e_sec_section",
+   "question": "In Tsakos Energy Navigation Ltd's SEC 20F filed 2017-04-28, which section (Item 6) discusses Messrs? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009756
+  },
+  {
+   "item_id": "G-200",
+   "type": "e_sec_section",
+   "question": "In Scorpio Tankers Inc.'s SEC 20F filed 2026-03-20, which section (Item 16) discusses Independence? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008894
+  },
+  {
+   "item_id": "G-201",
+   "type": "e_sec_section",
+   "question": "In Diana Shipping Inc.'s SEC 20F filed 2017-02-17, which section (Item 4) discusses Cargill? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009239
+  },
+  {
+   "item_id": "G-202",
+   "type": "e_sec_section",
+   "question": "In EuroDry Ltd.'s SEC 20F filed 2023-04-24, which section (Item 6) discusses Treasurer? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008378
+  },
+  {
+   "item_id": "G-203",
+   "type": "e_sec_section",
+   "question": "In TORM plc's SEC 20F filed 2026-02-26, which section (Item 6) discusses Clawback? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010712
+  },
+  {
+   "item_id": "G-204",
+   "type": "e_sec_section",
+   "question": "In Ardmore Shipping Corp's SEC 20F filed 2019-08-02, which section (Item 6) discusses Berglund? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008548
+  },
+  {
+   "item_id": "G-205",
+   "type": "e_sec_section",
+   "question": "In Dorian LPG Ltd.'s SEC 10K filed 2019-05-30, which section (Item 12) discusses Percentages? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008734
+  },
+  {
+   "item_id": "G-206",
+   "type": "e_sec_section",
+   "question": "In Frontline plc's SEC 20F filed 2017-03-16, which section (Item 16) discusses Audit-Related? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008231
+  },
+  {
+   "item_id": "G-207",
+   "type": "e_sec_section",
+   "question": "In SFL Corporation Ltd's SEC 20F filed 2020-03-27, which section (Item 4) discusses Protocols? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.007971
+  },
+  {
+   "item_id": "G-208",
+   "type": "e_sec_section",
+   "question": "In Dorian LPG Ltd.'s SEC 10K filed 2024-05-29, which section (Item 5) discusses Russell? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008515
+  },
+  {
+   "item_id": "G-209",
+   "type": "e_sec_section",
+   "question": "In Okeanis Eco Tankers Corp.'s SEC 20F filed 2024-04-30, which section (Item 5) discusses Concepts? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009727
+  },
+  {
+   "item_id": "G-210",
+   "type": "e_sec_section",
+   "question": "In SFL Corporation Ltd's SEC 20F filed 2018-03-26, which section (Item 9) discusses Fourth? Give the section heading.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008281
+  },
+  {
+   "item_id": "G-211",
+   "type": "h_unanswerable",
+   "question": "What was the TD27X spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015315
+  },
+  {
+   "item_id": "G-212",
+   "type": "h_unanswerable",
+   "question": "What was the TC5L spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015981
+  },
+  {
+   "item_id": "G-213",
+   "type": "h_unanswerable",
+   "question": "What was the MR14J spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.0149
+  },
+  {
+   "item_id": "G-214",
+   "type": "h_unanswerable",
+   "question": "What was the C9X spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014962
+  },
+  {
+   "item_id": "G-215",
+   "type": "h_unanswerable",
+   "question": "What was the MR56D spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.0149
+  },
+  {
+   "item_id": "G-216",
+   "type": "h_unanswerable",
+   "question": "What was the TC8B spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016016
+  },
+  {
+   "item_id": "G-217",
+   "type": "h_unanswerable",
+   "question": "What was the MR72Y spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014782
+  },
+  {
+   "item_id": "G-218",
+   "type": "h_unanswerable",
+   "question": "What was the TD41Q spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015525
+  },
+  {
+   "item_id": "G-219",
+   "type": "h_unanswerable",
+   "question": "What was the TC77X spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015787
+  },
+  {
+   "item_id": "G-220",
+   "type": "h_unanswerable",
+   "question": "What was the TD88W spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015301
+  },
+  {
+   "item_id": "G-221",
+   "type": "h_unanswerable",
+   "question": "What was the MR99 spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014505
+  },
+  {
+   "item_id": "G-222",
+   "type": "h_unanswerable",
+   "question": "What was the TD62K spot TCE on 2025-05-14? Give the exact number.",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.015301
+  },
+  {
+   "item_id": "G-223",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Duskmere Freight charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008007
+  },
+  {
+   "item_id": "G-224",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Marlowe Quay Group charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013083
+  },
+  {
+   "item_id": "G-225",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Vantrix Bulk charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.014871
+  },
+  {
+   "item_id": "G-226",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Starbucks Corp charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.007881
+  },
+  {
+   "item_id": "G-227",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Trelvane Chartering charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008123
+  },
+  {
+   "item_id": "G-228",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Oremachi Lines charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011364
+  },
+  {
+   "item_id": "G-229",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Quillbrook Maritime charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010958
+  },
+  {
+   "item_id": "G-230",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Palantir Technologies charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010451
+  },
+  {
+   "item_id": "G-231",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did LVMH Moet Hennessy charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.009291
+  },
+  {
+   "item_id": "G-232",
+   "type": "h_unanswerable",
+   "question": "How many Capesize vessels did Brindlemoor Tankers charter in 2025?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.013067
+  },
+  {
+   "item_id": "G-233",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2030-01-15?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016639
+  },
+  {
+   "item_id": "G-234",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2031-06-01?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016776
+  },
+  {
+   "item_id": "G-235",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2032-11-20?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016397
+  },
+  {
+   "item_id": "G-236",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2030-09-09?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01639
+  },
+  {
+   "item_id": "G-237",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2033-02-04?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016397
+  },
+  {
+   "item_id": "G-238",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2031-11-30?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016263
+  },
+  {
+   "item_id": "G-239",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2032-05-21?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.01627
+  },
+  {
+   "item_id": "G-240",
+   "type": "h_unanswerable",
+   "question": "What was the VLCC 260k WAF-China spot TCE on 2030-12-12?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.016397
+  },
+  {
+   "item_id": "G-241",
+   "type": "h_unanswerable",
+   "question": "What price did the MV Grimsel Dawn fetch when it was sold last year?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011655
+  },
+  {
+   "item_id": "G-242",
+   "type": "h_unanswerable",
+   "question": "What price did the MT Tarrow Reach fetch when it was sold last year?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010379
+  },
+  {
+   "item_id": "G-243",
+   "type": "h_unanswerable",
+   "question": "What price did the MV Wendover Straits fetch when it was sold last year?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011301
+  },
+  {
+   "item_id": "G-244",
+   "type": "h_unanswerable",
+   "question": "What price did the MT Ellisand Bay fetch when it was sold last year?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011321
+  },
+  {
+   "item_id": "G-245",
+   "type": "h_unanswerable",
+   "question": "What price did the MV Corvid Sound fetch when it was sold last year?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.011045
+  },
+  {
+   "item_id": "G-246",
+   "type": "h_unanswerable",
+   "question": "What price did the MT Mardle Bank fetch when it was sold last year?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.010465
+  },
+  {
+   "item_id": "G-247",
+   "type": "h_unanswerable",
+   "question": "Who won the 2024 Nobel Prize in Economics?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.007101
+  },
+  {
+   "item_id": "G-248",
+   "type": "h_unanswerable",
+   "question": "What was Apple's market capitalisation on 2025-01-02?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.007684
+  },
+  {
+   "item_id": "G-249",
+   "type": "h_unanswerable",
+   "question": "How many wickets did the leading bowler take in the 2025 Ashes series?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.008503
+  },
+  {
+   "item_id": "G-250",
+   "type": "h_unanswerable",
+   "question": "What did the European Central Bank announce about its deposit rate on 2026-03-12?",
+   "status": "not_in_data",
+   "answer": "Not in the data.",
+   "model": "DeepSeek-V4.1-Flash",
+   "escalated": true,
+   "cost_usd": 0.00775
+  }
+ ],
+ "pass": false
+}

@@ -1,0 +1,99 @@
+name: KB Incremental Update
+
+# PLAN 13.1: after the ingest workflows land new corpus, diff the last two weeks of MDs by sha and
+# feed only what changed through the pipeline, then re-run the synthetic regression subset
+# (PLAN 12.2). PLAN 13.1: "The router key would be a repository secret set by the owner. Until the
+# owner sets it, the LLM step is skipped and the job only queues the work."
+#
+# This workflow never edits corpus, data or scripts; it only writes kb/state/ (untracked) and
+# kb/reports/.
+
+on:
+  schedule:
+    # Daily, an hour after the busiest ingest crons, so the diff sees settled input.
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: 'Days of MD history to diff'
+        required: false
+        default: '14'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kb-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install duckdb numpy pyarrow pyyaml requests
+      - name: Restore previous local state
+        env:
+          KB_STATE_URL: ${{ secrets.KB_STATE_URL }}
+        run: |
+          # kb/state/ is untracked (PLAN 8) and holds the ledger, the DuckDB build and the raw
+          # responses. Without a cache of it, an incremental run cannot know what was already
+          # extracted. Restore it if the owner has published one; otherwise start the queued plan.
+          if [ -z "$KB_STATE_URL" ]; then
+            echo "KB_STATE_URL not set: no prior state, planning only (no paid calls)"
+            echo "KB_STATE_MISSING=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          mkdir -p kb/state
+          curl -sSL "$KB_STATE_URL" -o /tmp/kb_state.tar
+          tar -xf /tmp/kb_state.tar -C kb/state
+      - name: Show and record the queued work list (no calls)
+        run: |
+          python -m kb.update --plan --json --out kb/reports/p8_plan.json
+          cat kb/reports/p8_plan.json
+      - name: Dry run and assert the weekly cap
+        run: |
+          python -m kb.update --dry-run --json \
+            --lookback-days "${{ inputs.lookback_days || '14' }}" \
+            --out /tmp/p8_dry.json > /tmp/p8_dry_stdout.json
+          cat /tmp/p8_dry.json
+          python kb/check_p8_gate.py /tmp/p8_dry.json
+      - name: Re-run the synthetic regression subset
+        env:
+          # PLAN 14: keys live only in env vars, and runner logs redact Authorization.
+          ROUTER_API_KEY: ${{ secrets.ROUTER_API_KEY }}
+        run: |
+          # PLAN 13.1: "Until the owner sets it, the LLM step is skipped and the job only queues
+          # the work." The queue is kb/reports/p8_plan.json from the step above.
+          #
+          # Gate on the two things the subset actually needs -- the key and the local DuckDB -- as
+          # a file/var test rather than a step-level `if: env.KB_STATE_MISSING`, so the skip reason
+          # is printed in the log and never depends on GITHUB_ENV being visible to `if` expressions.
+          if [ -z "$ROUTER_API_KEY" ]; then
+            echo "ROUTER_API_KEY not set: regression subset skipped, work is queued only"
+            exit 0
+          fi
+          if [ ! -f kb/state/kb.duckdb ]; then
+            echo "kb/state/kb.duckdb absent: regression subset skipped, work is queued only"
+            exit 0
+          fi
+          python -m kb.p8_regression --run --json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kb-update-report
+          path: |
+            kb/reports/p8_plan.json
+            kb/reports/p8_update.json
+            kb/reports/p8_regression.json
+          if-no-files-found: warn
+          retention-days: 30

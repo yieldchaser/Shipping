@@ -1,0 +1,173 @@
+{
+ "date_tag": "2026-12-03",
+ "created_at": "2026-12-03T21:59:23",
+ "out_dir": "kb/state/snapshot/2026-12-03",
+ "db": {
+  "export_seconds": 97.1,
+  "tables": {
+   "alias": 98166,
+   "chunk": 311588,
+   "claim": 78588,
+   "corpus_known_gaps": 12,
+   "discovered_link": 294440,
+   "document": 20692,
+   "edge": 23561,
+   "entity": 100333,
+   "event": 79463,
+   "event_role": 53748,
+   "mention": 45259,
+   "merge_log": 22848,
+   "meta": 0,
+   "observation": 1762388,
+   "period_summary": 0,
+   "record_txn": 26698,
+   "section": 191416,
+   "sentence": 1318086,
+   "series": 29827,
+   "transaction": 43412
+  },
+  "fts": {
+   "seconds": 159.09,
+   "docs": 311588
+  },
+  "load_seconds": 61.1,
+  "views": 10,
+  "db_bytes": 1091055616,
+  "db_seconds": 318.33
+ },
+ "verify": {
+  "book_rows": {
+   "alias": 0,
+   "chunk": 0,
+   "claim": 0,
+   "corpus_known_gaps": 0,
+   "discovered_link": 0,
+   "document": 0,
+   "edge": 0,
+   "entity": 0,
+   "event": 0,
+   "event_role": 0,
+   "mention": 0,
+   "merge_log": 0,
+   "meta": 0,
+   "observation": 0,
+   "period_summary": 0,
+   "record_txn": 0,
+   "section": 0,
+   "sentence": 0,
+   "series": 0,
+   "transaction": 0
+  },
+  "view_rows": {
+   "v_commodity_flow": 965110,
+   "v_company_fin": 0,
+   "v_demolition": 4884,
+   "v_fixture": 928,
+   "v_gaps": 12,
+   "v_newbuilding": 2117,
+   "v_rate": 1762388,
+   "v_sale": 34171,
+   "v_series": 29827,
+   "v_tc_assessment": 127554
+  },
+  "orphans": {
+   "chunk": 0,
+   "claim": 0,
+   "document": 0,
+   "edge": 0,
+   "event": 0,
+   "mention": 0,
+   "observation": 0,
+   "section": 0
+  },
+  "fts": {
+   "docs": 311588,
+   "chunks": 311588
+  }
+ },
+ "vec": {
+  "dims": 2048,
+  "rows": 213592,
+  "book_rows_removed": 6558,
+  "vec_bytes": 874872960,
+  "vec_rows_parquet_bytes": 20185910,
+  "linked_rows": 213592,
+  "unlinked_chunks": 97996,
+  "seconds": 154.12
+ },
+ "raw": {
+  "live_files": 32964,
+  "kept": 32931,
+  "dropped": 33,
+  "book_chunk_ids": 6644,
+  "dropped_files": [
+   "p4b_cand/018df339fdb5aca0139b1ec519349db2.json",
+   "p4b_cand/0592bd9dc5c326f3c8891dcd9550daa1.json",
+   "p4b_cand/163a39256780ecad270bd3f2f4fd0c05.json",
+   "p4b_cand/19bb34610ea7aaf26e18d9c43c799e3c.json",
+   "p4b_cand/1ae91532c9a6b2438737e18e5d33e831.json",
+   "p4b_cand/2959e1a00ab68c7683d3e398f14b9696.json",
+   "p4b_cand/31ba6f289edd05a20853141a4dbeb7a7.json",
+   "p4b_cand/39d08ca5caeb2e8e4a8e2f96494183fa.json",
+   "p4b_cand/3e70b66b56c2d491a59f55026e10a88e.json",
+   "p4b_cand/6886ba1bfaf361b4e388dd60045b4240.json",
+   "p4b_cand/704e6c159f25ed5e417cdd0bc44dd1f9.json",
+   "p4b_cand/750a2a114a6fc152217e157456fc87a1.json",
+   "p4b_cand/7b8d41118b2a9aa8ddeed3f77bd8714b.json",
+   "p4b_cand/900141c73307aa79f58446102a78209a.json",
+   "p4b_cand/9b56090e73ba422ddcca1014d2f979b1.json",
+   "p4b_cand/a19c121367e62e5cc7af0666de8964ab.json",
+   "p4b_cand/b7bc68f7f8ceb0352c7b481adee0efe4.json",
+   "p4b_cand/c84579dc05cf46bd997ee5f07e517cdf.json",
+   "p4b_cand/d71334d06940e2619b09a59cd20cff3b.json",
+   "p4b_cand/d9fd29f5846fa637bd7e1528c555d17b.json",
+   "p4b_cand/da2c31499a78dc4f276c579939c3a24b.json",
+   "p4b_cand/edeef87c9e883ef066cd31d133b1f2e4.json",
+   "p4b_cand/f7ba63e139ca02d3011387bb0e402422.json",
+   "p4b_ref/0103c293dbeb18e85ceda7dd9135ccaa.json",
+   "p4b_ref/29e1cf3cf948986cf487b91df9eb869e.json",
+   "p4b_ref/79f007b6f9484720bf7e721ce5d2656d.json",
+   "p4b_ref/7aa2c40ae437af7774f1994d99ac0887.json",
+   "p4b_ref/903d708055076be806df0e55813d0dba.json",
+   "p4b_ref/aa3dadc17e58708f841b01380e7508e8.json",
+   "p4b_ref/b18cc552bf98b5d4e7285c10d69933ff.json",
+   "p4b_ref/c98def7314e1131b7d5c42f7821e4493.json",
+   "p4b_ref/f4fc8876e4c897be2001a27a7747d3ef.json",
+   "p4b_ref/f941ac32e69fbe668a922b1d0fa3d4ce.json"
+  ],
+  "seconds": 474.97
+ },
+ "total_bytes": 2969320318,
+ "fts_sqlite": {
+  "rows": 311588,
+  "bytes": 778567680,
+  "batch": 20000,
+  "seconds_total": 101.81
+ },
+ "assets": [
+  {
+   "name": "kb.duckdb",
+   "bytes": 1091055616,
+   "kind": "file"
+  },
+  {
+   "name": "fts.sqlite",
+   "bytes": 778567680,
+   "kind": "file"
+  },
+  {
+   "name": "vec.tar",
+   "bytes": 901544215,
+   "kind": "tar",
+   "files": 5,
+   "raw_bytes": 901528855
+  },
+  {
+   "name": "raw.tar",
+   "bytes": 231899751,
+   "kind": "tar",
+   "files": 32931,
+   "raw_bytes": 198168167
+  }
+ ]
+}

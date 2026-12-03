@@ -1,0 +1,431 @@
+{
+ "phase": "P8",
+ "kind": "synthetic_regression",
+ "model": "DeepSeek-V4.1-Flash",
+ "n": 30,
+ "passed": 12,
+ "pass_rate": 0.4,
+ "spend_usd": 0.274824,
+ "spend_fmt": "$0.2748",
+ "results": [
+  {
+   "id": "s-0001",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping demolition series: price usd per ldt, Pakistan for the period ending 2026-10-09? Give the exact number.",
+   "answer": "The advanced_shipping_demolition_series::price_usd_per_ldt | Pakistan values for the period ending 2026-10-09 were 480.0 and 490.0 [cite:obs:406766423034281117][cite:obs:955482819369629752]. Both observations are dated period_from 2026-10-09 to 2026-10-09 with raw_cell 480.0 and 490.0 [cite:obs:406766423034281117][cite:obs:955482819369629752]. The window for this series shows n_periods 2, mean 485.0, first 480.0, last 490.0, pct_change 2.0833 [cite:obs:406766423034281117][cite:obs:955482819369629752].",
+   "sentences": [
+    "The advanced_shipping_demolition_series::price_usd_per_ldt | Pakistan values for the period ending 2026-10-09 were 480.0 and 490.0 [cite:obs:406766423034281117][cite:obs:955482819369629752].",
+    "Both observations are dated period_from 2026-10-09 to 2026-10-09 with raw_cell 480.0 and 490.0 [cite:obs:406766423034281117][cite:obs:955482819369629752].",
+    "The window for this series shows n_periods 2, mean 485.0, first 480.0, last 490.0, pct_change 2.0833 [cite:obs:406766423034281117][cite:obs:955482819369629752]."
+   ],
+   "n_cites": 6,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0002",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the entity that manages Laguna Star according to the corpus.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0003",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving Matterhorn Spirit was reported on 2022-07-11, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0004",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping demolition series: price usd per ldt, India for the period ending 2025-07-04? Give the exact number.",
+   "answer": "For the period ending 2025-07-04, the advanced shipping demolition series price for India shows values of 385.0 and 390.0 [cite:obs:509126111367947342][cite:obs:756231210735598289]. The observation with handle obs:509126111367947342 has period 2025-07-04 and value 385.0 [cite:obs:509126111367947342]. The observation with handle obs:756231210735598289 has period 2025-07-04 and value 390.0 [cite:obs:756231210735598289]. Both rows come from doc_id 140858621f8e5cdf published 2025-07-04 [cite:obs:509126111367947342][cite:obs:756231210735598289].",
+   "sentences": [
+    "For the period ending 2025-07-04, the advanced shipping demolition series price for India shows values of 385.0 and 390.0 [cite:obs:509126111367947342][cite:obs:756231210735598289].",
+    "The observation with handle obs:509126111367947342 has period 2025-07-04 and value 385.0 [cite:obs:509126111367947342].",
+    "The observation with handle obs:756231210735598289 has period 2025-07-04 and value 390.0 [cite:obs:756231210735598289].",
+    "Both rows come from doc_id 140858621f8e5cdf published 2025-07-04 [cite:obs:509126111367947342][cite:obs:756231210735598289]."
+   ],
+   "n_cites": 6,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0005",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "ok",
+   "question": "Name the entity that QATAR PETROLEUM placed its order with, according to the corpus. Give the counterparty's name.",
+   "answer": "Qatar Petroleum placed its order with China's Hudong\u2013Zhonghua Shipbuilding [cite:chunk:ed52c0ac519e9bb5e375b2fcba63152f]. Qatar Petroleum secured slots for building eight 175,000 cbm LNG carriers, with an option for eight additional vessels, at China's Hudong\u2013Zhonghua Shipbuilding [cite:chunk:ed52c0ac519e9bb5e375b2fcba63152f]. Qatar Petroleum also announced orders for four firm 174k CBM LNG Carriers at Hudong Zhonghua [cite:chunk:57928273f20e6f157fa55013b2a48de4].",
+   "sentences": [
+    "Qatar Petroleum placed its order with China's Hudong\u2013Zhonghua Shipbuilding [cite:chunk:ed52c0ac519e9bb5e375b2fcba63152f].",
+    "Qatar Petroleum secured slots for building eight 175,000 cbm LNG carriers, with an option for eight additional vessels, at China's Hudong\u2013Zhonghua Shipbuilding [cite:chunk:ed52c0ac519e9bb5e375b2fcba63152f].",
+    "Qatar Petroleum also announced orders for four firm 174k CBM LNG Carriers at Hudong Zhonghua [cite:chunk:57928273f20e6f157fa55013b2a48de4]."
+   ],
+   "n_cites": 3,
+   "pass": false,
+   "reason": "expected text absent"
+  },
+  {
+   "id": "s-0006",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving Ionic Huntress was reported on 2022-05-09, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0007",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping demolition series: price usd per ldt, Turkey for the period ending 2025-10-31? Give the exact number.",
+   "answer": "The advanced_shipping_demolition_series::price_usd_per_ldt for Turkey shows 260.0 and 270.0 for the period ending 2025-10-31 [cite:obs:382662630048789997][cite:obs:698306257449675772]. The 2025-10-31 observation with raw cell 260.0 was published on 2025-10-31 [cite:obs:382662630048789997]. The 2025-10-31 observation with raw cell 270.0 was published on 2025-10-31 [cite:obs:698306257449675772]. The window for this series has n_periods 2, mean 265.0, first 260.0, last 270.0, pct_change 3.8462 [cite:obs:382662630048789997][cite:obs:698306257449675772].",
+   "sentences": [
+    "The advanced_shipping_demolition_series::price_usd_per_ldt for Turkey shows 260.0 and 270.0 for the period ending 2025-10-31 [cite:obs:382662630048789997][cite:obs:698306257449675772].",
+    "The 2025-10-31 observation with raw cell 260.0 was published on 2025-10-31 [cite:obs:382662630048789997].",
+    "The 2025-10-31 observation with raw cell 270.0 was published on 2025-10-31 [cite:obs:698306257449675772].",
+    "The window for this series has n_periods 2, mean 265.0, first 260.0, last 270.0, pct_change 3.8462 [cite:obs:382662630048789997][cite:obs:698306257449675772]."
+   ],
+   "n_cites": 6,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0008",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the listing of Rio Tinto plc according to the corpus.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0009",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving BW Lara was reported on 2022-07-11, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0010",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping secondhand matrix series: change pct, Supramax 58k 5 years for the period ending 2021-09-03? Give the exact number.",
+   "answer": "The change pct for Supramax 58k 5 years for the period ending 2021-09-03 was 0.0 [cite:obs:834423439975941725]. The series advanced_shipping_secondhand_matrix_series::change_pct | Supramax\u241f58k\u241f5 years recorded a value of 0.0 with raw cell \"0.0\" for period 2021-09-03 [cite:obs:834423439975941725]. The same period's current_price_usd_mill was 27.5 and prior_price_usd_mill was 27.5 [cite:obs:683126530465392482][cite:obs:1025008621462741057].",
+   "sentences": [
+    "The change pct for Supramax 58k 5 years for the period ending 2021-09-03 was 0.0 [cite:obs:834423439975941725].",
+    "The series advanced_shipping_secondhand_matrix_series::change_pct | Supramax\u241f58k\u241f5 years recorded a value of 0.0 with raw cell \"0.0\" for period 2021-09-03 [cite:obs:834423439975941725].",
+    "The same period's current_price_usd_mill was 27.5 and prior_price_usd_mill was 27.5 [cite:obs:683126530465392482][cite:obs:1025008621462741057]."
+   ],
+   "n_cites": 4,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0011",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the route that is related to Pacific according to the corpus. Give the route's name.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0012",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "ok",
+   "question": "What kind of transaction involving Athenian Success was reported on 2022-02-07, and what price was recorded?",
+   "answer": "A sale of the VLCC ATHENIAN SUCCESS (317,702 DWT, built 2010 at HHI) to South Korean buyers (c/o Sinokor) was reported, with a price of USD 42.5 M [cite:chunk:53d0d30e2031e1db1e7c0374b430324a]. The Clarksons Hellas weekly S&P bulletin lists ATHENIAN SUCCESS with details including MAN-B&W 6S90MC-C engine, SS 01/25 DD 01/23, and a price of USD 42.5 M [cite:chunk:53d0d30e2031e1db1e7c0374b430324a]. The bulletin was published on 2022-02-04, i.e., on or before 2022-02-07, and identifies the buyer as S. KOREANS (c/o Sinokor) [cite:chunk:53d0d30e2031e1db1e7c0374b430324a].",
+   "sentences": [
+    "A sale of the VLCC ATHENIAN SUCCESS (317,702 DWT, built 2010 at HHI) to South Korean buyers (c/o Sinokor) was reported, with a price of USD 42.5 M [cite:chunk:53d0d30e2031e1db1e7c0374b430324a].",
+    "The Clarksons Hellas weekly S&P bulletin lists ATHENIAN SUCCESS with details including MAN-B&W 6S90MC-C engine, SS 01/25 DD 01/23, and a price of USD 42.5 M [cite:chunk:53d0d30e2031e1db1e7c0374b430324a].",
+    "The bulletin was published on 2022-02-04, i.e., on or before 2022-02-07, and identifies the buyer as S. KOREANS (c/o Sinokor) [cite:chunk:53d0d30e2031e1db1e7c0374b430324a]."
+   ],
+   "n_cites": 3,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0013",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping secondhand matrix series: change pct, MR 47k 10 years for the period ending 2021-09-03? Give the exact number.",
+   "answer": "The change pct for MR 47k 10 years for the period ending 2021-09-03 was 0.0 [cite:obs:173685943746695404]. The change_pct series recorded a value of 0.0 for the period 2021-09-03 to 2021-09-03 [cite:obs:173685943746695404]. The current price was 19.0 and the prior price was 19.0 for the same period [cite:obs:313725071430240624][cite:obs:273955065889825619].",
+   "sentences": [
+    "The change pct for MR 47k 10 years for the period ending 2021-09-03 was 0.0 [cite:obs:173685943746695404].",
+    "The change_pct series recorded a value of 0.0 for the period 2021-09-03 to 2021-09-03 [cite:obs:173685943746695404].",
+    "The current price was 19.0 and the prior price was 19.0 for the same period [cite:obs:313725071430240624][cite:obs:273955065889825619]."
+   ],
+   "n_cites": 4,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0014",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the entity that Petroserv owns according to the corpus.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0015",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving Asia Ruby IV was reported on 2021-08-16, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0016",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping secondhand matrix series: change pct, Supramax 56k 10 years for the period ending 2021-08-13? Give the exact number.",
+   "answer": "The change pct for Supramax 56k 10 years for the period ending 2021-08-13 was 0.0 [cite:obs:468037448113452681]. The change_pct series recorded a value of 0.0 for the period 2021-08-13 to 2021-08-13 [cite:obs:468037448113452681]. The current price was 19.0 and the prior price was 19.0 for the same period [cite:obs:675819028818276111][cite:obs:227893436354134894].",
+   "sentences": [
+    "The change pct for Supramax 56k 10 years for the period ending 2021-08-13 was 0.0 [cite:obs:468037448113452681].",
+    "The change_pct series recorded a value of 0.0 for the period 2021-08-13 to 2021-08-13 [cite:obs:468037448113452681].",
+    "The current price was 19.0 and the prior price was 19.0 for the same period [cite:obs:675819028818276111][cite:obs:227893436354134894]."
+   ],
+   "n_cites": 4,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0017",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the entity that Genco Constantine was fixed to, according to the corpus. Give the counterparty's name.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0018",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving Golden Cathrine was reported on 2022-07-18, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0019",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping secondhand matrix series: prior price usd mill, Handysize 28k 15 years for the period ending 2021-08-06? Give the exact number.",
+   "answer": "The prior price for Handysize 28k 15 years for the period ending 2021-08-06 was 8.5 [cite:obs:285000592068510650]. The series advanced_shipping_secondhand_matrix_series::prior_price_usd_mill | Handysize 28k 15 years recorded value 8.5 with raw cell \"8.5\" for period 2021-08-06 [cite:obs:285000592068510650]. The prior week, period 2021-07-30, showed a value of 7.5 [cite:obs:184758284449416935].",
+   "sentences": [
+    "The prior price for Handysize 28k 15 years for the period ending 2021-08-06 was 8.5 [cite:obs:285000592068510650].",
+    "The series advanced_shipping_secondhand_matrix_series::prior_price_usd_mill | Handysize 28k 15 years recorded value 8.5 with raw cell \"8.5\" for period 2021-08-06 [cite:obs:285000592068510650].",
+    "The prior week, period 2021-07-30, showed a value of 7.5 [cite:obs:184758284449416935]."
+   ],
+   "n_cites": 3,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0020",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the entity that financed Star Aquarius according to the corpus.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0021",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving Darya Lakshmi was reported on 2021-07-02, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0022",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping secondhand matrix series: current price usd mill, Ultramax 63k Resale for the period ending 2021-08-06? Give the exact number.",
+   "answer": "The current price for Ultramax 63k Resale for the period ending 2021-08-06 was 34.0 [cite:obs:906373397457547356]. The observation for period 2021-08-06 to 2021-08-06 shows value 34.0 with raw cell \"34.0\" [cite:obs:906373397457547356]. The prior period 2021-07-30 showed 33.5 [cite:obs:857006263932605098].",
+   "sentences": [
+    "The current price for Ultramax 63k Resale for the period ending 2021-08-06 was 34.0 [cite:obs:906373397457547356].",
+    "The observation for period 2021-08-06 to 2021-08-06 shows value 34.0 with raw cell \"34.0\" [cite:obs:906373397457547356].",
+    "The prior period 2021-07-30 showed 33.5 [cite:obs:857006263932605098]."
+   ],
+   "n_cites": 3,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0023",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the commodity that is related to FAR EAST according to the corpus. Give the commodity's name.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0024",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "ok",
+   "question": "What kind of transaction involving Kaveri Spirit was reported on 2022-01-31, and what price was recorded?",
+   "answer": "The reported transaction was a sale (Sale & Purchase) of the Suezmax tanker \"KAVERI SPIRIT\" (159,100dwt-blt '04, S. Korea), sold to undisclosed buyers for a price in the region of $15.8m [cite:chunk:c897485399d281f2353497b4b63b204a]. The VesselsValue table lists Kaveri Spirit as a Suezmax, 159,100 DWT, built Jan 2004 at Hyundai Heavy Ind, with a Price of 15.80 ($M) and a VV Value of 17.98 ($M) [cite:chunk:97cf89acaed5433d7920c86b334d0c7a]. Advanced Shipping & Trading likewise reported that the \"Kaveri Spirit\" 159/2004 Hyundai, Korea (SS 01/2024, DD 04/2022) was sold for USD 15,8 mill [cite:chunk:920af47bbf43e0535eb18119a652ccf6].",
+   "sentences": [
+    "The reported transaction was a sale (Sale & Purchase) of the Suezmax tanker \"KAVERI SPIRIT\" (159,100dwt-blt '04, S. Korea), sold to undisclosed buyers for a price in the region of $15.8m [cite:chunk:c897485399d281f2353497b4b63b204a].",
+    "The VesselsValue table lists Kaveri Spirit as a Suezmax, 159,100 DWT, built Jan 2004 at Hyundai Heavy Ind, with a Price of 15.80 ($M) and a VV Value of 17.98 ($M) [cite:chunk:97cf89acaed5433d7920c86b334d0c7a].",
+    "Advanced Shipping & Trading likewise reported that the \"Kaveri Spirit\" 159/2004 Hyundai, Korea (SS 01/2024, DD 04/2022) was sold for USD 15,8 mill [cite:chunk:920af47bbf43e0535eb18119a652ccf6]."
+   ],
+   "n_cites": 3,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0025",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping demolition series: price usd per ldt, Turkey for the period ending 2026-07-10? Give the exact number.",
+   "answer": "The advanced_shipping_demolition_series::price_usd_per_ldt for Turkey for the period ending 2026-07-10 shows values of 270.0 and 260.0 [cite:obs:514597395042984276][cite:obs:538442451127911007]. The 2026-07-10 observation with raw_cell 270.0 was published 2026-07-10 [cite:obs:514597395042984276]. The 2026-07-10 observation with raw_cell 260.0 was published 2026-07-10 [cite:obs:538442451127911007]. The window for this series has n_periods 2, mean 265.0, first 270.0, last 260.0, pct_change -3.7037 [cite:obs:514597395042984276][cite:obs:538442451127911007].",
+   "sentences": [
+    "The advanced_shipping_demolition_series::price_usd_per_ldt for Turkey for the period ending 2026-07-10 shows values of 270.0 and 260.0 [cite:obs:514597395042984276][cite:obs:538442451127911007].",
+    "The 2026-07-10 observation with raw_cell 270.0 was published 2026-07-10 [cite:obs:514597395042984276].",
+    "The 2026-07-10 observation with raw_cell 260.0 was published 2026-07-10 [cite:obs:538442451127911007].",
+    "The window for this series has n_periods 2, mean 265.0, first 270.0, last 260.0, pct_change -3.7037 [cite:obs:514597395042984276][cite:obs:538442451127911007]."
+   ],
+   "n_cites": 6,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0026",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "ok",
+   "question": "Name the route that US Gulf is related to according to the corpus. Give the route's name.",
+   "answer": "US Gulf is related to route TC14, the 38k US Gulf to Japan route [cite:chunk:eac292df6f23e84c385fdf71217ef6b6]. The corpus also links US Gulf to the S4A US Gulf Trip to Skaw-Passero route [cite:chunk:d9d04d3b4948780453859abe4e148763]. Additionally, US Gulf appears in the MR USG to Continent clean route [cite:chunk:96be1cc34d6d4a6ad5033e55e5a7ad2c].",
+   "sentences": [
+    "US Gulf is related to route TC14, the 38k US Gulf to Japan route [cite:chunk:eac292df6f23e84c385fdf71217ef6b6].",
+    "The corpus also links US Gulf to the S4A US Gulf Trip to Skaw-Passero route [cite:chunk:d9d04d3b4948780453859abe4e148763].",
+    "Additionally, US Gulf appears in the MR USG to Continent clean route [cite:chunk:96be1cc34d6d4a6ad5033e55e5a7ad2c]."
+   ],
+   "n_cites": 3,
+   "pass": false,
+   "reason": "expected text absent"
+  },
+  {
+   "id": "s-0027",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving Great Aspiration was reported on 2022-05-03, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0028",
+   "stratum": "observation_random",
+   "type": "s_synth_observation",
+   "status": "ok",
+   "question": "What was advanced shipping secondhand matrix series: prior price usd mill, Handysize 32k 10 years for the period ending 2021-07-02? Give the exact number.",
+   "answer": "The prior price for Handysize 32k 10 years for the period ending 2021-07-02 was 13.8 [cite:obs:334651156549030316]. The series \"advanced_shipping_secondhand_matrix_series::prior_price_usd_mill | Handysize 32k 10 years\" shows a value of 13.8 for period 2021-07-02 [cite:obs:334651156549030316]. The raw cell for this observation is \"13.8\", published 2021-07-02 [cite:obs:334651156549030316].",
+   "sentences": [
+    "The prior price for Handysize 32k 10 years for the period ending 2021-07-02 was 13.8 [cite:obs:334651156549030316].",
+    "The series \"advanced_shipping_secondhand_matrix_series::prior_price_usd_mill | Handysize 32k 10 years\" shows a value of 13.8 for period 2021-07-02 [cite:obs:334651156549030316].",
+    "The raw cell for this observation is \"13.8\", published 2021-07-02 [cite:obs:334651156549030316]."
+   ],
+   "n_cites": 3,
+   "pass": true,
+   "reason": "numeric match"
+  },
+  {
+   "id": "s-0029",
+   "stratum": "edge_verified",
+   "type": "s_synth_edge",
+   "status": "not_in_data",
+   "question": "Name the flag state of Afonso V according to the corpus.",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  },
+  {
+   "id": "s-0030",
+   "stratum": "transaction_random",
+   "type": "s_synth_transaction",
+   "status": "not_in_data",
+   "question": "What kind of transaction involving STI Brooklyn was reported on 2026-04-06, and what price was recorded?",
+   "answer": "Not in the data.",
+   "sentences": [],
+   "n_cites": 0,
+   "pass": false,
+   "reason": "status=not_in_data"
+  }
+ ]
+}

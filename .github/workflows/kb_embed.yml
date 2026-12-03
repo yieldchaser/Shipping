@@ -1,0 +1,146 @@
+name: KB Embed Shards
+
+# PLAN 5.4: book chunks (~2M tokens) are embedded on the owner's laptop. This workflow embeds
+# only the non-book corpus, in 20 shards split by `chunk_id` hash, and publishes the merged
+# `vec/` as a draft Release that contains NO book chunks. The release builder asserts zero book
+# rows, so a mis-sharded run fails instead of shipping.
+#
+# The router key is a repository secret set by the owner (PLAN 13.1). Until it exists the LLM
+# extraction step is skipped and the job only queues the work; embedding itself never needs a key.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date_tag:
+        description: 'Release tag date (YYYY-MM-DD); defaults to today'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kb-embed
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      date_tag: ${{ steps.plan.outputs.date_tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve shard list and date tag
+        id: plan
+        run: |
+          DATE_TAG="${{ inputs.date_tag }}"
+          if [ -z "$DATE_TAG" ]; then DATE_TAG="$(date -u +%Y-%m-%d)"; fi
+          SHARDS="$(python -c 'import json;print(json.dumps(list(range(20))))')"
+          echo "shards=$SHARDS" >> "$GITHUB_OUTPUT"
+          echo "date_tag=$DATE_TAG" >> "$GITHUB_OUTPUT"
+
+  embed:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install duckdb numpy pyarrow
+      - name: Restore source database
+        env:
+          KB_DB_URL: ${{ secrets.KB_DB_URL }}
+        run: |
+          # The database is a local artefact (PLAN 8: kb/state/ is untracked); CI pulls it from a
+          # private location named by a repository secret. Without it there is nothing to shard.
+          if [ -z "$KB_DB_URL" ]; then
+            echo "KB_DB_URL not set: no source database, shard skipped (queued work only)"
+            exit 0
+          fi
+          mkdir -p kb/state
+          python -c "import urllib.request,os;urllib.request.urlretrieve(os.environ['KB_DB_URL'],'kb/state/kb.duckdb')"
+      - name: Embed shard ${{ matrix.shard }}
+        run: |
+          if [ ! -f kb/state/kb.duckdb ]; then
+            echo "no database; shard ${{ matrix.shard }} skipped"
+            exit 0
+          fi
+          # A shard owns chunk_ids whose hash mod 20 equals the shard number; book chunks are
+          # excluded at the SQL level (`--exclude-books`), not filtered afterwards, so no book
+          # text is ever sent to the embedding API or written into the artefact.
+          python -m kb.p4a_embed --shard ${{ matrix.shard }} --of 20 --exclude-books \
+            --out "kb/state/shards/vec_${{ matrix.shard }}"
+      - name: Upload shard vectors
+        uses: actions/upload-artifact@v4
+        with:
+          name: vec_${{ matrix.shard }}
+          path: kb/state/shards/vec_${{ matrix.shard }}
+          if-no-files-found: warn
+          retention-days: 7
+
+  merge:
+    needs: [plan, embed]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install duckdb numpy pyarrow
+      - name: Restore source database
+        env:
+          KB_DB_URL: ${{ secrets.KB_DB_URL }}
+        run: |
+          # `merge_shards` checks the merged ids against the live `chunk`/`document` tables to prove
+          # no book chunk slipped through, so the merge job needs the same source database the
+          # shards used. Without it there is nothing to verify against and nothing to publish.
+          if [ -z "$KB_DB_URL" ]; then
+            echo "KB_DB_URL not set: nothing to merge or publish (queued work only)"
+            echo "KB_MERGE_SKIP=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          mkdir -p kb/state
+          python -c "import urllib.request,os;urllib.request.urlretrieve(os.environ['KB_DB_URL'],'kb/state/kb.duckdb')"
+      - uses: actions/download-artifact@v4
+        if: ${{ env.KB_MERGE_SKIP != '1' }}
+        with:
+          pattern: vec_*
+          path: kb/state/shards
+      - name: Merge shards into one vec/ and assert zero book rows
+        if: ${{ env.KB_MERGE_SKIP != '1' }}
+        run: python -m kb.p4a_embed --merge-shards kb/state/shards --out kb/state/vec
+      - name: Package the book-free vector payload
+        if: ${{ env.KB_MERGE_SKIP != '1' }}
+        run: |
+          # PLAN 5.4: the draft release carries the merged vec/ and no book chunks. A GitHub Release
+          # asset must be a single file, so the directory is tarred. The full book-free release
+          # payload (kb.duckdb + fts.sqlite + vec + raw) is a separate `kb-snapshot-<date>` release
+          # built by kb/p8_snapshot.py on the laptop, where the whole local state exists.
+          python kb/tripwire.py
+          TAR="kb/state/vec-${{ needs.plan.outputs.date_tag }}.tar"
+          tar -cf "$TAR" -C kb/state vec
+          ls -l "$TAR"
+      - name: Publish draft release (no book chunks)
+        if: ${{ env.KB_MERGE_SKIP != '1' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="kb-vectors-${{ needs.plan.outputs.date_tag }}"
+          gh release create "$TAG" --draft --title "$TAG" \
+            --notes "Book-free vector shards built by kb_embed.yml. Book content is embedded on the owner's laptop." \
+            "kb/state/vec-${{ needs.plan.outputs.date_tag }}.tar"
