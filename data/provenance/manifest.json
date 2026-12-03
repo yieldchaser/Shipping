@@ -221,7 +221,7 @@
       "fetch_method": "REST API",
       "fetch_script": "scripts/scrapers/fetch_sgx_iron_ore.py",
       "output_file": "data/commodities/sgx_iron_ore_continuous_daily.csv",
-      "row_count": 2292,
+      "row_count": 2289,
       "date_span": [
         "2018-01-19",
         "2026-12-03"
