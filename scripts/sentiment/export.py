@@ -124,7 +124,10 @@ def build(comps: pd.DataFrame, mega: pd.DataFrame, track: pd.DataFrame,
                                           - pd.Timedelta(weeks=8)).strftime("%Y-%m-%d")]
     driver_freq: dict[str, dict] = {}
     for _, r in d8.iterrows():
-        for drv in (r.get("drivers") or []):
+        drvs = r.get("drivers")
+        if drvs is None or (isinstance(drvs, float) and pd.isna(drvs)):
+            drvs = []
+        for drv in drvs:
             key = SEG_LABELS.get(r["segment"], r["segment"])
             driver_freq.setdefault(key, {})
             driver_freq[key][drv] = driver_freq[key].get(drv, 0) + 1

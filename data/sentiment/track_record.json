@@ -1,0 +1,54 @@
+{
+  "n_weeks_evaluated": 8833,
+  "brokers_ranked": 8,
+  "top_brokers": [
+    {
+      "source": "Banchero Costa",
+      "n_segments": 2,
+      "n_calls": 1123,
+      "mean_hit": 0.46155214030452596
+    },
+    {
+      "source": "Fearnleys",
+      "n_segments": 8,
+      "n_calls": 6443,
+      "mean_hit": 0.44917727163209475
+    },
+    {
+      "source": "Intermodal",
+      "n_segments": 2,
+      "n_calls": 632,
+      "mean_hit": 0.4474872699521762
+    },
+    {
+      "source": "Baltic Exchange",
+      "n_segments": 9,
+      "n_calls": 6391,
+      "mean_hit": 0.44164013264439783
+    },
+    {
+      "source": "Affinity",
+      "n_segments": 4,
+      "n_calls": 1679,
+      "mean_hit": 0.4328081499026726
+    },
+    {
+      "source": "Gibson",
+      "n_segments": 5,
+      "n_calls": 3106,
+      "mean_hit": 0.43028861955667275
+    },
+    {
+      "source": "Fearnleys PDF",
+      "n_segments": 6,
+      "n_calls": 2837,
+      "mean_hit": 0.4154141267148269
+    },
+    {
+      "source": "Breakwave",
+      "n_segments": 3,
+      "n_calls": 850,
+      "mean_hit": 0.4098060247523796
+    }
+  ]
+}
