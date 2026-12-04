@@ -221,6 +221,13 @@ The three P8 close-out verification asks (`kb.ask` against the book-free snapsho
 `$0.014974` + `$0.001712` + `$0.001705`) are likewise `p7_ask` rows already counted in
 `$50.371654`. `p7_ask ok` is now 3,073 / $10.143548 all-time (93 `error` rows / $0).
 
+Gateway `/stats` re-read **2026-12-04** (`http://127.0.0.1:4100/stats`, HTTP 200, port 4000 is a
+retired listener and returns 404): `enclave_spent_usd` **109.9484** of `enclave_cap_usd` **125.0**;
+`ultrafast_output_today` 0 of `ultrafast_daily_cap` 4,800,000; both keys found. The enclave cap is
+a *separate, higher* ceiling from the `$82` frozen pipeline cap in `kb/gates.yaml` (which is the gate
+number) — the gateway reading is the operational one, and it has been raised to $125 since the
+`$66.04/66.00` reading recorded after P4b below.
+
 Live pipeline spend re-measured 2026-11-15 19:05 local (bulk daemon live, so this drifts upward; read it
 from the ledger, not from this file — `kb/state/ledger.sqlite` is the authority (sum `cost_usd` over all
 passes, or the query in the AMD amendment section below): **$25.272948** ledger-measured by `runner.spent()`,
