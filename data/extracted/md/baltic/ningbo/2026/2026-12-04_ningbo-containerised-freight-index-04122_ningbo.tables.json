@@ -1,0 +1,70 @@
+{
+  "issue_date": "2026-12-04",
+  "category": "ningbo",
+  "year": 2026,
+  "week": 49,
+  "title": "Ningbo Containerised Freight Index",
+  "source_file": "corpus/08-baltic/ningbo/2026/2026-12-04_ningbo-containerised-freight-index-04122_ningbo.html",
+  "tables": [
+    {
+      "name": "ncfi_route_index_values",
+      "headers": [
+        "Route",
+        "04-12-2026",
+        "27-11-2026",
+        "Weekly change (%)"
+      ],
+      "rows": [
+        {
+          "route": "Ningbo - Europe",
+          "index_current": 1739.04,
+          "index_prev": 1614.1,
+          "weekly_change_pct": 7.74
+        },
+        {
+          "route": "Ningbo - West Mediterranean",
+          "index_current": 2659.63,
+          "index_prev": 2719.22,
+          "weekly_change_pct": -2.19
+        },
+        {
+          "route": "Ningbo - East Mediterranean",
+          "index_current": 2232.45,
+          "index_prev": 2197.46,
+          "weekly_change_pct": 1.59
+        },
+        {
+          "route": "Ningbo - Middle East",
+          "index_current": 6134.59,
+          "index_prev": 6062.78,
+          "weekly_change_pct": 1.18
+        }
+      ]
+    },
+    {
+      "name": "ncfi_ports_served",
+      "headers": [
+        "Route",
+        "Port Served"
+      ],
+      "rows": [
+        {
+          "route": "Ningbo - Europe",
+          "port_served": "Hamburg & Rotterdam"
+        },
+        {
+          "route": "Ningbo - West Mediterranean",
+          "port_served": "Barcelona, Valencia & Genoa"
+        },
+        {
+          "route": "Ningbo - East Mediterranean",
+          "port_served": "Piraeus & Istanbul"
+        },
+        {
+          "route": "Ningbo - Middle East",
+          "port_served": "Dammam & Dubai"
+        }
+      ]
+    }
+  ]
+}
