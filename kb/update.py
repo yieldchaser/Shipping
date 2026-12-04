@@ -23,6 +23,12 @@ Usage:
     python -m kb.update --plan                 # the incremental work list, no model calls
     python -m kb.update --dry-run              # the P8 gate: projected weekly cost vs the cap
     python -m kb.update --dry-run --json       # machine-readable report
+    python -m kb.update --apply [--since D] [--db PATH] [--no-escalate]
+                                               # real incremental ingest (W3): detect new/changed
+                                               # docs by content hash, run the full per-doc pipeline
+                                               # (document -> section -> chunk -> tag -> LLM extract
+                                               # on AMD keys 6/7 -> p5 insert), journaled+resumable.
+                                               # Delegate: kb/ingest_weekly.py
 """
 from __future__ import annotations
 
@@ -343,14 +349,44 @@ def write_report(rep: dict, path: Path | None = None) -> Path:
     return dst
 
 
+def apply_update(*, since: str | None = None, db: str | None = None,
+                 skip_extract: bool = False, limit: int = 0) -> int:
+    """W3: run the real incremental ingest on the target DB.
+
+    Delegates to kb/ingest_weekly.py (which owns the per-doc pipeline, journal, and report).
+    This keeps `update.py --apply` the single weekly entry point without duplicating the
+    incremental driver.
+    """
+    import subprocess
+    cmd = [sys.executable, "-m", "kb.ingest_weekly"]
+    if since:
+        cmd += ["--since", since]
+    if db:
+        cmd += ["--db", db]
+    if skip_extract:
+        cmd += ["--skip-extract"]
+    if limit:
+        cmd += ["--limit", str(limit)]
+    return subprocess.call(cmd)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m kb.update")
     ap.add_argument("--plan", action="store_true", help="print the incremental work list and exit")
     ap.add_argument("--dry-run", action="store_true", help="apply the P8 weekly cost gate")
+    ap.add_argument("--apply", action="store_true", help="W3: real incremental ingest (delegates to ingest_weekly)")
+    ap.add_argument("--since", default=None, help="with --apply: only docs published >= this date")
+    ap.add_argument("--db", default=None, help="with --apply: target DB (default kb/state/kb.duckdb)")
+    ap.add_argument("--skip-extract", action="store_true", help="with --apply: chunk+tag only, no LLM")
+    ap.add_argument("--limit", type=int, default=0, help="with --apply: max docs")
     ap.add_argument("--lookback-days", type=int, default=LOOKBACK_DAYS)
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--out", default=None, help="report path (default kb/reports/p8_update.json)")
     args = ap.parse_args(argv)
+
+    if args.apply:
+        return apply_update(since=args.since, db=args.db,
+                            skip_extract=args.skip_extract, limit=args.limit)
 
     if args.plan or not args.dry_run:
         plan = plan_update(args.lookback_days)

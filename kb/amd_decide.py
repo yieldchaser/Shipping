@@ -51,7 +51,9 @@ CHAT_URL = "https://api.tokenlab.amd.com/v1/chat/completions"
 DECISION_MODELS = ("d3", "d3-flash", "Clef")
 CHAT_MODELS = ("DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "Qwen3.8-27B")
 
-KEY_NAMES = [f"AMD_TOKENLAB_API_KEY_{i}" for i in range(1, 9)]
+# Live keys after the 2026-12-04 revocation of _1.._7. _9/_10 are top-level
+# entries (not under refs), _8 is in refs. key_pool() reads both locations.
+KEY_NAMES = ["AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10", "AMD_TOKENLAB_API_KEY_8"]
 USER_AGENT = "shipping-kb/1.0"
 BUDGET_FLOOR = 0.5            # stop a key when its remaining budget reads below this
 MAX_RETRIES = 5
@@ -72,8 +74,9 @@ def _credentials() -> dict:
 
 
 def _key(name: str) -> str:
-    refs = _credentials().get("refs") or {}
-    return refs.get(name) or ""
+    cred = _credentials()
+    # _9/_10 live at the top level; the older _1.._8 live under refs.
+    return (cred.get(name) or (cred.get("refs") or {}).get(name) or "")
 
 
 def key_pool() -> list[str]:

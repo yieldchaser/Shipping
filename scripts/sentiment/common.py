@@ -1,0 +1,308 @@
+"""Shared helpers for the broker-voice sentiment pipeline (W1).
+
+Scope: scripts/sentiment/*.py only. No API keys are printed, logged or
+committed here; keys are read at runtime from ~/.dsh/.credentials.yaml
+(refs.AMD_TOKENLAB_API_KEY_2 / _3).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    yaml = None
+
+REPO = Path(__file__).resolve().parent.parent.parent
+OUT = REPO / "data" / "sentiment"
+
+SEGMENTS = [
+    "Capesize",
+    "Panamax",        # incl. Kamsarmax
+    "Supramax",       # incl. Ultramax
+    "Handysize",
+    "VLCC",
+    "Suezmax",
+    "Aframax",        # incl. LR2
+    "MR/LR1",         # clean products
+    "LNG",
+    "LPG",
+    "Containers",
+    "S&P",
+    "Demolition/Scrap",
+]
+
+# Canonical segment aliases (lower-cased, matched against headings / bold labels).
+SEG_ALIASES = {
+    "capesize": "Capesize",
+    "cape": "Capesize",
+    "panamax": "Panamax",
+    "kamsarmax": "Panamax",
+    "pmax": "Panamax",
+    "supramax": "Supramax",
+    "ultramax": "Supramax",
+    "smax": "Supramax",
+    "handysize": "Handysize",
+    "handymax": "Handysize",
+    "handy": "Handysize",
+    "vlcc": "VLCC",
+    "suezmax": "Suezmax",
+    "suez": "Suezmax",
+    "aframax": "Aframax",
+    "afra": "Aframax",
+    "lr2": "Aframax",
+    "lr1": "MR/LR1",
+    "mr": "MR/LR1",
+    "mrs": "MR/LR1",
+    "product": "MR/LR1",
+    "clean": "MR/LR1",
+    "lng": "LNG",
+    "lpg": "LPG",
+    "vlgc": "LPG",
+    "container": "Containers",
+    "containership": "Containers",
+    "box": "Containers",
+    "s&p": "S&P",
+    "snp": "S&P",
+    "sale and purchase": "S&P",
+    "secondhand": "S&P",
+    "demolition": "Demolition/Scrap",
+    "scrap": "Demolition/Scrap",
+    "recycling": "Demolition/Scrap",
+    "ship recycling": "Demolition/Scrap",
+}
+
+# Only keep these segments per source after rule-splitting (drop S&P / demolition
+# for sources whose secondhand content is just a table, and skip whole desks).
+SEGMENT_FILTER = {
+    "Baltic Exchange": ["Capesize", "Panamax", "Supramax", "Handysize",
+                        "VLCC", "Suezmax", "Aframax", "MR/LR1", "LNG", "LPG", "Containers"],
+    "Breakwave": ["Capesize", "Panamax", "Supramax", "Handysize",
+                  "VLCC", "Suezmax", "Aframax", "MR/LR1"],
+    "Drewry": ["Containers"],
+    "Poten": ["MR/LR1"],
+    "Xclusiv": ["Capesize", "Panamax", "Supramax", "Handysize",
+                "VLCC", "Suezmax", "Aframax", "MR/LR1", "S&P", "Demolition/Scrap"],
+    "Best Oasis": ["Demolition/Scrap"],
+    "GMS": ["Demolition/Scrap"],
+    "Athenian": ["Demolition/Scrap"],
+}
+
+# Source dir name -> display name used in units/aggregation.
+SOURCE_NAMES = {
+    "fearnleys_api": "Fearnleys",
+    "fearnleys": "Fearnleys PDF",
+    "baltic": "Baltic Exchange",
+    "banchero_costa": "Banchero Costa",
+    "intermodal": "Intermodal",
+    "gibson": "Gibson",
+    "affinity": "Affinity",
+    "star_asia": "Star Asia",
+    "advanced_shipping": "Advanced Shipping",
+    "xclusiv": "Xclusiv",
+    "clarksons": "Clarksons",
+    "breakwave": "Breakwave",
+    "drewry": "Drewry",
+    "poten": "Poten",
+    "signal": "Signal",
+    "best_oasis": "Best Oasis",
+    "gms": "GMS",
+    "athenian": "Athenian",
+}
+
+RATE_SERIES = {
+    "Capesize": ("data/indices/cape_historical.csv", "Date", "Index"),
+    "Panamax": ("data/indices/panama_historical.csv", "Date", "Index"),
+    "Supramax": ("data/indices/suprama_historical.csv", "Date", "Index"),
+    "Handysize": ("data/indices/handysize_historical.csv", "Date", "Index"),
+    "VLCC": ("fearnpulse:TANK_VLCC_MEG_FEAST", "date", "rate"),
+    "Suezmax": ("fearnpulse:TANK_SUEZMAX_WAFR_UKC", "date", "rate"),
+    "Aframax": ("fearnpulse:TANK_AFRAMAX_CBS_USG", "date", "rate"),
+    "MR/LR1": ("data/indices/cleantanker_historical.csv", "Date", "Index"),
+    "LNG": ("fearnpulse:LNG_BROKER_SPOT_WEST_174K_2_STROKE", "date", "rate"),
+    "LPG": ("fearnpulse:LPG_SPOT_VLGC_84_000_CBM", "date", "rate"),
+    "Containers": ("data/indices/drewry_wci_historical.csv", "date", "composite_index"),
+}
+
+
+def _creds() -> dict:
+    if yaml is None:
+        return {}
+    f = Path.home() / ".dsh" / ".credentials.yaml"
+    if not f.exists():
+        return {}
+    try:
+        return yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    except Exception:
+        return {}
+
+
+def read_key(name: str) -> str:
+    """Read a key from the credentials file (refs.*, top-level fallback for _9/_10)."""
+    cred = _creds()
+    key = (cred.get("refs") or {}).get(name) or cred.get(name) or ""
+    if not key:
+        raise RuntimeError(f"no credential {name}")
+    return key
+
+
+def key_pool(names: list[str]) -> list[str]:
+    """All configured keys among `names` (order preserved)."""
+    cred = _creds()
+    refs = cred.get("refs") or {}
+    return [(refs.get(n) or cred.get(n)) for n in names if (refs.get(n) or cred.get(n))]
+
+
+# ---------------------------------------------------------------------------
+# LLM client (AMD Token Lab, OpenAI-compatible)
+# ---------------------------------------------------------------------------
+BASE = "https://api.tokenlab.amd.com/v1/chat/completions"
+
+# Live keys after the 2026-12-04 revocation of _1.._7. _9/_10 are top-level
+# entries (not under refs), _8 is in refs. read_key/key_pool read both.
+SCORE_KEYS = ["AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10", "AMD_TOKENLAB_API_KEY_8"]
+
+
+def chat(model: str, messages: list[dict], max_tokens: int = 900, temperature: float = 0.0,
+         key: str | None = None, timeout_s: int = 180) -> dict:
+    """One non-streaming chat completion to AMD Token Lab. Returns the JSON body."""
+    if key is None:
+        key = read_key(SCORE_KEYS[0])
+    body = {
+        "model": model,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "stream": False,
+    }
+    req = urllib.request.Request(
+        BASE,
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "User-Agent": "shipping-kb/1.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def call_with_retry(model: str, messages: list[dict], max_tokens: int = 900,
+                    temperature: float = 0.0, max_retries: int = 4,
+                    keys: list[str] | None = None) -> dict:
+    """Call `chat`, rotating through the key pool, retrying 429/5xx with backoff.
+
+    Returns {ok, data, attempts, error, budget_left}. `budget_left` is best-effort
+    (the tokenlab endpoint does not always return the header). Never raises."""
+    keys = keys or SCORE_KEYS
+    pool = key_pool(keys)
+    if not pool:
+        return {"ok": False, "data": None, "error": "no keys configured",
+                "attempts": 0, "budget_left": None}
+    last = None
+    for attempt in range(max_retries):
+        k = pool[attempt % len(pool)]
+        try:
+            data = chat(model, messages, max_tokens=max_tokens, temperature=temperature, key=k)
+            budget = None
+            return {"ok": True, "data": data, "attempts": attempt + 1,
+                    "error": None, "budget_left": budget}
+        except urllib.error.HTTPError as e:
+            code = e.code
+            headers = getattr(e, "headers", None) or {}
+            if code == 429:
+                ra = headers.get("Retry-After")
+                try:
+                    wait = float(ra) if ra else min(2 ** attempt, 30)
+                except ValueError:
+                    wait = min(2 ** attempt, 30)
+                time.sleep(wait)
+            elif code >= 500:
+                time.sleep(min(2 ** attempt, 30))
+            else:
+                return {"ok": False, "data": None, "error": f"http_{code}",
+                        "attempts": attempt + 1, "budget_left": None}
+            last = (code, k)
+        except Exception as e:  # network / timeout / decode
+            time.sleep(min(2 ** attempt, 30))
+            last = (type(e).__name__, e)
+    return {"ok": False, "data": None, "error": f"retries_exhausted:{last}",
+            "attempts": max_retries, "budget_left": None}
+
+
+# ---------------------------------------------------------------------------
+# Hashing / caching
+# ---------------------------------------------------------------------------
+def text_hash(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()
+
+
+def json_dump(obj, path: Path, **kw):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, **kw)
+
+
+def json_load(path: Path, default=None):
+    if not path.exists():
+        return default
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return default
+
+
+def clean_text(s: str) -> str:
+    """Normalise cp1252 mojibake / U+FFFD to ASCII apostrophes."""
+    if not s:
+        return s
+    out = []
+    for ch in s:
+        if ch == "�":
+            out.append("'")
+        elif ord(ch) >= 0x80:
+            try:
+                out.append(ch.encode("cp1252").decode("cp1252"))
+            except Exception:
+                out.append(ch)
+        else:
+            out.append(ch)
+    return "".join(out).replace("’", "'").replace("‘", "'")
+
+
+def norm_ws(s: str) -> str:
+    """Collapse whitespace and lowercase (for dedupe keys)."""
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def parse_md_date(text: str) -> str | None:
+    """Best-effort date from parsed-MD frontmatter; returns YYYY-MM-DD or None."""
+    m = re.search(r"issue_date[:=]\s*[\"']?(\d{4}-\d{2}-\d{2})", text)
+    if m:
+        return m.group(1)
+    m = re.search(r'date:\s*"(\d{4}-\d{2}-\d{2})"', text)
+    if m:
+        return m.group(1)
+    m = re.search(r"date:\s*(\d{4}-\d{2}-\d{2})", text)
+    if m:
+        return m.group(1)
+    return None
+
+
+def parse_iso_week(date_str: str) -> tuple[int, int] | None:
+    """(iso_year, iso_week) from a YYYY-MM-DD string, or None."""
+    from datetime import datetime
+    try:
+        d = datetime.strptime(date_str[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    y, w, _ = d.isocalendar()
+    return y, w

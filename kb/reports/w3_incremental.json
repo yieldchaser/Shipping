@@ -1,0 +1,24 @@
+{
+  "phase": "W3",
+  "db": "kb/state/_t6/kb.duckdb",
+  "since": "2026-11-07",
+  "docs_detected": 227,
+  "docs_done": 1,
+  "docs_skipped_done": 0,
+  "docs_failed": 0,
+  "chunks": 8,
+  "extract_chunks": 4,
+  "claims": 0,
+  "events": 0,
+  "edges": 0,
+  "by_publisher": {
+    "Affinity Shipbrokers": 1
+  },
+  "errors": [],
+  "extraction": null,
+  "wall_seconds": 0.6,
+  "blocked": {
+    "reason": "AMD account blocked by lead 2026-12-04 22:50 (events.log); all keys 401",
+    "resume": "python -m kb.update --apply --db kb/state/_t6/kb.duckdb --since 2026-11-07"
+  }
+}
