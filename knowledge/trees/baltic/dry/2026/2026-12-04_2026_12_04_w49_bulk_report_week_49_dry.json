@@ -1,0 +1,146 @@
+{
+  "node_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__root",
+  "doc_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry",
+  "parent_id": null,
+  "title": "Bulk report - Week 49",
+  "section_path": [
+    "Bulk report - Week 49"
+  ],
+  "section_path_text": "Bulk report - Week 49",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Capesize\nThe market experienced a mixed start to the week before gathering momentum in the second half, with the Pacific and North Atlantic driving the recovery. After coming under pressure early on amid limited enquiry and softer bids, sentiment gradually improved as cargo volumes increased and operator demand provided a firmer foundation. The BCI 182 5TC, having fallen to $43,012 on Tuesday, recovered to $48,064 by Friday, moving back above Monday's opening levels.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "supramax",
+    "handysize",
+    "china",
+    "brazil",
+    "australia",
+    "atlantic",
+    "pacific",
+    "west_africa",
+    "europe",
+    "india"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1182,
+  "source_path": "reports/baltic/dry/2026/2026-12-04_W49_bulk-report-week-49_dry.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__s01_capesize",
+      "doc_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry",
+      "parent_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__root",
+      "title": "Capesize",
+      "section_path": [
+        "Capesize"
+      ],
+      "section_path_text": "Capesize",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "The market experienced a mixed start to the week before gathering momentum in the second half, with the Pacific and North Atlantic driving the recovery. After coming under pressure early on amid limited enquiry and softer bids, sentiment gradually improved as cargo volumes increased and operator demand provided a firmer foundation.",
+      "keywords": [
+        "atlantic",
+        "pacific",
+        "activity",
+        "back",
+        "before",
+        "early",
+        "gradually",
+        "improved"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 267,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__s02_panamax_kamsarmax",
+      "doc_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry",
+      "parent_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__root",
+      "title": "Panamax-Kamsarmax",
+      "section_path": [
+        "Panamax-Kamsarmax"
+      ],
+      "section_path_text": "Panamax-Kamsarmax",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "The Panamax market extended its upward trend this week, with the P5TC recording steady gains. In the North Atlantic, adverse weather and limited prompt tonnage supported stronger transatlantic and fronthaul rates, although activity eased towards the close.",
+      "keywords": [
+        "panamax",
+        "china",
+        "australia",
+        "atlantic",
+        "pacific",
+        "west_africa",
+        "europe",
+        "india"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 289,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__s03_ultramax_supramax",
+      "doc_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry",
+      "parent_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__root",
+      "title": "Ultramax/Supramax",
+      "section_path": [
+        "Ultramax/Supramax"
+      ],
+      "section_path_text": "Ultramax/Supramax",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "A solid week with the market edging up in most areas. The Continent saw another surge in rates for scrap with a 64,000-dwt fixed from Belfast at $42,000 for the trip East Mediterranean, and the North Americas were busy again after the Thanksgiving holiday, seeing 63,000-dwt's fixed for grains to the Continent in the very high $30,000's, petcoke to India concluded at $41,500, and a longer petcoke trade via the Cape of Good Hope to China fixed at $34,000.",
+      "keywords": [
+        "capesize",
+        "china",
+        "atlantic",
+        "pacific",
+        "west_africa",
+        "europe",
+        "india",
+        "singapore"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 366,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__s04_handysize",
+      "doc_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry",
+      "parent_id": "baltic_dry_2026-12-04_2026_12_04_w49_bulk_report_week_49_dry__root",
+      "title": "Handysize",
+      "section_path": [
+        "Handysize"
+      ],
+      "section_path_text": "Handysize",
+      "level": 1,
+      "ordinal": 4,
+      "summary": "The Handysize market firmed over the week, mainly led by the US Gulf and North Asia. Healthy demand and a tight tonnage list kept US Gulf rates firm despite limited reported fixing activity.",
+      "keywords": [
+        "handysize",
+        "china",
+        "brazil",
+        "atlantic",
+        "pacific",
+        "europe",
+        "us_gulf",
+        "grain"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 238,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

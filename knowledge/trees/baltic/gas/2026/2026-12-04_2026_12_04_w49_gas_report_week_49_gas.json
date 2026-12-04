@@ -1,0 +1,90 @@
+{
+  "node_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas__root",
+  "doc_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas",
+  "parent_id": null,
+  "title": "Gas report - Week 49",
+  "section_path": [
+    "Gas report - Week 49"
+  ],
+  "section_path_text": "Gas report - Week 49",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "LNG\nThe LNG market remained under pressure this week, with December getting off to a quiet start amid limited firm requirements and continued weakness across both basins. The Atlantic remained particularly subdued, with increased competition from owners and limited arbitrage opportunities continuing to weigh on freight rates. On the BLNG1 Gladstone-Tokyo route, rates declined $7,200 week-on-week to settle at $37,500/day.",
+  "keywords": [
+    "lng",
+    "lpg",
+    "atlantic",
+    "pacific",
+    "grain",
+    "gas",
+    "day.",
+    "limited",
+    "route",
+    "remained",
+    "settle",
+    "activity"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 445,
+  "source_path": "reports/baltic/gas/2026/2026-12-04_W49_gas-report-week-49_gas.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas__s01_lng",
+      "doc_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas",
+      "parent_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas__root",
+      "title": "LNG",
+      "section_path": [
+        "LNG"
+      ],
+      "section_path_text": "LNG",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "The LNG market remained under pressure this week, with December getting off to a quiet start amid limited firm requirements and continued weakness across both basins. The Atlantic remained particularly subdued, with increased competition from owners and limited arbitrage opportunities continuing to weigh on freight rates.",
+      "keywords": [
+        "lng",
+        "atlantic",
+        "pacific",
+        "grain",
+        "gas",
+        "limited",
+        "assessment",
+        "day"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 246,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas__s02_lpg",
+      "doc_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas",
+      "parent_id": "baltic_gas_2026-12-04_2026_12_04_w49_gas_report_week_49_gas__root",
+      "title": "LPG",
+      "section_path": [
+        "LPG"
+      ],
+      "section_path_text": "LPG",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "The LPG market remained relatively quiet this week, with subdued activity following the Thanksgiving holiday. Despite limited fixing interest, tightening vessel availability and rising Panama Canal auction prices are expected to provide support to freight rates in the coming weeks.",
+      "keywords": [
+        "lpg",
+        "gas",
+        "day.",
+        "route",
+        "tce",
+        "tonne",
+        "activity",
+        "coming"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 193,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}
