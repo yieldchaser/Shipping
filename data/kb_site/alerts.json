@@ -1,0 +1,979 @@
+{
+ "generated_utc": "2026-12-04 19:50:05.547783",
+ "schema": "alerts_v1",
+ "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
+ "counts": {
+  "total": 7,
+  "by_type": {
+   "cycle_prob_cross": 2,
+   "cycle_zone_change": 1,
+   "wording_shift_mined": 3,
+   "wording_shift": 1
+  },
+  "by_segment": {
+   "all_shipping": 1,
+   "container": 2,
+   "capesize": 1,
+   "panamax": 2,
+   "lng": 1
+  }
+ },
+ "sentiment_leads": {
+  "capesize": {
+   "rho_tone_vs_fwd13w": 0.07,
+   "rho_tone_vs_cur13w": -0.1,
+   "best_lag_weeks": -1,
+   "best_rho": 0.076,
+   "n_weeks": 575,
+   "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
+  },
+  "panamax": {
+   "rho_tone_vs_fwd13w": -0.025,
+   "rho_tone_vs_cur13w": -0.049,
+   "best_lag_weeks": 4,
+   "best_rho": -0.067,
+   "n_weeks": 576,
+   "read": "weak / no clear lead-lag"
+  },
+  "supramax": {
+   "rho_tone_vs_fwd13w": -0.061,
+   "rho_tone_vs_cur13w": -0.087,
+   "best_lag_weeks": 4,
+   "best_rho": -0.11,
+   "n_weeks": 557,
+   "read": "weak / no clear lead-lag"
+  },
+  "handysize": {
+   "rho_tone_vs_fwd13w": -0.05,
+   "rho_tone_vs_cur13w": -0.035,
+   "best_lag_weeks": 4,
+   "best_rho": -0.148,
+   "n_weeks": 522,
+   "read": "weak / no clear lead-lag"
+  },
+  "vlcc": {
+   "rho_tone_vs_fwd13w": 0.085,
+   "rho_tone_vs_cur13w": -0.143,
+   "best_lag_weeks": 1,
+   "best_rho": 0.109,
+   "n_weeks": 417,
+   "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
+  },
+  "suezmax": {
+   "rho_tone_vs_fwd13w": -0.055,
+   "rho_tone_vs_cur13w": -0.089,
+   "best_lag_weeks": 4,
+   "best_rho": -0.149,
+   "n_weeks": 416,
+   "read": "weak / no clear lead-lag"
+  },
+  "aframax": {
+   "rho_tone_vs_fwd13w": 0.111,
+   "rho_tone_vs_cur13w": -0.258,
+   "best_lag_weeks": -1,
+   "best_rho": 0.122,
+   "n_weeks": 415,
+   "read": "tone leads/confirms forward 13w returns"
+  },
+  "mr_clean": {
+   "rho_tone_vs_fwd13w": 0.052,
+   "rho_tone_vs_cur13w": -0.089,
+   "best_lag_weeks": 1,
+   "best_rho": 0.077,
+   "n_weeks": 600,
+   "read": "weak / no clear lead-lag"
+  },
+  "lng": {
+   "rho_tone_vs_fwd13w": 0.121,
+   "rho_tone_vs_cur13w": -0.181,
+   "best_lag_weeks": -1,
+   "best_rho": 0.127,
+   "n_weeks": 401,
+   "read": "tone leads/confirms forward 13w returns"
+  },
+  "vlgc": {
+   "rho_tone_vs_fwd13w": 0.135,
+   "rho_tone_vs_cur13w": -0.1,
+   "best_lag_weeks": 0,
+   "best_rho": 0.135,
+   "n_weeks": 384,
+   "read": "tone leads/confirms forward 13w returns"
+  },
+  "container": {
+   "rho_tone_vs_fwd13w": 0.213,
+   "rho_tone_vs_cur13w": -0.029,
+   "best_lag_weeks": -2,
+   "best_rho": 0.291,
+   "n_weeks": 108,
+   "read": "tone leads/confirms forward 13w returns"
+  }
+ },
+ "mined_turn_phrases": {
+  "Capesize": {
+   "trough_phrases": [
+    {
+     "phrase": "routes improved",
+     "log_odds": 1.5,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "also softer",
+     "log_odds": 1.5,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "capesize also softer",
+     "log_odds": 1.5,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "remains uncertain",
+     "log_odds": 1.5,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "capesize also firmer",
+     "log_odds": 1.34,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "positive momentum",
+     "log_odds": 1.16,
+     "n_trough": 4,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "much firmer",
+     "log_odds": 2.24,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "rates eased",
+     "log_odds": 1.84,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "positive sentiment",
+     "log_odds": 1.84,
+     "n_peak": 7,
+     "n_trough": 1
+    },
+    {
+     "phrase": "firmer more",
+     "log_odds": 1.84,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "firmer more than",
+     "log_odds": 1.84,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "remains tight",
+     "log_odds": 1.84,
+     "n_peak": 3,
+     "n_trough": 0
+    }
+   ]
+  },
+  "Panamax": {
+   "trough_phrases": [
+    {
+     "phrase": "steady flow",
+     "log_odds": 1.87,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "also softer",
+     "log_odds": 1.87,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "panamax also softer",
+     "log_odds": 1.87,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "east softer",
+     "log_odds": 1.76,
+     "n_trough": 8,
+     "n_peak": 1
+    },
+    {
+     "phrase": "improved activity",
+     "log_odds": 1.64,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "some improved activity",
+     "log_odds": 1.64,
+     "n_trough": 3,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "softening rates",
+     "log_odds": 1.82,
+     "n_peak": 7,
+     "n_trough": 0
+    },
+    {
+     "phrase": "logical bottom",
+     "log_odds": 1.35,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "sentiment remains",
+     "log_odds": 1.13,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "well balanced",
+     "log_odds": 1.13,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "drifted lower",
+     "log_odds": 1.13,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "more balanced",
+     "log_odds": 1.13,
+     "n_peak": 3,
+     "n_trough": 0
+    }
+   ]
+  },
+  "Supramax": {
+   "trough_phrases": [
+    {
+     "phrase": "also firmer",
+     "log_odds": 1.78,
+     "n_trough": 7,
+     "n_peak": 0
+    },
+    {
+     "phrase": "supramax also firmer",
+     "log_odds": 1.78,
+     "n_trough": 7,
+     "n_peak": 0
+    },
+    {
+     "phrase": "ultramax firmer",
+     "log_odds": 1.5,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "also softer",
+     "log_odds": 1.5,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "supramax also softer",
+     "log_odds": 1.5,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "negative sentiment",
+     "log_odds": 1.31,
+     "n_trough": 4,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "rally also",
+     "log_odds": 1.9,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "market stable",
+     "log_odds": 1.9,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "continent tight",
+     "log_odds": 1.9,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "sentiment remained",
+     "log_odds": 1.68,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "more balanced",
+     "log_odds": 1.21,
+     "n_peak": 4,
+     "n_trough": 1
+    },
+    {
+     "phrase": "positive sentiment",
+     "log_odds": 0.29,
+     "n_peak": 4,
+     "n_trough": 4
+    }
+   ]
+  },
+  "Handysize": {
+   "trough_phrases": [
+    {
+     "phrase": "handy firmer",
+     "log_odds": 1.92,
+     "n_trough": 7,
+     "n_peak": 0
+    },
+    {
+     "phrase": "positive sentiment",
+     "log_odds": 1.35,
+     "n_trough": 8,
+     "n_peak": 1
+    },
+    {
+     "phrase": "signs weakening",
+     "log_odds": 1.23,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "sentiment remaining generally",
+     "log_odds": 1.23,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "sentiment remained subdued",
+     "log_odds": 1.23,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "sentiment remaining",
+     "log_odds": 1.1,
+     "n_trough": 6,
+     "n_peak": 1
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "largely steady",
+     "log_odds": 1.95,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "continent softened",
+     "log_odds": 1.54,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "steady demand",
+     "log_odds": 1.54,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "firm come",
+     "log_odds": 1.54,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "rates firming",
+     "log_odds": 1.54,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "asia sentiment",
+     "log_odds": 1.54,
+     "n_peak": 3,
+     "n_trough": 0
+    }
+   ]
+  },
+  "VLCC": {
+   "trough_phrases": [
+    {
+     "phrase": "market sentiment",
+     "log_odds": 0.39,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "remain steady",
+     "log_odds": 0.24,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "almost steady",
+     "log_odds": 0.24,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "remains uncertain",
+     "log_odds": 0.24,
+     "n_trough": 5,
+     "n_peak": 0
+    },
+    {
+     "phrase": "remained steady",
+     "log_odds": 0.06,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "hope springs",
+     "log_odds": 0.06,
+     "n_trough": 4,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "good hope",
+     "log_odds": 2.47,
+     "n_peak": 4,
+     "n_trough": 1
+    },
+    {
+     "phrase": "cape good hope",
+     "log_odds": 2.47,
+     "n_peak": 4,
+     "n_trough": 1
+    }
+   ]
+  },
+  "Suezmax": {
+   "trough_phrases": [
+    {
+     "phrase": "will hope",
+     "log_odds": 1.68,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "buoyed sentiment",
+     "log_odds": 1.68,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "upside potential",
+     "log_odds": 1.68,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "potential upside",
+     "log_odds": 1.46,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "possible upside",
+     "log_odds": 1.46,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "steady enquiry",
+     "log_odds": 1.46,
+     "n_trough": 7,
+     "n_peak": 1
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "aframax floor",
+     "log_odds": 1.87,
+     "n_peak": 6,
+     "n_trough": 0
+    },
+    {
+     "phrase": "owners' sentiment",
+     "log_odds": 1.54,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "more balanced",
+     "log_odds": 1.54,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "steady feel td23",
+     "log_odds": 1.31,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "rock bottom",
+     "log_odds": 1.31,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "will hold",
+     "log_odds": 1.31,
+     "n_peak": 3,
+     "n_trough": 0
+    }
+   ]
+  },
+  "Aframax": {
+   "trough_phrases": [
+    {
+     "phrase": "remain soft",
+     "log_odds": 2.01,
+     "n_trough": 7,
+     "n_peak": 0
+    },
+    {
+     "phrase": "some momentum",
+     "log_odds": 1.88,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "remains balanced",
+     "log_odds": 1.88,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "points softer",
+     "log_odds": 1.54,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "looks tight",
+     "log_odds": 1.54,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "gained some momentum",
+     "log_odds": 1.54,
+     "n_trough": 4,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "fixing tight",
+     "log_odds": 1.86,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "very firm",
+     "log_odds": 1.86,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "tight supply",
+     "log_odds": 1.68,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "relatively balanced",
+     "log_odds": 1.68,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "sentiment remains",
+     "log_odds": 1.68,
+     "n_peak": 4,
+     "n_trough": 0
+    },
+    {
+     "phrase": "rates remain firm",
+     "log_odds": 1.68,
+     "n_peak": 4,
+     "n_trough": 0
+    }
+   ]
+  },
+  "MR/LR1": {
+   "trough_phrases": [
+    {
+     "phrase": "buying activity",
+     "log_odds": 1.79,
+     "n_trough": 10,
+     "n_peak": 1
+    },
+    {
+     "phrase": "saw steady",
+     "log_odds": 1.69,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "glimmer hope",
+     "log_odds": 1.69,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "market firmed",
+     "log_odds": 1.69,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "climbed almost",
+     "log_odds": 1.69,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "sentiment remained",
+     "log_odds": 1.69,
+     "n_trough": 4,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "case buying",
+     "log_odds": 1.71,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "buying limited",
+     "log_odds": 1.71,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "buying only",
+     "log_odds": 1.71,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "case case buying",
+     "log_odds": 1.71,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "case buying limited",
+     "log_odds": 1.71,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "buying limited recyclers",
+     "log_odds": 1.71,
+     "n_peak": 5,
+     "n_trough": 0
+    }
+   ]
+  },
+  "LNG": {
+   "trough_phrases": [
+    {
+     "phrase": "market sentiment",
+     "log_odds": 1.97,
+     "n_trough": 16,
+     "n_peak": 0
+    },
+    {
+     "phrase": "relatively stable",
+     "log_odds": 1.34,
+     "n_trough": 8,
+     "n_peak": 0
+    },
+    {
+     "phrase": "remained relatively stable",
+     "log_odds": 1.09,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "sentiment softened",
+     "log_odds": 1.09,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "softened across",
+     "log_odds": 1.09,
+     "n_trough": 6,
+     "n_peak": 0
+    },
+    {
+     "phrase": "market sentiment softened",
+     "log_odds": 0.93,
+     "n_trough": 5,
+     "n_peak": 0
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "remains tight",
+     "log_odds": 2.65,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "availability remains tight",
+     "log_odds": 2.25,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "correction spot",
+     "log_odds": 2.25,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "strengthened notably",
+     "log_odds": 2.25,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "rate eased",
+     "log_odds": 2.25,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "also strengthened",
+     "log_odds": 2.25,
+     "n_peak": 3,
+     "n_trough": 0
+    }
+   ]
+  },
+  "LPG": {
+   "trough_phrases": [
+    {
+     "phrase": "positive momentum",
+     "log_odds": 1.62,
+     "n_trough": 4,
+     "n_peak": 0
+    },
+    {
+     "phrase": "stands firm",
+     "log_odds": 1.4,
+     "n_trough": 3,
+     "n_peak": 0
+    },
+    {
+     "phrase": "buying inquiries",
+     "log_odds": 1.11,
+     "n_trough": 8,
+     "n_peak": 2
+    },
+    {
+     "phrase": "good hope",
+     "log_odds": 0.93,
+     "n_trough": 4,
+     "n_peak": 1
+    },
+    {
+     "phrase": "cape good hope",
+     "log_odds": 0.93,
+     "n_trough": 4,
+     "n_peak": 1
+    },
+    {
+     "phrase": "selling pressure",
+     "log_odds": 0.93,
+     "n_trough": 4,
+     "n_peak": 1
+    }
+   ],
+   "peak_phrases": [
+    {
+     "phrase": "relatively tight",
+     "log_odds": 1.78,
+     "n_peak": 5,
+     "n_trough": 0
+    },
+    {
+     "phrase": "buying interest",
+     "log_odds": 1.37,
+     "n_peak": 7,
+     "n_trough": 1
+    },
+    {
+     "phrase": "tight position",
+     "log_odds": 1.37,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "firmer sentiment",
+     "log_odds": 1.37,
+     "n_peak": 3,
+     "n_trough": 0
+    },
+    {
+     "phrase": "remain firm",
+     "log_odds": 0.9,
+     "n_peak": 4,
+     "n_trough": 1
+    },
+    {
+     "phrase": "remains tight",
+     "log_odds": 0.68,
+     "n_peak": 3,
+     "n_trough": 1
+    }
+   ]
+  }
+ },
+ "alerts": [
+  {
+   "id": "a-all_shipping-2026-12-04-peakcross",
+   "type": "cycle_prob_cross",
+   "severity": "medium",
+   "segment": "all_shipping",
+   "as_of": "2026-12-04",
+   "title": "All Shipping P(peak) crossed 0.6",
+   "detail": "P(peak) 0.61 -> 0.56 (zone Hold).",
+   "evidence": [
+    "P(peak) moved from 0.61 to 0.56"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-container-2026-12-04-zone",
+   "type": "cycle_zone_change",
+   "severity": "high",
+   "segment": "container",
+   "as_of": "2026-12-04",
+   "title": "Container Cycle Compass moved Hold -> Distribute",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.397 P(peak)=0.603.",
+   "evidence": [
+    "P(trough) crossed to 0.397",
+    "P(peak) crossed to 0.603"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-container-2026-12-04-peakcross",
+   "type": "cycle_prob_cross",
+   "severity": "medium",
+   "segment": "container",
+   "as_of": "2026-12-04",
+   "title": "Container P(peak) crossed 0.6",
+   "detail": "P(peak) 0.58 -> 0.60 (zone Distribute).",
+   "evidence": [
+    "P(peak) moved from 0.58 to 0.60"
+   ],
+   "links": []
+  },
+  {
+   "id": "b-capesize-2026-12-03-mined-peak",
+   "type": "wording_shift_mined",
+   "severity": "medium",
+   "segment": "capesize",
+   "as_of": "2026-12-03",
+   "title": "Capesize units hit mined 'peak' phrases",
+   "detail": "2 recent unit(s) contain a phrase the cycle model associates with peak turns: 'much firmer'; 'rates eased'; 'positive sentiment'",
+   "evidence": [
+    "[rates eased] ...ere inter-pacific earnings climbed to us$17,400's while t/a rates eased to $18,250's. steady transatlantic engagement and reasonable indian ocean enquiry should sustain a stable ra...",
+    "[rates eased] ...ith an early december cargo achieving the high $16s, before rates eased back towards $16 by friday's close. the atlantic presented a more divided picture. the north atlantic gained..."
+   ],
+   "links": [
+    "star_asia/2026/star_asia_23_11_2026_star_asia_shipbroking_weekly_market_report_week_47.md",
+    "baltic/dry/2026/2026-11-27_W48_bulk-report-week-48_dry.md"
+   ]
+  },
+  {
+   "id": "b-panamax-2026-12-03-mined-trough",
+   "type": "wording_shift_mined",
+   "severity": "medium",
+   "segment": "panamax",
+   "as_of": "2026-12-03",
+   "title": "Panamax units hit mined 'trough' phrases",
+   "detail": "2 recent unit(s) contain a phrase the cycle model associates with trough turns: 'steady flow'; 'also softer'; 'panamax also softer'",
+   "evidence": [
+    "[steady flow] ...age tightened in both basins and owners held firm against a steady flow of fresh cargo. in the atlantic, the north remains the strongest area, where scarce nearby tonnage and weath...",
+    "[steady flow] ...age tightened in both basins and owners held firm against a steady flow of fresh cargo. in the atlantic, the north remains the strongest area, where scarce nearby tonnage and weath..."
+   ],
+   "links": [
+    "fearnleys_api:054a5c61-f6c7-410d-854a-65d3a7306d31",
+    "fearnleys/2026/fearnleys_03_12_2026_fearnleys_week_49_2026.md"
+   ]
+  },
+  {
+   "id": "b-panamax-2026-12-03-mined-peak",
+   "type": "wording_shift_mined",
+   "severity": "medium",
+   "segment": "panamax",
+   "as_of": "2026-12-03",
+   "title": "Panamax units hit mined 'peak' phrases",
+   "detail": "2 recent unit(s) contain a phrase the cycle model associates with peak turns: 'softening rates'; 'logical bottom'; 'sentiment remains'",
+   "evidence": [
+    "[more balanced] ...tinent tonnage and discounted late-december dates suggest a more balanced northern atlantic. meanwhile, the pacific remained under pressure, with ample tonnage and limited fresh no...",
+    "[more balanced] ...tinent tonnage and discounted late-december dates suggest a more balanced northern atlantic. meanwhile, the pacific remained under pressure, with ample tonnage and limited fresh no..."
+   ],
+   "links": [
+    "fearnleys_api:b2928477-ae98-4fbe-904a-3dfbcbddb41c",
+    "fearnleys/2026/fearnleys_19_11_2026_fearnleys_week_47_2026.md"
+   ]
+  },
+  {
+   "id": "b-lng-2026-12-02-peak",
+   "type": "wording_shift",
+   "severity": "high",
+   "segment": "lng",
+   "as_of": "2026-12-02",
+   "title": "LNG broker wording shifted toward 'peak/top/overheated' family",
+   "detail": "share of recent units (last 4w) 22% vs 7% in the prior 12w (n=9 recent).",
+   "evidence": [
+    "mer. A firmly-closed arb and the relative attractiveness of selling FOB is stifling demand more broadly, but with the potential for increased pressure on European storage as the te",
+    "/day. Similarly, the BLNG3 US Gulf\u2013Japan route saw a larger correction, falling $8,200 to close at $56,000/day. Although fixing activity has improved from the quieter levels, exten"
+   ],
+   "links": [
+    "fearnleys_api:63b65632-be6b-478a-abfb-8432b5f14cf9",
+    "baltic/gas/2026/2026-11-13_W46_gas-report-week-46_gas.md"
+   ]
+  }
+ ]
+}
