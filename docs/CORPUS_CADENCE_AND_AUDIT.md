@@ -297,7 +297,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
 - **Coverage Span:** `2018-09-16` to `2026-12-02`
 - **Latest Ingested Document:** `2026-12-02_chartering_ca20f3b1.md` (Status: **CURRENT (2d)**)
-- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
+- **Sample Ingested Report (Corpus):** [`2026-12-02_vlcc_16508aff.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-02_vlcc_16508aff.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,827 Native Markdown files
 - **Extracted Markdown Dossiers:** 4,837 Markdown files
@@ -392,7 +392,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/ssy`](../data/extracted/md/ssy)
 - **Publication Cadence:** Weekly (Monday) (Expected day: Monday)
 - **Coverage Span:** `2021-07-05` to `2026-11-30`
-- **Latest Ingested Document:** `ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf` (Status: **CURRENT (4d)**)
+- **Latest Ingested Document:** `ssy_30_11_2026_ssy_atlantic_capesize_index_30_november_2026.pdf` (Status: **CURRENT (4d)**)
 - **Sample Ingested Report (Corpus):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf`](../corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md`](../data/extracted/md/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md)
 - **Raw Corpus Inventory:** 552 PDFs
@@ -472,7 +472,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-03`
-- **Latest Ingested Document:** `2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-03_mmi-daily-iron-ore-index-report-december-3-2026_io20261203-en_02074945cd4f.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-03_mmi-daily-iron-ore-index-report-december_io20261203-en.md)
 - **Raw Corpus Inventory:** 3,608 PDFs
@@ -536,7 +536,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/breakwave`](../data/extracted/md/breakwave)
 - **Publication Cadence:** Weekly (Tuesday) & Daily Insights (Expected day: Tuesday / Daily)
 - **Coverage Span:** `2018-07-03` to `2026-12-02`
-- **Latest Ingested Document:** `2026-12-02_chinas-looming-coal-problem-for-dry-bulk-market.html` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-02_the-changing-geography-of-middle-eastern-oil-exports.html` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-01_Breakwave_Tankers.pdf`](../corpus/03-breakwave/tankers/2026/2026-12-01_Breakwave_Tankers.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-01_Breakwave_Tankers.md`](../data/extracted/md/breakwave/tankers/2026/2026-12-01_Breakwave_Tankers.md)
 - **Raw Corpus Inventory:** 315 PDFs, 3,316 HTML files, 15,245 Images, 3,287 Native Markdown files
@@ -584,7 +584,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/drewry/ais`](../data/extracted/md/drewry/ais)
 - **Publication Cadence:** Weekly (Tuesday) (Expected day: Tuesday)
 - **Coverage Span:** `2024-01-09` to `2026-11-12`
-- **Latest Ingested Document:** `Drewry_AIS_Product_LR2_Week45_2026.pdf` (Status: **STALE (22d, cadence weekly)**)
+- **Latest Ingested Document:** `Drewry_AIS_Crude_Aframax_Week45_2026.pdf` (Status: **STALE (22d, cadence weekly)**)
 - **Sample Ingested Report (Corpus):** [`Drewry_AIS_Product_LR2_Week45_2026.pdf`](../corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week45_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`Drewry_AIS_Product_LR2_Week45_2026.md`](../data/extracted/md/drewry/ais/Product_LR2/Drewry_AIS_Product_LR2_Week45_2026.md)
 - **Raw Corpus Inventory:** 303 PDFs
