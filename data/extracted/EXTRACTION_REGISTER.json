@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 06:54:03Z",
+  "updated_at": "2026-12-04 08:31:42Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1214,7 +1214,7 @@
     {
       "file": "breakwave_insights_metadata.csv",
       "target_metric": "Breakwave Insights articles catalog, image references, tags, and full text metadata",
-      "rows": 3287,
+      "rows": 3288,
       "columns": [
         "issue_date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 714923,
+  "total_master_stacked_rows": 714924,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 714923,
+  "total_stacked_rows": 714924,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 715228,
+  "total_rows_extracted": 715229,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 611,
     "advanced_shipping_demolition_series.csv": 2072,
@@ -3983,7 +3983,7 @@
     "best_oasis_exchange_rates_series.csv": 177,
     "best_oasis_market_commentary_series.csv": 1031,
     "breakwave_fundamentals_series.csv": 3448,
-    "breakwave_insights_metadata.csv": 3287,
+    "breakwave_insights_metadata.csv": 3288,
     "carriers_bda_series.csv": 417,
     "carriers_bspa_series.csv": 847,
     "carriers_demolition_series.csv": 174,
