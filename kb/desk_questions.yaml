@@ -1,0 +1,274 @@
+# Desk Questions (W7) — the weekly set the desk asks.
+# Editable by the owner. Each entry:
+#   id       unique slug
+#   q        the question text shown to the desk
+#   segment  primary segment key (capesize, dry_bulk, tanker, vlcc, mr_clean, lng, vlgc, container, gas, all_shipping)
+#   category Timing | Drivers | History | Brokers | Supply | Cargo | Risks | Routes
+#   facts    fact-group prefixes from kb/desk_facts.py the answer may use (numbers must come from these)
+#   tags     free-form chips for the site accordion
+#
+# `facts` selects a slice of the deterministic fact catalog. The builder gives the
+# model ONLY those facts and then re-validates every number in the prose against them.
+
+questions:
+  # ------------------------------------------------------------- Timing
+  - id: t1-capesize-buy
+    q: Is now a good time to buy Capesize exposure (FFA / rate / ship values)?
+    segment: capesize
+    category: Timing
+    facts: [cycle.capesize, health.capesize, ffa.cape, etf.bdry, case.capesize]
+    tags: [capesize, timing, ffa, cycle]
+  - id: t2-panamax-buy
+    q: Is now a good time to buy Panamax exposure?
+    segment: panamax
+    category: Timing
+    facts: [cycle.panamax, health.panamax, ffa.panamax, case.panamax]
+    tags: [panamax, timing, cycle]
+  - id: t3-supramax-buy
+    q: Is now a good time to buy Supramax / Handysize exposure?
+    segment: supramax
+    category: Timing
+    facts: [cycle.supramax, cycle.handysize, health.supramax, health.handysize, ffa.supramax, ffa.handysize]
+    tags: [supramax, handysize, timing, cycle]
+  - id: t4-drybulk-buy
+    q: Is now a good time to buy dry bulk overall?
+    segment: dry_bulk
+    category: Timing
+    facts: [cycle.dry_bulk, health.dry_bulk, etf.bdry, etf.bwet, case.dry_bulk]
+    tags: [dry-bulk, timing, cycle]
+  - id: t5-vlcc-buy
+    q: Is now a good time to buy VLCC / crude tanker exposure?
+    segment: vlcc
+    category: Timing
+    facts: [cycle.vlcc, cycle.tanker, health.vlcc, health.tanker, case.vlcc, case.tanker]
+    tags: [vlcc, tanker, timing, cycle]
+  - id: t6-product-buy
+    q: Is now a good time to buy product tankers (MR/LR)?
+    segment: mr_clean
+    category: Timing
+    facts: [cycle.mr_clean, health.mr_clean, case.mr_clean]
+    tags: [product, mr, timing, cycle]
+  - id: t7-lng-buy
+    q: Is now a good time to buy LNG carrier exposure?
+    segment: lng
+    category: Timing
+    facts: [cycle.lng, health.lng, case.lng, sentiment.lng]
+    tags: [lng, gas, timing, cycle]
+  - id: t8-vlgc-buy
+    q: Is now a good time to buy VLGC / LPG exposure?
+    segment: vlgc
+    category: Timing
+    facts: [cycle.vlgc, cycle.gas, health.vlgc, health.gas, case.vlgc]
+    tags: [vlgc, lpg, gas, timing, cycle]
+  - id: t9-bdry-cheap
+    q: Is BDRY cheap or expensive here?
+    segment: dry_bulk
+    category: Timing
+    facts: [etf.bdry, cycle.dry_bulk, cycle.capesize]
+    tags: [bdry, etf, valuation]
+  - id: t10-bwet-cheap
+    q: Is BWET cheap or expensive here?
+    segment: tanker
+    category: Timing
+    facts: [etf.bwet, cycle.tanker, cycle.vlcc]
+    tags: [bwet, etf, valuation]
+
+  # ------------------------------------------------------------ Drivers
+  - id: d1-dry-why
+    q: Why did dry bulk rates move this week?
+    segment: dry_bulk
+    category: Drivers
+    facts: [health.capesize, health.panamax, health.supramax, index.cape, index.panama, index.supramax, sentiment.heatmap, index.ssy]
+    tags: [dry-bulk, drivers, weekly]
+  - id: d2-tanker-2026
+    q: What is driving the tanker market into 2026?
+    segment: tanker
+    category: Drivers
+    facts: [cycle.tanker, health.vlcc, health.suezmax, health.aframax, health.mr_clean, index.bdiy, index.cleantanker, chokepoint.rerouting, sentiment.tanker]
+    tags: [tanker, drivers, 2026]
+  - id: d3-dry-curve
+    q: What is the dry bulk forward curve saying?
+    segment: dry_bulk
+    category: Drivers
+    facts: [ffa.cape, ffa.panamax, ffa.supramax, ffa.handysize]
+    tags: [ffa, curve, dry-bulk]
+  - id: d4-tanker-curve
+    q: What is the tanker forward curve saying?
+    segment: tanker
+    category: Drivers
+    facts: [health.tanker, cycle.tanker, index.bdiy, index.dirtytanker]
+    tags: [tanker, curve]
+  - id: d5-gas-driver
+    q: What is moving the LNG / LPG market?
+    segment: lng
+    category: Drivers
+    facts: [health.lng, health.vlgc, cycle.lng, cycle.vlgc, sentiment.lng, sentiment.vlgc, cargo.lng, cargo.lpg]
+    tags: [lng, lpg, gas, drivers]
+
+  # ------------------------------------------------------------ History
+  - id: h1-cape-analogue
+    q: What is the closest historical analogue to today's Capesize market?
+    segment: capesize
+    category: History
+    facts: [cycle.capesize, case.capesize]
+    tags: [capesize, history, analogues]
+  - id: h2-tanker-analogue
+    q: What is the closest historical analogue to today's tanker market?
+    segment: tanker
+    category: History
+    facts: [cycle.tanker, case.vlcc, case.tanker, case.aframax]
+    tags: [tanker, history, analogues]
+  - id: h3-lng-analogue
+    q: What happened last time LNG spot was this weak?
+    segment: lng
+    category: History
+    facts: [cycle.lng, case.lng, health.lng]
+    tags: [lng, history, trough]
+  - id: h4-container-analogue
+    q: What is the closest analogue to the current container cycle?
+    segment: container
+    category: History
+    facts: [cycle.container, health.container, case.container]
+    tags: [container, history, peak]
+
+  # ------------------------------------------------------------ Brokers
+  - id: b1-most-bullish
+    q: Which segment are brokers most bullish on right now?
+    segment: all_shipping
+    category: Brokers
+    facts: [sentiment.latest_segments, sentiment.heatmap, now.segments]
+    tags: [brokers, sentiment, bullish]
+  - id: b2-most-bearish
+    q: Which segment are brokers most bearish on right now?
+    segment: all_shipping
+    category: Brokers
+    facts: [sentiment.latest_segments, sentiment.heatmap, now.segments]
+    tags: [brokers, sentiment, bearish]
+  - id: b3-called-turns
+    q: Which brokers have called the turns best?
+    segment: all_shipping
+    category: Brokers
+    facts: [scorecard.ranked, sentiment.track_record]
+    tags: [brokers, track-record, scorecard]
+  - id: b4-wording-shift
+    q: What wording shifts are the brokers making this week?
+    segment: all_shipping
+    category: Brokers
+    facts: [alerts.all, sentiment.drivers]
+    tags: [brokers, alerts, wording]
+
+  # ------------------------------------------------------------ Supply
+  - id: s1-orderbook-dry
+    q: How does the dry bulk orderbook compare to the fleet?
+    segment: dry_bulk
+    category: Supply
+    facts: [cargo.orderbook, cycle.capesize, cycle.panamax]
+    tags: [orderbook, supply, dry-bulk]
+  - id: s2-orderbook-tanker-gas
+    q: How does the tanker / gas orderbook compare to the fleet?
+    segment: tanker
+    category: Supply
+    facts: [cargo.orderbook, cycle.vlcc, cycle.lng, cycle.vlgc]
+    tags: [orderbook, supply, tanker, gas]
+  - id: s3-demolition
+    q: What is demolition doing?
+    segment: all_shipping
+    category: Supply
+    facts: [deals.demolitions, deals.monthly_demo, sentiment.demolition]
+    tags: [demolition, supply, scrapping]
+  - id: s4-sp-prices
+    q: What are secondhand S&P prices doing?
+    segment: all_shipping
+    category: Supply
+    facts: [deals.sales, deals.monthly_sales, health.tanker]
+    tags: [s&p, supply, prices]
+  - id: s5-newbuild
+    q: What are newbuild prices doing?
+    segment: all_shipping
+    category: Supply
+    facts: [deals.newbuildings, deals.monthly_nb, cargo.orderbook]
+    tags: [newbuild, supply, prices]
+
+  # ------------------------------------------------------------ Cargo
+  - id: c1-iron-ore
+    q: What are iron ore flows doing?
+    segment: capesize
+    category: Cargo
+    facts: [cargo.pilbara, cargo.brazil, cargo.corridors]
+    tags: [iron-ore, cargo, flows]
+  - id: c2-coal
+    q: What are coal flows doing?
+    segment: supramax
+    category: Cargo
+    facts: [cargo.newcastle, cargo.indonesia, cargo.corridors]
+    tags: [coal, cargo, flows]
+  - id: c3-grain
+    q: What are grain flows doing?
+    segment: panamax
+    category: Cargo
+    facts: [cargo.grain, cargo.usda]
+    tags: [grain, cargo, flows]
+  - id: c4-crude
+    q: What are crude flows doing?
+    segment: vlcc
+    category: Cargo
+    facts: [cargo.us_crude, cargo.corridors, chokepoint.rerouting]
+    tags: [crude, cargo, flows]
+  - id: c5-lng-cargo
+    q: What are LNG flows doing?
+    segment: lng
+    category: Cargo
+    facts: [cargo.lng, health.lng]
+    tags: [lng, cargo, flows]
+
+  # ------------------------------------------------------------ Risks
+  - id: r1-red-sea
+    q: How do Red Sea / Bab el-Mandeb diversions stand?
+    segment: tanker
+    category: Risks
+    facts: [chokepoint.rerouting, chokepoint.list]
+    tags: [red-sea, risk, ton-miles]
+  - id: r2-hormuz
+    q: What is the Hormuz / Middle East risk?
+    segment: tanker
+    category: Risks
+    facts: [chokepoint.list, chokepoint.rerouting]
+    tags: [hormuz, risk, tanker]
+  - id: r3-panama
+    q: What is the Panama Canal situation?
+    segment: panamax
+    category: Risks
+    facts: [chokepoint.panama, chokepoint.list]
+    tags: [panama, risk, congestion]
+  - id: r4-sanctions
+    q: How are sanctions / shadow fleet affecting the market?
+    segment: tanker
+    category: Risks
+    facts: [now.segments, sentiment.tanker, chokepoint.rerouting]
+    tags: [sanctions, risk, tanker]
+  - id: r5-congestion
+    q: Where is port congestion building?
+    segment: all_shipping
+    category: Risks
+    facts: [port_stress.summary, port_stress.hubs]
+    tags: [congestion, risk, ports]
+
+  # ------------------------------------------------------------ Routes
+  - id: rt1-ssy-baltic
+    q: How do SSY route rates compare with the Baltic indices?
+    segment: capesize
+    category: Routes
+    facts: [index.ssy, index.cape, index.panama, ssy.routes]
+    tags: [ssy, baltic, routes]
+  - id: rt2-fearnleys-baltic
+    q: How do Fearnleys assessments compare with the Baltic?
+    segment: dry_bulk
+    category: Routes
+    facts: [fearnleys.dry, index.cape, index.panama]
+    tags: [fearnleys, baltic, routes]
+  - id: rt3-above-below
+    q: Which routes are trading above / below where they were a month ago?
+    segment: dry_bulk
+    category: Routes
+    facts: [index.ssy, ssy.routes, fearnleys.dry]
+    tags: [routes, valuation, weekly]
