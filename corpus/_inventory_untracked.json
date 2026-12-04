@@ -12,8 +12,8 @@
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 11,
-      "untracked_bytes": 2050792
+      "untracked_files": 9,
+      "untracked_bytes": 2035986
     },
     {
       "path": "corpus/04-poten",
@@ -35311,16 +35311,6 @@
       "path": "corpus/02-hellenic/vessel_valuations/2022/assets/2022-02-15_weekly-vessel-valuations-report-february-15-2022_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-4_8c0794a8805a.jpg",
       "bytes": 52460,
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-03_fewer-tonnes-longer-hauls.html",
-      "bytes": 8325,
-      "sha256": "eac689f6f41c06878692c401a74a11009d9f43f335aeeae9504fab53ccfd2adb"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-03_fewer-tonnes-longer-hauls.md",
-      "bytes": 6481,
-      "sha256": "1ffb2c6f060a74eb2f6360576f4ee518de20021cc52a7bd18d328a02bfe83514"
     },
     {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
