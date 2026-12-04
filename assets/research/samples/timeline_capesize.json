@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "built_at": "2026-12-04T12:06:57Z",
+    "kb_through": "2026-11-10",
+    "segment": "capesize",
+    "nodes": 3
+  },
+  "nodes": [
+    {
+      "node": "n:sample-cape-1",
+      "grain": "month",
+      "period": "2026-11",
+      "sentences": [
+        {
+          "sentence": "Capesize rates extended gains on Atlantic demand, with the BCI TC average printing 3,229 $/day.",
+          "cites": ["obs:sample-cite-1"]
+        }
+      ]
+    },
+    {
+      "node": "n:sample-cape-2",
+      "grain": "quarter",
+      "period": "2026-Q4",
+      "sentences": [
+        {
+          "sentence": "Broker desks flagged a seasonal soft patch after Chinese New Year restocking completes.",
+          "cites": ["chunk:sample-cite-2"]
+        }
+      ]
+    },
+    {
+      "node": "n:sample-cape-3",
+      "grain": "year",
+      "period": "2026",
+      "sentences": [
+        {
+          "sentence": "Full-year Capesize orderbook-to-fleet ratio seen at 8.4%, a mild oversupply signal.",
+          "cites": ["chunk:sample-cite-3"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,705 @@
+/* =============================================================================
+ * Research tab loader + section renderers.
+ * Loaded lazily (single <script> after the intelligence tab block). Exposes:
+ *   window.loadResearchData()   — TAB_LOADERS entry; resolves when kb_site data
+ *                                 is fetched (or 404, in which case sections
+ *                                 render their "Not built yet" empty state).
+ *   window.renderResearchTab()  — switchTab dispatch target.
+ * Every number rendered comes from a file actually read; a missing file never
+ * fabricates data — it shows the not-built state instead.
+ *
+ * Renderers target the PRODUCTION schema under data/kb_site/ (built by the
+ * knowledge-base ingest, commit 93e5563520). Sample files under
+ * assets/research/samples/ exist only for the sections the ingest does not
+ * publish yet (sentiment, desk, health); they are shown when ?samples=1 is set.
+ * ============================================================================= */
+(function () {
+  'use strict';
+
+  var KB = '/data/kb_site/';
+  var S = '/assets/research/samples/';
+
+  var researchLoadPromise = null;
+  var KB_DATA = {};          // loaded payloads keyed by section
+  var KB_LOADED = {};
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function num(v) {
+    if (v == null || v === '') return null;
+    var n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+
+  function fmtNum(v, digits) {
+    if (v == null || v === '') return '—';
+    var n = Number(v);
+    if (isNaN(n)) return '—';
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: digits == null ? 0 : digits
+    });
+  }
+
+  function fmtDate(d) {
+    if (!d) return '';
+    var s = String(d);
+    if (s.length >= 10) return s.slice(0, 10);
+    return s;
+  }
+
+  function pct(v, digits) {
+    if (v == null) return '—';
+    var n = Number(v);
+    if (isNaN(n)) return '—';
+    return (n * 100).toFixed(digits == null ? 1 : digits) + '%';
+  }
+
+  function notBuilt(container, file, reason) {
+    if (!container) return;
+    container.innerHTML =
+      '<div class="research-not-built">Not built yet — <code>' + esc(file) + '</code> is missing' +
+      (reason ? ' (' + esc(reason) + ')' : '') +
+      '. This section will render automatically once the knowledge base ingest publishes the file.</div>';
+  }
+
+  function emptyState(container, msg) {
+    if (!container) return;
+    container.innerHTML = '<div class="intel-empty">' + esc(msg || 'No data') + '</div>';
+  }
+
+  function grab(id) {
+    return document.getElementById(id);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Data loader
+  // ---------------------------------------------------------------------------
+  var SAMPLES_ON = (typeof window !== 'undefined' && window.location && window.location.search && window.location.search.indexOf('samples=1') !== -1);
+
+  function fetchJSON(path, samplePath) {
+    return fetch(path, { cache: 'no-cache' })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        if (SAMPLES_ON && samplePath) return fetch(samplePath, { cache: 'no-cache' }).then(function (r2) { return r2.ok ? r2.json() : null; });
+        return null;
+      })
+      .catch(function () {
+        if (SAMPLES_ON && samplePath) return fetch(samplePath, { cache: 'no-cache' }).then(function (r2) { return r2.ok ? r2.json() : null; }).catch(function () { return null; });
+        return null;
+      });
+  }
+
+  function loadResearchData() {
+    if (researchLoadPromise) return researchLoadPromise;
+    var files = {
+      sentiment: 'sentiment.json',
+      timeline: 'timeline.json',
+      scorecard: 'scorecard.json',
+      desk: 'desk.json',
+      links: 'links.json',
+      deals: 'deals.json',
+      brokerIndex: 'broker_series.json',
+      kbStats: 'kb_stats.json'
+    };
+    var samples = {
+      sentiment: S + 'sentiment.json',
+      timeline: S + 'timeline.json',
+      scorecard: S + 'scorecard.json',
+      desk: S + 'desk.json',
+      links: S + 'links.json',
+      deals: S + 'deals.json',
+      brokerIndex: S + 'broker_series.json',
+      kbStats: null
+    };
+    researchLoadPromise = Promise.all(
+      Object.keys(files).map(function (key) {
+        return fetchJSON(KB + files[key], samples[key]).then(function (data) {
+          KB_DATA[key] = data;
+          KB_LOADED[key] = !!data;
+        });
+      })
+    ).then(function () {
+      // Pipeline health lives outside kb_site (site-level audit).
+      return fetchJSON('/data/audit/e2e_freshness.json', S + 'e2e_freshness.json').then(function (data) {
+        KB_DATA.health = data;
+        KB_LOADED.health = !!data;
+      });
+    }).then(function () {
+      return true;
+    });
+    return researchLoadPromise;
+  }
+
+  function loadTimelineShard(segId, segFile, cb) {
+    if (KB_DATA['timeline_' + segId]) { cb(KB_DATA['timeline_' + segId]); return; }
+    fetchJSON(KB + segFile, S + 'timeline_capesize.json').then(function (data) {
+      KB_DATA['timeline_' + segId] = data;
+      cb(data);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. Broker Sentiment (file not published yet by ingest — sample/not-built)
+  // ---------------------------------------------------------------------------
+  function sentimentDirClass(delta) {
+    if (delta == null) return 'flat';
+    if (delta > 0.5) return 'up';
+    if (delta < -0.5) return 'down';
+    return 'flat';
+  }
+  function sentimentDirArrow(delta) {
+    if (delta == null) return '→';
+    if (delta > 0.5) return '↑';
+    if (delta < -0.5) return '↓';
+    return '→';
+  }
+  function sentimentChipClass(word) {
+    var w = String(word || '').toLowerCase();
+    if (w.indexOf('bull') !== -1) return 'bull';
+    if (w.indexOf('bear') !== -1) return 'bear';
+    return 'mid';
+  }
+  function gaugeFillColor(pctV) {
+    if (pctV == null) return 'var(--text-muted)';
+    return pctV >= 60 ? 'var(--green)' : pctV >= 40 ? 'var(--yellow)' : 'var(--red)';
+  }
+
+  function renderSentimentGauges(container, s) {
+    if (!container) return;
+    var parts = [];
+    ['dry_bulk', 'tanker'].forEach(function (k) {
+      var o = s[k];
+      if (!o || o.gauge == null) return;
+      var p = num(o.pct != null ? o.pct : o.gauge);
+      var dirCls = sentimentDirClass(o.change_4wk);
+      var dirArrow = sentimentDirArrow(o.change_4wk);
+      var chgTxt = o.change_4wk != null ? ((o.change_4wk >= 0 ? '+' : '') + o.change_4wk) : '';
+      parts.push(
+        '<div class="rs-gauge-card">' +
+          '<div class="rs-gauge-label"><span>' + esc(o.label || k) + '</span>' +
+            '<span class="rs-gauge-arrow ' + dirCls + '">' + dirArrow + ' ' + esc(chgTxt) + '</span></div>' +
+          '<div class="rs-gauge-sub">' + (o.prev_4wk != null ? '4wk prior: ' + o.prev_4wk : '') + '</div>' +
+          '<div class="rs-gauge-track"><div class="rs-gauge-fill" style="width:' + p + '%;background:' + gaugeFillColor(p) + ';"></div></div>' +
+          '<div class="rs-gauge-val" style="color:' + gaugeFillColor(p) + ';">' + esc(String(p)) + '</div>' +
+        '</div>'
+      );
+    });
+    container.innerHTML = parts.length
+      ? '<div class="rs-sentiment-grid">' + parts.join('') + '</div>'
+      : '<div class="intel-empty">No broker sentiment gauges.</div>';
+  }
+
+  function renderSentimentRankings(container, s) {
+    if (!container) return;
+    var rows = (s.segment_rankings || []).slice();
+    if (!rows.length) { notBuilt(container, 'sentiment.json', 'segment_rankings empty'); return; }
+    var asc = !!container._asc;
+    if (asc) rows.sort(function (a, b) { return (a.score == null ? 0 : a.score) - (b.score == null ? 0 : b.score); });
+    else rows.sort(function (a, b) { return (b.score == null ? 0 : b.score) - (a.score == null ? 0 : a.score); });
+    container.innerHTML =
+      '<table class="rs-table rs-sentiment-table">' +
+        '<thead><tr>' +
+          '<th data-sort="segment">Segment</th>' +
+          '<th data-sort="score">Score</th>' +
+          '<th data-sort="sentiment">Sentiment</th>' +
+          '<th>Brokers</th>' +
+          '<th>As of</th>' +
+        '</tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr>' +
+            '<td>' + esc(r.segment) + '</td>' +
+            '<td>' + fmtNum(r.score, 0) + '</td>' +
+            '<td><span class="rs-sentiment-chip ' + sentimentChipClass(r.sentiment) + '">' + esc(r.sentiment || '—') + '</span></td>' +
+            '<td>' + (r.brokers != null ? r.brokers : '—') + '</td>' +
+            '<td>' + esc(fmtDate(r.as_of)) + '</td>' +
+          '</tr>';
+        }).join('') +
+      '</tbody></table>';
+    var ths = container.querySelectorAll('th[data-sort]');
+    ths.forEach(function (th) {
+      th.onclick = function () {
+        container._asc = !container._asc;
+        renderSentimentRankings(container, s);
+      };
+    });
+  }
+
+  function renderSentimentHeatmap(container, s) {
+    if (!container) return;
+    var rows = s.broker_matrix || [];
+    if (!rows.length) { container.innerHTML = ''; return; }
+    var brokers = [], segments = [];
+    rows.forEach(function (r) {
+      if (brokers.indexOf(r.broker) === -1) brokers.push(r.broker);
+      if (segments.indexOf(r.segment) === -1) segments.push(r.segment);
+    });
+    var KEY_SEP = '␟';
+    var map = {};
+    rows.forEach(function (r) { map[r.broker + KEY_SEP + r.segment] = r.gauge; });
+    function cellColor(v) {
+      if (v == null) return 'rgba(28,35,51,0.4)';
+      var p = Number(v) / 100;
+      if (p >= 0.6) return 'rgba(63,185,80,' + (0.15 + p * 0.5) + ')';
+      if (p >= 0.4) return 'rgba(227,179,65,' + (0.15 + p * 0.5) + ')';
+      return 'rgba(248,81,73,' + (0.15 + p * 0.5) + ')';
+    }
+    container.innerHTML =
+      '<div class="rs-heatmap-wrap"><table class="rs-heatmap">' +
+        '<thead><tr><th>Broker</th>' + segments.map(function (sg) { return '<th>' + esc(sg) + '</th>'; }).join('') + '</tr></thead>' +
+        '<tbody>' +
+          brokers.map(function (b) {
+            return '<tr><th>' + esc(b) + '</th>' +
+              segments.map(function (sg) {
+                var v = map[b + KEY_SEP + sg];
+                return '<td style="background:' + cellColor(v) + ';">' + (v != null ? v : '—') + '</td>';
+              }).join('') +
+            '</tr>';
+          }).join('') +
+        '</tbody></table></div>';
+  }
+
+  function renderSentimentDivergences(container, s) {
+    if (!container) return;
+    var rows = s.divergences || [];
+    if (!rows.length) { container.innerHTML = ''; return; }
+    container.innerHTML =
+      '<div class="rs-divergence-list">' +
+        rows.map(function (d) {
+          return '<div class="rs-divergence"><span class="rs-div-icon">▲</span>' +
+            '<span><strong>' + esc(d.broker) + '</strong> · ' + esc(d.segment) +
+            ' — gauge ' + fmtNum(d.gauge, 0) + ' vs market ' + fmtNum(d.market_pctile, 0) + 'th pctile' +
+            (d.note ? '<br><span style="color:var(--text-muted);font-size:12px;">' + esc(d.note) + '</span>' : '') +
+            '</span></div>';
+        }).join('') +
+      '</div>';
+  }
+
+  function renderSentimentHistoryChart(container, s) {
+    if (!container) return;
+    var rows = s.composite_history || [];
+    if (!rows.length) { notBuilt(container, 'sentiment.json', 'composite_history empty'); return; }
+    var canvas = document.createElement('canvas');
+    canvas.id = 'researchSentimentHistoryChart';
+    container.innerHTML = '';
+    container.appendChild(canvas);
+    if (typeof window.updateOrCreateChart !== 'function' || typeof Chart === 'undefined') {
+      container.innerHTML = '<div class="intel-empty">Chart unavailable (no Chart.js).</div>';
+      return;
+    }
+    var labels = rows.map(function (r) { return fmtDate(r.date); });
+    var ds = [];
+    if (rows.some(function (r) { return r.dry_bulk != null; }))
+      ds.push({ label: 'Broker Sentiment (Dry)', data: rows.map(function (r) { return r.dry_bulk; }), borderColor: '#58a6ff', borderWidth: 2, pointRadius: 0, tension: 0.15 });
+    if (rows.some(function (r) { return r.tanker != null; }))
+      ds.push({ label: 'Broker Sentiment (Tanker)', data: rows.map(function (r) { return r.tanker; }), borderColor: '#f0883e', borderWidth: 2, pointRadius: 0, tension: 0.15 });
+    if (rows.some(function (r) { return r.bdi != null; }))
+      ds.push({ label: 'BDI (rhs)', data: rows.map(function (r) { return r.bdi; }), borderColor: '#3fb950', borderWidth: 1.5, borderDash: [4, 2], yAxisID: 'y1', pointRadius: 0, tension: 0.15 });
+    window.updateOrCreateChart('researchSentimentHistoryChart', canvas, {
+      type: 'line',
+      data: { labels: labels, datasets: ds },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } } },
+        scales: {
+          x: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, maxTicksLimit: 12 } },
+          y: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, min: 0, max: 100 } },
+          y1: { position: 'right', grid: { display: false }, ticks: { color: '#8b949e', font: { size: 11 } } }
+        }
+      }
+    });
+  }
+
+  function renderSentimentTrackRecord(container, s) {
+    if (!container) return;
+    var rows = s.track_record || [];
+    if (!rows.length) { container.innerHTML = ''; return; }
+    var hits = rows.filter(function (r) { return r.hit; }).length;
+    container.innerHTML =
+      '<table class="rs-table">' +
+        '<thead><tr><th>Published</th><th>Segment</th><th>Gauge</th><th>1M Realized</th><th>Direction</th><th>Hit</th></tr></thead>' +
+        '<tbody>' +
+        rows.map(function (r) {
+          var dirCls = r.direction === 'UP' ? 'rs-dir-up' : r.direction === 'DOWN' ? 'rs-dir-down' : 'rs-dir-flat';
+          return '<tr>' +
+            '<td>' + esc(fmtDate(r.published)) + '</td>' +
+            '<td>' + esc(r.segment) + '</td>' +
+            '<td>' + fmtNum(r.gauge, 0) + '</td>' +
+            '<td>' + (r.realized_1m_return_pct != null ? r.realized_1m_return_pct + '%' : '—') + '</td>' +
+            '<td class="' + dirCls + '">' + esc(r.direction || '—') + '</td>' +
+            '<td>' + (r.hit ? '<span style="color:var(--green);">✓</span>' : '<span style="color:var(--red);">✗</span>') + '</td>' +
+          '</tr>';
+        }).join('') +
+        '</tbody></table>' +
+        '<div style="font-size:var(--fs-micro);color:var(--text-muted);margin-top:6px;">Hit rate: ' + hits + '/' + rows.length + '</div>';
+  }
+
+  function renderSentiment(root) {
+    var s = KB_DATA.sentiment;
+    var meta = grab('researchSentimentMeta');
+    if (meta) meta.textContent = s && s.as_of ? 'As of ' + fmtDate(s.as_of) : (KB_LOADED.sentiment ? '' : 'Not published yet');
+    var body = grab('researchSentimentBody');
+    if (!body) return;
+    if (!s) { notBuilt(body, 'sentiment.json'); return; }
+    renderSentimentGauges(grab('researchSentimentGauges'), s);
+    renderSentimentRankings(grab('researchSentimentRankings'), s);
+    renderSentimentHeatmap(grab('researchSentimentHeatmap'), s);
+    renderSentimentDivergences(grab('researchSentimentDivergences'), s);
+    renderSentimentHistoryChart(grab('researchSentimentHistory'), s);
+    renderSentimentTrackRecord(grab('researchSentimentTrackRecord'), s);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. Market Timeline  (PRODUCTION schema: meta + segments{id:{file,nodes}};
+  //    shard = {meta, nodes:[{node, grain, period, sentences:[{sentence,cites}]}]})
+  // ---------------------------------------------------------------------------
+  var timelineState = { seg: null, grain: null, period: null };
+
+  function renderTimeline(root) {
+    var idx = KB_DATA.timeline;
+    var ctl = grab('researchTimelineControls');
+    var body = grab('researchTimelineBody');
+    if (!body) return;
+    if (!idx) { notBuilt(body, 'timeline.json'); return; }
+    var segs = idx.segments;
+    if (!segs || typeof segs !== 'object') { notBuilt(body, 'timeline.json', 'segments empty'); return; }
+    var segIds = Object.keys(segs);
+    if (!segIds.length) { notBuilt(body, 'timeline.json', 'segments empty'); return; }
+    if (!timelineState.seg || segIds.indexOf(timelineState.seg) === -1) {
+      timelineState.seg = segIds[0];
+      timelineState.grain = null;
+      timelineState.period = null;
+    }
+    if (ctl) {
+      ctl.innerHTML = '<div class="rs-timeline-controls"><span class="rs-timeline-nav">' +
+        segIds.map(function (id) {
+          var seg = segs[id];
+          var label = (seg && seg.label) || id.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          return '<button class="rs-tl-btn' + (timelineState.seg === id ? ' active' : '') + '" data-seg="' + esc(id) + '">' + esc(label) + '</button>';
+        }).join('') +
+        '</span></div>';
+      ctl.querySelectorAll('button[data-seg]').forEach(function (b) {
+        b.onclick = function () {
+          timelineState.seg = b.getAttribute('data-seg');
+          timelineState.grain = null;
+          timelineState.period = null;
+          renderTimeline(root);
+        };
+      });
+    }
+    var segId = timelineState.seg;
+    var segMeta = segs[segId];
+    var segFile = segMeta.file || ('timeline/' + segId + '.json');
+    body.innerHTML = '<div class="intel-empty">Loading timeline…</div>';
+    loadTimelineShard(segId, segFile, function (data) {
+      if (timelineState.seg !== segId) return; // user switched segment while loading
+      renderTimelineEntries(body, data, idx);
+    });
+  }
+
+  function grainLabel(g) {
+    return g === 'year' ? 'Year' : g === 'quarter' ? 'Quarter' : g === 'month' ? 'Month' : g || 'Period';
+  }
+
+  function renderTimelineEntries(body, segData, idx) {
+    if (!body) return;
+    if (!segData || !segData.nodes || !segData.nodes.length) { notBuilt(body, 'timeline/' + timelineState.seg + '.json', 'no nodes'); return; }
+    var nodes = segData.nodes;
+    // Group by grain
+    var grains = [];
+    var byGrain = {};
+    nodes.forEach(function (n) {
+      var g = n.grain || 'year';
+      if (grains.indexOf(g) === -1) grains.push(g);
+      if (!byGrain[g]) byGrain[g] = [];
+      byGrain[g].push(n);
+    });
+    grains.sort(function (a, b) { return ['month', 'quarter', 'year'].indexOf(b) - ['month', 'quarter', 'year'].indexOf(a); });
+    var html = '';
+    grains.forEach(function (g) {
+      var list = byGrain[g].slice();
+      list.sort(function (a, b) { return String(a.period) < String(b.period) ? 1 : String(a.period) > String(b.period) ? -1 : 0; });
+      html += '<div class="rs-tl-month-title">' + esc(grainLabel(g)) + ' — ' + list.length + ' node' + (list.length === 1 ? '' : 's') + '</div>';
+      html += list.map(function (n) {
+        var sentenceHtml = (n.sentences || []).map(function (sn) {
+          var citeHtml = (sn.cites || []).map(function (cid) {
+            var c = (idx && idx.citations) ? idx.citations[cid] : null;
+            if (!c) return '<span class="rs-cite">' + esc(cid.slice(0, 18)) + '</span>';
+            var txt = c.publisher ? c.publisher : (c.title ? c.title : cid.slice(0, 18));
+            if (c.date) txt += ' · ' + fmtDate(c.date);
+            return '<span class="rs-cite">' + esc(txt) + '</span>';
+          }).join(' ');
+          return '<div class="rs-tl-sentence">' + esc(sn.sentence) + ' <span class="rs-tl-cites">' + citeHtml + '</span></div>';
+        }).join('');
+        return '<div class="rs-tl-entry">' +
+          '<div class="rs-tl-entry-date">' + esc(n.period) + '</div>' +
+          '<div class="rs-tl-entry-headline">' + sentenceHtml + '</div>' +
+        '</div>';
+      }).join('');
+    });
+    body.innerHTML = html || '<div class="intel-empty">No entries.</div>';
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Forecast Scorecard (PRODUCTION: by_publisher_segment, ranked_publishers,
+  //    open_calls, benchmarks)
+  // ---------------------------------------------------------------------------
+  function renderScorecard(root) {
+    var sc = KB_DATA.scorecard;
+    var body = grab('researchScorecardBody');
+    if (!body) return;
+    var meta = grab('researchScorecardMeta');
+    if (meta) meta.textContent = (sc && sc.meta && sc.meta.built_at) ? 'Built ' + fmtDate(sc.meta.built_at) : (KB_LOADED.scorecard ? '' : 'Not published yet');
+    if (!sc) { notBuilt(body, 'scorecard.json'); return; }
+    var html = '';
+    // ranked publishers table
+    var rp = sc.ranked_publishers || [];
+    if (rp.length) {
+      html += '<div class="rs-tl-month-title">Publisher hit-rate (per segment)</div>' +
+        '<table class="rs-table rs-scorecard-table">' +
+        '<thead><tr><th>Publisher</th><th>Segment</th><th>n</th><th>Hits</th><th>Hit rate</th><th>95% CI</th></tr></thead><tbody>' +
+        rp.slice(0, 40).map(function (r) {
+          return '<tr>' +
+            '<td>' + esc(r.publisher) + '</td>' +
+            '<td>' + esc(r.segment) + '</td>' +
+            '<td>' + fmtNum(r.n) + '</td>' +
+            '<td>' + fmtNum(r.hits) + '</td>' +
+            '<td>' + pct(r.hit_rate, 1) + '</td>' +
+            '<td style="color:var(--text-muted);font-size:12px;">' + (r.wilson_95_ci && r.wilson_95_ci.length === 2 ? fmtNum(r.wilson_95_ci[0], 2) + '–' + fmtNum(r.wilson_95_ci[1], 2) : '—') + '</td>' +
+          '</tr>';
+        }).join('') +
+        '</tbody></table>';
+    }
+    // open calls
+    var oc = sc.open_calls || [];
+    if (oc.length) {
+      html += '<div class="rs-tl-month-title">Open forecast calls (' + oc.length + ')</div>' +
+        '<div class="rs-open-calls">' +
+        oc.slice(0, 25).map(function (c) {
+          return '<div class="rs-open-call">' +
+            '<div class="rs-open-call-head"><span class="rs-dir-' + (c.direction === 'up' ? 'up' : c.direction === 'down' ? 'down' : 'flat') + '">' + esc(c.direction || '—') + '</span> ' +
+            '<strong>' + esc(c.publisher) + '</strong> · ' + esc(c.segment) +
+            ' · <span style="color:var(--text-muted);font-size:12px;">' + esc(fmtDate(c.published)) + '</span></div>' +
+            '<div class="rs-open-call-quote">"' + esc(c.quote || '') + '"</div>' +
+          '</div>';
+        }).join('') +
+        '</div>';
+    }
+    // benchmarks
+    var bm = sc.benchmarks || {};
+    var bmKeys = Object.keys(bm);
+    if (bmKeys.length) {
+      html += '<div class="rs-tl-month-title">Benchmark segments</div>' +
+        '<div class="rs-benchmarks">' +
+        bmKeys.map(function (k) {
+          var arr = bm[k];
+          var names = (Array.isArray(arr) ? arr : []).map(function (x) {
+            if (typeof x === 'string') return x;
+            return x && (x.name || x.series_id) || '';
+          }).filter(Boolean).slice(0, 3);
+          return '<div class="rs-benchmark"><strong>' + esc(k) + '</strong><span style="color:var(--text-muted);font-size:12px;">' + esc(names.join(' · ')) + '</span></div>';
+        }).join('') +
+        '</div>';
+    }
+    if (!html) { notBuilt(body, 'scorecard.json', 'empty payload'); return; }
+    body.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Desk Questions (file not published yet — sample/not-built)
+  // ---------------------------------------------------------------------------
+  function renderDesk(root) {
+    var d = KB_DATA.desk;
+    var body = grab('researchDeskBody');
+    if (!body) return;
+    var meta = grab('researchDeskMeta');
+    if (meta) meta.textContent = d && d.as_of ? 'As of ' + fmtDate(d.as_of) : (KB_LOADED.desk ? '' : 'Not published yet');
+    if (!d || !d.questions || !d.questions.length) { notBuilt(body, 'desk.json'); return; }
+    body.innerHTML = '<div class="rs-accordion">' +
+      d.questions.map(function (q) {
+        return '<div class="rs-acc-item" data-qid="' + esc(q.id || '') + '">' +
+          '<button class="rs-acc-q"><span>' + esc(q.question) + '</span><span class="rs-acc-chev">▶</span></button>' +
+          '<div class="rs-acc-a">' +
+            '<div>' + esc(q.answer || '') + '</div>' +
+            (q.sources && q.sources.length ? '<div class="rs-tl-sources rs-acc-sources">' + q.sources.map(function (src) {
+              return '<span class="rs-cite">' + (src.url ? '<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' : '') + esc(src.publisher || src.title || 'src') + (src.title && src.title !== src.publisher ? ' — ' + esc(src.title) : '') + (src.url ? '</a>' : '') + '</span>';
+            }).join('') + '</div>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('') +
+      '</div>';
+    body.querySelectorAll('.rs-acc-q').forEach(function (btn) {
+      btn.onclick = function () {
+        var item = btn.closest('.rs-acc-item');
+        if (item) item.classList.toggle('open');
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. Hidden Links (PRODUCTION: links[{link_id, kind, a, b, stat, p_value,
+  //    q_value, lag_months, n, window_from, window_to, label, why_it_might_matter}])
+  // ---------------------------------------------------------------------------
+  function renderLinks(root) {
+    var l = KB_DATA.links;
+    var body = grab('researchLinksBody');
+    if (!body) return;
+    if (!l || !l.links || !l.links.length) { notBuilt(body, 'links.json'); return; }
+    var rows = l.links.slice().sort(function (a, b) { return (a.q_value != null ? a.q_value : 1) - (b.q_value != null ? b.q_value : 1); });
+    var html = '<div class="rs-links-wrap">' + rows.map(function (ln) {
+      var a = ln.a || {}, b = ln.b || {};
+      var statTxt = ln.stat != null ? fmtNum(ln.stat, 3) : '';
+      var lagTxt = ln.kind === 'lead_lag' && ln.lag_months != null ? ' · lag ' + ln.lag_months + 'm' : '';
+      var sig = ln.q_value != null ? (ln.q_value <= 0.05 ? '<span style="color:var(--green);">q=' + fmtNum(ln.q_value, 3) + '</span>' : '<span style="color:var(--yellow);">q=' + fmtNum(ln.q_value, 3) + '</span>') : '';
+      return '<div class="rs-link-card">' +
+        '<div class="rs-link-card-head">' +
+          '<span class="rs-link-kind">' + esc(ln.kind || '') + '</span> ' +
+          '<strong>' + esc(a.name || a.ref || 'A') + '</strong>' +
+          ' <span style="color:var(--text-muted);">↔</span> ' +
+          '<strong>' + esc(b.name || b.ref || 'B') + '</strong>' +
+        '</div>' +
+        '<div class="rs-link-card-body">' +
+          '<div style="color:var(--text-muted);font-size:12px;">' + esc(a.family || '') + ' ↔ ' + esc(b.family || '') + ' · ' +
+            (ln.n != null ? 'n=' + ln.n : '') + (statTxt ? ' · r=' + statTxt : '') + lagTxt + ' · ' +
+            (ln.window_from ? fmtDate(ln.window_from) + '→' + fmtDate(ln.window_to) : '') + ' · ' + sig + '</div>' +
+          (ln.why_it_might_matter ? '<div class="rs-link-why">' + esc(ln.why_it_might_matter) + '</div>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+    body.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. Deals (PRODUCTION: latest_12_weeks.sales[{week,date,total,segments}] +
+  //    monthly_5y.{sales,newbuildings,demolitions})
+  // ---------------------------------------------------------------------------
+  function renderDeals(root) {
+    var d = KB_DATA.deals;
+    var body = grab('researchDealsBody');
+    if (!body) return;
+    if (!d || !d.latest_12_weeks || !d.latest_12_weeks.sales) { notBuilt(body, 'deals.json'); return; }
+    var weeks = d.latest_12_weeks.sales;
+    var html = '<div class="rs-tl-month-title">Latest 12 weeks</div>' +
+      '<table class="rs-table rs-deals-table">' +
+      '<thead><tr><th>Week</th><th>Date</th><th>Count</th><th>Median price ($m)</th><th>With price</th><th>Per-age fit</th></tr></thead><tbody>' +
+      weeks.map(function (w) {
+        var t = w.total || {};
+        var ppa = t.price_per_age;
+        var ppaTxt = ppa ? (ppa.reason ? esc(ppa.reason) : (ppa.slope_usd_m_per_year != null ? fmtNum(ppa.slope_usd_m_per_year, 1) + ' $m/yr' : '—')) : '—';
+        return '<tr>' +
+          '<td>' + esc(w.week || '') + '</td>' +
+          '<td>' + esc(fmtDate(w.date)) + '</td>' +
+          '<td>' + fmtNum(t.count) + '</td>' +
+          '<td>' + fmtNum(t.median_price_usd_m, 1) + '</td>' +
+          '<td>' + fmtNum(t.with_price) + '</td>' +
+          '<td style="color:var(--text-muted);font-size:12px;">' + ppaTxt + '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>';
+    // monthly_5y
+    var m5 = d.monthly_5y || {};
+    ['sales', 'newbuildings', 'demolitions'].forEach(function (kind) {
+      var arr = m5[kind] || [];
+      if (!arr.length) return;
+      var series = arr.map(function (r) { return { month: r.month, count: (r.total || {}).count, med: (r.total || {}).median_price_usd_m }; });
+      html += '<div class="rs-tl-month-title">' + kind[0].toUpperCase() + kind.slice(1) + ' — monthly (5y)</div>' +
+        '<table class="rs-table rs-deals-table rs-deals-m5">' +
+        '<thead><tr><th>Month</th><th>Count</th><th>Median price ($m)</th></tr></thead><tbody>' +
+        series.slice(-24).reverse().map(function (r) {
+          return '<tr><td>' + esc(r.month) + '</td><td>' + fmtNum(r.count) + '</td><td>' + fmtNum(r.med, 1) + '</td></tr>';
+        }).join('') +
+        '</tbody></table>';
+    });
+    body.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. Broker Data (PRODUCTION: publishers[25] + series{pub:[{file,name,label,
+  //    unit,frequency,last_value,last_date,history,staleness_days,status}]})
+  // ---------------------------------------------------------------------------
+  function renderBrokerSeries(root) {
+    var idx = KB_DATA.brokerIndex;
+    var body = grab('researchBrokerBody');
+    if (!body) return;
+    var meta = grab('researchBrokerMeta');
+    if (meta) meta.textContent = (idx && idx.meta && idx.meta.built_at) ? 'Built ' + fmtDate(idx.meta.built_at) : (KB_LOADED.brokerIndex ? '' : 'Not published yet');
+    if (!idx || !idx.series || !idx.publishers) { notBuilt(body, 'broker_series.json'); return; }
+    var pubs = idx.publishers;
+    var seriesMap = idx.series;
+    var html = '<div class="rs-broker-grid">' + pubs.map(function (pub) {
+      var arr = seriesMap[pub] || [];
+      var card = '<div class="rs-broker-card" data-pub="' + esc(pub) + '">' +
+        '<div class="rs-broker-card-title"><span>' + esc(pub) + '</span>' +
+        '<span class="rs-broker-card-asof">' + arr.length + ' series</span></div>';
+      card += arr.slice(0, 6).map(function (s) {
+        var st = num(s.staleness_days);
+        var status = s.status || (st == null ? '' : (st > 90 ? 'stale' : 'fresh'));
+        var statusTxt = '';
+        if (status === 'fresh') statusTxt = '<span class="rs-bs-fresh">' + esc(fmtDate(s.last_date)) + '</span>';
+        else if (status === 'stale') statusTxt = '<span class="rs-bs-stale">stale · ' + esc(fmtDate(s.last_date)) + '</span>';
+        else if (s.last_date) statusTxt = '<span style="color:var(--text-muted);font-size:11px;">' + esc(fmtDate(s.last_date)) + '</span>';
+        return '<div class="rs-broker-series">' +
+          '<span class="rs-bs-label">' + esc(s.name || s.label || '') + ' <span style="color:var(--text-muted);font-size:var(--fs-micro);">' + esc(s.frequency || s.unit || '') + '</span></span>' +
+          '<span><span class="rs-bs-val">' + fmtNum(s.last_value, 1) + '</span> ' + statusTxt + '</span>' +
+        '</div>';
+      }).join('');
+      if (arr.length > 6) card += '<div class="rs-broker-more" style="font-size:var(--fs-micro);color:var(--text-muted);padding:4px 0;">+' + (arr.length - 6) + ' more</div>';
+      card += '</div>';
+      return card;
+    }).join('') + '</div>';
+    body.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. Pipeline Health (site-level audit; file not published — sample/not-built)
+  // ---------------------------------------------------------------------------
+  function renderHealth(root) {
+    var h = KB_DATA.health;
+    var body = grab('researchHealthBody');
+    if (!body) return;
+    var meta = grab('researchHealthMeta');
+    if (meta) meta.textContent = h && h.as_of ? 'As of ' + fmtDate(h.as_of) : 'No file';
+    if (!h || !h.pipelines || !h.pipelines.length) { notBuilt(body, 'data/audit/e2e_freshness.json'); return; }
+    body.innerHTML = '<div class="rs-health-grid">' + h.pipelines.map(function (p) {
+      var st = (p.status || 'AMBER').toLowerCase();
+      return '<div class="rs-health-card ' + st + '">' +
+        '<div class="rs-health-label">' + esc(p.label || p.id) + '</div>' +
+        '<div class="rs-health-val">' + esc(p.status || '—') + '</div>' +
+        '<div style="color:var(--text-muted);margin-top:2px;">' + esc(fmtDate(p.latest)) +
+          (p.lag_hours != null ? ' · ' + p.lag_hours + 'h lag' : '') + '</div>' +
+        (p.detail ? '<div style="color:var(--text-muted);margin-top:2px;">' + esc(p.detail) + '</div>' : '') +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  // ---------------------------------------------------------------------------
+  // Master render dispatch
+  // ---------------------------------------------------------------------------
+  function renderResearchTab() {
+    if (!document.getElementById('tab-research')) return;
+    renderSentiment(document.getElementById('researchSentiment'));
+    renderTimeline();
+    renderScorecard(document.getElementById('researchScorecard'));
+    renderDesk(document.getElementById('researchDesk'));
+    renderLinks(document.getElementById('researchLinks'));
+    renderDeals(document.getElementById('researchDeals'));
+    renderBrokerSeries(document.getElementById('researchBroker'));
+    renderHealth(document.getElementById('researchHealth'));
+    try {
+      if (typeof window._initQAPanel === 'function') window._initQAPanel();
+    } catch (e) { console.warn('[Research] QA Panel init error:', e); }
+  }
+
+  window.loadResearchData = loadResearchData;
+  window.renderResearchTab = renderResearchTab;
+  window.researchTimelineState = timelineState;
+})();

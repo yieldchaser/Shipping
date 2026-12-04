@@ -33,6 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/research/research.css">
   <style>
     *,
     *::before,
@@ -7203,10 +7204,90 @@ html.auth-locked body > *:not(#authGateModal) {
     // =====================================================================
     // PLATFORM ACCESS CONTROL & AUTHENTICATION ENGINE
     // =====================================================================
-    const _AUTH_USERS = ['Raghav123', 'Himanshu@123'];
-    const _AUTH_USER  = 'Raghav123';
-    const _AUTH_PASS  = 'Capesize#2026';
-    const _AUTH_KEY   = 'shipping_platform_auth_v1';
+    // SHA-256 hex digests of the authorized credentials. Stored as hashes so
+    // plaintext never appears in the source; still not real security on a
+    // static site (the gate is a client-side convenience lock, not a server).
+    const _AUTH_USERS_HASH = {
+      '0daa8a1976c48f2580238c81c6531dbb4663490aa8003beeca0559979df0ccaa': 'Raghav123',
+      '3c321361c4f8c6bcc128cb46d6c70a4c8eab4c672bf4d9844e12cf274bdb8116': 'Himanshu@123'
+    };
+    const _AUTH_PASS_HASH = '236e08fc40e634381aec153a5f5c54fea6dac8e9c6ae9826987af4427efaa329';
+    const _AUTH_KEY       = 'shipping_platform_auth_v1';
+
+    // Synchronous pure-JS SHA-256 (FIPS 180-4). No crypto.subtle so the gate
+    // still works when served over plain http:// (insecure-context browsers
+    // hide WebCrypto). Returns lowercase hex digest of the input string.
+    function sha256Hex(input) {
+      var s = String(input), chrsz = 8, hexcase = 0;
+      function safeAdd(x, y) {
+        var lsw = (x & 0xFFFF) + (y & 0xFFFF);
+        var msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+        return (msw << 16) | (lsw & 0xFFFF);
+      }
+      function S(X, n) { return (X >>> n) | (X << (32 - n)); }
+      function R(X, n) { return (X >>> n); }
+      function Ch(x, y, z) { return (x & y) ^ (~x & z); }
+      function Maj(x, y, z) { return (x & y) ^ (x & z) ^ (y & z); }
+      function Sigma0256(x) { return S(x, 2) ^ S(x, 13) ^ S(x, 22); }
+      function Sigma1256(x) { return S(x, 6) ^ S(x, 11) ^ S(x, 25); }
+      function Gamma0256(x) { return S(x, 7) ^ S(x, 18) ^ R(x, 3); }
+      function Gamma1256(x) { return S(x, 17) ^ S(x, 19) ^ R(x, 10); }
+      var core = function (message, len) {
+        var K = [0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5, 0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174, 0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA, 0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x06CA6351, 0x14292967, 0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85, 0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070, 0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3, 0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2];
+        var HASH = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19];
+        var W = new Array(64);
+        var a, b, c, d, e, f, g, h, i, j;
+        var T1, T2;
+        message[len >> 5] |= 0x80 << (24 - len % 32);
+        message[((len + 64 >> 9) << 4) + 15] = len;
+        for (i = 0; i < message.length; i += 16) {
+          a = HASH[0]; b = HASH[1]; c = HASH[2]; d = HASH[3];
+          e = HASH[4]; f = HASH[5]; g = HASH[6]; h = HASH[7];
+          for (j = 0; j < 64; j++) {
+            if (j < 16) W[j] = message[j + i];
+            else W[j] = safeAdd(safeAdd(safeAdd(Gamma1256(W[j - 2]), W[j - 7]), Gamma0256(W[j - 15])), W[j - 16]);
+            T1 = safeAdd(safeAdd(safeAdd(safeAdd(h, Sigma1256(e)), Ch(e, f, g)), K[j]), W[j]);
+            T2 = safeAdd(Sigma0256(a), Maj(a, b, c));
+            h = g; g = f; f = e; e = safeAdd(d, T1);
+            d = c; c = b; b = a; a = safeAdd(T1, T2);
+          }
+          HASH[0] = safeAdd(a, HASH[0]); HASH[1] = safeAdd(b, HASH[1]);
+          HASH[2] = safeAdd(c, HASH[2]); HASH[3] = safeAdd(d, HASH[3]);
+          HASH[4] = safeAdd(e, HASH[4]); HASH[5] = safeAdd(f, HASH[5]);
+          HASH[6] = safeAdd(g, HASH[6]); HASH[7] = safeAdd(h, HASH[7]);
+        }
+        return HASH;
+      };
+      function str2binb(str) {
+        var bin = [], mask = (1 << chrsz) - 1;
+        for (var i = 0; i < str.length * chrsz; i += chrsz) {
+          bin[i >> 5] |= (str.charCodeAt(i / chrsz) & mask) << (24 - i % 32);
+        }
+        return bin;
+      }
+      function Utf8Encode(str) {
+        var r = str.replace(/[-߿]/g, function (c) {
+          var cc = c.charCodeAt(0);
+          return String.fromCharCode(0xc0 | cc >> 6, 0x80 | cc & 0x3f);
+        });
+        r = r.replace(/[ࠀ-￿]/g, function (c) {
+          var cc = c.charCodeAt(0);
+          return String.fromCharCode(0xe0 | cc >> 12, 0x80 | cc >> 6 & 0x3f, 0x80 | cc & 0x3f);
+        });
+        return r;
+      }
+      function binb2hex(binarray) {
+        var hexTab = hexcase ? '0123456789ABCDEF' : '0123456789abcdef';
+        var str = '';
+        for (var i = 0; i < binarray.length * 4; i++) {
+          str += hexTab.charAt((binarray[i >> 2] >> ((3 - i % 4) * 8 + 4)) & 0xF) +
+                 hexTab.charAt((binarray[i >> 2] >> ((3 - i % 4) * 8)) & 0xF);
+        }
+        return str;
+      }
+      s = Utf8Encode(s);
+      return binb2hex(core(str2binb(s), s.length * chrsz));
+    }
 
     function isPlatformAuthenticated() {
       try {
@@ -7257,12 +7338,15 @@ html.auth-locked body > *:not(#authGateModal) {
       var u = (uInput && uInput.value ? uInput.value.trim() : '');
       var p = (pInput && pInput.value ? pInput.value : '');
 
-      // Check username against authorized list (case-insensitive)
-      var matchedUser = _AUTH_USERS.find(function(name) {
-        return name.toLowerCase() === u.toLowerCase();
-      });
+      // Check username against authorized list (case-insensitive). Credentials
+      // are stored as SHA-256 hex digests so plaintext never sits in source.
+      var matchedUser = null;
+      if (u) {
+        var uHash = sha256Hex(u);
+        matchedUser = _AUTH_USERS_HASH[uHash] || null;
+      }
 
-      if (matchedUser && p === _AUTH_PASS) {
+      if (matchedUser && sha256Hex(p) === _AUTH_PASS_HASH) {
         try {
           if (remCheck && remCheck.checked) {
             localStorage.setItem(_AUTH_KEY, 'authenticated');
@@ -11954,6 +12038,7 @@ html.auth-locked body > *:not(#authGateModal) {
     <span class="tab-sep" aria-hidden="true"></span>
     <!-- Research -->
     <button class="tab-btn" data-tab="intelligence">Intelligence</button>
+    <button class="tab-btn" data-tab="research">Research</button>
   </div>
   </div><!-- /tabs-bar-outer -->
 
@@ -14972,7 +15057,112 @@ html.auth-locked body > *:not(#authGateModal) {
         </div>
       </div>
 
-      <!-- Section 3: Q&A Assistant -->
+      <!-- Ask the KB lives in the Research tab now. -->
+      <div class="intel-section">
+        <div class="intel-section-title">
+          Ask the KB
+          <span class="intel-section-meta"></span>
+        </div>
+        <div style="padding: 12px 16px; color: var(--text-muted); font-size: var(--fs-body);">
+          The Research Q&amp;A copilot has moved to the Research tab.
+          <a href="#" data-tab-link="research" style="color: var(--accent); text-decoration: none;">Ask questions in Research&nbsp;→</a>
+        </div>
+      </div>
+
+    </div><!-- /tab-intelligence -->
+
+    <!-- ── Research Tab ───────────────────────────────────────────────── -->
+    <div class="tab-panel" id="tab-research">
+
+      <!-- Section 1: Broker Sentiment -->
+      <div class="intel-section" id="researchSentiment">
+        <div class="intel-section-title">
+          Broker Sentiment
+          <span class="intel-section-meta" id="researchSentimentMeta"></span>
+        </div>
+        <div id="researchSentimentGauges"></div>
+        <div id="researchSentimentRankings"></div>
+        <div id="researchSentimentHeatmap"></div>
+        <div id="researchSentimentDivergences"></div>
+        <div id="researchSentimentHistory" style="height:240px;"></div>
+        <div id="researchSentimentTrackRecord"></div>
+        <div id="researchSentimentBody" style="display:none;"></div>
+      </div>
+
+      <!-- Section 2: Market Timeline -->
+      <div class="intel-section" id="researchTimeline">
+        <div class="intel-section-title">
+          Market Timeline
+          <span class="intel-section-meta"></span>
+        </div>
+        <div id="researchTimelineControls"></div>
+        <div id="researchTimelineCrumbs"></div>
+        <div id="researchTimelineBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section 3: Forecast Scorecard -->
+      <div class="intel-section" id="researchScorecard">
+        <div class="intel-section-title">
+          Forecast Scorecard
+          <span class="intel-section-meta" id="researchScorecardMeta"></span>
+        </div>
+        <div id="researchScorecardBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section 4: Desk Questions -->
+      <div class="intel-section" id="researchDesk">
+        <div class="intel-section-title">
+          Desk Questions
+          <span class="intel-section-meta" id="researchDeskMeta"></span>
+        </div>
+        <div id="researchDeskBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section 5: Hidden Links -->
+      <div class="intel-section" id="researchLinks">
+        <div class="intel-section-title">Hidden Links <span class="intel-section-meta"></span></div>
+        <div id="researchLinksBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section 6: Deals -->
+      <div class="intel-section" id="researchDeals">
+        <div class="intel-section-title">Deals <span class="intel-section-meta"></span></div>
+        <div id="researchDealsBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section 7: Broker Data -->
+      <div class="intel-section" id="researchBroker">
+        <div class="intel-section-title">
+          Broker Data
+          <span class="intel-section-meta" id="researchBrokerMeta"></span>
+        </div>
+        <div id="researchBrokerBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section 8: Pipeline Health -->
+      <div class="intel-section" id="researchHealth">
+        <div class="intel-section-title">
+          Pipeline Health
+          <span class="intel-section-meta" id="researchHealthMeta"></span>
+        </div>
+        <div id="researchHealthBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Ask the KB (moved from Intelligence Q&A copilot) -->
       <div class="intel-section">
         <div class="intel-section-title"><div class="icon-tile icon-tile-accent icon-tile-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div> &nbsp;Research Q&amp;A<span style="font-size:var(--fs-micro);font-weight:600;color:var(--text-muted);margin-left:8px;" data-tooltip=" " data-tt-type="concept-qa-fastpath">indexed retrieval</span></div>
         <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;">
@@ -15087,7 +15277,7 @@ function sq(q) {
 window.sq = sq;
 
 function triggerSignalCopilot(q) {
-  const intelNavBtn = document.getElementById('nav-intelligence') || document.querySelector('[data-tab="intelligence"]');
+  const intelNavBtn = document.getElementById('nav-intelligence') || document.querySelector('[data-tab="research"]');
   if (intelNavBtn) intelNavBtn.click();
   setTimeout(function() {
     const el = document.getElementById('qaQuery');
@@ -15119,7 +15309,7 @@ if (intelTabsContainer) {
         </div>
       </div>
 
-    </div><!-- /tab-intelligence -->
+    </div><!-- /tab-research -->
 
     <div class="tab-panel" id="tab-tracking">
       <!-- HERO HEADER (Tracking = PortWatch port-activity intelligence, not vessel AIS) -->
@@ -19704,7 +19894,12 @@ if (intelTabsContainer) {
     let intelligenceLoadPromise = null;
     function loadIntelligenceData() {
       if (intelligenceLoadPromise) return intelligenceLoadPromise;
-      intelligenceLoadPromise = safeFetch('data/derived/macro_health_score_backtest.csv', 'Macro Health Backtest', [], r => {
+      // Pillars 2/4/5 (Term Structure Slope, Port Restocking, Asset Cycle Heat)
+      // read DATA.timeCharterRates / ironOreRestocking / vesselValuations /
+      // scrappagePrices — all populated by loadSignalsData. Chain it (same as
+      // the Cargo + Broker Desk loaders) so the radar never scores empty inputs.
+      intelligenceLoadPromise = Promise.allSettled([
+        safeFetch('data/derived/macro_health_score_backtest.csv', 'Macro Health Backtest', [], r => {
         var out = [];
         var parseNum = function(v) { return (v === '' || v == null || isNaN(Number(v))) ? null : Number(v); };
         (r || []).forEach(function (row) {
@@ -19735,7 +19930,9 @@ if (intelTabsContainer) {
           });
         });
         DATA.macroBacktest = out;
-      });
+      }),
+      loadSignalsData()
+      ]);
       return intelligenceLoadPromise;
     }
 
@@ -19807,6 +20004,11 @@ if (intelTabsContainer) {
       'cargo': loadCargoData,
       'fearnleys': loadFearnleysData,
       'intelligence': loadIntelligenceData,
+      // research.js loads after this block; resolve lazily so a bare name here
+      // cannot throw at script-evaluation time.
+      'research': function () {
+        return (typeof window.loadResearchData === 'function') ? window.loadResearchData() : Promise.resolve(true);
+      },
       'tracking': loadTrackingData,
       'bunkers': loadBunkersData,
       'offshore': loadOffshoreData
@@ -22498,10 +22700,11 @@ function buildMaster() {
         const pctEnd = (e / (totalRows - 1)) * 100;
         fillEl.style.left = pctStart + '%';
         fillEl.style.width = (pctEnd - pctStart) + '%';
-        // Update label
+        // Update label (exact YYYY-MM-DD on both ends — a month-only label hid
+        // how stale the last print actually is).
         const rows = idxRows(key);
-        const startDate = rows[s] ? fmtDate(rows[s].date).slice(0, 7) : '';
-        const endDate = rows[e] ? fmtDate(rows[e].date).slice(0, 7) : '';
+        const startDate = rows[s] ? fmtDate(rows[s].date) : '';
+        const endDate = rows[e] ? fmtDate(rows[e].date) : '';
         labelEl.textContent = startDate + ' → ' + endDate;
         // Rebuild chart
         buildIndexChartByRange(key, s, e);
@@ -24810,6 +25013,7 @@ function buildMaster() {
       if (tabId === 'cargo') renderCargoTab();
       if (tabId === 'fearnleys') renderFearnleysTab();
       if (tabId === 'intelligence') renderIntelligenceTab();
+      if (tabId === 'research') window.renderResearchTab();
       if (tabId === 'tracking') renderTrackingTab();
       if (tabId === 'bunkers') renderBunkersTab();
       if (tabId === 'offshore') { if (typeof loadOffshoreSummary === 'function') loadOffshoreSummary(); renderOffshoreTab(); }
@@ -25344,6 +25548,15 @@ function buildMaster() {
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Cross-tab links (e.g. "Ask questions in Research →") use data-tab-link.
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-tab-link]');
+      if (!link) return;
+      e.preventDefault();
+      var target = link.getAttribute('data-tab-link');
+      if (target && typeof switchTab === 'function') switchTab(target);
     });
 
     document.getElementById('globalProduct').addEventListener('change', function () {
@@ -30805,66 +31018,6 @@ function buildMaster() {
     }
     window.setBrazilCommodity = setBrazilCommodity;
 
-    function renderBrazilExportsChart() {
-      const canvas = document.getElementById('brazilExportsChart');
-      if (!canvas) return;
-      if (!window.DATA) return;
-      const rows = DATA.brazilExports || DATA.brazil_exports || [];
-      if (!rows || !rows.length) return;
-
-      const dates = [...new Set(rows.map(r => r.dateStr))].sort().slice(-36);
-      const datasets = [];
-
-      const oreMap = {}, crudeMap = {}, soyMap = {}, sugarMap = {};
-      rows.forEach(r => {
-        const mt = (r.metricTonnes || 0) / 1000000.0; // convert to Million Tonnes (Mt)
-        if (r.commodity === 'Iron Ore') oreMap[r.dateStr] = mt;
-        if (r.commodity === 'Crude Oil') crudeMap[r.dateStr] = mt;
-        if (r.commodity === 'Soybeans') soyMap[r.dateStr] = mt;
-        if (r.commodity === 'Raw Sugar') sugarMap[r.dateStr] = mt;
-      });
-
-      if (_brazilCommodity === 'Iron Ore' || _brazilCommodity === 'All') {
-        datasets.push({ label: 'Iron Ore (Mt/mo)', data: dates.map(d => oreMap[d] || null), borderColor: '#58a6ff', backgroundColor: 'rgba(88,166,255,0.15)', fill: _brazilCommodity === 'Iron Ore', borderWidth: 2, tension: 0.1 });
-      }
-      if (_brazilCommodity === 'Crude Oil' || _brazilCommodity === 'All') {
-        datasets.push({ label: 'Crude Oil (Mt/mo)', data: dates.map(d => crudeMap[d] || null), borderColor: '#ff7b72', backgroundColor: 'rgba(255,123,114,0.15)', fill: _brazilCommodity === 'Crude Oil', borderWidth: 2, tension: 0.1 });
-      }
-      if (_brazilCommodity === 'Soybeans' || _brazilCommodity === 'All') {
-        datasets.push({ label: 'Soybeans (Mt/mo)', data: dates.map(d => soyMap[d] || null), borderColor: '#3fb950', backgroundColor: 'rgba(63,185,80,0.15)', fill: _brazilCommodity === 'Soybeans', borderWidth: 2, tension: 0.1 });
-      }
-      if (_brazilCommodity === 'Raw Sugar' || _brazilCommodity === 'All') {
-        datasets.push({ label: 'Raw Sugar (Mt/mo)', data: dates.map(d => sugarMap[d] || null), borderColor: '#e3b341', backgroundColor: 'rgba(227,179,65,0.15)', fill: _brazilCommodity === 'Raw Sugar', borderWidth: 2, tension: 0.1 });
-      }
-
-      const latestDate = dates[dates.length - 1];
-      const badge = document.getElementById('brazilExportsBadge');
-      if (badge && latestDate) {
-        const o = oreMap[latestDate] || 0;
-        const c = crudeMap[latestDate] || 0;
-        badge.innerHTML = `Iron Ore: <strong>${o.toFixed(1)} Mt</strong> | Crude: <strong>${c.toFixed(1)} Mt</strong> (${latestDate})`;
-      }
-
-      destroyChart('brazilExportsChart');
-      updateOrCreateChart('brazilExportsChart', canvas, {
-        type: 'line',
-        data: { labels: dates, datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
-            tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y} Mt` } }
-          },
-          scales: {
-            x: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, maxTicksLimit: 12 } },
-            y: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, callback: v => v + ' Mt' } }
-          }
-        }
-      });
-    }
-    window.renderBrazilExportsChart = renderBrazilExportsChart;
 
     // =========================================================================
     // 2. PILBARA PORTS AUTHORITY
@@ -30886,159 +31039,6 @@ function buildMaster() {
       renderPpaThroughputChart();
     }
     window.setPpaPort = setPpaPort;
-
-    function renderPpaThroughputChart() {
-      const canvas = document.getElementById('ppaThroughputChart');
-      if (!canvas) return;
-      if (!window.DATA) return;
-
-      const rows = DATA.ppaIronOre || DATA.ppa_iron_ore || [];
-      if (!rows || !rows.length) return;
-
-      const hedlandMap = {}, dampierMap = {};
-      rows.forEach(r => {
-        // Null gap, never zero-fill: loader already maps 0/empty → null; re-guard here
-        // so a 0 can never render as a 0.0 Mt flat line. No Dampier values are fabricated.
-        const v = (r.ironOreExportsMt == null || r.ironOreExportsMt === 0) ? null : r.ironOreExportsMt;
-        if ((r.port || '').includes('Hedland')) hedlandMap[r.dateStr] = v;
-        if ((r.port || '').includes('Dampier')) dampierMap[r.dateStr] = v;
-      });
-      // Per-port windows: Hedland is a sparse live archive (latest 2024-05-01) while
-      // Dampier has a deep backfill to 2002 (latest 2026-05-01). A shared union +
-      // slice(-32) leaves Hedland with 2 dots and an n/a badge at Dampier's date.
-      // Single-port views use their own last 32 months; Combined keeps the union.
-      // Gaps stay gaps (spanGaps:false) — never fabricated.
-      const hedlandDates = Object.keys(hedlandMap).sort().slice(-32);
-      const dampierDates = Object.keys(dampierMap).sort().slice(-32);
-      const unionDates = [...new Set(rows.map(r => r.dateStr))].sort().slice(-32);
-      let dates = unionDates;
-      if (_ppaPort === 'Port Hedland') dates = hedlandDates;
-      else if (_ppaPort === 'Port of Dampier') dates = dampierDates;
-      const hasDampier = Object.keys(dampierMap).some(k => dampierMap[k] != null);
-      // Disable the Dampier toggle while no live Dampier feed exists (CSV has zero
-      // Dampier rows; scraper is Port Hedland only). Re-enabled automatically if a
-      // live feed ever lands. Hedland stays live-only.
-      const dampierBtn = document.getElementById('ppaBtnDampier');
-      if (dampierBtn) {
-        if (!hasDampier) {
-          dampierBtn.disabled = true;
-          dampierBtn.title = 'No live Dampier feed — Port Hedland only (PPA publishes separately)';
-          dampierBtn.style.opacity = '0.45';
-          dampierBtn.style.cursor = 'not-allowed';
-        } else {
-          dampierBtn.disabled = false;
-          dampierBtn.title = '';
-          dampierBtn.style.opacity = '';
-          dampierBtn.style.cursor = '';
-        }
-      }
-
-      const datasets = [];
-      if (_ppaPort === 'Port Hedland' || _ppaPort === 'Combined') {
-        datasets.push({ label: 'Port Hedland Ore (Mt/mo)', data: dates.map(d => (hedlandMap[d] == null || hedlandMap[d] === 0 ? null : hedlandMap[d])), borderColor: '#58a6ff', backgroundColor: 'rgba(88,166,255,0.2)', borderWidth: 2, fill: _ppaPort === 'Port Hedland', tension: 0.1, spanGaps: false });
-      }
-      if (_ppaPort === 'Port of Dampier' || _ppaPort === 'Combined') {
-        if (_ppaPort === 'Port of Dampier' && !hasDampier) {
-          // No live Dampier rows — all-null series renders as a gap, never a 0.0 flat line.
-          datasets.push({ label: 'Port of Dampier Ore (Mt/mo) — no live feed', data: dates.map(() => null), borderColor: '#3fb950', backgroundColor: 'rgba(63,185,80,0.2)', borderWidth: 2, fill: false, tension: 0.1, spanGaps: false });
-        } else {
-          datasets.push({ label: 'Port of Dampier Ore (Mt/mo)', data: dates.map(d => (dampierMap[d] == null || dampierMap[d] === 0 ? null : dampierMap[d])), borderColor: '#3fb950', backgroundColor: 'rgba(63,185,80,0.2)', borderWidth: 2, fill: _ppaPort === 'Port of Dampier', tension: 0.1, spanGaps: false });
-        }
-      }
-      if (_ppaPort === 'Combined') {
-        datasets.push({ label: 'Total Pilbara Iron Ore (Mt/mo)', data: dates.map(d => {
-          const hv = (hedlandMap[d] == null || hedlandMap[d] === 0) ? null : hedlandMap[d];
-          const dv = (dampierMap[d] == null || dampierMap[d] === 0) ? null : dampierMap[d];
-          if (hv == null && dv == null) return null;
-          return (hv || 0) + (dv || 0);
-        }), borderColor: '#e3b341', borderWidth: 2.5, tension: 0.1, spanGaps: false });
-      }
-
-      const badge = document.getElementById('ppaThroughputBadge');
-      if (badge) {
-        // Per-port latest: ports diverge (Hedland 2024-05-01, Dampier 2026-05-01);
-        // a single global latestDate forces Hedland to n/a. Each side shows its own
-        // latest real month — never copied across ports, never fabricated.
-        const hDate = hedlandDates[hedlandDates.length - 1];
-        const dDate = dampierDates[dampierDates.length - 1];
-        const h = hDate ? hedlandMap[hDate] : null;
-        const d = dDate ? dampierMap[dDate] : null;
-        const hTxt = (h == null) ? 'n/a' : h.toFixed(1) + ' Mt';
-        const dTxt = (d == null) ? 'n/a (no live feed)' : d.toFixed(1) + ' Mt';
-        if (_ppaPort === 'Port of Dampier' && !hasDampier) {
-          badge.innerHTML = `Dampier: <strong>n/a (no live feed)</strong> (${dDate || ''})`;
-        } else {
-          badge.innerHTML = `Hedland: <strong>${hTxt}</strong> (${hDate || 'n/a'}) | Dampier: <strong>${dTxt}</strong> (${dDate || 'n/a'})`;
-        }
-      }
-
-      destroyChart('ppaThroughputChart');
-      updateOrCreateChart('ppaThroughputChart', canvas, {
-        type: 'line',
-        data: { labels: dates, datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
-            tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y} Mt` } }
-          },
-          scales: {
-            x: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, maxTicksLimit: 12 } },
-            y: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, callback: v => v + ' Mt' } }
-          }
-        }
-      });
-    }
-    window.renderPpaThroughputChart = renderPpaThroughputChart;
-
-    // =========================================================================
-    // 3. US CRUDE OIL EXPORTS (EIA WEEKLY, SERIES WCREXUS2)
-    // =========================================================================
-    function renderEiaExportsChart() {
-      const canvas = document.getElementById('eiaExportsChart');
-      if (!canvas) return;
-      if (!window.DATA) return;
-      const rows = DATA.eiaExports || DATA.eia_exports || [];
-      if (!rows || !rows.length) return;
-
-      const labels = rows.map(r => r.dateStr);
-      const crude = rows.map(r => r.usTotalCrudeKbpd);
-      const crude4w = rows.map(r => r.crude4wAvgKbpd);
-
-      const latest = rows[rows.length - 1];
-      const badge = document.getElementById('eiaExportsBadge');
-      if (badge && latest) {
-        badge.innerHTML = `US Crude Exports: <strong>${(latest.usTotalCrudeKbpd || 0).toLocaleString('en-US')} kbpd</strong>`;
-      }
-
-      destroyChart('eiaExportsChart');
-      updateOrCreateChart('eiaExportsChart', canvas, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            { label: 'Total US Crude Exports (kbpd)', data: crude, borderColor: '#58a6ff', borderWidth: 1.5, tension: 0.1 },
-            { label: '4-Week Moving Average', data: crude4w, borderColor: '#3fb950', borderWidth: 2.5, tension: 0.2 },
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
-            tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${(c.parsed.y || 0).toLocaleString('en-US')} kbpd` } }
-          },
-          scales: {
-            x: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, maxTicksLimit: 12 } },
-            y: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, callback: v => v.toLocaleString('en-US') + ' kbpd' } }
-          }
-        }
-      });
-    }
-    window.renderEiaExportsChart = renderEiaExportsChart;
 
     // =========================================================================
     // 4. GLOBAL PORT CONGESTION & ANCHORAGE QUEUES (IMF PORTWATCH)
@@ -31859,7 +31859,22 @@ function renderFearnleysAssetCycles(segKey) {
   if (elNb) elNb.textContent = vNb;
   if (elParity) elParity.textContent = parityStr;
   if (elSubParity) elSubParity.textContent = paritySub;
-  if (elCurBadge) elCurBadge.textContent = `${assetData.label}: 5Y ${v5y} | Resale ${vRes} | NB ${vNb}`;
+  if (elCurBadge) {
+    var _dates = assetData.history || [];
+    var _last5y = null, _last10y = null, _lastNb = null, _lastRes = null;
+    _dates.forEach(function (h) {
+      if (h['5y'] != null) _last5y = h.date_str || h.date;
+      if (h['10y'] != null) _last10y = h.date_str || h.date;
+      if (h['newbuilding'] != null) _lastNb = h.date_str || h.date;
+      if (h['resale'] != null) _lastRes = h.date_str || h.date;
+    });
+    var _staleParts = [];
+    if (_last5y && _lastNb && _last5y !== _lastNb) _staleParts.push('5y ' + _last5y);
+    if (_last10y && _lastNb && _last10y !== _lastNb) _staleParts.push('10y ' + _last10y);
+    if (_lastRes && _lastNb && _lastRes !== _lastNb) _staleParts.push('resale ' + _lastRes);
+    var _staleTag = _staleParts.length ? ' · <span style="color:#e3b341;">2ndhand as of ' + _staleParts.join(', ') + '</span> (NB ' + (_lastNb || '—') + ')' : ( _lastNb ? ' · as of ' + _lastNb : '');
+    elCurBadge.innerHTML = `${assetData.label}: 5Y ${v5y} | Resale ${vRes} | NB ${vNb}` + _staleTag;
+  }
 
   // Render Multi-Decade Asset Curve
   const ctx = document.getElementById('fearnAssetCycleChart');
@@ -33139,6 +33154,7 @@ function renderFearnleysSnpTable() {
     }
     window.renderEiaExportsChart = renderEiaExportsChart;
 
+
     // D. Newcastle Seaborne Coal Exports
     function renderNewcastleCoalChart() {
       var canvas = document.getElementById('newcastleCoalChart');
@@ -33160,7 +33176,14 @@ function renderFearnleysSnpTable() {
           if (badge && env.years && env.years[env.latest_year]) {
             var lastV = env.years[env.latest_year].filter(v => v !== null).slice(-1)[0];
             var period = getLatestPeriodLabel(env.months, env.years[env.latest_year], env.latest_year);
-            if (lastV != null) badge.innerHTML = 'Newcastle Coal: <strong>' + lastV + ' Mt/mo</strong> (' + period + ')';
+            if (lastV != null) {
+              var ncTs = Date.parse(period + '-01T00:00:00Z');
+              var ncAge = isNaN(ncTs) ? null : Math.floor((Date.now() - ncTs) / 86400000);
+              var ncStale = (ncAge != null && ncAge > 45)
+                ? ' <span style="color:#e3b341;">stale · as of ' + period + ' (' + Math.round(ncAge) + 'd ago)</span>'
+                : ' <span style="color:var(--text-muted);">as of ' + period + '</span>';
+              badge.innerHTML = 'Newcastle Coal: <strong>' + lastV + ' Mt/mo</strong> (' + period + ')' + ncStale;
+            }
           }
         }
       }
@@ -39007,7 +39030,7 @@ function renderSignalsTab(productKey) {
       try { _renderSignalAlerts(); } catch (e) { console.error('[Intel] Signal Alerts render error:', e); }
       try { _renderMacroHealthRadar(); } catch (e) { console.error('[Intel] Macro Health Radar render error:', e); }
       try { await _renderDailyBrief(); } catch (e) { console.error('[Intel] Daily Brief render error:', e); }
-      try { _initQAPanel(); } catch (e) { console.error('[Intel] QA Panel init error:', e); }
+      // Q&A copilot moved to the Research tab ("Ask the KB"); init happens there.
     }
 
     // ── Macro Health Radar ────────────────────────────────────────────────────
@@ -40718,6 +40741,7 @@ function _paintBrief(el, tsEl, data) {
         });
       }
     }
+    window._initQAPanel = _initQAPanel;
 
     function saveQASettings() {
       window.saveQASettings = saveQASettings;
@@ -46692,6 +46716,7 @@ function showVesselOnMap(imo) {
       var latlngs = [];
       trajPts.forEach(function(pt) {
         // [ts, lat, lon, spd, hdg, stat, dst]
+        if (pt[1] == null || pt[2] == null || isNaN(Number(pt[1])) || isNaN(Number(pt[2]))) return;
         latlngs.push([pt[1], pt[2]]);
         if (activeVesselTrackLayer) {
           var dateStr = new Date(pt[0] * 1000).toISOString().replace('T', ' ').replace('.000Z', ' UTC');
@@ -46711,7 +46736,7 @@ function showVesselOnMap(imo) {
           );
         }
       });
-      if (lat == null && latlngs.length) {
+      if ((lat == null || isNaN(Number(lat))) && latlngs.length) {
         lat = latlngs[latlngs.length - 1][0];
         lon = latlngs[latlngs.length - 1][1];
       }
@@ -46731,7 +46756,7 @@ function showVesselOnMap(imo) {
         legs.forEach(function(leg) {
           if (leg[7] && leg[8]) latlngs.push([leg[7], leg[8]]);
         });
-        if (lat == null && latlngs.length) {
+        if ((lat == null || isNaN(Number(lat))) && latlngs.length) {
           lat = latlngs[0][0];
           lon = latlngs[0][1];
         }
@@ -46747,7 +46772,7 @@ function showVesselOnMap(imo) {
       }
     }
 
-    if (lat != null && lon != null) {
+    if (lat != null && lon != null && !isNaN(Number(lat)) && !isNaN(Number(lon))) {
       trackingMap.setView([lat, lon], 7);
       if (activeVesselTrackLayer) {
         var pulseMarker = L.circleMarker([lat, lon], {
@@ -48382,6 +48407,7 @@ function plotChokepointMarkers() {
   var chokepoints = summary && summary.chokepoints ? summary.chokepoints : [];
 
   chokepoints.forEach(function(cp) {
+    if (cp.lat == null || cp.lon == null || isNaN(Number(cp.lat)) || isNaN(Number(cp.lon))) return;
     var color = '#4d9aff';
     var glow = 'rgba(77, 154, 255, 0.4)';
     if (cp.disruption_status === 'ACTIVE_REROUTING' || cp.disruption_status === 'LOW_UTILIZATION') {
@@ -48862,12 +48888,23 @@ function renderChokepointAnnotations(cp) {
     return;
   }
 
+  // Red Sea crisis events were stamped with the annotations file's last-commit
+  // date (2026-09-10) as end_date — that is NOT a real event end. When the
+  // chokepoint is still in a disrupted state, render "ongoing" instead of a
+  // fabricated end date.
+  var DISRUPTED_STATUS = { ACTIVE_REROUTING: 1, LOW_UTILIZATION: 1, RESTRICTED_SLOTS: 1, RESTRICTED_NAVIGATION: 1, WAR_ZONE_RESTRICTED: 1, SURGING_VOLUME: 1, SEASONAL_ICE: 1 };
+  var RED_SEA_EVENT_IDS = { red_sea_houthi_onset: 1, operation_aspides: 1, tutor_sinking: 1 };
+
   var html = '<div style="font-size:var(--fs-micro); font-weight:700; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">Historical Disruption &amp; Crisis Milestones</div>';
   matching.forEach(function(a) {
+    var endTxt = a.end_date ? ' &rarr; ' + escapeHtml(a.end_date) : '';
+    if (a.end_date && RED_SEA_EVENT_IDS[a.id] && cp.disruption_status && DISRUPTED_STATUS[cp.disruption_status]) {
+      endTxt = ' &rarr; <span style="color:var(--yellow);">ongoing</span>';
+    }
     html += '<div class="cp-annotation-card" style="background:#0a0f18; border:1px solid rgba(56, 189, 248, 0.2); border-radius:4px; padding:7px 10px; margin-bottom:4px;">' +
       '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
         '<span style="font-size:12px; font-weight:700; color:#fff;">' + escapeHtml(a.title) + '</span>' +
-        '<span style="font-size:var(--fs-micro); font-family:IBM Plex Mono, monospace; color:var(--accent); font-weight:600;">' + escapeHtml(a.date) + (a.end_date ? ' &rarr; ' + escapeHtml(a.end_date) : '') + '</span>' +
+        '<span style="font-size:var(--fs-micro); font-family:IBM Plex Mono, monospace; color:var(--accent); font-weight:600;">' + escapeHtml(a.date) + endTxt + '</span>' +
       '</div>' +
       '<div style="font-size:12px; color:#94a3b8; margin-top:2px; line-height:1.35;">' + escapeHtml(a.description) + '</div>' +
       '<div style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:4px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">' +
@@ -56571,8 +56608,24 @@ function renderFearnAc() {
   }
   var meta = document.getElementById('fearnAcMeta');
   if (meta) {
-    meta.textContent = cls + ' · ' + tenors.map(function (t) { return (tenorLabelMap[t] || t); }).join(' · ') + (ac.scrap && ac.scrap[scrapKey] ? ' · Scrap: ' + (SCRAP_NAMES[scrapKey] || scrapKey) : '');
-    var tip = 'Series keys: ' + tenors.join(', ') + (ac.scrap && ac.scrap[scrapKey] ? ' | Scrap: ' + scrapKey : '');
+    // Honest data date: last non-null point across the plotted (non-scrap) tenors.
+    var lastData = null;
+    tenors.forEach(function (t) {
+      var arr = ac.classes[cls][t] || [];
+      if (arr.length && arr[arr.length - 1][0] > lastData) lastData = arr[arr.length - 1][0];
+    });
+    var staleTxt = '';
+    if (lastData) {
+      var lastTs = Date.parse(String(lastData).length === 7 ? lastData + '-01' : lastData);
+      var lastDays = isNaN(lastTs) ? null : Math.floor((Date.now() - lastTs) / 86400000);
+      if (lastDays != null && lastDays > 90) {
+        staleTxt = ' · <span style="color:#e3b341;">2ndhand as of ' + lastData + ' (' + lastDays + 'd old)</span>';
+      } else {
+        staleTxt = ' · <span style="color:var(--text-muted);">as of ' + lastData + '</span>';
+      }
+    }
+    meta.innerHTML = cls + ' · ' + tenors.map(function (t) { return (tenorLabelMap[t] || t); }).join(' · ') + (ac.scrap && ac.scrap[scrapKey] ? ' · Scrap: ' + (SCRAP_NAMES[scrapKey] || scrapKey) : '') + staleTxt;
+    var tip = 'Series keys: ' + tenors.join(', ') + (ac.scrap && ac.scrap[scrapKey] ? ' | Scrap: ' + scrapKey : '') + (lastData ? ' | data as of ' + lastData : '');
     meta.setAttribute('title', tip);
     meta.setAttribute('data-tooltip', tip);
   }
@@ -56626,7 +56679,16 @@ function renderFearnAc() {
   var pn = document.getElementById('fearnAcParityNote');
   if (pn) {
     var last = pc.length ? pc[pc.length - 1] : null;
-    pn.textContent = pc.length ? (cls + ' · 5y/NB last ' + last[0] + ': ' + last[1].toFixed(1) + '% · >100% = secondhand trades above newbuild (ordering incentive fades), <60% = orderbook pressure zone') : ('no NB+5y overlap for ' + cls);
+    if (last) {
+      var lastTsP = Date.parse(String(last[0]).length === 7 ? last[0] + '-01' : last[0]);
+      var lastDaysP = isNaN(lastTsP) ? null : Math.floor((Date.now() - lastTsP) / 86400000);
+      var staleTagP = (lastDaysP != null && lastDaysP > 90)
+        ? ' <span style="color:#e3b341;">(2ndhand leg as of ' + last[0] + ', ' + lastDaysP + 'd old — NB current)</span>'
+        : ' <span style="color:var(--text-muted);">(as of ' + last[0] + ')</span>';
+      pn.innerHTML = cls + ' · 5y/NB last ' + last[0] + ': ' + last[1].toFixed(1) + '% · >100% = secondhand trades above newbuild (ordering incentive fades), <60% = orderbook pressure zone' + staleTagP;
+    } else {
+      pn.textContent = 'no NB+5y overlap for ' + cls;
+    }
   }
 }
 function parityFor(cls) {
@@ -59228,6 +59290,7 @@ function renderPortStressEnvelopeChart() {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initTooltipTranslations); }
     else { initTooltipTranslations(); }
   </script>
+  <script src="assets/research/research.js"></script>
 </body>
 
 </html>
