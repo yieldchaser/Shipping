@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 17:45:21Z",
+  "updated_at": "2026-12-04 18:39:05Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1469,7 +1469,7 @@
     {
       "file": "clarksons_sales_series.csv",
       "target_metric": "Clarksons Platou Hellas secondhand sales transactions ($M)",
-      "rows": 1403,
+      "rows": 1409,
       "columns": [
         "issue_date",
         "report_week",
@@ -1550,7 +1550,7 @@
     {
       "file": "compare_vs_clarksons_snp_sales_series.csv",
       "target_metric": "Compare Vs Clarksons Snp Sales",
-      "rows": 408,
+      "rows": 414,
       "columns": [
         "side",
         "issue_date",
@@ -3011,7 +3011,7 @@
     {
       "file": "lion_deals_series.csv",
       "target_metric": "Secondhand sales transactions & demo deals",
-      "rows": 1531,
+      "rows": 1566,
       "columns": [
         "issue_date",
         "report_week",
@@ -3041,7 +3041,7 @@
     {
       "file": "lion_demo_sales_series.csv",
       "target_metric": "Reported demolition scrap sales fixtures ($/LDT)",
-      "rows": 119,
+      "rows": 121,
       "columns": [
         "issue_date",
         "report_week",
@@ -3084,7 +3084,7 @@
     {
       "file": "lion_demometer_series.csv",
       "target_metric": "Lion's Demometer sentiment & price indices ($/LDT)",
-      "rows": 660,
+      "rows": 672,
       "columns": [
         "issue_date",
         "report_week",
@@ -3101,7 +3101,7 @@
     {
       "file": "lion_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 1412,
+      "rows": 1445,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 714981,
+  "total_master_stacked_rows": 715075,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 714981,
+  "total_stacked_rows": 715075,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 715286,
+  "total_rows_extracted": 715380,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 611,
     "advanced_shipping_demolition_series.csv": 2072,
@@ -3997,10 +3997,10 @@
     "clarksons_demolition_series.csv": 123,
     "clarksons_desk_talk_series.csv": 352,
     "clarksons_macro_series.csv": 165,
-    "clarksons_sales_series.csv": 1403,
+    "clarksons_sales_series.csv": 1409,
     "clarksons_snp_sales_series.csv": 1316,
     "compare_vs_clarksons_sales_series.csv": 0,
-    "compare_vs_clarksons_snp_sales_series.csv": 408,
+    "compare_vs_clarksons_snp_sales_series.csv": 414,
     "drewry_ais_chart_series.csv": 84005,
     "drewry_ais_crude_aframax_series.csv": 33,
     "drewry_ais_crude_suezmax_series.csv": 31,
@@ -4070,11 +4070,11 @@
     "intermodal_tc_rates_series.csv": 5413,
     "ism_coaster_freight_series.csv": 12734,
     "ism_handy_freight_series.csv": 17851,
-    "lion_deals_series.csv": 1531,
-    "lion_demo_sales_series.csv": 119,
+    "lion_deals_series.csv": 1566,
+    "lion_demo_sales_series.csv": 121,
     "lion_demolition_series.csv": 660,
-    "lion_demometer_series.csv": 660,
-    "lion_sales_series.csv": 1412,
+    "lion_demometer_series.csv": 672,
+    "lion_sales_series.csv": 1445,
     "poten_fixtures_series.csv": 82,
     "poten_fleet_delivery_schedule_series.csv": 0,
     "poten_fleet_statistics_series.csv": 8,
