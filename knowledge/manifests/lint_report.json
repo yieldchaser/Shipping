@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T12:29:19Z",
-  "current_date": "2026-12-03",
+  "generated_at": "2026-12-04T08:44:13Z",
+  "current_date": "2026-12-04",
   "warning_count": 7,
   "high_severity_count": 4,
   "status_counts": {
@@ -55,7 +55,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-03"
           }
         ],
         "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
@@ -98,7 +98,7 @@
             "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-03"
           }
         ],
         "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
@@ -151,7 +151,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 65 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 66 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -159,7 +159,7 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 65,
+        "age_days": 66,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,
@@ -189,7 +189,7 @@
             "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-03"
           },
           {
             "source": "breakwave",

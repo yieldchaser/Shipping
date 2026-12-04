@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T12:29:19Z",
-  "current_date": "2026-12-03",
+  "generated_at": "2026-12-04T08:44:13Z",
+  "current_date": "2026-12-04",
   "corpus": {
-    "document_count": 11564,
-    "chunk_count": 114486,
-    "section_count": 39461,
+    "document_count": 11565,
+    "chunk_count": 114491,
+    "section_count": 39465,
     "topic_count": 10,
     "topic_evidence_count": 2500,
     "wiki_page_count": 10
@@ -17,7 +17,7 @@
       "status": "healthy",
       "cadence_days": 14,
       "latest_date": "2026-11-24",
-      "age_days": 9,
+      "age_days": 10,
       "latest_gap_days": 14,
       "max_recent_gap_days": 14,
       "dated_doc_count": 215,
@@ -30,7 +30,7 @@
       "status": "healthy",
       "cadence_days": 14,
       "latest_date": "2026-12-01",
-      "age_days": 2,
+      "age_days": 3,
       "latest_gap_days": 14,
       "max_recent_gap_days": 14,
       "dated_doc_count": 85,
@@ -43,7 +43,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_date": "2026-11-27",
-      "age_days": 6,
+      "age_days": 7,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 644,
@@ -56,7 +56,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_date": "2026-11-27",
-      "age_days": 6,
+      "age_days": 7,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 642,
@@ -69,7 +69,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_date": "2026-11-27",
-      "age_days": 6,
+      "age_days": 7,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 264,
@@ -82,7 +82,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_date": "2026-11-27",
-      "age_days": 6,
+      "age_days": 7,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 144,
@@ -95,7 +95,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_date": "2026-11-27",
-      "age_days": 6,
+      "age_days": 7,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 555,
@@ -107,11 +107,11 @@
       "category": "insights",
       "status": "healthy",
       "cadence_days": 14,
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "age_days": 1,
-      "latest_gap_days": 0,
+      "latest_gap_days": 1,
       "max_recent_gap_days": 2,
-      "dated_doc_count": 3287,
+      "dated_doc_count": 3288,
       "undated_doc_count": 0
     },
     {
@@ -121,7 +121,7 @@
       "status": "healthy",
       "cadence_days": 14,
       "latest_date": "2026-12-02",
-      "age_days": 1,
+      "age_days": 2,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 288,
@@ -134,7 +134,7 @@
       "status": "healthy",
       "cadence_days": 14,
       "latest_date": "2026-12-02",
-      "age_days": 1,
+      "age_days": 2,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
       "dated_doc_count": 287,
@@ -147,7 +147,7 @@
       "status": "healthy",
       "cadence_days": 14,
       "latest_date": "2026-12-03",
-      "age_days": 0,
+      "age_days": 1,
       "latest_gap_days": 1,
       "max_recent_gap_days": 3,
       "dated_doc_count": 1251,
@@ -160,7 +160,7 @@
       "status": "stale",
       "cadence_days": 14,
       "latest_date": "2026-09-29",
-      "age_days": 65,
+      "age_days": 66,
       "latest_gap_days": 6,
       "max_recent_gap_days": 8,
       "dated_doc_count": 274,
@@ -173,7 +173,7 @@
       "status": "healthy",
       "cadence_days": 21,
       "latest_date": "2026-12-01",
-      "age_days": 2,
+      "age_days": 3,
       "latest_gap_days": 3,
       "max_recent_gap_days": 4,
       "dated_doc_count": 833,
@@ -186,7 +186,7 @@
       "status": "healthy",
       "cadence_days": 21,
       "latest_date": "2026-12-01",
-      "age_days": 2,
+      "age_days": 3,
       "latest_gap_days": 4,
       "max_recent_gap_days": 5,
       "dated_doc_count": 404,
@@ -213,24 +213,24 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-03",
-      "latest_evidence_age_days": 0,
+      "latest_evidence_age_days": 1,
       "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 78,
+      "document_count": 77,
       "source_counts": {
         "baltic": 12,
         "breakwave": 4,
-        "breakwave_insights": 137,
-        "hellenic": 97
+        "breakwave_insights": 138,
+        "hellenic": 96
       },
       "category_counts": {
         "demolition": 23,
         "dry": 12,
         "dry_charter": 8,
         "drybulk": 4,
-        "insights": 137,
-        "iron_ore": 55,
+        "insights": 138,
+        "iron_ore": 54,
         "shipbuilding": 11
       },
       "recent_sources_present": [
@@ -243,7 +243,7 @@
       "tone_distribution": {
         "cautiously_bearish": 10,
         "constructive": 53,
-        "neutral": 15
+        "neutral": 14
       }
     },
     {
@@ -251,23 +251,23 @@
       "title": "Tanker Market",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-02",
+      "latest_evidence_date": "2026-12-03",
       "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
+      "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 82,
+      "document_count": 83,
       "source_counts": {
-        "baltic": 20,
+        "baltic": 18,
         "breakwave": 6,
-        "breakwave_insights": 166,
+        "breakwave_insights": 168,
         "hellenic": 58
       },
       "category_counts": {
         "demolition": 35,
-        "insights": 166,
+        "insights": 168,
         "shipbuilding": 13,
-        "tanker": 20,
+        "tanker": 18,
         "tanker_charter": 10,
         "tankers": 6
       },
@@ -280,7 +280,7 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 17,
-        "constructive": 46,
+        "constructive": 47,
         "neutral": 19
       }
     },
@@ -290,7 +290,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-03",
-      "latest_evidence_age_days": 0,
+      "latest_evidence_age_days": 1,
       "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
@@ -298,15 +298,15 @@
       "source_counts": {
         "baltic": 16,
         "breakwave": 10,
-        "breakwave_insights": 79,
-        "hellenic": 145
+        "breakwave_insights": 81,
+        "hellenic": 143
       },
       "category_counts": {
         "dry": 16,
         "dry_charter": 11,
         "drybulk": 10,
-        "insights": 79,
-        "iron_ore": 132,
+        "insights": 81,
+        "iron_ore": 130,
         "vessel_valuations": 2
       },
       "recent_sources_present": [
@@ -328,9 +328,9 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-02",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
-      "lag_days": 0,
+      "latest_evidence_age_days": 2,
+      "relevant_corpus_latest_date": "2026-12-03",
+      "lag_days": 1,
       "evidence_count": 250,
       "document_count": 115,
       "source_counts": {
@@ -365,9 +365,9 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-02",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
-      "lag_days": 0,
+      "latest_evidence_age_days": 2,
+      "relevant_corpus_latest_date": "2026-12-03",
+      "lag_days": 1,
       "evidence_count": 250,
       "document_count": 106,
       "source_counts": {
@@ -402,7 +402,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-03",
-      "latest_evidence_age_days": 0,
+      "latest_evidence_age_days": 1,
       "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
@@ -438,23 +438,23 @@
       "title": "Coal and Grain Flows",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-02",
+      "latest_evidence_date": "2026-12-03",
       "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
+      "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
       "document_count": 113,
       "source_counts": {
-        "baltic": 45,
+        "baltic": 44,
         "breakwave": 11,
-        "breakwave_insights": 182,
+        "breakwave_insights": 183,
         "hellenic": 12
       },
       "category_counts": {
-        "dry": 45,
+        "dry": 44,
         "dry_charter": 12,
         "drybulk": 11,
-        "insights": 182
+        "insights": 183
       },
       "recent_sources_present": [
         "baltic",
@@ -474,9 +474,9 @@
       "title": "Oil and OPEC",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-02",
+      "latest_evidence_date": "2026-12-03",
       "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-02",
+      "relevant_corpus_latest_date": "2026-12-03",
       "lag_days": 0,
       "evidence_count": 250,
       "document_count": 103,
@@ -512,7 +512,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-01",
-      "latest_evidence_age_days": 2,
+      "latest_evidence_age_days": 3,
       "relevant_corpus_latest_date": "2026-12-01",
       "lag_days": 0,
       "evidence_count": 250,
@@ -542,7 +542,7 @@
       "status": "healthy",
       "cadence_days": 7,
       "latest_evidence_date": "2026-12-01",
-      "latest_evidence_age_days": 2,
+      "latest_evidence_age_days": 3,
       "relevant_corpus_latest_date": "2026-12-01",
       "lag_days": 0,
       "evidence_count": 250,
@@ -565,7 +565,7 @@
       "tone_distribution": {
         "cautiously_bearish": 7,
         "constructive": 25,
-        "neutral": 41
+        "neutral": 40
       }
     }
   ],
@@ -602,7 +602,7 @@
           "avg_tone_score": 0.54,
           "dominant_tone": "constructive",
           "doc_count": 6,
-          "latest_date": "2026-12-02"
+          "latest_date": "2026-12-03"
         }
       ],
       "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
@@ -699,7 +699,7 @@
           "avg_tone_score": 0.54,
           "dominant_tone": "constructive",
           "doc_count": 6,
-          "latest_date": "2026-12-02"
+          "latest_date": "2026-12-03"
         },
         {
           "source": "breakwave",
@@ -750,7 +750,7 @@
           "avg_tone_score": 0.75,
           "dominant_tone": "constructive",
           "doc_count": 6,
-          "latest_date": "2026-12-02"
+          "latest_date": "2026-12-03"
         }
       ],
       "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
