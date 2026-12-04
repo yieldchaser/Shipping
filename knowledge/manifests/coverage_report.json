@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-04T17:55:12Z",
+  "generated_at": "2026-12-04T18:51:53Z",
   "current_date": "2026-12-04",
   "corpus": {
-    "document_count": 11571,
-    "chunk_count": 114520,
-    "section_count": 39481,
+    "document_count": 11572,
+    "chunk_count": 114529,
+    "section_count": 39483,
     "topic_count": 10,
     "topic_evidence_count": 2500,
     "wiki_page_count": 10
@@ -185,11 +185,11 @@
       "category": "shipbuilding",
       "status": "healthy",
       "cadence_days": 21,
-      "latest_date": "2026-12-01",
-      "age_days": 3,
-      "latest_gap_days": 4,
+      "latest_date": "2026-12-04",
+      "age_days": 0,
+      "latest_gap_days": 3,
       "max_recent_gap_days": 5,
-      "dated_doc_count": 404,
+      "dated_doc_count": 405,
       "undated_doc_count": 0
     },
     {
@@ -217,21 +217,21 @@
       "relevant_corpus_latest_date": "2026-12-04",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 77,
+      "document_count": 78,
       "source_counts": {
         "baltic": 16,
         "breakwave": 4,
-        "breakwave_insights": 136,
-        "hellenic": 94
+        "breakwave_insights": 134,
+        "hellenic": 96
       },
       "category_counts": {
         "demolition": 21,
         "dry": 16,
         "dry_charter": 8,
         "drybulk": 4,
-        "insights": 136,
+        "insights": 134,
         "iron_ore": 54,
-        "shipbuilding": 11
+        "shipbuilding": 13
       },
       "recent_sources_present": [
         "baltic",
@@ -243,7 +243,7 @@
       "tone_distribution": {
         "cautiously_bearish": 10,
         "constructive": 54,
-        "neutral": 13
+        "neutral": 14
       }
     },
     {
@@ -264,9 +264,9 @@
         "hellenic": 58
       },
       "category_counts": {
-        "demolition": 35,
+        "demolition": 33,
         "insights": 166,
-        "shipbuilding": 13,
+        "shipbuilding": 15,
         "tanker": 20,
         "tanker_charter": 10,
         "tankers": 6
@@ -280,8 +280,8 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 16,
-        "constructive": 47,
-        "neutral": 18
+        "constructive": 46,
+        "neutral": 19
       }
     },
     {
@@ -585,10 +585,10 @@
         },
         {
           "source": "hellenic",
-          "avg_tone_score": 0.29,
-          "dominant_tone": "constructive",
+          "avg_tone_score": 0.17,
+          "dominant_tone": "neutral",
           "doc_count": 6,
-          "latest_date": "2026-12-02"
+          "latest_date": "2026-12-04"
         },
         {
           "source": "breakwave",

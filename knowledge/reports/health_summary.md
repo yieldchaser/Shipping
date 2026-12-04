@@ -1,5 +1,5 @@
 ---
-generated_at: '2026-12-04T17:55:12Z'
+generated_at: '2026-12-04T18:51:53Z'
 high_severity_count: 4
 page_type: knowledge_health_summary
 warning_count: 8
@@ -8,9 +8,9 @@ warning_count: 8
 # Knowledge Health Summary
 
 ## Corpus Snapshot
-- Documents: 11571
-- Chunks: 114520
-- Sections: 39481
+- Documents: 11572
+- Chunks: 114529
+- Sections: 39483
 - Topic evidence rows: 2500
 - Wiki pages: 10
 
@@ -31,14 +31,14 @@ warning_count: 8
 | hellenic/iron_ore | 2026-12-04 | 0 | 14 | healthy | 1 | 0 |
 | hellenic/vessel_valuations | 2026-09-29 | 66 | 14 | stale | 6 | 1 |
 | hellenic/demolition | 2026-12-01 | 3 | 21 | healthy | 3 | 2 |
-| hellenic/shipbuilding | 2026-12-01 | 3 | 21 | healthy | 4 | 0 |
+| hellenic/shipbuilding | 2026-12-04 | 0 | 21 | healthy | 3 | 0 |
 | books | undated | - | - | reference | - | 12 |
 
 ## Topic Coverage
 
 | Topic | Latest Evidence | Docs | Evidence | Recent Sources | Missing Sources | Status |
 |---|---|---:|---:|---|---|---|
-| Dry Bulk Market | 2026-12-04 | 77 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
+| Dry Bulk Market | 2026-12-04 | 78 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Tanker Market | 2026-12-04 | 81 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Capesize | 2026-12-04 | 126 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
 | Panamax and Supramax | 2026-12-04 | 116 | 250 | baltic, breakwave, breakwave_insights, hellenic | - | healthy |
