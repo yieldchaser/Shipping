@@ -2,13 +2,13 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2998,
-      "untracked_bytes": 2298600814
+      "untracked_files": 2996,
+      "untracked_bytes": 2297514721
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4059,
-      "untracked_bytes": 2389327700
+      "untracked_files": 4057,
+      "untracked_bytes": 2389108169
     },
     {
       "path": "corpus/03-breakwave",
@@ -3686,11 +3686,6 @@
       "path": "corpus/01-brokers/agora/2026/agora_2026_W40_AGORA.-Week-40-2026.-Snapshot-of-Commercial-Indicators.pdf",
       "bytes": 275539,
       "sha256": "695269dfd12759f94385168d9e2293a0ab370460908453c7d641ed8a018add3e"
-    },
-    {
-      "path": "corpus/01-brokers/agora/2026/agora_2026_W49_AGORA.-Week-49-2026.-Snapshot-of-Commercial-Indicators.pdf",
-      "bytes": 275957,
-      "sha256": "2e551d3d1e782e7d43c3a2028e930e7e2106953a0e286984f99433bd50d10eb8"
     },
     {
       "path": "corpus/01-brokers/agora/2026/agora_2026_w14.pdf",
@@ -10026,11 +10021,6 @@
       "path": "corpus/01-brokers/lion/2026/lion_2026_W40_Lion-Weekly-Report-02-October-2026-W40.pdf",
       "bytes": 1852449,
       "sha256": "f6f19434443cd370be0109bd415ee4c6c8063d2565c376703dcdcd5979194806"
-    },
-    {
-      "path": "corpus/01-brokers/lion/2026/lion_2026_W49_Lion-Weekly-Report-04-December-2026-W49.pdf",
-      "bytes": 810136,
-      "sha256": "355b4ca76922fbee71adc08721bcf51e54554f5585945070f152cafdb22f0315"
     },
     {
       "path": "corpus/01-brokers/ssy/2021/ssy_2021_A20210705.pdf",
@@ -31888,11 +31878,6 @@
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
     },
     {
-      "path": "corpus/02-hellenic/shipbuilding/2026/2026-12-04_clarksons-hellas-snp-weekly-21.html",
-      "bytes": 6592,
-      "sha256": "4f739c1d4901981fa24b3c98dc2cdf0e45216504ab9d0abd275e179eafb18f6b"
-    },
-    {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
       "bytes": 281932,
       "sha256": "0db2cd828fc5c85fb04441500539139dbb97119240edcf5805064b8fd2d3ef9c"
@@ -35136,11 +35121,6 @@
       "path": "corpus/02-hellenic/shipbuilding/pdfs/2026-07-24_clarksons-hellas-snp-weekly-2_weekly-sales-24th-july-2026_c976a6675bb2.pdf",
       "bytes": 211958,
       "sha256": "f9b17ac1d3d8345d08fa3e1dff456fbda1b177a8892fc18ae73fa9e8d055ee75"
-    },
-    {
-      "path": "corpus/02-hellenic/shipbuilding/pdfs/2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.pdf",
-      "bytes": 212939,
-      "sha256": "a6ccc375ee4cfe04d83d00e4ecfcccbb07feb713bcb4d319bbeb8cbade02c806"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/pdfs/2026/2026-01-09_Weekly-Sales-09th-Jan-2026.pdf",
