@@ -203,6 +203,24 @@ $6.342838; `p6_summary` 4,829 / $3.190013; `p4b_ref` 341 / $3.114049; `p4c_audit
 cost-neutral reads — never render them as `$0.0000`); measured cost of the attempt-4 slice is reported in
 its artefact as `money_spent_usd`/`spend_usd`.
 
+Live pipeline spend re-measured **2026-12-04 after P8** (`kb/state/tmp/p8_lifetime.py`, read-only on
+`kb/state/ledger.sqlite`): **$50.371654** over all statuses / 42,079 rows (**$50.259653** over
+`status='ok'` / 40,695 rows; the 1,384 non-`ok` rows carry $0.112001 billed-but-unscored), i.e.
+**≈$31.63 left of the $82 frozen cap** and ≈$44.63 left of the owner-authorized $95 gateway ceiling.
+`max(created_at)` `2026-12-04T03:48:01` (the ledger clock runs ~5.5 h ahead of wall time — never window
+spend by `created_at >= date('now')`).
+
+**P8 spend attribution — the paid regression is already inside the lifetime total.** The 30-item
+synthetic regression run (`kb/reports/p8_regression.json`, `spend_usd 0.274824`) writes its LLM calls
+under pass **`p7_ask`**, because it drives the shipped `kb/ask.answer_question` path; there is **no
+`p8_regression` pass name in the ledger** (verified: zero rows match `pass LIKE '%regress%'`). The run
+is identifiable as the contiguous `p7_ask` buckets `2026-12-04T02:20 $0.030636 / 12`,
+`02:30 $0.075194 / 22`, `02:40 $0.168993 / 46` = **$0.274823 / 80 calls**, matching the artefact's
+`$0.274824` to 6 dp. **Do not add $0.274824 to the lifetime figure again — it is not a new charge.**
+The three P8 close-out verification asks (`kb.ask` against the book-free snapshot and the live DB,
+`$0.014974` + `$0.001712` + `$0.001705`) are likewise `p7_ask` rows already counted in
+`$50.371654`. `p7_ask ok` is now 3,073 / $10.143548 all-time (93 `error` rows / $0).
+
 Live pipeline spend re-measured 2026-11-15 19:05 local (bulk daemon live, so this drifts upward; read it
 from the ledger, not from this file — `kb/state/ledger.sqlite` is the authority (sum `cost_usd` over all
 passes, or the query in the AMD amendment section below): **$25.272948** ledger-measured by `runner.spent()`,
