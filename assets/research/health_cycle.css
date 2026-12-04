@@ -1,0 +1,295 @@
+/* Market Health v2 + Cycle Compass — styles for assets/research/health_cycle.js
+   Renders into #kb-health-cycle-v2 inside the Intelligence tab.
+   Matches the site's visual language (CSS vars + intel-section patterns). */
+
+/* ── Root / header ──────────────────────────────────────────────────── */
+.kb-hc-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kb-hc-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kb-hc-title {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+}
+.kb-hc-meta {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  opacity: .75;
+}
+
+/* ── Loading / error ────────────────────────────────────────────────── */
+.kb-hc-load,
+.kb-hc-error {
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: rgba(13, 17, 23, .35);
+  text-align: center;
+}
+
+/* ── Segment grid ───────────────────────────────────────────────────── */
+.kb-hc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.kb-hc-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.kb-hc-card:hover {
+  border-color: var(--accent);
+}
+.kb-hc-card.kb-hc-selected {
+  border-color: var(--accent);
+  background: rgba(77, 154, 255, .06);
+}
+.kb-hc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.kb-hc-seg-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+}
+.kb-hc-score {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.kb-hc-regime {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 2px;
+}
+.kb-hc-zone {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 2px;
+}
+.kb-hc-4w {
+  font-size: var(--fs-micro);
+  display: inline-block;
+  margin-top: 2px;
+}
+.kb-hc-chg-up { color: #3fb950; }
+.kb-hc-chg-dn { color: #f85149; }
+
+/* ── Regime colors (score buckets) ──────────────────────────────────── */
+.kb-hc-r-exp { color: #e3b341; background: rgba(227, 179, 65, .14); }
+.kb-hc-r-firm { color: #3fb950; background: rgba(63, 185, 80, .14); }
+.kb-hc-r-neu { color: #aeb9c8; background: rgba(174, 185, 200, .14); }
+.kb-hc-r-soft { color: #4d9aff; background: rgba(77, 154, 255, .14); }
+.kb-hc-r-dis { color: #f85149; background: rgba(248, 81, 73, .14); }
+
+/* ── Zone colors ────────────────────────────────────────────────────── */
+.kb-hc-z-acc { color: #3fb950; background: rgba(63, 185, 80, .14); }
+.kb-hc-z-hold { color: #aeb9c8; background: rgba(174, 185, 200, .14); }
+.kb-hc-z-dis { color: #f85149; background: rgba(248, 81, 73, .14); }
+.kb-hc-z-na { color: var(--text-muted); background: rgba(140, 155, 175, .1); }
+
+/* ── Mini pillar bars in cards ──────────────────────────────────────── */
+.kb-hc-mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 26px;
+  margin-top: 6px;
+}
+.kb-hc-mini-col {
+  flex: 1 1 0;
+  background: var(--accent);
+  border-radius: 1px 1px 0 0;
+  opacity: .85;
+  min-height: 2px;
+}
+.kb-hc-mini-col.kb-hc-na {
+  background: rgba(140, 155, 175, .22);
+}
+
+/* ── Detail panel ───────────────────────────────────────────────────── */
+.kb-hc-detail {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.3fr);
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+@media (max-width: 860px) {
+  .kb-hc-detail { grid-template-columns: 1fr; }
+}
+.kb-hc-detail-left,
+.kb-hc-detail-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.kb-hc-detail-title {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+}
+.kb-hc-detail-sub {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+
+/* ── Pillar rows ────────────────────────────────────────────────────── */
+.kb-hc-pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.kb-hc-pillar-name {
+  width: 92px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  text-align: right;
+}
+.kb-hc-pillar-track {
+  flex: 1 1 auto;
+  height: 6px;
+  background: rgba(140, 155, 175, .15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kb-hc-pillar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.kb-hc-pillar-val {
+  width: 28px;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+}
+
+/* ── Cycle Compass block ────────────────────────────────────────────── */
+.kb-hc-cycle {
+  background: rgba(13, 17, 23, .4);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+.kb-hc-cycle-title {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.kb-hc-prob-row {
+  display: flex;
+  gap: 18px;
+}
+.kb-hc-prob {
+  flex: 1 1 0;
+}
+.kb-hc-prob-label {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+.kb-hc-prob-val {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  padding: 0 4px;
+  border-radius: 3px;
+  display: inline-block;
+  margin: 2px 0;
+}
+.kb-hc-prob-bar {
+  height: 5px;
+  background: rgba(140, 155, 175, .15);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+.kb-hc-pb-trough { height: 100%; background: #3fb950; }
+.kb-hc-pb-peak { height: 100%; background: #f85149; }
+.kb-hc-drivers {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  line-height: 1.8;
+}
+.kb-hc-driver-chip {
+  display: inline-block;
+  background: rgba(77, 154, 255, .12);
+  border: 1px solid rgba(77, 154, 255, .25);
+  color: #9dc6ff;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-right: 4px;
+  font-size: 10px;
+}
+.kb-hc-turning {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── Charts / radar ─────────────────────────────────────────────────── */
+.kb-hc-radar-wrap {
+  height: 220px;
+  position: relative;
+}
+.kb-hc-chart-wrap {
+  height: 180px;
+  position: relative;
+}
+
+/* ── Backtest / playbook ────────────────────────────────────────────── */
+.kb-hc-bt {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.kb-hc-bt b { color: var(--text); }
+.kb-hc-playbook {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+  line-height: 1.6;
+}
+
+/* ── Footer note ────────────────────────────────────────────────────── */
+.kb-hc-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: .7;
+  line-height: 1.6;
+}

@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/research/research.css">
+  <link rel="stylesheet" href="assets/research/health_cycle.css">
   <style>
     *,
     *::before,
@@ -15041,6 +15042,15 @@ html.auth-locked body > *:not(#authGateModal) {
         </div>
       </div>
 
+      <!-- Section 1c: Market Health v2 + Cycle Compass (W9) -->
+      <div class="intel-section">
+        <div class="intel-section-title">
+          <div class="icon-tile icon-tile-accent icon-tile-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          &nbsp;Market Health v2 + Cycle Compass
+        </div>
+        <div id="kb-health-cycle-v2"></div>
+      </div>
+
       <!-- Section 2: Daily Market Brief -->
       <div class="intel-section">
         <div class="intel-section-title">
@@ -25012,7 +25022,15 @@ function buildMaster() {
       }
       if (tabId === 'cargo') renderCargoTab();
       if (tabId === 'fearnleys') renderFearnleysTab();
-      if (tabId === 'intelligence') renderIntelligenceTab();
+      if (tabId === 'intelligence') {
+        renderIntelligenceTab();
+        // Market Health v2 + Cycle Compass (W9 renderer, self-contained module).
+        try {
+          if (typeof window.KBHealthCycle === 'object' && window.KBHealthCycle && typeof window.KBHealthCycle.render === 'function') {
+            window.KBHealthCycle.render('kb-health-cycle-v2');
+          }
+        } catch (e) { console.error('[KBHealthCycle] render error:', e); }
+      }
       if (tabId === 'research') window.renderResearchTab();
       if (tabId === 'tracking') renderTrackingTab();
       if (tabId === 'bunkers') renderBunkersTab();
@@ -59291,6 +59309,7 @@ function renderPortStressEnvelopeChart() {
     else { initTooltipTranslations(); }
   </script>
   <script src="assets/research/research.js"></script>
+  <script src="assets/research/health_cycle.js"></script>
 </body>
 
 </html>
