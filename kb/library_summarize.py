@@ -251,6 +251,9 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
     read, hashed, truncated and cached to disk before the next batch is read; the
     checkpoint is written every 20 batches so a crash resumes from the cache."""
     con = connect()
+    # 6 shards run side by side against the 5 GB KB; keep each one's buffer pool small.
+    con.execute(f"SET memory_limit='{os.environ.get('LIB_DUCK_MEM', '256MB')}'")
+    con.execute("SET threads=1")
     try:
         docs = scope_docs(con, scope)
         print(f"scope={scope}: {len(docs)} docs")

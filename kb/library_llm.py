@@ -12,6 +12,7 @@ import os
 
 import hashlib
 import json
+import random
 import time
 import urllib.error
 import urllib.request
@@ -91,7 +92,7 @@ def chat(model: str, messages: list[dict], max_tokens: int = 900,
                  "User-Agent": USER_AGENT},
     )
     last_exc = None
-    for attempt in range(6):
+    for attempt in range(8):
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
                 try:
@@ -110,13 +111,14 @@ def chat(model: str, messages: list[dict], max_tokens: int = 900,
             last_exc = e
             code = e.code
             if code in (429, 500, 502, 503, 504):
-                time.sleep(min(2 ** attempt, 30))
+                # 429 from Token Lab can mean per-key concurrency; back off longer, with jitter
+                time.sleep(min(2 ** attempt, 60) + random.uniform(0, 3))
                 continue
             raise RuntimeError(f"AMD HTTP {code}: {e.read().decode('utf-8', 'replace')[:200]}")
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             last_exc = e
             time.sleep(min(2 ** attempt, 30))
-    raise RuntimeError(f"AMD call failed after 6 attempts: {last_exc}")
+    raise RuntimeError(f"AMD call failed after 8 attempts: {last_exc}")
 
 
 def summarize_text(model: str, doc_text: str, title: str, pub: str, date: str) -> dict:

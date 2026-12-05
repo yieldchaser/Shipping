@@ -72,7 +72,10 @@ REPORTS = KB / "reports"
 W3_PASS = "p4c_w3"
 W3_CAP = 5.0
 W3_MODEL = "DeepSeek-V4-Flash"
-KEY_NAMES = ("AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10", "AMD_TOKENLAB_API_KEY_8")
+KEY_NAMES = tuple(f"AMD_TOKENLAB_API_KEY_{k.strip()}" for k in
+                  os.environ.get("INGEST_KEYS", "9,10,8").split(",") if k.strip())
+# Token Lab allows at most 4 concurrent requests per key; keep total below 4 x len(KEY_NAMES).
+INGEST_CONC = int(os.environ.get("INGEST_CONC", "12"))
 RATE_PER_MIN = 60    # 20/min per key x 3 keys
 STOP_BUDGET_USD = 0.5
 
@@ -156,12 +159,16 @@ def journal_mark(con: duckdb.DuckDBPyConnection, doc_id: str, status: str, error
 
 
 # --------------------------------------------------------------------------- detect
-def detect_new(con: duckdb.DuckDBPyConnection, since: str | None = None) -> list[dict]:
+def detect_new(con: duckdb.DuckDBPyConnection, since: str | None = None,
+               only_ids: set[str] | None = None) -> list[dict]:
     """New-by-content-hash docs in p0_5 scope, optionally filtered by published_at >= since.
 
+    With `only_ids`, return exactly those docs even if already in `document` (repair mode).
     Returns list of dicts shaped like p0_5 document rows plus the absolute path.
     """
     have = set(r[0] for r in con.execute("SELECT doc_id FROM document").fetchall())
+    if only_ids is not None:
+        have = have - set(only_ids)
     out = []
     for kind, base in P05.INPUTS:
         if not base.exists():
@@ -179,7 +186,7 @@ def detect_new(con: duckdb.DuckDBPyConnection, since: str | None = None) -> list
             except OSError:
                 continue
             doc_id = P05.sha256_bytes(raw)[:16]
-            if doc_id in have:
+            if doc_id in have or (only_ids is not None and doc_id not in only_ids):
                 continue
             text = raw.decode("utf-8", errors="replace")
             fm = P05.frontmatter(text)
@@ -380,8 +387,9 @@ def pack_for_docs(con: duckdb.DuckDBPyConnection, doc_ids: list[str]) -> list[di
 def make_runner(cap: float = W3_CAP) -> R.Runner:
     modes = B.load_modes()
     mode = modes.get(W3_MODEL, "json_object")
-    runner = R.Runner(W3_PASS, B.PROMPT_VERSION, cap, start=12, ceiling=12,
-                      rate_per_min=RATE_PER_MIN, timeout_s=180, attempts=5)
+    runner = R.Runner(W3_PASS, B.PROMPT_VERSION, cap, start=INGEST_CONC, ceiling=INGEST_CONC,
+                      rate_per_min=RATE_PER_MIN, timeout_s=180,
+                      attempts=int(os.environ.get("INGEST_ATTEMPTS", "5")))
     return runner
 
 
@@ -537,6 +545,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--vec-append", action="store_true", help="embed new distinct texts, append+merge vec")
     ap.add_argument("--fts", action="store_true", help="full FTS rebuild after ingest")
     ap.add_argument("--p6", action="store_true", help="P6 month rebuild for touched months")
+    ap.add_argument("--repair-from", default=None,
+                    help="base DB: re-ingest every doc in --db that is not in this base (implies --force);"
+                         " successful extraction packs come from the ledger cache, failed ones are retried")
     ap.add_argument("--ledger", default=None, help="override ledger.sqlite path (tests)")
     args = ap.parse_args(argv)
 
@@ -555,7 +566,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.vec_append:
         return vec_append(con, args)
 
-    docs = detect_new(con, since=args.since)
+    only_ids = None
+    if args.repair_from:
+        base = duckdb.connect(args.repair_from, read_only=True)
+        base_ids = set(r[0] for r in base.execute("SELECT doc_id FROM document").fetchall())
+        base.close()
+        only_ids = set(r[0] for r in con.execute("SELECT doc_id FROM document").fetchall()) - base_ids
+        args.force = True
+        print(f"repair mode: {len(only_ids)} docs in {args.db} not in {args.repair_from}", flush=True)
+    docs = detect_new(con, since=args.since, only_ids=only_ids)
     print(f"detected {len(docs)} new in-scope docs (since={args.since})")
     if not docs:
         con.close()
