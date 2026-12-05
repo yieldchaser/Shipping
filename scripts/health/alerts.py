@@ -836,5 +836,14 @@ def main():
               f"rho_cur={lead['rho_tone_vs_cur13w']} best_lag={lead['best_lag_weeks']}w")
 
 
+def _sentiment_inputs_present() -> bool:
+    """Sentiment units are produced by the local KB weekly runner (kb/run_weekly_local.ps1),
+    not in CI. Without them this step must keep the last published JSON, never overwrite it."""
+    return os.path.exists(os.path.join("data", "sentiment", "units.parquet.gz"))
+
+
 if __name__ == "__main__":
+    if not _sentiment_inputs_present():
+        print("[alerts] data/sentiment/units.parquet.gz missing (built by the local KB runner); keeping the last published JSON")
+        raise SystemExit(0)
     main()

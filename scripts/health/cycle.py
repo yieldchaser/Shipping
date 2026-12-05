@@ -49,6 +49,7 @@ FRAME_CACHE = os.path.join("data", "kb_site", "_frames")
 BACKTEST_START = "2010-01-01"
 TURN_WINDOW = 8          # weeks either side we treat as "on a turning point"
 PROB_CUT = 0.60          # signal threshold
+BORDERLINE_BAND = 0.05   # |P - cut| within this -> zone flagged borderline
 MIN_TRAIN_WEEKS = 156    # need 3y of history before the first prediction
 RETRAIN_EVERY = 52       # walk-forward retrains the model annually
 MIN_LABEL_FWD = 0.30     # >=30% move in the following 13 weeks confirms a turn
@@ -351,6 +352,22 @@ def model_prob(feat: pd.DataFrame, labels: dict, index: pd.DatetimeIndex,
     return out
 
 
+def zone_prob(pt: float, pp: float) -> dict:
+    """Probability behind the zone call and its distance to the cut.
+
+    Accumulate -> P_trough, Distribute -> P_peak, Hold -> the larger of the
+    two (the side closest to triggering). borderline = within BORDERLINE_BAND
+    of PROB_CUT on either side, i.e. a small revision would flip the zone."""
+    if pd.isna(pt) or pd.isna(pp):
+        return {"zone_prob": None, "zone_signal": None,
+                "distance_to_cut": None, "borderline": None}
+    sig, pr = ("trough", pt) if pt >= pp else ("peak", pp)
+    dist = pr - PROB_CUT
+    return {"zone_prob": round(float(pr), 3), "zone_signal": sig,
+            "distance_to_cut": round(float(dist), 3),
+            "borderline": bool(abs(dist) <= BORDERLINE_BAND + 1e-9)}
+
+
 def zone_of(pt: float, pp: float) -> str:
     if pd.isna(pt) or pd.isna(pp):
         return "n/a"
@@ -593,6 +610,7 @@ def main():
             "label": seg.replace("_", " ").title(),
             "model_used": model_used,
             "zone": zone,
+            **zone_prob(last_pt, last_pp),
             "P_trough": round(last_pt, 3),
             "P_peak": round(last_pp, 3),
             "drivers": top_drivers(last_w, feat),
@@ -624,10 +642,12 @@ def main():
                    "past only) is blended 50/50 ONLY when the training sample "
                    "has >=15 labelled troughs AND peaks (none do today), else "
                    "pure z-blend; P(trough/peak within +/- 8 weeks); zone: "
-                   "Accumulate >=0.60, Distribute >=0.60, else Hold; "
+                   "Accumulate >=0.60, Distribute >=0.60, else Hold; zone_prob is the "
+                   "probability behind the call and borderline flags |P-0.60|<=0.05; "
                    "lead_lag_weeks >0 means the signal led the turn"),
         "turn_window_weeks": TURN_WINDOW,
         "prob_cut": PROB_CUT,
+        "borderline_band": BORDERLINE_BAND,
         "lr_min_positives": LR_MIN_POSITIVES,
         "segments": segments,
     }
