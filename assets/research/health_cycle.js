@@ -76,6 +76,14 @@
     return ZONE_META[zone] || ZONE_META['n/a'];
   }
 
+  function zoneTitleAttr(cyc) {
+    if (!cyc || cyc.zone_prob == null) return '';
+    var t = 'P(' + cyc.zone_signal + ') ' + Number(cyc.zone_prob).toFixed(3) +
+      ' vs cut ' + Number(state.cycle.prob_cut).toFixed(2);
+    if (cyc.borderline) t += ' - borderline: within ' + state.cycle.borderline_band + ' of the cut';
+    return ' title="' + esc(t) + '"';
+  }
+
   function chgCls(v) {
     return v > 0 ? 'kb-hc-chg-up' : v < 0 ? 'kb-hc-chg-dn' : '';
   }
@@ -85,6 +93,45 @@
     var n = Number(v);
     if (n === 0) n = 0; // normalize -0
     return (n > 0 ? '+' : '') + n.toFixed(digits == null ? 0 : digits) + '%';
+  }
+
+  // Scored-pillar count for a segment; falls back to counting non-null values.
+  function pillarCount(s) {
+    if (s && typeof s.n_pillars === 'number') return s.n_pillars;
+    var n = 0;
+    Object.keys(PILLAR_LABELS).forEach(function (k) {
+      if (s && s.pillars && s.pillars[k] != null) n++;
+    });
+    return n;
+  }
+
+  function isLowCoverage(s) {
+    if (s && s.coverage) return s.coverage === 'low';
+    return pillarCount(s) < 4;
+  }
+
+  function coverageText(s) {
+    var tot = (s && s.n_pillars_total) || Object.keys(PILLAR_LABELS).length;
+    return pillarCount(s) + ' of ' + tot + ' pillars' +
+      (s && s.aggregate && s.aggregate.member_pillars_weighted_mean != null
+        ? ' (members avg ' + s.aggregate.member_pillars_weighted_mean + ')' : '');
+  }
+
+  // Hover text for one pillar: value, as_of, source, method, or why it is null.
+  function pillarTip(s, k) {
+    var info = s && s.pillar_info ? s.pillar_info[k] : null;
+    var label = PILLAR_LABELS[k] || k;
+    if (!info) return label + (s && s.pillars && s.pillars[k] != null ? ': ' + Number(s.pillars[k]).toFixed(1) : ': n/a');
+    if (info.value == null) return label + ': n/a - ' + (info.note || 'no data');
+    var parts = [label + ': ' + Number(info.value).toFixed(1)];
+    if (info.as_of) parts.push('data as of ' + info.as_of);
+    if (info.source_path) parts.push('source ' + info.source_path);
+    if (info.series) parts.push('series ' + info.series);
+    if (info.method) parts.push('method ' + info.method);
+    if (info.n_units_4w_min != null) {
+      parts.push('units >= ' + info.n_units_4w_min + ' over 4w (latest week ' + info.n_units_latest_week + ')');
+    }
+    return parts.join(' | ');
   }
 
   function fetchJSON(url) {
@@ -159,7 +206,14 @@
       var cyc = state.cycle.segments[seg] || {};
       var zone = cyc.zone || 'n/a';
       var sel = seg === state.selected ? ' kb-hc-selected' : '';
-      var mini = miniBarsHtml(s.pillars, s.pillar_weights);
+      var low = isLowCoverage(s);
+      if (low) sel += ' kb-hc-lowcov';
+      var cov = '<div class="kb-hc-cov' + (low ? ' kb-hc-cov-low' : '') + '" title="' +
+        esc(low ? 'Low coverage: score rests on ' + coverageText(s) + ' (renormalised); read with caution'
+                : 'Score is built from ' + coverageText(s)) + '">' +
+        esc(pillarCount(s)) + '/' + esc(s.n_pillars_total || 8) + ' pillars' +
+        (low ? ' · low coverage' : '') + '</div>';
+      var mini = miniBarsHtml(s);
       var chg = (s.score_4w_chg === null || s.score_4w_chg === undefined)
         ? '' : '<div class="kb-hc-4w ' + chgCls(s.score_4w_chg) + '">4w ' +
                fmtPct(s.score_4w_chg, 1) + '</div>';
@@ -170,8 +224,10 @@
         '</div>' +
         '<div class="kb-hc-regime ' + r.cls + '">' + esc(r.label) + '</div>' +
         '<div style="display:inline-block;width:8px;"></div>' +
-        '<div class="kb-hc-zone ' + zoneCls(zone) + '">' + esc(zone) + '</div>' +
+        '<div class="kb-hc-zone ' + zoneCls(zone) + '"' + zoneTitleAttr(cyc) + '>' + esc(zone) +
+        (cyc.borderline ? ' (borderline)' : '') + '</div>' +
         '<div style="display:inline-block;width:8px;"></div>' + chg +
+        cov +
         mini +
       '</div>';
     }
@@ -179,7 +235,8 @@
     return html;
   }
 
-  function miniBarsHtml(pillars, weights) {
+  function miniBarsHtml(s) {
+    var pillars = s.pillars;
     var html = '<div class="kb-hc-mini-bars">';
     var keys = Object.keys(PILLAR_LABELS);
     for (var i = 0; i < keys.length; i++) {
@@ -211,7 +268,10 @@
       ' <span class="kb-hc-zone ' + zoneCls(zone) + '">' + esc(zone) + '</span></div>';
     html += '<div class="kb-hc-detail-sub">score ' + (s.score == null ? '—' : esc(Number(s.score).toFixed(1))) +
       (s.score_4w_chg != null ? ' · 4w ' + fmtPct(s.score_4w_chg, 1) : '') +
-      (s.n_missing_pillars ? ' · ' + esc(s.n_missing_pillars) + ' pillars n/a' : '') + '</div>';
+      ' · <b' + (isLowCoverage(s) ? ' class="kb-hc-cov-low"' : '') + '>' + esc(coverageText(s)) + '</b>' +
+      (isLowCoverage(s) ? ' <span class="kb-hc-cov-low">low coverage - score rests on few pillars</span>' : '') +
+      '</div>';
+    if (s.aggregate) html += aggregateHtml(s);
 
     // pillar bars
     html += pillarListHtml(s);
@@ -245,15 +305,43 @@
       var v = s.pillars ? s.pillars[k] : null;
       var w = s.pillar_weights ? s.pillar_weights[k] : null;
       var pct = (v === null || v === undefined || isNaN(v)) ? 0 : v;
-      html += '<div class="kb-hc-pillar-row">' +
+      var info = s.pillar_info ? s.pillar_info[k] : null;
+      var meta = '';
+      if (info && info.value != null) {
+        meta = (info.as_of ? 'as of ' + info.as_of : '') +
+          (info.members ? ' · members: ' + info.members.join(', ')
+            : (info.source_path ? ' · ' + info.source_path.split('/').pop() : '')) +
+          (info.n_units_4w_min != null ? ' · n>=' + info.n_units_4w_min + ' units' : '');
+      } else if (info && info.note) {
+        meta = 'n/a - ' + info.note;
+      }
+      html += '<div class="kb-hc-pillar-row' + (v == null ? ' kb-hc-pillar-null' : '') +
+        '" title="' + esc(pillarTip(s, k)) + '">' +
         '<div class="kb-hc-pillar-name">' + esc(PILLAR_LABELS[k] || k) +
         (w ? ' <span style="opacity:.55">' + esc(Number(w).toFixed(2)).replace(/^0\./, '.') + '</span>' : '') +
         '</div>' +
         '<div class="kb-hc-pillar-track"><div class="kb-hc-pillar-fill" style="width:' + pct + '%"></div></div>' +
         '<div class="kb-hc-pillar-val">' + (v == null ? '—' : esc(Number(v).toFixed(0))) + '</div>' +
-        '</div>';
+        '</div>' +
+        (meta ? '<div class="kb-hc-pillar-meta">' + esc(meta) + '</div>' : '');
+    }
+    if (s.supply_snapshot) {
+      var sn = s.supply_snapshot;
+      html += '<div class="kb-hc-pillar-meta" title="' + esc(sn.source_path + ' - ' + sn.note) + '">' +
+        'Supply (not scored): orderbook ' + esc(sn.orderbook_to_fleet_pct) + '% of fleet, as of ' +
+        esc(sn.as_of) + '</div>';
     }
     return html;
+  }
+
+  function aggregateHtml(s) {
+    var a = s.aggregate;
+    var rows = (a.members || []).map(function (m) {
+      return esc(m.segment.replace(/_/g, ' ')) + ' ' + esc(Number(m.score).toFixed(1)) +
+        ' (w ' + esc(Number(m.effective_weight).toFixed(2)) + ', ' + esc(m.n_pillars) + ' pillars)';
+    }).join(' · ');
+    return '<div class="kb-hc-agg" title="' + esc(a.method) + '">' +
+      '<b>Aggregate</b> = weighted mean of member scores: ' + rows + '</div>';
   }
 
   function cycleBlockHtml(cyc) {
@@ -264,6 +352,14 @@
     var pt = cyc.P_trough, pp = cyc.P_peak;
     var ptw = (pt == null || isNaN(pt)) ? 0 : Math.round(pt * 100);
     var ppw = (pp == null || isNaN(pp)) ? 0 : Math.round(pp * 100);
+    var zoneNote = '';
+    if (cyc.zone_prob != null) {
+      zoneNote = '<div class="kb-hc-zone-note' + (cyc.borderline ? ' kb-hc-borderline' : '') + '">' +
+        esc(cyc.zone) + ' on P(' + esc(cyc.zone_signal) + ') = ' + esc(Number(cyc.zone_prob).toFixed(3)) +
+        ' vs cut ' + esc(Number(state.cycle.prob_cut).toFixed(2)) +
+        (cyc.borderline ? ' - <b>borderline</b> (within ' + esc(state.cycle.borderline_band) +
+          ' of the cut; a small revision could flip the zone)' : '') + '</div>';
+    }
     var drivers = (cyc.drivers || []).map(function (d) {
       return '<span class="kb-hc-driver-chip">' + esc(d) + '</span>';
     }).join('');
@@ -287,6 +383,7 @@
           '<div class="kb-hc-prob-val kb-hc-r-dis">' + esc(Number(pp == null ? 0 : pp).toFixed(2)) + '</div>' +
           '<div class="kb-hc-prob-bar"><div class="kb-hc-pb-peak" style="width:' + ppw + '%"></div></div></div>' +
       '</div>' +
+      zoneNote +
       (drivers ? '<div class="kb-hc-drivers"><b>drivers</b> ' + drivers + '</div>' : '') +
       tp +
       '</div>';
@@ -358,7 +455,7 @@
     var keys = Object.keys(PILLAR_LABELS);
     var vals = keys.map(function (k) {
       var v = s.pillars ? s.pillars[k] : null;
-      return (v === null || v === undefined || isNaN(v)) ? 0 : Number(v);
+      return (v === null || v === undefined || isNaN(v)) ? null : Number(v);
     });
     var colors = radarColors();
     if (state.chartRadar) { state.chartRadar.destroy(); state.chartRadar = null; }

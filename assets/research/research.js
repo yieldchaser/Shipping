@@ -610,7 +610,14 @@
     var body = grab('researchScorecardBody');
     if (!body) return;
     var meta = grab('researchScorecardMeta');
-    if (meta) meta.textContent = (sc && sc.meta && sc.meta.built_at) ? 'Built ' + fmtDate(sc.meta.built_at) : (KB_LOADED.scorecard ? '' : 'Not published yet');
+    if (meta) {
+      var sm = sc && sc.meta;
+      meta.textContent = sm && sm.built_at
+        ? 'Built ' + fmtDate(sm.built_at) + (sm.kb_through ? ' · claims resolved through ' + fmtDate(sm.kb_through) : '') +
+          (sm.source_counts && sm.source_counts.matched != null ? ' · ' + fmtNum(sm.source_counts.matched) + ' scored' : '') +
+          (sm.source_counts && sm.source_counts.unresolved ? ' · ' + fmtNum(sm.source_counts.unresolved) + ' unresolved' : '')
+        : (KB_LOADED.scorecard ? '' : 'Not published yet');
+    }
     if (!sc) { notBuilt(body, 'scorecard.json'); return; }
     var html = '';
     // ranked publishers table
@@ -634,13 +641,15 @@
     // open calls
     var oc = sc.open_calls || [];
     if (oc.length) {
-      html += '<div class="rs-tl-month-title">Open forecast calls (' + oc.length + ')</div>' +
+      html += '<div class="rs-tl-month-title">Open and unresolved forecast calls (latest ' + oc.length + ')</div>' +
         '<div class="rs-open-calls">' +
         oc.slice(0, 25).map(function (c) {
           return '<div class="rs-open-call">' +
             '<div class="rs-open-call-head"><span class="rs-dir-' + (c.direction === 'up' ? 'up' : c.direction === 'down' ? 'down' : 'flat') + '">' + esc(c.direction || '—') + '</span> ' +
             '<strong>' + esc(c.publisher) + '</strong> · ' + esc(c.segment) +
-            ' · <span style="color:var(--text-muted);font-size:12px;">' + esc(fmtDate(c.published)) + '</span></div>' +
+            ' · <span style="color:var(--text-muted);font-size:12px;">' + esc(fmtDate(c.published)) + '</span>' +
+            (c.status ? ' <span class="rs-bs-stale" style="color:' + (c.status === 'unresolved' ? 'var(--yellow)' : 'var(--text-muted)') + ';" title="' + esc(c.reason || '') + '">' + esc(c.status) + '</span>' : '') +
+            (c.reason ? ' <span style="color:var(--text-muted);font-size:11px;">' + esc(c.reason) + '</span>' : '') + '</div>' +
             '<div class="rs-open-call-quote">"' + esc(c.quote || '') + '"</div>' +
           '</div>';
         }).join('') +
@@ -657,7 +666,7 @@
           var names = (Array.isArray(arr) ? arr : []).map(function (x) {
             if (typeof x === 'string') return x;
             return x && (x.name || x.series_id) || '';
-          }).filter(Boolean).slice(0, 3);
+          }).filter(Boolean).slice(0, 4);
           return '<div class="rs-benchmark"><strong>' + esc(k) + '</strong><span style="color:var(--text-muted);font-size:12px;">' + esc(names.join(' · ')) + '</span></div>';
         }).join('') +
         '</div>';
@@ -778,33 +787,85 @@
   // 7. Broker Data (PRODUCTION: publishers[25] + series{pub:[{file,name,label,
   //    unit,frequency,last_value,last_date,history,staleness_days,status}]})
   // ---------------------------------------------------------------------------
+  // Freshness states emitted by the builder (kb/site_export_broker_series.py):
+  // fresh / lagging / stale / discontinued (legacy files used ok/unknown).
+  var BS_BADGE = {
+    lagging: { txt: 'lagging', color: 'var(--yellow)', border: 'rgba(227,179,65,0.3)', bg: 'rgba(227,179,65,0.08)' },
+    stale: { txt: 'stale', color: 'var(--red)', border: 'rgba(248,81,73,0.3)', bg: 'rgba(248,81,73,0.08)' },
+    discontinued: { txt: 'discontinued', color: 'var(--text-muted)', border: 'rgba(139,148,158,0.3)', bg: 'rgba(139,148,158,0.08)' },
+    unknown: { txt: 'age unknown', color: 'var(--text-muted)', border: 'rgba(139,148,158,0.3)', bg: 'rgba(139,148,158,0.08)' }
+  };
+
+  function bsStatus(s) {
+    var st = s.status;
+    if (st === 'ok') st = 'fresh';
+    if (st === 'fresh' || BS_BADGE[st]) return st;
+    return 'unknown';
+  }
+
+  function bsBadge(s) {
+    var status = bsStatus(s);
+    var age = num(s.staleness_days);
+    var date = esc(fmtDate(s.last_date));
+    if (status === 'fresh') return '<span class="rs-bs-fresh">' + date + '</span>';
+    var b = BS_BADGE[status];
+    return '<span class="rs-bs-stale" title="' + esc(status) + (age != null ? ' · ' + age + ' days since last observation' : '') + '" style="color:' + b.color + ';border-color:' + b.border + ';background:' + b.bg + ';">' +
+      b.txt + (date ? ' · ' + date : '') + (age != null ? ' (' + fmtNum(age) + 'd)' : '') + '</span>';
+  }
+
+  function bsRow(s) {
+    var unit = s.unit ? ' <span style="color:var(--text-muted);font-size:var(--fs-micro);">' + esc(s.unit) + '</span>' : '';
+    var detail = s.label || s.frequency || '';
+    return '<div class="rs-broker-series">' +
+      '<span class="rs-bs-label">' + esc(s.name || '') + ' <span style="color:var(--text-muted);font-size:var(--fs-micro);">' + esc(detail) + '</span></span>' +
+      '<span><span class="rs-bs-val">' + fmtNum(s.last_value, 1) + '</span>' + unit + ' ' + bsBadge(s) + '</span>' +
+    '</div>';
+  }
+
   function renderBrokerSeries(root) {
     var idx = KB_DATA.brokerIndex;
     var body = grab('researchBrokerBody');
     if (!body) return;
     var meta = grab('researchBrokerMeta');
-    if (meta) meta.textContent = (idx && idx.meta && idx.meta.built_at) ? 'Built ' + fmtDate(idx.meta.built_at) : (KB_LOADED.brokerIndex ? '' : 'Not published yet');
-    if (!idx || !idx.series || !idx.publishers) { notBuilt(body, 'broker_series.json'); return; }
+    if (!idx || !idx.series || !idx.publishers) {
+      if (meta) meta.textContent = KB_LOADED.brokerIndex ? '' : 'Not published yet';
+      notBuilt(body, 'broker_series.json');
+      return;
+    }
     var pubs = idx.publishers;
     var seriesMap = idx.series;
+    var counts = { fresh: 0, lagging: 0, stale: 0, discontinued: 0, unknown: 0 };
+    pubs.forEach(function (pub) { (seriesMap[pub] || []).forEach(function (s) { counts[bsStatus(s)]++; }); });
+    if (meta) {
+      var m = idx.meta || {};
+      meta.textContent = (m.built_at ? 'Built ' + fmtDate(m.built_at) : '') +
+        ' · ' + counts.fresh + ' fresh' +
+        (counts.lagging ? ' · ' + counts.lagging + ' lagging' : '') +
+        (counts.stale ? ' · ' + counts.stale + ' stale' : '') +
+        (counts.discontinued ? ' · ' + counts.discontinued + ' discontinued' : '') +
+        (counts.unknown ? ' · ' + counts.unknown + ' age unknown' : '');
+    }
+    var order = { fresh: 0, lagging: 1, stale: 2, unknown: 3 };
     var html = '<div class="rs-broker-grid">' + pubs.map(function (pub) {
       var arr = seriesMap[pub] || [];
+      var live = arr.filter(function (s) { return bsStatus(s) !== 'discontinued'; })
+        .sort(function (a, b) { return order[bsStatus(a)] - order[bsStatus(b)]; });
+      var disc = arr.filter(function (s) { return bsStatus(s) === 'discontinued'; });
       var card = '<div class="rs-broker-card" data-pub="' + esc(pub) + '">' +
         '<div class="rs-broker-card-title"><span>' + esc(pub) + '</span>' +
         '<span class="rs-broker-card-asof">' + arr.length + ' series</span></div>';
-      card += arr.slice(0, 6).map(function (s) {
-        var st = num(s.staleness_days);
-        var status = s.status || (st == null ? '' : (st > 90 ? 'stale' : 'fresh'));
-        var statusTxt = '';
-        if (status === 'fresh') statusTxt = '<span class="rs-bs-fresh">' + esc(fmtDate(s.last_date)) + '</span>';
-        else if (status === 'stale') statusTxt = '<span class="rs-bs-stale">stale · ' + esc(fmtDate(s.last_date)) + '</span>';
-        else if (s.last_date) statusTxt = '<span style="color:var(--text-muted);font-size:11px;">' + esc(fmtDate(s.last_date)) + '</span>';
-        return '<div class="rs-broker-series">' +
-          '<span class="rs-bs-label">' + esc(s.name || s.label || '') + ' <span style="color:var(--text-muted);font-size:var(--fs-micro);">' + esc(s.frequency || s.unit || '') + '</span></span>' +
-          '<span><span class="rs-bs-val">' + fmtNum(s.last_value, 1) + '</span> ' + statusTxt + '</span>' +
-        '</div>';
-      }).join('');
-      if (arr.length > 6) card += '<div class="rs-broker-more" style="font-size:var(--fs-micro);color:var(--text-muted);padding:4px 0;">+' + (arr.length - 6) + ' more</div>';
+      card += live.slice(0, 6).map(bsRow).join('');
+      if (live.length > 6) {
+        card += '<details class="rs-broker-more" style="margin-top:4px;">' +
+          '<summary style="cursor:pointer;font-size:var(--fs-micro);color:var(--text-muted);">+' + (live.length - 6) + ' more' +
+          (live.slice(6).some(function (s) { return bsStatus(s) !== 'fresh'; }) ? ' (includes non-fresh)' : '') + '</summary>' +
+          live.slice(6).map(bsRow).join('') + '</details>';
+      }
+      if (disc.length) {
+        card += '<details class="rs-bs-discontinued" style="margin-top:6px;">' +
+          '<summary style="cursor:pointer;font-size:var(--fs-micro);color:var(--text-muted);">Discontinued (' + disc.length + ')</summary>' +
+          disc.map(bsRow).join('') + '</details>';
+      }
       card += '</div>';
       return card;
     }).join('') + '</div>';
@@ -847,10 +908,45 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Freshness line under the Research header: KB cut-off vs market-data cut-off
+  // ---------------------------------------------------------------------------
+  function renderFreshnessBanner() {
+    var tab = document.getElementById('tab-research');
+    if (!tab) return;
+    var el = document.getElementById('researchFreshness');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'researchFreshness';
+      el.style.cssText = 'font-size:12px;color:var(--text-muted);margin:0 0 10px 2px;';
+      tab.insertBefore(el, tab.firstChild);
+    }
+    var kbThrough = null;
+    Object.keys(KB_DATA).forEach(function (k) {
+      var d = KB_DATA[k];
+      if (!kbThrough && d && d.meta && d.meta.kb_through) kbThrough = d.meta.kb_through;
+    });
+    var latest = null;
+    var bi = KB_DATA.brokerIndex;
+    if (bi && bi.series) {
+      Object.keys(bi.series).forEach(function (pub) {
+        (bi.series[pub] || []).forEach(function (s) {
+          if (s.last_date && (!latest || s.last_date > latest)) latest = s.last_date;
+        });
+      });
+    }
+    var parts = [];
+    parts.push('Knowledge base through ' + (kbThrough ? esc(fmtDate(kbThrough)) : 'unknown'));
+    if (latest) parts.push('market data through ' + esc(fmtDate(latest)));
+    el.innerHTML = parts.join(' · ');
+    el.title = 'The knowledge base (timeline, scorecard, deals) is built from documents up to its cut-off; broker series files can be newer.';
+  }
+
+  // ---------------------------------------------------------------------------
   // Master render dispatch
   // ---------------------------------------------------------------------------
   function renderResearchTab() {
     if (!document.getElementById('tab-research')) return;
+    renderFreshnessBanner();
     renderSentiment(document.getElementById('researchSentiment'));
     renderTimeline();
     renderScorecard(document.getElementById('researchScorecard'));

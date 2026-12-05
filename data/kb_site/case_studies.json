@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04 19:51:04.321482",
+ "generated_utc": "2026-12-05 14:08:36.660801",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 107,
@@ -355,20 +355,20 @@
     "window": [
      {
       "date": "2023-02-03",
-      "P_trough": 0.515,
-      "P_peak": 0.485,
+      "P_trough": 0.501,
+      "P_peak": 0.499,
       "zone": "Hold"
      },
      {
       "date": "2023-02-17",
-      "P_trough": 0.442,
-      "P_peak": 0.558,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      },
      {
       "date": "2023-03-03",
-      "P_trough": 0.391,
-      "P_peak": 0.609,
+      "P_trough": 0.39,
+      "P_peak": 0.61,
       "zone": "Distribute"
      },
      {
@@ -379,56 +379,56 @@
      },
      {
       "date": "2023-03-31",
-      "P_trough": 0.49,
-      "P_peak": 0.51,
+      "P_trough": 0.475,
+      "P_peak": 0.525,
       "zone": "Hold"
      },
      {
       "date": "2023-04-14",
-      "P_trough": 0.584,
-      "P_peak": 0.416,
+      "P_trough": 0.562,
+      "P_peak": 0.438,
       "zone": "Hold"
      },
      {
       "date": "2023-04-28",
-      "P_trough": 0.647,
-      "P_peak": 0.353,
+      "P_trough": 0.622,
+      "P_peak": 0.378,
       "zone": "Accumulate"
      },
      {
       "date": "2023-05-12",
-      "P_trough": 0.509,
-      "P_peak": 0.491,
+      "P_trough": 0.52,
+      "P_peak": 0.48,
       "zone": "Hold"
      },
      {
       "date": "2023-05-26",
-      "P_trough": 0.505,
-      "P_peak": 0.495,
+      "P_trough": 0.495,
+      "P_peak": 0.505,
       "zone": "Hold"
      },
      {
       "date": "2023-06-09",
-      "P_trough": 0.527,
-      "P_peak": 0.473,
+      "P_trough": 0.511,
+      "P_peak": 0.489,
       "zone": "Hold"
      },
      {
       "date": "2023-06-23",
-      "P_trough": 0.497,
-      "P_peak": 0.503,
+      "P_trough": 0.491,
+      "P_peak": 0.509,
       "zone": "Hold"
      },
      {
       "date": "2023-07-07",
-      "P_trough": 0.561,
-      "P_peak": 0.439,
+      "P_trough": 0.553,
+      "P_peak": 0.447,
       "zone": "Hold"
      },
      {
       "date": "2023-07-21",
-      "P_trough": 0.543,
-      "P_peak": 0.457,
+      "P_trough": 0.541,
+      "P_peak": 0.459,
       "zone": "Hold"
      }
     ]
@@ -595,80 +595,80 @@
     "window": [
      {
       "date": "2024-07-05",
-      "P_trough": 0.513,
-      "P_peak": 0.487,
+      "P_trough": 0.512,
+      "P_peak": 0.488,
       "zone": "Hold"
      },
      {
       "date": "2024-07-19",
-      "P_trough": 0.498,
-      "P_peak": 0.502,
+      "P_trough": 0.501,
+      "P_peak": 0.499,
       "zone": "Hold"
      },
      {
       "date": "2024-08-02",
-      "P_trough": 0.599,
-      "P_peak": 0.401,
+      "P_trough": 0.588,
+      "P_peak": 0.412,
       "zone": "Hold"
      },
      {
       "date": "2024-08-16",
-      "P_trough": 0.607,
-      "P_peak": 0.393,
-      "zone": "Accumulate"
+      "P_trough": 0.598,
+      "P_peak": 0.402,
+      "zone": "Hold"
      },
      {
       "date": "2024-08-30",
-      "P_trough": 0.617,
-      "P_peak": 0.383,
+      "P_trough": 0.605,
+      "P_peak": 0.395,
       "zone": "Accumulate"
      },
      {
       "date": "2024-09-13",
-      "P_trough": 0.582,
-      "P_peak": 0.418,
+      "P_trough": 0.567,
+      "P_peak": 0.433,
       "zone": "Hold"
      },
      {
       "date": "2024-09-27",
-      "P_trough": 0.628,
-      "P_peak": 0.372,
+      "P_trough": 0.614,
+      "P_peak": 0.386,
       "zone": "Accumulate"
      },
      {
       "date": "2024-10-11",
-      "P_trough": 0.516,
-      "P_peak": 0.484,
+      "P_trough": 0.508,
+      "P_peak": 0.492,
       "zone": "Hold"
      },
      {
       "date": "2024-10-25",
-      "P_trough": 0.54,
-      "P_peak": 0.46,
+      "P_trough": 0.529,
+      "P_peak": 0.471,
       "zone": "Hold"
      },
      {
       "date": "2024-11-08",
-      "P_trough": 0.647,
-      "P_peak": 0.353,
+      "P_trough": 0.639,
+      "P_peak": 0.361,
       "zone": "Accumulate"
      },
      {
       "date": "2024-11-22",
-      "P_trough": 0.63,
-      "P_peak": 0.37,
+      "P_trough": 0.622,
+      "P_peak": 0.378,
       "zone": "Accumulate"
      },
      {
       "date": "2024-12-06",
-      "P_trough": 0.587,
-      "P_peak": 0.413,
+      "P_trough": 0.583,
+      "P_peak": 0.417,
       "zone": "Hold"
      },
      {
       "date": "2024-12-20",
-      "P_trough": 0.617,
-      "P_peak": 0.383,
+      "P_trough": 0.611,
+      "P_peak": 0.389,
       "zone": "Accumulate"
      }
     ]
@@ -909,26 +909,26 @@
     "window": [
      {
       "date": "2022-09-02",
-      "P_trough": 0.452,
-      "P_peak": 0.548,
+      "P_trough": 0.45,
+      "P_peak": 0.55,
       "zone": "Hold"
      },
      {
       "date": "2022-09-16",
-      "P_trough": 0.452,
-      "P_peak": 0.548,
+      "P_trough": 0.451,
+      "P_peak": 0.549,
       "zone": "Hold"
      },
      {
       "date": "2022-09-30",
-      "P_trough": 0.447,
-      "P_peak": 0.553,
+      "P_trough": 0.443,
+      "P_peak": 0.557,
       "zone": "Hold"
      },
      {
       "date": "2022-10-14",
-      "P_trough": 0.432,
-      "P_peak": 0.568,
+      "P_trough": 0.419,
+      "P_peak": 0.581,
       "zone": "Hold"
      },
      {
@@ -939,50 +939,50 @@
      },
      {
       "date": "2022-11-11",
-      "P_trough": 0.358,
-      "P_peak": 0.642,
+      "P_trough": 0.355,
+      "P_peak": 0.645,
       "zone": "Distribute"
      },
      {
       "date": "2022-11-25",
-      "P_trough": 0.46,
-      "P_peak": 0.54,
+      "P_trough": 0.457,
+      "P_peak": 0.543,
       "zone": "Hold"
      },
      {
       "date": "2022-12-09",
-      "P_trough": 0.456,
-      "P_peak": 0.544,
+      "P_trough": 0.441,
+      "P_peak": 0.559,
       "zone": "Hold"
      },
      {
       "date": "2022-12-23",
-      "P_trough": 0.471,
-      "P_peak": 0.529,
+      "P_trough": 0.459,
+      "P_peak": 0.541,
       "zone": "Hold"
      },
      {
       "date": "2023-01-06",
-      "P_trough": 0.591,
-      "P_peak": 0.409,
+      "P_trough": 0.574,
+      "P_peak": 0.426,
       "zone": "Hold"
      },
      {
       "date": "2023-01-20",
-      "P_trough": 0.462,
-      "P_peak": 0.538,
+      "P_trough": 0.452,
+      "P_peak": 0.548,
       "zone": "Hold"
      },
      {
       "date": "2023-02-03",
-      "P_trough": 0.515,
-      "P_peak": 0.485,
+      "P_trough": 0.501,
+      "P_peak": 0.499,
       "zone": "Hold"
      },
      {
       "date": "2023-02-17",
-      "P_trough": 0.442,
-      "P_peak": 0.558,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      }
     ]
@@ -1143,38 +1143,38 @@
     "window": [
      {
       "date": "2026-01-02",
-      "P_trough": 0.496,
-      "P_peak": 0.504,
+      "P_trough": 0.49,
+      "P_peak": 0.51,
       "zone": "Hold"
      },
      {
       "date": "2026-01-16",
+      "P_trough": 0.425,
+      "P_peak": 0.575,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-01-30",
       "P_trough": 0.427,
       "P_peak": 0.573,
       "zone": "Hold"
      },
      {
-      "date": "2026-01-30",
-      "P_trough": 0.432,
-      "P_peak": 0.568,
-      "zone": "Hold"
-     },
-     {
       "date": "2026-02-13",
-      "P_trough": 0.423,
-      "P_peak": 0.577,
+      "P_trough": 0.42,
+      "P_peak": 0.58,
       "zone": "Hold"
      },
      {
       "date": "2026-02-27",
-      "P_trough": 0.447,
-      "P_peak": 0.553,
+      "P_trough": 0.446,
+      "P_peak": 0.554,
       "zone": "Hold"
      },
      {
       "date": "2026-03-13",
-      "P_trough": 0.431,
-      "P_peak": 0.569,
+      "P_trough": 0.427,
+      "P_peak": 0.573,
       "zone": "Hold"
      },
      {
@@ -1185,38 +1185,38 @@
      },
      {
       "date": "2026-04-10",
-      "P_trough": 0.452,
-      "P_peak": 0.548,
+      "P_trough": 0.45,
+      "P_peak": 0.55,
       "zone": "Hold"
      },
      {
       "date": "2026-04-24",
-      "P_trough": 0.393,
-      "P_peak": 0.607,
+      "P_trough": 0.394,
+      "P_peak": 0.606,
       "zone": "Distribute"
      },
      {
       "date": "2026-05-08",
-      "P_trough": 0.402,
-      "P_peak": 0.598,
+      "P_trough": 0.406,
+      "P_peak": 0.594,
       "zone": "Hold"
      },
      {
       "date": "2026-05-22",
-      "P_trough": 0.416,
-      "P_peak": 0.584,
+      "P_trough": 0.419,
+      "P_peak": 0.581,
       "zone": "Hold"
      },
      {
       "date": "2026-06-05",
-      "P_trough": 0.351,
-      "P_peak": 0.649,
+      "P_trough": 0.355,
+      "P_peak": 0.645,
       "zone": "Distribute"
      },
      {
       "date": "2026-06-19",
-      "P_trough": 0.447,
-      "P_peak": 0.553,
+      "P_trough": 0.443,
+      "P_peak": 0.557,
       "zone": "Hold"
      }
     ]
@@ -1808,74 +1808,74 @@
      },
      {
       "date": "2022-09-23",
-      "P_trough": 0.505,
-      "P_peak": 0.495,
+      "P_trough": 0.501,
+      "P_peak": 0.499,
       "zone": "Hold"
      },
      {
       "date": "2022-10-07",
-      "P_trough": 0.483,
-      "P_peak": 0.517,
+      "P_trough": 0.478,
+      "P_peak": 0.522,
       "zone": "Hold"
      },
      {
       "date": "2022-10-21",
-      "P_trough": 0.47,
-      "P_peak": 0.53,
+      "P_trough": 0.466,
+      "P_peak": 0.534,
       "zone": "Hold"
      },
      {
       "date": "2022-11-04",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
+      "P_trough": 0.484,
+      "P_peak": 0.516,
       "zone": "Hold"
      },
      {
       "date": "2022-11-18",
-      "P_trough": 0.512,
-      "P_peak": 0.488,
+      "P_trough": 0.515,
+      "P_peak": 0.485,
       "zone": "Hold"
      },
      {
       "date": "2022-12-02",
-      "P_trough": 0.56,
-      "P_peak": 0.44,
+      "P_trough": 0.558,
+      "P_peak": 0.442,
       "zone": "Hold"
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.547,
-      "P_peak": 0.453,
+      "P_trough": 0.543,
+      "P_peak": 0.457,
       "zone": "Hold"
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.554,
-      "P_peak": 0.446,
+      "P_trough": 0.548,
+      "P_peak": 0.452,
       "zone": "Hold"
      },
      {
       "date": "2023-01-13",
-      "P_trough": 0.521,
-      "P_peak": 0.479,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-01-27",
       "P_trough": 0.52,
       "P_peak": 0.48,
       "zone": "Hold"
      },
      {
+      "date": "2023-01-27",
+      "P_trough": 0.524,
+      "P_peak": 0.476,
+      "zone": "Hold"
+     },
+     {
       "date": "2023-02-10",
-      "P_trough": 0.492,
-      "P_peak": 0.508,
+      "P_trough": 0.495,
+      "P_peak": 0.505,
       "zone": "Hold"
      },
      {
       "date": "2023-02-24",
-      "P_trough": 0.47,
-      "P_peak": 0.53,
+      "P_trough": 0.471,
+      "P_peak": 0.529,
       "zone": "Hold"
      }
     ]
@@ -2024,8 +2024,8 @@
     "window": [
      {
       "date": "2024-11-01",
-      "P_trough": 0.464,
-      "P_peak": 0.536,
+      "P_trough": 0.466,
+      "P_peak": 0.534,
       "zone": "Hold"
      },
      {
@@ -2036,56 +2036,56 @@
      },
      {
       "date": "2024-11-29",
-      "P_trough": 0.394,
-      "P_peak": 0.606,
+      "P_trough": 0.393,
+      "P_peak": 0.607,
       "zone": "Distribute"
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.479,
-      "P_peak": 0.521,
+      "P_trough": 0.478,
+      "P_peak": 0.522,
       "zone": "Hold"
      },
      {
       "date": "2025-01-10",
-      "P_trough": 0.439,
-      "P_peak": 0.561,
+      "P_trough": 0.445,
+      "P_peak": 0.555,
       "zone": "Hold"
      },
      {
       "date": "2025-01-24",
-      "P_trough": 0.457,
-      "P_peak": 0.543,
+      "P_trough": 0.462,
+      "P_peak": 0.538,
       "zone": "Hold"
      },
      {
       "date": "2025-02-07",
-      "P_trough": 0.495,
-      "P_peak": 0.505,
+      "P_trough": 0.499,
+      "P_peak": 0.501,
       "zone": "Hold"
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.474,
-      "P_peak": 0.526,
+      "P_trough": 0.477,
+      "P_peak": 0.523,
       "zone": "Hold"
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.479,
-      "P_peak": 0.521,
+      "P_trough": 0.485,
+      "P_peak": 0.515,
       "zone": "Hold"
      },
      {
       "date": "2025-03-21",
-      "P_trough": 0.413,
-      "P_peak": 0.587,
+      "P_trough": 0.417,
+      "P_peak": 0.583,
       "zone": "Hold"
      },
      {
       "date": "2025-04-04",
-      "P_trough": 0.434,
-      "P_peak": 0.566,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      }
     ]
@@ -2378,26 +2378,26 @@
     "window": [
      {
       "date": "2021-12-10",
-      "P_trough": 0.366,
-      "P_peak": 0.634,
+      "P_trough": 0.369,
+      "P_peak": 0.631,
       "zone": "Distribute"
      },
      {
       "date": "2021-12-17",
-      "P_trough": 0.382,
-      "P_peak": 0.618,
+      "P_trough": 0.385,
+      "P_peak": 0.615,
       "zone": "Distribute"
      },
      {
       "date": "2021-12-24",
-      "P_trough": 0.351,
-      "P_peak": 0.649,
+      "P_trough": 0.356,
+      "P_peak": 0.644,
       "zone": "Distribute"
      },
      {
       "date": "2021-12-31",
-      "P_trough": 0.378,
-      "P_peak": 0.622,
+      "P_trough": 0.381,
+      "P_peak": 0.619,
       "zone": "Distribute"
      }
     ]
@@ -2510,62 +2510,62 @@
     "window": [
      {
       "date": "2024-04-26",
-      "P_trough": 0.577,
-      "P_peak": 0.423,
+      "P_trough": 0.538,
+      "P_peak": 0.462,
       "zone": "Hold"
      },
      {
       "date": "2024-05-17",
-      "P_trough": 0.474,
-      "P_peak": 0.526,
+      "P_trough": 0.428,
+      "P_peak": 0.572,
       "zone": "Hold"
      },
      {
       "date": "2024-05-31",
-      "P_trough": 0.414,
-      "P_peak": 0.586,
-      "zone": "Hold"
+      "P_trough": 0.355,
+      "P_peak": 0.645,
+      "zone": "Distribute"
      },
      {
       "date": "2024-06-14",
-      "P_trough": 0.419,
-      "P_peak": 0.581,
-      "zone": "Hold"
+      "P_trough": 0.368,
+      "P_peak": 0.632,
+      "zone": "Distribute"
      },
      {
       "date": "2024-06-28",
-      "P_trough": 0.444,
-      "P_peak": 0.556,
+      "P_trough": 0.405,
+      "P_peak": 0.595,
       "zone": "Hold"
      },
      {
       "date": "2024-07-19",
-      "P_trough": 0.478,
-      "P_peak": 0.522,
+      "P_trough": 0.443,
+      "P_peak": 0.557,
       "zone": "Hold"
      },
      {
       "date": "2024-08-16",
-      "P_trough": 0.502,
-      "P_peak": 0.498,
+      "P_trough": 0.498,
+      "P_peak": 0.502,
       "zone": "Hold"
      },
      {
       "date": "2024-08-30",
-      "P_trough": 0.481,
-      "P_peak": 0.519,
+      "P_trough": 0.463,
+      "P_peak": 0.537,
       "zone": "Hold"
      },
      {
       "date": "2024-09-13",
-      "P_trough": 0.483,
-      "P_peak": 0.517,
+      "P_trough": 0.476,
+      "P_peak": 0.524,
       "zone": "Hold"
      },
      {
       "date": "2024-09-27",
-      "P_trough": 0.48,
-      "P_peak": 0.52,
+      "P_trough": 0.487,
+      "P_peak": 0.513,
       "zone": "Hold"
      }
     ]
@@ -2970,62 +2970,62 @@
     "window": [
      {
       "date": "2022-11-04",
-      "P_trough": 0.425,
-      "P_peak": 0.575,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
       "date": "2022-11-18",
-      "P_trough": 0.457,
-      "P_peak": 0.543,
+      "P_trough": 0.46,
+      "P_peak": 0.54,
       "zone": "Hold"
      },
      {
       "date": "2022-12-02",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
+      "P_trough": 0.485,
+      "P_peak": 0.515,
       "zone": "Hold"
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.474,
-      "P_peak": 0.526,
+      "P_trough": 0.475,
+      "P_peak": 0.525,
       "zone": "Hold"
      },
      {
       "date": "2023-01-06",
-      "P_trough": 0.473,
-      "P_peak": 0.527,
+      "P_trough": 0.475,
+      "P_peak": 0.525,
       "zone": "Hold"
      },
      {
       "date": "2023-01-20",
-      "P_trough": 0.488,
-      "P_peak": 0.512,
+      "P_trough": 0.489,
+      "P_peak": 0.511,
       "zone": "Hold"
      },
      {
       "date": "2023-02-03",
-      "P_trough": 0.45,
-      "P_peak": 0.55,
+      "P_trough": 0.451,
+      "P_peak": 0.549,
       "zone": "Hold"
      },
      {
       "date": "2023-02-17",
-      "P_trough": 0.454,
-      "P_peak": 0.546,
+      "P_trough": 0.453,
+      "P_peak": 0.547,
       "zone": "Hold"
      },
      {
       "date": "2023-03-03",
-      "P_trough": 0.432,
-      "P_peak": 0.568,
+      "P_trough": 0.43,
+      "P_peak": 0.57,
       "zone": "Hold"
      },
      {
       "date": "2023-03-17",
-      "P_trough": 0.427,
-      "P_peak": 0.573,
+      "P_trough": 0.425,
+      "P_peak": 0.575,
       "zone": "Hold"
      },
      {
@@ -3036,8 +3036,8 @@
      },
      {
       "date": "2023-04-14",
-      "P_trough": 0.539,
-      "P_peak": 0.461,
+      "P_trough": 0.54,
+      "P_peak": 0.46,
       "zone": "Hold"
      }
     ]
@@ -3174,20 +3174,20 @@
     "window": [
      {
       "date": "2024-11-08",
-      "P_trough": 0.434,
-      "P_peak": 0.566,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      },
      {
       "date": "2024-11-22",
-      "P_trough": 0.427,
-      "P_peak": 0.573,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
       "date": "2024-12-06",
-      "P_trough": 0.438,
-      "P_peak": 0.562,
+      "P_trough": 0.437,
+      "P_peak": 0.563,
       "zone": "Hold"
      },
      {
@@ -3198,56 +3198,56 @@
      },
      {
       "date": "2025-01-03",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
+      "P_trough": 0.485,
+      "P_peak": 0.515,
       "zone": "Hold"
      },
      {
       "date": "2025-01-17",
-      "P_trough": 0.527,
-      "P_peak": 0.473,
+      "P_trough": 0.533,
+      "P_peak": 0.467,
       "zone": "Hold"
      },
      {
       "date": "2025-01-31",
-      "P_trough": 0.547,
-      "P_peak": 0.453,
+      "P_trough": 0.552,
+      "P_peak": 0.448,
       "zone": "Hold"
      },
      {
       "date": "2025-02-14",
-      "P_trough": 0.564,
-      "P_peak": 0.436,
+      "P_trough": 0.565,
+      "P_peak": 0.435,
       "zone": "Hold"
      },
      {
       "date": "2025-02-28",
-      "P_trough": 0.564,
-      "P_peak": 0.436,
+      "P_trough": 0.559,
+      "P_peak": 0.441,
       "zone": "Hold"
      },
      {
       "date": "2025-03-14",
-      "P_trough": 0.471,
-      "P_peak": 0.529,
+      "P_trough": 0.464,
+      "P_peak": 0.536,
       "zone": "Hold"
      },
      {
       "date": "2025-03-28",
-      "P_trough": 0.473,
-      "P_peak": 0.527,
+      "P_trough": 0.464,
+      "P_peak": 0.536,
       "zone": "Hold"
      },
      {
       "date": "2025-04-11",
-      "P_trough": 0.52,
-      "P_peak": 0.48,
+      "P_trough": 0.512,
+      "P_peak": 0.488,
       "zone": "Hold"
      },
      {
       "date": "2025-04-25",
-      "P_trough": 0.551,
-      "P_peak": 0.449,
+      "P_trough": 0.545,
+      "P_peak": 0.455,
       "zone": "Hold"
      }
     ]
@@ -3395,32 +3395,32 @@
     "window": [
      {
       "date": "2021-12-10",
-      "P_trough": 0.382,
-      "P_peak": 0.618,
+      "P_trough": 0.384,
+      "P_peak": 0.616,
       "zone": "Distribute"
      },
      {
       "date": "2021-12-17",
-      "P_trough": 0.391,
-      "P_peak": 0.609,
+      "P_trough": 0.393,
+      "P_peak": 0.607,
       "zone": "Distribute"
      },
      {
       "date": "2021-12-24",
-      "P_trough": 0.368,
-      "P_peak": 0.632,
+      "P_trough": 0.37,
+      "P_peak": 0.63,
       "zone": "Distribute"
      },
      {
       "date": "2022-01-07",
-      "P_trough": 0.371,
-      "P_peak": 0.629,
+      "P_trough": 0.374,
+      "P_peak": 0.626,
       "zone": "Distribute"
      },
      {
       "date": "2022-01-14",
-      "P_trough": 0.361,
-      "P_peak": 0.639,
+      "P_trough": 0.364,
+      "P_peak": 0.636,
       "zone": "Distribute"
      }
     ]
@@ -3569,44 +3569,44 @@
      },
      {
       "date": "2025-08-08",
-      "P_trough": 0.492,
-      "P_peak": 0.508,
+      "P_trough": 0.489,
+      "P_peak": 0.511,
       "zone": "Hold"
      },
      {
       "date": "2025-08-22",
-      "P_trough": 0.515,
-      "P_peak": 0.485,
+      "P_trough": 0.513,
+      "P_peak": 0.487,
       "zone": "Hold"
      },
      {
       "date": "2025-09-05",
-      "P_trough": 0.46,
-      "P_peak": 0.54,
+      "P_trough": 0.454,
+      "P_peak": 0.546,
       "zone": "Hold"
      },
      {
       "date": "2025-09-19",
-      "P_trough": 0.486,
-      "P_peak": 0.514,
+      "P_trough": 0.484,
+      "P_peak": 0.516,
       "zone": "Hold"
      },
      {
       "date": "2025-10-03",
-      "P_trough": 0.44,
-      "P_peak": 0.56,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      },
      {
       "date": "2025-10-17",
-      "P_trough": 0.44,
-      "P_peak": 0.56,
+      "P_trough": 0.439,
+      "P_peak": 0.561,
       "zone": "Hold"
      },
      {
       "date": "2025-10-31",
-      "P_trough": 0.458,
-      "P_peak": 0.542,
+      "P_trough": 0.457,
+      "P_peak": 0.543,
       "zone": "Hold"
      },
      {
@@ -3623,20 +3623,20 @@
      },
      {
       "date": "2025-12-12",
-      "P_trough": 0.416,
-      "P_peak": 0.584,
+      "P_trough": 0.414,
+      "P_peak": 0.586,
       "zone": "Hold"
      },
      {
       "date": "2025-12-26",
-      "P_trough": 0.458,
-      "P_peak": 0.542,
+      "P_trough": 0.46,
+      "P_peak": 0.54,
       "zone": "Hold"
      },
      {
       "date": "2026-01-09",
-      "P_trough": 0.475,
-      "P_peak": 0.525,
+      "P_trough": 0.477,
+      "P_peak": 0.523,
       "zone": "Hold"
      }
     ]
@@ -3962,20 +3962,20 @@
     "window": [
      {
       "date": "2021-12-10",
-      "P_trough": 0.522,
-      "P_peak": 0.478,
+      "P_trough": 0.529,
+      "P_peak": 0.471,
       "zone": "Hold"
      },
      {
       "date": "2021-12-24",
-      "P_trough": 0.53,
-      "P_peak": 0.47,
+      "P_trough": 0.538,
+      "P_peak": 0.462,
       "zone": "Hold"
      },
      {
       "date": "2022-01-07",
-      "P_trough": 0.509,
-      "P_peak": 0.491,
+      "P_trough": 0.513,
+      "P_peak": 0.487,
       "zone": "Hold"
      },
      {
@@ -3986,50 +3986,50 @@
      },
      {
       "date": "2022-02-04",
-      "P_trough": 0.597,
-      "P_peak": 0.403,
+      "P_trough": 0.598,
+      "P_peak": 0.402,
       "zone": "Hold"
      },
      {
       "date": "2022-02-18",
-      "P_trough": 0.583,
-      "P_peak": 0.417,
+      "P_trough": 0.582,
+      "P_peak": 0.418,
       "zone": "Hold"
      },
      {
       "date": "2022-03-04",
-      "P_trough": 0.514,
-      "P_peak": 0.486,
+      "P_trough": 0.512,
+      "P_peak": 0.488,
       "zone": "Hold"
      },
      {
       "date": "2022-03-18",
-      "P_trough": 0.51,
-      "P_peak": 0.49,
+      "P_trough": 0.505,
+      "P_peak": 0.495,
       "zone": "Hold"
      },
      {
       "date": "2022-04-01",
-      "P_trough": 0.533,
-      "P_peak": 0.467,
+      "P_trough": 0.53,
+      "P_peak": 0.47,
       "zone": "Hold"
      },
      {
       "date": "2022-04-15",
-      "P_trough": 0.567,
-      "P_peak": 0.433,
+      "P_trough": 0.57,
+      "P_peak": 0.43,
       "zone": "Hold"
      },
      {
       "date": "2022-04-29",
-      "P_trough": 0.611,
-      "P_peak": 0.389,
+      "P_trough": 0.612,
+      "P_peak": 0.388,
       "zone": "Accumulate"
      },
      {
       "date": "2022-05-13",
-      "P_trough": 0.638,
-      "P_peak": 0.362,
+      "P_trough": 0.636,
+      "P_peak": 0.364,
       "zone": "Accumulate"
      }
     ]
@@ -4142,38 +4142,38 @@
     "window": [
      {
       "date": "2023-03-10",
-      "P_trough": 0.468,
-      "P_peak": 0.532,
+      "P_trough": 0.465,
+      "P_peak": 0.535,
       "zone": "Hold"
      },
      {
       "date": "2023-03-24",
-      "P_trough": 0.568,
-      "P_peak": 0.432,
+      "P_trough": 0.566,
+      "P_peak": 0.434,
       "zone": "Hold"
      },
      {
       "date": "2023-04-07",
-      "P_trough": 0.578,
-      "P_peak": 0.422,
+      "P_trough": 0.579,
+      "P_peak": 0.421,
       "zone": "Hold"
      },
      {
       "date": "2023-04-21",
-      "P_trough": 0.578,
-      "P_peak": 0.422,
+      "P_trough": 0.579,
+      "P_peak": 0.421,
       "zone": "Hold"
      },
      {
       "date": "2023-05-05",
-      "P_trough": 0.582,
-      "P_peak": 0.418,
+      "P_trough": 0.58,
+      "P_peak": 0.42,
       "zone": "Hold"
      },
      {
       "date": "2023-05-19",
-      "P_trough": 0.626,
-      "P_peak": 0.374,
+      "P_trough": 0.624,
+      "P_peak": 0.376,
       "zone": "Accumulate"
      },
      {
@@ -4196,26 +4196,26 @@
      },
      {
       "date": "2023-07-14",
-      "P_trough": 0.556,
-      "P_peak": 0.444,
+      "P_trough": 0.56,
+      "P_peak": 0.44,
       "zone": "Hold"
      },
      {
       "date": "2023-07-28",
-      "P_trough": 0.546,
-      "P_peak": 0.454,
+      "P_trough": 0.551,
+      "P_peak": 0.449,
       "zone": "Hold"
      },
      {
       "date": "2023-08-11",
-      "P_trough": 0.512,
-      "P_peak": 0.488,
+      "P_trough": 0.518,
+      "P_peak": 0.482,
       "zone": "Hold"
      },
      {
       "date": "2023-08-25",
-      "P_trough": 0.576,
-      "P_peak": 0.424,
+      "P_trough": 0.582,
+      "P_peak": 0.418,
       "zone": "Hold"
      }
     ]
@@ -4355,8 +4355,8 @@
      },
      {
       "date": "2024-12-27",
-      "P_trough": 0.593,
-      "P_peak": 0.407,
+      "P_trough": 0.591,
+      "P_peak": 0.409,
       "zone": "Hold"
      },
      {
@@ -4367,50 +4367,50 @@
      },
      {
       "date": "2025-01-24",
-      "P_trough": 0.639,
-      "P_peak": 0.361,
+      "P_trough": 0.64,
+      "P_peak": 0.36,
       "zone": "Accumulate"
      },
      {
       "date": "2025-02-07",
-      "P_trough": 0.612,
-      "P_peak": 0.388,
+      "P_trough": 0.613,
+      "P_peak": 0.387,
       "zone": "Accumulate"
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.637,
-      "P_peak": 0.363,
+      "P_trough": 0.634,
+      "P_peak": 0.366,
       "zone": "Accumulate"
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.647,
-      "P_peak": 0.353,
+      "P_trough": 0.64,
+      "P_peak": 0.36,
       "zone": "Accumulate"
      },
      {
       "date": "2025-03-21",
-      "P_trough": 0.626,
-      "P_peak": 0.374,
+      "P_trough": 0.619,
+      "P_peak": 0.381,
       "zone": "Accumulate"
      },
      {
       "date": "2025-04-04",
-      "P_trough": 0.59,
-      "P_peak": 0.41,
+      "P_trough": 0.587,
+      "P_peak": 0.413,
       "zone": "Hold"
      },
      {
       "date": "2025-04-18",
-      "P_trough": 0.601,
-      "P_peak": 0.399,
+      "P_trough": 0.604,
+      "P_peak": 0.396,
       "zone": "Accumulate"
      },
      {
       "date": "2025-05-02",
-      "P_trough": 0.626,
-      "P_peak": 0.374,
+      "P_trough": 0.623,
+      "P_peak": 0.377,
       "zone": "Accumulate"
      }
     ]
@@ -4529,26 +4529,26 @@
     "window": [
      {
       "date": "2026-06-05",
-      "P_trough": 0.428,
-      "P_peak": 0.572,
+      "P_trough": 0.426,
+      "P_peak": 0.574,
       "zone": "Hold"
      },
      {
       "date": "2026-06-19",
-      "P_trough": 0.435,
-      "P_peak": 0.565,
+      "P_trough": 0.439,
+      "P_peak": 0.561,
       "zone": "Hold"
      },
      {
       "date": "2026-07-03",
-      "P_trough": 0.477,
-      "P_peak": 0.523,
+      "P_trough": 0.482,
+      "P_peak": 0.518,
       "zone": "Hold"
      },
      {
       "date": "2026-07-17",
-      "P_trough": 0.455,
-      "P_peak": 0.545,
+      "P_trough": 0.456,
+      "P_peak": 0.544,
       "zone": "Hold"
      },
      {
@@ -4559,14 +4559,14 @@
      },
      {
       "date": "2026-08-14",
-      "P_trough": 0.548,
-      "P_peak": 0.452,
+      "P_trough": 0.55,
+      "P_peak": 0.45,
       "zone": "Hold"
      },
      {
       "date": "2026-08-28",
-      "P_trough": 0.578,
-      "P_peak": 0.422,
+      "P_trough": 0.58,
+      "P_peak": 0.42,
       "zone": "Hold"
      },
      {
@@ -4577,32 +4577,32 @@
      },
      {
       "date": "2026-09-25",
-      "P_trough": 0.557,
-      "P_peak": 0.443,
+      "P_trough": 0.551,
+      "P_peak": 0.449,
       "zone": "Hold"
      },
      {
       "date": "2026-10-09",
-      "P_trough": 0.63,
-      "P_peak": 0.37,
+      "P_trough": 0.625,
+      "P_peak": 0.375,
       "zone": "Accumulate"
      },
      {
       "date": "2026-10-23",
-      "P_trough": 0.637,
-      "P_peak": 0.363,
+      "P_trough": 0.635,
+      "P_peak": 0.365,
       "zone": "Accumulate"
      },
      {
       "date": "2026-11-06",
-      "P_trough": 0.596,
-      "P_peak": 0.404,
+      "P_trough": 0.591,
+      "P_peak": 0.409,
       "zone": "Hold"
      },
      {
       "date": "2026-11-20",
-      "P_trough": 0.58,
-      "P_peak": 0.42,
+      "P_trough": 0.575,
+      "P_peak": 0.425,
       "zone": "Hold"
      }
     ]
@@ -4847,80 +4847,80 @@
     "window": [
      {
       "date": "2022-08-26",
-      "P_trough": 0.365,
-      "P_peak": 0.635,
+      "P_trough": 0.363,
+      "P_peak": 0.637,
       "zone": "Distribute"
      },
      {
       "date": "2022-09-09",
-      "P_trough": 0.348,
-      "P_peak": 0.652,
+      "P_trough": 0.346,
+      "P_peak": 0.654,
       "zone": "Distribute"
      },
      {
       "date": "2022-09-23",
-      "P_trough": 0.42,
-      "P_peak": 0.58,
+      "P_trough": 0.419,
+      "P_peak": 0.581,
       "zone": "Hold"
      },
      {
       "date": "2022-10-07",
-      "P_trough": 0.603,
-      "P_peak": 0.397,
+      "P_trough": 0.604,
+      "P_peak": 0.396,
       "zone": "Accumulate"
      },
      {
       "date": "2022-10-21",
-      "P_trough": 0.719,
-      "P_peak": 0.281,
+      "P_trough": 0.72,
+      "P_peak": 0.28,
       "zone": "Accumulate"
      },
      {
       "date": "2022-11-04",
-      "P_trough": 0.791,
-      "P_peak": 0.209,
+      "P_trough": 0.793,
+      "P_peak": 0.207,
       "zone": "Accumulate"
      },
      {
       "date": "2022-11-18",
-      "P_trough": 0.54,
-      "P_peak": 0.46,
+      "P_trough": 0.542,
+      "P_peak": 0.458,
       "zone": "Hold"
      },
      {
       "date": "2022-12-02",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
+      "P_trough": 0.487,
+      "P_peak": 0.513,
       "zone": "Hold"
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.37,
-      "P_peak": 0.63,
+      "P_trough": 0.376,
+      "P_peak": 0.624,
       "zone": "Distribute"
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.391,
-      "P_peak": 0.609,
+      "P_trough": 0.395,
+      "P_peak": 0.605,
       "zone": "Distribute"
      },
      {
       "date": "2023-01-13",
-      "P_trough": 0.37,
-      "P_peak": 0.63,
+      "P_trough": 0.374,
+      "P_peak": 0.626,
       "zone": "Distribute"
      },
      {
       "date": "2023-01-27",
-      "P_trough": 0.512,
-      "P_peak": 0.488,
+      "P_trough": 0.513,
+      "P_peak": 0.487,
       "zone": "Hold"
      },
      {
       "date": "2023-02-10",
-      "P_trough": 0.498,
-      "P_peak": 0.502,
+      "P_trough": 0.499,
+      "P_peak": 0.501,
       "zone": "Hold"
      }
     ]
@@ -5045,74 +5045,74 @@
      },
      {
       "date": "2025-09-19",
-      "P_trough": 0.626,
-      "P_peak": 0.374,
-      "zone": "Accumulate"
-     },
-     {
-      "date": "2025-10-03",
       "P_trough": 0.627,
       "P_peak": 0.373,
       "zone": "Accumulate"
      },
      {
+      "date": "2025-10-03",
+      "P_trough": 0.628,
+      "P_peak": 0.372,
+      "zone": "Accumulate"
+     },
+     {
       "date": "2025-10-17",
-      "P_trough": 0.589,
-      "P_peak": 0.411,
+      "P_trough": 0.588,
+      "P_peak": 0.412,
       "zone": "Hold"
      },
      {
       "date": "2025-10-31",
-      "P_trough": 0.576,
-      "P_peak": 0.424,
+      "P_trough": 0.57,
+      "P_peak": 0.43,
       "zone": "Hold"
      },
      {
       "date": "2025-11-14",
-      "P_trough": 0.519,
-      "P_peak": 0.481,
+      "P_trough": 0.514,
+      "P_peak": 0.486,
       "zone": "Hold"
      },
      {
       "date": "2025-11-28",
-      "P_trough": 0.502,
-      "P_peak": 0.498,
+      "P_trough": 0.499,
+      "P_peak": 0.501,
       "zone": "Hold"
      },
      {
       "date": "2025-12-12",
-      "P_trough": 0.525,
-      "P_peak": 0.475,
+      "P_trough": 0.524,
+      "P_peak": 0.476,
       "zone": "Hold"
      },
      {
       "date": "2025-12-26",
-      "P_trough": 0.601,
-      "P_peak": 0.399,
+      "P_trough": 0.605,
+      "P_peak": 0.395,
       "zone": "Accumulate"
      },
      {
       "date": "2026-01-09",
-      "P_trough": 0.621,
-      "P_peak": 0.379,
+      "P_trough": 0.62,
+      "P_peak": 0.38,
       "zone": "Accumulate"
      },
      {
       "date": "2026-01-23",
-      "P_trough": 0.576,
-      "P_peak": 0.424,
+      "P_trough": 0.577,
+      "P_peak": 0.423,
       "zone": "Hold"
      },
      {
       "date": "2026-02-06",
-      "P_trough": 0.623,
-      "P_peak": 0.377,
+      "P_trough": 0.624,
+      "P_peak": 0.376,
       "zone": "Accumulate"
      },
      {
       "date": "2026-02-20",
-      "P_trough": 0.543,
-      "P_peak": 0.457,
+      "P_trough": 0.542,
+      "P_peak": 0.458,
       "zone": "Hold"
      }
     ]
@@ -5671,14 +5671,14 @@
      },
      {
       "date": "2023-03-24",
-      "P_trough": 0.348,
-      "P_peak": 0.652,
+      "P_trough": 0.347,
+      "P_peak": 0.653,
       "zone": "Distribute"
      },
      {
       "date": "2023-04-07",
-      "P_trough": 0.417,
-      "P_peak": 0.583,
+      "P_trough": 0.415,
+      "P_peak": 0.585,
       "zone": "Hold"
      },
      {
@@ -5689,32 +5689,32 @@
      },
      {
       "date": "2023-05-05",
-      "P_trough": 0.52,
-      "P_peak": 0.48,
+      "P_trough": 0.524,
+      "P_peak": 0.476,
       "zone": "Hold"
      },
      {
       "date": "2023-05-19",
-      "P_trough": 0.503,
-      "P_peak": 0.497,
+      "P_trough": 0.504,
+      "P_peak": 0.496,
       "zone": "Hold"
      },
      {
       "date": "2023-06-02",
-      "P_trough": 0.49,
-      "P_peak": 0.51,
+      "P_trough": 0.493,
+      "P_peak": 0.507,
       "zone": "Hold"
      },
      {
       "date": "2023-06-16",
-      "P_trough": 0.479,
-      "P_peak": 0.521,
+      "P_trough": 0.482,
+      "P_peak": 0.518,
       "zone": "Hold"
      },
      {
       "date": "2023-06-30",
-      "P_trough": 0.46,
-      "P_peak": 0.54,
+      "P_trough": 0.463,
+      "P_peak": 0.537,
       "zone": "Hold"
      },
      {
@@ -5881,74 +5881,74 @@
     "window": [
      {
       "date": "2024-08-16",
-      "P_trough": 0.501,
-      "P_peak": 0.499,
+      "P_trough": 0.504,
+      "P_peak": 0.496,
       "zone": "Hold"
      },
      {
       "date": "2024-08-30",
-      "P_trough": 0.545,
-      "P_peak": 0.455,
+      "P_trough": 0.547,
+      "P_peak": 0.453,
       "zone": "Hold"
      },
      {
       "date": "2024-09-13",
-      "P_trough": 0.516,
-      "P_peak": 0.484,
+      "P_trough": 0.518,
+      "P_peak": 0.482,
       "zone": "Hold"
      },
      {
       "date": "2024-09-27",
-      "P_trough": 0.568,
-      "P_peak": 0.432,
+      "P_trough": 0.569,
+      "P_peak": 0.431,
       "zone": "Hold"
      },
      {
       "date": "2024-10-11",
-      "P_trough": 0.534,
-      "P_peak": 0.466,
+      "P_trough": 0.535,
+      "P_peak": 0.465,
       "zone": "Hold"
      },
      {
       "date": "2024-10-25",
-      "P_trough": 0.523,
-      "P_peak": 0.477,
+      "P_trough": 0.525,
+      "P_peak": 0.475,
       "zone": "Hold"
      },
      {
       "date": "2024-11-08",
-      "P_trough": 0.615,
-      "P_peak": 0.385,
+      "P_trough": 0.616,
+      "P_peak": 0.384,
       "zone": "Accumulate"
      },
      {
       "date": "2024-11-22",
-      "P_trough": 0.556,
-      "P_peak": 0.444,
+      "P_trough": 0.558,
+      "P_peak": 0.442,
       "zone": "Hold"
      },
      {
       "date": "2024-12-06",
-      "P_trough": 0.529,
-      "P_peak": 0.471,
+      "P_trough": 0.528,
+      "P_peak": 0.472,
       "zone": "Hold"
      },
      {
       "date": "2024-12-20",
-      "P_trough": 0.529,
-      "P_peak": 0.471,
+      "P_trough": 0.526,
+      "P_peak": 0.474,
       "zone": "Hold"
      },
      {
       "date": "2025-01-03",
-      "P_trough": 0.563,
-      "P_peak": 0.437,
+      "P_trough": 0.561,
+      "P_peak": 0.439,
       "zone": "Hold"
      },
      {
       "date": "2025-01-17",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
+      "P_trough": 0.481,
+      "P_peak": 0.519,
       "zone": "Hold"
      },
      {
@@ -6397,62 +6397,62 @@
     "window": [
      {
       "date": "2022-09-30",
-      "P_trough": 0.331,
-      "P_peak": 0.669,
+      "P_trough": 0.334,
+      "P_peak": 0.666,
       "zone": "Distribute"
      },
      {
       "date": "2022-10-14",
-      "P_trough": 0.358,
-      "P_peak": 0.642,
+      "P_trough": 0.362,
+      "P_peak": 0.638,
       "zone": "Distribute"
      },
      {
       "date": "2022-10-28",
-      "P_trough": 0.372,
-      "P_peak": 0.628,
+      "P_trough": 0.374,
+      "P_peak": 0.626,
       "zone": "Distribute"
      },
      {
       "date": "2022-11-11",
-      "P_trough": 0.375,
-      "P_peak": 0.625,
+      "P_trough": 0.378,
+      "P_peak": 0.622,
       "zone": "Distribute"
      },
      {
       "date": "2022-11-25",
-      "P_trough": 0.45,
-      "P_peak": 0.55,
+      "P_trough": 0.449,
+      "P_peak": 0.551,
       "zone": "Hold"
      },
      {
       "date": "2022-12-09",
-      "P_trough": 0.438,
-      "P_peak": 0.562,
+      "P_trough": 0.437,
+      "P_peak": 0.563,
       "zone": "Hold"
      },
      {
       "date": "2022-12-23",
-      "P_trough": 0.487,
-      "P_peak": 0.513,
+      "P_trough": 0.49,
+      "P_peak": 0.51,
       "zone": "Hold"
      },
      {
       "date": "2023-01-13",
-      "P_trough": 0.401,
-      "P_peak": 0.599,
+      "P_trough": 0.406,
+      "P_peak": 0.594,
       "zone": "Hold"
      },
      {
       "date": "2023-01-27",
-      "P_trough": 0.432,
-      "P_peak": 0.568,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      },
      {
       "date": "2023-02-10",
-      "P_trough": 0.387,
-      "P_peak": 0.613,
+      "P_trough": 0.39,
+      "P_peak": 0.61,
       "zone": "Distribute"
      },
      {
@@ -6613,68 +6613,68 @@
      },
      {
       "date": "2023-11-17",
-      "P_trough": 0.407,
-      "P_peak": 0.593,
+      "P_trough": 0.408,
+      "P_peak": 0.592,
       "zone": "Hold"
      },
      {
       "date": "2023-12-01",
-      "P_trough": 0.393,
-      "P_peak": 0.607,
+      "P_trough": 0.395,
+      "P_peak": 0.605,
       "zone": "Distribute"
      },
      {
       "date": "2023-12-15",
-      "P_trough": 0.389,
-      "P_peak": 0.611,
+      "P_trough": 0.39,
+      "P_peak": 0.61,
       "zone": "Distribute"
      },
      {
       "date": "2024-01-05",
-      "P_trough": 0.393,
-      "P_peak": 0.607,
+      "P_trough": 0.394,
+      "P_peak": 0.606,
       "zone": "Distribute"
      },
      {
       "date": "2024-01-19",
-      "P_trough": 0.428,
-      "P_peak": 0.572,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
       "date": "2024-02-02",
-      "P_trough": 0.436,
-      "P_peak": 0.564,
+      "P_trough": 0.435,
+      "P_peak": 0.565,
       "zone": "Hold"
      },
      {
       "date": "2024-02-16",
-      "P_trough": 0.398,
-      "P_peak": 0.602,
+      "P_trough": 0.4,
+      "P_peak": 0.6,
       "zone": "Distribute"
      },
      {
       "date": "2024-03-01",
-      "P_trough": 0.434,
-      "P_peak": 0.566,
+      "P_trough": 0.438,
+      "P_peak": 0.562,
       "zone": "Hold"
      },
      {
       "date": "2024-03-15",
-      "P_trough": 0.442,
-      "P_peak": 0.558,
+      "P_trough": 0.444,
+      "P_peak": 0.556,
       "zone": "Hold"
      },
      {
       "date": "2024-03-29",
-      "P_trough": 0.441,
-      "P_peak": 0.559,
+      "P_trough": 0.439,
+      "P_peak": 0.561,
       "zone": "Hold"
      },
      {
       "date": "2024-04-12",
-      "P_trough": 0.429,
-      "P_peak": 0.571,
+      "P_trough": 0.431,
+      "P_peak": 0.569,
       "zone": "Hold"
      }
     ]
@@ -6823,74 +6823,74 @@
      },
      {
       "date": "2026-02-13",
-      "P_trough": 0.478,
-      "P_peak": 0.522,
+      "P_trough": 0.479,
+      "P_peak": 0.521,
       "zone": "Hold"
      },
      {
       "date": "2026-02-27",
-      "P_trough": 0.417,
-      "P_peak": 0.583,
+      "P_trough": 0.419,
+      "P_peak": 0.581,
       "zone": "Hold"
      },
      {
       "date": "2026-03-13",
-      "P_trough": 0.43,
-      "P_peak": 0.57,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
       "date": "2026-03-27",
-      "P_trough": 0.491,
-      "P_peak": 0.509,
+      "P_trough": 0.489,
+      "P_peak": 0.511,
       "zone": "Hold"
      },
      {
       "date": "2026-04-10",
-      "P_trough": 0.54,
-      "P_peak": 0.46,
+      "P_trough": 0.537,
+      "P_peak": 0.463,
       "zone": "Hold"
      },
      {
       "date": "2026-04-24",
-      "P_trough": 0.447,
-      "P_peak": 0.553,
+      "P_trough": 0.445,
+      "P_peak": 0.555,
       "zone": "Hold"
      },
      {
       "date": "2026-05-08",
-      "P_trough": 0.398,
-      "P_peak": 0.602,
-      "zone": "Distribute"
+      "P_trough": 0.402,
+      "P_peak": 0.598,
+      "zone": "Hold"
      },
      {
       "date": "2026-05-22",
-      "P_trough": 0.497,
-      "P_peak": 0.503,
+      "P_trough": 0.505,
+      "P_peak": 0.495,
       "zone": "Hold"
      },
      {
       "date": "2026-06-05",
-      "P_trough": 0.325,
-      "P_peak": 0.675,
+      "P_trough": 0.33,
+      "P_peak": 0.67,
       "zone": "Distribute"
      },
      {
       "date": "2026-06-19",
-      "P_trough": 0.35,
-      "P_peak": 0.65,
+      "P_trough": 0.354,
+      "P_peak": 0.646,
       "zone": "Distribute"
      },
      {
       "date": "2026-07-03",
-      "P_trough": 0.368,
-      "P_peak": 0.632,
+      "P_trough": 0.371,
+      "P_peak": 0.629,
       "zone": "Distribute"
      },
      {
       "date": "2026-07-17",
-      "P_trough": 0.329,
-      "P_peak": 0.671,
+      "P_trough": 0.331,
+      "P_peak": 0.669,
       "zone": "Distribute"
      }
     ]
@@ -7234,26 +7234,26 @@
      },
      {
       "date": "2022-10-28",
-      "P_trough": 0.444,
-      "P_peak": 0.556,
+      "P_trough": 0.447,
+      "P_peak": 0.553,
       "zone": "Hold"
      },
      {
       "date": "2022-11-11",
-      "P_trough": 0.443,
-      "P_peak": 0.557,
+      "P_trough": 0.448,
+      "P_peak": 0.552,
       "zone": "Hold"
      },
      {
       "date": "2022-11-25",
-      "P_trough": 0.453,
-      "P_peak": 0.547,
+      "P_trough": 0.458,
+      "P_peak": 0.542,
       "zone": "Hold"
      },
      {
       "date": "2022-12-09",
-      "P_trough": 0.5,
-      "P_peak": 0.5,
+      "P_trough": 0.502,
+      "P_peak": 0.498,
       "zone": "Hold"
      },
      {
@@ -7264,38 +7264,38 @@
      },
      {
       "date": "2023-01-06",
-      "P_trough": 0.466,
-      "P_peak": 0.534,
+      "P_trough": 0.468,
+      "P_peak": 0.532,
       "zone": "Hold"
      },
      {
       "date": "2023-01-20",
-      "P_trough": 0.454,
-      "P_peak": 0.546,
+      "P_trough": 0.46,
+      "P_peak": 0.54,
       "zone": "Hold"
      },
      {
       "date": "2023-02-03",
-      "P_trough": 0.412,
-      "P_peak": 0.588,
+      "P_trough": 0.42,
+      "P_peak": 0.58,
       "zone": "Hold"
      },
      {
       "date": "2023-02-17",
-      "P_trough": 0.44,
-      "P_peak": 0.56,
+      "P_trough": 0.446,
+      "P_peak": 0.554,
       "zone": "Hold"
      },
      {
       "date": "2023-03-03",
-      "P_trough": 0.436,
-      "P_peak": 0.564,
+      "P_trough": 0.439,
+      "P_peak": 0.561,
       "zone": "Hold"
      },
      {
       "date": "2023-03-17",
-      "P_trough": 0.461,
-      "P_peak": 0.539,
+      "P_trough": 0.463,
+      "P_peak": 0.537,
       "zone": "Hold"
      }
     ]
@@ -7593,14 +7593,14 @@
     "window": [
      {
       "date": "2021-12-10",
-      "P_trough": 0.363,
-      "P_peak": 0.637,
+      "P_trough": 0.361,
+      "P_peak": 0.639,
       "zone": "Distribute"
      },
      {
       "date": "2021-12-17",
-      "P_trough": 0.361,
-      "P_peak": 0.639,
+      "P_trough": 0.359,
+      "P_peak": 0.641,
       "zone": "Distribute"
      },
      {
@@ -7611,20 +7611,20 @@
      },
      {
       "date": "2021-12-31",
-      "P_trough": 0.384,
-      "P_peak": 0.616,
+      "P_trough": 0.379,
+      "P_peak": 0.621,
       "zone": "Distribute"
      },
      {
       "date": "2022-01-07",
-      "P_trough": 0.349,
-      "P_peak": 0.651,
+      "P_trough": 0.345,
+      "P_peak": 0.655,
       "zone": "Distribute"
      },
      {
       "date": "2022-01-14",
-      "P_trough": 0.346,
-      "P_peak": 0.654,
+      "P_trough": 0.341,
+      "P_peak": 0.659,
       "zone": "Distribute"
      }
     ]
@@ -7883,80 +7883,80 @@
     "window": [
      {
       "date": "2023-05-19",
-      "P_trough": 0.516,
-      "P_peak": 0.484,
+      "P_trough": 0.508,
+      "P_peak": 0.492,
       "zone": "Hold"
      },
      {
       "date": "2023-06-02",
-      "P_trough": 0.511,
-      "P_peak": 0.489,
+      "P_trough": 0.503,
+      "P_peak": 0.497,
       "zone": "Hold"
      },
      {
       "date": "2023-06-16",
-      "P_trough": 0.528,
-      "P_peak": 0.472,
+      "P_trough": 0.521,
+      "P_peak": 0.479,
       "zone": "Hold"
      },
      {
       "date": "2023-06-30",
-      "P_trough": 0.509,
-      "P_peak": 0.491,
+      "P_trough": 0.499,
+      "P_peak": 0.501,
       "zone": "Hold"
      },
      {
       "date": "2023-07-14",
-      "P_trough": 0.528,
-      "P_peak": 0.472,
+      "P_trough": 0.52,
+      "P_peak": 0.48,
       "zone": "Hold"
      },
      {
       "date": "2023-07-28",
-      "P_trough": 0.579,
-      "P_peak": 0.421,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-08-11",
-      "P_trough": 0.558,
-      "P_peak": 0.442,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-08-25",
-      "P_trough": 0.53,
-      "P_peak": 0.47,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-09-08",
-      "P_trough": 0.517,
-      "P_peak": 0.483,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-09-22",
-      "P_trough": 0.557,
-      "P_peak": 0.443,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-10-06",
       "P_trough": 0.565,
       "P_peak": 0.435,
       "zone": "Hold"
      },
      {
+      "date": "2023-08-11",
+      "P_trough": 0.544,
+      "P_peak": 0.456,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-08-25",
+      "P_trough": 0.52,
+      "P_peak": 0.48,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-09-08",
+      "P_trough": 0.509,
+      "P_peak": 0.491,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-09-22",
+      "P_trough": 0.542,
+      "P_peak": 0.458,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-10-06",
+      "P_trough": 0.554,
+      "P_peak": 0.446,
+      "zone": "Hold"
+     },
+     {
       "date": "2023-10-20",
-      "P_trough": 0.465,
-      "P_peak": 0.535,
+      "P_trough": 0.466,
+      "P_peak": 0.534,
       "zone": "Hold"
      },
      {
       "date": "2023-11-03",
-      "P_trough": 0.536,
-      "P_peak": 0.464,
+      "P_trough": 0.538,
+      "P_peak": 0.462,
       "zone": "Hold"
      }
     ]
@@ -8117,80 +8117,80 @@
     "window": [
      {
       "date": "2024-10-18",
-      "P_trough": 0.589,
-      "P_peak": 0.411,
+      "P_trough": 0.581,
+      "P_peak": 0.419,
       "zone": "Hold"
      },
      {
       "date": "2024-11-01",
-      "P_trough": 0.612,
-      "P_peak": 0.388,
+      "P_trough": 0.604,
+      "P_peak": 0.396,
       "zone": "Accumulate"
      },
      {
       "date": "2024-11-15",
-      "P_trough": 0.623,
-      "P_peak": 0.377,
+      "P_trough": 0.615,
+      "P_peak": 0.385,
       "zone": "Accumulate"
      },
      {
       "date": "2024-11-29",
-      "P_trough": 0.584,
-      "P_peak": 0.416,
+      "P_trough": 0.578,
+      "P_peak": 0.422,
       "zone": "Hold"
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.582,
-      "P_peak": 0.418,
+      "P_trough": 0.573,
+      "P_peak": 0.427,
       "zone": "Hold"
      },
      {
       "date": "2024-12-27",
-      "P_trough": 0.583,
-      "P_peak": 0.417,
+      "P_trough": 0.572,
+      "P_peak": 0.428,
       "zone": "Hold"
      },
      {
       "date": "2025-01-10",
-      "P_trough": 0.617,
-      "P_peak": 0.383,
+      "P_trough": 0.605,
+      "P_peak": 0.395,
       "zone": "Accumulate"
      },
      {
       "date": "2025-01-24",
-      "P_trough": 0.585,
-      "P_peak": 0.415,
+      "P_trough": 0.572,
+      "P_peak": 0.428,
       "zone": "Hold"
      },
      {
       "date": "2025-02-07",
-      "P_trough": 0.537,
-      "P_peak": 0.463,
+      "P_trough": 0.53,
+      "P_peak": 0.47,
       "zone": "Hold"
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.526,
-      "P_peak": 0.474,
+      "P_trough": 0.519,
+      "P_peak": 0.481,
       "zone": "Hold"
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.557,
-      "P_peak": 0.443,
+      "P_trough": 0.547,
+      "P_peak": 0.453,
       "zone": "Hold"
      },
      {
       "date": "2025-03-21",
-      "P_trough": 0.554,
-      "P_peak": 0.446,
+      "P_trough": 0.545,
+      "P_peak": 0.455,
       "zone": "Hold"
      },
      {
       "date": "2025-04-04",
-      "P_trough": 0.592,
-      "P_peak": 0.408,
+      "P_trough": 0.58,
+      "P_peak": 0.42,
       "zone": "Hold"
      }
     ]
@@ -8431,56 +8431,56 @@
     "window": [
      {
       "date": "2022-01-14",
-      "P_trough": 0.563,
-      "P_peak": 0.437,
+      "P_trough": 0.54,
+      "P_peak": 0.46,
       "zone": "Hold"
      },
      {
       "date": "2022-01-28",
-      "P_trough": 0.474,
-      "P_peak": 0.526,
+      "P_trough": 0.461,
+      "P_peak": 0.539,
       "zone": "Hold"
      },
      {
       "date": "2022-02-11",
-      "P_trough": 0.507,
-      "P_peak": 0.493,
+      "P_trough": 0.491,
+      "P_peak": 0.509,
       "zone": "Hold"
      },
      {
       "date": "2022-02-25",
-      "P_trough": 0.427,
-      "P_peak": 0.573,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
       "date": "2022-03-11",
-      "P_trough": 0.41,
-      "P_peak": 0.59,
+      "P_trough": 0.402,
+      "P_peak": 0.598,
       "zone": "Hold"
      },
      {
       "date": "2022-03-25",
-      "P_trough": 0.445,
-      "P_peak": 0.555,
+      "P_trough": 0.44,
+      "P_peak": 0.56,
       "zone": "Hold"
      },
      {
       "date": "2022-04-08",
-      "P_trough": 0.536,
-      "P_peak": 0.464,
+      "P_trough": 0.542,
+      "P_peak": 0.458,
       "zone": "Hold"
      },
      {
       "date": "2022-04-22",
-      "P_trough": 0.483,
-      "P_peak": 0.517,
+      "P_trough": 0.482,
+      "P_peak": 0.518,
       "zone": "Hold"
      },
      {
       "date": "2022-05-06",
-      "P_trough": 0.48,
-      "P_peak": 0.52,
+      "P_trough": 0.475,
+      "P_peak": 0.525,
       "zone": "Hold"
      },
      {
@@ -8491,8 +8491,8 @@
      },
      {
       "date": "2022-06-03",
-      "P_trough": 0.425,
-      "P_peak": 0.575,
+      "P_trough": 0.421,
+      "P_peak": 0.579,
       "zone": "Hold"
      },
      {
@@ -8503,8 +8503,8 @@
      },
      {
       "date": "2022-07-01",
-      "P_trough": 0.356,
-      "P_peak": 0.644,
+      "P_trough": 0.352,
+      "P_peak": 0.648,
       "zone": "Distribute"
      }
     ]
@@ -8659,80 +8659,80 @@
     "window": [
      {
       "date": "2025-01-31",
-      "P_trough": 0.574,
-      "P_peak": 0.426,
+      "P_trough": 0.564,
+      "P_peak": 0.436,
       "zone": "Hold"
      },
      {
       "date": "2025-02-14",
-      "P_trough": 0.575,
-      "P_peak": 0.425,
+      "P_trough": 0.566,
+      "P_peak": 0.434,
       "zone": "Hold"
      },
      {
       "date": "2025-02-28",
-      "P_trough": 0.589,
-      "P_peak": 0.411,
+      "P_trough": 0.576,
+      "P_peak": 0.424,
       "zone": "Hold"
      },
      {
       "date": "2025-03-14",
-      "P_trough": 0.509,
-      "P_peak": 0.491,
+      "P_trough": 0.502,
+      "P_peak": 0.498,
       "zone": "Hold"
      },
      {
       "date": "2025-03-28",
-      "P_trough": 0.52,
-      "P_peak": 0.48,
+      "P_trough": 0.513,
+      "P_peak": 0.487,
       "zone": "Hold"
      },
      {
       "date": "2025-04-11",
-      "P_trough": 0.586,
-      "P_peak": 0.414,
+      "P_trough": 0.579,
+      "P_peak": 0.421,
       "zone": "Hold"
      },
      {
       "date": "2025-04-25",
+      "P_trough": 0.503,
+      "P_peak": 0.497,
+      "zone": "Hold"
+     },
+     {
+      "date": "2025-05-09",
       "P_trough": 0.507,
       "P_peak": 0.493,
       "zone": "Hold"
      },
      {
-      "date": "2025-05-09",
-      "P_trough": 0.516,
-      "P_peak": 0.484,
-      "zone": "Hold"
-     },
-     {
       "date": "2025-05-23",
-      "P_trough": 0.567,
-      "P_peak": 0.433,
+      "P_trough": 0.559,
+      "P_peak": 0.441,
       "zone": "Hold"
      },
      {
       "date": "2025-06-06",
-      "P_trough": 0.574,
-      "P_peak": 0.426,
+      "P_trough": 0.566,
+      "P_peak": 0.434,
       "zone": "Hold"
      },
      {
       "date": "2025-06-20",
+      "P_trough": 0.532,
+      "P_peak": 0.468,
+      "zone": "Hold"
+     },
+     {
+      "date": "2025-07-04",
       "P_trough": 0.54,
       "P_peak": 0.46,
       "zone": "Hold"
      },
      {
-      "date": "2025-07-04",
-      "P_trough": 0.549,
-      "P_peak": 0.451,
-      "zone": "Hold"
-     },
-     {
       "date": "2025-07-18",
-      "P_trough": 0.575,
-      "P_peak": 0.425,
+      "P_trough": 0.563,
+      "P_peak": 0.437,
       "zone": "Hold"
      }
     ]
@@ -8966,26 +8966,26 @@
     "window": [
      {
       "date": "2022-10-28",
-      "P_trough": 0.43,
-      "P_peak": 0.57,
+      "P_trough": 0.428,
+      "P_peak": 0.572,
       "zone": "Hold"
      },
      {
       "date": "2022-11-11",
-      "P_trough": 0.43,
-      "P_peak": 0.57,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
       "date": "2022-11-25",
-      "P_trough": 0.434,
-      "P_peak": 0.566,
+      "P_trough": 0.432,
+      "P_peak": 0.568,
       "zone": "Hold"
      },
      {
       "date": "2022-12-09",
-      "P_trough": 0.501,
-      "P_peak": 0.499,
+      "P_trough": 0.497,
+      "P_peak": 0.503,
       "zone": "Hold"
      },
      {
@@ -8996,32 +8996,32 @@
      },
      {
       "date": "2023-01-06",
-      "P_trough": 0.449,
-      "P_peak": 0.551,
+      "P_trough": 0.451,
+      "P_peak": 0.549,
       "zone": "Hold"
      },
      {
       "date": "2023-01-20",
-      "P_trough": 0.457,
-      "P_peak": 0.543,
+      "P_trough": 0.455,
+      "P_peak": 0.545,
       "zone": "Hold"
      },
      {
       "date": "2023-02-03",
-      "P_trough": 0.414,
-      "P_peak": 0.586,
+      "P_trough": 0.417,
+      "P_peak": 0.583,
       "zone": "Hold"
      },
      {
       "date": "2023-02-17",
-      "P_trough": 0.437,
-      "P_peak": 0.563,
+      "P_trough": 0.442,
+      "P_peak": 0.558,
       "zone": "Hold"
      },
      {
       "date": "2023-03-03",
-      "P_trough": 0.458,
-      "P_peak": 0.542,
+      "P_trough": 0.46,
+      "P_peak": 0.54,
       "zone": "Hold"
      },
      {
@@ -9038,8 +9038,8 @@
      },
      {
       "date": "2023-04-14",
-      "P_trough": 0.514,
-      "P_peak": 0.486,
+      "P_trough": 0.515,
+      "P_peak": 0.485,
       "zone": "Hold"
      }
     ]
@@ -9550,80 +9550,80 @@
     "window": [
      {
       "date": "2022-10-07",
-      "P_trough": 0.457,
-      "P_peak": 0.543,
+      "P_trough": 0.454,
+      "P_peak": 0.546,
       "zone": "Hold"
      },
      {
       "date": "2022-10-21",
-      "P_trough": 0.389,
-      "P_peak": 0.611,
-      "zone": "Distribute"
-     },
-     {
-      "date": "2022-11-04",
-      "P_trough": 0.414,
-      "P_peak": 0.586,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-11-18",
-      "P_trough": 0.377,
-      "P_peak": 0.623,
-      "zone": "Distribute"
-     },
-     {
-      "date": "2022-12-02",
-      "P_trough": 0.408,
-      "P_peak": 0.592,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-12-16",
-      "P_trough": 0.44,
-      "P_peak": 0.56,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-12-30",
-      "P_trough": 0.621,
-      "P_peak": 0.379,
-      "zone": "Accumulate"
-     },
-     {
-      "date": "2023-01-13",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-01-27",
-      "P_trough": 0.498,
-      "P_peak": 0.502,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-02-10",
-      "P_trough": 0.403,
-      "P_peak": 0.597,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-02-24",
-      "P_trough": 0.417,
-      "P_peak": 0.583,
-      "zone": "Hold"
-     },
-     {
-      "date": "2023-03-10",
       "P_trough": 0.393,
       "P_peak": 0.607,
       "zone": "Distribute"
      },
      {
+      "date": "2022-11-04",
+      "P_trough": 0.416,
+      "P_peak": 0.584,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-11-18",
+      "P_trough": 0.376,
+      "P_peak": 0.624,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2022-12-02",
+      "P_trough": 0.4,
+      "P_peak": 0.6,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2022-12-16",
+      "P_trough": 0.434,
+      "P_peak": 0.566,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-12-30",
+      "P_trough": 0.599,
+      "P_peak": 0.401,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-01-13",
+      "P_trough": 0.477,
+      "P_peak": 0.523,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-01-27",
+      "P_trough": 0.49,
+      "P_peak": 0.51,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-02-10",
+      "P_trough": 0.398,
+      "P_peak": 0.602,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2023-02-24",
+      "P_trough": 0.41,
+      "P_peak": 0.59,
+      "zone": "Hold"
+     },
+     {
+      "date": "2023-03-10",
+      "P_trough": 0.394,
+      "P_peak": 0.606,
+      "zone": "Distribute"
+     },
+     {
       "date": "2023-03-24",
-      "P_trough": 0.45,
-      "P_peak": 0.55,
+      "P_trough": 0.449,
+      "P_peak": 0.551,
       "zone": "Hold"
      }
     ]
@@ -9784,68 +9784,68 @@
     "window": [
      {
       "date": "2024-09-20",
-      "P_trough": 0.538,
-      "P_peak": 0.462,
-      "zone": "Hold"
-     },
-     {
-      "date": "2024-10-04",
       "P_trough": 0.534,
       "P_peak": 0.466,
       "zone": "Hold"
      },
      {
+      "date": "2024-10-04",
+      "P_trough": 0.527,
+      "P_peak": 0.473,
+      "zone": "Hold"
+     },
+     {
       "date": "2024-10-18",
-      "P_trough": 0.549,
-      "P_peak": 0.451,
+      "P_trough": 0.54,
+      "P_peak": 0.46,
       "zone": "Hold"
      },
      {
       "date": "2024-11-01",
-      "P_trough": 0.587,
-      "P_peak": 0.413,
-      "zone": "Hold"
-     },
-     {
-      "date": "2024-11-15",
-      "P_trough": 0.55,
-      "P_peak": 0.45,
-      "zone": "Hold"
-     },
-     {
-      "date": "2024-11-29",
-      "P_trough": 0.589,
-      "P_peak": 0.411,
-      "zone": "Hold"
-     },
-     {
-      "date": "2024-12-13",
-      "P_trough": 0.619,
-      "P_peak": 0.381,
-      "zone": "Accumulate"
-     },
-     {
-      "date": "2024-12-27",
       "P_trough": 0.577,
       "P_peak": 0.423,
       "zone": "Hold"
      },
      {
+      "date": "2024-11-15",
+      "P_trough": 0.544,
+      "P_peak": 0.456,
+      "zone": "Hold"
+     },
+     {
+      "date": "2024-11-29",
+      "P_trough": 0.581,
+      "P_peak": 0.419,
+      "zone": "Hold"
+     },
+     {
+      "date": "2024-12-13",
+      "P_trough": 0.608,
+      "P_peak": 0.392,
+      "zone": "Accumulate"
+     },
+     {
+      "date": "2024-12-27",
+      "P_trough": 0.564,
+      "P_peak": 0.436,
+      "zone": "Hold"
+     },
+     {
       "date": "2025-01-10",
-      "P_trough": 0.546,
-      "P_peak": 0.454,
+      "P_trough": 0.54,
+      "P_peak": 0.46,
       "zone": "Hold"
      },
      {
       "date": "2025-01-24",
-      "P_trough": 0.499,
-      "P_peak": 0.501,
+      "P_trough": 0.494,
+      "P_peak": 0.506,
       "zone": "Hold"
      },
      {
       "date": "2025-02-07",
-      "P_trough": 0.421,
-      "P_peak": 0.579,
+      "P_trough": 0.422,
+      "P_peak": 0.578,
       "zone": "Hold"
      },
      {
@@ -9856,8 +9856,8 @@
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.553,
-      "P_peak": 0.447,
+      "P_trough": 0.548,
+      "P_peak": 0.452,
       "zone": "Hold"
      }
     ]
@@ -10122,81 +10122,81 @@
     "window": [
      {
       "date": "2022-08-26",
-      "P_trough": 0.409,
-      "P_peak": 0.591,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-09-09",
-      "P_trough": 0.417,
-      "P_peak": 0.583,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-09-23",
-      "P_trough": 0.399,
-      "P_peak": 0.601,
-      "zone": "Distribute"
-     },
-     {
-      "date": "2022-10-07",
-      "P_trough": 0.457,
-      "P_peak": 0.543,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-10-21",
-      "P_trough": 0.389,
-      "P_peak": 0.611,
-      "zone": "Distribute"
-     },
-     {
-      "date": "2022-11-04",
       "P_trough": 0.414,
       "P_peak": 0.586,
       "zone": "Hold"
      },
      {
+      "date": "2022-09-09",
+      "P_trough": 0.421,
+      "P_peak": 0.579,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-09-23",
+      "P_trough": 0.403,
+      "P_peak": 0.597,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-10-07",
+      "P_trough": 0.454,
+      "P_peak": 0.546,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-10-21",
+      "P_trough": 0.393,
+      "P_peak": 0.607,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2022-11-04",
+      "P_trough": 0.416,
+      "P_peak": 0.584,
+      "zone": "Hold"
+     },
+     {
       "date": "2022-11-18",
-      "P_trough": 0.377,
-      "P_peak": 0.623,
+      "P_trough": 0.376,
+      "P_peak": 0.624,
       "zone": "Distribute"
      },
      {
       "date": "2022-12-02",
-      "P_trough": 0.408,
-      "P_peak": 0.592,
-      "zone": "Hold"
+      "P_trough": 0.4,
+      "P_peak": 0.6,
+      "zone": "Distribute"
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.44,
-      "P_peak": 0.56,
+      "P_trough": 0.434,
+      "P_peak": 0.566,
       "zone": "Hold"
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.621,
-      "P_peak": 0.379,
-      "zone": "Accumulate"
+      "P_trough": 0.599,
+      "P_peak": 0.401,
+      "zone": "Hold"
      },
      {
       "date": "2023-01-13",
-      "P_trough": 0.482,
-      "P_peak": 0.518,
+      "P_trough": 0.477,
+      "P_peak": 0.523,
       "zone": "Hold"
      },
      {
       "date": "2023-01-27",
-      "P_trough": 0.498,
-      "P_peak": 0.502,
+      "P_trough": 0.49,
+      "P_peak": 0.51,
       "zone": "Hold"
      },
      {
       "date": "2023-02-10",
-      "P_trough": 0.403,
-      "P_peak": 0.597,
-      "zone": "Hold"
+      "P_trough": 0.398,
+      "P_peak": 0.602,
+      "zone": "Distribute"
      }
     ]
    }
@@ -10508,74 +10508,74 @@
     "window": [
      {
       "date": "2023-11-10",
-      "P_trough": 0.386,
-      "P_peak": 0.614,
+      "P_trough": 0.39,
+      "P_peak": 0.61,
       "zone": "Distribute"
      },
      {
       "date": "2023-11-24",
-      "P_trough": 0.407,
-      "P_peak": 0.593,
+      "P_trough": 0.417,
+      "P_peak": 0.583,
       "zone": "Hold"
      },
      {
       "date": "2023-12-08",
-      "P_trough": 0.398,
-      "P_peak": 0.602,
-      "zone": "Distribute"
+      "P_trough": 0.41,
+      "P_peak": 0.59,
+      "zone": "Hold"
      },
      {
       "date": "2023-12-22",
-      "P_trough": 0.393,
-      "P_peak": 0.607,
-      "zone": "Distribute"
+      "P_trough": 0.403,
+      "P_peak": 0.597,
+      "zone": "Hold"
      },
      {
       "date": "2024-01-05",
-      "P_trough": 0.391,
-      "P_peak": 0.609,
+      "P_trough": 0.392,
+      "P_peak": 0.608,
       "zone": "Distribute"
      },
      {
       "date": "2024-01-19",
-      "P_trough": 0.541,
-      "P_peak": 0.459,
+      "P_trough": 0.538,
+      "P_peak": 0.462,
       "zone": "Hold"
      },
      {
       "date": "2024-02-02",
-      "P_trough": 0.604,
-      "P_peak": 0.396,
+      "P_trough": 0.603,
+      "P_peak": 0.397,
       "zone": "Accumulate"
      },
      {
       "date": "2024-02-16",
-      "P_trough": 0.523,
-      "P_peak": 0.477,
+      "P_trough": 0.516,
+      "P_peak": 0.484,
       "zone": "Hold"
      },
      {
       "date": "2024-03-01",
-      "P_trough": 0.494,
-      "P_peak": 0.506,
+      "P_trough": 0.489,
+      "P_peak": 0.511,
       "zone": "Hold"
      },
      {
       "date": "2024-03-15",
-      "P_trough": 0.453,
-      "P_peak": 0.547,
+      "P_trough": 0.452,
+      "P_peak": 0.548,
       "zone": "Hold"
      },
      {
       "date": "2024-04-05",
-      "P_trough": 0.503,
-      "P_peak": 0.497,
+      "P_trough": 0.493,
+      "P_peak": 0.507,
       "zone": "Hold"
      },
      {
       "date": "2024-04-19",
-      "P_trough": 0.532,
-      "P_peak": 0.468,
+      "P_trough": 0.531,
+      "P_peak": 0.469,
       "zone": "Hold"
      }
     ]
@@ -10688,80 +10688,80 @@
     "window": [
      {
       "date": "2025-01-17",
-      "P_trough": 0.501,
-      "P_peak": 0.499,
+      "P_trough": 0.503,
+      "P_peak": 0.497,
       "zone": "Hold"
      },
      {
       "date": "2025-01-31",
-      "P_trough": 0.547,
-      "P_peak": 0.453,
+      "P_trough": 0.549,
+      "P_peak": 0.451,
       "zone": "Hold"
      },
      {
       "date": "2025-02-14",
-      "P_trough": 0.574,
-      "P_peak": 0.426,
+      "P_trough": 0.58,
+      "P_peak": 0.42,
       "zone": "Hold"
      },
      {
       "date": "2025-02-28",
-      "P_trough": 0.574,
-      "P_peak": 0.426,
+      "P_trough": 0.58,
+      "P_peak": 0.42,
       "zone": "Hold"
      },
      {
       "date": "2025-03-14",
-      "P_trough": 0.524,
-      "P_peak": 0.476,
+      "P_trough": 0.518,
+      "P_peak": 0.482,
       "zone": "Hold"
      },
      {
       "date": "2025-03-28",
-      "P_trough": 0.497,
-      "P_peak": 0.503,
-      "zone": "Hold"
-     },
-     {
-      "date": "2025-04-11",
-      "P_trough": 0.631,
-      "P_peak": 0.369,
-      "zone": "Accumulate"
-     },
-     {
-      "date": "2025-04-25",
-      "P_trough": 0.528,
-      "P_peak": 0.472,
-      "zone": "Hold"
-     },
-     {
-      "date": "2025-05-09",
       "P_trough": 0.493,
       "P_peak": 0.507,
       "zone": "Hold"
      },
      {
+      "date": "2025-04-11",
+      "P_trough": 0.626,
+      "P_peak": 0.374,
+      "zone": "Accumulate"
+     },
+     {
+      "date": "2025-04-25",
+      "P_trough": 0.536,
+      "P_peak": 0.464,
+      "zone": "Hold"
+     },
+     {
+      "date": "2025-05-09",
+      "P_trough": 0.499,
+      "P_peak": 0.501,
+      "zone": "Hold"
+     },
+     {
       "date": "2025-05-23",
-      "P_trough": 0.487,
-      "P_peak": 0.513,
+      "P_trough": 0.495,
+      "P_peak": 0.505,
       "zone": "Hold"
      },
      {
       "date": "2025-06-06",
-      "P_trough": 0.488,
-      "P_peak": 0.512,
+      "P_trough": 0.489,
+      "P_peak": 0.511,
       "zone": "Hold"
      },
      {
       "date": "2025-06-20",
-      "P_trough": 0.459,
-      "P_peak": 0.541,
+      "P_trough": 0.453,
+      "P_peak": 0.547,
       "zone": "Hold"
      },
      {
       "date": "2025-07-04",
-      "P_trough": 0.458,
-      "P_peak": 0.542,
+      "P_trough": 0.462,
+      "P_peak": 0.538,
       "zone": "Hold"
      }
     ]
@@ -11085,80 +11085,80 @@
     "window": [
      {
       "date": "2022-03-04",
-      "P_trough": 0.588,
-      "P_peak": 0.412,
+      "P_trough": 0.577,
+      "P_peak": 0.423,
       "zone": "Hold"
      },
      {
       "date": "2022-03-18",
-      "P_trough": 0.493,
-      "P_peak": 0.507,
+      "P_trough": 0.496,
+      "P_peak": 0.504,
       "zone": "Hold"
      },
      {
       "date": "2022-04-01",
-      "P_trough": 0.471,
-      "P_peak": 0.529,
+      "P_trough": 0.474,
+      "P_peak": 0.526,
       "zone": "Hold"
      },
      {
       "date": "2022-04-15",
-      "P_trough": 0.49,
-      "P_peak": 0.51,
+      "P_trough": 0.485,
+      "P_peak": 0.515,
       "zone": "Hold"
      },
      {
       "date": "2022-04-29",
-      "P_trough": 0.437,
-      "P_peak": 0.563,
+      "P_trough": 0.449,
+      "P_peak": 0.551,
       "zone": "Hold"
      },
      {
       "date": "2022-05-13",
-      "P_trough": 0.461,
-      "P_peak": 0.539,
+      "P_trough": 0.468,
+      "P_peak": 0.532,
       "zone": "Hold"
      },
      {
       "date": "2022-05-27",
-      "P_trough": 0.479,
-      "P_peak": 0.521,
+      "P_trough": 0.487,
+      "P_peak": 0.513,
       "zone": "Hold"
      },
      {
       "date": "2022-06-10",
-      "P_trough": 0.491,
-      "P_peak": 0.509,
+      "P_trough": 0.505,
+      "P_peak": 0.495,
       "zone": "Hold"
      },
      {
       "date": "2022-06-24",
-      "P_trough": 0.553,
-      "P_peak": 0.447,
+      "P_trough": 0.562,
+      "P_peak": 0.438,
       "zone": "Hold"
      },
      {
       "date": "2022-07-08",
+      "P_trough": 0.549,
+      "P_peak": 0.451,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-07-22",
+      "P_trough": 0.508,
+      "P_peak": 0.492,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-08-05",
       "P_trough": 0.542,
       "P_peak": 0.458,
       "zone": "Hold"
      },
      {
-      "date": "2022-07-22",
-      "P_trough": 0.502,
-      "P_peak": 0.498,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-08-05",
-      "P_trough": 0.54,
-      "P_peak": 0.46,
-      "zone": "Hold"
-     },
-     {
       "date": "2022-08-19",
-      "P_trough": 0.525,
-      "P_peak": 0.475,
+      "P_trough": 0.529,
+      "P_peak": 0.471,
       "zone": "Hold"
      }
     ]
@@ -11271,80 +11271,80 @@
     "window": [
      {
       "date": "2025-05-23",
-      "P_trough": 0.487,
-      "P_peak": 0.513,
+      "P_trough": 0.495,
+      "P_peak": 0.505,
       "zone": "Hold"
      },
      {
       "date": "2025-06-06",
-      "P_trough": 0.488,
-      "P_peak": 0.512,
+      "P_trough": 0.489,
+      "P_peak": 0.511,
       "zone": "Hold"
      },
      {
       "date": "2025-06-20",
-      "P_trough": 0.459,
-      "P_peak": 0.541,
+      "P_trough": 0.453,
+      "P_peak": 0.547,
       "zone": "Hold"
      },
      {
       "date": "2025-07-04",
-      "P_trough": 0.458,
-      "P_peak": 0.542,
+      "P_trough": 0.462,
+      "P_peak": 0.538,
       "zone": "Hold"
      },
      {
       "date": "2025-07-18",
-      "P_trough": 0.461,
-      "P_peak": 0.539,
+      "P_trough": 0.473,
+      "P_peak": 0.527,
       "zone": "Hold"
      },
      {
       "date": "2025-08-01",
-      "P_trough": 0.454,
-      "P_peak": 0.546,
+      "P_trough": 0.46,
+      "P_peak": 0.54,
       "zone": "Hold"
      },
      {
       "date": "2025-08-15",
-      "P_trough": 0.403,
-      "P_peak": 0.597,
+      "P_trough": 0.402,
+      "P_peak": 0.598,
       "zone": "Hold"
      },
      {
       "date": "2025-08-29",
-      "P_trough": 0.391,
-      "P_peak": 0.609,
+      "P_trough": 0.395,
+      "P_peak": 0.605,
       "zone": "Distribute"
      },
      {
       "date": "2025-09-12",
-      "P_trough": 0.42,
-      "P_peak": 0.58,
+      "P_trough": 0.426,
+      "P_peak": 0.574,
       "zone": "Hold"
      },
      {
       "date": "2025-09-26",
-      "P_trough": 0.425,
-      "P_peak": 0.575,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      },
      {
       "date": "2025-10-10",
-      "P_trough": 0.401,
-      "P_peak": 0.599,
+      "P_trough": 0.412,
+      "P_peak": 0.588,
       "zone": "Hold"
      },
      {
       "date": "2025-10-24",
-      "P_trough": 0.496,
-      "P_peak": 0.504,
+      "P_trough": 0.504,
+      "P_peak": 0.496,
       "zone": "Hold"
      },
      {
       "date": "2025-11-07",
-      "P_trough": 0.437,
-      "P_peak": 0.563,
+      "P_trough": 0.434,
+      "P_peak": 0.566,
       "zone": "Hold"
      }
     ]

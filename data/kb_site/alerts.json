@@ -1,21 +1,20 @@
 {
- "generated_utc": "2026-12-04 19:50:05.547783",
+ "generated_utc": "2026-12-05 14:07:29.187553",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
-  "total": 7,
+  "total": 8,
   "by_type": {
-   "cycle_prob_cross": 2,
-   "cycle_zone_change": 1,
    "wording_shift_mined": 3,
-   "wording_shift": 1
+   "wording_shift": 1,
+   "sentiment_rate_divergence": 4
   },
   "by_segment": {
-   "all_shipping": 1,
-   "container": 2,
-   "capesize": 1,
-   "panamax": 2,
-   "lng": 1
+   "capesize": 2,
+   "panamax": 3,
+   "lng": 1,
+   "vlcc": 1,
+   "container": 1
   }
  },
  "sentiment_leads": {
@@ -868,46 +867,6 @@
  },
  "alerts": [
   {
-   "id": "a-all_shipping-2026-12-04-peakcross",
-   "type": "cycle_prob_cross",
-   "severity": "medium",
-   "segment": "all_shipping",
-   "as_of": "2026-12-04",
-   "title": "All Shipping P(peak) crossed 0.6",
-   "detail": "P(peak) 0.61 -> 0.56 (zone Hold).",
-   "evidence": [
-    "P(peak) moved from 0.61 to 0.56"
-   ],
-   "links": []
-  },
-  {
-   "id": "a-container-2026-12-04-zone",
-   "type": "cycle_zone_change",
-   "severity": "high",
-   "segment": "container",
-   "as_of": "2026-12-04",
-   "title": "Container Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.397 P(peak)=0.603.",
-   "evidence": [
-    "P(trough) crossed to 0.397",
-    "P(peak) crossed to 0.603"
-   ],
-   "links": []
-  },
-  {
-   "id": "a-container-2026-12-04-peakcross",
-   "type": "cycle_prob_cross",
-   "severity": "medium",
-   "segment": "container",
-   "as_of": "2026-12-04",
-   "title": "Container P(peak) crossed 0.6",
-   "detail": "P(peak) 0.58 -> 0.60 (zone Distribute).",
-   "evidence": [
-    "P(peak) moved from 0.58 to 0.60"
-   ],
-   "links": []
-  },
-  {
    "id": "b-capesize-2026-12-03-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
@@ -974,6 +933,62 @@
     "fearnleys_api:63b65632-be6b-478a-abfb-8432b5f14cf9",
     "baltic/gas/2026/2026-11-13_W46_gas-report-week-46_gas.md"
    ]
+  },
+  {
+   "id": "d-capesize-2026-12-04-div",
+   "type": "sentiment_rate_divergence",
+   "severity": "medium",
+   "segment": "capesize",
+   "as_of": "2026-12-04",
+   "title": "Capesize sentiment/rate divergence 3+ weeks",
+   "detail": "llm_tone tone (4w avg 0.88) opposes the rate's 13w momentum (-17.8%) for 3 weeks straight and is active now.",
+   "evidence": [
+    "tone series llm_tone",
+    "4w tone avg 0.88 vs rate 13w -17.8%"
+   ],
+   "links": []
+  },
+  {
+   "id": "d-panamax-2026-12-04-div",
+   "type": "sentiment_rate_divergence",
+   "severity": "medium",
+   "segment": "panamax",
+   "as_of": "2026-12-04",
+   "title": "Panamax sentiment/rate divergence 3+ weeks",
+   "detail": "llm_tone tone (4w avg 0.60) opposes the rate's 13w momentum (-14.2%) for 3 weeks straight and is active now.",
+   "evidence": [
+    "tone series llm_tone",
+    "4w tone avg 0.60 vs rate 13w -14.2%"
+   ],
+   "links": []
+  },
+  {
+   "id": "d-vlcc-2026-12-04-div",
+   "type": "sentiment_rate_divergence",
+   "severity": "medium",
+   "segment": "vlcc",
+   "as_of": "2026-12-04",
+   "title": "VLCC sentiment/rate divergence 3+ weeks",
+   "detail": "llm_tone tone (4w avg -0.41) opposes the rate's 13w momentum (51.5%) for 4 weeks straight and is active now.",
+   "evidence": [
+    "tone series llm_tone",
+    "4w tone avg -0.41 vs rate 13w 51.5%"
+   ],
+   "links": []
+  },
+  {
+   "id": "d-container-2026-12-04-div",
+   "type": "sentiment_rate_divergence",
+   "severity": "medium",
+   "segment": "container",
+   "as_of": "2026-12-04",
+   "title": "Containers sentiment/rate divergence 3+ weeks",
+   "detail": "llm_tone tone (4w avg 0.46) opposes the rate's 13w momentum (-3.5%) for 3 weeks straight and is active now.",
+   "evidence": [
+    "tone series llm_tone",
+    "4w tone avg 0.46 vs rate 13w -3.5%"
+   ],
+   "links": []
   }
  ]
 }
