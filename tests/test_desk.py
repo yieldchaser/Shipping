@@ -171,3 +171,43 @@ def test_citation_quotes_verbatim():
             if qq and qq not in txt:
                 bad.append((q["id"], c["url_or_path"], "quote not substring"))
     assert not bad, f"citation quotes not verbatim: {bad[:10]}"
+
+
+def test_every_fact_has_as_of_and_source_path(facts_doc):
+    bad = [f["key"] for f in facts_doc["facts"]
+           if not str(f.get("as_of") or "").strip() or not f.get("source_path")]
+    assert not bad, f"facts without as_of/source_path: {bad[:10]}"
+
+
+def test_corridor_counts_equal_source(facts_doc):
+    src = json.loads((ROOT / "data" / "cargo" / "commodity_flow_matrix.json")
+                     .read_text(encoding="utf-8"))
+    want = {f"corridor {c['lane']}": c["fixture_count"] for c in src["top_corridors"][:6]}
+    got = {f["label"]: f for f in facts_doc["facts"] if f["group"] == "cargo.corridors"}
+    assert got and set(got) == set(want)
+    for label, n in want.items():
+        assert got[label]["value"] == n, label
+        assert got[label]["as_of"] == src["metadata"]["as_of"], label
+        assert got[label]["source_path"] == "data/cargo/commodity_flow_matrix.json"
+
+
+def test_stale_flag(facts_doc):
+    from datetime import date
+    ref = date.fromisoformat(facts_doc["desk_as_of"])
+    for f in facts_doc["facts"]:
+        assert isinstance(f.get("stale"), bool), f["key"]
+        if len(f["as_of"]) == 10 and f["as_of"][4] == "-":
+            age = (ref - date.fromisoformat(f["as_of"])).days
+            assert f["stale"] == (age > 14), (f["key"], f["as_of"])
+    assert any(f["stale"] for f in facts_doc["facts"])
+
+
+def test_prompt_rules_and_stale_marker():
+    import desk_questions as dq
+    assert "within 0.05 of a zone cut" in dq.SYSTEM and "borderline" in dq.SYSTEM
+    assert "intensifiers" in dq.SYSTEM
+    line = dq._fact_lines([
+        {"key": "k1", "label": "x", "value": 1, "unit": "", "as_of": "2026-09", "stale": True},
+        {"key": "k2", "label": "y", "value": 2, "unit": "", "as_of": "2026-12-04", "stale": False}])
+    l1, l2 = line.splitlines()
+    assert l1.endswith("(2026-09) [STALE]") and "[STALE]" not in l2

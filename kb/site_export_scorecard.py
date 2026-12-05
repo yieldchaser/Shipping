@@ -46,6 +46,14 @@ category whose name matches and has >= 2 observations is used):
 When no benchmark series exists for a segment the claims for that segment are
 still listed under `open` (unresolved), never scored.
 
+Renamed continuations: Banchero Costa renamed some benchmark rows from 2026-09-07
+("TD3C-TCE MEG-China" -> "TD3C-TCE AG-China"; "BCI TC Average" -> "BCI 182 TC
+Average"). CONTINUATIONS joins the renamed series to the primary one (the join is
+listed in meta.benchmark_joins; the two series are contiguous, 08-31 -> 09-07).
+A claim is scored only when the benchmark has an observation within
+MAX_OBS_GAP_DAYS of both the claim date and the horizon end; otherwise it is
+"unresolved" (status field), never scored on a stale last value.
+
 Output: data/kb_site/scorecard.json
 """
 from __future__ import annotations
@@ -59,6 +67,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import datetime as dt
 import duckdb
 import math
 
@@ -75,12 +84,19 @@ BENCHMARKS = {
     "supramax":  ("Supramax 1YR TC",  "name ilike '%supramax%' and name ilike '%1yr%' and name ilike '%rate_usd_day_current%'"),
     "handysize": ("Handy 1YR TC",     "name ilike '%handy%' and name ilike '%1yr%' and name ilike '%rate_usd_day_current%'"),
     "brent":     ("ICE Brent",        "name ilike '%brent%' and name ilike '%price_current%'"),
-    "coal":      ("Steam Coal RB",    "name ilike '%steam coal%' and name ilike '%price_current%'"),
+    "coal":      ("Steam Coal RB",    "name ilike '%steam coal richards bay%' and name ilike '%price_current%'"),
     "lng":       ("LNG rate",         None),
     "lpg":       ("LPG rate",         None),
     "container": ("Container index",  None),
     "iron_ore":  ("Iron ore index",   None),
 }
+
+# segment -> sql patterns of renamed continuation series, appended after the primary
+CONTINUATIONS = {
+    "vlcc": ["name ilike 'bancosta_freight_rates_series::rate_current | TD3C-TCE AG-China%'"],
+    "capesize": ["name ilike 'bancosta_freight_rates_series::rate_current | BCI 182 TC Average%'"],
+}
+MAX_OBS_GAP_DAYS = 10  # weekly benchmarks: an observation must sit this close to the date asked
 
 SEGMENT_KEYS = {  # segment -> claim-text keyword (plural-safe)
     "vlcc": ("vlcc",),
@@ -133,35 +149,51 @@ def _segment_of_claim(text: str) -> list[str]:
     return out
 
 
-def _pick_benchmark(con, seg: str) -> tuple[str, str] | None:
-    """(series_id, name) for the benchmark series of `seg`, or None."""
+def _pick_benchmark(con, seg: str) -> tuple[list[str], list[str]] | None:
+    """([series_id, ...], [name, ...]) for the benchmark of `seg` (primary first, then
+    renamed continuations that have observations), or None."""
     pat = BENCHMARKS.get(seg)
     if not pat or not pat[1]:
         return None
     rows = con.execute(f"""
         select s.series_id, s.name, count(*) n
         from series s join observation o on o.series_id = s.series_id
-        where {pat[1]} group by 1, 2 having count(*) >= 2 order by n desc limit 1
+        where {pat[1]} group by 1, 2 having count(*) >= 2 order by n desc, s.name limit 1
     """).fetchall()
     if not rows:
         return None
-    return rows[0][0], rows[0][1]
+    ids, names = [rows[0][0]], [rows[0][1]]
+    for cont in CONTINUATIONS.get(seg, []):
+        extra = con.execute(f"""
+            select s.series_id, s.name, count(*) n
+            from series s join observation o on o.series_id = s.series_id
+            where {cont} group by 1, 2 having count(*) >= 1 order by n desc, s.name limit 1
+        """).fetchall()
+        if extra and extra[0][0] not in ids:
+            ids.append(extra[0][0])
+            names.append(extra[0][1])
+    return ids, names
 
 
-def _series_at(con, series_id: str, on: str) -> float | None:
-    """The observation value on/just-before `on`, else None."""
+def _series_at(con, series_ids: list[str], on: str) -> float | None:
+    """The observation value on/just-before `on` (at most MAX_OBS_GAP_DAYS earlier), else None."""
     r = con.execute("""
-        select o.value from observation o
-        where o.series_id = ? and o.period_from <= ? and o.value is not null
+        select o.value, o.period_from from observation o
+        where list_contains(?, o.series_id) and o.period_from <= ? and o.value is not null
         order by o.period_from desc limit 1
-    """, [series_id, on]).fetchone()
-    return r[0] if r else None
+    """, [series_ids, on]).fetchone()
+    if not r:
+        return None
+    if (dt.date.fromisoformat(on) - r[1]).days > MAX_OBS_GAP_DAYS:
+        return None
+    return r[0]
 
 
-def _realised_direction(con, series_id: str, start: str, end: str) -> str | None:
-    """'up'/'down'/'flat' over [start, end], or None when not enough data."""
-    a = _series_at(con, series_id, start)
-    b = _series_at(con, series_id, end)
+def _realised_direction(con, series_ids: list[str], start: str, end: str) -> str | None:
+    """'up'/'down'/'flat' over [start, end], or None when the benchmark has no data
+    near both dates."""
+    a = _series_at(con, series_ids, start)
+    b = _series_at(con, series_ids, end)
     if a is None or b is None or a == 0:
         return None
     chg = (b - a) / abs(a)
@@ -171,13 +203,14 @@ def _realised_direction(con, series_id: str, start: str, end: str) -> str | None
 
 
 def _wilson(p: float, n: int) -> tuple[float, float]:
+    """Wilson 95% score interval for a hit-rate p over n scored claims."""
     if n == 0:
         return (None, None)
     z = 1.96
     d = 1 + z * z / n
-    c = p + z * z / (2 * n)
+    centre = (p + z * z / (2 * n)) / d
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (max(0.0, (c - half) / d), min(1.0, (c + half) / d))
+    return (max(0.0, centre - half), min(1.0, centre + half))
 
 
 def build_scorecard() -> Path:
@@ -195,7 +228,7 @@ def build_scorecard() -> Path:
             order by c.published_at
         """).fetchall()
 
-        bench: dict[str, tuple[str, str]] = {}
+        bench: dict[str, tuple[list[str], list[str]]] = {}
         for seg in BENCHMARKS:
             b = _pick_benchmark(con, seg)
             if b:
@@ -212,7 +245,7 @@ def build_scorecard() -> Path:
             seg = segs[0]  # first (priority) segment only
             b = bench.get(seg)
             bid = b[0] if b else None
-            bname = b[1] if b else None
+            bname = " + ".join(b[1]) if b else None
             days = _horizon_days(text, hfield)
             pub = published.isoformat()
 
@@ -225,25 +258,31 @@ def build_scorecard() -> Path:
                 else:
                     end = None
             elif days is not None:
-                end = (published + __import__("datetime").timedelta(days=days)).isoformat()
+                end = (published + dt.timedelta(days=days)).isoformat()
             else:
                 end = None
+            if end is not None and days is None:
+                days = (dt.date.fromisoformat(end) - published).days  # year-end horizon
+                if days <= 0:
+                    end, days = None, None  # target year already over at publication
+
+            def _unresolved(reason: str, status: str = "unresolved") -> None:
+                open_calls.append({"claim_id": cid, "publisher": publisher, "segment": seg,
+                                   "direction": direction, "quote": text[:400],
+                                   "published": pub, "status": status, "reason": reason})
 
             if not bid:
-                open_calls.append({"claim_id": cid, "publisher": publisher, "segment": seg,
-                                   "direction": direction, "quote": text[:400],
-                                   "published": pub, "reason": "no benchmark series for segment"})
+                _unresolved("no benchmark series for segment")
                 continue
-            if not end or not through or end > through:
-                open_calls.append({"claim_id": cid, "publisher": publisher, "segment": seg,
-                                   "direction": direction, "quote": text[:400],
-                                   "published": pub, "reason": "horizon not yet elapsed"})
+            if not end:
+                _unresolved("horizon not parseable")
+                continue
+            if not through or end > through:
+                _unresolved("horizon not yet elapsed", status="open")
                 continue
             actual = _realised_direction(con, bid, pub, end)
             if actual is None:
-                open_calls.append({"claim_id": cid, "publisher": publisher, "segment": seg,
-                                   "direction": direction, "quote": text[:400],
-                                   "published": pub, "reason": "no realised series values in window"})
+                _unresolved("benchmark has no observation near the claim date or horizon end")
                 continue
             hit = 1 if (direction == actual) else (1 if direction == "flat" and actual == "flat" else 0)
             rows.append({
@@ -278,10 +317,21 @@ def build_scorecard() -> Path:
             "matched": len(rows),
             "open": len(open_calls),
             "benchmark_segments": len(bench),
+            "unresolved": sum(1 for c in open_calls if c["status"] == "unresolved"),
         })
+        cov = {}
+        for seg, (ids, _names) in bench.items():
+            lo, hi = con.execute("select min(period_from), max(period_from) from observation "
+                                 "where list_contains(?, series_id)", [ids]).fetchone()
+            cov[seg] = {"from": lo.isoformat(), "to": hi.isoformat()}
+        meta["benchmark_coverage"] = cov
+        meta["benchmark_joins"] = {seg: names for seg, (_ids, names) in bench.items() if len(names) > 1}
+        meta["scoring"] = (f"a claim is scored only when the benchmark has an observation within "
+                           f"{MAX_OBS_GAP_DAYS} days before both the claim date and the horizon end; "
+                           "otherwise status=unresolved (never scored); status=open means the "
+                           "horizon has not elapsed at kb_through")
         meta["horizon_rules"] = [str(r.pattern) for r, _ in HORIZON_RULES]
-        meta["benchmark_series"] = {seg: (BENCHMARKS[seg][0], b[1] if b else None)
-                                    for seg, b in bench.items()}
+        meta["benchmark_series"] = {seg: [BENCHMARKS[seg][0], *b[1]] for seg, b in bench.items()}
 
         out = {
             "meta": meta,
@@ -289,12 +339,11 @@ def build_scorecard() -> Path:
             "ranked_publishers": ranked,
             "recent_resolved": recent_resolved,
             "open_calls": recent_open,
-            "benchmarks": {seg: (BENCHMARKS[seg][0], b[1] if b else None)
-                           for seg, b in bench.items()},
+            "benchmarks": {seg: [BENCHMARKS[seg][0], *b[1]] for seg, b in bench.items()},
         }
         path = OUT / "scorecard.json"
         write_json(path, out)
-        print(f"scorecard: {len(rows)} matched, {len(open_calls)} open, "
+        print(f"scorecard: {len(rows)} matched, {len(open_calls)} open/unresolved, "
               f"{len(agg)} publisher-segment cells, {len(ranked)} ranked (n>=20)")
         return path
     finally:

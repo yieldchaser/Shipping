@@ -36,6 +36,7 @@ from kb.site_export import connect
 
 CACHE = ROOT / "kb/state/_library/summaries"
 CHECKPOINT = ROOT / "kb/state/_library/summarize_checkpoint.json"
+SHARD: tuple[int, int] | None = None
 MODEL = "DeepSeek-V4-Flash"
 MAX_CHARS = 24000          # ~6k tokens
 PACK_MAX_CHARS = 6000      # <= this -> 3 docs per call
@@ -266,6 +267,10 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
                 n_done += 1
                 continue
             todo_docs.append(d)
+        if SHARD:
+            si, sn = SHARD
+            todo_docs = [d for d in todo_docs if int(content_hash(d["doc_id"])[:8], 16) % sn == si]
+            print(f"shard {si}/{sn}")
         print(f"cached already: {n_done}, new to do: {len(todo_docs)}")
         if dry_run or not todo_docs:
             print("dry-run (or nothing to do); exiting")
@@ -317,7 +322,7 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
                     else:
                         data = chat(MODEL, [{"role": "user",
                                              "content": _pack_call(batch, texts)}],
-                                    max_tokens=1400)
+                                    max_tokens=4000)
                         txt = data["choices"][0]["message"]["content"]
                         per_doc = parse_packed(txt)
                 except RuntimeError as e:
@@ -390,7 +395,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge-only", action="store_true")
+    ap.add_argument("--shard", default=None, help="i/N: process only shard i of N (parallel runs)")
     args = ap.parse_args(argv)
+    if args.shard:
+        global SHARD, CHECKPOINT
+        i, n = (int(x) for x in args.shard.split("/"))
+        SHARD = (i, n)
+        CHECKPOINT = CHECKPOINT.with_name(f"summarize_checkpoint_s{i}of{n}.json")
     if args.merge_only:
         return merge_into_shards()
     return run(args.scope, args.limit, args.dry_run)

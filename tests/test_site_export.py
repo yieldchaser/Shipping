@@ -187,7 +187,7 @@ def test_deals_median_consistent_with_prices(site, con):
 def test_broker_series_last_value_matches_csv():
     bs = json.loads((SITE / "broker_series.json").read_text(encoding="utf-8"))
     # find the Star Asia demolition series
-    series = [s for s in bs["series"].get("Star", [])
+    series = [s for s in bs["series"].get("Star Asia", [])
               if "demolition" in s["name"].lower()]
     assert series
     s = series[0]
@@ -311,3 +311,116 @@ def test_no_book_publishers_in_any_export():
             walk(obj)
             seen += 1
     assert seen > 0, "no exports scanned"
+
+
+# ------------------------------------------------- audit regressions (2026-12)
+def test_wilson_interval_divides_by_denominator_once():
+    from kb.site_export_scorecard import _wilson
+    lo, hi = _wilson(6 / 20, 20)
+    assert round(lo, 4) == 0.1455 and round(hi, 4) == 0.5190
+
+
+def test_scorecard_ci_matches_wilson_for_every_row(site):
+    from kb.site_export_scorecard import _wilson
+    for r in site["scorecard"]["by_publisher_segment"]:
+        lo, hi = _wilson(r["hits"] / r["n"], r["n"])
+        assert r["wilson_95_ci"] == [round(lo, 4), round(hi, 4)]
+        assert r["wilson_95_ci"][0] <= r["hit_rate"] <= r["wilson_95_ci"][1]
+
+
+def test_scorecard_benchmarks_join_renamed_continuations(site):
+    meta = site["scorecard"]["meta"]
+    assert len(meta["benchmark_joins"]["vlcc"]) == 2
+    assert any("BCI 182 TC Average" in n for n in meta["benchmark_joins"]["capesize"])
+    # every scored claim carries a benchmark and a horizon; unresolved are never scored
+    for r in site["scorecard"]["recent_resolved"]:
+        assert r["horizon_days"] is not None and r["horizon_days"] > 0
+    for c in site["scorecard"]["open_calls"]:
+        assert c["status"] in ("open", "unresolved")
+
+
+def test_scorecard_no_claim_scored_without_benchmark_data(con, site):
+    """Every resolved claim has a benchmark observation near both its dates."""
+    import datetime as dt
+    from kb.site_export_scorecard import MAX_OBS_GAP_DAYS, _pick_benchmark, _series_at
+    for r in site["scorecard"]["recent_resolved"]:
+        ids, _ = _pick_benchmark(con, r["segment"])
+        end = (dt.date.fromisoformat(r["published"]) + dt.timedelta(days=r["horizon_days"])).isoformat()
+        assert _series_at(con, ids, r["published"]) is not None
+        assert _series_at(con, ids, end) is not None, (r["claim_id"], MAX_OBS_GAP_DAYS)
+
+
+def _series_csv_rows(s):
+    csv.field_size_limit(10 ** 9)
+    with open(ROOT / "data/extracted/series" / s["file"], encoding="utf-8-sig",
+              errors="ignore", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def test_broker_series_never_uses_year_week_or_id_columns(site):
+    from kb.site_export_broker_series import NON_VALUE_COL
+    n = 0
+    for pub, series in site["broker_series"]["series"].items():
+        for s in series:
+            n += 1
+            assert not NON_VALUE_COL.search(s["value_col"]), (s["name"], s["value_col"])
+            lv = s["last_value"]
+            if float(lv).is_integer() and 1990 <= lv <= 2100:
+                # only acceptable when that is what the chosen value column really prints
+                rows = [r for r in _series_csv_rows(s)
+                        if r.get(next(iter(r)), "") is not None]
+                vals = {float(str(r[s["value_col"]]).replace(",", "")) for r in rows
+                        if re.match(r"^[+-]?[\d,.]+$", str(r.get(s["value_col"], "")).strip())}
+                assert lv in vals, (s["name"], lv)
+            assert s["status"] in ("fresh", "lagging", "stale", "discontinued")
+            assert s["staleness_days"] is not None and s["staleness_days"] >= 0
+    assert n > 0
+
+
+def test_broker_series_last_value_is_value_column_of_newest_row(site):
+    checked = 0
+    for pub, series in site["broker_series"]["series"].items():
+        for s in series:
+            rows = _series_csv_rows(s)
+            date_cols = [c for c in ("issue_date", "report_date", "published_date", "date",
+                                     "print_date", "as_of_date", "week_ending") if rows and c in rows[0]]
+            cells = []
+            for r in rows:
+                if s["last_date"] not in {r[c].strip()[:10] for c in date_cols}:
+                    continue
+                raw = str(r[s["value_col"]]).strip().replace(",", "")
+                m = re.match(r"^([+-]?\d[\d.]*|[+-]?\.\d+)", raw)
+                if m:
+                    cells.append(float(m.group(1)))
+            assert s["last_value"] in cells, (s["name"], s["value_col"], s["last_value"])
+            checked += 1
+    assert checked > 100
+
+
+def test_baltic_ncfi_uses_index_current_not_index_prev(site):
+    ncfi = [s for v in site["broker_series"]["series"].values() for s in v
+            if s["file"] == "baltic_ncfi_series.csv"]
+    assert len(ncfi) == 1 and ncfi[0]["value_col"] == "index_current"
+    rows = [r for r in _series_csv_rows(ncfi[0]) if r["issue_date"][:10] == ncfi[0]["last_date"]
+            and r["route"] == ncfi[0]["series_key"]["route"]]
+    assert float(rows[-1]["index_current"]) == ncfi[0]["last_value"]
+    assert float(rows[-1]["index_prev"]) != ncfi[0]["last_value"]
+
+
+def test_broker_series_status_is_cadence_aware(site):
+    from kb.site_export_broker_series import _status
+    assert _status(3, 7) == "fresh" and _status(14, 7) == "fresh"
+    assert _status(30, 7) == "lagging" and _status(60, 7) == "stale"
+    assert _status(400, 7) == "discontinued"
+    for v in site["broker_series"]["series"].values():
+        for s in v:
+            assert s["status"] == _status(s["staleness_days"], s["cadence_days"])
+
+
+def test_deals_meta_states_window_of_each_count(site):
+    m = site["deals"]["meta"]
+    w = m["windows"]
+    for k in ("sales", "newbuildings", "demolitions"):
+        monthly = sum(x["total"]["count"] for x in site["deals"]["monthly_5y"][k])
+        assert w["monthly_5y"]["counts"][k] == monthly
+        assert monthly + w["rows_before_monthly_window"][k] == m["source_counts"][k]

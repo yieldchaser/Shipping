@@ -7,8 +7,10 @@ its as-of date, unit and the exact path it came from. The answer builder
 against this catalog.
 
 Fact record:
-  {key, label, value, unit, as_of, source_path, group}
+  {key, label, value, unit, as_of, source_path, group, stale}
 group is the dotted selector used in kb/desk_questions.yaml (`facts:` list).
+`stale` is true when as_of is more than 14 days older than the desk as_of (the
+newest full-date as_of in the store); the builder prompt then says "as of <date>".
 
 Also emits `citations`: a pool of verbatim candidate quotes pulled from files
 that carry prose (case studies broker text, alert evidence, now-flags, cargo
@@ -21,13 +23,15 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KB_SITE = ROOT / "data" / "kb_site"
 OUT = ROOT / "kb" / "state" / "desk" / "facts.json"
+STALE_DAYS = 14
 
 
 def _read_json(path: Path):
@@ -206,17 +210,18 @@ def _facts() -> list[dict]:
                 f"{src} {seg} tone ({hm.get('month')})", tv, "tone", hm.get("month"),
                 "data/kb_site/sentiment.json", "sentiment.heatmap")
     # track record
+    sen_asof = (sen.get("meta") or {}).get("max_date") or (sen.get("generated_utc") or "")[:10]
     for src, hz in (sen.get("track_record") or {}).items():
         for hkey, d in hz.items():
             add(f"sentiment.tr.{src.lower().replace(' ', '_')}.{hkey}",
-                f"{src} hit rate {hkey}", d.get("hit_rate"), "rate", "",
+                f"{src} hit rate {hkey}", d.get("hit_rate"), "rate", sen_asof,
                 "data/kb_site/sentiment.json", "sentiment.track_record")
     # drivers
     for seg, drv in (sen.get("drivers") or {}).items():
         if drv:
             top = list(drv.items())[:5]
             add(f"sentiment.drivers.{seg}", f"{seg} broker driver frequency",
-                "; ".join(f"{k} ({v})" for k, v in top), "", "", "data/kb_site/sentiment.json", "sentiment.drivers")
+                "; ".join(f"{k} ({v})" for k, v in top), "", sen_asof, "data/kb_site/sentiment.json", "sentiment.drivers")
 
     # ---------------------------------------------------------------- scorecard
     sc = _read_json(KB_SITE / "scorecard.json")
@@ -261,6 +266,11 @@ def _facts() -> list[dict]:
     # ---------------------------------------------------------------- cargo
     cg = _read_json(ROOT / "data" / "cargo" / "cargo_frontend_summary.json")
 
+    def _prov_asof(section):
+        """The as-of a cargo_frontend_summary section declares for itself."""
+        prov = (cg.get(section) or {}).get("provenance") or {}
+        return prov.get("as_of") or prov.get("max_date") or (cg.get("metadata") or {}).get("as_of", "")
+
     def _last_series(d):
         if not isinstance(d, dict) or not d:
             return None, None
@@ -296,7 +306,7 @@ def _facts() -> list[dict]:
     for grain, env in (gi.get("grain_envelopes") or {}).items():
         cur = env.get("current_week") if isinstance(env, dict) else None
         if cur is not None:
-            add(f"cargo.usda.grain.{grain.lower()}", f"USDA {grain} inspections (current week)", cur, "units", "", "data/cargo/cargo_frontend_summary.json", "cargo.usda")
+            add(f"cargo.usda.grain.{grain.lower()}", f"USDA {grain} inspections (current week)", cur, "units", _prov_asof("usda_grain_inspections"), "data/cargo/cargo_frontend_summary.json", "cargo.usda")
     ec = cg.get("usda_export_commitments", {}).get("top_destinations", {}) or {}
     for comm, dests in ec.items():
         if dests:
@@ -307,7 +317,7 @@ def _facts() -> list[dict]:
     uce = cg.get("us_crude_exports", {}).get("envelope", {})
     for wk in ("current_week", "latest", "latest_value"):
         if uce.get(wk) is not None:
-            add("cargo.us_crude.latest", "US crude exports (latest week)", uce.get(wk), "kb/d", "", "data/cargo/cargo_frontend_summary.json", "cargo.us_crude")
+            add("cargo.us_crude.latest", "US crude exports (latest week)", uce.get(wk), "kb/d", _prov_asof("us_crude_exports"), "data/cargo/cargo_frontend_summary.json", "cargo.us_crude")
             break
     # orderbook
     for cl in cg.get("fleet_orderbook", {}).get("classes", []) or []:
@@ -315,10 +325,13 @@ def _facts() -> list[dict]:
         ob = cl.get("orderbook_to_fleet_pct")
         if ob is not None:
             add(f"cargo.orderbook.{seg.lower().replace(' ', '_').replace('(', '').replace(')', '')}",
-                f"{seg} orderbook/fleet", ob, "%", "", "data/cargo/cargo_frontend_summary.json", "cargo.orderbook")
-    # corridors (top by fixture count)
-    for i, c in enumerate((cg.get("commodity_flow_matrix", {}) or {}).get("top_corridors", [])[:6]):
-        add(f"cargo.corridors.{i}", f"corridor {c.get('lane')}", c.get("fixture_count"), "fixtures", "", "data/cargo/commodity_flow_matrix.json", "cargo.corridors")
+                f"{seg} orderbook/fleet", ob, "%", _prov_asof("fleet_orderbook"), "data/cargo/cargo_frontend_summary.json", "cargo.orderbook")
+    # corridors (top by fixture count). Read the standalone file the source_path names:
+    # the copy embedded in cargo_frontend_summary.json lags it by a few fixtures.
+    cfm = _read_json(ROOT / "data" / "cargo" / "commodity_flow_matrix.json")
+    cfm_asof = (cfm.get("metadata") or {}).get("as_of", "")
+    for i, c in enumerate((cfm.get("top_corridors") or [])[:6]):
+        add(f"cargo.corridors.{i}", f"corridor {c.get('lane')}", c.get("fixture_count"), "fixtures", cfm_asof, "data/cargo/commodity_flow_matrix.json", "cargo.corridors")
 
     # LNG/LPG cargo: use gas port arrivals if present
     gpa = ROOT / "data" / "derived" / "gas_port_arrivals.json"
@@ -448,11 +461,43 @@ def _citations() -> list[dict]:
     return C
 
 
+def _period_end(s) -> date | None:
+    """Last day covered by an as_of label: YYYY-MM-DD, YYYY-MM or YYYY-Www."""
+    s = str(s or "").strip()
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+            return date.fromisoformat(s)
+        if re.fullmatch(r"\d{4}-\d{2}", s):
+            y, m = int(s[:4]), int(s[5:])
+            return (date(y + (m == 12), m % 12 + 1, 1)) - timedelta(days=1)
+        m = re.fullmatch(r"(\d{4})-W(\d{2})", s)
+        if m:
+            return date.fromisocalendar(int(m[1]), int(m[2]), 7)
+    except ValueError:
+        return None
+    return None
+
+
+def _flag_stale(facts: list[dict]) -> str:
+    """Set fact["stale"]; return the desk as_of (newest full-date as_of, not future)."""
+    today = datetime.now(timezone.utc).date()
+    full = [d for d in (_period_end(f["as_of"]) for f in facts
+                        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(f["as_of"] or "")))
+            if d and d <= today]
+    ref = max(full) if full else today
+    for f in facts:
+        end = _period_end(f["as_of"])
+        f["stale"] = bool(end and (ref - end).days > STALE_DAYS)
+    return ref.isoformat()
+
+
 def build() -> dict:
     facts = _facts()
+    desk_as_of = _flag_stale(facts)
     cites = _citations()
     return {
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "desk_as_of": desk_as_of,
         "n_facts": len(facts),
         "n_citations": len(cites),
         "facts": facts,

@@ -8,6 +8,8 @@ calls stop when the key's remaining budget is below STOP_BUDGET_USD.
 """
 from __future__ import annotations
 
+import os
+
 import hashlib
 import json
 import time
@@ -20,10 +22,12 @@ import yaml
 BASE = "https://api.tokenlab.amd.com/v1/chat/completions"
 # Live keys after the 2026-12-04 revocation of _1.._7. _9/_10 are top-level
 # YAML entries; _8 is under refs. _key() reads both locations and rotates.
-KEY_NAMES = ["AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10", "AMD_TOKENLAB_API_KEY_8"]
+KEY_NAMES = ["AMD_TOKENLAB_API_KEY_5", "AMD_TOKENLAB_API_KEY_6", "AMD_TOKENLAB_API_KEY_7", "AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10"]
 USER_AGENT = "shipping-kb/1.0"
 STOP_BUDGET_USD = 0.5
-MIN_SLEEP_S = 60.0 / 18.0  # ~18 req/min across the 3-key pool (owner cap: 4 concurrent/key)
+if os.environ.get("LIB_KEYS"):  # parallel shards: one key pool per process
+    KEY_NAMES = [f"AMD_TOKENLAB_API_KEY_{k.strip()}" for k in os.environ["LIB_KEYS"].split(",") if k.strip()]
+MIN_SLEEP_S = float(os.environ.get("LIB_MIN_SLEEP", 60.0 / 18.0))  # ~18 req/min across the 3-key pool (owner cap: 4 concurrent/key)
 
 # module-level pacing + budget state
 _last_call_t: float = 0.0
@@ -134,7 +138,7 @@ DOCUMENT TEXT (truncated):
 {doc_text}
 ---
 Return only the JSON object, no prose."""
-    data = chat(model, [{"role": "user", "content": prompt}], max_tokens=900)
+    data = chat(model, [{"role": "user", "content": prompt}], max_tokens=2000)
     try:
         txt = data["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError) as e:

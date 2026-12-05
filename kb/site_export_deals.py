@@ -110,6 +110,12 @@ def _load(con, view: str) -> list[dict]:
     return out
 
 
+def _window_start(latest: dt.date, months: int) -> str:
+    """YYYY-MM of the oldest month in a `months`-month window ending at latest's month."""
+    idx = latest.year * 12 + latest.month - 1 - (months - 1)
+    return f"{idx // 12}-{idx % 12 + 1:02d}"
+
+
 def _bucket(items: list[dict], key: str, window: dt.date, months: int) -> dict[str, list]:
     """Bucket items into [window, window-months) keyed by YYYY-MM."""
     out: dict[str, list] = {}
@@ -199,6 +205,22 @@ def build_deals() -> Path:
             "latest_transaction_date": latest.isoformat(),
             "months": MONTHS,
         })
+        window_from = _window_start(latest, MONTHS)
+        meta["windows"] = {
+            "source_counts": "all-time deduped transaction rows (every date, oldest to latest_transaction_date)",
+            "monthly_5y": {
+                "from": window_from, "to": latest.strftime("%Y-%m"),
+                "counts": {k: sum(m["total"]["count"] for m in monthly[k]) for k in monthly},
+                "note": f"last {MONTHS} calendar months only; rows dated before {window_from} are in "
+                        "source_counts but not in the monthly series",
+            },
+            "latest_12_weeks": {
+                "counts": {k: sum(w["total"]["count"] for w in week_start[k]) for k in week_start},
+                "note": "newest 12 ISO weeks that contain at least one transaction",
+            },
+            "rows_before_monthly_window": {
+                k: sum(1 for it in data[k] if it["date"][:7] < window_from) for k in data},
+        }
         meta["dedup"] = ("transaction rows deduped by mention_count; mention_count = 0 "
                          "(unconfirmed) rows are dropped")
         meta["price_per_age"] = ("linear fit price_usd_m vs (deal year - built year); "

@@ -63,7 +63,14 @@ SYSTEM = (
     "(3) In `cited_facts` list the KEY of every fact whose number you used in the prose, "
     "copied exactly (e.g. \"cycle.capesize.p_peak\"). This is how the desk audits the maths.\n"
     "(4) stance is one of bullish|neutral|bearish|n/a; confidence high|medium|low.\n"
-    "(5) If the facts are too thin to answer, set status=insufficient_data and say what "
+    "(5) Calibrated wording: when a probability is within 0.05 of a zone cut (e.g. "
+    "P(peak) 0.601 against a 0.6 cut), call the zone call borderline, never \"firmly\" "
+    "or \"clearly\" in it. Never use intensifiers (firmly, strongly, sharply, "
+    "decisively, massively, clearly) that the numbers do not support.\n"
+    "(6) A fact line ending `[STALE]` is more than 14 days older than the newest data: "
+    "when you use it write \"as of <its date>\" explicitly next to the number and do "
+    "not present it as current.\n"
+    "(7) If the facts are too thin to answer, set status=insufficient_data and say what "
     "is missing instead of guessing.\n"
     "Reply as a single JSON object: "
     '{"answer_md": "...", "cited_facts": ["KEY", ...], "stance": "...", "confidence": "...", '
@@ -88,7 +95,8 @@ def _select(pool: list[dict], prefixes: list[str]) -> list[dict]:
 
 def _fact_lines(facts: list[dict]) -> str:
     return "\n".join(
-        f"{f['key']} | {f['label']} = {f['value']} {f['unit']} ({f['as_of']})".rstrip()
+        f"{f['key']} | {f['label']} = {f['value']} {f['unit']} ({f['as_of']})"
+        f"{' [STALE]' if f.get('stale') else ''}".rstrip()
         for f in facts)
 
 
