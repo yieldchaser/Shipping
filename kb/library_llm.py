@@ -21,12 +21,18 @@ from pathlib import Path
 import yaml
 
 BASE = "https://api.tokenlab.amd.com/v1/chat/completions"
+# LIB_PROVIDER=enclave routes calls through the Enclave router (same DeepSeek V4 Flash family,
+# separate capacity from Token Lab's 4-concurrent-per-key cap).
+if os.environ.get("LIB_PROVIDER") == "enclave":
+    BASE = "https://router.enclave.ai/v1/chat/completions"
 # Live keys after the 2026-12-04 revocation of _1.._7. _9/_10 are top-level
 # YAML entries; _8 is under refs. _key() reads both locations and rotates.
 KEY_NAMES = ["AMD_TOKENLAB_API_KEY_5", "AMD_TOKENLAB_API_KEY_6", "AMD_TOKENLAB_API_KEY_7", "AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10"]
 USER_AGENT = "shipping-kb/1.0"
 STOP_BUDGET_USD = 0.5
-if os.environ.get("LIB_KEYS"):  # parallel shards: one key pool per process
+if os.environ.get("LIB_PROVIDER") == "enclave":
+    KEY_NAMES = ["ENCLAVE_API_KEY"]
+elif os.environ.get("LIB_KEYS"):  # parallel shards: one key pool per process
     KEY_NAMES = [f"AMD_TOKENLAB_API_KEY_{k.strip()}" for k in os.environ["LIB_KEYS"].split(",") if k.strip()]
 MIN_SLEEP_S = float(os.environ.get("LIB_MIN_SLEEP", 60.0 / 18.0))  # ~18 req/min across the 3-key pool (owner cap: 4 concurrent/key)
 
@@ -68,6 +74,10 @@ def remaining_budget() -> float | None:
 
 
 def budget_safe() -> bool:
+    # LIB_MAX_SPEND caps this process's own spend (USD/points) for providers without a budget header
+    cap = float(os.environ.get("LIB_MAX_SPEND", "0") or 0)
+    if cap and _points >= cap:
+        return False
     return _last_budget_usd is None or _last_budget_usd >= STOP_BUDGET_USD
 
 

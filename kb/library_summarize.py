@@ -38,7 +38,7 @@ from kb.site_export import connect
 CACHE = ROOT / "kb/state/_library/summaries"
 CHECKPOINT = ROOT / "kb/state/_library/summarize_checkpoint.json"
 SHARD: tuple[int, int] | None = None
-MODEL = "DeepSeek-V4-Flash"
+MODEL = os.environ.get("LIB_MODEL", "DeepSeek-V4-Flash")
 MAX_CHARS = 24000          # ~6k tokens
 PACK_MAX_CHARS = 6000      # <= this -> 3 docs per call
 PACK_PER_CALL = 3

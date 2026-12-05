@@ -680,6 +680,9 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+RETIRED_EMBED_MODELS = {"nvidia/nemotron-3-embed-1b"}  # NIM 410 Gone since 2026-11-23
+
+
 def vec_append(con: duckdb.DuckDBPyConnection, args: argparse.Namespace) -> int:
     """Embed new distinct chunk texts (norm_sha not yet in vec_rows), then append+merge.
 
@@ -706,17 +709,22 @@ def vec_append(con: duckdb.DuckDBPyConnection, args: argparse.Namespace) -> int:
     print(f"new distinct texts to embed: {len(rows)}", flush=True)
     if not rows:
         return 0
+    if E.MODEL in RETIRED_EMBED_MODELS:
+        # NIM returns 410 Gone for this model since 2026-11-23. Its index can no longer grow;
+        # new chunks stay BM25/FTS-searchable and get dense vectors when vec_v35 (W14) is extended.
+        print(f"vec-append skipped: {E.MODEL} is retired (NIM 410); "
+              f"{len(rows)} texts await the vec_v35 append", flush=True)
+        return 0
     import tempfile
     shard = KB / "state" / "_w3" / "vec_append"
     shard.mkdir(parents=True, exist_ok=True)
-    (shard / "vec_rows.parquet").write_bytes(pq.write_table(
-        pa.table({"chunk_id": [r[1] for r in rows]})))
+    pq.write_table(pa.table({"chunk_id": [r[1] for r in rows]}), shard / "vec_rows.parquet")
     # embed via the same NIM path p4a_embed uses, writing to the shard dir
     tbl = con.execute(f"""
         SELECT chunk_id, context_prefix, body FROM chunk
         WHERE chunk_id IN (SELECT chunk_id FROM read_parquet('{shard.as_posix()}/vec_rows.parquet'))
     """).fetchdf()
-    texts = ((tbl.get("context_prefix") or "") + " " + (tbl.get("body") or "")).str[:E.MAX_CHARS]
+    texts = (tbl["context_prefix"].fillna("") + " " + tbl["body"].fillna("")).str[:E.MAX_CHARS]
     ids = tbl["chunk_id"].tolist()
     batches = []
     cur, cur_tok = [], 0
