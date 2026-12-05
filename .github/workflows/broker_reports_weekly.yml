@@ -43,7 +43,9 @@ jobs:
           git config user.email "bot@shipping"
 
       - name: Pull latest
-        run: git pull origin main --rebase || true
+        # Fresh runner checkout: hard-reset, never a rebase (a swallowed rebase
+        # conflict would poison the later commit with unmerged files).
+        run: git fetch -q origin main && git reset -q --hard origin/main
 
       - name: Scrape Multi-Broker Reports
         env:
@@ -58,6 +60,9 @@ jobs:
           python scripts/build_views.py || true
           python scripts/extract_demolition_pdfs.py || true
           python scripts/extract/orchestrate_incremental_ingest.py || true
+          # Advanced Shipping: rebuild the 5 series CSVs from every sidecar on disk (idempotent,
+          # dedup-aware, catches issues the per-PDF upsert missed). No || true: a real failure must fail the job.
+          python scripts/extract/publishers/run_advanced_shipping_tables.py --stack-only
           # Intermodal finance page (stocks, bunkers, macro): merge new issues into the series CSVs
           python scripts/extract/publishers/run_intermodal_finance.py --new-only || true
           # ...and the same page as text: append "Commodities & Ship Finance" to MDs that lack it (idempotent)
@@ -85,6 +90,10 @@ jobs:
           python scripts/audit/generate_cadence_audit.py || echo "::warning::generate_cadence_audit failed; corpus cadence/audit xlsx not refreshed this run"
           # Series that stopped joining new issues (the auto-join gap) show as a run warning
           python scripts/verify/series_freshness.py || echo "::warning::series_freshness: live series lag their publisher's newest parsed issue (see log)"
+          # Xclusiv annual chart snapshot: merge the gitignored sidecars into the committed long-run series
+          # (data/derived/xclusiv_chart_series.csv). No sidecars on a fresh checkout is expected and exits 0
+          # ("nothing to merge"); any OTHER failure must fail the job, so no || true here.
+          python scripts/extract/publishers/merge_xclusiv_charts.py
 
       - name: Commit & Push New Broker Reports
         run: |

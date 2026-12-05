@@ -41,7 +41,7 @@ jobs:
           git config user.email "bot@shipping"
 
       - name: Pull latest
-        run: git pull origin main --rebase || true
+        run: git fetch -q origin main && git reset -q --hard origin/main
 
       - name: Check for new reports
         id: check
@@ -132,22 +132,25 @@ jobs:
         run: |
           git config user.name "knowledge-bot"
           git config user.email "bot@shipping"
-          # Force-add artifacts but NEVER the local speed caches or the
-          # full-fidelity derived artefacts.
-          #
-          # `git add -f` OVERRIDES .gitignore, so anything not named here gets
-          # committed whether it is ignored or not. That is how signals.jsonl
-          # (92 MB) and section_index.jsonl (45 MB) were re-written into history
-          # every single day: only three cache files were excluded, and these two
-          # were not. signals.jsonl is now published as signals_public.jsonl
-          # (~2 MB, every record, every scalar field consumers read); the
-          # full-fidelity originals stay local to the runner.
-          git add -f knowledge/ data/derived/ \
+          # Stage only this workflow's own output paths. `git add -f data/derived/`
+          # wholesale overrode .gitignore and re-committed signals.jsonl (92 MB)
+          # every day; it also staged sibling files owned by other workflows and
+          # caused the unmerged-files commit failure on concurrent runs.
+          git add -f knowledge/ \
             -- ':!knowledge/manifests/derived_cache.json' \
                ':!knowledge/derived/.wiki_score_cache.json' \
                ':!knowledge/derived/.wiki_meta_cache.json' \
                ':!knowledge/derived/signals.jsonl' \
                ':!knowledge/derived/section_index.jsonl'
+          for f in \
+            data/derived/time_charter_rates.csv \
+            data/derived/iron_ore_restocking.csv \
+            data/derived/scrappage_prices.csv \
+            data/derived/tanker_forward_curves.csv \
+            data/derived/tanker_forward_curves_history.csv \
+            data/derived/alibra_tce_matrix.json; do
+            [ -e "$f" ] && git add -f "$f"
+          done
           if git diff --staged --quiet; then
             echo "No daily knowledge changes to commit."
             exit 0
@@ -175,14 +178,6 @@ jobs:
 
           git commit -m "knowledge: daily update $(date -u +%Y-%m-%d)"
 
-          for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "Push succeeded on attempt $attempt."
-              exit 0
-            fi
-            echo "Push race on attempt $attempt. Retrying in 10s..."
-            sleep 10
-          done
-
-          echo "Failed to push after 3 attempts."
-          exit 1
+          OWNED_PATHS='^(knowledge/|data/derived/(time_charter_rates\.csv|iron_ore_restocking\.csv|scrappage_prices\.csv|tanker_forward_curves\.csv|tanker_forward_curves_history\.csv|alibra_tce_matrix\.json))' \
+          FOREIGN_TAKE_UPSTREAM='^(data/derived/(gas_port_arrivals|port_stress_summary|predictive_freight_signals)\.json|data/geospatial/|data/views/|data/manifests/tanker_curve_state\.json)' \
+          bash scripts/ci/rebase_push.sh

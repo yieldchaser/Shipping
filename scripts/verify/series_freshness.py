@@ -35,6 +35,9 @@ SOURCES = [
     (r"^drewry_ais_", "drewry/ais", 10),
     (r"^drewry_", "drewry/opinions", 10),
     (r"^(compare_vs_)?clarksons_", "clarksons", 10),
+    # the dry-bulk growth figures come from the Fearnleys dry-bulk-weekly issues (data/extracted/md/fearnleys-md),
+    # NOT the Fearnpulse weekly digest (data/extracted/md/fearnleys); the name filter narrows to dry-bulk-weekly MDs
+    (r"^fearnleys_drybulk_growth_series", "fearnleys-md", 10),
     (r"^ism_handy_", "ism", 35),          # the Handy edition comes every 4th week, coasters in between
     (r"^ism_coaster_", "ism", 10),        # chart series: the newest point is the week before the issue
     (r"^([a-z]+)_", None, 6),              # default: the first word is the MD folder
@@ -73,6 +76,9 @@ OCCASIONAL = {   # printed only in some issues: name -> reason
     "signal_vessel_counts_series": "counts are text only in some monitors (W41 2026 prints Table 2 as a screenshot)",
     "seabrokers_renewables_and_ets_series": "feature article in some issues only",
     "carriers_demolition_series": "weeks with no demolition deal print \"None Reported\" (W39-W41 2026, checked on the PDFs)",
+    "gms_demolition_sales_series": "weeks with no fresh recycling sale print \"NO MARKET SALES REPORTED\" (W43-W48 2026, checked on the MDs)",
+    "advanced_shipping_demo_sales_series": "Demolition Sales section printed in some issues only (W45-W48 2026 have no section, checked on the MDs)",
+    "seabrokers_fleet_moves_series": "ARRIVALS/DEPARTURES printed as tables some months, plain-text lists others (October 2026 is text, not a table)",
 }
 DATE_COLS = ("issue_date", "report_date", "date", "as_of_date", "week_ending")
 ISO = re.compile(r"(20\d\d)-(\d\d)-(\d\d)")
@@ -116,15 +122,32 @@ def md_date(md: Path) -> str | None:
         return None
 
 
-_md_cache: dict[str, str | None] = {}
+_md_cache: dict[tuple[str, str | None], str | None] = {}
+
+# Series whose publisher prints alternate editions: the freshness gate must compare
+# against the MDs of the matching edition, not every MD of the publisher (ISM alternates
+# coaster and handy issues; the newest coaster must not mask a stalled handy series).
+MD_NAME_FILTER = {
+    "ism_handy_freight_series": lambda n: "handy" in n or "supramax" in n,
+    # Fearnleys publishes dry-bulk-weekly issues, monthly market outlooks and tanker/LNG/VLGC
+    # wrap-ups in the same folder; only the dry-bulk-weekly issues feed this series, so the newest
+    # outlook/tanker MD must not mask a stalled weekly growth series.
+    "fearnleys_drybulk_growth_series": lambda n: "dry-bulk-weekly" in n,
+}
 
 
-def md_newest(folder: str) -> str | None:
-    if folder not in _md_cache:
+def md_newest(folder: str, name: str | None = None) -> str | None:
+    filt = MD_NAME_FILTER.get(name or "")
+    key = (folder, name if filt else None)
+    if key not in _md_cache:
         d = MD / folder
-        dates = [x for x in (md_date(p) for p in d.rglob("*.md")) if x] if d.is_dir() else []
-        _md_cache[folder] = max(dates) if dates else None
-    return _md_cache[folder]
+        if filt:
+            md_files = [p for p in d.rglob("*.md") if filt(p.name.lower())] if d.is_dir() else []
+        else:
+            md_files = list(d.rglob("*.md")) if d.is_dir() else []
+        dates = [x for x in (md_date(p) for p in md_files) if x]
+        _md_cache[key] = max(dates) if dates else None
+    return _md_cache[key]
 
 
 def folder_for(name: str) -> tuple[str | None, int]:
@@ -145,7 +168,7 @@ def main() -> int:
         name = p.stem
         folder, lag = folder_for(name)
         s_new = series_newest(p)
-        m_new = md_newest(folder) if folder else None
+        m_new = md_newest(folder, name) if folder else None
         if not (s_new and m_new):
             continue
         behind = (dt.date.fromisoformat(m_new) - dt.date.fromisoformat(s_new)).days

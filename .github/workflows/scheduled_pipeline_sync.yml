@@ -57,5 +57,8 @@ jobs:
             exit 0
           fi
           git commit -m "Auto-update derived cargo, chokepoint, and analytics caches [skip ci]"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD:main || true
+          # Rebase over concurrent bot pushes; conflicts in files other workflows
+          # regenerate take upstream, everything else fails loudly (never `|| true`).
+          OWNED_PATHS='^(data/(cargo|congestion|supply|views/signal/vessel_voyages_lookup\.json)/)' \
+          FOREIGN_TAKE_UPSTREAM='^(data/derived/|data/geospatial/|data/etf/snapshots/|data/provenance/|data/clarksons/)' \
+          bash scripts/ci/rebase_push.sh

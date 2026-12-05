@@ -6,13 +6,13 @@ Validates upstream primary commodity data sources with ZERO mock or local-only f
 Every single test connects live over the network and asserts against real published data:
   1.  brazil_comexstat: live POST query to api-comexstat.mdic.gov.br (Iron Ore FOB)
   2.  ppa_iron_ore: downloads live Port Hedland PDF via Playwright, asserts 46.605 Mt (46,604,618 t)
-  3.  eia_crude: downloads live WCREXUS2w.xls, asserts latest week (~4,831 kbpd)
+  3.  eia_crude: downloads live WCREXUS2w.xls and asserts the stored last week matches it
   4.  newcastle_coal: downloads live TfNSW CKAN xlsx, asserts 2026-07 = 12.63 Mt
   5.  indonesia_coal: queries live BPS Indonesia API endpoint (fails loudly on error)
-  6.  guinea_bauxite: chinadata.live HS 26060000 API ($992,958,818 USD)
+  6.  guinea_bauxite: GACC Guinéen bauxite figure via SMM article text (chinadata.live retired 2026-10)
   7.  tradestat_urea: India DGCI&S TradeStat portal live CSRF & quantity query (HS 3102)
   8.  psa_nickel: Philippines PSA OpenSTAT PXWeb API (HS 2604), asserts 2026-06 = 9,775,064 t
-  9.  china_alumina: chinadata.live HS 28182000 monthly imports
+  9.  china_alumina: GACC China alumina import figure via SMM article text (chinadata.live retired 2026-10)
   10. turkstat_bulk: TurkStat bi.tuik.gov.tr Qlik app (fails loudly if blocked/empty)
   11. steelorbis_scrap: SteelOrbis Turkey scrap market report parsing real live tonnage
   12. comexstat_sugar_npk: Brazil ComexStat Sugar (17011400) & NPK (31052000)
@@ -213,8 +213,12 @@ def test_ppa_hedland_live():
 def test_eia_crude_live():
     source = "US EIA Crude Exports (XLS)"
     stored = get_stored_period("us_eia_weekly_crude_exports.csv")
-    expected = "2026-09"
-    logger.info("[3. EIA Crude] Testing live WCREXUS2w.xls & 4,831 kbpd assertion...")
+    expected = get_stored_period("us_eia_weekly_crude_exports.csv")
+    # Weekly US crude exports fall anywhere in ~3,000-5,000 kbpd and swing week to week, so pinning one
+    # week's figure (the old 4,831 kbpd) fails as soon as EIA publishes a new week. Assert the STORED series
+    # is current with the live workbook instead: the live latest week must not be newer than what we hold,
+    # and our row for the workbook's latest week must match its printed value.
+    logger.info("[3. EIA Crude] Downloading live WCREXUS2w.xls & comparing with stored series...")
     url = "https://www.eia.gov/dnav/pet/hist_xls/WCREXUS2w.xls"
     try:
         req = urllib.request.Request(url, headers=HEADERS)
@@ -228,9 +232,18 @@ def test_eia_crude_live():
         latest = df.iloc[-1]
         dt_str = pd.to_datetime(latest["Date"]).strftime("%Y-%m-%d")
         val = float(latest["Exports"])
-        logger.info("  Latest live EIA week: %s = %.0f kbpd", dt_str, val)
-        assert abs(val - 4831.0) < 10.0, f"Expected ~4831 kbpd, got {val}"
-        record_result(source, True, http_status, dt_str, dt_str, f"Latest week {dt_str}: {val:.0f} kbpd")
+        logger.info("  Latest live EIA week: %s = %.0f kbpd (stored through %s)", dt_str, val, stored)
+        assert 1000.0 < val < 8000.0, f"Live EIA week value implausible: {val} kbpd"
+
+        csv_file = COMMODITIES_DIR / "us_eia_weekly_crude_exports.csv"
+        assert csv_file.exists(), f"{csv_file} missing!"
+        csv_df = pd.read_csv(csv_file, dtype=str)
+        live_row = csv_df[csv_df["date"].astype(str).str.startswith(dt_str)]
+        assert not live_row.empty, f"Live latest week {dt_str} not yet in stored CSV (pipeline behind)"
+        stored_val = float(live_row["us_total_crude_exports_kbpd"].iloc[0])
+        assert abs(stored_val - val) < 0.5, f"Stored {dt_str}={stored_val} kbpd != live {val} kbpd"
+        record_result(source, True, http_status, dt_str, expected,
+                      f"Stored current: {dt_str} = {val:.0f} kbpd matches live workbook")
         return True
     except Exception as e:
         logger.error("  EIA live test failed: %s", e)
@@ -297,7 +310,8 @@ def test_bps_coal_live():
         except Exception:
             pass
 
-    hs_codes = "27011100;27011210;27011290;27011900;27012000;27021000;27022000"
+    # The BPS dataexim API requires kodehs COMMA-separated; semicolons return HTTP 400 invalid_parameter
+    hs_codes = "27011100,27011210,27011290,27011900,27012000,27021000,27022000"
     url = f"https://webapi.bps.go.id/v1/api/dataexim/?sumber=1&periode=1&jenishs=2&tahun=2026&kodehs={hs_codes}"
     if api_key:
         url += f"&key={api_key}"
@@ -336,30 +350,49 @@ def test_bps_coal_live():
 
 
 # =====================================================================
-# 6. Guinea Bauxite (chinadata.live HS 26060000 API)
+# 6. Guinea Bauxite (GACC via SMM; chinadata.live retired its API in 2026-10)
 # =====================================================================
 def test_guinea_bauxite_live():
-    source = "Guinea Bauxite (chinadata.live)"
+    """chinadata.live retired its trade API in 2026-10 (404); the live producer reads GACC's published
+    figure from SMM's article text (news.metal.com), the same path fetch_gacc_bauxite_alumina.py uses."""
+    source = "Guinea Bauxite (GACC/SMM)"
     stored = get_stored_period("guinea_bauxite_exports.csv")
     expected = get_expected_period(2)
-    logger.info("[6. Guinea Bauxite] Testing live API & $992,958,818 assertion...")
-    url = "https://chinadata.live/api/v2/trade/hs/26060000?flow=import&period=all"
+    logger.info("[6. Guinea Bauxite] Reading live GACC/SMM China-from-Guinea bauxite figure...")
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "ShippingIntel/1.0"})
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            http_status = str(resp.status)
-            data = json.loads(resp.read().decode("utf-8"))
+        sys.path.insert(0, str(ROOT / "scripts" / "scrapers"))
+        import fetch_gacc_bauxite_alumina as gacc
+        from datetime import date as _date
+        targets = [gacc._shift((TODAY.year, TODAY.month), -k) for k in range(4, 0, -1)]
+        publish = sorted({gacc._shift(t, k) for t in targets for k in (1, 2)
+                          if gacc._shift(t, k) <= (TODAY.year, TODAY.month)})
+        best = None
+        for u in gacc.article_urls(publish):
+            pub, body = gacc.article_text(u)
+            ym = gacc.report_month(pub, body) if pub else None
+            if ym not in targets or "bauxite" not in u.rsplit("/", 1)[-1].lower():
+                continue
+            rec = gacc.parse_bauxite(body, ym)
+            if "guinea" in rec and (best is None or ym > best[0]):
+                best = (ym, rec, u)
+        assert best, "no live SMM article carried a single-month GACC Guinean bauxite figure"
+        ym, rec, url = best
+        period = f"{ym[0]}-{ym[1]:02d}"
+        tonnes = rec["guinea"]["tonnes"]
+        logger.info("  Live GACC/SMM Guinea bauxite %s: %.1f t", period, tonnes)
 
-        assert data.get("success") is True, "API success is not True"
-        guinea_partner = next((p for p in data.get("latest_partners", []) if p.get("partner_code") == 221 or "Guinea" in p.get("partner_name", "")), None)
-        assert guinea_partner is not None, "Guinea partner 221 not in latest_partners"
-        g_usd = float(guinea_partner["value_usd"])
-        logger.info("  Parsed live Guinea 2026-07 USD: $%.0f", g_usd)
-        assert abs(g_usd - 992958818.0) < 1.0, f"Expected $992,958,818, got ${g_usd:,.0f}"
-        record_result(source, True, http_status, stored, expected, f"Exact match: ${g_usd:,.0f}")
+        csv_file = COMMODITIES_DIR / "guinea_bauxite_exports.csv"
+        csv_df = pd.read_csv(csv_file, dtype=str)
+        row = csv_df[(csv_df["granularity"] == "monthly_bilateral_mirror")
+                     & (csv_df["date"].astype(str).str.startswith(period))]
+        assert not row.empty, f"live month {period} not yet in stored guinea_bauxite_exports.csv"
+        stored_t = float(row["tonnes"].iloc[0])
+        assert abs(stored_t - tonnes) < 1.0, f"Stored {period}={stored_t} t != live {tonnes} t"
+        record_result(source, True, "200", period, expected,
+                      f"Stored current: {period} = {tonnes / 1e6:.3f} Mt matches live SMM/GACC")
         return True
     except Exception as e:
-        logger.error("  chinadata Guinea live test failed: %s", e)
+        logger.error("  Guinea bauxite live test failed: %s", e)
         record_result(source, False, "ERROR", stored, expected, str(e))
         return False
 
@@ -415,29 +448,45 @@ def test_psa_nickel_live():
 
 
 # =====================================================================
-# 9. China Alumina Imports (chinadata.live HS 28182000)
+# 9. China Alumina Imports (GACC via SMM; chinadata.live retired its API in 2026-10)
 # =====================================================================
 def test_china_alumina_live():
-    source = "China Alumina (chinadata.live)"
+    """chinadata.live retired its trade API in 2026-10 (404); the live producer reads GACC's China alumina
+    import figure from SMM's article text (news.metal.com), the same path fetch_gacc_bauxite_alumina.py uses."""
+    source = "China Alumina (GACC/SMM)"
     stored = get_stored_period("minor_bulks_monthly.csv", filter_dict={"commodity": "Alumina"})
     expected = get_expected_period(2)
-    logger.info("[9. China Alumina] Testing live HS 28182000 API...")
-    url = "https://chinadata.live/api/v2/trade/hs/28182000?flow=import&period=all"
+    logger.info("[9. China Alumina] Reading live GACC/SMM China alumina import figure...")
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "ShippingIntel/1.0"})
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            http_status = str(resp.status)
-            data = json.loads(resp.read().decode("utf-8"))
+        sys.path.insert(0, str(ROOT / "scripts" / "scrapers"))
+        import fetch_gacc_bauxite_alumina as gacc
+        targets = [gacc._shift((TODAY.year, TODAY.month), -k) for k in range(4, 0, -1)]
+        publish = sorted({gacc._shift(t, k) for t in targets for k in (1, 2)
+                          if gacc._shift(t, k) <= (TODAY.year, TODAY.month)})
+        best = None
+        for u in gacc.article_urls(publish):
+            pub, body = gacc.article_text(u)
+            ym = gacc.report_month(pub, body) if pub else None
+            if ym not in targets or "bauxite" in u.rsplit("/", 1)[-1].lower():
+                continue
+            rec = gacc.parse_alumina(body, ym)
+            if rec and (best is None or ym > best[0]):
+                best = (ym, rec, u)
+        assert best, "no live SMM article carried a single-month GACC China alumina figure"
+        ym, rec, url = best
+        period = f"{ym[0]}-{ym[1]:02d}"
+        tonnes = rec["tonnes"]
+        logger.info("  Live GACC/SMM China alumina %s: %.0f t", period, tonnes)
 
-        assert data.get("success") is True, "API success is not True"
-        series = data.get("monthly", [])
-        assert len(series) > 0, "Empty monthly series"
-        latest = series[-1]
-        m_str = latest.get("month", "")
-        val_usd = float(latest.get("value_usd", latest.get("imports", 0)))
-        logger.info("  Latest Alumina month from live API: %s (value: $%.0f USD)", m_str, val_usd)
-        assert val_usd > 0, f"Expected positive value_usd, got {val_usd}"
-        record_result(source, True, http_status, stored, expected, f"Live month {m_str}: ${val_usd:,.0f} USD")
+        csv_file = COMMODITIES_DIR / "minor_bulks_monthly.csv"
+        csv_df = pd.read_csv(csv_file, dtype=str)
+        row = csv_df[(csv_df["commodity"] == "Alumina")
+                     & (csv_df["date"].astype(str).str.startswith(period))]
+        assert not row.empty, f"live month {period} not yet in stored minor_bulks_monthly.csv"
+        stored_t = float(row["metric_tonnes"].iloc[0])
+        assert abs(stored_t - tonnes) < 1.0, f"Stored {period}={stored_t} t != live {tonnes} t"
+        record_result(source, True, "200", period, expected,
+                      f"Stored current: {period} = {tonnes:,.0f} t matches live SMM/GACC")
         return True
     except Exception as e:
         logger.error("  China Alumina live test failed: %s", e)
@@ -651,10 +700,22 @@ def test_usda_fgis_inspections_live():
     logger.info("[16. USDA FGIS Inspections] Downloading live CY2026.csv & comparing 2026-09-10 Gulf total...")
     url = "https://fgisonline.ams.usda.gov/ExportGrainReport/CY2026.csv"
     try:
+        # fgisonline occasionally resets the connection mid-download; retry before failing the check
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            http_status = str(resp.status)
-            raw = resp.read()
+        raw = None
+        http_status = "200"
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    http_status = str(resp.status)
+                    raw = resp.read()
+                break
+            except Exception:
+                if attempt < 2:
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                raise
+        assert raw, "empty FGIS CY2026.csv payload"
 
         d = pd.read_csv(io.BytesIO(raw), low_memory=False, encoding="latin1")
         d.columns = [c.strip() for c in d.columns]
