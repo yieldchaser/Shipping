@@ -492,12 +492,101 @@ def insert_gated(con: duckdb.DuckDBPyConnection, gated: list[dict]) -> dict:
             "drops": dict(drops), "provisioned": provisioned, "chunks": len(cids)}
 
 
+# --------------------------------------------------------------------------- rules (W16, no LLM)
+def resolve_extractor(requested: str | None) -> str:
+    """`--extractor` value, overridden by env KB_EXTRACTOR; one of rules|llm|auto (default auto)."""
+    mode = (os.environ.get("KB_EXTRACTOR") or requested or "auto").strip().lower()
+    if mode not in ("rules", "llm", "auto"):
+        raise SystemExit(f"--extractor / KB_EXTRACTOR must be rules|llm|auto, got {mode!r}")
+    return mode
+
+
+def llm_key_works() -> bool:
+    """True only if a pinned AMD key answers a 4-token probe (auto mode runs the LLM only then)."""
+    try:
+        _pin_amd_keys()
+        _patch_user_agent()
+        LR.chat(W3_MODEL, [{"role": "user", "content": "ok"}], max_tokens=4, timeout_s=30)
+        return True
+    except BaseException as exc:  # noqa: BLE001 - SystemExit from key pinning counts as "no key"
+        print(f"[extractor] LLM probe failed ({type(exc).__name__}); using rules only", flush=True)
+        return False
+
+
+_LINKER = None
+
+
+def rules_extract(con: duckdb.DuckDBPyConnection, d: dict, chunk_rows: list[list], sent_rows: list[list],
+                  secs: list[dict]) -> dict:
+    """Deterministic extraction for one document; see kb/extract_rules. Returns {observations, gated, ...}."""
+    global _LINKER
+    from extract_rules import extract_doc
+    from extract_rules.linker import Linker
+    if _LINKER is None:
+        _LINKER = Linker.from_con(con)
+    heading = {s["section_id"]: s["heading_path"] for s in secs}
+    sents: dict[str, list] = defaultdict(list)
+    for cid, sid, a, b in sent_rows:
+        sents[cid].append((sid, a, b))
+    chunks = [{"chunk_id": r[0], "ord": r[3], "kind": r[4], "body": r[6], "extract": bool(r[13]),
+               "heading_path": heading.get(r[2]) or "", "sentences": sents.get(r[0], [])} for r in chunk_rows]
+    doc = {"doc_id": d["doc_id"], "publisher_id": d["publisher_id"], "doc_type": d["doc_type"],
+           "published_at": d["published_at"], "title": d.get("title")}
+    return extract_doc(doc, chunks, _LINKER, strict=False)
+
+
+_CI_COVERED: dict[str, bool] = {}
+
+
+def ci_covers(con: duckdb.DuckDBPyConnection, publisher_id: str) -> bool:
+    """True when the CI table parsers already feed this publisher's observations (non-rules method).
+
+    Rule observations for such a publisher would sit beside the curated CI series as a second,
+    lower-precision copy of the same printed cells (W16 eval: precision 0.71 on covered tables), so
+    they are skipped; claims/events/edges from the rules still go in.
+    """
+    if publisher_id not in _CI_COVERED:
+        _CI_COVERED[publisher_id] = con.execute(
+            "SELECT 1 FROM observation o JOIN document d USING (doc_id) WHERE d.publisher_id = ? "
+            "AND coalesce(o.method, '') NOT LIKE 'rules:%' LIMIT 1", [publisher_id]).fetchone() is not None
+    return _CI_COVERED[publisher_id]
+
+
+def insert_observations(con: duckdb.DuckDBPyConnection, doc_id: str, obs: list[dict],
+                        publisher_id: str | None = None) -> int:
+    """Rule observations -> series + observation rows (idempotent per doc; method `rules:*`)."""
+    con.execute("DELETE FROM observation WHERE doc_id=? AND method LIKE 'rules:%'", [doc_id])
+    if not obs or (publisher_id and ci_covers(con, publisher_id)):
+        return 0
+    series = {}
+    for o in obs:
+        series.setdefault(o["series_id"], (o["series_id"], o["series_key"], o["unit"], None, None, None, None,
+                                           o["method"], json.dumps({"mode": "rules", "provenance": o["provenance"],
+                                                                    "measurement": o["measurement"],
+                                                                    "entity_signature": o["entity"]})))
+    con.executemany("INSERT INTO series (series_id, name, unit, currency, basis, frequency, entity_ids, source_csv,"
+                    " definition) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING", list(series.values()))
+    rows = []
+    for o in obs:
+        oid = int(hashlib.sha256(f"{o['doc_id']}|{o['chunk_id']}|{o['row_ord']}|{o['col_ord']}".encode())
+                  .hexdigest()[:15], 16)
+        rows.append([oid, o["series_id"], o["period_from"], o["period_to"], o["value"], o["unit"], o["raw_cell"],
+                     o["doc_id"], o["table_ord"], o["row_ord"], o["col_ord"], o["published_at"], o["method"],
+                     o["provenance"]])
+    con.executemany("INSERT INTO observation (obs_id, series_id, period_from, period_to, value, unit, raw_cell,"
+                    " doc_id, table_ord, row_ord, col_ord, published_at, method, provenance)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING", rows)
+    con.commit()
+    return len(rows)
+
+
 # --------------------------------------------------------------------------- batch flow
 def ingest_batch(con: duckdb.DuckDBPyConnection, docs: list[dict], first_by_norm: dict[str, str],
                  ac, pattern_by_id, attrs_by_eid, imo_to_eid,
-                 do_extract: bool = True) -> dict:
+                 do_extract: bool = True, extractor: str = "llm") -> dict:
     """Run all phases for a batch of docs; returns per-doc counts."""
     counts_by_doc: dict[str, dict] = {}
+    rules_gated: dict[str, list[dict]] = {}
     for d in docs:
         t0 = time.time()
         counts = {"chunks": 0, "claims": 0, "events": 0, "edges": 0, "extract_chunks": 0}
@@ -507,12 +596,21 @@ def ingest_batch(con: duckdb.DuckDBPyConnection, docs: list[dict], first_by_norm
         chunk_rows, sent_rows, st = chunk_rows_for(con, d, secs, first_by_norm)
         tags = tag_doc_chunks(con, chunk_rows, ac, pattern_by_id, attrs_by_eid, imo_to_eid)
         insert_chunks(con, chunk_rows, sent_rows, tags)
+        if do_extract and extractor in ("rules", "auto"):
+            rr = rules_extract(con, d, chunk_rows, sent_rows, secs)
+            rules_gated[d["doc_id"]] = rr["gated"]
+            counts["observations"] = insert_observations(con, d["doc_id"], rr["observations"], d["publisher_id"])
         counts["chunks"] = int(st["chunks"])
         counts["extract_chunks"] = int(st["extract"])
         counts["wall_s"] = round(time.time() - t0, 1)
         counts_by_doc[d["doc_id"]] = counts
 
-    if do_extract and docs:
+    if do_extract and docs and extractor in ("rules", "auto"):
+        for d in docs:
+            ins = insert_gated(con, rules_gated.get(d["doc_id"], []))
+            counts_by_doc[d["doc_id"]].update({"claims": int(ins["claim"]), "events": int(ins["event"]),
+                                               "edges": int(ins["edge"])})
+    if do_extract and docs and extractor in ("llm", "auto"):
         doc_ids = [d["doc_id"] for d in docs]
         packs = pack_for_docs(con, doc_ids)
         ext = {"packs": 0, "jobs": 0, "ok": 0, "cached": 0, "errors": 0, "retries": 0,
@@ -528,9 +626,8 @@ def ingest_batch(con: duckdb.DuckDBPyConnection, docs: list[dict], first_by_norm
         for d in docs:
             g = by_doc.get(d["doc_id"], [])
             ins = insert_gated(con, g)
-            counts_by_doc[d["doc_id"]]["claims"] = int(ins["claim"])
-            counts_by_doc[d["doc_id"]]["events"] = int(ins["event"])
-            counts_by_doc[d["doc_id"]]["edges"] = int(ins["edge"])
+            for k_, v_ in (("claims", "claim"), ("events", "event"), ("edges", "edge")):
+                counts_by_doc[d["doc_id"]][k_] = max(int(counts_by_doc[d["doc_id"]].get(k_) or 0), int(ins[v_]))
         return {"per_doc": counts_by_doc, "extraction": ext, "gated": len(gated_all)}
     return {"per_doc": counts_by_doc, "extraction": None, "gated": 0}
 
@@ -542,6 +639,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--since", default=None, help="only docs published >= this date (YYYY-MM-DD)")
     ap.add_argument("--limit", type=int, default=0, help="max docs (small test run)")
     ap.add_argument("--skip-extract", action="store_true", help="chunk+tag only, no LLM")
+    ap.add_argument("--extractor", choices=("rules", "llm", "auto"), default="auto",
+                    help="rules = deterministic kb/extract_rules (no LLM); llm = AMD LLM packs; auto = rules, then"
+                         " LLM on top only if a key answers a probe. Env KB_EXTRACTOR overrides.")
     ap.add_argument("--force", action="store_true", help="re-ingest already-done docs")
     ap.add_argument("--no-pin", action="store_true", help="do not restrict AMD keys (debug only)")
     ap.add_argument("--vec-append", action="store_true", help="embed new distinct texts, append+merge vec")
@@ -556,9 +656,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ledger", default=None, help="override ledger.sqlite path (tests)")
     args = ap.parse_args(argv)
 
-    if not args.no_pin:
-        _pin_amd_keys()
-    _patch_user_agent()
+    mode = resolve_extractor(args.extractor)
+    if mode == "auto" and not args.skip_extract and not args.vec_append:
+        mode = "auto" if llm_key_works() else "rules"
+    elif mode == "llm" or (mode == "auto" and args.vec_append):
+        if not args.no_pin:
+            _pin_amd_keys()
+        _patch_user_agent()
+    print(f"extractor mode: {mode}", flush=True)
     if args.ledger:
         R.LEDGER = Path(args.ledger)
 
@@ -631,7 +736,8 @@ def main(argv: list[str] | None = None) -> int:
         chunk = todo[i:i + BATCH_DOCS]
         try:
             res = ingest_batch(con, chunk, first_by_norm, ac, pattern_by_id,
-                               attrs_by_eid, imo_to_eid, do_extract=not args.skip_extract)
+                               attrs_by_eid, imo_to_eid, do_extract=not args.skip_extract,
+                               extractor=mode)
         except Exception as exc:  # noqa: BLE001 - batch-level failure; journal each doc as error
             for d in chunk:
                 journal_mark(con, d["doc_id"], "error", error=f"{type(exc).__name__}: {exc}")
