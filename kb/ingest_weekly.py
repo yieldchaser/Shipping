@@ -468,13 +468,13 @@ def insert_gated(con: duckdb.DuckDBPyConnection, gated: list[dict]) -> dict:
             eph = ",".join("?" * len(eids))
             con.execute(f"DELETE FROM event_role WHERE event_id IN ({eph})", eids)
         if rows_out["edge"]:
-            con.executemany("INSERT INTO edge VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows_out["edge"])
+            con.executemany("INSERT OR IGNORE INTO edge VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows_out["edge"])
         if rows_out["event"]:
-            con.executemany("INSERT INTO event VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows_out["event"])
+            con.executemany("INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows_out["event"])
         if rows_out["event_role"]:
-            con.executemany("INSERT INTO event_role VALUES (?,?,?)", rows_out["event_role"])
+            con.executemany("INSERT INTO event_role VALUES (?,?,?)", list(dict.fromkeys(tuple(r) for r in rows_out["event_role"])))
         if rows_out["claim"]:
-            con.executemany("INSERT INTO claim VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", rows_out["claim"])
+            con.executemany("INSERT OR IGNORE INTO claim VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", rows_out["claim"])
         ents: set[str] = set()
         for _kind, _rid, _cid, refs_ in built["record_refs"]:
             ents |= refs_
