@@ -96,12 +96,31 @@ def parse_gfm_table(lines, header_pred, rows_pred=None):
     return None, []
 
 
+_FIX_SEP = r"\s*(?:,|—|–|-)\s*"
+# The report's fixture prose changed shape twice in 2026. W25..W42: "blt YYYY, NNNN teu, geared,
+# Fixed to X for N-M mos at USD R"; W43+: "mos" became "months"; W45+ the report prints
+# "YYYY-built, NNNN TEU, gearless — fixed/extended with X for N-M months at USD/EUR R" (dash not comma),
+# "fixed for N months to X at USD R per day" (period before the account), and two slips (MACAO:
+# "Extended with 16-18 months" with no account; MARTI SPIRIT: "Extended with for 22-25 months");
+# PICTOR (W41) has no period at all ("Extended with EIMSKIP at USD R"). One regex covers all four forms.
 FIX_RX = re.compile(
-    r"(?P<name>[A-Z0-9][A-Za-z0-9 .'&/\-]+?),\s*blt\s*(?P<built>\d{4}),\s*"
-    r"(?P<teu>[\d,]+)\s*teu,\s*(?:(?P<teu14>[\d,]+)\s*@14,\s*)?"
-    r"(?P<gear>geared|gless|gearless),\s*"
-    r"(?:Fixed to|Extended with|Fixed with|Extended to)\s+(?P<account>.+?)\s+for\s+"
-    r"(?P<period>\d+(?:\s*-\s*\d+)?)\s*mos?\s+at\s+USD\s+(?P<rate>[\d,]+)")
+    r"(?P<name>[A-Z][A-Za-z0-9 .'&/()\-]+?)\s*,\s*"
+    r"(?:(?:blt\s+)?(?P<built>\d{4})(?:-built)?)\s*,\s*"
+    r"(?P<teu>[\d,]+)\s*teu\s*,\s*"
+    r"(?:(?P<teu14>[\d,]+)\s*@14\s*,\s*)?"
+    r"(?P<gear>geared|gearless|gless)" + _FIX_SEP +
+    r"(?:"
+    r"(?:fixed|extended)\s+(?:to|with)\s+(?P<account_bf>.+?)\s+for\s+"
+    r"(?P<period1>\d+(?:\s*-\s*\d+)?)\s*mo(?:n(?:ths?)?|s)?\s+(?:at\s+)?(?P<cur1>USD|EUR|EU|€)\s+(?P<rate1>[\d,]+)"
+    r"|fixed\s+for\s+(?P<period2>\d+(?:\s*-\s*\d+)?)\s*mo(?:n(?:ths?)?|s)?\s+to\s+"
+    r"(?P<account_af>.+?)\s+(?:at\s+)?(?P<cur2>USD|EUR|EU|€)\s+(?P<rate2>[\d,]+)"
+    r"|(?:fixed|extended)\s+(?:to|with)\s+(?:for\s+)?"
+    r"(?P<period3>\d+(?:\s*-\s*\d+)?)\s*mo(?:n(?:ths?)?|s)?\s+(?:at\s+)?(?P<cur3>USD|EUR|EU|€)\s+(?P<rate3>[\d,]+)"
+    r"|(?:fixed|extended)\s+(?:to|with)\s+(?P<account_np>.+?)\s+"
+    r"(?:at\s+)?(?P<cur_np>USD|EUR|EU|€)\s+(?P<rate_np>[\d,]+)"
+    r")", re.I)
+
+_FIX_MARKER = re.compile(r"(?i)(?:\*{0,2})?(?:some\s+)?reported\s+fixtures?:?")
 
 
 _MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
@@ -136,24 +155,40 @@ def fixture_period(cell):
 
 
 def parse_fixtures_prose(lines):
+    """Fixture prose records, one per line of the CONTAINERSHIP MARKET section.
+
+    The heading varies across eras ("Some reported fixtures:", "Reported fixture:", "*Reported
+    fixtures*") and a line can carry several fixtures with the heading mid-sentence in the
+    compressed MDs (W22/W27/W29/W30/...), so the marker is stripped and the regex is run per line.
+    """
     text = "\n".join(lines)
-    m = re.search(r"Some reported fixtures:(.*?)(?:\n#|\Z)", text, re.S)
-    if not m:
-        return []
-    seg = re.sub(r"[*_]", "", m.group(1))
+    # Only look inside the containership section: the secondhand/geared "teu" VHSS table rows do not
+    # carry "fixed/extends" verbs, but the fixtures marker text never appears elsewhere anyway.
+    m = re.search(r"^#+\s*\*{0,2}CONTAINERSHIP MARKET", text, re.M | re.I)
+    if m:
+        nxt = re.search(r"^#+", text[m.end():], re.M)
+        text = text[m.end():m.end() + (nxt.start() if nxt else 0)]
     out = []
-    for mm in FIX_RX.finditer(seg):
-        g = mm.groupdict()
-        out.append({
-            "vessel_name": g["name"].strip(),
-            "built": g["built"],
-            "teu": g["teu"].replace(",", ""),
-            "teu_14": (g["teu14"] or "").replace(",", ""),
-            "gear": "YES" if g["gear"] == "geared" else "NO",
-            "account": g["account"].strip(),
-            "period_mos": re.sub(r"\s*-\s*", "-", g["period"]),
-            "rate_usd_day": fixture_rate(g["rate"])[0], "rate_eur_day": fixture_rate(g["rate"])[1],
-        })
+    for ln in text.splitlines():
+        s = re.sub(r"[*_]", "", ln).strip()
+        mmk = _FIX_MARKER.search(s)
+        if mmk:
+            s = s[mmk.end():]
+        for mm in FIX_RX.finditer(s):
+            g = mm.groupdict()
+            rate = g["rate1"] or g["rate2"] or g["rate3"] or g["rate_np"] or ""
+            cur = g["cur1"] or g["cur2"] or g["cur3"] or g["cur_np"] or "USD"
+            out.append({
+                "vessel_name": g["name"].strip(),
+                "built": g["built"],
+                "teu": g["teu"].replace(",", ""),
+                "teu_14": (g["teu14"] or "").replace(",", ""),
+                "gear": "YES" if g["gear"] == "geared" else "NO",
+                "account": (g["account_bf"] or g["account_af"] or g["account_np"] or "").strip(),
+                "period_mos": re.sub(r"\s*-\s*", "-", g["period1"] or g["period2"] or g["period3"] or ""),
+                "rate_usd_day": fixture_rate(f"{cur} {rate}")[0],
+                "rate_eur_day": fixture_rate(f"{cur} {rate}")[1],
+            })
     return out
 
 

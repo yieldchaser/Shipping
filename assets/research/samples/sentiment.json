@@ -1,0 +1,151 @@
+{
+  "as_of": "2026-12-04",
+  "generated": "2026-12-04T07:00:00Z",
+  "dry_bulk": {
+    "label": "Dry Bulk Composite",
+    "gauge": 67,
+    "pct": 67,
+    "prev_4wk": 58,
+    "change_4wk": 9
+  },
+  "tanker": {
+    "label": "Tanker Composite",
+    "gauge": 42,
+    "pct": 42,
+    "prev_4wk": 51,
+    "change_4wk": -9
+  },
+  "segment_rankings": [
+    {
+      "segment": "Capesize",
+      "score": 67,
+      "sentiment": "Bullish",
+      "brokers": 5,
+      "as_of": "2026-12-04"
+    },
+    {
+      "segment": "Panamax",
+      "score": 55,
+      "sentiment": "Moderate",
+      "brokers": 4,
+      "as_of": "2026-12-04"
+    },
+    {
+      "segment": "VLCC",
+      "score": 42,
+      "sentiment": "Bearish",
+      "brokers": 4,
+      "as_of": "2026-12-04"
+    },
+    {
+      "segment": "LR2",
+      "score": 61,
+      "sentiment": "Bullish",
+      "brokers": 3,
+      "as_of": "2026-12-04"
+    }
+  ],
+  "broker_matrix": [
+    {
+      "broker": "Fearnleys",
+      "segment": "Capesize",
+      "gauge": 72,
+      "as_of": "2026-12-04"
+    },
+    {
+      "broker": "Fearnleys",
+      "segment": "Panamax",
+      "gauge": 58,
+      "as_of": "2026-12-04"
+    },
+    {
+      "broker": "Fearnleys",
+      "segment": "VLCC",
+      "gauge": 40,
+      "as_of": "2026-12-04"
+    },
+    {
+      "broker": "Gibson",
+      "segment": "VLCC",
+      "gauge": 45,
+      "as_of": "2026-12-04"
+    },
+    {
+      "broker": "Gibson",
+      "segment": "LR2",
+      "gauge": 63,
+      "as_of": "2026-12-04"
+    },
+    {
+      "broker": "Seabrokers",
+      "segment": "Capesize",
+      "gauge": 60,
+      "as_of": "2026-12-04"
+    }
+  ],
+  "divergences": [
+    {
+      "broker": "Fearnleys",
+      "segment": "Capesize",
+      "gauge": 72,
+      "market_pctile": 97,
+      "note": "Gauge at 72 but market at 97th pctile"
+    }
+  ],
+  "composite_history": [
+    {
+      "date": "2026-09-01",
+      "dry_bulk": 55,
+      "tanker": 48,
+      "bdi": 2410,
+      "bdti": 980
+    },
+    {
+      "date": "2026-10-01",
+      "dry_bulk": 60,
+      "tanker": 50,
+      "bdi": 2680,
+      "bdti": 940
+    },
+    {
+      "date": "2026-11-01",
+      "dry_bulk": 63,
+      "tanker": 45,
+      "bdi": 2890,
+      "bdti": 890
+    },
+    {
+      "date": "2026-12-01",
+      "dry_bulk": 67,
+      "tanker": 42,
+      "bdi": 3229,
+      "bdti": 870
+    }
+  ],
+  "track_record": [
+    {
+      "published": "2026-09-01",
+      "segment": "Capesize",
+      "gauge": 60,
+      "realized_1m_return_pct": 8.4,
+      "direction": "UP",
+      "hit": true
+    },
+    {
+      "published": "2026-09-01",
+      "segment": "VLCC",
+      "gauge": 48,
+      "realized_1m_return_pct": -3.1,
+      "direction": "DOWN",
+      "hit": true
+    },
+    {
+      "published": "2026-10-01",
+      "segment": "Panamax",
+      "gauge": 58,
+      "realized_1m_return_pct": -1.2,
+      "direction": "UP",
+      "hit": false
+    }
+  ]
+}

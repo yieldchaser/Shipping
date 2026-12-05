@@ -54,7 +54,7 @@ jobs:
           git config user.email "bot@shipping"
 
       - name: Pull latest
-        run: git pull origin main --rebase || true
+        run: git fetch -q origin main && git reset -q --hard origin/main
 
       - name: Run Drewry & Poten Ingestion
         env:

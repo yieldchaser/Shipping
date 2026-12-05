@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-12-04",
+  "groups": [
+    {
+      "label": "Broker Research",
+      "links": [
+        {
+          "label": "Fearnleys Weekly Dry",
+          "url": "https://fearnleys.com",
+          "publisher": "Fearnleys",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Gibson Tanker Monthly",
+          "url": "https://gibsons.co.uk",
+          "publisher": "Gibson",
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

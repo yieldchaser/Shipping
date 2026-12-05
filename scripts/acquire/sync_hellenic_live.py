@@ -4,6 +4,8 @@ scripts/acquire/sync_hellenic_live.py
 High-speed incremental harvester for Hellenic Shipping News intelligence.
 Uses the WordPress REST API to detect, catalog, and download new reports:
 - Category 123: Weekly Shipbrokers Reports (SSY, Xclusiv, Clarksons, Carriers, ISM, Star Asia, Affinity, etc.)
+- Category 132: Weekly Shipbuilding Reports (Clarksons/breakwave re-file their sales & purchases report here
+  when it is NOT listed under 123; e.g. weekly-20 / 2026-11-27, post 1157484, was cat 132 only)
 - Category 126: Weekly Demolition Reports (GMS, Best Oasis, Athenian)
 - Category 119: Chinese Iron Ore & Steelmaking Reports (MMi Daily Reports)
 - Categories 162 & 164: Weekly Time Charter Estimates (Alibra Dry & Tankers)
@@ -121,8 +123,15 @@ def _is_in_inventory(target_path: Path) -> bool:
         return False
 
 def download_file(url, target_path):
+    """Download url to target_path. Returns (ok, status, resolved_path).
+
+    ok is True only when the file was newly written. status is one of
+    downloaded / cached / duplicate / failed. resolved_path is the canonical
+    path holding the bytes: target_path for a fresh write, the byte-identical
+    twin found by identical_copy for a duplicate, else target_path.
+    """
     if (target_path.exists() and target_path.stat().st_size > 1024) or _is_in_inventory(target_path):
-        return False, "cached"
+        return False, "cached", target_path
     target_path.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers=HEADERS)
     for attempt in range(3):
@@ -134,7 +143,7 @@ def download_file(url, target_path):
                         twin = identical_copy(target_path.parent, data)
                         if twin is not None:
                             print(f"  [=] Same bytes already held as {twin.name}; not saving {target_path.name}")
-                            return False, "duplicate"
+                            return False, "duplicate", twin
                     with open(target_path, "wb") as f:
                         f.write(data)
                     # Dual-save mirror if under corpus/02-hellenic
@@ -147,26 +156,98 @@ def download_file(url, target_path):
                                 lf.write(data)
                     except Exception:
                         pass
-                    return True, "downloaded"
+                    return True, "downloaded", target_path
         except Exception as e:
             time.sleep(1.0)
-    return False, "failed"
+    return False, "failed", target_path
+
+def _backfill_failed(df_man, lookback_days=56):
+    """Retry downloads for manifest rows that failed but have a pdf_url.
+
+    Posts fall out of the fetch window (2 pages per category, ~8 weeks) and their
+    failed row would otherwise never be retried. This pass walks manifest rows whose
+    status is 'failed' with a pdf_url and no file on disk, re-downloads them into the
+    canonical corpus path, and updates the row in place.
+
+    Returns (df_man, n_retried, n_still_failed, total_targeted).
+    """
+    from datetime import datetime, timedelta
+    import pandas as pd
+    if df_man is None or df_man.empty:
+        return df_man, 0, 0, 0
+    cutoff = pd.Timestamp.now() - pd.Timedelta(days=lookback_days)
+    date_col = pd.to_datetime(df_man["date"], errors="coerce")
+    mask = (
+        (df_man["download_status"].fillna("") == "failed")
+        & df_man["pdf_url"].notna()
+        & (df_man["pdf_url"].astype(str).str.len() > 0)
+        & date_col.notna()
+        & (date_col >= cutoff)
+    )
+    total = int(mask.sum())
+    if total == 0:
+        return df_man, 0, 0, 0
+    retried = 0
+    still_failed = 0
+    for idx in df_man.index[mask]:
+        row = df_man.loc[idx]
+        pdf_url = str(row["pdf_url"])
+        title = str(row["title"])
+        date_iso = str(row["date"])[:10]
+        year = date_iso[:4]
+        # Prefer the broker/week the original sync recorded for this post; re-detection
+        # from the title alone can misroute posts whose broker only appears in the content.
+        broker_slug = str(row.get("broker", "")).strip() if row.get("broker") else ""
+        if not broker_slug or broker_slug.lower() in ("other broker", "nan", "none", "other"):
+            broker_slug = detect_broker_slug(title, "") or "other"
+        week = str(row.get("week", "")).strip() if row.get("week") else ""
+        if not week or week == "nan":
+            week = extract_week(title)
+        raw_fn = urllib.parse.unquote(pdf_url.split("/")[-1])
+        sanitized_fn = re.sub(r'[\\/*?:"<>| ]', "_", raw_fn)
+        if not sanitized_fn.lower().endswith(".pdf"):
+            sanitized_fn += ".pdf"
+        wk_str = f"_{week}" if week != "N/A" else ""
+        final_name = f"{broker_slug}_{year}{wk_str}_{sanitized_fn}"
+        dest = ROOT / "corpus" / "01-brokers" / broker_slug / year / final_name
+        dl_ok, dl_status, resolved = download_file(pdf_url, dest)
+        # A duplicate twin or an already-cached file still counts as recovered.
+        if dl_ok or resolved.exists():
+            df_man.at[idx, "local_path"] = str(resolved.relative_to(ROOT)).replace("\\", "/")
+            df_man.at[idx, "file_size_bytes"] = resolved.stat().st_size if resolved.exists() else 0
+            df_man.at[idx, "download_status"] = "downloaded" if dl_ok else ("cached" if resolved.exists() else dl_status)
+            retried += 1
+        else:
+            still_failed += 1
+    return df_man, retried, still_failed, total
 
 def sync_shipbrokers():
-    print("\n--- Synchronizing Category 123 (Weekly Shipbrokers) ---")
+    print("\n--- Synchronizing Categories 123 + 132 (Weekly Shipbrokers / Shipbuilding) ---")
+    # Category 132 is "Weekly Shipbuilding Reports". Clarksons (and breakwave) re-file
+    # their S&P report there when it is NOT listed under 123; clarksons weekly-20
+    # (2026-11-27, post 1157484) was cat 132 ONLY, so syncing just 123 missed it.
+    # Merge both, dedupe by post_id, then run the normal manifest/download logic.
     posts = fetch_api_posts(123, pages=2, per_page=50)
-    print(f"  Fetched {len(posts)} recent shipbroker posts from API")
-    
+    posts_132 = fetch_api_posts(132, pages=2, per_page=50)
+    seen_ids = {str(p["id"]) for p in posts}
+    for p in posts_132:
+        if str(p["id"]) not in seen_ids:
+            posts.append(p)
+            seen_ids.add(str(p["id"]))
+    print(f"  Fetched {len(posts)} recent shipbroker posts (cat 123 + 132, deduped)")
+
     # Load manifest
     manifest_rows = []
     existing_pids = set()
     if BROKER_MANIFEST_CSV.exists():
-        df_man = pd.read_csv(BROKER_MANIFEST_CSV)
+        df_man = pd.read_csv(BROKER_MANIFEST_CSV, dtype={"post_id": str})
         existing_pids = set(df_man["post_id"].astype(str).tolist())
-    
+    else:
+        df_man = None
+
     new_downloads = 0
     new_manifest_records = []
-    
+
     for p in posts:
         pid = str(p["id"])
         title = p["title"]["rendered"]
@@ -175,31 +256,31 @@ def sync_shipbrokers():
         content = p.get("content", {}).get("rendered", "")
         broker_slug = detect_broker_slug(title, content)
         week = extract_week(title)
-        
+
         pdfs = re.findall(r'https?://[^\s"\'<>]+\.pdf', content, re.I)
         pdf_url = pdfs[0].strip() if pdfs else ""
-        
+
         local_path = ""
         status = "no_pdf"
         file_size = 0
-        
+
         if pdf_url:
             raw_fn = urllib.parse.unquote(pdf_url.split("/")[-1])
-            sanitized_fn = re.sub(r'[\\/*?:"<>| ]', '_', raw_fn)
+            sanitized_fn = re.sub(r'[\\/*?:"<>| ]', "_", raw_fn)
             if not sanitized_fn.lower().endswith(".pdf"):
                 sanitized_fn += ".pdf"
             wk_str = f"_{week}" if week != "N/A" else ""
             final_name = f"{broker_slug}_{year}{wk_str}_{sanitized_fn}"
             dest = ROOT / "corpus" / "01-brokers" / broker_slug / year / final_name
-            
-            dl_ok, dl_status = download_file(pdf_url, dest)
+
+            dl_ok, dl_status, resolved = download_file(pdf_url, dest)
             if dl_ok:
                 new_downloads += 1
-                print(f"  [+] Downloaded: {dest.name} ({dest.stat().st_size // 1024} KB)")
-            local_path = str(dest.relative_to(ROOT)).replace("\\", "/") if dest.exists() else ""
-            status = "downloaded" if dl_ok else ("cached" if dest.exists() else "failed")
-            file_size = dest.stat().st_size if dest.exists() else 0
-            
+                print(f"  [+] Downloaded: {resolved.name} ({resolved.stat().st_size // 1024} KB)")
+            local_path = str(resolved.relative_to(ROOT)).replace("\\", "/") if resolved.exists() else ""
+            status = "downloaded" if dl_ok else ("cached" if resolved.exists() else "failed")
+            file_size = resolved.stat().st_size if resolved.exists() else 0
+
         if pid not in existing_pids:
             new_manifest_records.append({
                 "post_id": pid,
@@ -216,19 +297,26 @@ def sync_shipbrokers():
                 "download_status": status,
             })
             existing_pids.add(pid)
-            
+
+    # 8-week catch-up: retry failed-with-pdf rows that fell out of the fetch window.
+    n_retried = n_still = n_target = 0
+    if df_man is not None:
+        df_man, n_retried, n_still, n_target = _backfill_failed(df_man)
+
     if new_manifest_records:
         df_new = pd.DataFrame(new_manifest_records)
-        if BROKER_MANIFEST_CSV.exists():
-            df_combined = pd.concat([df_new, df_man], ignore_index=True).drop_duplicates(subset=["post_id"])
-            df_combined.sort_values(by="date", ascending=False, inplace=True)
-            df_combined.to_csv(BROKER_MANIFEST_CSV, index=False, lineterminator="\n")
+        if df_man is not None:
+            df_man = pd.concat([df_man, df_new], ignore_index=True).drop_duplicates(subset=["post_id"])
+            df_man.sort_values(by="date", ascending=False, inplace=True)
         else:
-            df_new.to_csv(BROKER_MANIFEST_CSV, index=False, lineterminator="\n")
-        print(f"  Appended {len(new_manifest_records)} new records to shipbrokers_manifest.csv")
+            df_man = df_new.sort_values(by="date", ascending=False)
+    if df_man is not None:
+        df_man.to_csv(BROKER_MANIFEST_CSV, index=False, lineterminator="\n")
+        print(f"  Manifest written: {len(df_man)} rows "
+              f"(+{len(new_manifest_records)} new, backfill retried {n_retried}/{n_target}, still failed {n_still})")
     else:
-        print("  Shipbrokers manifest is fully up to date.")
-        
+        print("  Shipbrokers manifest is empty (nothing fetched).")
+
     print(f"  New PDFs downloaded: {new_downloads}")
     return new_downloads
 
@@ -259,10 +347,10 @@ def sync_demolition():
         dest_name = f"{date_iso}_{clean_title_slug}_{sanitized_fn}"
         dest = ROOT / "corpus" / "02-hellenic" / "demolition" / "pdfs" / slug / dest_name
         
-        ok, st = download_file(pdf_url, dest)
+        ok, st, resolved = download_file(pdf_url, dest)
         if ok:
             new_dl += 1
-            print(f"  [+] Downloaded: {slug}/{dest.name} ({dest.stat().st_size // 1024} KB)")
+            print(f"  [+] Downloaded: {slug}/{resolved.name} ({resolved.stat().st_size // 1024} KB)")
             
     print(f"  New demolition PDFs downloaded: {new_dl}")
     return new_dl
@@ -291,10 +379,10 @@ def sync_iron_ore():
         dest_name = f"{date_iso}_{clean_title_slug}_{sanitized_fn}"
         dest = ROOT / "corpus" / "02-hellenic" / "iron_ore" / "pdfs" / year / dest_name
         
-        ok, st = download_file(pdf_url, dest)
+        ok, st, resolved = download_file(pdf_url, dest)
         if ok:
             new_dl += 1
-            print(f"  [+] Downloaded: iron_ore/{year}/{dest.name} ({dest.stat().st_size // 1024} KB)")
+            print(f"  [+] Downloaded: iron_ore/{year}/{resolved.name} ({resolved.stat().st_size // 1024} KB)")
             
     print(f"  New iron ore PDFs downloaded: {new_dl}")
     return new_dl

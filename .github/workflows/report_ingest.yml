@@ -62,7 +62,7 @@ jobs:
           git config user.email "bot@shipping"
 
       - name: Pull latest
-        run: git pull origin main --rebase || true
+        run: git fetch -q origin main && git reset -q --hard origin/main
 
       - name: Run report scrapers
         shell: bash
@@ -149,26 +149,37 @@ jobs:
             python scripts/extract/publishers/run_smm_iron_ore_daily.py || true
             # Athenian: new issues only, appends series rows (the legacy hellenic demolition runner is disabled)
             python scripts/extract/publishers/run_athenian_demolition.py --new-only || true
-            # Best Oasis + GMS: parse and promote only NEW issues with the parse engine (never overwrites)
-            python -m scripts.parse_engine run --source best_oasis --new-only || true
-            python -m scripts.parse_engine.best_oasis_continuity || true
-            python -m scripts.parse_engine promote --source best_oasis --new-only --apply || true
-            python -m scripts.parse_engine run --source gms --new-only || true
-            python -m scripts.parse_engine promote --source gms --new-only --apply || true
-            python -m scripts.parse_engine series --source best_oasis --root data/extracted/md/hellenic/demolition/best_oasis --out-dir data/extracted/series || true
-            python -m scripts.parse_engine series --source gms --root data/extracted/md/hellenic/demolition/gms --out-dir data/extracted/series || true
+            # Best Oasis + GMS: parse and promote only NEW issues with the parse engine (never overwrites).
+            # The old `|| true` masked real failures here exactly as it did for Clarksons: a flagged new
+            # issue is silently skip_flagged at promote (exit 0), and a crashed series rebuild went green.
+            # run always exits 0 (parse problems are recorded per-file, not fatal), but promote/series must
+            # fail the job on a real error. No --accept-flags: the flags that occur (low_text_recall,
+            # low_table_numeric_recall) are genuine quality gaps and must not be auto-promoted.
+            python -m scripts.parse_engine run --source best_oasis --new-only
+            python -m scripts.parse_engine.best_oasis_continuity
+            python -m scripts.parse_engine promote --source best_oasis --new-only --apply
+            python -m scripts.parse_engine run --source gms --new-only
+            python -m scripts.parse_engine promote --source gms --new-only --apply
+            python -m scripts.parse_engine series --source best_oasis --root data/extracted/md/hellenic/demolition/best_oasis --out-dir data/extracted/series
+            python -m scripts.parse_engine series --source gms --root data/extracted/md/hellenic/demolition/gms --out-dir data/extracted/series
             # GMS commentary (editorial + country pages) rebuilt from the issue MDs
-            python scripts/extract/publishers/gms_commentary_series.py --apply || true
+            python scripts/extract/publishers/gms_commentary_series.py --apply
+            # Best Oasis commentary (market summary + country pages) rebuilt from the issue MDs
+            python scripts/extract/publishers/best_oasis_commentary_series.py --apply
             python scripts/extract/publishers/run_hellenic_alibra_tc.py || true
             # VesselsValue: new issues only, never rewrites existing MD / series rows (legacy runners are disabled)
             python -m scripts.parse_engine_html vv --incremental || true
           fi
 
           python scripts/extract/orchestrate_incremental_ingest.py || true
-          # Clarksons: parse and promote only NEW issues (never overwrites; the legacy extractor is retired)
-          python -m scripts.parse_engine run --source clarksons --new-only || true
-          python -m scripts.parse_engine promote --source clarksons --new-only --apply || true
-          python -m scripts.parse_engine series --source clarksons --root data/extracted/md/clarksons --out-dir data/extracted/series --require-engine-schema || true
+          # Clarksons: parse and promote only NEW issues (never overwrites; the legacy extractor is retired).
+          # broken_sentences is a cosmetic prose flag (a Desk Talk sentence split across the two-column join);
+          # it must not block promotion of an otherwise-perfect issue (recall 1.0, tables extracted). The old
+          # `|| true` masked real failures here — the 11-27 weekly-20 issue was parsed but never promoted for
+          # weeks and no job went red. Real parse/promote/series failures now fail the job.
+          python -m scripts.parse_engine run --source clarksons --new-only
+          python -m scripts.parse_engine promote --source clarksons --new-only --accept-flags broken_sentences --apply
+          python -m scripts.parse_engine series --source clarksons --root data/extracted/md/clarksons --out-dir data/extracted/series --require-engine-schema
           # same-issue re-drops (HSN collection-route names): archive the twin MD, fold its series rows into the canonical
           python scripts/md_cleanup/twin_guard.py --apply || true
           python scripts/verify/build_corpus_inventory.py --merge-existing || true

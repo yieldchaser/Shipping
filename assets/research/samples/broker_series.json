@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-12-04",
+  "publishers": [
+    {
+      "id": "fearnleys",
+      "label": "Fearnleys",
+      "series_file": "broker_series/fearnleys.json",
+      "latest": "2026-12-04"
+    }
+  ]
+}

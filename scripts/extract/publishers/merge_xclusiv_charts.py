@@ -36,10 +36,15 @@ from pathlib import Path
 # produced an EMPTY series file with no error. Same off-by-one class as the earlier
 # intermodal import bug: assert the path exists rather than trusting the index.
 ROOT = Path(__file__).resolve().parents[3]
-assert (ROOT / "data" / "extracted" / "llamaparse_xclusiv_charts").exists(), \
-    f"wrong ROOT: {ROOT}"
+# assert the ROOT index itself (scripts/ and data/ exist), NOT the sidecar dir: the sidecars are
+# gitignored, so a fresh CI checkout legitimately has no snapshot - that must skip cleanly, not crash.
+assert (ROOT / "scripts").is_dir() and (ROOT / "data").is_dir(), f"wrong ROOT: {ROOT}"
 SRC = ROOT / "data" / "extracted" / "llamaparse_xclusiv_charts"
 OUT = ROOT / "data" / "derived"
+if not SRC.exists():
+    print(f"no annual chart snapshot at {SRC.relative_to(ROOT)}; nothing to merge "
+          f"(run scripts/extract/publishers/run_xclusiv_annual_charts.py to create it)")
+    raise SystemExit(0)
 
 # only the six ANNUAL snapshot documents; the ad-hoc capability tests are excluded
 ANNUAL = {}
@@ -228,6 +233,16 @@ for r in rows:
 
 rows.sort(key=lambda r: (r["chart_series"], r["panel"], period_sort(r["period_label"]),
                          r["report_date"]))
+
+# Guard against the empty-output regression this merger already shipped once (the off-by-one
+# ROOT that produced a header-only CSV with no error). The annual snapshot sidecars are
+# gitignored and absent on a fresh checkout, so running this with no sidecars must NOT clobber
+# the committed series with a header-only file - it must refuse loudly instead.
+if not rows:
+    raise SystemExit("merge_xclusiv_charts: no xclusiv chart sidecars found; refusing to overwrite "
+                     f"{OUT / 'xclusiv_chart_series.csv'} with an empty series. Run "
+                     "scripts/extract/publishers/run_xclusiv_annual_charts.py first.")
+
 OUT.mkdir(parents=True, exist_ok=True)
 dest = OUT / "xclusiv_chart_series.csv"
 with open(dest, "w", newline="", encoding="utf-8") as f:
