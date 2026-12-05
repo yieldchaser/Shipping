@@ -16,8 +16,9 @@
 (function () {
   'use strict';
 
-  var KB = '/data/kb_site/';
-  var S = '/assets/research/samples/';
+  // Relative to index.html: the site is served from a sub-path on GitHub Pages (/Shipping/).
+  var KB = 'data/kb_site/';
+  var S = 'assets/research/samples/';
 
   var researchLoadPromise = null;
   var KB_DATA = {};          // loaded payloads keyed by section
@@ -128,7 +129,7 @@
       })
     ).then(function () {
       // Pipeline health lives outside kb_site (site-level audit).
-      return fetchJSON('/data/audit/e2e_freshness.json', S + 'e2e_freshness.json').then(function (data) {
+      return fetchJSON('data/audit/e2e_freshness.json', S + 'e2e_freshness.json').then(function (data) {
         KB_DATA.health = data;
         KB_LOADED.health = !!data;
       });
