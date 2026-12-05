@@ -1,10 +1,5 @@
 [
   {
-    "date": "2022-10-01",
-    "project_cargo_index": 167.1,
-    "general_cargo_index": 226.7
-  },
-  {
     "date": "2022-11-01",
     "project_cargo_index": 159.5,
     "general_cargo_index": 220.5
@@ -241,7 +236,12 @@
   },
   {
     "date": "2026-10-01",
-    "project_cargo_index": 166.0,
-    "general_cargo_index": 170.9
+    "project_cargo_index": 165.3,
+    "general_cargo_index": 172.0
+  },
+  {
+    "date": "2026-11-01",
+    "project_cargo_index": 168.5,
+    "general_cargo_index": 173.2
   }
 ]

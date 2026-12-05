@@ -1,0 +1,90 @@
+{
+  "node_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21__root",
+  "doc_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21",
+  "parent_id": null,
+  "title": "CLARKSONS HELLAS - SnP WEEKLY",
+  "section_path": [
+    "CLARKSONS HELLAS - SnP WEEKLY"
+  ],
+  "section_path_text": "CLARKSONS HELLAS - SnP WEEKLY",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nGeopolitical tensions showed no sign of easing this week, as Hormuz remains effectively closed, with Iran claiming three more tankers hit mines. Hopes of a deal faded after President Trump said the US no longer needs an agreement, while Tehran insists the strait stays shut until the blockade is lifted. Elsewhere, OPEC+ kept its production policy unchanged and deferred 2027 targets to June.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "supramax",
+    "handysize",
+    "vlcc",
+    "suezmax",
+    "aframax",
+    "china",
+    "atlantic",
+    "pacific",
+    "japan",
+    "crude_oil"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 3220,
+  "source_path": "reports/hellenic/shipbuilding/2026/2026-12-04_clarksons-hellas-snp-weekly-21.html",
+  "source_url": "https://www.hellenicshippingnews.com/clarksons-hellas-snp-weekly-21",
+  "children": [
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21__s01_main",
+      "doc_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21",
+      "parent_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Geopolitical tensions showed no sign of easing this week, as Hormuz remains effectively closed, with Iran claiming three more tankers hit mines. Hopes of a deal faded after President Trump said the US no longer needs an agreement, while Tehran insists the strait stays shut until the blockade is lifted.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "supramax",
+        "handysize",
+        "vlcc",
+        "suezmax",
+        "aframax",
+        "china"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 988,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21__s02_linked_asset_2026_12_04_clarksons_hellas_snp_weekly_21_weekly_sales_4th_december_2026_b9d8d4d38bfc_pdf",
+      "doc_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21",
+      "parent_id": "hellenic_shipbuilding_2026-12-04_2026_12_04_clarksons_hellas_snp_weekly_21__root",
+      "title": "Linked asset: 2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.pdf",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/shipbuilding/pdfs/2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.pdf\n\n### Clarkson Hellas Ltd. # Desk Talk\n\nGeopolitical tensions showed no sign of easing this week, as Hormuz remains effectively closed, with Iran claiming three more tankers hit mines.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "supramax",
+        "handysize",
+        "vlcc",
+        "suezmax",
+        "aframax",
+        "china"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 2184,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

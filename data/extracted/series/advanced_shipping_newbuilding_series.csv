@@ -1442,6 +1442,20 @@ issue_date,report_week,section,units,capacity,capacity_raw,capacity_unit,yard,de
 2025-12-19,51,Containers,5,1100.0,1.100,teu,"Wuchang, China",2028/2030,Undisclosed,,Chinese (Cosco Shipping),,4,advanced_shipping_2025_W51_ADVANCED-MARKET-REPORT-WEEK-51.pdf
 2025-12-19,51,Gas,1,174000.0,174.000,cbm,"Hanwha Ocean, Korea",2028,Undisclosed,,Norwegian (Knutsen OAS),"LNG, 15years T/C to Edison",4,advanced_shipping_2025_W51_ADVANCED-MARKET-REPORT-WEEK-51.pdf
 2025-12-19,51,Gas,2,93000.0,93.000,cbm,"Hyundai, Korea",2028,"$ 120,4m",120.4,Greek (Benelux Overseas),Ammonia/LPG,4,advanced_shipping_2025_W51_ADVANCED-MARKET-REPORT-WEEK-51.pdf
+2026-12-04,49,Bulk Carriers,2,211000.0,211.000,dwt,"Jiangsu Haitong, China",2030,$ 81m,81.0,Taiwanese (Taiwan Cement Corporation),Scrubber fitted,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Bulk Carriers,2,211000.0,211.000,dwt,"Hengli, China",2030,$ 80m,80.0,Greek (Evalend),Scrubber fitted,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Bulk Carriers,2,82000.0,82.000,dwt,"Tsuneishi Cebu, Philippines",2030,$ 42m,42.0,Taiwanese (Wisdom Marine),,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Bulk Carriers,2,47000.0,47.000,dwt,"Jiangsu New Yangzijiang, China",2030,Undisclosed,,Bulgarian (Navibulgar),,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Tankers,11,306000.0,306.000,dwt,"Hengli, China",2027/2028,Undisclosed,,Greek (Capital),Options exercised,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Tankers,2,158000.0,158.000,dwt,"SWS, China",2029,Undisclosed,,Singaporean (Eastern Pacific),Scrubber fitted,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Tankers,2,157000.0,157.000,dwt,"Hyundai Samho, Korea",2027/2028,Undisclosed,,Greek (Capital),Options exercised,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Tankers,2,50000.0,50.000,dwt,"Nantong CIMC Sinopacific, China",2028/2029,Undisclosed,,German (CST),Scrubber fitted,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Tankers,1,37000.0,37.000,dwt,"Hyundai, Korea",2030,Undisclosed,,Japanese (NYK),"Methanol DF, long T/C to Mitsubishi Gas Chemical",4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Containers,12+12,24000.0,24.000,teu,"Hengli, China",2030/2031,$ 230m,230.0,Danish (AP Moller-Maersk),LNG DF,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Containers,2,1900.0,1.900,teu,"Wuchang, China",2029,"$ 31,2m",31.2,Chinese (Ningbo Ocean Shipping),Options exercised,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Gas,2,174000.0,174.000,cbm,"Hudong-Zhonghua, China",2030,Undisclosed,,Nigerian (Bonny Gas Transport),"LNG, Options exercised",4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Gas,3,174000.0,174.000,cbm,"Hyundai Samho, Korea",2029/2030,"$ 248,7m",248.7,Omani (Asyad Shipping),LNG,4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-04,49,Gas,1,86700.0,86.700,cbm,"Kawasaki, Japan",2029,$ 116m,116.0,Japanese (Kumiai Navigation),"LPG DF, 10-year T/C to AltaGas",4,advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,45,Bulk Carriers,4,82000.0,82.000,dwt,"Hengli, China",2029,$ 38m,38.0,Greek (Pavimar),,4,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,45,Tankers,2,320000.0,320.000,dwt,"Hanwha Ocean, Korea",2030,$ 133m,133.0,US based (JP Morgan),,4,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,45,Tankers,2,320000.0,320.000,dwt,"Hanwha Ocean, Korea",2030,$ 133m,133.0,Greek (Stealth Maritime),,4,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf

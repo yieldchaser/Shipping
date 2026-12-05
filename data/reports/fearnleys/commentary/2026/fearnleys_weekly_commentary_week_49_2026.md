@@ -3,14 +3,14 @@ title: "Fearnleys Weekly Broker Commentary - Week 49, 2026"
 source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 49
-date_range: "2026-12-02 to 2026-12-02"
-comments_count: 8
+date_range: "2026-12-02 to 2026-12-04"
+comments_count: 9
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-04 06:18:24"
+generated_at: "2026-12-05 00:01:18"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 49, 2026
-*Coverage Period: 2026-12-02 to 2026-12-02 | Total Notes: 8*
+*Coverage Period: 2026-12-02 to 2026-12-04 | Total Notes: 9*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 49 (2026).
@@ -72,6 +72,15 @@ The LNG shipping market remains subdued as we enter the final month of the year,
 ---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
+### SnP Weekly Comment
+**Date:** 2026-12-04 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+The tanker market finds itself in an interesting position after what has been a generational run this year. Rates remain high, but not as high as they have been, and from a second-hand perspective, buyers are wary of transacting at all time high asset values. As such, there has been a slowdown in crude deals over the past month, and to sell a vessel now, owners are looking at lower than last done in order to capture the market. There remains a small pool of regional players who are still there to transact consistently, seen in Scrubber fitted VLCC PHOENIX VIGOR (309k dwt Imabari 2009), which has sold to Lila Global for USD 148M, and ADNOC this week being reported to have acquired 10 VLCCs from Sinokor, details of which are still emerging. Outside of VLCCs though, sellers of older suezmax and afra/LR2 units are facing huge potential deltas between current value and ‘normal market value’ should buyers hold back, and existing market inefficiencies ease – certainly one to watch going forward.
+
+As per the usual in this report of late, dry is staying consistent. Owners have plenty of opportunity to sell tonnage at excellent levels, however, the rates on offer are more than satisfactory and buyers will have to be convincing in their arguments. That said, there is still good liquidity, albeit in mostly mid-aged to older tonnage. Modern units remain scarce, which discourages many from selling their c.10-year-old vessels, as they have limited options to reinvest within the sector. This week, Kamsarmax BBG YULIN (82k dwt Oshima 2015) was sold via auction for USD 28.55M.
+
+---
+
 ### Chartering Weekly Comment
 **Date:** 2026-12-02 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
 

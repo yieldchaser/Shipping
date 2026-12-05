@@ -1,0 +1,886 @@
+{
+  "stem": "agora_2026_W49_AGORA.-Week-49-2026.-Snapshot-of-Commercial-Indicators",
+  "issue_date": "2026-12-03",
+  "report_week": 49,
+  "reference_date": "3 December 2026",
+  "convention": "EU",
+  "pages": 5,
+  "source_file": "corpus/01-brokers/agora/2026/agora_2026_W49_AGORA.-Week-49-2026.-Snapshot-of-Commercial-Indicators.pdf",
+  "tables": {
+    "page_2": {
+      "COMMODITY FUTURES": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "Crude Oil1 NYMEX - (USD/Barrel)",
+            "name": "Crude Oil1 NYMEX - (USD/Barrel)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -6.81,
+              "Actual last": 84.36,
+              "% weekly": -0.66
+            },
+            "raw": {
+              "% 4-weekly": "-6,81%",
+              "Actual last": "84,36",
+              "% weekly": "-0,66%"
+            },
+            "page": 1,
+            "y": 160.1999969482422
+          },
+          {
+            "label": "Brent2 ICE EU - (USD/Barrel)",
+            "name": "Brent2 ICE EU - (USD/Barrel)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -6.05,
+              "Actual last": 92.94,
+              "% weekly": 1.39
+            },
+            "raw": {
+              "% 4-weekly": "-6,05%",
+              "Actual last": "92,94",
+              "% weekly": "1,39%"
+            },
+            "page": 1,
+            "y": 175.3200225830078
+          },
+          {
+            "label": "Gas Oil3 ICE EU - (USD/MT)",
+            "name": "Gas Oil3 ICE EU - (USD/MT)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -18.77,
+              "Actual last": 1102.25,
+              "% weekly": -3.59
+            },
+            "raw": {
+              "% 4-weekly": "-18,77%",
+              "Actual last": "1102,25",
+              "% weekly": "-3,59%"
+            },
+            "page": 1,
+            "y": 190.4400177001953
+          },
+          {
+            "label": "RBOB Gasoline4 NYMEX - (USD/USGallon)",
+            "name": "RBOB Gasoline4 NYMEX - (USD/USGallon)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -9.07,
+              "Actual last": 2.51,
+              "% weekly": 3.06
+            },
+            "raw": {
+              "% 4-weekly": "-9,07%",
+              "Actual last": "2,51",
+              "% weekly": "3,06%"
+            },
+            "page": 1,
+            "y": 205.6800079345703
+          },
+          {
+            "label": "Natural Gas5 NYMEX - (USD/1mioBTU)",
+            "name": "Natural Gas5 NYMEX - (USD/1mioBTU)",
+            "period": null,
+            "values": {
+              "% 4-weekly": 24.16,
+              "Actual last": 3.66,
+              "% weekly": 3.98
+            },
+            "raw": {
+              "% 4-weekly": "24,16%",
+              "Actual last": "3,66",
+              "% weekly": "3,98%"
+            },
+            "page": 1,
+            "y": 220.9199981689453
+          },
+          {
+            "label": "Wheat6 CBOT - (USDCents/Bushel)",
+            "name": "Wheat6 CBOT - (USDCents/Bushel)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -1.63,
+              "Actual last": 589.5,
+              "% weekly": 0.55
+            },
+            "raw": {
+              "% 4-weekly": "-1,63%",
+              "Actual last": "589,50",
+              "% weekly": "0,55%"
+            },
+            "page": 1,
+            "y": 240.6000213623047
+          },
+          {
+            "label": "Corn7 CBOT - (USD/Bushel)",
+            "name": "Corn7 CBOT - (USD/Bushel)",
+            "period": null,
+            "values": {
+              "% 4-weekly": 5.68,
+              "Actual last": 465.0,
+              "% weekly": 5.74
+            },
+            "raw": {
+              "% 4-weekly": "5,68%",
+              "Actual last": "465,00",
+              "% weekly": "5,74%"
+            },
+            "page": 1,
+            "y": 255.8400115966797
+          },
+          {
+            "label": "Rice (rough)8 CBOT - (USD/Hundredweight)",
+            "name": "Rice (rough)8 CBOT - (USD/Hundredweight)",
+            "period": null,
+            "values": {
+              "% 4-weekly": 1.8,
+              "Actual last": 18.68,
+              "% weekly": -0.4
+            },
+            "raw": {
+              "% 4-weekly": "1,80%",
+              "Actual last": "18,68",
+              "% weekly": "-0,40%"
+            },
+            "page": 1,
+            "y": 270.9599914550781
+          },
+          {
+            "label": "Soybeans9 CBOT - (USDCents/Bushel)",
+            "name": "Soybeans9 CBOT - (USDCents/Bushel)",
+            "period": null,
+            "values": {
+              "% 4-weekly": 5.95,
+              "Actual last": 1259.0,
+              "% weekly": 1.29
+            },
+            "raw": {
+              "% 4-weekly": "5,95%",
+              "Actual last": "1259,00",
+              "% weekly": "1,29%"
+            },
+            "page": 1,
+            "y": 286.1999816894531
+          },
+          {
+            "label": "Soybean Meal10 CBOT - (USD/Shortton)",
+            "name": "Soybean Meal10 CBOT - (USD/Shortton)",
+            "period": null,
+            "values": {
+              "% 4-weekly": 11.25,
+              "Actual last": 352.9,
+              "% weekly": -1.42
+            },
+            "raw": {
+              "% 4-weekly": "11,25%",
+              "Actual last": "352,90",
+              "% weekly": "-1,42%"
+            },
+            "page": 1,
+            "y": 301.44000244140625
+          },
+          {
+            "label": "Sugar #1111 ICE US - (USD/Pound)",
+            "name": "Sugar #1111 ICE US - (USD/Pound)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -2.21,
+              "Actual last": 18.15,
+              "% weekly": -1.04
+            },
+            "raw": {
+              "% 4-weekly": "-2,21%",
+              "Actual last": "18,15",
+              "% weekly": "-1,04%"
+            },
+            "page": 1,
+            "y": 316.55999755859375
+          },
+          {
+            "label": "Gold12 COMEX - (USD/Troyounce)",
+            "name": "Gold12 COMEX - (USD/Troyounce)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -8.33,
+              "Actual last": 3770.9,
+              "% weekly": 5.62
+            },
+            "raw": {
+              "% 4-weekly": "-8,33%",
+              "Actual last": "3.770,90",
+              "% weekly": "5,62%"
+            },
+            "page": 1,
+            "y": 334.55999755859375
+          },
+          {
+            "label": "Silver13 COMEX - (USD/Troyounce)",
+            "name": "Silver13 COMEX - (USD/Troyounce)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -11.44,
+              "Actual last": 46.38,
+              "% weekly": 12.31
+            },
+            "raw": {
+              "% 4-weekly": "-11,44%",
+              "Actual last": "46,38",
+              "% weekly": "12,31%"
+            },
+            "page": 1,
+            "y": 351.239990234375
+          },
+          {
+            "label": "Copper14 (3Months) LME - (USD/MT)",
+            "name": "Copper14 (3Months) LME - (USD/MT)",
+            "period": null,
+            "values": {
+              "% 4-weekly": -11.95,
+              "Actual last": 12.42,
+              "% weekly": 3.88
+            },
+            "raw": {
+              "% 4-weekly": "-11,95%",
+              "Actual last": "12,42",
+              "% weekly": "3,88%"
+            },
+            "page": 1,
+            "y": 366.3600158691406
+          },
+          {
+            "label": "Aluminium15 (3Months) LME -(USD/MT)",
+            "name": "Aluminium15 (3Months) LME -(USD/MT)",
+            "period": null,
+            "values": {
+              "Actual last": 2.84,
+              "% weekly": -4.7,
+              "% 4-weekly": -10.16
+            },
+            "raw": {
+              "Actual last": "2,84",
+              "% weekly": "-4,70%",
+              "% 4-weekly": "-10,16%"
+            },
+            "page": 1,
+            "y": 383.1600036621094
+          }
+        ]
+      },
+      "EXCHANGE RATE": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "EUR / USD",
+            "name": "EUR / USD",
+            "period": null,
+            "values": {
+              "Actual last": 1.0827,
+              "% weekly": -1.35,
+              "% 4-weekly": -3.54
+            },
+            "raw": {
+              "Actual last": "1,0827",
+              "% weekly": "-1,35%",
+              "% 4-weekly": "-3,54%"
+            },
+            "page": 1,
+            "y": 436.55999755859375
+          },
+          {
+            "label": "USD / INR",
+            "name": "USD / INR",
+            "period": null,
+            "values": {
+              "Actual last": 92.931,
+              "% weekly": 0.52,
+              "% 4-weekly": -1.64
+            },
+            "raw": {
+              "Actual last": "92,931",
+              "% weekly": "0,52%",
+              "% 4-weekly": "-1,64%"
+            },
+            "page": 1,
+            "y": 452.0400085449219
+          },
+          {
+            "label": "USD / TRY",
+            "name": "USD / TRY",
+            "period": null,
+            "values": {
+              "% 4-weekly": 1.67,
+              "% weekly": 0.37,
+              "Actual last": 50.885
+            },
+            "raw": {
+              "% 4-weekly": "1,67%",
+              "% weekly": "0,37%",
+              "Actual last": "50,885"
+            },
+            "page": 1,
+            "y": 466.9200134277344
+          }
+        ]
+      },
+      "USD LIBOR": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "12 months",
+            "name": "12 months",
+            "period": null,
+            "values": {
+              "% 4-weekly": 1.29,
+              "Actual last": 3.298,
+              "% weekly": 4.86
+            },
+            "raw": {
+              "% 4-weekly": "1,29%",
+              "Actual last": "3,298",
+              "% weekly": "4,86%"
+            },
+            "page": 1,
+            "y": 453.0
+          }
+        ]
+      }
+    },
+    "page_3": {
+      "STOCK MARKETS": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "USA S&P 500",
+            "name": "USA S&P 500",
+            "period": null,
+            "values": {
+              "Actual last": 7405.98,
+              "% weekly": 3.11,
+              "% 4-weekly": 0.71
+            },
+            "raw": {
+              "Actual last": "7405,98",
+              "% weekly": "3,11%",
+              "% 4-weekly": "0,71%"
+            },
+            "page": 2,
+            "y": 139.1999969482422
+          },
+          {
+            "label": "USA NASDAQ-100",
+            "name": "USA NASDAQ-100",
+            "period": null,
+            "values": {
+              "Actual last": 27431.07,
+              "% weekly": 5.31,
+              "% 4-weekly": 3.01
+            },
+            "raw": {
+              "Actual last": "27431,07",
+              "% weekly": "5,31%",
+              "% 4-weekly": "3,01%"
+            },
+            "page": 2,
+            "y": 155.63999938964844
+          },
+          {
+            "label": "Brazil IBOVESPA",
+            "name": "Brazil IBOVESPA",
+            "period": null,
+            "values": {
+              "Actual last": 170.7,
+              "% weekly": -1.17,
+              "% 4-weekly": 2.71
+            },
+            "raw": {
+              "Actual last": "170,70",
+              "% weekly": "-1,17%",
+              "% 4-weekly": "2,71%"
+            },
+            "page": 2,
+            "y": 173.04002380371094
+          },
+          {
+            "label": "Russia RTSI INDEX",
+            "name": "Russia RTSI INDEX",
+            "period": null,
+            "values": {
+              "Actual last": 875.81,
+              "% weekly": -2.22,
+              "% 4-weekly": -7.5
+            },
+            "raw": {
+              "Actual last": "875,81",
+              "% weekly": "-2,22%",
+              "% 4-weekly": "-7,50%"
+            },
+            "page": 2,
+            "y": 190.5600128173828
+          },
+          {
+            "label": "India S&P BSE SENSEX",
+            "name": "India S&P BSE SENSEX",
+            "period": null,
+            "values": {
+              "Actual last": 83367.37,
+              "% weekly": -1.14,
+              "% 4-weekly": 5.12
+            },
+            "raw": {
+              "Actual last": "83367,37",
+              "% weekly": "-1,14%",
+              "% 4-weekly": "5,12%"
+            },
+            "page": 2,
+            "y": 206.88002014160156
+          },
+          {
+            "label": "China CSI 300 INDEX",
+            "name": "China CSI 300 INDEX",
+            "period": null,
+            "values": {
+              "Actual last": 4059.93,
+              "% weekly": 4.09,
+              "% 4-weekly": -1.3
+            },
+            "raw": {
+              "Actual last": "4059,93",
+              "% weekly": "4,09%",
+              "% 4-weekly": "-1,30%"
+            },
+            "page": 2,
+            "y": 223.3200225830078
+          },
+          {
+            "label": "S.Africa FTSE/JSE Africa All Share Index",
+            "name": "S.Africa FTSE/JSE Africa All Share Index",
+            "period": null,
+            "values": {
+              "Actual last": 109679.27,
+              "% weekly": 2.86,
+              "% 4-weekly": -3.18
+            },
+            "raw": {
+              "Actual last": "109679,27",
+              "% weekly": "2,86%",
+              "% 4-weekly": "-3,18%"
+            },
+            "page": 2,
+            "y": 238.6800079345703
+          },
+          {
+            "label": "Greece ATHENS INDEX COMPOS",
+            "name": "Greece ATHENS INDEX COMPOS",
+            "period": null,
+            "values": {
+              "Actual last": 2601.31,
+              "% weekly": 4.89,
+              "% 4-weekly": -0.39
+            },
+            "raw": {
+              "Actual last": "2601,31",
+              "% weekly": "4,89%",
+              "% 4-weekly": "-0,39%"
+            },
+            "page": 2,
+            "y": 253.9199981689453
+          }
+        ]
+      },
+      "10-YEAR BOND": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "USA",
+            "name": "USA",
+            "period": null,
+            "values": {
+              "Actual last": 5.076,
+              "% 4-weekly": 4.94,
+              "% weekly": 4.25
+            },
+            "raw": {
+              "Actual last": "5,076%",
+              "% 4-weekly": "4,94%",
+              "% weekly": "4,25%"
+            },
+            "page": 2,
+            "y": 138.36000061035156
+          },
+          {
+            "label": "Brazil",
+            "name": "Brazil",
+            "period": null,
+            "values": {
+              "% weekly": -3.0,
+              "% 4-weekly": -5.12,
+              "Actual last": 14.507
+            },
+            "raw": {
+              "% weekly": "-3,00%",
+              "% 4-weekly": "-5,12%",
+              "Actual last": "14,507%"
+            },
+            "page": 2,
+            "y": 154.6800079345703
+          },
+          {
+            "label": "Russia",
+            "name": "Russia",
+            "period": null,
+            "values": {
+              "% weekly": -0.29,
+              "% 4-weekly": 2.72,
+              "Actual last": 17.0
+            },
+            "raw": {
+              "% weekly": "-0,29%",
+              "% 4-weekly": "2,72%",
+              "Actual last": "17,000%"
+            },
+            "page": 2,
+            "y": 173.28001403808594
+          },
+          {
+            "label": "India",
+            "name": "India",
+            "period": null,
+            "values": {
+              "% weekly": 0.77,
+              "% 4-weekly": 1.79,
+              "Actual last": 7.297
+            },
+            "raw": {
+              "% weekly": "0,77%",
+              "% 4-weekly": "1,79%",
+              "Actual last": "7,297%"
+            },
+            "page": 2,
+            "y": 189.6000213623047
+          },
+          {
+            "label": "China",
+            "name": "China",
+            "period": null,
+            "values": {
+              "% weekly": -2.26,
+              "% 4-weekly": -3.83,
+              "Actual last": 1.557
+            },
+            "raw": {
+              "% weekly": "-2,26%",
+              "% 4-weekly": "-3,83%",
+              "Actual last": "1,557%"
+            },
+            "page": 2,
+            "y": 206.04002380371094
+          },
+          {
+            "label": "S.Africa",
+            "name": "S.Africa",
+            "period": null,
+            "values": {
+              "% weekly": -1.02,
+              "% 4-weekly": 3.74,
+              "Actual last": 8.735
+            },
+            "raw": {
+              "% weekly": "-1,02%",
+              "% 4-weekly": "3,74%",
+              "Actual last": "8,735%"
+            },
+            "page": 2,
+            "y": 222.36000061035156
+          },
+          {
+            "label": "Greece",
+            "name": "Greece",
+            "period": null,
+            "values": {
+              "Actual last": 4.137,
+              "% weekly": -0.55,
+              "% 4-weekly": 0.58
+            },
+            "raw": {
+              "Actual last": "4,137%",
+              "% weekly": "-0,55%",
+              "% 4-weekly": "0,58%"
+            },
+            "page": 2,
+            "y": 238.6800079345703
+          }
+        ]
+      },
+      "BALTIC EXCHANGE": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "BDI",
+            "name": "BDI",
+            "period": null,
+            "values": {
+              "% weekly": 2.44,
+              "% 4-weekly": 17.85,
+              "Actual last": 3229.0
+            },
+            "raw": {
+              "% weekly": "2,44%",
+              "% 4-weekly": "17,85%",
+              "Actual last": "3.229"
+            },
+            "page": 2,
+            "y": 333.3600158691406
+          },
+          {
+            "label": "BCI",
+            "name": "BCI",
+            "period": null,
+            "values": {
+              "% weekly": 1.08,
+              "% 4-weekly": 23.0,
+              "Actual last": 5155.0
+            },
+            "raw": {
+              "% weekly": "1,08%",
+              "% 4-weekly": "23,00%",
+              "Actual last": "5.155"
+            },
+            "page": 2,
+            "y": 351.8399963378906
+          },
+          {
+            "label": "BPI",
+            "name": "BPI",
+            "period": null,
+            "values": {
+              "Actual last": 2438.0,
+              "% weekly": 7.26,
+              "% 4-weekly": 24.64
+            },
+            "raw": {
+              "Actual last": "2.438",
+              "% weekly": "7,26%",
+              "% 4-weekly": "24,64%"
+            },
+            "page": 2,
+            "y": 369.239990234375
+          },
+          {
+            "label": "BSI",
+            "name": "BSI",
+            "period": null,
+            "values": {
+              "% weekly": 1.65,
+              "% 4-weekly": 1.21,
+              "Actual last": 1846.0
+            },
+            "raw": {
+              "% weekly": "1,65%",
+              "% 4-weekly": "1,21%",
+              "Actual last": "1.846"
+            },
+            "page": 2,
+            "y": 384.0
+          },
+          {
+            "label": "BHSI",
+            "name": "BHSI",
+            "period": null,
+            "values": {
+              "% weekly": 2.77,
+              "% 4-weekly": 9.01,
+              "Actual last": 1113.0
+            },
+            "raw": {
+              "% weekly": "2,77%",
+              "% 4-weekly": "9,01%",
+              "Actual last": "1.113"
+            },
+            "page": 2,
+            "y": 400.0799865722656
+          }
+        ]
+      },
+      "BALTIC EXCHANGE - T/C": {
+        "columns": [
+          "Actual last",
+          "% weekly",
+          "% 4-weekly"
+        ],
+        "rows": [
+          {
+            "label": "BCI T/C –182.000 dwt",
+            "name": "BCI T/C –182.000 dwt",
+            "period": null,
+            "values": {
+              "% weekly": 1.18,
+              "% 4-weekly": 25.33,
+              "Actual last": 43253.0
+            },
+            "raw": {
+              "% weekly": "1,18%",
+              "% 4-weekly": "25,33%",
+              "Actual last": "$43.253"
+            },
+            "page": 2,
+            "y": 350.8799743652344
+          },
+          {
+            "label": "BPI T/C –82.500dwt",
+            "name": "BPI T/C –82.500dwt",
+            "period": null,
+            "values": {
+              "% weekly": 7.28,
+              "% 4-weekly": 24.67,
+              "Actual last": 21946.0
+            },
+            "raw": {
+              "% weekly": "7,28%",
+              "% 4-weekly": "24,67%",
+              "Actual last": "$21.946"
+            },
+            "page": 2,
+            "y": 368.7599792480469
+          },
+          {
+            "label": "BSI T/C –63.500 dwt",
+            "name": "BSI T/C –63.500 dwt",
+            "period": null,
+            "values": {
+              "% weekly": 1.66,
+              "% 4-weekly": 1.21,
+              "Actual last": 23331.0
+            },
+            "raw": {
+              "% weekly": "1,66%",
+              "% 4-weekly": "1,21%",
+              "Actual last": "$23.331"
+            },
+            "page": 2,
+            "y": 384.0
+          },
+          {
+            "label": "BHSI T/C –38.200dwt",
+            "name": "BHSI T/C –38.200dwt",
+            "period": null,
+            "values": {
+              "% weekly": 2.8,
+              "% 4-weekly": 9.04,
+              "Actual last": 20031.0
+            },
+            "raw": {
+              "% weekly": "2,80%",
+              "% 4-weekly": "9,04%",
+              "Actual last": "$20.031"
+            },
+            "page": 2,
+            "y": 400.0799865722656
+          }
+        ]
+      },
+      "BUNKERS": {
+        "columns": [
+          "IFO380",
+          "VLSFO",
+          "MGO"
+        ],
+        "rows": [
+          {
+            "label": "Fujairah",
+            "name": "Fujairah",
+            "period": null,
+            "values": {
+              "IFO380": 575.0,
+              "VLSFO": 825.0,
+              "MGO": 1427.0
+            },
+            "raw": {
+              "IFO380": "$575",
+              "VLSFO": "$825",
+              "MGO": "$1.427"
+            },
+            "page": 2,
+            "y": 348.7200012207031
+          },
+          {
+            "label": "Houston",
+            "name": "Houston",
+            "period": null,
+            "values": {
+              "IFO380": 538.0,
+              "VLSFO": 761.0,
+              "MGO": 1153.0
+            },
+            "raw": {
+              "IFO380": "$538",
+              "VLSFO": "$761",
+              "MGO": "$1.153"
+            },
+            "page": 2,
+            "y": 363.8399963378906
+          },
+          {
+            "label": "Rotterdam",
+            "name": "Rotterdam",
+            "period": null,
+            "values": {
+              "IFO380": 575.0,
+              "VLSFO": 669.0,
+              "MGO": 1087.0
+            },
+            "raw": {
+              "IFO380": "$575",
+              "VLSFO": "$669",
+              "MGO": "$1.087"
+            },
+            "page": 2,
+            "y": 379.0799865722656
+          },
+          {
+            "label": "Singapore",
+            "name": "Singapore",
+            "period": null,
+            "values": {
+              "IFO380": 606.0,
+              "VLSFO": 863.0,
+              "MGO": 1094.0
+            },
+            "raw": {
+              "IFO380": "$606",
+              "VLSFO": "$863",
+              "MGO": "$1.094"
+            },
+            "page": 2,
+            "y": 395.7599792480469
+          }
+        ]
+      }
+    }
+  }
+}

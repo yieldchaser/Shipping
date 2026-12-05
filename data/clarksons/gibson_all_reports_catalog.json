@@ -1,9 +1,16 @@
 {
-  "harvested_at": "2026-12-03T18:58:57.903662+00:00",
-  "total_reports": 560,
-  "online_reports_count": 165,
+  "harvested_at": "2026-12-05T00:01:34.351866+00:00",
+  "total_reports": 561,
+  "online_reports_count": 166,
   "report_downloads_count": 395,
   "online_reports": [
+    {
+      "id": 21292,
+      "date": "2026-12-04T16:19:36",
+      "title": "Clearing the Decks",
+      "slug": "clearing-the-decks",
+      "link": "https://www.gibsons.co.uk/report/clearing-the-decks/"
+    },
     {
       "id": 21188,
       "date": "2026-11-27T16:22:27",

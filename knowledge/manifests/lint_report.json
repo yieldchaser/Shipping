@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T12:29:19Z",
-  "current_date": "2026-12-03",
-  "warning_count": 7,
+  "generated_at": "2026-12-04T18:51:53Z",
+  "current_date": "2026-12-04",
+  "warning_count": 8,
   "high_severity_count": 4,
   "status_counts": {
     "sources": {
@@ -14,7 +14,7 @@
     },
     "divergences": {
       "high": 3,
-      "watch": 3
+      "watch": 4
     }
   },
   "warnings": [
@@ -34,7 +34,7 @@
             "avg_tone_score": -0.5,
             "dominant_tone": "cautiously_bearish",
             "doc_count": 6,
-            "latest_date": "2026-11-27"
+            "latest_date": "2026-12-04"
           },
           {
             "source": "hellenic",
@@ -55,7 +55,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-03"
           }
         ],
         "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
@@ -77,14 +77,14 @@
             "avg_tone_score": -0.5,
             "dominant_tone": "cautiously_bearish",
             "doc_count": 5,
-            "latest_date": "2026-11-27"
+            "latest_date": "2026-12-04"
           },
           {
             "source": "hellenic",
-            "avg_tone_score": 0.29,
-            "dominant_tone": "constructive",
+            "avg_tone_score": 0.17,
+            "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-04"
           },
           {
             "source": "breakwave",
@@ -98,7 +98,7 @@
             "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-03"
           }
         ],
         "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
@@ -120,7 +120,7 @@
             "avg_tone_score": -0.5,
             "dominant_tone": "cautiously_bearish",
             "doc_count": 6,
-            "latest_date": "2026-11-27"
+            "latest_date": "2026-12-04"
           },
           {
             "source": "hellenic",
@@ -151,7 +151,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 65 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 66 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -159,7 +159,7 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 65,
+        "age_days": 66,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,
@@ -189,7 +189,7 @@
             "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-03"
           },
           {
             "source": "breakwave",
@@ -203,7 +203,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-11-27"
+            "latest_date": "2026-12-04"
           }
         ],
         "message": "Coal and Grain Flows shows recent tone divergence: baltic reads constructive while hellenic reads neutral."
@@ -218,14 +218,14 @@
         "topic_id": "container_and_ningbo_routes",
         "title": "Container and Ningbo Routes",
         "severity": "watch",
-        "score_diff": 0.92,
+        "score_diff": 0.83,
         "source_scores": [
           {
             "source": "baltic",
-            "avg_tone_score": -0.17,
+            "avg_tone_score": -0.08,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-11-27"
+            "latest_date": "2026-12-04"
           },
           {
             "source": "hellenic",
@@ -236,6 +236,35 @@
           }
         ],
         "message": "Container and Ningbo Routes shows recent tone divergence: hellenic reads constructive while baltic reads neutral."
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "topic_divergence",
+      "key": "lng_and_lpg_shipping",
+      "message": "LNG and LPG Shipping shows recent tone divergence: hellenic reads constructive while baltic reads neutral.",
+      "details": {
+        "topic_id": "lng_and_lpg_shipping",
+        "title": "LNG and LPG Shipping",
+        "severity": "watch",
+        "score_diff": 0.75,
+        "source_scores": [
+          {
+            "source": "baltic",
+            "avg_tone_score": 0.0,
+            "dominant_tone": "cautiously_bearish",
+            "doc_count": 6,
+            "latest_date": "2026-12-04"
+          },
+          {
+            "source": "hellenic",
+            "avg_tone_score": 0.75,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-01"
+          }
+        ],
+        "message": "LNG and LPG Shipping shows recent tone divergence: hellenic reads constructive while baltic reads neutral."
       }
     },
     {
@@ -275,7 +304,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-11-27"
+            "latest_date": "2026-12-04"
           }
         ],
         "message": "Panamax and Supramax shows recent tone divergence: baltic reads constructive while hellenic reads neutral."
