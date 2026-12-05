@@ -48,6 +48,8 @@ OUT = ROOT / "data" / "kb_site" / "desk.json"
 DRAFT_MODEL = "deepseek-v4-flash"
 NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 KEYREF = re.compile(r"\[f:([^\]]+)\]")
+# a unit fragment that trails a stripped number: "%", "pts", "pct", "USD m", "USD"
+_UNIT_TAIL = re.compile(r"\s*(%|pts\b|pt\b|pct\b|USD m\b|USD\b|days\b)")
 
 SYSTEM = (
     "You are a senior dry-bulk / tanker / gas shipping analyst writing a short weekly "
@@ -96,15 +98,20 @@ def _num_ok(v: float, have: list[float]) -> bool:
     for h in have:
         if h is None:
             continue
-        if abs(v - h) <= max(1e-9, 0.005 * abs(v), 0.5 if abs(v) >= 100 else 0.01):
+        tol = max(1e-9, 0.005 * abs(v), 0.5 if abs(v) >= 100 else 0.01)
+        if abs(v - h) <= tol:
+            return True
+        # a signed fact (-6.6) is legitimately quoted as a magnitude ("6.6 pts")
+        if abs(abs(v) - abs(h)) <= tol and v >= 0:
             return True
     return False
 
 
 def _fact_numbers(facts: list[dict]) -> list[float]:
     """All numbers a fact pool supports. A probability 0.601 also supports '60.1%',
-    and a percentage 60 also supports '0.6' — so each value contributes itself and its
-    x100 / /100 views (the prose legitimately renders the same number in either form)."""
+    and a signed change -6.6 is legitimately quoted as '6.6 pts' — so each value
+    contributes itself, its magnitude, and its x100 view (the prose renders the same
+    number in any of these forms)."""
     vals = []
     for f in facts:
         v = f.get("value")
@@ -114,11 +121,12 @@ def _fact_numbers(facts: list[dict]) -> list[float]:
             vals.append(float(v))
         elif isinstance(v, str):
             vals.extend(float(x.replace(",", "")) for x in NUM.findall(v))
-    scaled = []
+    extra = []
     for v in vals:
-        if v and abs(v) < 1:          # a probability 0.601 also supports "60.1%"
-            scaled.append(v * 100)
-    return vals + scaled
+        extra.append(abs(v))
+        if v and abs(v) < 1:                  # a probability 0.601 also supports "60.1%"
+            extra += [v * 100, abs(v) * 100]
+    return vals + extra
 
 
 def _is_data_claim(tok: str, text: str, start: int) -> bool:
@@ -141,6 +149,8 @@ def _is_data_claim(tok: str, text: str, start: int) -> bool:
         v = abs(float(tok.replace(",", "")))
     except ValueError:
         return True
+    if 1900 <= v <= 2100:      # a bare year is a date reference, not a market value
+        return False
     return v >= 100
 
 
@@ -156,6 +166,11 @@ def _strip_bad_numbers(text: str, have: list[float]) -> tuple[str, int]:
             # absorb an adjacent leading sign so removal never orphans a "-"/"$"
             while a > 0 and base[a - 1] in "-$ ":
                 a -= 1
+            # absorb a trailing unit fragment so removal never leaves "down %" or "a USD m increase"
+            rest = base[b:]
+            um = _UNIT_TAIL.match(rest)
+            if um:
+                b += um.end()
             spans.append((a, b))
     if not spans:
         return text, 0
@@ -178,6 +193,60 @@ def _to_f(tok: str) -> float | None:
         return float(tok.replace(",", "").rstrip("."))
     except ValueError:
         return None
+
+
+def _value_in_prose(value, prose_nums: list[float]) -> bool:
+    """Does a fact's value (or its %/magnitude rendering) appear in the prose numbers?
+    Mirrors _fact_numbers so a value cited as '60.1%' or '6.6' matches a 0.601/-6.6 fact."""
+    try:
+        v = float(str(value).replace(",", "").replace("%", "").strip())
+    except (TypeError, ValueError):
+        return False
+    forms = [v, abs(v)]
+    if v and abs(v) < 1:
+        forms += [v * 100, abs(v) * 100]
+    return any(_num_ok(x, prose_nums) for x in forms)
+
+
+_UNIT = r"(?:%|pts?\b|pct\b|USD\s+m\b|USD\b|days\b)"
+
+
+def _tidy(text: str) -> str:
+    """Repair cosmetic damage a number-strip can leave: an orphaned unit (a unit with
+    no digit in front of it), a dangling preposition, spaces before punctuation. A unit
+    that still follows a number is left alone."""
+    orphan = r"(?<!\d)(?<!\d\s)" + _UNIT
+    text = re.sub(r"\b(fell|rose|dropped|gained|up|down|change[sd]?|by|of|to|at)\s+" + orphan,
+                  lambda m: "" if m.group(1) in ("by", "of", "to", "at") else m.group(1),
+                  text)
+    text = re.sub(orphan + r"(?=\s*[.,;:)])", "", text)
+    text = re.sub(r"\b(a|an)\s+" + _UNIT + r"\s+(?=increase|decrease|gain|drop|rise|fall)",
+                  "", text)
+    text = re.sub(r"\ba\s+(?=increase|decrease|gain|drop|rise|fall)", "", text)
+    text = re.sub(r"\s+(?=[.,;:)])", "", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    return text.strip()
+
+
+def _str_in_prose(value, answer: str) -> bool:
+    """A non-numeric fact (a call breakdown '2up/6down/3flat', an ISO date) is cited
+    if its text appears verbatim in the prose, or as a leading '/'-segment prefix
+    (prose shortens '2up/5down/2flat' to '2up/5down')."""
+    if not isinstance(value, str):
+        return False
+    s = value.strip()
+    answer = answer or ""
+    if len(s) < 4 or s.replace(".", "").isdigit():
+        return False
+    if s in answer:
+        return True
+    if "/" in s:
+        segs = s.split("/")
+        for k in range(2, len(segs)):        # '2up/5down', etc.
+            pref = "/".join(segs[:k])
+            if len(pref) >= 5 and pref in answer:
+                return True
+    return False
 
 
 def _citations_for(question: dict, cites: list[dict]) -> list[dict]:
@@ -254,7 +323,7 @@ def build_one(question: dict, pool: list[dict], cites: list[dict], chat) -> dict
             "Write the JSON object now.")
     try:
         body = chat(DRAFT_MODEL, [{"role": "system", "content": SYSTEM},
-                                  {"role": "user", "content": user}], 2800)
+                                  {"role": "user", "content": user}], 4096)
         text = body["choices"][0]["message"]["content"]
     except Exception as exc:  # noqa: BLE001
         rec.update(answer_md="", stance="n/a", confidence="low", status="insufficient_data",
@@ -283,20 +352,34 @@ def build_one(question: dict, pool: list[dict], cites: list[dict], chat) -> dict
     answer_md, n_bad = _strip_bad_numbers(answer_md, have)
     if n_bad:
         caveats.append(f"Builder removed {n_bad} unsupported number(s) from the draft.")
+    answer_md = _tidy(answer_md)
     # also catch any inline [f:KEYS] the model added anyway, and clean them out
     inline = [m.group(1).strip() for m in KEYREF.finditer(answer_md)]
     answer_clean = KEYREF.sub("", answer_md)
 
-    # key_numbers = the facts the model says it used, resolved from the pool
+    # key_numbers = the facts the model says it used, PLUS any other pool fact whose
+    # value actually appears in the prose — the model under-cites, and the desk audit
+    # must trace every number in the answer to a sourced fact, not just the ones named.
     cited_keys = [str(k).strip() for k in (obj.get("cited_facts") or [])]
     cited_keys += [k for k in inline if k not in cited_keys]
+    prose_nums = [_to_f(m.group(0)) for m in NUM.finditer(answer_clean)]
+    prose_nums = [x for x in prose_nums if x is not None]
     used, seen = [], set()
+    for f in facts:
+        k = f["key"]
+        hit = (k in cited_keys or _value_in_prose(f.get("value"), prose_nums)
+               or _str_in_prose(f.get("value"), answer_clean))
+        if not hit or k in seen:
+            continue
+        seen.add(k)
+        used.append(f)
+    # cited keys that resolve to a fact always ship, even if their number was stripped
     for k in cited_keys:
         if k in seen or k not in valid_keys:
             continue
-        seen.add(k)
         f = next((x for x in facts if x["key"] == k), None)
         if f:
+            seen.add(k)
             used.append(f)
     key_numbers = [{"label": f["label"], "value": f["value"], "unit": f["unit"],
                     "as_of": f["as_of"], "source_path": f["source_path"]} for f in used]
@@ -313,6 +396,10 @@ def build_one(question: dict, pool: list[dict], cites: list[dict], chat) -> dict
         status = "ok"
     if not answer_clean or (status == "ok" and not key_numbers and _has_number(facts)):
         status = "partial"
+    # a model that hedges to insufficient_data but still wrote a sourced note answered
+    # partially; record that honestly rather than discarding a usable answer
+    if status == "insufficient_data" and len(answer_clean.split()) >= 80 and len(key_numbers) >= 3:
+        status = "partial"
 
     rec.update(answer_md=answer_clean, answer=answer_clean, stance=stance,
                confidence=confidence, status=status, caveats=caveats,
@@ -322,23 +409,75 @@ def build_one(question: dict, pool: list[dict], cites: list[dict], chat) -> dict
     return rec
 
 
+def rederive_one(rec: dict, question: dict, pool: list[dict]) -> dict:
+    """Re-resolve key_numbers for an existing record from the fact pool WITHOUT an LLM.
+    Keeps the shipped key_numbers and adds every pool fact whose value now appears in
+    the prose. Also drops obvious unit fragments left by an earlier strip."""
+    facts = _select(pool, question.get("facts", []))
+    answer = rec.get("answer_md") or ""
+    # NOTE: prose was already stripped at build time; do NOT re-strip here (re-running
+    # would re-mangle an already-clean answer). Only resolve key_numbers.
+    prose_nums = [x for x in (_to_f(m.group(0)) for m in NUM.finditer(answer)) if x is not None]
+
+    used, seen = [], set()
+    for kn in rec.get("key_numbers", []):          # keep the model's cited facts as-is
+        sig = (kn.get("label"), str(kn.get("value")))
+        if sig not in seen:
+            seen.add(sig)
+            used.append(kn)
+    for f in facts:                                 # add every prose-matched pool fact
+        sig = (f["label"], str(f["value"]))
+        if sig in seen:
+            continue
+        v = f.get("value")
+        if not (_value_in_prose(v, prose_nums) or _str_in_prose(v, answer)):
+            continue
+        seen.add(sig)
+        used.append({"label": f["label"], "value": v, "unit": f["unit"],
+                     "as_of": f["as_of"], "source_path": f["source_path"]})
+    out = dict(rec)
+    out["answer_md"] = answer
+    out["answer"] = answer
+    out["key_numbers"] = used
+    if out.get("status") == "partial" and answer and used:
+        out["status"] = "ok"
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only", default="")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--rederive", action="store_true",
+                    help="re-resolve key_numbers from saved prose, no LLM calls")
     args = ap.parse_args(argv)
 
     qdoc = yaml.safe_load(QL.read_text(encoding="utf-8"))
     questions = qdoc["questions"]
     pool, cites = _load_facts()
 
+    if args.rederive:
+        done = {r["id"]: r for r in json.loads(PARTIAL.read_text(encoding="utf-8"))}
+        qmap = {q["id"]: q for q in questions}
+        results = [rederive_one(r, qmap[r["id"]], pool) if r["id"] in qmap else r
+                   for r in done.values()]
+        PARTIAL.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+        _assemble(results, questions)
+        for r in results:
+            print(f"{r['id']}: status={r['status']} nums={len(r['key_numbers'])}")
+        return 0
+
     done = {}
     if PARTIAL.exists() and not args.force:
         done = {r["id"]: r for r in json.loads(PARTIAL.read_text(encoding="utf-8"))}
 
     only = set(x.strip() for x in args.only.split(",") if x.strip())
-    todo = [q for q in questions if q["id"] not in done and (not only or q["id"] in only)]
+    # --only rebuilds exactly the named ids (even if already done), keeping the rest
+    if only:
+        todo = [q for q in questions if q["id"] in only]
+    else:
+        todo = [q for q in questions if q["id"] not in done]
     if args.limit:
         todo = todo[:args.limit]
 
@@ -361,17 +500,22 @@ def main(argv=None):
         print(f"[{i}/{len(todo)}] {rec['id']}: status={rec['status']} stance={rec['stance']} "
               f"nums={len(rec['key_numbers'])} cites={len(rec['citations'])} words={len(rec['answer_md'].split())}")
 
-    # assemble final doc in yaml order
+    _assemble(results, questions)
+    print(f"wrote {OUT}  questions={len(results)}  {time.time()-t0:.1f}s")
+    return 0
+
+
+def _assemble(results: list[dict], questions: list[dict]) -> None:
     by_id = {r["id"]: r for r in results}
     ordered = [by_id[q["id"]] for q in questions if q["id"] in by_id]
-    as_of = max((r.get("data_as_of") or "" for r in ordered), default="")
+    dates = [r.get("data_as_of") or "" for r in ordered]
+    iso = [x for x in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)]
+    as_of = max(iso) if iso else max(dates, default="")
     doc = {"as_of": as_of,
            "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "n_questions": len(ordered), "questions": ordered}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"wrote {OUT}  questions={len(ordered)}  {time.time()-t0:.1f}s")
-    return 0
 
 
 if __name__ == "__main__":

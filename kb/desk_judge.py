@@ -70,10 +70,16 @@ def deterministic_halluc(answer_md: str, key_numbers: list[dict]) -> list[float]
         if isinstance(v, bool):
             continue
         if isinstance(v, (int, float)):
-            pool.append(float(v))
-            if v and abs(v) < 1:
-                pool.append(v * 100)
-    # structural tokens (1-2 digit ints) are not data claims — same rule as the builder
+            vals = [float(v)]
+        elif isinstance(v, str):
+            vals = [float(x.replace(",", "")) for x in NUM.findall(v)]
+        else:
+            continue
+        for x in vals:
+            pool += [x, abs(x)]
+            if x and abs(x) < 1:
+                pool += [x * 100, abs(x) * 100]
+    # structural tokens (1-2 digit ints) and bare years are not data claims (builder rule)
     bad = []
     for m in NUM.finditer(answer_md or ""):
         tok = m.group(0)
@@ -82,6 +88,8 @@ def deterministic_halluc(answer_md: str, key_numbers: list[dict]) -> list[float]
         except ValueError:
             continue
         if "." not in tok and abs(v) < 100:
+            continue
+        if "." not in tok and 1900 <= v <= 2100:
             continue
         if not _supported(v, pool):
             bad.append(v)
@@ -93,12 +101,16 @@ def judge_one(rec: dict, chat) -> dict:
     kn_txt = "\n".join(f"- {k['label']} = {k['value']} {k['unit']} ({k['as_of']})" for k in kn)
     user = (f"QUESTION: {rec['question']}\n\nANSWER:\n{rec.get('answer_md','')}\n\n"
             f"KEY_NUMBERS:\n{kn_txt}\n\nScore now.")
-    try:
-        body = chat(JUDGE_MODEL, [{"role": "system", "content": SYSTEM},
-                                   {"role": "user", "content": user}], 600)
-        obj = LR.parse_json_object(body["choices"][0]["message"]["content"])
-    except Exception as exc:  # noqa: BLE001
-        obj = {"error": f"{type(exc).__name__}: {exc}"}
+    obj = {}
+    for _ in range(2):
+        try:
+            body = chat(JUDGE_MODEL, [{"role": "system", "content": SYSTEM},
+                                       {"role": "user", "content": user}], 1200)
+            obj = LR.parse_json_object(body["choices"][0]["message"]["content"])
+        except Exception as exc:  # noqa: BLE001
+            obj = {"error": f"{type(exc).__name__}: {exc}"}
+        if any(obj.get(d) is not None for d in ("grounded", "specific", "nohall")):
+            break
     dims = {d: obj.get(d) for d in ("grounded", "specific", "dated", "answers", "nohall")}
     score = sum(v for v in dims.values() if isinstance(v, (int, float)))
     det_bad = deterministic_halluc(rec.get("answer_md", ""), kn)

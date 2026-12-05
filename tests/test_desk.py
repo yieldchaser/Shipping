@@ -135,8 +135,10 @@ def test_answer_numbers_supported(facts_doc):
         except ValueError:
             continue
         have.append(x)
+        have.append(abs(x))  # a signed fact (-5.5) is quoted as a magnitude ("5.5 pts")
         if x and abs(x) < 1:
             have.append(x * 100)
+            have.append(abs(x) * 100)
     bad = []
     for q in doc["questions"]:
         if q["status"] == "insufficient_data":
