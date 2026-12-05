@@ -548,6 +548,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repair-from", default=None,
                     help="base DB: re-ingest every doc in --db that is not in this base (implies --force);"
                          " successful extraction packs come from the ledger cache, failed ones are retried")
+    ap.add_argument("--repair-journal-since", default=None,
+                    help="re-ingest every doc journaled at/after this timestamp (weekly retry pass for"
+                         " packs that failed with 429/503; ok packs come from the ledger cache)")
     ap.add_argument("--ledger", default=None, help="override ledger.sqlite path (tests)")
     args = ap.parse_args(argv)
 
@@ -574,6 +577,15 @@ def main(argv: list[str] | None = None) -> int:
         only_ids = set(r[0] for r in con.execute("SELECT doc_id FROM document").fetchall()) - base_ids
         args.force = True
         print(f"repair mode: {len(only_ids)} docs in {args.db} not in {args.repair_from}", flush=True)
+    if args.repair_journal_since:
+        only_ids = set(r[0] for r in con.execute(
+            "SELECT doc_id FROM ingest_journal WHERE ingested_at >= CAST(? AS TIMESTAMP)",
+            [args.repair_journal_since]).fetchall())
+        args.force = True
+        print(f"repair mode: {len(only_ids)} docs journaled since {args.repair_journal_since}", flush=True)
+        if not only_ids:
+            con.close()
+            return 0
     docs = detect_new(con, since=args.since, only_ids=only_ids)
     print(f"detected {len(docs)} new in-scope docs (since={args.since})")
     if not docs:
