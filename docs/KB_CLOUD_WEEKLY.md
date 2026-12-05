@@ -9,7 +9,7 @@ Workflow: `.github/workflows/kb_weekly_cloud.yml` (Monday 06:00 UTC, or Run work
 1. Free runner disk, check out `main`, install Python 3.12 and the dependencies (`duckdb==1.5.6` is pinned to the version that wrote the KB file).
 2. Overlay the KB code from the `kb-build` branch into the workspace (`git archive origin/kb-build kb | tar -x`). `main` does not hold `kb/*.py`; the overlay is never staged or committed.
 3. Pull the KB pack from the private Hugging Face dataset and unpack it (`kb.cloud.hf_store pull`, `kb.cloud.unpack --delete-parts`). Every part's sha256 is verified.
-4. `kb.ingest_weekly --since <today - 14d> --extractor rules`, then `--repair-journal-since <run start>`, then (only if the embedding secret exists) `--vec-append`, then `--fts`, then `--p6`.
+4. `kb.ingest_weekly --since <today - 14d> --extractor rules`, then `--repair-journal-since <run start>`, then (only if the embedding secret exists) `--vec-append` (old index, skips) and `python -m kb.vec_v35_append` (live index), then `--fts`, then `--p6`.
 5. `kb.site_export --all` and `kb.desk_facts`.
 6. Commit only `data/kb_site/**` to `main` through `scripts/ci/rebase_push.sh` (owned path `^data/kb_site/`; the step fails if anything else is staged).
 7. Checkpoint `ledger.sqlite`, pack the new KB (`kb.cloud.pack`) and push it to the dataset (`kb.cloud.hf_store push`).
@@ -20,7 +20,7 @@ The KB holds book and broker-report text. It exists only in the private dataset 
 
 ## Storage layout
 
-Dataset `yieldchaser/shipping-kb` (private; override with the repository variable or env `KB_HF_REPO`). `current/` holds `manifest.json` plus zstd parts (one stream per at most 1.8 GB of source, so every part is under 1.9 GB). Packed: `kb/state/kb.duckdb`, `ledger.sqlite`, `vec/`, `vec_v35/` (only when its `meta.json` has `complete: true`), `p6/`, `p5/`, `p4c/`, `desk/`. `manifest.json` lists each file and part with sha256, bytes, part number, plus `kb_through` and `created_utc`.
+Dataset `yieldchaser/shipping-kb` (private; override with the repository variable or env `KB_HF_REPO`). `current/` holds `manifest.json` plus zstd parts (one stream per at most 1.8 GB of source, so every part is under 1.9 GB). Packed: `kb/state/kb.duckdb`, `ledger.sqlite`, `vec/`, `vec_v35/` (only when its `meta.json` has `complete: true`), `p6/`, `p5/`, `p4c/`, `desk/`, `_library/` (per-doc library summaries). `manifest.json` lists each file and part with sha256, bytes, part number, plus `kb_through` and `created_utc`.
 
 Local commands (token only from the `HF_TOKEN` environment variable):
 
@@ -40,7 +40,7 @@ First upload: stop every process that has `kb/state/kb.duckdb` or `ledger.sqlite
 | Name | Needed | Used for |
 | --- | --- | --- |
 | `HF_TOKEN` (secret) | yes | pull and push of the dataset (write access) |
-| `NVIDIA_API_KEY` (secret) | optional | embeddings. The workflow writes `~/.dsh/.credentials.yaml` (`refs.NVIDIA_API_KEY`) from it and runs `--vec-append`. Note: the old `vec/` index (`nemotron-3-embed-1b`) is retired (NIM returns 410 since 2026-11-23), so `--vec-append` currently skips cleanly with exit 0. Dense vectors for new documents need a future append step against `vec_v35/` (`nemotron-3.5-embed-1b`, needs `input_type`) plus this secret. Without the secret the step is skipped. |
+| `NVIDIA_API_KEY` (secret; falls back to the existing `NIM_API_KEY`) | optional | embeddings. The workflow writes `~/.dsh/.credentials.yaml` (`refs.NVIDIA_API_KEY`) from it. `--vec-append` targets the old `vec/` index (`nemotron-3-embed-1b`, retired: NIM 410 since 2026-11-23) and skips with exit 0; `kb.vec_v35_append` embeds new chunks into `vec_v35/` (`nemotron-3.5-embed-1b`, `input_type=passage`) and links `chunk.vec_row`. Retrieval (`kb/retrieve_hybrid.resolve_vec_dir`) uses `vec_v35/` once it is complete and aligned. Without either secret the step is skipped. |
 | `KB_HF_REPO`, `KB_CODE_REF`, `KB_EXTRACTOR` (repository variables) | no | dataset id, KB code branch (default `kb-build`), extraction provider (default `rules`) |
 
 If `KB_EXTRACTOR` is set to `llm` or `auto`, the LLM key secrets that W16's extractor needs must be added as well (they are not wired in by default).

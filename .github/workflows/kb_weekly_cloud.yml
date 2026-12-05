@@ -111,7 +111,7 @@ jobs:
       - name: Write embedding credential (optional)
         id: embed
         env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY || secrets.NIM_API_KEY }}
         run: |
           if [ -z "$NVIDIA_API_KEY" ]; then
             echo "have_key=false" >> "$GITHUB_OUTPUT"
@@ -142,7 +142,11 @@ jobs:
 
       - name: Append embeddings
         if: steps.embed.outputs.have_key == 'true'
-        run: python -m kb.ingest_weekly --vec-append --no-pin
+        run: |
+          # Old index (nemotron-3-embed-1b): the model is retired (HTTP 410), so this step skips itself.
+          python -m kb.ingest_weekly --vec-append --no-pin
+          # Live index (vec_v35, nemotron-3.5-embed-1b): embed the new chunks and link chunk.vec_row.
+          python -X utf8 -m kb.vec_v35_append
 
       - name: Rebuild full-text index
         run: python -m kb.ingest_weekly --fts --no-pin
