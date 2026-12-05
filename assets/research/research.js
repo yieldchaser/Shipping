@@ -374,11 +374,18 @@
     return null;
   }
 
+  var MEGA_SEGS = {
+    dry_bulk: ['capesize', 'panamax', 'supramax'],
+    tanker: ['vlcc', 'suezmax', 'aframax', 'mr_clean'],
+    gas: ['lng', 'vlgc'],
+    all_shipping: ['capesize', 'panamax', 'supramax', 'vlcc', 'suezmax', 'aframax', 'mr_clean', 'lng', 'vlgc']
+  };
+
   function renderSentimentV1(s, meta) {
     var lm = s.latest_mega || {}, ls = s.latest_segments || {};
     var wk = (lm.all_shipping && lm.all_shipping.week) || (lm.dry_bulk && lm.dry_bulk.week);
     if (meta) meta.textContent = 'Week ' + (wk || '—') + ' (from ' + fmtDate(isoWeekMonday(wk)) + ') · ' +
-      ((s.meta && s.meta.n_units) || 0).toLocaleString() + ' broker statements · ' + ((s.meta && s.meta.sources) || []).length + ' sources · built ' + fmtDate(String(s.generated_utc || '').slice(0, 10));
+      ((s.meta && s.meta.n_units) || 0).toLocaleString() + ' broker statements' + (s.meta && s.meta.min_date ? ' since ' + String(s.meta.min_date).slice(0, 4) : '') + ' · ' + ((s.meta && s.meta.sources) || []).length + ' sources · built ' + fmtDate(String(s.generated_utc || '').slice(0, 10));
     // Gauges: sector tone now vs 4 weeks earlier
     var g = grab('researchSentimentGauges');
     if (g) {
@@ -386,10 +393,18 @@
         var t = lm[k].tone_now, prev = toneAgo((s.mega || {})[k], 4);
         var d = (t != null && prev != null) ? t - prev : null;
         var p = tonePct(t);
+        // statements behind this week's sector tone (sum of its segments for the same week)
+        var fam = MEGA_SEGS[k], nWeek = 0;
+        Object.keys(ls).forEach(function (sk) {
+          if ((!fam || fam.indexOf(sk) !== -1) && ls[sk] && ls[sk].week === lm[k].week) nWeek += (ls[sk].n_units || 0);
+        });
+        var thin = nWeek > 0 && nWeek < 6;
         return '<div class="rs-gauge-card">' +
           '<div class="rs-gauge-label"><span>' + esc(segLabel(k)) + '</span>' +
           '<span class="rs-gauge-arrow ' + (d == null ? 'flat' : d > 0.25 ? 'up' : d < -0.25 ? 'down' : 'flat') + '">' + (d == null ? '' : (d > 0 ? '↑ +' : d < 0 ? '↓ ' : '→ ') + d.toFixed(2) + ' vs 4w') + '</span></div>' +
-          '<div class="rs-gauge-sub">' + esc(toneWord(t)) + ' · ' + esc(lm[k].week) + '</div>' +
+          '<div class="rs-gauge-sub">' + esc(toneWord(t)) + ' · ' + esc(lm[k].week) +
+            (nWeek ? ' · ' + nWeek + ' statement' + (nWeek === 1 ? '' : 's') : '') +
+            (thin ? ' <span style="color:var(--text-muted);">(thin — read with care)</span>' : '') + '</div>' +
           '<div class="rs-gauge-track"><div class="rs-gauge-fill" style="width:' + p + '%;background:' + toneColor(t) + ';"></div></div>' +
           '<div class="rs-gauge-val" style="color:' + toneColor(t) + ';">' + toneTxt(t) + '</div>' +
           '</div>';
@@ -583,13 +598,16 @@
     var GRAIN_ORDER = ['month', 'quarter', 'year'];
     function entryHtml(n) {
       var sentenceHtml = (n.sentences || []).map(function (sn) {
+        // Several cites often resolve to the same publisher + date: show each label once.
+        var seenCite = {};
         var citeHtml = (sn.cites || []).map(function (cid) {
           var c = (idx && idx.citations) ? idx.citations[cid] : null;
-          if (!c) return '<span class="rs-cite">' + esc(cid.slice(0, 18)) + '</span>';
-          var txt = c.publisher ? c.publisher : (c.title ? c.title : cid.slice(0, 18));
-          if (c.date) txt += ' · ' + fmtDate(c.date);
+          var txt = !c ? cid.slice(0, 18) : (c.publisher ? c.publisher : (c.title ? c.title : cid.slice(0, 18)));
+          if (c && c.date) txt += ' · ' + fmtDate(c.date);
+          if (seenCite[txt]) return '';
+          seenCite[txt] = 1;
           return '<span class="rs-cite">' + esc(txt) + '</span>';
-        }).join(' ');
+        }).filter(Boolean).join(' ');
         return '<div class="rs-tl-sentence">' + esc(sn.sentence) + ' <span class="rs-tl-cites">' + citeHtml + '</span></div>';
       }).join('');
       return '<div class="rs-tl-entry">' +
