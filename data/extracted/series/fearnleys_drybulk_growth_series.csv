@@ -179,3 +179,37 @@ issue_date,segment,metric,through_week,last_weeks,value_pct,clause,source_file
 2026-10-22,Handysize,volume_growth_ytd_pct,42,,0.5,"Through week 42, shipment volumes grew by an estimated 0.5%",data/extracted/md/fearnleys-md/2026/2026-10-22_fearnleys-dry-bulk-weekly-22nd-october-2026-30.md
 2026-10-22,Handysize,supply_growth_pct,,,3.2,DWT supply growth remains at 3.2%,data/extracted/md/fearnleys-md/2026/2026-10-22_fearnleys-dry-bulk-weekly-22nd-october-2026-30.md
 2026-10-22,Handysize,volume_growth_ytd_pct,41,,0.7,"Through week 41, Handysize shipment volumes were 0.7% higher year on year",data/extracted/md/fearnleys-md/2026/2026-10-22_fearnleys-dry-bulk-weekly-22nd-october-2026-30.md
+2026-10-28,Panamax,volume_growth_ytd_pct,43,,2.9,"Through week 43, growth was 2.9%",data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Panamax,volume_growth_last_weeks_pct,,10,2.3,"Over the last 10 weeks, volume growth was 2.3%",data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Panamax,supply_growth_pct,,,4.7,DWT supply growth of 4.7%,data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Panamax,volume_growth_ytd_pct,41,,2.8,Shipment volumes were up 2.8% year on year through week 41,data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Panamax,supply_growth_pct,,,4.2,Supply growth was 4.2%,data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Supramax,volume_growth_ytd_pct,43,,3.4,"Through week 43, shipment volume growth was 3.4%",data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Supramax,supply_growth_pct,,,5.5,DWT supply growth continues at 5.5%,data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Handysize,volume_growth_ytd_pct,43,,0.7,"Through week 43, shipment volumes grew by an estimated 0.7%",data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Handysize,supply_growth_pct,,,3.2,DWT supply growth remains at 3.2%,data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-10-28,Handysize,volume_growth_ytd_pct,41,,0.7,"Through week 41, Handysize shipment volumes were 0.7% higher year on year",data/extracted/md/fearnleys-md/2026/2026-10-28_fearnleys-dry-bulk-weekly-28th-october-2026-31.md
+2026-11-05,Panamax,volume_growth_ytd_pct,44,,2.8,"Through week 44, growth was 2.8%",data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Panamax,volume_growth_last_weeks_pct,,10,2.5,"Over the last 10 weeks, volume growth was 2.5%",data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Panamax,supply_growth_pct,,,4.7,DWT supply growth of 4.7%,data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Supramax,volume_growth_ytd_pct,44,,3.2,"Through week 44, shipment volume growth was 3.2%",data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Supramax,supply_growth_pct,,,5.5,DWT supply growth continues at 5.5%,data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Handysize,volume_growth_ytd_pct,43,,0.6,"Through week 43, shipment volumes grew by an estimated 0.6%",data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Handysize,supply_growth_pct,,,3.2,DWT supply growth remains at 3.2%,data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-05,Handysize,volume_growth_ytd_pct,44,,0.6,"Through week 44, Handysize shipment volumes were 0.6% higher year on year",data/extracted/md/fearnleys-md/2026/2026-11-05_fearnleys-dry-bulk-weekly-5th-november-2026-32.md
+2026-11-11,Panamax,volume_growth_ytd_pct,45,,2.5,"Through week 45, growth was 2.5%",data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-11,Panamax,volume_growth_last_weeks_pct,,10,-0.1,"Over the last 10 weeks, volume growth was -0.1%",data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-11,Panamax,supply_growth_pct,,,4.7,DWT supply growth of 4.7%,data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-11,Supramax,volume_growth_ytd_pct,45,,3.0,"Through week 45, shipment volume growth was 3.0%",data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-11,Supramax,supply_growth_pct,,,5.5,DWT supply growth continues at 5.5%,data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-11,Handysize,volume_growth_ytd_pct,45,,0.7,"Through week 45, shipment volumes grew by an estimated 0.7%",data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-11,Handysize,supply_growth_pct,,,3.2,DWT supply growth remains at 3.2%,data/extracted/md/fearnleys-md/2026/2026-11-11_fearnleys-dry-bulk-weekly-11th-november-2026-33.md
+2026-11-18,Panamax,volume_growth_ytd_pct,46,,2.6,"Through week 46, growth was 2.6%",data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Panamax,volume_growth_last_weeks_pct,,10,0.3,"Over the last 10 weeks, volume growth was 0.3%",data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Panamax,supply_growth_pct,,,4.7,DWT supply growth of 4.7%,data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Panamax,volume_growth_ytd_pct,46,,2.4,Shipment volumes were up 2.4% year on year through week 46,data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Panamax,volume_growth_last_weeks_pct,,10,-0.1,"In the last ten weeks, volumes were down 0.1%",data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Supramax,volume_growth_ytd_pct,46,,2.5,"Through week 46, shipment volume growth was 2.5%",data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Supramax,supply_growth_pct,,,5.5,DWT supply growth continues at 5.5%,data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Handysize,volume_growth_ytd_pct,46,,0.4,"Through week 46, shipment volumes grew by an estimated 0.4%",data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md
+2026-11-18,Handysize,supply_growth_pct,,,3.2,DWT supply growth remains at 3.2%,data/extracted/md/fearnleys-md/2026/2026-11-18_fearnleys-dry-bulk-weekly-18th-november-2026-34.md

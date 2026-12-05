@@ -14542,7 +14542,7 @@
     "lignite_mt": 10.57,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.17,
         "share_pct": 44.0
       },
@@ -14552,17 +14552,17 @@
         "share_pct": 15.0
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 3.31,
         "share_pct": 9.0
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.63,
         "share_pct": 7.2
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.49,
         "share_pct": 6.8
       },
@@ -14582,7 +14582,7 @@
         "share_pct": 2.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 0.66,
         "share_pct": 1.8
       },
@@ -14592,22 +14592,22 @@
         "share_pct": 1.1
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.39,
         "share_pct": 1.1
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.33,
         "share_pct": 0.9
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.28,
         "share_pct": 0.8
       },
       {
-        "destination": "Poland",
+        "destination": "Polandia",
         "tonnes_mt": 0.17,
         "share_pct": 0.5
       },
@@ -14617,22 +14617,22 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Netherlands",
+        "destination": "Belanda",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Switzerland",
+        "destination": "Swiss",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       }
@@ -14778,7 +14778,7 @@
     "lignite_mt": 11.01,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.09,
         "share_pct": 41.8
       },
@@ -14788,12 +14788,12 @@
         "share_pct": 21.9
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.51,
         "share_pct": 6.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.41,
         "share_pct": 6.2
       },
@@ -14803,7 +14803,7 @@
         "share_pct": 5.2
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.94,
         "share_pct": 5.0
       },
@@ -14818,7 +14818,7 @@
         "share_pct": 2.9
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 0.98,
         "share_pct": 2.5
       },
@@ -14828,12 +14828,12 @@
         "share_pct": 1.2
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.39,
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.8
       },
@@ -14843,7 +14843,7 @@
         "share_pct": 0.4
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.13,
         "share_pct": 0.3
       },
@@ -14853,12 +14853,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Turkey",
+        "destination": "Turki",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.06,
         "share_pct": 0.1
       },
@@ -14868,12 +14868,12 @@
         "share_pct": 0.1
       },
       {
-        "destination": "United Arab Emirates",
+        "destination": "Uni Emirat Arab",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       }
@@ -14995,7 +14995,7 @@
         "share_pct": 0.2
       },
       {
-        "port": "Tanjung Beringin",
+        "port": "Teluk Bayur",
         "tonnes_mt": 0.06,
         "share_pct": 0.2
       },
@@ -15044,7 +15044,7 @@
     "lignite_mt": 14.46,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 23.78,
         "share_pct": 47.9
       },
@@ -15054,17 +15054,17 @@
         "share_pct": 20.2
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.72,
         "share_pct": 5.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.68,
         "share_pct": 5.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.17,
         "share_pct": 4.4
       },
@@ -15084,7 +15084,7 @@
         "share_pct": 2.6
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.06,
         "share_pct": 2.1
       },
@@ -15094,17 +15094,17 @@
         "share_pct": 1.8
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.4,
         "share_pct": 0.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.34,
         "share_pct": 0.7
       },
       {
-        "destination": "Poland",
+        "destination": "Polandia",
         "tonnes_mt": 0.17,
         "share_pct": 0.3
       },
@@ -15114,12 +15114,12 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.15,
         "share_pct": 0.3
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.12,
         "share_pct": 0.2
       },
@@ -15139,7 +15139,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       }
@@ -15276,7 +15276,7 @@
         "share_pct": 0.1
       },
       {
-        "port": "Tanjung Beringin",
+        "port": "Teluk Bayur",
         "tonnes_mt": 0.02,
         "share_pct": 0.0
       },
@@ -15305,7 +15305,7 @@
     "lignite_mt": 11.1,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.5,
         "share_pct": 42.4
       },
@@ -15315,7 +15315,7 @@
         "share_pct": 24.0
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.37,
         "share_pct": 7.7
       },
@@ -15325,17 +15325,17 @@
         "share_pct": 4.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.0,
         "share_pct": 4.6
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.92,
         "share_pct": 4.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.35,
         "share_pct": 3.1
       },
@@ -15355,17 +15355,17 @@
         "share_pct": 1.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.39,
         "share_pct": 0.9
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.24,
         "share_pct": 0.5
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.13,
         "share_pct": 0.3
       },
@@ -15385,12 +15385,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.06,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       }
@@ -15537,7 +15537,7 @@
         "share_pct": 0.0
       },
       {
-        "port": "Tanjung Beringin",
+        "port": "Teluk Bayur",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
@@ -15556,7 +15556,7 @@
     "lignite_mt": 11.79,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.82,
         "share_pct": 43.4
       },
@@ -15566,7 +15566,7 @@
         "share_pct": 19.6
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.11,
         "share_pct": 7.2
       },
@@ -15576,17 +15576,17 @@
         "share_pct": 6.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.37,
         "share_pct": 5.5
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.9,
         "share_pct": 4.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.5,
         "share_pct": 3.5
       },
@@ -15601,12 +15601,12 @@
         "share_pct": 1.9
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.49,
         "share_pct": 1.1
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.47,
         "share_pct": 1.1
       },
@@ -15621,12 +15621,12 @@
         "share_pct": 0.8
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.15,
         "share_pct": 0.3
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.12,
         "share_pct": 0.3
       },
@@ -15641,12 +15641,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.06,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -15783,7 +15783,7 @@
         "share_pct": 0.1
       },
       {
-        "port": "Tanjung Beringin",
+        "port": "Teluk Bayur",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
@@ -15812,7 +15812,7 @@
     "lignite_mt": 10.42,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 14.68,
         "share_pct": 37.6
       },
@@ -15822,17 +15822,17 @@
         "share_pct": 15.7
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.66,
         "share_pct": 9.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 3.62,
         "share_pct": 9.3
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.3,
         "share_pct": 5.9
       },
@@ -15842,7 +15842,7 @@
         "share_pct": 5.7
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.5,
         "share_pct": 3.8
       },
@@ -15862,12 +15862,12 @@
         "share_pct": 1.8
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.53,
         "share_pct": 1.4
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.45,
         "share_pct": 1.2
       },
@@ -15877,7 +15877,7 @@
         "share_pct": 0.8
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.2,
         "share_pct": 0.5
       },
@@ -15892,22 +15892,22 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
       {
-        "destination": "Papua New Guinea",
+        "destination": "Papua Nugini",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       }
@@ -15984,7 +15984,7 @@
         "share_pct": 1.6
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.47,
         "share_pct": 1.2
       },
@@ -16073,7 +16073,7 @@
     "lignite_mt": 10.85,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.04,
         "share_pct": 41.8
       },
@@ -16083,7 +16083,7 @@
         "share_pct": 16.7
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.4,
         "share_pct": 7.9
       },
@@ -16093,7 +16093,7 @@
         "share_pct": 6.6
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.48,
         "share_pct": 5.8
       },
@@ -16103,12 +16103,12 @@
         "share_pct": 4.8
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.95,
         "share_pct": 4.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.67,
         "share_pct": 3.9
       },
@@ -16118,7 +16118,7 @@
         "share_pct": 2.4
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.74,
         "share_pct": 1.7
       },
@@ -16133,12 +16133,12 @@
         "share_pct": 1.0
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.29,
         "share_pct": 0.7
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.16,
         "share_pct": 0.4
       },
@@ -16148,22 +16148,22 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.09,
         "share_pct": 0.2
       },
       {
-        "destination": "United Arab Emirates",
+        "destination": "Uni Emirat Arab",
         "tonnes_mt": 0.06,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       }
@@ -16324,7 +16324,7 @@
     "lignite_mt": 11.56,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.25,
         "share_pct": 44.3
       },
@@ -16339,22 +16339,22 @@
         "share_pct": 7.2
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.54,
         "share_pct": 6.2
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.22,
         "share_pct": 5.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.75,
         "share_pct": 4.3
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.41,
         "share_pct": 3.4
       },
@@ -16379,12 +16379,12 @@
         "share_pct": 0.7
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.24,
         "share_pct": 0.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.2,
         "share_pct": 0.5
       },
@@ -16394,17 +16394,17 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -16560,7 +16560,7 @@
     "lignite_mt": 10.07,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 14.18,
         "share_pct": 35.0
       },
@@ -16570,7 +16570,7 @@
         "share_pct": 28.3
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.73,
         "share_pct": 6.8
       },
@@ -16580,12 +16580,12 @@
         "share_pct": 5.9
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.1,
         "share_pct": 5.2
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.49,
         "share_pct": 3.7
       },
@@ -16595,7 +16595,7 @@
         "share_pct": 3.6
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.39,
         "share_pct": 3.4
       },
@@ -16610,7 +16610,7 @@
         "share_pct": 2.5
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.33,
         "share_pct": 0.8
       },
@@ -16620,7 +16620,7 @@
         "share_pct": 0.8
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.2,
         "share_pct": 0.5
       },
@@ -16630,12 +16630,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.02,
         "share_pct": 0.1
       }
@@ -16806,7 +16806,7 @@
     "lignite_mt": 12.87,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.68,
         "share_pct": 38.2
       },
@@ -16816,17 +16816,17 @@
         "share_pct": 28.1
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.07,
         "share_pct": 6.3
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.3,
         "share_pct": 4.7
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.17,
         "share_pct": 4.5
       },
@@ -16846,7 +16846,7 @@
         "share_pct": 3.0
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.43,
         "share_pct": 2.9
       },
@@ -16861,17 +16861,17 @@
         "share_pct": 1.1
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.4,
         "share_pct": 0.8
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.29,
         "share_pct": 0.6
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.15,
         "share_pct": 0.3
       },
@@ -16881,7 +16881,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
@@ -16891,17 +16891,17 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
@@ -17062,7 +17062,7 @@
     "lignite_mt": 13.48,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 19.15,
         "share_pct": 40.4
       },
@@ -17072,7 +17072,7 @@
         "share_pct": 21.6
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.47,
         "share_pct": 7.3
       },
@@ -17082,17 +17082,17 @@
         "share_pct": 5.9
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.18,
         "share_pct": 4.6
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.05,
         "share_pct": 4.3
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.98,
         "share_pct": 4.2
       },
@@ -17112,12 +17112,12 @@
         "share_pct": 2.0
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.47,
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.42,
         "share_pct": 0.9
       },
@@ -17127,7 +17127,7 @@
         "share_pct": 0.5
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.15,
         "share_pct": 0.3
       },
@@ -17142,17 +17142,17 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "France",
+        "destination": "Perancis",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       },
@@ -17318,7 +17318,7 @@
     "lignite_mt": 13.22,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 21.6,
         "share_pct": 43.9
       },
@@ -17328,17 +17328,17 @@
         "share_pct": 19.4
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.15,
         "share_pct": 6.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.75,
         "share_pct": 5.6
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.61,
         "share_pct": 5.3
       },
@@ -17348,7 +17348,7 @@
         "share_pct": 4.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.95,
         "share_pct": 4.0
       },
@@ -17368,12 +17368,12 @@
         "share_pct": 1.8
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.57,
         "share_pct": 1.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.57,
         "share_pct": 1.2
       },
@@ -17383,7 +17383,7 @@
         "share_pct": 0.6
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -17393,27 +17393,27 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.06,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
       {
-        "destination": "Bosnia And Herzegovina",
+        "destination": "Bosnia & Herzegovina",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       }
@@ -17579,7 +17579,7 @@
     "lignite_mt": 11.43,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.07,
         "share_pct": 44.2
       },
@@ -17589,17 +17589,17 @@
         "share_pct": 20.3
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 3.22,
         "share_pct": 7.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.7,
         "share_pct": 6.6
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.17,
         "share_pct": 5.3
       },
@@ -17609,7 +17609,7 @@
         "share_pct": 4.2
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.46,
         "share_pct": 3.6
       },
@@ -17629,12 +17629,12 @@
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.39,
         "share_pct": 0.9
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.34,
         "share_pct": 0.8
       },
@@ -17644,7 +17644,7 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
@@ -17654,7 +17654,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -17805,7 +17805,7 @@
     "lignite_mt": 10.96,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 17.42,
         "share_pct": 39.4
       },
@@ -17815,12 +17815,12 @@
         "share_pct": 24.7
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.75,
         "share_pct": 6.2
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.6,
         "share_pct": 5.9
       },
@@ -17830,12 +17830,12 @@
         "share_pct": 5.7
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.1,
         "share_pct": 4.7
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.63,
         "share_pct": 3.7
       },
@@ -17855,12 +17855,12 @@
         "share_pct": 1.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.36,
         "share_pct": 0.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.7
       },
@@ -17875,17 +17875,17 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -17895,7 +17895,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.02,
         "share_pct": 0.1
       }
@@ -18046,7 +18046,7 @@
     "lignite_mt": 12.79,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 19.26,
         "share_pct": 41.8
       },
@@ -18056,17 +18056,17 @@
         "share_pct": 23.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.97,
         "share_pct": 6.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.35,
         "share_pct": 5.1
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.03,
         "share_pct": 4.4
       },
@@ -18076,7 +18076,7 @@
         "share_pct": 4.2
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.67,
         "share_pct": 3.6
       },
@@ -18096,22 +18096,22 @@
         "share_pct": 2.2
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.78,
         "share_pct": 1.7
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.24,
         "share_pct": 0.5
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -18126,12 +18126,12 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       }
@@ -18297,7 +18297,7 @@
     "lignite_mt": 10.26,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 15.57,
         "share_pct": 35.0
       },
@@ -18307,12 +18307,12 @@
         "share_pct": 25.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.81,
         "share_pct": 8.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.86,
         "share_pct": 6.4
       },
@@ -18322,12 +18322,12 @@
         "share_pct": 5.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.99,
         "share_pct": 4.5
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.69,
         "share_pct": 3.8
       },
@@ -18347,12 +18347,12 @@
         "share_pct": 2.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.58,
         "share_pct": 1.3
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.34,
         "share_pct": 0.8
       },
@@ -18367,12 +18367,12 @@
         "share_pct": 0.4
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
@@ -18429,7 +18429,7 @@
         "share_pct": 3.5
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.23,
         "share_pct": 2.8
       },
@@ -18533,7 +18533,7 @@
     "lignite_mt": 12.58,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.44,
         "share_pct": 39.9
       },
@@ -18543,12 +18543,12 @@
         "share_pct": 21.8
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.55,
         "share_pct": 7.7
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 3.34,
         "share_pct": 7.2
       },
@@ -18558,12 +18558,12 @@
         "share_pct": 5.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.89,
         "share_pct": 4.1
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.74,
         "share_pct": 3.8
       },
@@ -18583,12 +18583,12 @@
         "share_pct": 2.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.48,
         "share_pct": 1.0
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.43,
         "share_pct": 0.9
       },
@@ -18603,7 +18603,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
@@ -18613,7 +18613,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       }
@@ -18680,7 +18680,7 @@
         "share_pct": 2.3
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 0.85,
         "share_pct": 1.8
       },
@@ -18774,7 +18774,7 @@
     "lignite_mt": 11.99,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.87,
         "share_pct": 42.3
       },
@@ -18784,22 +18784,22 @@
         "share_pct": 18.6
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.59,
         "share_pct": 8.0
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.9,
         "share_pct": 6.5
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.48,
         "share_pct": 5.6
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.1,
         "share_pct": 4.7
       },
@@ -18824,12 +18824,12 @@
         "share_pct": 1.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.57,
         "share_pct": 1.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.48,
         "share_pct": 1.1
       },
@@ -18839,17 +18839,17 @@
         "share_pct": 0.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.06,
         "share_pct": 0.1
       },
@@ -18859,7 +18859,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       }
@@ -18911,7 +18911,7 @@
         "share_pct": 3.6
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.12,
         "share_pct": 2.5
       },
@@ -18941,7 +18941,7 @@
         "share_pct": 1.6
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.66,
         "share_pct": 1.5
       },
@@ -19030,7 +19030,7 @@
     "lignite_mt": 10.98,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 18.8,
         "share_pct": 41.7
       },
@@ -19040,17 +19040,17 @@
         "share_pct": 20.7
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.58,
         "share_pct": 7.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.48,
         "share_pct": 5.5
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.46,
         "share_pct": 5.5
       },
@@ -19060,7 +19060,7 @@
         "share_pct": 5.2
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.8,
         "share_pct": 4.0
       },
@@ -19080,17 +19080,17 @@
         "share_pct": 2.2
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.25,
         "share_pct": 0.6
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.18,
         "share_pct": 0.4
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.16,
         "share_pct": 0.4
       },
@@ -19100,7 +19100,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Croatia",
+        "destination": "Kroasia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -19110,12 +19110,12 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       },
@@ -19177,7 +19177,7 @@
         "share_pct": 2.9
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.26,
         "share_pct": 2.8
       },
@@ -19197,7 +19197,7 @@
         "share_pct": 2.3
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.97,
         "share_pct": 2.1
       },
@@ -19286,7 +19286,7 @@
     "lignite_mt": 11.87,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 20.12,
         "share_pct": 43.9
       },
@@ -19296,7 +19296,7 @@
         "share_pct": 18.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.72,
         "share_pct": 8.1
       },
@@ -19306,17 +19306,17 @@
         "share_pct": 6.0
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.37,
         "share_pct": 5.2
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.15,
         "share_pct": 4.7
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.78,
         "share_pct": 3.9
       },
@@ -19336,17 +19336,17 @@
         "share_pct": 2.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.26,
         "share_pct": 0.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.25,
         "share_pct": 0.5
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.11,
         "share_pct": 0.2
       },
@@ -19366,17 +19366,17 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Brazil",
+        "destination": "Brasil",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       },
       {
-        "destination": "Germany, Fed. Rep. Of",
+        "destination": "Jerman",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       }
@@ -19428,7 +19428,7 @@
         "share_pct": 3.8
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.5,
         "share_pct": 3.3
       },
@@ -19443,7 +19443,7 @@
         "share_pct": 2.7
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.9,
         "share_pct": 2.0
       },
@@ -19542,7 +19542,7 @@
     "lignite_mt": 13.09,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 20.96,
         "share_pct": 43.9
       },
@@ -19552,12 +19552,12 @@
         "share_pct": 18.0
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.38,
         "share_pct": 7.1
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.89,
         "share_pct": 6.1
       },
@@ -19567,12 +19567,12 @@
         "share_pct": 5.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.46,
         "share_pct": 5.1
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.11,
         "share_pct": 4.4
       },
@@ -19592,22 +19592,22 @@
         "share_pct": 1.5
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.7
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.26,
         "share_pct": 0.5
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.2,
         "share_pct": 0.4
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
@@ -19622,17 +19622,17 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
       {
-        "destination": "Papua New Guinea",
+        "destination": "Papua Nugini",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       }
@@ -19689,7 +19689,7 @@
         "share_pct": 2.4
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.11,
         "share_pct": 2.3
       },
@@ -19699,7 +19699,7 @@
         "share_pct": 2.0
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.89,
         "share_pct": 1.9
       },
@@ -19783,7 +19783,7 @@
     "lignite_mt": 16.83,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 26.42,
         "share_pct": 51.2
       },
@@ -19793,12 +19793,12 @@
         "share_pct": 15.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.3,
         "share_pct": 6.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.27,
         "share_pct": 4.4
       },
@@ -19808,12 +19808,12 @@
         "share_pct": 4.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.09,
         "share_pct": 4.0
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.04,
         "share_pct": 4.0
       },
@@ -19833,7 +19833,7 @@
         "share_pct": 2.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.36,
         "share_pct": 0.7
       },
@@ -19843,7 +19843,7 @@
         "share_pct": 0.7
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.34,
         "share_pct": 0.7
       },
@@ -19853,7 +19853,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -19863,17 +19863,17 @@
         "share_pct": 0.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.07,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.02,
         "share_pct": 0.0
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       }
@@ -19930,7 +19930,7 @@
         "share_pct": 3.4
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.68,
         "share_pct": 3.3
       },
@@ -19955,7 +19955,7 @@
         "share_pct": 1.5
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.67,
         "share_pct": 1.3
       },
@@ -20029,7 +20029,7 @@
     "lignite_mt": 15.05,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 24.84,
         "share_pct": 49.5
       },
@@ -20039,22 +20039,22 @@
         "share_pct": 13.7
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.2,
         "share_pct": 6.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.73,
         "share_pct": 5.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.44,
         "share_pct": 4.9
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.42,
         "share_pct": 4.8
       },
@@ -20079,12 +20079,12 @@
         "share_pct": 1.9
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.49,
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.6
       },
@@ -20094,12 +20094,12 @@
         "share_pct": 0.6
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.1,
         "share_pct": 0.2
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -20109,7 +20109,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -20166,7 +20166,7 @@
         "share_pct": 3.3
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 1.39,
         "share_pct": 2.8
       },
@@ -20186,7 +20186,7 @@
         "share_pct": 2.1
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.67,
         "share_pct": 1.3
       },
@@ -20280,7 +20280,7 @@
     "lignite_mt": 14.17,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 22.96,
         "share_pct": 45.4
       },
@@ -20290,22 +20290,22 @@
         "share_pct": 14.7
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 3.1,
         "share_pct": 6.1
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.93,
         "share_pct": 5.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.9,
         "share_pct": 5.7
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.89,
         "share_pct": 5.7
       },
@@ -20330,17 +20330,17 @@
         "share_pct": 2.1
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.6,
         "share_pct": 1.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.26,
         "share_pct": 0.5
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.22,
         "share_pct": 0.4
       },
@@ -20360,17 +20360,17 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       }
@@ -20412,7 +20412,7 @@
         "share_pct": 6.4
       },
       {
-        "port": "None",
+        "port": "Kaliorang",
         "tonnes_mt": 2.04,
         "share_pct": 4.0
       },
@@ -20447,7 +20447,7 @@
         "share_pct": 1.9
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.61,
         "share_pct": 1.2
       },
@@ -20546,7 +20546,7 @@
     "lignite_mt": 10.83,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.64,
         "share_pct": 40.4
       },
@@ -20556,12 +20556,12 @@
         "share_pct": 18.7
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 3.3,
         "share_pct": 8.0
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.81,
         "share_pct": 6.8
       },
@@ -20571,12 +20571,12 @@
         "share_pct": 4.7
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.86,
         "share_pct": 4.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.75,
         "share_pct": 4.2
       },
@@ -20596,22 +20596,22 @@
         "share_pct": 2.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.56,
         "share_pct": 1.3
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.8
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.15,
         "share_pct": 0.4
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -20621,12 +20621,12 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
@@ -20698,7 +20698,7 @@
         "share_pct": 2.1
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.83,
         "share_pct": 2.0
       },
@@ -20772,7 +20772,7 @@
     "lignite_mt": 10.63,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 15.71,
         "share_pct": 37.9
       },
@@ -20782,12 +20782,12 @@
         "share_pct": 21.7
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.94,
         "share_pct": 7.1
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.69,
         "share_pct": 6.5
       },
@@ -20797,12 +20797,12 @@
         "share_pct": 5.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.37,
         "share_pct": 5.7
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.16,
         "share_pct": 5.2
       },
@@ -20822,12 +20822,12 @@
         "share_pct": 2.4
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.49,
         "share_pct": 1.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.23,
         "share_pct": 0.6
       },
@@ -20837,22 +20837,22 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
@@ -20939,7 +20939,7 @@
         "share_pct": 1.5
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.52,
         "share_pct": 1.2
       },
@@ -21008,7 +21008,7 @@
     "lignite_mt": 10.21,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 15.33,
         "share_pct": 37.5
       },
@@ -21018,12 +21018,12 @@
         "share_pct": 21.9
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.95,
         "share_pct": 7.2
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.93,
         "share_pct": 7.2
       },
@@ -21033,12 +21033,12 @@
         "share_pct": 5.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.96,
         "share_pct": 4.8
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.56,
         "share_pct": 3.8
       },
@@ -21058,17 +21058,17 @@
         "share_pct": 2.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.42,
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.26,
         "share_pct": 0.6
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.16,
         "share_pct": 0.4
       },
@@ -21078,12 +21078,12 @@
         "share_pct": 0.3
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.11,
         "share_pct": 0.3
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -21093,7 +21093,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       }
@@ -21190,7 +21190,7 @@
         "share_pct": 0.8
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.3,
         "share_pct": 0.7
       },
@@ -21249,7 +21249,7 @@
     "lignite_mt": 7.9,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 11.89,
         "share_pct": 30.7
       },
@@ -21259,12 +21259,12 @@
         "share_pct": 27.8
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.39,
         "share_pct": 8.7
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.8,
         "share_pct": 7.2
       },
@@ -21284,12 +21284,12 @@
         "share_pct": 3.6
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.31,
         "share_pct": 3.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.08,
         "share_pct": 2.8
       },
@@ -21299,22 +21299,22 @@
         "share_pct": 2.7
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.57,
         "share_pct": 1.5
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.19,
         "share_pct": 0.5
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
@@ -21324,7 +21324,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -21406,7 +21406,7 @@
         "share_pct": 2.0
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.66,
         "share_pct": 1.7
       },
@@ -21485,7 +21485,7 @@
     "lignite_mt": 8.33,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 13.4,
         "share_pct": 31.9
       },
@@ -21495,12 +21495,12 @@
         "share_pct": 24.4
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.86,
         "share_pct": 9.2
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.7,
         "share_pct": 6.5
       },
@@ -21515,12 +21515,12 @@
         "share_pct": 3.7
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.52,
         "share_pct": 3.6
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.45,
         "share_pct": 3.5
       },
@@ -21535,22 +21535,22 @@
         "share_pct": 3.3
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.61,
         "share_pct": 1.5
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.52,
         "share_pct": 1.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.21,
         "share_pct": 0.5
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.16,
         "share_pct": 0.4
       },
@@ -21560,12 +21560,12 @@
         "share_pct": 0.4
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
@@ -21637,7 +21637,7 @@
         "share_pct": 2.6
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.92,
         "share_pct": 2.2
       },
@@ -21726,7 +21726,7 @@
     "lignite_mt": 7.11,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 11.1,
         "share_pct": 31.8
       },
@@ -21736,17 +21736,17 @@
         "share_pct": 21.2
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.93,
         "share_pct": 8.4
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.07,
         "share_pct": 5.9
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.05,
         "share_pct": 5.9
       },
@@ -21756,7 +21756,7 @@
         "share_pct": 5.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.05,
         "share_pct": 5.9
       },
@@ -21781,17 +21781,17 @@
         "share_pct": 1.1
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.27,
         "share_pct": 0.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.26,
         "share_pct": 0.7
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.17,
         "share_pct": 0.5
       },
@@ -21801,12 +21801,12 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.2
       },
@@ -21816,7 +21816,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
@@ -21898,7 +21898,7 @@
         "share_pct": 2.2
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.68,
         "share_pct": 2.0
       },
@@ -21977,7 +21977,7 @@
     "lignite_mt": 11.18,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.53,
         "share_pct": 39.6
       },
@@ -21987,17 +21987,17 @@
         "share_pct": 16.6
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 3.01,
         "share_pct": 7.2
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.9,
         "share_pct": 6.9
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.76,
         "share_pct": 6.6
       },
@@ -22012,7 +22012,7 @@
         "share_pct": 4.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.78,
         "share_pct": 4.3
       },
@@ -22027,17 +22027,17 @@
         "share_pct": 2.4
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.41,
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.7
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.18,
         "share_pct": 0.4
       },
@@ -22052,22 +22052,22 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Morocco",
+        "destination": "Maroko",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -22144,7 +22144,7 @@
         "share_pct": 2.3
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.96,
         "share_pct": 2.3
       },
@@ -22218,7 +22218,7 @@
     "lignite_mt": 12.75,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 20.9,
         "share_pct": 42.5
       },
@@ -22228,17 +22228,17 @@
         "share_pct": 17.3
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 3.72,
         "share_pct": 7.6
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.66,
         "share_pct": 7.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.9,
         "share_pct": 5.9
       },
@@ -22248,7 +22248,7 @@
         "share_pct": 4.3
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.75,
         "share_pct": 3.6
       },
@@ -22268,17 +22268,17 @@
         "share_pct": 2.6
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.41,
         "share_pct": 0.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.18,
         "share_pct": 0.4
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.18,
         "share_pct": 0.4
       },
@@ -22293,7 +22293,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -22303,7 +22303,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -22313,7 +22313,7 @@
         "share_pct": 0.0
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.0,
         "share_pct": 0.0
       }
@@ -22370,7 +22370,7 @@
         "share_pct": 2.4
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 1.1,
         "share_pct": 2.2
       },
@@ -22464,7 +22464,7 @@
     "lignite_mt": 11.45,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 19.16,
         "share_pct": 42.1
       },
@@ -22474,7 +22474,7 @@
         "share_pct": 19.6
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.05,
         "share_pct": 6.7
       },
@@ -22484,17 +22484,17 @@
         "share_pct": 5.7
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.56,
         "share_pct": 5.6
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.03,
         "share_pct": 4.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.91,
         "share_pct": 4.2
       },
@@ -22514,12 +22514,12 @@
         "share_pct": 2.8
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.37,
         "share_pct": 0.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.7
       },
@@ -22534,12 +22534,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -22549,12 +22549,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {
-        "destination": "Lao Peoples Dem. Rep.",
+        "destination": "Laos",
         "tonnes_mt": 0.02,
         "share_pct": 0.0
       },
@@ -22631,7 +22631,7 @@
         "share_pct": 2.1
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.85,
         "share_pct": 1.9
       },
@@ -22710,7 +22710,7 @@
     "lignite_mt": 12.59,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 21.22,
         "share_pct": 44.4
       },
@@ -22720,17 +22720,17 @@
         "share_pct": 16.1
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.1,
         "share_pct": 6.5
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.75,
         "share_pct": 5.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.72,
         "share_pct": 5.7
       },
@@ -22745,7 +22745,7 @@
         "share_pct": 4.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.98,
         "share_pct": 4.1
       },
@@ -22760,12 +22760,12 @@
         "share_pct": 2.5
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.43,
         "share_pct": 0.9
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.25,
         "share_pct": 0.5
       },
@@ -22785,7 +22785,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Italy",
+        "destination": "Italia",
         "tonnes_mt": 0.07,
         "share_pct": 0.1
       },
@@ -22795,12 +22795,12 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
@@ -22887,7 +22887,7 @@
         "share_pct": 1.5
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.63,
         "share_pct": 1.3
       },
@@ -22956,7 +22956,7 @@
     "lignite_mt": 15.19,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 25.43,
         "share_pct": 51.5
       },
@@ -22966,17 +22966,17 @@
         "share_pct": 14.3
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.88,
         "share_pct": 5.8
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.72,
         "share_pct": 5.5
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.59,
         "share_pct": 5.2
       },
@@ -22991,7 +22991,7 @@
         "share_pct": 4.0
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.75,
         "share_pct": 3.5
       },
@@ -23006,22 +23006,22 @@
         "share_pct": 1.7
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.54,
         "share_pct": 1.1
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.07,
         "share_pct": 0.2
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.07,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.07,
         "share_pct": 0.1
       },
@@ -23036,7 +23036,7 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -23118,7 +23118,7 @@
         "share_pct": 1.7
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.63,
         "share_pct": 1.3
       },
@@ -23197,7 +23197,7 @@
     "lignite_mt": 14.92,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 25.53,
         "share_pct": 49.9
       },
@@ -23207,22 +23207,22 @@
         "share_pct": 14.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 3.31,
         "share_pct": 6.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.25,
         "share_pct": 6.3
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.53,
         "share_pct": 4.9
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.16,
         "share_pct": 4.2
       },
@@ -23247,17 +23247,17 @@
         "share_pct": 1.5
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.51,
         "share_pct": 1.0
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.6
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.16,
         "share_pct": 0.3
       },
@@ -23272,12 +23272,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Spain",
+        "destination": "Spanyol",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
@@ -23364,7 +23364,7 @@
         "share_pct": 1.7
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bonthan Bay",
         "tonnes_mt": 0.78,
         "share_pct": 1.5
       },
@@ -23428,7 +23428,7 @@
     "lignite_mt": 10.03,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.31,
         "share_pct": 41.2
       },
@@ -23438,22 +23438,22 @@
         "share_pct": 17.8
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.17,
         "share_pct": 8.0
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.37,
         "share_pct": 6.0
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.15,
         "share_pct": 5.4
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.12,
         "share_pct": 5.4
       },
@@ -23478,12 +23478,12 @@
         "share_pct": 2.2
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.34,
         "share_pct": 0.9
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.31,
         "share_pct": 0.8
       },
@@ -23493,7 +23493,7 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Netherlands",
+        "destination": "Belanda",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
@@ -23503,17 +23503,17 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
@@ -23590,7 +23590,7 @@
         "share_pct": 2.4
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.79,
         "share_pct": 2.0
       },
@@ -23654,7 +23654,7 @@
     "lignite_mt": 9.73,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 14.23,
         "share_pct": 38.9
       },
@@ -23664,22 +23664,22 @@
         "share_pct": 20.1
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 2.58,
         "share_pct": 7.0
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 2.39,
         "share_pct": 6.5
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.04,
         "share_pct": 5.6
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.94,
         "share_pct": 5.3
       },
@@ -23704,7 +23704,7 @@
         "share_pct": 1.8
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.49,
         "share_pct": 1.3
       },
@@ -23714,12 +23714,12 @@
         "share_pct": 0.9
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.31,
         "share_pct": 0.9
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.13,
         "share_pct": 0.4
       },
@@ -23734,7 +23734,7 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -23811,7 +23811,7 @@
         "share_pct": 2.1
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.73,
         "share_pct": 2.0
       },
@@ -23875,7 +23875,7 @@
     "lignite_mt": 8.13,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 12.07,
         "share_pct": 32.1
       },
@@ -23885,17 +23885,17 @@
         "share_pct": 20.8
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 3.16,
         "share_pct": 8.4
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.01,
         "share_pct": 8.0
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.4,
         "share_pct": 6.4
       },
@@ -23905,7 +23905,7 @@
         "share_pct": 6.1
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.7,
         "share_pct": 4.5
       },
@@ -23925,12 +23925,12 @@
         "share_pct": 2.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.78,
         "share_pct": 2.1
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.39,
         "share_pct": 1.0
       },
@@ -23945,17 +23945,17 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Spain",
+        "destination": "Spanyol",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
@@ -24032,7 +24032,7 @@
         "share_pct": 2.6
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.74,
         "share_pct": 2.0
       },
@@ -24087,7 +24087,7 @@
         "share_pct": 0.0
       },
       {
-        "port": "Tanjung Beringin",
+        "port": "Teluk Bayur",
         "tonnes_mt": 0.02,
         "share_pct": 0.0
       },
@@ -24111,7 +24111,7 @@
     "lignite_mt": 8.67,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 11.38,
         "share_pct": 30.5
       },
@@ -24121,12 +24121,12 @@
         "share_pct": 22.1
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 3.73,
         "share_pct": 10.0
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.54,
         "share_pct": 9.5
       },
@@ -24136,7 +24136,7 @@
         "share_pct": 5.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.82,
         "share_pct": 4.9
       },
@@ -24151,7 +24151,7 @@
         "share_pct": 3.5
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.25,
         "share_pct": 3.3
       },
@@ -24161,7 +24161,7 @@
         "share_pct": 3.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.39,
         "share_pct": 1.0
       },
@@ -24171,7 +24171,7 @@
         "share_pct": 0.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.23,
         "share_pct": 0.6
       },
@@ -24181,17 +24181,17 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.06,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -24278,7 +24278,7 @@
         "share_pct": 1.9
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.53,
         "share_pct": 1.4
       },
@@ -24327,7 +24327,7 @@
     "lignite_mt": 11.47,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.56,
         "share_pct": 40.9
       },
@@ -24337,12 +24337,12 @@
         "share_pct": 15.9
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.38,
         "share_pct": 8.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 3.01,
         "share_pct": 7.4
       },
@@ -24352,12 +24352,12 @@
         "share_pct": 5.3
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.59,
         "share_pct": 3.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.59,
         "share_pct": 3.9
       },
@@ -24377,12 +24377,12 @@
         "share_pct": 2.9
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.61,
         "share_pct": 1.5
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.43,
         "share_pct": 1.1
       },
@@ -24397,17 +24397,17 @@
         "share_pct": 0.4
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.08,
         "share_pct": 0.2
       },
       {
-        "destination": "Sri Lanka",
+        "destination": "Srilanka",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -24494,7 +24494,7 @@
         "share_pct": 1.3
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.33,
         "share_pct": 0.8
       },
@@ -24543,7 +24543,7 @@
     "lignite_mt": 11.18,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 16.78,
         "share_pct": 41.9
       },
@@ -24553,12 +24553,12 @@
         "share_pct": 15.8
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.36,
         "share_pct": 8.4
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 2.85,
         "share_pct": 7.1
       },
@@ -24568,12 +24568,12 @@
         "share_pct": 6.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 1.8,
         "share_pct": 4.5
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.59,
         "share_pct": 4.0
       },
@@ -24593,17 +24593,17 @@
         "share_pct": 2.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.56,
         "share_pct": 1.4
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.38,
         "share_pct": 0.9
       },
       {
-        "destination": "Romania",
+        "destination": "Rumania",
         "tonnes_mt": 0.15,
         "share_pct": 0.4
       },
@@ -24618,12 +24618,12 @@
         "share_pct": 0.1
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "Papua New Guinea",
+        "destination": "Papua Nugini",
         "tonnes_mt": 0.01,
         "share_pct": 0.0
       },
@@ -24705,7 +24705,7 @@
         "share_pct": 2.1
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.5,
         "share_pct": 1.2
       },
@@ -24759,7 +24759,7 @@
     "lignite_mt": 9.91,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 14.17,
         "share_pct": 36.4
       },
@@ -24769,17 +24769,17 @@
         "share_pct": 16.5
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.39,
         "share_pct": 8.7
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 3.09,
         "share_pct": 7.9
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.35,
         "share_pct": 6.0
       },
@@ -24789,7 +24789,7 @@
         "share_pct": 6.0
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.93,
         "share_pct": 4.9
       },
@@ -24809,12 +24809,12 @@
         "share_pct": 2.8
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.55,
         "share_pct": 1.4
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.38,
         "share_pct": 1.0
       },
@@ -24834,12 +24834,12 @@
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
       {
-        "destination": "New Zealand",
+        "destination": "Selandia Baru",
         "tonnes_mt": 0.03,
         "share_pct": 0.1
       },
@@ -24926,7 +24926,7 @@
         "share_pct": 1.5
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.47,
         "share_pct": 1.2
       },
@@ -24975,7 +24975,7 @@
     "lignite_mt": 10.24,
     "top_destinations": [
       {
-        "destination": "China",
+        "destination": "Tiongkok",
         "tonnes_mt": 14.16,
         "share_pct": 38.8
       },
@@ -24985,7 +24985,7 @@
         "share_pct": 18.8
       },
       {
-        "destination": "Philippines",
+        "destination": "Filipina",
         "tonnes_mt": 3.08,
         "share_pct": 8.4
       },
@@ -24995,17 +24995,17 @@
         "share_pct": 6.7
       },
       {
-        "destination": "Japan",
+        "destination": "Jepang",
         "tonnes_mt": 2.19,
         "share_pct": 6.0
       },
       {
-        "destination": "Viet Nam",
+        "destination": "Vietnam",
         "tonnes_mt": 1.75,
         "share_pct": 4.8
       },
       {
-        "destination": "South Korea",
+        "destination": "Korea Selatan",
         "tonnes_mt": 1.7,
         "share_pct": 4.7
       },
@@ -25025,7 +25025,7 @@
         "share_pct": 2.5
       },
       {
-        "destination": "Hong Kong",
+        "destination": "Hongkong",
         "tonnes_mt": 0.42,
         "share_pct": 1.2
       },
@@ -25040,12 +25040,12 @@
         "share_pct": 0.3
       },
       {
-        "destination": "Cambodia",
+        "destination": "Kamboja",
         "tonnes_mt": 0.09,
         "share_pct": 0.2
       },
       {
-        "destination": "Singapore",
+        "destination": "Singapura",
         "tonnes_mt": 0.05,
         "share_pct": 0.1
       },
@@ -25137,7 +25137,7 @@
         "share_pct": 1.1
       },
       {
-        "port": "Bonthan Bay, Sulawesi",
+        "port": "Bontang",
         "tonnes_mt": 0.35,
         "share_pct": 1.0
       },
@@ -25169,6 +25169,433 @@
       {
         "port": "Jambi",
         "tonnes_mt": 0.03,
+        "share_pct": 0.1
+      },
+      {
+        "port": "Soekarno-Hatta (U)",
+        "tonnes_mt": 0.0,
+        "share_pct": 0.0
+      }
+    ]
+  },
+  "2026-09-01": {
+    "total_seaborne_mt": 36.26,
+    "headline_coal_mt": 27.35,
+    "bituminous_mt": 4.25,
+    "other_coal_mt": 23.1,
+    "lignite_mt": 8.91,
+    "top_destinations": [
+      {
+        "destination": "Tiongkok",
+        "tonnes_mt": 12.08,
+        "share_pct": 33.3
+      },
+      {
+        "destination": "India",
+        "tonnes_mt": 8.24,
+        "share_pct": 22.7
+      },
+      {
+        "destination": "Filipina",
+        "tonnes_mt": 3.65,
+        "share_pct": 10.1
+      },
+      {
+        "destination": "Malaysia",
+        "tonnes_mt": 2.18,
+        "share_pct": 6.0
+      },
+      {
+        "destination": "Bangladesh",
+        "tonnes_mt": 2.04,
+        "share_pct": 5.6
+      },
+      {
+        "destination": "Jepang",
+        "tonnes_mt": 1.94,
+        "share_pct": 5.3
+      },
+      {
+        "destination": "Vietnam",
+        "tonnes_mt": 1.91,
+        "share_pct": 5.3
+      },
+      {
+        "destination": "Korea Selatan",
+        "tonnes_mt": 1.59,
+        "share_pct": 4.4
+      },
+      {
+        "destination": "Taiwan",
+        "tonnes_mt": 0.96,
+        "share_pct": 2.7
+      },
+      {
+        "destination": "Thailand",
+        "tonnes_mt": 0.79,
+        "share_pct": 2.2
+      },
+      {
+        "destination": "Hongkong",
+        "tonnes_mt": 0.32,
+        "share_pct": 0.9
+      },
+      {
+        "destination": "Pakistan",
+        "tonnes_mt": 0.17,
+        "share_pct": 0.5
+      },
+      {
+        "destination": "Kamboja",
+        "tonnes_mt": 0.16,
+        "share_pct": 0.4
+      },
+      {
+        "destination": "Brunei Darussalam",
+        "tonnes_mt": 0.1,
+        "share_pct": 0.3
+      },
+      {
+        "destination": "Montenegro",
+        "tonnes_mt": 0.07,
+        "share_pct": 0.2
+      },
+      {
+        "destination": "Singapura",
+        "tonnes_mt": 0.06,
+        "share_pct": 0.2
+      },
+      {
+        "destination": "Australia",
+        "tonnes_mt": 0.0,
+        "share_pct": 0.0
+      }
+    ],
+    "top_ports": [
+      {
+        "port": "Banjarmasin",
+        "tonnes_mt": 5.05,
+        "share_pct": 13.9
+      },
+      {
+        "port": "Samarinda",
+        "tonnes_mt": 4.71,
+        "share_pct": 13.0
+      },
+      {
+        "port": "Musi River/Boom Baru",
+        "tonnes_mt": 4.2,
+        "share_pct": 11.6
+      },
+      {
+        "port": "Satui",
+        "tonnes_mt": 4.16,
+        "share_pct": 11.5
+      },
+      {
+        "port": "Tanjung Bara, Kl",
+        "tonnes_mt": 3.64,
+        "share_pct": 10.0
+      },
+      {
+        "port": "Tanjung Redep",
+        "tonnes_mt": 3.06,
+        "share_pct": 8.4
+      },
+      {
+        "port": "Kotabaru",
+        "tonnes_mt": 2.2,
+        "share_pct": 6.1
+      },
+      {
+        "port": "Balikpapan",
+        "tonnes_mt": 1.5,
+        "share_pct": 4.1
+      },
+      {
+        "port": "Adang Bay",
+        "tonnes_mt": 1.28,
+        "share_pct": 3.5
+      },
+      {
+        "port": "Meulaboh",
+        "tonnes_mt": 1.2,
+        "share_pct": 3.3
+      },
+      {
+        "port": "Tarahan",
+        "tonnes_mt": 1.08,
+        "share_pct": 3.0
+      },
+      {
+        "port": "Asam Asam",
+        "tonnes_mt": 0.89,
+        "share_pct": 2.4
+      },
+      {
+        "port": "Sangkulirang",
+        "tonnes_mt": 0.82,
+        "share_pct": 2.2
+      },
+      {
+        "port": "Lingkas Tarakan",
+        "tonnes_mt": 0.47,
+        "share_pct": 1.3
+      },
+      {
+        "port": "Bunyu",
+        "tonnes_mt": 0.4,
+        "share_pct": 1.1
+      },
+      {
+        "port": "Kaliorang",
+        "tonnes_mt": 0.39,
+        "share_pct": 1.1
+      },
+      {
+        "port": "Bontang",
+        "tonnes_mt": 0.36,
+        "share_pct": 1.0
+      },
+      {
+        "port": "North Pulau Laut",
+        "tonnes_mt": 0.35,
+        "share_pct": 1.0
+      },
+      {
+        "port": "Tanjung Selor",
+        "tonnes_mt": 0.2,
+        "share_pct": 0.5
+      },
+      {
+        "port": "Pulau Baai",
+        "tonnes_mt": 0.1,
+        "share_pct": 0.3
+      },
+      {
+        "port": "Nunukan",
+        "tonnes_mt": 0.07,
+        "share_pct": 0.2
+      },
+      {
+        "port": "Jambi",
+        "tonnes_mt": 0.06,
+        "share_pct": 0.2
+      },
+      {
+        "port": "Muara Sabak",
+        "tonnes_mt": 0.05,
+        "share_pct": 0.1
+      },
+      {
+        "port": "Pulang Pisau",
+        "tonnes_mt": 0.03,
+        "share_pct": 0.1
+      },
+      {
+        "port": "Soekarno-Hatta (U)",
+        "tonnes_mt": 0.0,
+        "share_pct": 0.0
+      }
+    ]
+  },
+  "2026-10-01": {
+    "total_seaborne_mt": 40.07,
+    "headline_coal_mt": 30.45,
+    "bituminous_mt": 4.16,
+    "other_coal_mt": 26.29,
+    "lignite_mt": 9.62,
+    "top_destinations": [
+      {
+        "destination": "Tiongkok",
+        "tonnes_mt": 14.81,
+        "share_pct": 37.0
+      },
+      {
+        "destination": "India",
+        "tonnes_mt": 8.83,
+        "share_pct": 22.0
+      },
+      {
+        "destination": "Filipina",
+        "tonnes_mt": 2.95,
+        "share_pct": 7.4
+      },
+      {
+        "destination": "Vietnam",
+        "tonnes_mt": 2.91,
+        "share_pct": 7.3
+      },
+      {
+        "destination": "Bangladesh",
+        "tonnes_mt": 2.52,
+        "share_pct": 6.3
+      },
+      {
+        "destination": "Malaysia",
+        "tonnes_mt": 2.21,
+        "share_pct": 5.5
+      },
+      {
+        "destination": "Korea Selatan",
+        "tonnes_mt": 1.61,
+        "share_pct": 4.0
+      },
+      {
+        "destination": "Jepang",
+        "tonnes_mt": 1.53,
+        "share_pct": 3.8
+      },
+      {
+        "destination": "Thailand",
+        "tonnes_mt": 1.24,
+        "share_pct": 3.1
+      },
+      {
+        "destination": "Taiwan",
+        "tonnes_mt": 0.89,
+        "share_pct": 2.2
+      },
+      {
+        "destination": "Hongkong",
+        "tonnes_mt": 0.23,
+        "share_pct": 0.6
+      },
+      {
+        "destination": "Kamboja",
+        "tonnes_mt": 0.19,
+        "share_pct": 0.5
+      },
+      {
+        "destination": "Brunei Darussalam",
+        "tonnes_mt": 0.1,
+        "share_pct": 0.3
+      },
+      {
+        "destination": "Singapura",
+        "tonnes_mt": 0.05,
+        "share_pct": 0.1
+      },
+      {
+        "destination": "Australia",
+        "tonnes_mt": 0.0,
+        "share_pct": 0.0
+      }
+    ],
+    "top_ports": [
+      {
+        "port": "Banjarmasin",
+        "tonnes_mt": 5.25,
+        "share_pct": 13.1
+      },
+      {
+        "port": "Musi River/Boom Baru",
+        "tonnes_mt": 5.07,
+        "share_pct": 12.7
+      },
+      {
+        "port": "Samarinda",
+        "tonnes_mt": 4.49,
+        "share_pct": 11.2
+      },
+      {
+        "port": "Satui",
+        "tonnes_mt": 4.27,
+        "share_pct": 10.7
+      },
+      {
+        "port": "Balikpapan",
+        "tonnes_mt": 3.61,
+        "share_pct": 9.0
+      },
+      {
+        "port": "Tanjung Bara, Kl",
+        "tonnes_mt": 3.3,
+        "share_pct": 8.2
+      },
+      {
+        "port": "Kotabaru",
+        "tonnes_mt": 2.98,
+        "share_pct": 7.4
+      },
+      {
+        "port": "Tanjung Redep",
+        "tonnes_mt": 2.74,
+        "share_pct": 6.8
+      },
+      {
+        "port": "Meulaboh",
+        "tonnes_mt": 1.53,
+        "share_pct": 3.8
+      },
+      {
+        "port": "Tarahan",
+        "tonnes_mt": 1.34,
+        "share_pct": 3.3
+      },
+      {
+        "port": "Adang Bay",
+        "tonnes_mt": 1.16,
+        "share_pct": 2.9
+      },
+      {
+        "port": "Lingkas Tarakan",
+        "tonnes_mt": 0.74,
+        "share_pct": 1.8
+      },
+      {
+        "port": "Kaliorang",
+        "tonnes_mt": 0.68,
+        "share_pct": 1.7
+      },
+      {
+        "port": "Asam Asam",
+        "tonnes_mt": 0.66,
+        "share_pct": 1.6
+      },
+      {
+        "port": "Bontang",
+        "tonnes_mt": 0.49,
+        "share_pct": 1.2
+      },
+      {
+        "port": "North Pulau Laut",
+        "tonnes_mt": 0.42,
+        "share_pct": 1.0
+      },
+      {
+        "port": "Bunyu",
+        "tonnes_mt": 0.39,
+        "share_pct": 1.0
+      },
+      {
+        "port": "Sangkulirang",
+        "tonnes_mt": 0.34,
+        "share_pct": 0.9
+      },
+      {
+        "port": "Tanjung Selor",
+        "tonnes_mt": 0.28,
+        "share_pct": 0.7
+      },
+      {
+        "port": "Jambi",
+        "tonnes_mt": 0.15,
+        "share_pct": 0.4
+      },
+      {
+        "port": "Muara Sabak",
+        "tonnes_mt": 0.1,
+        "share_pct": 0.2
+      },
+      {
+        "port": "Pulau Baai",
+        "tonnes_mt": 0.06,
+        "share_pct": 0.2
+      },
+      {
+        "port": "Nunukan",
+        "tonnes_mt": 0.04,
         "share_pct": 0.1
       },
       {

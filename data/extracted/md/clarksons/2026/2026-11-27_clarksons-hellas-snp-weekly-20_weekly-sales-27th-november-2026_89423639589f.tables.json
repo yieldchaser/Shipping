@@ -1,0 +1,215 @@
+{
+  "schema": "parse_engine/v1",
+  "issue_date": "2026-11-27",
+  "report_week": 48,
+  "source_file": "corpus/02-hellenic/shipbuilding/pdfs/2026-11-27_clarksons-hellas-snp-weekly-20_weekly-sales-27th-november-2026_89423639589f.pdf",
+  "source_sha256": "0ef834bc35f4a7e4c4addc336d67dcb664c3e55515b0eb52ec4df61933c86494",
+  "sales_count": 2,
+  "demo_count": 0,
+  "tables": [
+    {
+      "name": "Bulk Carriers",
+      "title": "Bulker Sales",
+      "page": 3,
+      "bbox": [
+        40.92,
+        182.79,
+        561.94,
+        360.41
+      ],
+      "columns": [
+        "Vessel",
+        "DWT",
+        "Year",
+        "Yard",
+        "Details",
+        "SS/DD",
+        "Price",
+        "Buyer"
+      ],
+      "rows": [
+        [
+          "CORONA JOYFUL",
+          "88,233",
+          "2003",
+          "IMABARI",
+          "B&W 6S60MC6.1",
+          "SS 02/29 DD 02/27",
+          "USD 11.8 M",
+          "CHINESE"
+        ],
+        [
+          "AFRICA NOVA",
+          "56,826",
+          "2012",
+          "NINGBO BEILUN",
+          "B&W 6S50MC-C8.1",
+          "SS 06/27 DD 06/27",
+          "USD 13.8 M",
+          "U/D"
+        ]
+      ],
+      "en_bloc_rows": [],
+      "empty": false,
+      "boundary_source": "header-midpoints",
+      "row_source": "rulings",
+      "unassigned_words": 0,
+      "row_meta": [
+        [
+          3,
+          245.1,
+          284.1,
+          0
+        ],
+        [
+          3,
+          284.1,
+          323.2,
+          1
+        ]
+      ],
+      "column_bounds": [
+        0.0,
+        108.1,
+        176.7,
+        268.4,
+        364.4,
+        439.6,
+        510.4,
+        612.0
+      ],
+      "source_columns": [
+        "Vessel",
+        "DWT",
+        "Built",
+        "Details",
+        "SS/DD",
+        "Price",
+        "Buyer"
+      ]
+    },
+    {
+      "name": "Tankers - Chemicals - LPG/LNGs",
+      "title": "Tanker Sales",
+      "page": 3,
+      "bbox": [
+        40.92,
+        364.02,
+        570.22,
+        466.75
+      ],
+      "columns": [
+        "Vessel",
+        "DWT",
+        "Year",
+        "Yard",
+        "Details",
+        "SS/DD",
+        "Price",
+        "Buyer"
+      ],
+      "rows": [
+        [
+          "No reported sales",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "en_bloc_rows": [],
+      "empty": true,
+      "boundary_source": "header-midpoints",
+      "row_source": "rulings",
+      "unassigned_words": 0,
+      "row_meta": [],
+      "column_bounds": [
+        0.0,
+        109.2,
+        182.3,
+        275.7,
+        364.5,
+        438.8,
+        516.4,
+        612.0
+      ],
+      "source_columns": [
+        "Vessel",
+        "DWT",
+        "Built",
+        "Details",
+        "SS/DD",
+        "Price",
+        "Buyer"
+      ]
+    }
+  ],
+  "sales": [
+    {
+      "issue_date": "2026-11-27",
+      "report_week": 48,
+      "source_file": "corpus/02-hellenic/shipbuilding/pdfs/2026-11-27_clarksons-hellas-snp-weekly-20_weekly-sales-27th-november-2026_89423639589f.pdf",
+      "source_sha256": "0ef834bc35f4a7e4c4addc336d67dcb664c3e55515b0eb52ec4df61933c86494",
+      "section": "bulk",
+      "vessel": "CORONA JOYFUL",
+      "page": 3,
+      "dwt_raw": "88,233",
+      "dwt": 88233,
+      "built_year": 2003,
+      "yard": "IMABARI",
+      "details": "B&W 6S60MC6.1",
+      "ss_dd": "SS 02/29 DD 02/27",
+      "price_raw": "USD 11.8 M",
+      "price_usd_m": 11.8,
+      "price_qualifier": "",
+      "price_scope": "vessel",
+      "buyer": "CHINESE",
+      "en_bloc": false,
+      "en_bloc_group": "",
+      "built_raw": "2003",
+      "price_usd_m_per_vessel": 11.8,
+      "NAME": "CORONA JOYFUL",
+      "DWT": 88233,
+      "BUILT": 2003,
+      "YARD": "IMABARI",
+      "PRICE": "USD 11.8 M",
+      "BUYERS": "CHINESE",
+      "SS_DD": "SS 02/29 DD 02/27"
+    },
+    {
+      "issue_date": "2026-11-27",
+      "report_week": 48,
+      "source_file": "corpus/02-hellenic/shipbuilding/pdfs/2026-11-27_clarksons-hellas-snp-weekly-20_weekly-sales-27th-november-2026_89423639589f.pdf",
+      "source_sha256": "0ef834bc35f4a7e4c4addc336d67dcb664c3e55515b0eb52ec4df61933c86494",
+      "section": "bulk",
+      "vessel": "AFRICA NOVA",
+      "page": 3,
+      "dwt_raw": "56,826",
+      "dwt": 56826,
+      "built_year": 2012,
+      "yard": "NINGBO BEILUN",
+      "details": "B&W 6S50MC-C8.1",
+      "ss_dd": "SS 06/27 DD 06/27",
+      "price_raw": "USD 13.8 M",
+      "price_usd_m": 13.8,
+      "price_qualifier": "",
+      "price_scope": "vessel",
+      "buyer": "U/D",
+      "en_bloc": false,
+      "en_bloc_group": "",
+      "built_raw": "2012",
+      "price_usd_m_per_vessel": 13.8,
+      "NAME": "AFRICA NOVA",
+      "DWT": 56826,
+      "BUILT": 2012,
+      "YARD": "NINGBO BEILUN",
+      "PRICE": "USD 13.8 M",
+      "BUYERS": "U/D",
+      "SS_DD": "SS 06/27 DD 06/27"
+    }
+  ],
+  "demolitions": []
+}

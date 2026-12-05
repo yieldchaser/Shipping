@@ -944,4 +944,28 @@ issue_date,report_week,vessel_name,built,teu,teu_14,gear,account,period_mos,rate
 2026-09-28,40,DEVON,2008,1118,712,YES,SWIRE,14-16,20000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_07_10_2026_banchero_costa_weekly_market_report_week_40_2026.pdf
 2026-10-05,41,AS CAROLINA,2006,2824,,NO,OOCL,34-36,29950.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_14_10_2026_banchero_costa_weekly_market_report_week_41_2026.pdf
 2026-10-05,41,SL HARRIER,2007,1296,,YES,MAERSK,24-26,21500.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_14_10_2026_banchero_costa_weekly_market_report_week_41_2026.pdf
+2026-10-05,41,PICTOR,2009,925,,NO,EIMSKIP,,14500.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_14_10_2026_banchero_costa_weekly_market_report_week_41_2026.pdf
 2026-10-12,42,EM CORFU,2001,2556,,YES,ESL,12,62500.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_21_10_2026_banchero_costa_weekly_market_report_week_42_2026.pdf
+2026-10-12,42,TAN CANG GLORY,2005,707,,NO,COSCO,6,10000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_21_10_2026_banchero_costa_weekly_market_report_week_42_2026.pdf
+2026-11-23,48,SCI MUMBAI,2008,4400,,NO,CMA CGM,16-18,52500.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-23,48,DE XIN SHANG HAI,2024,2076,,NO,CMA CGM,12-14,36000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-23,48,SUNRISE DRAGON,2007,1708,,NO,Maersk,11-14,30100.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-23,48,MORAGA,2001,1216,,NO,COSCO,23-25,21000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-10-26,44,AUSTRALIAN,2008,6661,,YES,SEACON,11-13,115000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_05_11_2026_banchero_costa_weekly_market_report_week_44_2026.pdf
+2026-10-26,44,AUSTRIAN,2009,4944,,YES,EMIRATES,10-12,80000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_05_11_2026_banchero_costa_weekly_market_report_week_44_2026.pdf
+2026-10-26,44,MACAO,2008,1793,,YES,,16-18,31000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_05_11_2026_banchero_costa_weekly_market_report_week_44_2026.pdf
+2026-10-26,44,MARTI SPIRIT,2010,1338,,YES,,22-25,21500.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_05_11_2026_banchero_costa_weekly_market_report_week_44_2026.pdf
+2026-10-26,44,ATHOS I,2023,1096,,NO,SITC,11-13,22800.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_05_11_2026_banchero_costa_weekly_market_report_week_44_2026.pdf
+2026-11-02,45,LIAN RONG,2023,1765,,YES,a Far East Chinese account,12,35000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_12_11_2026_banchero_costa_weekly_market_report_week_45_2026.pdf
+2026-11-09,46,MEDKON TEN,2007,1114,,YES,MSC,23-25,16000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_18_11_2026_banchero_costa_weekly_market_report_week_46_2026.pdf
+2026-11-09,46,MEDKON FUN,2006,966,,YES,Maersk,11-13,16750.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_18_11_2026_banchero_costa_weekly_market_report_week_46_2026.pdf
+2026-11-09,46,OPHELIA,2018,1717,,NO,MGSS,23-25,25000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_18_11_2026_banchero_costa_weekly_market_report_week_46_2026.pdf
+2026-08-31,36,NAVIOS DOMINO,2008,4250,3019,NO,MAERSK,35-37,35000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W36_Bancosta-Weekly-2026-36.pdf
+2026-08-31,36,OSAKA,2013,3820,2950,NO,HAPAG,35-37,37000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W36_Bancosta-Weekly-2026-36.pdf
+2026-08-31,36,JOANNA,1999,1730,1120,YES,SAMUDERA,30-33,24000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W36_Bancosta-Weekly-2026-36.pdf
+2026-08-31,36,CHARLOTTA,2009,877,640,NO,WALLENIUS,11-13,,14000.0,corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W36_Bancosta-Weekly-2026-36.pdf
+2026-11-16,47,NAVIOS CONSTELLATION,2011,9954,,NO,Hapag,59-61,41500.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_25_11_2026_banchero_costa_weekly_market_report_week_47_2026.pdf
+2026-11-16,47,ALANA,2004,1008,,NO,COSCO,17-19,,15950.0,corpus/01-brokers/banchero_costa/2026/banchero_costa_25_11_2026_banchero_costa_weekly_market_report_week_47_2026.pdf
+2026-10-19,43,CAPE CITIUS,2021,2756,,YES,OOCL,35-37,32950.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_28_10_2026_banchero_costa_weekly_market_report_week_43_2026.pdf
+2026-10-19,43,SEATRADE CHILE,2024,1781,,NO,DEL MONTE,23-25,29000.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_28_10_2026_banchero_costa_weekly_market_report_week_43_2026.pdf
+2026-10-19,43,M. ALBERT,2026,1056,,NO,TS LINES,11-13,17800.0,,corpus/01-brokers/banchero_costa/2026/banchero_costa_28_10_2026_banchero_costa_weekly_market_report_week_43_2026.pdf
