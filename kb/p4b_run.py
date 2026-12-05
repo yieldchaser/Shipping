@@ -328,8 +328,13 @@ def messages_for(item: dict) -> list[dict]:
             {"role": "user", "content": user_prompt(doc, blocks, item["known"])}]
 
 
+# Token Lab (vLLM) rejects response_format=json_object unless the prompt contains the lowercase
+# word "json" (HTTP 400 since 2026-12). STATIC_PROMPT says "JSON"; append an explicit line.
+JSON_HINT = "\n\nReply with one json object only."
+
+
 def messages_for_pack(pack: dict) -> list[dict]:
-    return [{"role": "system", "content": STATIC_PROMPT},
+    return [{"role": "system", "content": STATIC_PROMPT + JSON_HINT},
             {"role": "user", "content": user_prompt(pack["doc"], pack["blocks"], pack["known"])}]
 
 

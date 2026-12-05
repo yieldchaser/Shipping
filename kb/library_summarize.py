@@ -20,6 +20,7 @@ The merge step attaches each cached summary to its issue in the publisher shard 
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 import time
@@ -308,28 +309,32 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
             for d in big:
                 batches.append([d])
 
-            for batch in batches:
-                if not budget_safe():
-                    print("budget exhausted mid-window; stopping")
-                    break
+            def _call(batch):
                 texts = [d["trunc"] for d in batch]
-                t0 = time.time()
+                if len(batch) == 1:
+                    res = summarize_text(MODEL, texts[0], batch[0]["title"],
+                                         batch[0]["publisher_id"], batch[0]["published_at"])
+                    return [{"doc_id": batch[0]["doc_id"], **res}]
+                data = chat(MODEL, [{"role": "user", "content": _pack_call(batch, texts)}],
+                            max_tokens=4000)
+                return parse_packed(data["choices"][0]["message"]["content"])
+
+            # LLM calls for the window run concurrently (LIB_CONC per process, default 4);
+            # DB reads and cache writes stay on this thread.
+            import concurrent.futures as _cf
+            if not budget_safe():
+                print("budget exhausted mid-window; stopping")
+                break
+            t0 = time.time()
+            with _cf.ThreadPoolExecutor(max_workers=int(os.environ.get("LIB_CONC", "4"))) as _ex:
+                _futs = [(_ex.submit(_call, b), b) for b in batches]
+            results = []
+            for _f, b in _futs:
                 try:
-                    if len(batch) == 1:
-                        res = summarize_text(MODEL, texts[0], batch[0]["title"],
-                                             batch[0]["publisher_id"], batch[0]["published_at"])
-                        per_doc = [{"doc_id": batch[0]["doc_id"], **res}]
-                    else:
-                        data = chat(MODEL, [{"role": "user",
-                                             "content": _pack_call(batch, texts)}],
-                                    max_tokens=4000)
-                        txt = data["choices"][0]["message"]["content"]
-                        per_doc = parse_packed(txt)
-                except RuntimeError as e:
+                    results.append((b, _f.result()))
+                except Exception as e:  # noqa: BLE001
                     print(f"batch: {e}")
-                    if "budget" in str(e):
-                        break
-                    continue
+            for batch, per_doc in results:
                 ok = 0
                 for r in per_doc:
                     did = r.get("doc_id")

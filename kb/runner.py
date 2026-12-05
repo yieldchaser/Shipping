@@ -420,7 +420,11 @@ class Runner:
                                   calls=self.stats["calls"] + 1)
                 return done
             except urllib.error.HTTPError as exc:
-                last = f"HTTP {exc.code}"
+                try:
+                    _eb = exc.read()[:300].decode("utf-8", "replace")
+                except Exception:  # noqa: BLE001
+                    _eb = ""
+                last = f"HTTP {exc.code}" + (f": {_eb}" if _eb else "")
                 if exc.code in (401, 402, 403):
                     # §6 stop condition: no credit / key refused. A single-key provider stops here; a
                     # multi-account free pool (owner directive 2026-11-13) is a soft failure: the next

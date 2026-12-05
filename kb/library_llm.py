@@ -35,6 +35,8 @@ _last_budget_usd: float | None = None
 _calls_made: int = 0
 _points: float = 0.0
 _key_i: int = 0
+import threading as _threading
+_pace_lock = _threading.Lock()  # library_summarize runs LLM calls on a thread pool
 
 
 def _key() -> str:
@@ -52,11 +54,12 @@ def _key() -> str:
 def _pace() -> None:
     """Sleep so the call rate stays <= 8/min across the module."""
     global _last_call_t
-    now = time.time()
-    gap = now - _last_call_t
-    if gap < MIN_SLEEP_S:
-        time.sleep(MIN_SLEEP_S - gap)
-    _last_call_t = time.time()
+    with _pace_lock:
+        now = time.time()
+        gap = now - _last_call_t
+        if gap < MIN_SLEEP_S:
+            time.sleep(MIN_SLEEP_S - gap)
+        _last_call_t = time.time()
 
 
 def remaining_budget() -> float | None:

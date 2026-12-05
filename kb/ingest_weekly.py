@@ -380,7 +380,7 @@ def pack_for_docs(con: duckdb.DuckDBPyConnection, doc_ids: list[str]) -> list[di
 def make_runner(cap: float = W3_CAP) -> R.Runner:
     modes = B.load_modes()
     mode = modes.get(W3_MODEL, "json_object")
-    runner = R.Runner(W3_PASS, B.PROMPT_VERSION, cap, start=4, ceiling=4,
+    runner = R.Runner(W3_PASS, B.PROMPT_VERSION, cap, start=12, ceiling=12,
                       rate_per_min=RATE_PER_MIN, timeout_s=180, attempts=5)
     return runner
 
