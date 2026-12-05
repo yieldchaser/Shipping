@@ -167,6 +167,10 @@ def detect_new(con: duckdb.DuckDBPyConnection, since: str | None = None,
     Returns list of dicts shaped like p0_5 document rows plus the absolute path.
     """
     have = set(r[0] for r in con.execute("SELECT doc_id FROM document").fetchall())
+    # doc_id hashes the raw bytes, and git checks the same .md out with CRLF on the Windows
+    # laptop but LF on the Linux runner: match either line-ending form, and treat an already
+    # ingested path as present (document.path is unique; re-inserting it aborts the batch).
+    have_paths = set() if only_ids is not None else         set(r[0] for r in con.execute("SELECT path FROM document WHERE path IS NOT NULL").fetchall())
     if only_ids is not None:
         have = have - set(only_ids)
     out = []
@@ -185,8 +189,14 @@ def detect_new(con: duckdb.DuckDBPyConnection, since: str | None = None,
                 raw = p.read_bytes()
             except OSError:
                 continue
+            if relp in have_paths:
+                continue
             doc_id = P05.sha256_bytes(raw)[:16]
-            if doc_id in have or (only_ids is not None and doc_id not in only_ids):
+            lf = raw.replace(b"\r\n", b"\n")
+            alt_ids = {P05.sha256_bytes(lf)[:16], P05.sha256_bytes(lf.replace(b"\n", b"\r\n"))[:16]}
+            if only_ids is None and (doc_id in have or alt_ids & have):
+                continue
+            if only_ids is not None and doc_id not in only_ids:
                 continue
             text = raw.decode("utf-8", errors="replace")
             fm = P05.frontmatter(text)
@@ -785,6 +795,10 @@ def main(argv: list[str] | None = None) -> int:
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / "w3_incremental.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print(json.dumps(rep, indent=2))
+    if rep["docs_failed"] and not rep["docs_done"]:
+        # every batch failed: surface it (the cloud job used to go green with 0 docs ingested)
+        print(f"ingest FAILED: {rep['docs_failed']} batch errors and no doc ingested", flush=True)
+        return 1
     return 0
 
 

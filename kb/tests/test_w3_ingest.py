@@ -39,15 +39,15 @@ DDL = [
     "PRIMARY KEY (alias_norm, entity_id))",
     "CREATE TABLE transaction (txn_id VARCHAR PRIMARY KEY, kind VARCHAR, vessel_id VARCHAR, "
     "counterparties JSON, date_from DATE, date_to DATE, terms JSON, status VARCHAR)",
-    "CREATE TABLE edge (edge_id VARCHAR NOT NULL, type VARCHAR NOT NULL, src VARCHAR, dst VARCHAR, "
+    "CREATE TABLE edge (edge_id VARCHAR PRIMARY KEY, type VARCHAR NOT NULL, src VARCHAR, dst VARCHAR, "
     "attrs_printed JSON, attrs JSON, valid_from DATE, valid_to DATE, published_at DATE NOT NULL, "
     "doc_id VARCHAR, chunk_id VARCHAR, sids INTEGER[], quote VARCHAR NOT NULL, extractor VARCHAR NOT NULL, "
     "confidence FLOAT, status VARCHAR)",
-    "CREATE TABLE event (event_id VARCHAR NOT NULL, type VARCHAR, summary VARCHAR, occurred_from DATE, "
+    "CREATE TABLE event (event_id VARCHAR PRIMARY KEY, type VARCHAR, summary VARCHAR, occurred_from DATE, "
     "occurred_to DATE, published_at DATE, location VARCHAR, magnitude_printed VARCHAR, doc_id VARCHAR, "
     "chunk_id VARCHAR, sids INTEGER[], quote VARCHAR NOT NULL, extractor VARCHAR, confidence FLOAT)",
     "CREATE TABLE event_role (event_id VARCHAR, role VARCHAR, entity_id VARCHAR)",
-    "CREATE TABLE claim (claim_id VARCHAR NOT NULL, kind VARCHAR, subject_ids VARCHAR[], "
+    "CREATE TABLE claim (claim_id VARCHAR PRIMARY KEY, kind VARCHAR, subject_ids VARCHAR[], "
     "text_printed VARCHAR, horizon VARCHAR, direction VARCHAR, published_at DATE, doc_id VARCHAR, "
     "chunk_id VARCHAR, sids INTEGER[], quote VARCHAR NOT NULL, extractor VARCHAR, confidence FLOAT)",
     "CREATE TABLE record_txn (record_kind VARCHAR NOT NULL, record_id VARCHAR NOT NULL, txn_id VARCHAR NOT NULL, "
