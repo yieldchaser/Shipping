@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 16:48:52Z",
+  "updated_at": "2026-12-05 23:04:32Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -701,7 +701,7 @@
     {
       "file": "advanced_shipping_newbuilding_series.csv",
       "target_metric": "Newbuilding reported contracting orders",
-      "rows": 1999,
+      "rows": 2001,
       "columns": [
         "issue_date",
         "report_week",
@@ -945,7 +945,7 @@
     {
       "file": "bancosta_container_fixtures_series.csv",
       "target_metric": "Containership reported charter fixtures ($/day)",
-      "rows": 946,
+      "rows": 970,
       "columns": [
         "issue_date",
         "report_week",
@@ -1186,7 +1186,7 @@
     {
       "file": "best_oasis_market_commentary_series.csv",
       "target_metric": "Best Oasis Market Commentary",
-      "rows": 1031,
+      "rows": 1076,
       "columns": [
         "issue_date",
         "section",
@@ -1469,7 +1469,7 @@
     {
       "file": "clarksons_sales_series.csv",
       "target_metric": "Clarksons Platou Hellas secondhand sales transactions ($M)",
-      "rows": 1409,
+      "rows": 1411,
       "columns": [
         "issue_date",
         "report_week",
@@ -1550,7 +1550,7 @@
     {
       "file": "compare_vs_clarksons_snp_sales_series.csv",
       "target_metric": "Compare Vs Clarksons Snp Sales",
-      "rows": 414,
+      "rows": 416,
       "columns": [
         "side",
         "issue_date",
@@ -1933,7 +1933,7 @@
     {
       "file": "fearnleys_drybulk_growth_series.csv",
       "target_metric": "Fearnleys Drybulk Growth",
-      "rows": 180,
+      "rows": 214,
       "columns": [
         "issue_date",
         "segment",
@@ -2001,7 +2001,7 @@
     {
       "file": "gms_demolition_rankings_series.csv",
       "target_metric": "Gms Demolition Rankings",
-      "rows": 1112,
+      "rows": 1116,
       "columns": [
         "issue_date",
         "report_week",
@@ -2052,7 +2052,7 @@
     {
       "file": "gms_port_positions_series.csv",
       "target_metric": "Gms Port Positions",
-      "rows": 3043,
+      "rows": 3050,
       "columns": [
         "issue_date",
         "report_week",
@@ -2154,7 +2154,7 @@
     {
       "file": "hellenic_gms_demolition_series.csv",
       "target_metric": "Hellenic Gms Demolition",
-      "rows": 1112,
+      "rows": 1116,
       "columns": [
         "issue_date",
         "report_week",
@@ -2173,7 +2173,7 @@
     {
       "file": "hellenic_gms_port_positions_series.csv",
       "target_metric": "Hellenic Gms Port Positions",
-      "rows": 3043,
+      "rows": 3050,
       "columns": [
         "issue_date",
         "report_week",
@@ -3274,7 +3274,7 @@
     {
       "file": "seabrokers_feature_vessels_series.csv",
       "target_metric": "Seabrokers Feature Vessels",
-      "rows": 79,
+      "rows": 87,
       "columns": [
         "report_date",
         "year",
@@ -3293,7 +3293,7 @@
     {
       "file": "seabrokers_fleet_moves_series.csv",
       "target_metric": "Seabrokers Fleet Moves",
-      "rows": 203,
+      "rows": 207,
       "columns": [
         "report_date",
         "year",
@@ -3945,17 +3945,17 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 715274,
+  "total_master_stacked_rows": 715417,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 715274,
+  "total_stacked_rows": 715417,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 715579,
+  "total_rows_extracted": 715722,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 612,
     "advanced_shipping_demolition_series.csv": 2080,
-    "advanced_shipping_newbuilding_series.csv": 1999,
+    "advanced_shipping_newbuilding_series.csv": 2001,
     "advanced_shipping_sales_series.csv": 6998,
     "advanced_shipping_secondhand_matrix_series.csv": 8381,
     "affinity_bda_series.csv": 768,
@@ -3969,7 +3969,7 @@
     "baltic_ncfi_series.csv": 2068,
     "baltic_reports_metadata.csv": 2274,
     "bancosta_commodities_series.csv": 8735,
-    "bancosta_container_fixtures_series.csv": 946,
+    "bancosta_container_fixtures_series.csv": 970,
     "bancosta_demolition_series.csv": 1089,
     "bancosta_ffa_series.csv": 7978,
     "bancosta_freight_rates_series.csv": 21181,
@@ -3981,7 +3981,7 @@
     "best_oasis_deals_series.csv": 941,
     "best_oasis_demolition_series.csv": 894,
     "best_oasis_exchange_rates_series.csv": 177,
-    "best_oasis_market_commentary_series.csv": 1031,
+    "best_oasis_market_commentary_series.csv": 1076,
     "breakwave_fundamentals_series.csv": 3448,
     "breakwave_insights_metadata.csv": 3288,
     "carriers_bda_series.csv": 417,
@@ -3997,10 +3997,10 @@
     "clarksons_demolition_series.csv": 123,
     "clarksons_desk_talk_series.csv": 352,
     "clarksons_macro_series.csv": 165,
-    "clarksons_sales_series.csv": 1409,
+    "clarksons_sales_series.csv": 1411,
     "clarksons_snp_sales_series.csv": 1316,
     "compare_vs_clarksons_sales_series.csv": 0,
-    "compare_vs_clarksons_snp_sales_series.csv": 414,
+    "compare_vs_clarksons_snp_sales_series.csv": 416,
     "drewry_ais_chart_series.csv": 84005,
     "drewry_ais_crude_aframax_series.csv": 33,
     "drewry_ais_crude_suezmax_series.csv": 31,
@@ -4014,21 +4014,21 @@
     "drewry_ais_product_lr2_series.csv": 33,
     "drewry_opinions_metadata.csv": 576,
     "drewry_wci_series.csv": 15,
-    "fearnleys_drybulk_growth_series.csv": 180,
+    "fearnleys_drybulk_growth_series.csv": 214,
     "gibson_bunker_prices_series.csv": 1060,
     "gibson_spot_chart_daily.csv": 9600,
     "gibson_tanker_spot_series.csv": 3710,
-    "gms_demolition_rankings_series.csv": 1112,
+    "gms_demolition_rankings_series.csv": 1116,
     "gms_demolition_sales_series.csv": 161,
     "gms_market_commentary_series.csv": 1301,
-    "gms_port_positions_series.csv": 3043,
+    "gms_port_positions_series.csv": 3050,
     "hellenic_alibra_dry_tc_series.csv": 6731,
     "hellenic_alibra_tanker_tc_series.csv": 7672,
     "hellenic_best_oasis_deals_series.csv": 941,
     "hellenic_best_oasis_demolition_series.csv": 894,
     "hellenic_capesize_c3_c5_series.csv": 1164,
-    "hellenic_gms_demolition_series.csv": 1112,
-    "hellenic_gms_port_positions_series.csv": 3043,
+    "hellenic_gms_demolition_series.csv": 1116,
+    "hellenic_gms_port_positions_series.csv": 3050,
     "hellenic_iron_ore_commentary_series.csv": 1231,
     "hellenic_iron_ore_daily_series.csv": 1223,
     "hellenic_iron_ore_pdf_averages_series.csv": 11969,
@@ -4083,8 +4083,8 @@
     "poten_top_charterers_series.csv": 756,
     "poten_vlcc_historical_rates_series.csv": 0,
     "seabrokers_catalog_metadata.csv": 99,
-    "seabrokers_feature_vessels_series.csv": 79,
-    "seabrokers_fleet_moves_series.csv": 203,
+    "seabrokers_feature_vessels_series.csv": 87,
+    "seabrokers_fleet_moves_series.csv": 207,
     "seabrokers_osv_monthly_history_series.csv": 6981,
     "seabrokers_osv_spot_rates_series.csv": 1940,
     "seabrokers_osv_utilisation_series.csv": 2376,
