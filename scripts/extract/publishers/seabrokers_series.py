@@ -51,6 +51,56 @@ FACTS = {"length": ("length", "m"), "breadth": ("breadth", "m"), "deck area": ("
          "moonpool": ("moonpool", "text"), "rovs": ("rovs", "text")}
 MOVE_NOTE = "North Sea spot market vessel move (term/layup moves excluded per report footnote)"
 
+# In several issues the ARRIVALS/DEPARTURES NORTH SEA SPOT list renders as plain paragraph lines
+# ("SAR BRAGE EX MEDITERRANEAN / BLACK SEA") instead of a pipe table, so the sidecar holds no
+# table for it and the table loop below sees nothing. The destination/origin region is printed as
+# a trailing phrase after the vessel name; the series keeps only the vessel name (the destination
+# is constant-collapsed into MOVE_NOTE). Validated to reproduce every legacy-text month row for row.
+MOVE_REGIONS = ("MEDITERRANEAN / BLACK SEA", "MEDITERRANEAN/BLACK SEA", "MEDITERRANEAN SEA", "MEDITERRANEAN",
+                "CENTRAL AMERICA / CARIBBEAN", "CARIBBEAN SEA SALVAGE (RETURNING NOW)", "CENTRAL AMERICA",
+                "CARIBBEAN", "SOUTH AMERICA", "NORTH AMERICA", "WEST AFRICA", "GEOTECHNICAL CONVERSION",
+                "CANADA", "SPAIN", "AFRICA")
+
+
+def _clean_vessel(x: str) -> str:
+    return x.strip().rstrip(":").strip()
+
+
+def text_moves(md: Path) -> list[tuple[str, str]]:
+    """[(vessel, metric)] from an ARRIVALS/DEPARTURES list printed as plain text (not a table)."""
+    out, cur = [], None
+    for ln in md.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^##\s+(ARRIVALS|DEPARTURES) NORTH SEA", ln)
+        if m:
+            cur = m.group(1)
+            continue
+        if cur and ln.startswith("#"):
+            cur = None
+            continue
+        s = ln.strip()
+        if not cur or not s or s.startswith(("|", "*")):
+            continue
+        if re.search(r"\(NOW ON TERM CHARTER\)", s, re.I):     # term moves are out of scope per the footnote
+            continue
+        stripped = s.lstrip("-*•* ").strip()
+        if cur == "ARRIVALS":
+            m2 = re.match(r"^(.+?):\s*EX\s+", stripped)
+            if m2:
+                vessel = _clean_vessel(m2.group(1))
+            else:
+                parts = re.split(r"\s+EX\s+", stripped, maxsplit=1)
+                vessel = _clean_vessel(parts[0]) if len(parts) == 2 else ""
+        else:
+            vessel = ""
+            for r in sorted(MOVE_REGIONS, key=len, reverse=True):
+                if stripped.upper().endswith(r):
+                    vessel = _clean_vessel(stripped[: len(stripped) - len(r)])
+                    break
+        if not vessel or vessel.upper() == "N/A":
+            continue
+        out.append((vessel.upper(), "arrival_from" if cur == "ARRIVALS" else "departure_to"))
+    return out
+
 
 def vclass(label: str) -> str | None:
     s = label.upper()
@@ -249,6 +299,15 @@ def build(side: Path) -> tuple[str, dict[str, list[dict]]] | None:
                                                "source": "seabrokers", "source_page": pg})
     if pdf.is_file():
         out["rig_utilisation_monthly"] = [{**base, **r} for r in rig_utilisation_pdf(pdf, year, month)]
+    if not out["fleet_moves"]:
+        # the issue printed its ARRIVALS/DEPARTURES list as plain text, not a table (see text_moves)
+        md = side.with_name(side.name[: -len(".tables.json")] + ".md")
+        if md.is_file():
+            pg = pages.of("ARRIVALS NORTH SEA SPOT")   # the section heading's page, as the table loop does
+            for vessel, metric in text_moves(md):
+                out["fleet_moves"].append({**base, "vessel_class": vessel, "metric": metric,
+                                           "value_text": "", "note": MOVE_NOTE, "source": "seabrokers",
+                                           "source_page": pg})
     # month grids: a Category column, or one unlabelled grid per class. An unlabelled grid is the class whose
     # issue-month rates (this year, last year) are the ones the average-rates table prints; else it is skipped
     rate = {}
@@ -284,10 +343,23 @@ def build(side: Path) -> tuple[str, dict[str, list[dict]]] | None:
 
 
 def facts(cols: list[str], vals: list[list[str]]) -> list[tuple[str, str]]:
-    """(label, value) pairs of a fact box: "**Label:** value" cells, or label / value columns."""
+    """(label, value) pairs of a fact box.
+
+    Three shapes occur across issues:
+      * "**Vessel Name:** Viking Reach", "**Breadth:** 18m"  (label:value in one cell)
+      * ['Vessel Name:', 'Solstad / SBM TBC'] then label/value rows  (header ends with ':')
+      * ['Vessel Name', 'Staffordshire'] then 'Owner' / 'Bibby Marine' rows  (October 2026: col0
+        is the label column, col1 the value; the vessel name is the table title / col1 header)
+    """
     cols = [c.replace("**", "").strip() for c in cols]
     if len(cols) == 2 and cols[0].endswith(":"):
         return [(k.strip().rstrip(":"), v.strip()) for k, v in [cols] + [r[:2] for r in vals if len(r) >= 2]]
+    if len(cols) == 2 and cols[0].replace(":", "").lower() == "vessel name":
+        name = cols[1].replace("**", "").strip()
+        out = [("vessel name", name)] if name and name.upper() != "TBC" else []
+        out += [(r[0].strip(), r[1].strip()) for r in vals if len(r) >= 2 and r[0].strip()
+                and (r[0].strip().lower() in FACTS or r[0].strip().lower() == "vessel name")]
+        return out
     cells = cols + [c for v in vals for c in v]
     return [(m.group(1).strip(), m.group(2).strip()) for c in cells
             if (m := re.match(r"([A-Za-z][A-Za-z /]{1,40}):\s*(.+)", c.strip()))]
@@ -326,7 +398,7 @@ def repairable(hdr: list[str], got: list[list[str]], old: list[list[str]]) -> bo
         if all(tuple(r[:ti]) in full and full[tuple(r[:ti])].startswith(r[ti]) and r[ti + 1:pi] == next(
                 g[ti + 1:pi] for g in got if tuple(g[:ti]) == tuple(r[:ti])) for r in old) and len(got) >= len(old):
             return True
-    if "note" in hdr and "metric" in hdr:                           # auctions: starting prices held as winning bids
+    if "note" in hdr and "metric" in hdr and "value" in hdr:        # auctions: starting prices held as winning bids
         vi, ni = hdr.index("value"), hdr.index("note")
         bare = lambda rs: sorted((r[3], r[vi], r[ni].split(";")[0]) for r in rs)   # noqa: E731
         return bare(got) == bare(old)

@@ -47,15 +47,30 @@ jobs:
           python scripts/scenario_snapshot_schema.py
           python scripts/verify/build_provenance_manifest.py
 
+      # Market Health v2 + Cycle Compass + alerts + case studies (W9).
+      # Ordered: score pillars -> backtest/regime calibration -> cycle
+      # turning-point model -> weekly alerts -> case studies. Each writes its
+      # data/kb_site/*.json; the pipeline is a DAG, not a single file.
+      - name: Build Market Health & Cycle Compass
+        run: |
+          python scripts/health/build_health.py
+          python scripts/health/backtest.py
+          python scripts/health/cycle.py
+          python scripts/health/alerts.py
+          python scripts/health/case_studies.py
+
       - name: Commit and push changes
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/cargo/ data/congestion/ data/derived/ data/etf/snapshots/ data/provenance/ data/clarksons/ data/supply/ data/geospatial/ data/views/signal/vessel_voyages_lookup.json
+          git add data/cargo/ data/congestion/ data/derived/ data/etf/snapshots/ data/provenance/ data/clarksons/ data/supply/ data/geospatial/ data/views/signal/vessel_voyages_lookup.json data/kb_site/
           if git diff --staged --quiet; then
             echo "No pipeline cache changes to commit."
             exit 0
           fi
           git commit -m "Auto-update derived cargo, chokepoint, and analytics caches [skip ci]"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD:main || true
+          # Rebase over concurrent bot pushes; conflicts in files other workflows
+          # regenerate take upstream, everything else fails loudly (never `|| true`).
+          OWNED_PATHS='^(data/(cargo|congestion|supply|views/signal/vessel_voyages_lookup\.json)/)' \
+          FOREIGN_TAKE_UPSTREAM='^(data/derived/|data/geospatial/|data/etf/snapshots/|data/provenance/|data/clarksons/)' \
+          bash scripts/ci/rebase_push.sh

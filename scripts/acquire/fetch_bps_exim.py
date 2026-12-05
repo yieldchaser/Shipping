@@ -38,7 +38,9 @@ CACHE_DIR = COMMODITIES_DIR / ".cache_bps_raw"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 BPS_URL = "https://webapi.bps.go.id/v1/api/dataexim/"
-COAL_HS_CODES = "27011100;27011210;27011290;27011900;27012000;27021000;27022000"
+# The BPS dataexim API requires kodehs COMMA-separated; semicolons now return HTTP 400
+# invalid_parameter ("The 'kodehs' must be Numeric only, variable length, comma-separated, unique").
+COAL_HS_CODES = "27011100,27011210,27011290,27011900,27012000,27021000,27022000"
 
 MONTH_MAP = {
     "01": "01", "02": "02", "03": "03", "04": "04", "05": "05", "06": "06",
@@ -276,7 +278,9 @@ def main():
             "top_ports": port_items
         }
 
-    # Write output CSV
+    # Write output CSV. The BPS API now serves only 2023+ ("list-not-available" for earlier years), so a
+    # naive rewrite would silently DROP the 2018-2022 history the file already holds. Merge: keep any
+    # existing month the API did not return this run, and let the API win for months it did return.
     csv_file = COMMODITIES_DIR / "indonesia_coal_exports_monthly.csv"
     COMMODITIES_DIR.mkdir(parents=True, exist_ok=True)
     fieldnames = [
@@ -285,14 +289,29 @@ def main():
         "top_destination_1", "top_destination_2", "top_destination_3",
         "source_url", "publisher", "source_quote", "method"
     ]
+    have = {r["date"] for r in out_rows}
+    if csv_file.exists():
+        with open(csv_file, encoding="utf-8-sig", newline="") as f:
+            for old in csv.DictReader(f):
+                if old.get("date") and old["date"] not in have:
+                    out_rows.append({k: old.get(k, "") for k in fieldnames})
+    out_rows.sort(key=lambda r: r["date"])
     with open(csv_file, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(out_rows)
 
     detail_file = COMMODITIES_DIR / "indonesia_coal_ports_destinations.json"
+    # same preserve-history merge as the CSV: keep detail for months the API no longer serves
+    if detail_file.exists():
+        try:
+            prev = json.loads(detail_file.read_text(encoding="utf-8"))
+            for d, v in prev.items():
+                ports_dest_detail.setdefault(d, v)
+        except (ValueError, OSError):
+            pass
     with open(detail_file, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(ports_dest_detail, f, indent=2)
+        json.dump(dict(sorted(ports_dest_detail.items())), f, indent=2)
 
     min_date = out_rows[0]["date"]
     max_date = out_rows[-1]["date"]

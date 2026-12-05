@@ -317,8 +317,27 @@ def port_tables(page: pymupdf.Page, lines: list[Ln], problems: list[str]) -> lis
         end = titles[i + 1].y0 - 1 if i + 1 < len(titles) else page.rect.height
         seg = [w for w in words if tl.y1 <= w[1] < end and w[3] <= end and clean(w[4]) not in ("",)]
         rws = [r for r in rows_of(seg)]
+        # A port with no reported activity prints "No new vessels reported." (or similar) where the
+        # header row would be, so the "No." header is legitimately absent. Emit an empty port table
+        # carrying the note instead of flagging port_header_missing (which then also surfaces the note
+        # line as a pN_unplaced leftover and blocks promotion of an otherwise-clean issue).
         hi = next((k for k, r in enumerate(rws) if any(w[4] == "No." for w in r)), None)
         if hi is None:
+            no_note = next((r for r in rws if re.match(r"(?i)^no\b.*\b(vessels?|arrivals?)\b", " ".join(w[4] for w in r))), None)
+            if no_note is not None:
+                note = " ".join(w[4] for w in no_note)
+                note_y = (no_note[0][1] + no_note[0][3]) / 2
+                for l in lines:
+                    if not l.used and re.match(r"(?i)^no\b.*\b(vessels?|arrivals?)\b", l.t) and abs((l.y0 + l.y1) / 2 - note_y) < 6:
+                        l.used = True
+                m = re.match(PORT_TITLE_RE, tl.t)
+                columns = ["No.", "VESSEL NAME", "LDT", "TYPE", "STATUS"]
+                out.append({"title": f"{m.group(1).title()} - Port Position as of {m.group(2)}",
+                            "columns": columns, "rows": [], "note": note, "total": None, "ldt_i": 2, "y": tl.y0,
+                            "bbox": (min(w[0] for w in seg), tl.y0, max(w[2] for w in seg), max(w[3] for w in seg)),
+                            "name": "port_" + m.group(1).lower().replace(" ", "_"),
+                            "row_source": "gms_words"})
+                continue
             problems.append(f"port_header_missing:{tl.t[:20]}")
             continue
         labels = cells_of(rws[hi], gap=12)

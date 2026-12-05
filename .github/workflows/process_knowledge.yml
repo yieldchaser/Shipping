@@ -64,7 +64,9 @@ jobs:
           git config user.email "bot@shipping"
 
       - name: Pull latest
-        run: git pull origin main --rebase || true
+        # Fresh runner checkout: hard-reset to origin/main (never a rebase,
+        # which could leave the tree mid-rebase and poison the later commit).
+        run: git fetch -q origin main && git reset -q --hard origin/main
 
       - name: Check for new reports (workflow_run only)
         if: github.event_name == 'workflow_run'
@@ -170,15 +172,33 @@ jobs:
       - name: Commit knowledge artifacts
         if: github.event_name != 'workflow_run' || steps.check_new_reports.outputs.new == 'true'
         shell: bash
+        env:
+          # Files this workflow owns and regenerates; a rebase conflict on one
+          # of these keeps this run's copy.
+          OWNED_PATHS: '^(knowledge/|data/derived/(time_charter_rates\.csv|iron_ore_restocking\.csv|scrappage_prices\.csv|tanker_forward_curves\.csv|tanker_forward_curves_history\.csv|alibra_tce_matrix\.json))'
+          # Files other workflows regenerate every run; a rebase conflict on
+          # one of these takes upstream (the next run rebuilds it anyway).
+          FOREIGN_TAKE_UPSTREAM: '^(data/derived/(gas_port_arrivals|port_stress_summary|predictive_freight_signals)\.json|data/geospatial/|data/views/|data/manifests/tanker_curve_state\.json)'
         run: |
           git config user.name "knowledge-bot"
           git config user.email "bot@shipping"
-          # Force-add artifacts but NEVER the local speed caches (gitignored,
-          # ~305 MB; -f would override .gitignore and GitHub rejects >100 MB).
-          git add -f knowledge/ data/derived/ \
+          # Stage only this workflow's own output paths. Never `git add -f data/derived/`
+          # wholesale: other workflows (scheduled_pipeline_sync, data_expansion,
+          # daily_update) write sibling files there, and a force-add of the whole
+          # directory caused the unmerged-files commit failure.
+          git add -f knowledge/ \
             -- ':!knowledge/manifests/derived_cache.json' \
                ':!knowledge/derived/.wiki_score_cache.json' \
                ':!knowledge/derived/.wiki_meta_cache.json'
+          for f in \
+            data/derived/time_charter_rates.csv \
+            data/derived/iron_ore_restocking.csv \
+            data/derived/scrappage_prices.csv \
+            data/derived/tanker_forward_curves.csv \
+            data/derived/tanker_forward_curves_history.csv \
+            data/derived/alibra_tce_matrix.json; do
+            [ -e "$f" ] && git add -f "$f"
+          done
           if git diff --staged --quiet; then
             echo "No knowledge changes to commit."
             exit 0
@@ -186,17 +206,4 @@ jobs:
 
           git commit -m "knowledge: update $(date -u +%Y-%m-%d)"
 
-          for attempt in 1 2 3; do
-            # --autostash: leftover dirty files outside the pathspecs above
-            # (e.g. data/manifests/tanker_curve_state.json) must not block
-            # the race-retry rebase.
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "Push succeeded on attempt $attempt."
-              exit 0
-            fi
-            echo "Push race on attempt $attempt. Retrying in 10s..."
-            sleep 10
-          done
-
-          echo "Failed to push after 3 attempts."
-          exit 1
+          bash scripts/ci/rebase_push.sh

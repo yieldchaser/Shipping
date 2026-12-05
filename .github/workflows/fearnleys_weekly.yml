@@ -37,7 +37,7 @@ jobs:
         run: pip install requests beautifulsoup4 pandas lxml holidays numpy playwright pymupdf==1.28.2 pillow openpyxl
 
       - name: Pull latest before run
-        run: git pull --rebase --autostash origin main
+        run: git fetch -q origin main && git reset -q --hard origin/main
 
       - name: Run Fearnleys TC collector + series cache
         run: |
@@ -47,6 +47,13 @@ jobs:
           python scripts/fearnleys/daily_fearnleys_sync.py || true
           python scripts/acquire/cache_fearnleys_report_images.py --download-pdfs || true
           python scripts/extract/publishers/run_fearnleys_md_full_power.py || true
+          # dry-bulk growth figures printed in the weekly text: rebuild the series from the dry-bulk-weekly MDs.
+          # No || true: a real failure must fail the job (parse problems are per-file, never fatal).
+          python scripts/extract/publishers/run_fearnleys_md_growth.py
+          # Fearnpulse full-depth benchmark rates (34 TS series, stdlib urllib): rebuild the continuous CSV+JSON.
+          # Network-bound, so a transient fetch failure is a warning, not a job-killer; the BDIY guardrail inside
+          # the script still fails hard on data corruption.
+          python scripts/acquire/backfill_fearnleys_depth.py || echo "::warning::backfill_fearnleys_depth failed; benchmark rates continuous CSV/JSON not refreshed this week"
           python scripts/fearnleys/build_fearnleys_cache.py
           python scripts/fearnleys/build_desk_caches.py
           python scripts/fearnleys/build_fixtures_tape.py
@@ -68,6 +75,8 @@ jobs:
           done
           for tpath in \
             data/derived \
+            data/clarksons/fearnleys_benchmark_rates_continuous.csv \
+            data/clarksons/fearnleys_benchmark_rates_continuous.json \
             data/reports/fearnleys_reports_catalog.json \
             corpus/_inventory_untracked.json \
             corpus/CORPUS_REGISTRY_AND_CADENCE_AUDIT.md \

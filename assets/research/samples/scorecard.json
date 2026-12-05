@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-12-04",
+  "forecasts": [
+    {
+      "segment": "Capesize",
+      "horizon": "3M",
+      "published": "2026-11-20",
+      "direction": "UP",
+      "target": 3400,
+      "target_label": "BDI 3,400",
+      "rationale": "Atlantic tightness + restocking pull",
+      "confidence": "Medium",
+      "broker": "Fearnleys",
+      "verification": {
+        "as_of": "2026-12-04",
+        "status": "pending",
+        "outcome": null
+      }
+    },
+    {
+      "segment": "VLCC",
+      "horizon": "3M",
+      "published": "2026-11-20",
+      "direction": "DOWN",
+      "target": 1180,
+      "target_label": "BDTI 1,180",
+      "rationale": "OPEC+ quota rollback",
+      "confidence": "Low",
+      "broker": "Gibson",
+      "verification": {
+        "as_of": "2026-12-04",
+        "status": "hit",
+        "outcome": 1210
+      }
+    }
+  ]
+}

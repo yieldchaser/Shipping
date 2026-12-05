@@ -1,0 +1,541 @@
+/* Research tab — matches the site's visual language (CSS vars + intel-section patterns). */
+
+/* ── Section shells ─────────────────────────────────────────────────── */
+#tab-research .intel-section-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#tab-research .research-section-meta {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: auto;
+  opacity: 0.75;
+}
+#tab-research .research-not-built {
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: rgba(13, 17, 23, 0.35);
+  text-align: center;
+}
+#tab-research .research-not-built code {
+  background: var(--hover);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── 1. Broker Sentiment ────────────────────────────────────────────── */
+.rs-sentiment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.rs-gauge-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.rs-gauge-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.rs-gauge-sub {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+.rs-gauge-track {
+  position: relative;
+  height: 8px;
+  background: var(--grid);
+  border-radius: 5px;
+  margin: 10px 0 6px;
+  overflow: hidden;
+}
+.rs-gauge-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--accent);
+}
+.rs-gauge-val {
+  font-size: var(--fs-hero-lg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-bright);
+}
+.rs-gauge-arrow {
+  font-size: var(--fs-body);
+  margin-left: 6px;
+}
+.rs-gauge-arrow.up { color: var(--green); }
+.rs-gauge-arrow.down { color: var(--red); }
+.rs-gauge-arrow.flat { color: var(--text-muted); }
+
+/* Segment ranking table */
+.rs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+  margin: 8px 0;
+}
+.rs-table th {
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.rs-table th:hover { color: var(--text); }
+.rs-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(28, 35, 51, 0.5);
+  vertical-align: middle;
+}
+.rs-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.rs-sentiment-chip {
+  display: inline-block;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.rs-sentiment-chip.bull { color: var(--green); border-color: rgba(63, 185, 80, 0.3); background: rgba(63, 185, 80, 0.12); }
+.rs-sentiment-chip.bear { color: var(--red); border-color: rgba(248, 81, 73, 0.3); background: rgba(248, 81, 73, 0.12); }
+.rs-sentiment-chip.mid  { color: var(--yellow); border-color: rgba(227, 179, 65, 0.3); background: rgba(227, 179, 65, 0.12); }
+
+/* Broker × segment heatmap */
+.rs-heatmap-wrap {
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.rs-heatmap {
+  border-collapse: collapse;
+  font-size: var(--fs-micro);
+  min-width: 420px;
+}
+.rs-heatmap th, .rs-heatmap td {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.rs-heatmap th { color: var(--text-muted); font-weight: 600; background: rgba(255,255,255,0.02); }
+.rs-heatmap td { color: var(--text); font-family: 'IBM Plex Mono', monospace; }
+
+/* Divergence flags */
+.rs-divergence-list {
+  margin: 8px 0;
+}
+.rs-divergence {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 7px 10px;
+  border: 1px solid rgba(227, 179, 65, 0.35);
+  background: rgba(227, 179, 65, 0.08);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.rs-divergence .rs-div-icon { color: var(--yellow); font-weight: 700; flex-shrink: 0; }
+
+/* ── 2. Market Timeline ─────────────────────────────────────────────── */
+.rs-timeline-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+  align-items: center;
+}
+.rs-timeline-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rs-tl-btn {
+  padding: 5px 12px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.rs-tl-btn:hover { color: var(--text); border-color: rgba(88,166,255,0.35); }
+.rs-tl-btn.active { background: rgba(88,166,255,0.14); border-color: #58a6ff; color: #93c5fd; }
+.rs-tl-month-title {
+  font-size: var(--fs-subhead);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin: 6px 0 10px;
+}
+.rs-tl-entry {
+  border-left: 2px solid var(--border);
+  padding: 0 0 12px 16px;
+  margin-left: 6px;
+  position: relative;
+}
+.rs-tl-entry::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.rs-tl-entry-date {
+  font-size: var(--fs-micro);
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--accent);
+  font-weight: 600;
+}
+.rs-tl-entry-headline {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+  margin: 2px 0;
+}
+.rs-tl-entry-summary {
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.rs-tl-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.rs-cite {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  background: var(--hover);
+}
+.rs-cite a { color: var(--accent); text-decoration: none; }
+.rs-cite a:hover { text-decoration: underline; }
+
+/* ── 3. Forecast Scorecard ──────────────────────────────────────────── */
+.rs-scorecard-table td { white-space: nowrap; }
+.rs-scorecard-table .rs-dir-up { color: var(--green); font-weight: 700; }
+.rs-scorecard-table .rs-dir-down { color: var(--red); font-weight: 700; }
+.rs-scorecard-table .rs-dir-flat, .rs-scorecard-table .rs-dir-neutral { color: var(--text-muted); }
+
+/* ── 4. Desk Questions (accordion) ──────────────────────────────────── */
+.rs-accordion {
+  margin: 8px 0;
+}
+.rs-acc-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.rs-acc-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  font-size: var(--fs-body);
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+.rs-acc-q:hover { background: rgba(255,255,255,0.02); }
+.rs-acc-q .rs-acc-chev { color: var(--text-muted); font-size: 11px; transition: transform 0.15s ease; }
+.rs-acc-item.open .rs-acc-chev { transform: rotate(90deg); }
+.rs-acc-a {
+  display: none;
+  padding: 4px 16px 14px;
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  border-top: 1px solid rgba(28, 35, 51, 0.5);
+  margin-top: 0;
+}
+.rs-acc-item.open .rs-acc-a { display: block; }
+.rs-acc-a .rs-acc-sources { margin-top: 8px; }
+
+/* Fixed research disclaimer footer */
+.rs-research-footer {
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── 5/6. Hidden Links / Deals ──────────────────────────────────────── */
+.rs-links-group {
+  margin-bottom: 12px;
+}
+.rs-links-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.rs-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rs-link-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: var(--fs-body);
+}
+.rs-link-row a:hover { text-decoration: underline; }
+.rs-link-row .rs-link-date {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  margin-left: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.rs-deals-table td {
+  font-size: var(--fs-body);
+  vertical-align: top;
+}
+
+/* ── 7. Broker Data ─────────────────────────────────────────────────── */
+.rs-broker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 8px 0;
+}
+.rs-broker-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.rs-broker-card-title {
+  font-weight: 700;
+  color: var(--text);
+  font-size: var(--fs-subhead);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.rs-broker-card-asof {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.rs-broker-series {
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: var(--fs-body);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.rs-broker-series .rs-bs-label { color: var(--text); }
+.rs-broker-series .rs-bs-val {
+  color: var(--text-bright);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+}
+.rs-broker-series .rs-bs-stale {
+  color: var(--yellow);
+  font-size: var(--fs-micro);
+  border: 1px solid rgba(227,179,65,0.3);
+  background: rgba(227,179,65,0.08);
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.rs-broker-series .rs-bs-fresh {
+  color: var(--green);
+  font-size: var(--fs-micro);
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
+/* ── 8. Pipeline Health footer ──────────────────────────────────────── */
+.rs-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.rs-health-card {
+  border-radius: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: var(--fs-micro);
+}
+.rs-health-card .rs-health-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rs-health-card .rs-health-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.rs-health-card.green { border-color: rgba(63,185,80,0.4); }
+.rs-health-card.green .rs-health-val { color: var(--green); }
+.rs-health-card.amber { border-color: rgba(227,179,65,0.4); }
+.rs-health-card.amber .rs-health-val { color: var(--yellow); }
+.rs-health-card.red { border-color: rgba(248,81,73,0.4); }
+.rs-health-card.red .rs-health-val { color: var(--red); }
+
+/* ── Ask the KB (moved Q&A) ────────────────────────────────────────── */
+#tab-research .qa-key-row,
+#tab-research .qa-scope-row,
+#tab-research .qa-input-row { flex-wrap: wrap; }
+
+/* ── Broker Library + SSY Capesize Routes ───────────────────────────── */
+.rs-num { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+.rs-chg-flat { color: var(--text-muted); }
+.rs-lib-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.rs-lib-search, .rs-lib-select {
+  background: var(--bg, #0d1117);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-size: var(--fs-body);
+  padding: 4px 8px;
+}
+.rs-lib-search { width: 260px; }
+.rs-lib-count { font-size: var(--fs-micro); color: var(--text-muted); }
+.rs-lib-row, .rs-route-row { cursor: pointer; }
+.rs-lib-row.active td, .rs-route-row.active td { background: rgba(88, 166, 255, 0.08); }
+.rs-lib-detail-row > td { padding: 8px 0 12px 16px; border-bottom: 1px solid var(--border); }
+.rs-lib-detail-head { font-size: var(--fs-micro); color: var(--text-muted); margin-bottom: 4px; }
+.rs-lib-summary { font-size: var(--fs-micro); color: var(--text-muted); margin-top: 3px; max-width: 900px; }
+.rs-lib-more { margin-top: 8px; }
+.rs-lib-none { color: var(--text-muted); text-align: center; }
+.rs-route-basin {
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 10px;
+}
+.rs-route-disc { margin-top: 12px; }
+.rs-route-disc summary { cursor: pointer; font-size: var(--fs-micro); color: var(--text-muted); }
+.rs-stale-badge {
+  font-size: 10px;
+  color: var(--yellow);
+  border: 1px solid rgba(227, 179, 65, 0.3);
+  background: rgba(227, 179, 65, 0.12);
+  border-radius: 3px;
+  padding: 0 5px;
+  margin-left: 4px;
+}
+.rs-chart-wrap { position: relative; height: 240px; padding-right: 12px; }
+.rs-foot { font-size: var(--fs-micro); color: var(--text-muted); margin-top: 10px; }
+
+/* Sentiment empty sub-sections */
+.rs-sub-title {
+  font-size: var(--fs-subhead);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin: 12px 0 4px;
+}
+.rs-empty-compact { padding: 0.75rem 1rem; text-align: left; }
+
+/* KB stats strip */
+.rs-kbstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0 0 12px 2px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.rs-kbstats-item { display: inline-flex; flex-direction: column; }
+.rs-kbstats-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.rs-kbstats-label {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rs-kbstats-empty { font-size: var(--fs-micro); color: var(--text-muted); }
+
+/* Timeline: collapsible years */
+.rs-tl-year { border-bottom: 1px solid var(--border); }
+.rs-tl-year-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 4px;
+  background: none;
+  border: 0;
+  color: var(--text-bright);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rs-tl-year-head:hover { background: rgba(88,166,255,0.06); }
+.rs-tl-year-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rs-tl-year-caret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--text-muted);
+  transform: rotate(-90deg);
+  transition: transform 0.15s ease;
+}
+.rs-tl-year.open .rs-tl-year-caret { transform: rotate(0deg); }
+.rs-tl-year-label { font-size: var(--fs-subhead); font-weight: 700; }
+.rs-tl-year-count { font-size: var(--fs-micro); color: var(--text-muted); }
+.rs-tl-year-body { padding: 6px 0 4px 8px; }
+.rs-tl-year-body[hidden] { display: none; }
