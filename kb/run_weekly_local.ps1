@@ -75,6 +75,15 @@ if (-not $SkipSentiment) {
     Write-Output "sentiment ok"
 }
 
+Write-Output "=== W7 step 4/4: desk questions (facts + answers) ==="
+Push-Location $Root
+python -m kb.desk_facts
+$rc = $LASTEXITCODE
+if ($rc -eq 0) { python -m kb.desk_questions; $rc = $LASTEXITCODE }
+Pop-Location
+if ($rc -ne 0) { Fail "desk_questions" }
+Write-Output "desk questions ok"
+
 Write-Output "WEEKLY OK"
 Stop-Transcript
 exit 0
