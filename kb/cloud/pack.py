@@ -9,7 +9,7 @@ Because zstd output is never larger than input plus a few hundred bytes, every p
 
 Default content (relative to the repo root, missing items are skipped, vec dirs only when complete):
     kb/state/kb.duckdb, kb/state/ledger.sqlite, kb/state/vec, kb/state/vec_v35,
-    kb/state/p6, kb/state/p5, kb/state/p4c, kb/state/desk
+    kb/state/p6, kb/state/p5, kb/state/p4c, kb/state/desk, kb/state/_library
 """
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ DEFAULT_ITEMS = [
     "kb/state/p5",
     "kb/state/p4c",
     "kb/state/desk",
+    "kb/state/_library",  # per-doc library summaries: library_index + merge would drop them otherwise
 ]
 VEC_REQUIRED = ("vec_fp16.npy", "vec_rows.parquet", "meta.json")
 
