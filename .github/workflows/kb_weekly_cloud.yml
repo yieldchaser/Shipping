@@ -164,6 +164,8 @@ jobs:
           python -X utf8 kb/library_now.py
           python -m kb.site_export --all
           python -m kb.desk_facts
+          # per-publisher broker_series/ copies are not used by the site (it reads broker_series.json)
+          rm -rf data/kb_site/broker_series
 
       - name: Commit data/kb_site to main
         if: env.DRY_RUN != 'true'
