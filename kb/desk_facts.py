@@ -45,6 +45,10 @@ def _facts() -> list[dict]:
         s = str(src)
         if isinstance(src, Path):
             s = str(src.relative_to(ROOT)).replace("\\", "/")
+        if any(f["key"] == key for f in F):  # e.g. Fearnleys raw A / raw B / published avg share a route id
+            m = re.search(r"\(([^)]+)\)\s*$", str(label))
+            tag = re.sub(r"[^a-z0-9]+", "_", (m.group(1) if m else str(len(F))).lower()).strip("_")
+            key = f"{key}.{tag}"
         F.append({"key": key, "label": label, "value": value, "unit": unit,
                   "as_of": as_of, "source_path": s, "group": group})
 

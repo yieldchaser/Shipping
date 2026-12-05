@@ -87,7 +87,8 @@ def main(argv: list[str] | None = None) -> int:
     tmp = V35 / "vec_fp16.next.npy"
     mm = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.float16, shape=(total, E.DIMS))
     for s in range(0, n_old, 20_000):
-        mm[s:s + 20_000] = mm_old[s:s + 20_000]
+        e = min(s + 20_000, n_old)  # never spill the copy into the appended rows
+        mm[s:e] = mm_old[s:e]
     mm[n_old:] = new
     mm.flush()
     del mm, mm_old

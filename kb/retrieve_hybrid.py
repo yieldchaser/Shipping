@@ -36,9 +36,43 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "kb/state/kb.duckdb"
 VEC = ROOT / "kb/state/vec"
+VEC_V35 = ROOT / "kb/state/vec_v35"
 CACHE = VEC / "query_cache.json"
 EMBED_MODEL = "nvidia/nemotron-3.5-embed-1b"   # replaces nemotron-3-embed-1b (410 Gone)
 EMBED_URL = "https://integrate.api.nvidia.com/v1/embeddings"
+
+
+def resolve_vec_dir() -> Path:
+    """Pick the dense index dir, best-available first.
+
+    Order: $KB_VEC_DIR (explicit override) -> kb/state/vec_v35 (the W14 nemotron-3.5
+    consistent index) **only if** its meta.json says `complete` and its row count matches
+    the old index's row list -> kb/state/vec (the nemotron-3-embed-1b index, still
+    queryable but degraded). The row-count match guarantees the 1:1 chunk_id alignment
+    the dense arm assumes (`chunk.vec_row` indexes into vec_fp16.npy).
+    """
+    env = os.environ.get("KB_VEC_DIR")
+    if env:
+        return Path(env)
+    m35 = VEC_V35 / "meta.json"
+    if m35.exists():
+        try:
+            meta35 = json.loads(m35.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta35 = {}
+        if meta35.get("complete") is True and meta35.get("rows"):
+            old_rows = 0
+            old_meta = VEC / "meta.json"
+            if old_meta.exists():
+                try:
+                    old_rows = int(json.loads(old_meta.read_text(encoding="utf-8")).get("rows") or 0)
+                except (OSError, json.JSONDecodeError):
+                    old_rows = 0
+            # appended indexes (kb/vec_v35_append.py) keep the old row order as their prefix
+            base = int(meta35.get("base_rows") or meta35["rows"])
+            if base == old_rows and int(meta35["rows"]) >= old_rows:
+                return VEC_V35
+    return VEC
 ARM_K = 200          # candidate set per arm (was 150)
 RRF_K = 60
 DENSE_BLOCK = 4_000
@@ -75,7 +109,10 @@ def _nvidia_key() -> str:
 class HybridRetriever:
     """BM25 + dense retrieval over the P4a vectors, fused by RRF, lexical rerank."""
 
-    def __init__(self, db: Path = DB, vec: Path = VEC, read_only: bool = True):
+    def __init__(self, db: Path = DB, vec: Path | None = None, read_only: bool = True,
+                 with_dense: bool = True):
+        # vec=None -> auto-resolve: $KB_VEC_DIR, else vec_v35 if complete & aligned, else vec.
+        self.vec = (vec or resolve_vec_dir())
         self.con = __import__("duckdb").connect(str(db), read_only=read_only)
         self.con.execute("SET memory_limit='700MB'")
         self.con.execute("SET threads=2")
@@ -83,10 +120,17 @@ class HybridRetriever:
             self.con.execute("LOAD fts")
         except Exception:  # noqa: BLE001 - fts may already be loaded
             pass
-        meta = json.loads((vec / "meta.json").read_text(encoding="utf-8"))
-        self.dims = int(meta["dims"])
-        self.mm = np.load(vec / "vec_fp16.npy", mmap_mode="r")
-        self.cache_path = vec / "query_cache.json"
+        # `with_dense=False` gives a BM25-only retriever (no 900 MB fp16 memmap): the dense-off
+        # eval baseline still needs FTS, so the memmap must NOT be mapped just to run BM25.
+        self.mm = None
+        self.dims = 0
+        if with_dense:
+            meta = json.loads((self.vec / "meta.json").read_text(encoding="utf-8"))
+            self.dims = int(meta["dims"])
+            self.mm = np.load(self.vec / "vec_fp16.npy", mmap_mode="r")
+        # Query cache is keyed by (embedding model, index dir) so the v35 and old indices never
+        # share vectors: the same query text embeds differently against nemotron-3.5 passage rows.
+        self.cache_path = self.vec / f"query_cache_{EMBED_MODEL.replace('/', '_')}.json"
         self.qcache = json.loads(self.cache_path.read_text(encoding="utf-8")) if self.cache_path.exists() else {}
         self._qc_dirty = False
 
@@ -162,6 +206,8 @@ class HybridRetriever:
         rows = self.eligible_rows(filters)
         if rows is None:
             rows = np.arange(self.mm.shape[0], dtype=np.int64)
+        else:  # chunk.vec_row may point past an older/shorter index (rows appended later)
+            rows = rows[rows < self.mm.shape[0]]
         if rows.size == 0:
             return []
         best_scores, best_rows = [], []

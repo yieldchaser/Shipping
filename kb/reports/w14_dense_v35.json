@@ -1,0 +1,205 @@
+{
+ "topk": 20,
+ "n_items": 27,
+ "built": "2026-12-06T03:23:12",
+ "results": {
+  "new": {
+   "n": 27,
+   "recall_at_20": 0.6667,
+   "hits": 18,
+   "per": [
+    {
+     "id": "G-006",
+     "hit": false,
+     "gold_docs": 1,
+     "got_docs": 20,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-007",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 63,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-012",
+     "hit": false,
+     "gold_docs": 1,
+     "got_docs": 83,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-032",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 90,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-036",
+     "hit": false,
+     "gold_docs": 1,
+     "got_docs": 115,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-041",
+     "hit": false,
+     "gold_docs": 1,
+     "got_docs": 31,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-044",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 67,
+     "type": "a_single_number"
+    },
+    {
+     "id": "G-056",
+     "hit": false,
+     "gold_docs": 4,
+     "got_docs": 19,
+     "type": "b_window_aggregate"
+    },
+    {
+     "id": "G-063",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 72,
+     "type": "b_window_aggregate"
+    },
+    {
+     "id": "G-075",
+     "hit": true,
+     "gold_docs": 4,
+     "got_docs": 22,
+     "type": "b_window_aggregate"
+    },
+    {
+     "id": "G-076",
+     "hit": false,
+     "gold_docs": 1,
+     "got_docs": 24,
+     "type": "f_summary_trend"
+    },
+    {
+     "id": "G-088",
+     "hit": true,
+     "gold_docs": 2,
+     "got_docs": 53,
+     "type": "f_summary_trend"
+    },
+    {
+     "id": "G-093",
+     "hit": false,
+     "gold_docs": 2,
+     "got_docs": 20,
+     "type": "f_summary_trend"
+    },
+    {
+     "id": "G-094",
+     "hit": false,
+     "gold_docs": 2,
+     "got_docs": 17,
+     "type": "f_summary_trend"
+    },
+    {
+     "id": "G-103",
+     "hit": false,
+     "gold_docs": 1,
+     "got_docs": 20,
+     "type": "g_as_known_on_date"
+    },
+    {
+     "id": "G-105",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 21,
+     "type": "g_as_known_on_date"
+    },
+    {
+     "id": "G-176",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 27,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-181",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 46,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-184",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 12,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-190",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 8,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-191",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 10,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-195",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 15,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-196",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 15,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-200",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 22,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-204",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 9,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-206",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 19,
+     "type": "e_sec_section"
+    },
+    {
+     "id": "G-209",
+     "hit": true,
+     "gold_docs": 1,
+     "got_docs": 11,
+     "type": "e_sec_section"
+    }
+   ],
+   "elapsed_s": 217.3,
+   "vec_dir": "C:\\Users\\Dell\\Github\\Shipping\\kb\\state\\vec_v35"
+  }
+ }
+}
