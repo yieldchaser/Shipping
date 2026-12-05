@@ -261,42 +261,82 @@ def _str_in_prose(value, answer: str) -> bool:
     return False
 
 
+_SEG_KW = {"capesize": ["capesize", "cape"], "panamax": ["panamax", "kamsarmax"],
+           "supramax": ["supramax", "ultramax", "handysize"], "handysize": ["handysize"],
+           "dry_bulk": ["dry bulk", "drybulk", "capesize", "panamax", "supramax", "bdi"],
+           "vlcc": ["vlcc", "crude"], "suezmax": ["suezmax"], "aframax": ["aframax"],
+           "mr_clean": ["product", "clean", "lr1", "lr2", "mr"],
+           "tanker": ["tanker", "vlcc", "suezmax", "aframax", "crude"],
+           "lng": ["lng"], "vlgc": ["vlgc", "lpg"], "gas": ["lng", "lpg", "vlgc"],
+           "container": ["container", "containers", "box"]}
+_TAG_KW = {"iron-ore": ["iron ore"], "coal": ["coal"], "grain": ["grain", "grains", "soybean"],
+           "crude": ["crude"], "red-sea": ["red sea", "bab el", "houthi"], "hormuz": ["hormuz"],
+           "panama": ["panama"], "sanctions": ["sanction", "shadow fleet"],
+           "congestion": ["congestion"], "demolition": ["demolition", "scrap"],
+           "newbuild": ["newbuild", "newbuilding"], "orderbook": ["orderbook", "order book"],
+           "s&p": ["second-hand", "secondhand", "s&p"], "ffa": ["ffa", "forward"],
+           "period": ["period"], "bdry": ["bdry"], "bwet": ["bwet"]}
+# topic tags: a match on one of these must hit the topic word, not just the segment
+_TOPIC_TAGS = {"iron-ore", "coal", "grain", "red-sea", "hormuz", "panama", "sanctions",
+               "congestion", "demolition", "newbuild", "orderbook", "s&p"}
+
+
+def _has_word(text: str, words: list[str]) -> bool:
+    return any(re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", text) for w in words)
+
+
 def _citations_for(question: dict, cites: list[dict]) -> list[dict]:
-    """Deterministic citations: verbatim quotes relevant to the question's segment/topic."""
+    """Deterministic citations: verbatim quotes that are actually about the question.
+
+    Pool order of preference: recent broker statements (library now-flags), KB alerts,
+    then trough/peak case studies -- the latter only for history / cycle / timing
+    questions. A quote must name the question's segment (or its topic word for topic
+    questions such as iron ore or Red Sea). No fallback: an off-topic quote is worse than
+    none (W17 audit: 22 answers cited an unrelated 2019 Aframax case study)."""
     seg = question.get("segment", "")
-    tags = set(question.get("tags", []))
-    want: list[str] = []
-    # segment-family keyword match on the citation title
-    kw = {"capesize": ["capesize", "dry bulk"], "panamax": ["panamax", "kamsarmax"],
-          "supramax": ["supramax", "ultramax"], "handysize": ["handysize"],
-          "dry_bulk": ["dry bulk", "capesize", "panamax", "supramax"],
-          "vlcc": ["vlcc"], "suezmax": ["suezmax"], "aframax": ["aframax"],
-          "mr_clean": ["lr", "mr", "clean", "product"], "tanker": ["tanker", "vlcc", "suezmax", "aframax"],
-          "lng": ["lng"], "vlgc": ["vlgc", "lpg"], "gas": ["lng", "lpg", "vlgc"],
-          "container": ["container", "box"], "all_shipping": []}.get(seg, [])
-    risk_topic = ("red-sea" in tags or "risk" in tags or seg in ("tanker", "lng", "vlgc"))
-    rel, rest = [], []
-    for c in cites:
-        t = (c.get("title") or "").lower()
-        if not kw or any(k in t for k in kw) or risk_topic:
-            rel.append(c)
-        else:
-            rest.append(c)
-    picked, seen_pub = [], set()
-    for c in rel + rest:
-        pub = c.get("publisher", "")
-        if pub in seen_pub:
+    tags = {str(t).lower() for t in question.get("tags", [])}
+    seg_kw = _SEG_KW.get(seg, [])
+    topic_kw = [w for t in tags & _TOPIC_TAGS for w in _TAG_KW[t]]
+    extra_kw = [w for t in tags - _TOPIC_TAGS for w in _TAG_KW.get(t, [])]
+    history = bool(tags & {"history", "analogues", "trough", "peak", "cycle", "timing"})
+    broker_q = bool(tags & {"brokers", "sentiment", "wording", "alerts"})
+
+    def rank(c):
+        path = c.get("path", "")
+        return 0 if "now.json" in path else 1 if "alerts.json" in path else 2
+
+    def relevant(c):
+        text = ((c.get("title") or "") + " " + (c.get("quote") or "")).lower()
+        if "case_studies" in c.get("path", "") and not history:
+            return False
+        if topic_kw:
+            return _has_word(text, topic_kw)
+        if seg_kw or extra_kw:
+            title = (c.get("title") or "").lower()
+            # case-study titles name their segment; keep those to the question's segment
+            if "case_studies" in c.get("path", ""):
+                return _has_word(title, seg_kw)
+            return _has_word(text, seg_kw + extra_kw)
+        # all-shipping questions: broker statements / alerts only, never case studies
+        return broker_q and "case_studies" not in c.get("path", "")
+
+    picked, seen = [], set()
+    for c in sorted((c for c in cites if relevant(c)), key=lambda c: (rank(c), -_date_key(c))):
+        key = (c.get("publisher", ""), c.get("title", ""))
+        if key in seen:
             continue
-        seen_pub.add(pub)
+        seen.add(key)
         picked.append(c)
         if len(picked) >= 3:
             break
-    out = []
-    for c in picked:
-        out.append({"title": c["title"], "publisher": c.get("publisher", ""),
-                    "date": c.get("date", ""), "url_or_path": c["path"],
-                    "quote": c["quote"]})
-    return out
+    return [{"title": c["title"], "publisher": c.get("publisher", ""),
+             "date": c.get("date", ""), "url_or_path": c["path"], "quote": c["quote"]}
+            for c in picked]
+
+
+def _date_key(c: dict) -> int:
+    d = re.sub(r"[^0-9]", "", str(c.get("date") or ""))[:8]
+    return int(d.ljust(8, "0")) if d else 0
 
 
 def _verify_quote(c: dict) -> bool:
@@ -474,6 +514,14 @@ def main(argv=None):
         qmap = {q["id"]: q for q in questions}
         results = [rederive_one(r, qmap[r["id"]], pool) if r["id"] in qmap else r
                    for r in done.values()]
+        for r in results:  # citations are deterministic: refresh them from the pool too
+            q = qmap.get(r["id"])
+            if q is None:
+                continue
+            cits = [c for c in _citations_for(q, cites) if _verify_quote(c)]
+            r["citations"] = cits
+            r["sources"] = [{"publisher": c["publisher"], "title": c["title"],
+                             "date": c["date"], "url": c["url_or_path"]} for c in cits]
         PARTIAL.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
         _assemble(results, questions)
         for r in results:
