@@ -72,6 +72,10 @@ SYSTEM = (
     "not present it as current.\n"
     "(7) If the facts are too thin to answer, set status=insufficient_data and say what "
     "is missing instead of guessing.\n"
+    "(8) When facts disagree, the one with the LATER as_of date is the current reading; "
+    "compare the as_of dates literally (2026-12-04 is later than 2026-11-07). Lead with the "
+    "latest reading, mention an older one only as context with its date, and never call an "
+    "older fact \"more recent\". A tone built on fewer than 5 broker calls is thin: say so.\n"
     "Reply as a single JSON object: "
     '{"answer_md": "...", "cited_facts": ["KEY", ...], "stance": "...", "confidence": "...", '
     '"status": "ok|partial|insufficient_data", "caveats": ["..."]}.'

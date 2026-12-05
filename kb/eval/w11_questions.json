@@ -1,0 +1,209 @@
+{
+ "meta": {
+  "n": 40,
+  "scope": "W11 analyst-mode market questions",
+  "as_of": "2026-12-05"
+ },
+ "questions": [
+  {
+   "id": "w11-001",
+   "segment": "capesize",
+   "question": "Where are Capesize rates headed from here?"
+  },
+  {
+   "id": "w11-002",
+   "segment": "capesize",
+   "question": "Is now a good time to buy Capesize exposure?"
+  },
+  {
+   "id": "w11-003",
+   "segment": "capesize",
+   "question": "What is the bull case for Capesize over the next quarter?"
+  },
+  {
+   "id": "w11-004",
+   "segment": "capesize",
+   "question": "What is the bear case for Capesize right now?"
+  },
+  {
+   "id": "w11-005",
+   "segment": "capesize",
+   "question": "How much have Capesize one-year time charter rates moved recently?"
+  },
+  {
+   "id": "w11-006",
+   "segment": "panamax",
+   "question": "Where are Panamax earnings heading?"
+  },
+  {
+   "id": "w11-007",
+   "segment": "panamax",
+   "question": "Is Panamax cheap or expensive right now?"
+  },
+  {
+   "id": "w11-008",
+   "segment": "panamax",
+   "question": "What would change the Panamax outlook?"
+  },
+  {
+   "id": "w11-009",
+   "segment": "supramax",
+   "question": "What do the brokers say about Supramax demand?"
+  },
+  {
+   "id": "w11-010",
+   "segment": "supramax",
+   "question": "Is Supramax a good asset to buy today?"
+  },
+  {
+   "id": "w11-011",
+   "segment": "vlcc",
+   "question": "Where are VLCC tanker rates headed?"
+  },
+  {
+   "id": "w11-012",
+   "segment": "vlcc",
+   "question": "What is the bull and bear case for VLCC now?"
+  },
+  {
+   "id": "w11-013",
+   "segment": "suezmax",
+   "question": "How does Suezmax look against the tanker cycle?"
+  },
+  {
+   "id": "w11-014",
+   "segment": "aframax",
+   "question": "Are Aframax rates improving?"
+  },
+  {
+   "id": "w11-015",
+   "segment": "mr_clean",
+   "question": "What is the outlook for MR product tankers?"
+  },
+  {
+   "id": "w11-016",
+   "segment": "lng",
+   "question": "Where are LNG carrier rates heading?"
+  },
+  {
+   "id": "w11-017",
+   "segment": "vlgc",
+   "question": "What do brokers say about LPG/VLGC rates?"
+  },
+  {
+   "id": "w11-018",
+   "segment": "container",
+   "question": "Is the container market turning up or down?"
+  },
+  {
+   "id": "w11-019",
+   "segment": "container",
+   "question": "What would change the container view?"
+  },
+  {
+   "id": "w11-020",
+   "segment": "dry_bulk",
+   "question": "Where is the dry bulk market as a whole headed?"
+  },
+  {
+   "id": "w11-021",
+   "segment": "dry_bulk",
+   "question": "Is now a good time to buy dry bulk tonnage?"
+  },
+  {
+   "id": "w11-022",
+   "segment": "tanker",
+   "question": "Where is the tanker market headed this quarter?"
+  },
+  {
+   "id": "w11-023",
+   "segment": "tanker",
+   "question": "Is now a good time to buy tanker exposure?"
+  },
+  {
+   "id": "w11-024",
+   "segment": "gas",
+   "question": "What is the outlook for the gas carrier market?"
+  },
+  {
+   "id": "w11-025",
+   "segment": "iron ore",
+   "question": "How is the iron ore trade supporting dry bulk?"
+  },
+  {
+   "id": "w11-026",
+   "segment": "bunkers",
+   "question": "What are bunker prices doing and what does that imply?"
+  },
+  {
+   "id": "w11-027",
+   "segment": "capesize",
+   "question": "What cycle stage is Capesize in and what are the analogues?"
+  },
+  {
+   "id": "w11-028",
+   "segment": "capesize",
+   "question": "How confident should an owner be in Capesize improving?"
+  },
+  {
+   "id": "w11-029",
+   "segment": "panamax",
+   "question": "What are the Panamax risks to the upside and downside?"
+  },
+  {
+   "id": "w11-030",
+   "segment": "vlcc",
+   "question": "What is the VLCC orderbook saying about supply?"
+  },
+  {
+   "id": "w11-031",
+   "segment": "capesize",
+   "question": "What is the current Capesize health score and regime?"
+  },
+  {
+   "id": "w11-032",
+   "segment": "dry_bulk",
+   "question": "What do the best-track-record brokers say about dry bulk?"
+  },
+  {
+   "id": "w11-033",
+   "segment": "all_shipping",
+   "question": "Where is shipping as a whole in the cycle?"
+  },
+  {
+   "id": "w11-034",
+   "segment": "capesize",
+   "question": "Has Capesize hit a trough or peak before like this?"
+  },
+  {
+   "id": "w11-035",
+   "segment": "vlcc",
+   "question": "What would change the VLCC view from bearish to bullish?"
+  },
+  {
+   "id": "w11-036",
+   "segment": "container",
+   "question": "What are the container rate levels versus history?"
+  },
+  {
+   "id": "w11-037",
+   "segment": "supramax",
+   "question": "What is the supramax supply and demand balance?"
+  },
+  {
+   "id": "w11-038",
+   "segment": "aframax",
+   "question": "Are Aframax secondhand values cheap right now?"
+  },
+  {
+   "id": "w11-039",
+   "segment": "capesize",
+   "question": "What is the Capesize sentiment lead-lag telling us?"
+  },
+  {
+   "id": "w11-040",
+   "segment": "lng",
+   "question": "What is the LNG supply outlook?"
+  }
+ ]
+}

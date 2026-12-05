@@ -53,6 +53,12 @@ OBS_SERIES_KEEP = 3
 OBS_ROWS_KEEP = 6
 NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 CITE = re.compile(r"\[cite:([a-z]+:[^\]]+)\]")
+# W11: the analyst composer copies a tool result's `cite` field verbatim (e.g. `site:sentiment.json#...`)
+# into the reply, so its handles arrive as `[site:...]` -- not the `[cite:site:...]` the P7 contract
+# expects. Match BOTH forms and always capture the bare `kind:id`. Kind is restricted to the known
+# CITE_KINDS so a stray bracket like `[note: see below]` is never mistaken for a citation.
+_CITE_KIND_ALT = "obs|chunk|event|claim|doc|series|txn|section|sections|sec_section|site"
+CITE_ANY = re.compile(rf"\[(?:cite:)?((?:{_CITE_KIND_ALT}):[^\]]+)\]")
 DATE = re.compile(r"\b(?:as (?:known|of)(?: on)?|on)\s+(\d{4}-\d{2}-\d{2})", re.I)
 
 NOT_IN_DATA = "Not in the data."
@@ -86,6 +92,159 @@ COMPOSER_SYSTEM = (
 ANSWER_FMT = (
     "Format: first line ANSWER: <one-sentence answer with numbers and [cite:...] handles>; "
     "then up to 3 lines each starting '- ' with a supporting fact and its [cite:...] handle.")
+
+
+# --------------------------------------------------------------- analyst mode (W11)
+# Segment detection for the analyst path: the market questions name a segment explicitly
+# ("Capesize", "VLCC", "container"). Longest-match so "capesize" wins over "cape".
+_SEGMENT_WORDS = {
+    "capesize": ["capesize", "cape size", "bci", "capes"],
+    "panamax": ["panamax", "kamsarmax", "bpi"],
+    "supramax": ["supramax", "ultramax", "bsi"],
+    "handysize": ["handysize", "handy size", "bhs"],
+    "vlcc": ["vlcc"],
+    "suezmax": ["suezmax"],
+    "aframax": ["aframax", "lr2"],
+    "mr_clean": ["mr_clean", "clean tanker", "product tanker", "lr1", "mr "],
+    "lng": ["lng", "liquefied natural gas"],
+    "vlgc": ["vlgc", "lpg", "very large gas"],
+    "container": ["container", "boxship", "teu", "drewry", "fbx"],
+    "dry_bulk": ["dry bulk", "drybulk", "bulker"],
+    "tanker": ["tanker"],
+    "gas": ["gas carrier"],
+}
+
+
+def detect_segment(question: str) -> str:
+    """Map a market question to a site-export segment key (defaults to all_shipping)."""
+    q = (question or "").lower()
+    best, blen = "all_shipping", 0
+    for seg, words in _SEGMENT_WORDS.items():
+        for w in words:
+            if w in q and len(w) > blen:
+                best, blen = seg, len(w)
+    return best
+
+
+ANALYST_SYSTEM = (
+    "You are the analyst layer of a maritime shipping knowledge base. Answer ONLY from the "
+    "supplied tool results, which come from every layer of the KB (live series, broker sentiment, "
+    "cycle/health/alerts, historical analogues, cross-source links, broker scorecard, library).\n"
+    "Rules: (1) every sentence must end with one or more [cite:kind:id] handles written as "
+    "[cite:kind:id], where kind:id is the `cite` value copied exactly from a result row (for example "
+    "a result whose cite is `site:sentiment.json#segments.capesize` becomes "
+    "[cite:site:sentiment.json#segments.capesize]); (2) every number you write "
+    "must appear verbatim in a cited result, with its date and unit; (3) no outside knowledge, no "
+    "estimates, no rounding beyond the printed precision; (4) label forward views explicitly as a "
+    "judgment, not a fact.\n"
+    "Reply with EXACTLY these six section labels, each beginning a line, in this order:\n"
+    "NOW: the current numbers with their dates and units, each cited.\n"
+    "BROKERS: what brokers say - current tone, how it moved, which brokers (and their track record), "
+    "citing the sentiment/scorecard layer.\n"
+    "CYCLE: cycle position and historical analogues - the zone/regime, P(trough)/P(peak), and one or "
+    "two past turning points, citing the cycle/health/analogues layer.\n"
+    "BULL_BEAR: the bull case and the bear case, each grounded in a cited number.\n"
+    "CHANGE: what would change the view - the specific signal or threshold, cited.\n"
+    "CONFIDENCE: <0-1> plus the line 'Not investment advice.'\n"
+    "If a layer has no data, say so in that section rather than inventing. Never write a number that "
+    "is not in the results.")
+
+
+def analyst_calls(question: str, as_of: str | None, segment: str) -> list[dict]:
+    """Deterministic multi-layer calls: every W11 layer + the prose/numeric arms.
+
+    Unlike the P7 skeleton (which leans on the planner for layer tools), the analyst path
+    schedules all seven layer arms for the detected segment up front -- the analyst template
+    requires Now/Brokers/Cycle/analogues/links/scorecard/library, so leaving any to a
+    non-deterministic planner would silently omit a section.
+    """
+    filters = {"published_to": as_of} if as_of else None
+    return [
+        {"tool": "live", "args": {"segment": segment}},
+        {"tool": "sentiment", "args": {"segment": segment}},
+        {"tool": "cycle", "args": {"segment": segment}},
+        {"tool": "analogues", "args": {"segment": segment, "limit": 3}},
+        {"tool": "links", "args": {"segment": segment, "limit": 5}},
+        {"tool": "scorecard", "args": {"segment": segment, "limit": 4}},
+        {"tool": "library", "args": {"limit": 4}},
+        # Owner directive 2026-12-05: analyst search is the FULL stack, not BM25-only.
+        # The prose arm is the full-stack retrieval in `analyst_retrieval.analyst_search`
+        # (multi-query -> BM25+dense+graph+layers -> RRF -> listwise LLM rerank), which
+        # answer_analyst runs and injects into the composer. This search call stays as the
+        # deterministic baseline (dense hybrid via the once-per-process singleton) so the
+        # composer always has a prose arm even if the full stack fails.
+        {"tool": "search", "args": {"query": question, "k": 10, "filters": filters}},
+        {"tool": "observations", "args": {"question": question, "as_of": as_of}},
+    ]
+
+
+ANALYST_SECTIONS = ("NOW", "BROKERS", "CYCLE", "BULL_BEAR", "CHANGE", "CONFIDENCE")
+
+
+def parse_analyst_reply(text: str) -> dict:
+    """Split an analyst reply into its six labelled sections (each kept with its cites)."""
+    out = {s.lower(): "" for s in ANALYST_SECTIONS}
+    cur = None
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        head = re.split(r"[:\-]", line, 1)[0].strip().upper().replace(" ", "_")
+        if head in ANALYST_SECTIONS:
+            cur = head.lower()
+            body = line.split(":", 1)[1].strip() if ":" in line else ""
+            out[cur] = (out[cur] + " " + body).strip()
+        elif cur:
+            out[cur] = (out[cur] + " " + line).strip()
+        else:
+            # W11: a reply whose first labelled line was dropped (max_tokens cut the head, or the
+            # model opened with prose) would otherwise lose ALL of it. The template's first section
+            # is NOW, so unlabelled leading text is NOW content.
+            cur = "now"
+            out["now"] = (out["now"] + " " + line).strip()
+    return out
+
+
+def compose_analyst(question: str, results: list[dict], segment: str, as_of: str | None,
+                    model: str, chat=None, hint: str | None = None) -> tuple[str, dict, float | None]:
+    chat = chat or _chat
+    payload = json.dumps(_trim_results(results, budget=20000), ensure_ascii=False, default=str)
+    user = (f"Question: {question}\nSegment: {segment}\n"
+            + (f"Only documents published on or before {as_of} may be used.\n" if as_of else "")
+            + (f"{hint}\n" if hint else "")
+            + f"Tool results:\n{payload}")
+    text, usage, cost = chat(model, [{"role": "system", "content": ANALYST_SYSTEM},
+                                     {"role": "user", "content": user}], 2400)
+    return text, usage or {}, (None if cost is None else float(cost))
+
+
+def _live_now_text(results: list[dict], segment: str) -> str:
+    """Deterministic NOW section from the `live` tool result: numbers + dates + cites.
+
+    W11 repair fallback: when the composer omits NOW (or truncation cuts it), the template still
+    requires the current numbers. This never invents -- it renders exactly the `live` rows the
+    composer was given, each with its date, unit and cite handle. Returns "" if the live arm
+    produced no rows.
+    """
+    live_rows = []
+    for r in results or []:
+        if r.get("tool") == "live":
+            live_rows = (r.get("result") or {}).get("series") or []
+            break
+    if not live_rows:
+        return ""
+    parts = []
+    for s in live_rows[:10]:
+        label = s.get("label") or s.get("name") or ""
+        val = s.get("value")
+        if val is None or label is None:
+            continue
+        d = s.get("date")
+        unit = s.get("unit") or ""
+        cite = s.get("cite") or ""
+        date_part = f" as of {d}" if d else ""
+        parts.append(f"{label} {val} {unit}{date_part} [cite:{cite}]".strip())
+    return " ".join(parts)
 
 
 # --------------------------------------------------------------- utilities
@@ -187,8 +346,13 @@ def number_ok(value: float | None, have: list[float]) -> bool:
 
 
 def strip_cites(text: str) -> str:
-    """Remove [cite:kind:id] handles so their ids are not mistaken for answer numbers."""
-    return CITE.sub(" ", text or "")
+    """Remove [cite:kind:id] handles so their ids are not mistaken for answer numbers.
+
+    W11: also blanks the bare `[kind:id]` form the analyst composer emits -- its ids carry hyphens
+    and dots but `site:` paths can contain digits (dates, years), so a handle left in place could be
+    scanned as an asserted number. Uses a same-length space so downstream span offsets still map.
+    """
+    return CITE.sub(" ", CITE_ANY.sub(lambda m: " " * len(m.group(0)), text or ""))
 
 
 def numbers_supported(answer_text: str, have: list[float]) -> tuple[bool, list[float | None]]:
@@ -238,7 +402,11 @@ def _strip_unsupported_numbers(sentence: str, have: list[float]) -> tuple[str, i
     sentence and its cites. Cite handles are blanked to same-length spaces first so their ids are
     never mistaken for answer numbers; spans map back onto the original text 1:1.
     """
-    base = CITE.sub(" ", sentence or "")  # same length: cites become spaces
+    # Length-preserving mask over BOTH handle forms (`[cite:...]` and the bare `[kind:id]` the
+    # analyst composer emits): every handle char becomes a space, so `base` is the same length as
+    # `sentence` and the numeric spans below map back 1:1. A cite id containing digits (obs ids,
+    # site paths with dates) is therefore never scanned as an asserted number.
+    base = CITE_ANY.sub(lambda m: " " * len(m.group(0)), sentence or "")
     spans = [(m.start(), m.end()) for m in NUM.finditer(base)
              if not number_ok(_finite_token(m.group(0)), have)]
     if not spans:
@@ -810,6 +978,162 @@ def answer_question(question: str, model: str = DEFAULT_MODEL, escalate: bool = 
 
 
 # --------------------------------------------------------------------- CLI
+def answer_analyst(question: str, model: str = DEFAULT_MODEL, escalate: bool = False,
+                   segment: str | None = None, as_of: str | None = None, con=None, chat=None,
+                   db=None) -> dict:
+    """W11: answer a market question from every layer, in the analyst template, fully cited.
+
+    Same contract as `answer_question` (every number must be in a tool result, every sentence
+    must carry a resolvable cite), but the composer writes the six-section analyst template and
+    the deterministic call set covers all seven layers. The reply is kept section by section;
+    a section whose sentences all fail the contract is reported as `not_in_data` rather than
+    dropping the whole note.
+    """
+    chat = chat or _chat
+    t0 = time.time()
+    own = con is None
+    con = con or T.connect(db or T.KB_DB)
+    seg = segment or detect_segment(question)
+    as_of = as_of or as_of_of(question)
+    calls = analyst_calls(question, as_of, seg)
+    spent: float | None = 0.0
+
+    def _add(total, part):
+        return None if (total is None or part is None) else total + part
+
+    results = _run_calls(calls, con)
+    # Owner directive 2026-12-05: full-stack retrieval (multi-query -> BM25+dense+graph+layers
+    # -> RRF -> listwise LLM rerank). Run it and inject its kept hits into the composer as a
+    # `search`-shaped tool result, so the composer sees the best passages AND the number contract
+    # can check every asserted number against them. `use_dense` toggles the dense arm (eval
+    # compares on/off on the same 40 questions).
+    retr = {}
+    arm_breakdown = None
+    try:
+        import analyst_retrieval as AR
+        use_dense = bool(os.environ.get("W11_DENSE", "1") == "1")
+        retr = AR.analyst_search(question, seg, as_of, model=model, chat=chat, con=con,
+                                 use_dense=use_dense)
+        hits = []
+        for h in retr.get("hits", []):
+            if h.get("kind") == "layer":
+                continue  # layer rows already reach the composer via their own tool results
+            hits.append({"chunk_id": h.get("chunk_id"), "doc_id": h.get("doc_id"),
+                         "path": h.get("path"), "publisher": h.get("publisher"),
+                         "doc_type": h.get("doc_type"), "published_at": h.get("published_at"),
+                         "score": round(float(h.get("rrf", 0.0)), 4),
+                         "snippet": (h.get("body") or h.get("snippet") or "")[:420],
+                         "sources": h.get("sources", []),
+                         "cite": f"chunk:{h.get('chunk_id')}" if h.get("chunk_id") else None})
+        if hits:
+            arm_breakdown = AR.arm_breakdown(hits)
+            results.append({"tool": "search", "args": {"query": question, "k": len(hits)},
+                            "result": {"query": question, "results": hits, "hybrid": True,
+                                       "per_arm": retr.get("per_arm"),
+                                       "arm_breakdown": arm_breakdown}})
+    except Exception:  # noqa: BLE001 - retrieval is an enhancement; never break the answer
+        retr = {}
+    have = result_numbers(results)
+    resolve = _resolver(con, {})
+    record = {"question": question, "mode": "analyst", "segment": seg, "as_of": as_of,
+              "model": model, "escalated": False,
+              "retrieval": {"per_arm": retr.get("per_arm"), "fused_n": retr.get("fused_n"),
+                            "subqueries": retr.get("subqueries", []),
+                            "dense": retr.get("dense"),
+                            "arm_breakdown": arm_breakdown},
+              "tool_calls": [{"tool": c.get("tool"), "args": c.get("args"), "error": c.get("error")}
+                             for c in results]}
+    try:
+        text, usage, cost = compose_analyst(question, results, seg, as_of, model, chat=chat)
+        spent = _add(spent, cost)
+    except Exception as exc:  # noqa: BLE001
+        record.update(status="model_error", answer=NOT_IN_DATA,
+                      error=f"{type(exc).__name__}: {exc}", elapsed_s=round(time.time() - t0, 2),
+                      cost_usd=spent)
+        if own:
+            con.close()
+        return record
+
+    sections = parse_analyst_reply(text)
+    # W11: the template's first section is NOW, and a reply that omits it (model nondeterminism or
+    # output truncation) would ship a note with no current numbers. Try ONE repair re-ask that
+    # insists on NOW, then fall back to a deterministic NOW built from the live-series rows. Never
+    # invent: both paths only render numbers the tool results already carry.
+    now_source = "model"
+    if not sections.get("now"):
+        try:
+            hint = ("Your reply is missing the NOW section. Start the reply with the line "
+                    "'NOW: the current numbers with their dates and units, each cited' -- for "
+                    "example 'NOW: BCI 5155.0 index as of 2026-12-03 [cite:...]'.")
+            text2, _u2, cost2 = compose_analyst(question, results, seg, as_of, model,
+                                                chat=chat, hint=hint)
+            spent = _add(spent, cost2)
+            sections2 = parse_analyst_reply(text2)
+            if sections2.get("now"):
+                sections, text = sections2, text2
+                now_source = "repair"
+        except Exception:  # noqa: BLE001 - repair is optional
+            pass
+    if not sections.get("now"):
+        live_now = _live_now_text(results, seg)
+        if live_now:
+            sections["now"] = live_now
+            now_source = "fallback"
+    kept_sections: dict[str, str] = {}
+    all_cites: list[dict] = []
+    all_sentences: list[dict] = []
+    for name in ANALYST_SECTIONS:
+        body = sections.get(name.lower(), "")
+        if not body:
+            kept_sections[name] = ""
+            continue
+        parsed = {"status": "ok", "answer": body, "sentences": [], "cites": []}
+        for raw in re.split(r"(?<=[.!?])\s+", body):
+            raw = raw.strip()
+            if not raw:
+                continue
+            cites = [c.strip() for c in CITE_ANY.findall(raw)]
+            parsed["sentences"].append({"sentence": raw, "cites": cites})
+        final, dropped = contract_filter(parsed, have, resolve)
+        # CONFIDENCE is a label+value line, not a cited sentence: keep it verbatim (number only
+        # enters the answer if it is in the results -- a 0-1 confidence is a judgment, and the
+        # template's "Not investment advice." is fixed text).
+        if name == "CONFIDENCE":
+            kept_sections[name] = body
+            continue
+        kept_sections[name] = final["status"] == "ok" and final["answer"] or ""
+        for s in final.get("sentences", []):
+            all_sentences.append(s)
+            all_cites.extend(s["cites"])
+
+    n_sections = sum(1 for v in kept_sections.values() if v)
+    answer_md = "\n".join(f"**{k.title()}**: {kept_sections[k]}"
+                          for k in ANALYST_SECTIONS if kept_sections[k])
+    if not any(kept_sections[k] for k in ("NOW", "BROKERS", "CYCLE", "BULL_BEAR")):
+        record.update(status="not_in_data", answer=NOT_IN_DATA, sections=kept_sections,
+                      now_source=now_source,
+                      elapsed_s=round(time.time() - t0, 2), cost_usd=spent,
+                      evidence=evidence_of(all_sentences))
+        if own:
+            con.close()
+        return record
+    if not re.search(r"not investment advice", kept_sections.get("CONFIDENCE", ""), re.I):
+        kept_sections["CONFIDENCE"] = (kept_sections.get("CONFIDENCE", "") +
+                                       " Not investment advice.").strip()
+        answer_md = "\n".join(f"**{k.title()}**: {kept_sections[k]}"
+                              for k in ANALYST_SECTIONS if kept_sections[k])
+    if len(answer_md) > 2400:
+        answer_md = answer_md[:2400].rsplit(" ", 1)[0]
+    record.update(status="ok", answer=answer_md, sections=kept_sections,
+                  sentences=all_sentences, cites=all_cites,
+                  evidence=evidence_of(all_sentences), usage=usage,
+                  raw_reply=text[:4000], now_source=now_source,
+                  cost_usd=spent, elapsed_s=round(time.time() - t0, 2))
+    if own:
+        con.close()
+    return record
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m kb.ask", description="Ask a shipping question.")
     ap.add_argument("question", nargs="+")
@@ -817,9 +1141,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-escalate", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--db", default=None)
+    ap.add_argument("--analyst", action="store_true",
+                    help="W11 analyst mode: answer from every layer in the six-section template")
+    ap.add_argument("--segment", default=None, help="segment override for --analyst")
     args = ap.parse_args(argv)
     q = " ".join(args.question).strip()
-    rec = answer_question(q, model=args.model, escalate=not args.no_escalate, db=args.db)
+    if args.analyst:
+        rec = answer_analyst(q, model=args.model, segment=args.segment, db=args.db)
+    else:
+        rec = answer_question(q, model=args.model, escalate=not args.no_escalate, db=args.db)
     if args.json:
         print(json.dumps(rec, ensure_ascii=False, indent=2, default=str))
     else:

@@ -692,7 +692,7 @@ def publications(vessel_id: str | None = None, name: str | None = None,
 
 
 # -------------------------------------------------------------------- cite
-CITE_KINDS = ("obs", "chunk", "event", "claim", "doc", "series", "txn", "section")
+CITE_KINDS = ("obs", "chunk", "event", "claim", "doc", "series", "txn", "section", "site")
 # Composer may see the tool name `sec_section` and cite the entry by it; treat it as `section`.
 _CITE_KIND_ALIASES = {"sec_section": "section", "sections": "section"}
 
@@ -835,6 +835,34 @@ def cite(handle: str, con=None) -> dict:
                 raise ToolError(f"series {ident} not found")
             return {"kind": kind, "id": ident, "path": None, "publisher": None, "published_at": None,
                     "locator": {"unit": row[2], "currency": row[3], "basis": row[4]}, "quote": row[1]}
+        if kind == "site":
+            # W11: a handle into a `data/kb_site/*.json` (or a live `data/` CSV) the website itself
+            # renders. `ident` is `path[#frag]`; empty path (a bare `site:#live:...`) means a live
+            # `data/` CSV. The quote is the JSON subtree (or the CSV's last row) so the faithfulness
+            # judge can read the exact value the answer stands on.
+            path, _, frag = ident.partition("#")
+            if path:
+                fp = ROOT / "data" / "kb_site" / path
+                rel = f"data/kb_site/{path}"
+            else:
+                # Empty `path` = a live `data/` CSV. `frag` is `live:<relcsv>` or `live:<relcsv>#<col>`;
+                # the column selector (if any) is a locator, never part of the file path.
+                live = frag.removeprefix("live:") if frag.startswith("live:") else frag
+                rel, _, col = live.partition("#")
+                frag = col or frag
+                fp = ROOT / rel
+            if not fp.exists():
+                raise ToolError(f"site file {rel} not found")
+            quote = ""
+            if fp.suffix == ".json":
+                doc = json.loads(fp.read_text(encoding="utf-8"))
+                quote = json.dumps(doc, ensure_ascii=False, default=str)[:1200]
+            else:
+                lines = [ln for ln in fp.read_text(encoding="utf-8", errors="replace").splitlines()
+                         if ln.strip()]
+                quote = " | ".join(lines[:1] + lines[-2:])[:1200]
+            return {"kind": kind, "id": ident, "path": rel, "publisher": "kb_site",
+                    "published_at": None, "locator": {"frag": frag}, "quote": quote}
         row = con.execute(
             "SELECT txn_id, kind, vessel_id, date_from, date_to, terms, status FROM transaction"
             " WHERE txn_id = ? LIMIT 1", [ident]).fetchone()
@@ -1171,6 +1199,43 @@ def observations(question: str, as_of: str | None = None, k: int = OBS_SERIES_K,
 
 
 # ------------------------------------------------------------------ registry
+# W11 layer arms: thin wrappers over `kb/layers.py` (site exports + live `data/` CSVs). Each returns
+# rows with a resolvable `site:<file>#<frag>` cite handle, so the reply's numbers are traceable to the
+# same artefact the website renders.
+def _layer():
+    """Import the site-layer module lazily so `tools.py` stays importable without the site tree."""
+    import layers  # noqa: PLC0415
+    return layers
+
+
+def live(segment: str | None = None, as_of: str | None = None) -> dict:
+    return _layer().live(segment, as_of)
+
+
+def layer_sentiment(segment: str | None = None, weeks: int = 8) -> dict:
+    return _layer().sentiment(segment, weeks)
+
+
+def layer_cycle(segment: str | None = None) -> dict:
+    return _layer().cycle(segment)
+
+
+def analogues(segment: str | None = None, turn: str | None = None, limit: int = 4) -> dict:
+    return _layer().analogues(segment, turn, limit)
+
+
+def layer_links(segment: str | None = None, limit: int = 6) -> dict:
+    return _layer().links(segment, limit)
+
+
+def layer_scorecard(segment: str | None = None, limit: int = 6) -> dict:
+    return _layer().scorecard(segment, limit)
+
+
+def layer_library(segment: str | None = None, publisher: str | None = None, limit: int = 4) -> dict:
+    return _layer().library(segment, publisher, limit)
+
+
 TOOLS = [
     {"name": "search", "description": "Lexical search over document chunks; returns chunk ids, doc ids, paths, publishers, dates and snippets.",
      "parameters": {"query": "str", "filters?": "dict", "k?": "int"}},
@@ -1194,8 +1259,23 @@ TOOLS = [
      "parameters": {"company?": "str", "doc_type?": "str", "published?": "str", "term?": "str", "item?": "str"}},
     {"name": "publications", "description": "Which publications reported a vessel's sale/fixture and in how many documents. Give a resolved vessel_id (from resolve) and optionally a date/price. Returns the transaction + publication names (doc:<id> cite handles).",
      "parameters": {"vessel_id?": "str", "name?": "str", "date?": "str", "price?": "float", "limit?": "int"}},
-    {"name": "cite", "description": "Resolve an obs/chunk/event/claim/doc/series/txn handle to path, locator and quote.",
+    {"name": "cite", "description": "Resolve an obs/chunk/event/claim/doc/series/txn/site handle to path, locator and quote.",
      "parameters": {"handle": "str"}},
+    # ------------------------------------------------------------ W11 analyst layers
+    {"name": "live", "description": "Latest values from the live data CSVs: Baltic dry/tanker/gas indices, Drewry WCI/FBX container, Intermodal/Fearnleys TC rates, iron-ore CFR, bunkers, scrappage, vessel valuations, FFA/SGX forward curves. Use for current numbers and dates.",
+     "parameters": {"segment?": "str", "as_of?": "str"}},
+    {"name": "sentiment", "description": "Broker tone per segment: latest weekly tone, how it moved, mega composites (dry_bulk/tanker/gas), the mined wording drivers, and the best-track-record brokers. Use for 'what brokers say'.",
+     "parameters": {"segment?": "str", "weeks?": "int"}},
+    {"name": "cycle", "description": "Cycle position + health + alerts for a segment: zone (Accumulate/Hold/Distribute/Avoid), P(trough)/P(peak), turning points, health score 0-100 and regime, live alerts, sentiment lead-lag read.",
+     "parameters": {"segment?": "str"}},
+    {"name": "analogues", "description": "Historical trough/peak analogues: has this happened before. Returns past turns for the segment with the move into/after the turn and what brokers said before/after (verbatim).",
+     "parameters": {"segment?": "str", "turn?": "str", "limit?": "int"}},
+    {"name": "links", "description": "Significant cross-source comovement / lead-lag links relevant to the segment (statistically significant, BH-FDR). Use for cross-source connections.",
+     "parameters": {"segment?": "str", "limit?": "int"}},
+    {"name": "scorecard", "description": "Broker track record: publishers ranked by realised hit-rate (Wilson CI), overall and for the segment. Use to weight which broker is credible now.",
+     "parameters": {"segment?": "str", "limit?": "int"}},
+    {"name": "library", "description": "Library summaries: publishers with their latest issue dates and series (which broker published most recently, and what).",
+     "parameters": {"segment?": "str", "publisher?": "str", "limit?": "int"}},
 ]
 TOOL_NAMES = [t["name"] for t in TOOLS]
 
@@ -1240,4 +1320,18 @@ def dispatch(name: str, args: dict | None = None, con=None) -> dict:
                             args.get("price"), con=con, limit=int(args.get("limit", 10)))
     if name == "cite":
         return cite(args.get("handle", ""), con=con)
+    if name == "live":
+        return live(args.get("segment"), args.get("as_of"))
+    if name == "sentiment":
+        return layer_sentiment(args.get("segment"), int(args.get("weeks", 8)))
+    if name == "cycle":
+        return layer_cycle(args.get("segment"))
+    if name == "analogues":
+        return analogues(args.get("segment"), args.get("turn"), int(args.get("limit", 4)))
+    if name == "links":
+        return layer_links(args.get("segment"), int(args.get("limit", 6)))
+    if name == "scorecard":
+        return layer_scorecard(args.get("segment"), int(args.get("limit", 6)))
+    if name == "library":
+        return layer_library(args.get("segment"), args.get("publisher"), int(args.get("limit", 4)))
     raise ToolError(f"unknown tool {name!r}; known: {', '.join(TOOL_NAMES)}")
