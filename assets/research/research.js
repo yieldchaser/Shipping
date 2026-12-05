@@ -343,6 +343,157 @@
         '<div style="font-size:var(--fs-micro);color:var(--text-muted);margin-top:6px;">Hit rate: ' + hits + '/' + rows.length + '</div>';
   }
 
+
+  // ---- sentiment_v1 (W1 production schema) --------------------------------
+  // tone_now is the mean broker-unit tone on a native -2..+2 scale (bearish..bullish).
+  // We show tone values as published; bar widths map -2..+2 onto 0..100% for display only.
+  function isoWeekMonday(wk) {
+    var m = /^(\d{4})-W(\d{2})$/.exec(String(wk || ''));
+    if (!m) return null;
+    var y = +m[1], w = +m[2];
+    var jan4 = new Date(Date.UTC(y, 0, 4));
+    var dow = jan4.getUTCDay() || 7;
+    var mon = new Date(jan4.getTime() + ((w - 1) * 7 - (dow - 1)) * 86400000);
+    return mon.toISOString().slice(0, 10);
+  }
+  function toneTxt(t) { return t == null ? '—' : (t > 0 ? '+' : '') + Number(t).toFixed(2); }
+  function toneWord(t) { return t == null ? '—' : t >= 0.25 ? 'Bullish' : t <= -0.25 ? 'Bearish' : 'Neutral'; }
+  function tonePct(t) { return t == null ? null : Math.max(0, Math.min(100, (Number(t) + 2) * 25)); }
+  function toneColor(t) { return t == null ? 'var(--text-muted)' : t >= 0.25 ? 'var(--green)' : t <= -0.25 ? 'var(--red)' : 'var(--yellow)'; }
+  function segLabel(k) { return ({ mr_clean: 'MR (clean)', sp: 'S&P', vlgc: 'VLGC', vlcc: 'VLCC', lng: 'LNG' })[k] || k.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+  function toneAgo(rows, n) {
+    // tone of the latest week that is at least n calendar weeks before the newest row
+    if (!rows || !rows.length) return null;
+    var last = isoWeekMonday(rows[rows.length - 1].week);
+    if (!last) return null;
+    var cut = new Date(Date.parse(last) - n * 7 * 86400000).toISOString().slice(0, 10);
+    for (var i = rows.length - 2; i >= 0; i--) {
+      var d = isoWeekMonday(rows[i].week);
+      if (d && d <= cut) return (Date.parse(cut) - Date.parse(d) <= 14 * 86400000) ? rows[i].tone_now : null;
+    }
+    return null;
+  }
+
+  function renderSentimentV1(s, meta) {
+    var lm = s.latest_mega || {}, ls = s.latest_segments || {};
+    var wk = (lm.all_shipping && lm.all_shipping.week) || (lm.dry_bulk && lm.dry_bulk.week);
+    if (meta) meta.textContent = 'Week ' + (wk || '—') + ' (from ' + fmtDate(isoWeekMonday(wk)) + ') · ' +
+      ((s.meta && s.meta.n_units) || 0).toLocaleString() + ' broker statements · ' + ((s.meta && s.meta.sources) || []).length + ' sources · built ' + fmtDate(String(s.generated_utc || '').slice(0, 10));
+    // Gauges: sector tone now vs 4 weeks earlier
+    var g = grab('researchSentimentGauges');
+    if (g) {
+      g.innerHTML = '<div class="rs-sentiment-grid">' + ['dry_bulk', 'tanker', 'gas', 'all_shipping'].filter(function (k) { return lm[k]; }).map(function (k) {
+        var t = lm[k].tone_now, prev = toneAgo((s.mega || {})[k], 4);
+        var d = (t != null && prev != null) ? t - prev : null;
+        var p = tonePct(t);
+        return '<div class="rs-gauge-card">' +
+          '<div class="rs-gauge-label"><span>' + esc(segLabel(k)) + '</span>' +
+          '<span class="rs-gauge-arrow ' + (d == null ? 'flat' : d > 0.25 ? 'up' : d < -0.25 ? 'down' : 'flat') + '">' + (d == null ? '' : (d > 0 ? '↑ +' : d < 0 ? '↓ ' : '→ ') + d.toFixed(2) + ' vs 4w') + '</span></div>' +
+          '<div class="rs-gauge-sub">' + esc(toneWord(t)) + ' · ' + esc(lm[k].week) + '</div>' +
+          '<div class="rs-gauge-track"><div class="rs-gauge-fill" style="width:' + p + '%;background:' + toneColor(t) + ';"></div></div>' +
+          '<div class="rs-gauge-val" style="color:' + toneColor(t) + ';">' + toneTxt(t) + '</div>' +
+          '</div>';
+      }).join('') + '</div>' +
+        '<div style="font-size:var(--fs-micro);color:var(--text-muted);margin-top:4px;">Tone = mean of broker statements scored −2 (very bearish) … +2 (very bullish) for the latest week. Thin weeks (few statements) swing hard — see counts below.</div>';
+    }
+    // Segment table
+    var r = grab('researchSentimentRankings');
+    if (r) {
+      var rows = Object.keys(ls).map(function (k) {
+        var o = ls[k];
+        return { k: k, t: o.tone_now, prev: toneAgo((s.segments || {})[k], 4), nb: o.n_brokers, nu: o.n_units, wk: o.week, drv: Object.keys((s.drivers || {})[k] || {}).slice(0, 3) };
+      });
+      rows.sort(function (a, b) { return (b.t == null ? -9 : b.t) - (a.t == null ? -9 : a.t); });
+      r.innerHTML = '<table class="rs-table rs-sentiment-table"><thead><tr><th>Segment</th><th>Tone</th><th>Read</th><th>4w ago</th><th>Brokers / statements</th><th>Week</th><th>Top drivers (wording)</th></tr></thead><tbody>' +
+        rows.map(function (x) {
+          return '<tr><td>' + esc(segLabel(x.k)) + '</td>' +
+            '<td style="color:' + toneColor(x.t) + ';">' + toneTxt(x.t) + '</td>' +
+            '<td><span class="rs-sentiment-chip ' + sentimentChipClass(toneWord(x.t)) + '">' + esc(toneWord(x.t)) + '</span></td>' +
+            '<td>' + toneTxt(x.prev) + '</td>' +
+            '<td>' + (x.nb != null ? x.nb : '—') + ' / ' + (x.nu != null ? x.nu : '—') + (x.nu != null && x.nu < 3 ? ' <span style="color:var(--text-muted);">(thin)</span>' : '') + '</td>' +
+            '<td>' + esc(x.wk || '—') + '</td>' +
+            '<td style="color:var(--text-muted);">' + esc(x.drv.join(', ')) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    // Heatmap: broker x segment, current month
+    var h = grab('researchSentimentHeatmap');
+    if (h) {
+      var bs = (s.heatmap && s.heatmap.by_source) || {};
+      var brokers = Object.keys(bs), segs = [];
+      brokers.forEach(function (b) { Object.keys(bs[b]).forEach(function (k) { if (segs.indexOf(k) === -1) segs.push(k); }); });
+      h.innerHTML = !brokers.length ? '' :
+        '<div style="font-size:var(--fs-micro);color:var(--text-muted);margin:8px 0 4px;">Broker × segment tone, ' + esc(s.heatmap.month || '') + ' (blank = no statement)</div>' +
+        '<div class="rs-heatmap-wrap"><table class="rs-heatmap"><thead><tr><th>Broker</th>' + segs.map(function (k) { return '<th>' + esc(segLabel(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        brokers.map(function (b) {
+          return '<tr><th>' + esc(b) + '</th>' + segs.map(function (k) {
+            var v = bs[b][k];
+            var bg = v == null ? 'rgba(28,35,51,0.4)' : v >= 0.25 ? 'rgba(63,185,80,0.45)' : v <= -0.25 ? 'rgba(248,81,73,0.45)' : 'rgba(227,179,65,0.35)';
+            return '<td style="background:' + bg + ';">' + (v == null ? '—' : toneTxt(v)) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    // Divergences (published only when the builder finds them)
+    var dv = grab('researchSentimentDivergences');
+    if (dv) {
+      var dd = s.divergence || {};
+      var dk = Object.keys(dd);
+      dv.innerHTML = dk.length ? '<div class="rs-divergence-list">' + dk.map(function (k) {
+        return '<div class="rs-divergence"><span class="rs-div-icon">▲</span><span><strong>' + esc(segLabel(k)) + '</strong> — ' + esc(typeof dd[k] === 'string' ? dd[k] : JSON.stringify(dd[k])) + '</span></div>';
+      }).join('') + '</div>' : '';
+    }
+    // History chart: weekly tone, 4-week rolling mean, last 3 years
+    var hc = grab('researchSentimentHistory');
+    if (hc) {
+      if (typeof window.updateOrCreateChart !== 'function' || typeof Chart === 'undefined') {
+        hc.innerHTML = '<div class="intel-empty">Chart unavailable (no Chart.js).</div>';
+      } else {
+        var series = { dry_bulk: '#58a6ff', tanker: '#f0883e', gas: '#a371f7' };
+        var weeks = [];
+        Object.keys(series).forEach(function (k) { ((s.mega || {})[k] || []).forEach(function (x) { if (weeks.indexOf(x.week) === -1) weeks.push(x.week); }); });
+        weeks.sort(); weeks = weeks.slice(-156);
+        var ds = Object.keys(series).filter(function (k) { return (s.mega || {})[k]; }).map(function (k) {
+          var byW = {}; s.mega[k].forEach(function (x) { byW[x.week] = x.tone_now; });
+          var data = weeks.map(function (w, i) {
+            var vals = weeks.slice(Math.max(0, i - 3), i + 1).map(function (x) { return byW[x]; }).filter(function (v) { return v != null; });
+            return vals.length ? +(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length).toFixed(3) : null;
+          });
+          return { label: segLabel(k) + ' tone (4w avg)', data: data, borderColor: series[k], borderWidth: 2, pointRadius: 0, tension: 0.15, spanGaps: true };
+        });
+        var canvas = document.createElement('canvas');
+        canvas.id = 'researchSentimentHistoryChart';
+        hc.innerHTML = '';
+        hc.appendChild(canvas);
+        window.updateOrCreateChart('researchSentimentHistoryChart', canvas, {
+          type: 'line',
+          data: { labels: weeks.map(function (w) { return isoWeekMonday(w); }), datasets: ds },
+          options: {
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } } },
+            scales: {
+              x: { grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 }, maxTicksLimit: 12 } },
+              y: { min: -2, max: 2, grid: { color: '#151a22' }, ticks: { color: '#8b949e', font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+    // Track record: does a broker's tone call the next move? (hit rate vs 50% coin flip)
+    var tr = grab('researchSentimentTrackRecord');
+    if (tr) {
+      var T = s.track_record || {};
+      var names = Object.keys(T);
+      names.sort(function (a, b) { return ((T[b]['t+4w'] || {}).hit_rate || 0) - ((T[a]['t+4w'] || {}).hit_rate || 0); });
+      var cell = function (o) {
+        if (!o || o.hit_rate == null) return '<td>—</td>';
+        var pc = o.hit_rate * 100;
+        return '<td style="color:' + (pc >= 55 ? 'var(--green)' : pc < 45 ? 'var(--red)' : 'var(--text-muted)') + ';">' + pc.toFixed(1) + '% <span style="color:var(--text-muted);font-size:11px;">n=' + o.n_weeks + '</span></td>';
+      };
+      tr.innerHTML = names.length ? '<table class="rs-table"><thead><tr><th>Broker</th><th>Hit rate +1w</th><th>+4w</th><th>+8w</th></tr></thead><tbody>' +
+        names.map(function (b) { return '<tr><td>' + esc(b) + '</td>' + cell(T[b]['t+1w']) + cell(T[b]['t+4w']) + cell(T[b]['t+8w']) + '</tr>'; }).join('') +
+        '</tbody></table><div style="font-size:var(--fs-micro);color:var(--text-muted);margin-top:6px;">Hit = sign of the broker’s outlook statements for a week matched the sign of that segment’s rate change over the horizon (averaged across segments; n = broker-segment-weeks). Neutral outlooks count as misses. No broker is above 50% at any horizon, so treat tone as context, not a forecast.</div>' : '';
+    }
+  }
+
   function renderSentiment(root) {
     var s = KB_DATA.sentiment;
     var meta = grab('researchSentimentMeta');
@@ -350,6 +501,7 @@
     var body = grab('researchSentimentBody');
     if (!body) return;
     if (!s) { notBuilt(body, 'sentiment.json'); return; }
+    if (s.schema === 'sentiment_v1') { renderSentimentV1(s, meta); return; }
     renderSentimentGauges(grab('researchSentimentGauges'), s);
     renderSentimentRankings(grab('researchSentimentRankings'), s);
     renderSentimentHeatmap(grab('researchSentimentHeatmap'), s);
@@ -667,7 +819,20 @@
     var body = grab('researchHealthBody');
     if (!body) return;
     var meta = grab('researchHealthMeta');
-    if (meta) meta.textContent = h && h.as_of ? 'As of ' + fmtDate(h.as_of) : 'No file';
+    if (h && !h.pipelines && Array.isArray(h.publishers)) {
+      h = {
+        as_of: h.generated,
+        pipelines: h.publishers.map(function (p) {
+          var st = p.stages || {};
+          var bad = Object.keys(st).filter(function (k) { return st[k] && st[k].state && st[k].state !== 'GREEN'; });
+          return {
+            label: p.publisher, status: p.overall, latest: p.latest_raw_date,
+            detail: (p.status || '') + (bad.length ? ' · ' + bad.map(function (k) { return k + ': ' + st[k].state; }).join(', ') : ' · fetched→parsed→tables→series all green')
+          };
+        }).sort(function (a, b) { var o = { RED: 0, AMBER: 1, GREEN: 2 }; return (o[a.status] - o[b.status]) || String(a.label).localeCompare(b.label); })
+      };
+    }
+    if (meta) meta.textContent = h && h.as_of ? 'As of ' + fmtDate(h.as_of) + (h.pipelines ? ' · ' + h.pipelines.filter(function (p) { return p.status === 'GREEN'; }).length + '/' + h.pipelines.length + ' publishers green' : '') : 'No file';
     if (!h || !h.pipelines || !h.pipelines.length) { notBuilt(body, 'data/audit/e2e_freshness.json'); return; }
     body.innerHTML = '<div class="rs-health-grid">' + h.pipelines.map(function (p) {
       var st = (p.status || 'AMBER').toLowerCase();
