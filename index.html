@@ -15319,6 +15319,22 @@ if (intelTabsContainer) {
         </div>
       </div>
 
+      <!-- Section: Broker Library -->
+      <div class="intel-section" id="researchLibrary">
+        <div class="intel-section-title">Broker Library <span class="intel-section-meta" id="researchLibraryMeta"></span></div>
+        <div id="researchLibraryBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Section: SSY Capesize Routes -->
+      <div class="intel-section" id="researchRoutes">
+        <div class="intel-section-title">SSY Capesize Routes <span class="intel-section-meta" id="researchRoutesMeta"></span></div>
+        <div id="researchRoutesBody">
+          <div class="intel-empty">Loading...</div>
+        </div>
+      </div>
+
     </div><!-- /tab-research -->
 
     <div class="tab-panel" id="tab-tracking">
@@ -25031,7 +25047,7 @@ function buildMaster() {
           }
         } catch (e) { console.error('[KBHealthCycle] render error:', e); }
       }
-      if (tabId === 'research') window.renderResearchTab();
+      if (tabId === 'research') { window.renderResearchTab(); if (typeof window.renderLibraryRoutes === 'function') window.renderLibraryRoutes(); }
       if (tabId === 'tracking') renderTrackingTab();
       if (tabId === 'bunkers') renderBunkersTab();
       if (tabId === 'offshore') { if (typeof loadOffshoreSummary === 'function') loadOffshoreSummary(); renderOffshoreTab(); }
@@ -59309,6 +59325,7 @@ function renderPortStressEnvelopeChart() {
     else { initTooltipTranslations(); }
   </script>
   <script src="assets/research/research.js"></script>
+  <script src="assets/research/library_routes.js"></script>
   <script src="assets/research/health_cycle.js"></script>
 </body>
 
