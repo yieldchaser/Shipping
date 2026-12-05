@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2997,
-      "untracked_bytes": 2297516927
+      "untracked_files": 3005,
+      "untracked_bytes": 2298867559
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,31 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/advanced_shipping/2026/advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.md",
+      "bytes": 17989,
+      "sha256": "20f966e75d1c22b5987bd3ec66db88548a4b3cf1537ed6973cc460cce6379c9d"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md",
+      "bytes": 12817,
+      "sha256": "088435099643cc6dc0c8f198ff10efa28f4238ef2dbce156a2ae14867e0bcec0"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/agora/2026/agora_04_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.md",
+      "bytes": 10150,
+      "sha256": "f3e4e379790e264f27fd9adbeec61233e3960edc617b1abf8cd8d94e2ceaa608"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/gibson/2026/gibson_05_12_2026_gibson_tanker_report_clearing_the_decks.md",
+      "bytes": 766,
+      "sha256": "a57efb7e58ab82d13be6e16665dc108e8abae0fe2bbf3897b5443f4e08f3d7c0"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/lion/2026/lion_04_12_2026_lion_shipbrokers_weekly_market_report_week_49_2026.md",
+      "bytes": 20791,
+      "sha256": "74c670ff58dc868f56e2ac609507668698c1c1b163110a0ef9419ab0ee0d0068"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -1121,6 +1146,11 @@
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_03_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
       "bytes": 1023184,
       "sha256": "65cfe5f2afb8feb3b295356965e488d620377b628bb791b70b7c8be282126764"
+    },
+    {
+      "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_05_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
+      "bytes": 996356,
+      "sha256": "b58d902e80e4311a13864460e68c502f0596b6a3b7b295438c4add2a3de71ee9"
     },
     {
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_19_09_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
@@ -2401,6 +2431,11 @@
       "path": "corpus/01-brokers/affinity/2026/affinity_03_10_2026_affinity_tanker_weekly_2_october_2026.pdf",
       "bytes": 270530,
       "sha256": "dcbcb0dc5c0a7ae86f9b7a364ca86153b5c50566f99a9ec18c900db6839ef838"
+    },
+    {
+      "path": "corpus/01-brokers/affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.pdf",
+      "bytes": 133912,
+      "sha256": "4ab1683418706af07f376bad5927d13552e427bf259ab9d6626de9f9c30cc732"
     },
     {
       "path": "corpus/01-brokers/affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.pdf",
@@ -7926,6 +7961,11 @@
       "path": "corpus/01-brokers/gibson/2023/gibson_2023_Gibson-Shipbrokers_week-34.pdf",
       "bytes": 960664,
       "sha256": "98705825d2fed4e4dd41bb9f492a44d129f8eb0333a3d62047701191060f5f7e"
+    },
+    {
+      "path": "corpus/01-brokers/gibson/html/2026/2026-12-04_clearing-the-decks.html",
+      "bytes": 157851,
+      "sha256": "dd52635f4f7faeaef65ec9f7fb7ef1b629ac5a81f2da846d601073a765f4550c"
     },
     {
       "path": "corpus/01-brokers/intermodal/2021/intermodal_2021_W26_Intermodal-Report-Week-26-2021.pdf",
