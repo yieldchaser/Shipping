@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import os
 import sys
 from datetime import datetime, timezone
@@ -41,6 +42,9 @@ def _api() -> HfApi:
     if not tok:
         raise SystemExit("HF_TOKEN is not set in the environment")
     return HfApi(token=tok)
+
+
+UPLOAD_ATTEMPTS = 4
 
 
 def _stamp() -> str:
@@ -97,12 +101,22 @@ def push(pack_dir: Path, dry_run: bool = False, keep_prev: int = KEEP_PREV) -> d
         api.create_tag(rid, tag=prev_tag, repo_type="dataset", tag_message="pack before replacement")
         print(f"tagged previous pack as {prev_tag}")
     m = json.loads((pack_dir / MANIFEST).read_text(encoding="utf-8"))
-    api.upload_folder(
-        repo_id=rid, repo_type="dataset", folder_path=str(pack_dir), path_in_repo=PREFIX,
-        allow_patterns=[n for n in [p["name"] for p in m["parts"]] + [MANIFEST]],
-        delete_patterns=["*"],
-        commit_message=f"KB pack kb_through={m.get('kb_through')} created={m.get('created_utc')}",
-    )
+    # One commit for the whole pack keeps `current/` consistent, but a single Xet network error
+    # aborts it (seen twice on the first 3.2 GB upload); already-uploaded chunks dedupe on retry.
+    for attempt in range(1, UPLOAD_ATTEMPTS + 1):
+        try:
+            api.upload_folder(
+                repo_id=rid, repo_type="dataset", folder_path=str(pack_dir), path_in_repo=PREFIX,
+                allow_patterns=[n for n in [p["name"] for p in m["parts"]] + [MANIFEST]],
+                delete_patterns=["*"],
+                commit_message=f"KB pack kb_through={m.get('kb_through')} created={m.get('created_utc')}",
+            )
+            break
+        except (ConnectionError, OSError) as e:
+            if attempt == UPLOAD_ATTEMPTS:
+                raise
+            print(f"upload attempt {attempt} failed ({type(e).__name__}); retrying in 60s", flush=True)
+            time.sleep(60)
     new_tag = f"pack-{stamp}"
     api.create_tag(rid, tag=new_tag, repo_type="dataset", tag_message=f"kb_through={m.get('kb_through')}")
     print(f"uploaded; tagged {new_tag}")
