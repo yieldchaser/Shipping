@@ -269,7 +269,7 @@
   function renderSentimentDivergences(container, s) {
     if (!container) return;
     var rows = s.divergences || [];
-    if (!rows.length) { container.innerHTML = ''; return; }
+    if (!rows.length) { container.innerHTML = '<div class="rs-sub-title">Cross-source divergences</div><div class="intel-empty rs-empty-compact">No cross-source divergences this week.</div>'; return; }
     container.innerHTML =
       '<div class="rs-divergence-list">' +
         rows.map(function (d) {
@@ -439,12 +439,16 @@
       var dk = Object.keys(dd);
       dv.innerHTML = dk.length ? '<div class="rs-divergence-list">' + dk.map(function (k) {
         return '<div class="rs-divergence"><span class="rs-div-icon">▲</span><span><strong>' + esc(segLabel(k)) + '</strong> — ' + esc(typeof dd[k] === 'string' ? dd[k] : JSON.stringify(dd[k])) + '</span></div>';
-      }).join('') + '</div>' : '';
+      }).join('') + '</div>' : '<div class="rs-sub-title">Cross-source divergences</div><div class="intel-empty rs-empty-compact">No cross-source divergences this week.</div>';
     }
     // History chart: weekly tone, 4-week rolling mean, last 3 years
     var hc = grab('researchSentimentHistory');
     if (hc) {
-      if (typeof window.updateOrCreateChart !== 'function' || typeof Chart === 'undefined') {
+      var hasHistory = ['dry_bulk', 'tanker', 'gas'].some(function (k) { return ((s.mega || {})[k] || []).length > 0; });
+      if (!hasHistory) {
+        hc.style.height = 'auto';
+        hc.innerHTML = '<div class="rs-sub-title">Tone history</div><div class="intel-empty rs-empty-compact">No weekly tone history in this build (sentiment.json has no mega series).</div>';
+      } else if (typeof window.updateOrCreateChart !== 'function' || typeof Chart === 'undefined') {
         hc.innerHTML = '<div class="intel-empty">Chart unavailable (no Chart.js).</div>';
       } else {
         var series = { dry_bulk: '#58a6ff', tanker: '#f0883e', gas: '#a371f7' };
@@ -566,39 +570,73 @@
     if (!body) return;
     if (!segData || !segData.nodes || !segData.nodes.length) { notBuilt(body, 'timeline/' + timelineState.seg + '.json', 'no nodes'); return; }
     var nodes = segData.nodes;
-    // Group by grain
-    var grains = [];
-    var byGrain = {};
+    // Group by year (newest first); inside a year keep year > quarter > month order.
+    var years = [];
+    var byYear = {};
     nodes.forEach(function (n) {
-      var g = n.grain || 'year';
-      if (grains.indexOf(g) === -1) grains.push(g);
-      if (!byGrain[g]) byGrain[g] = [];
-      byGrain[g].push(n);
+      var m = /^(\d{4})/.exec(String(n.period || ''));
+      var y = m ? m[1] : 'Other';
+      if (!byYear[y]) { byYear[y] = []; years.push(y); }
+      byYear[y].push(n);
     });
-    grains.sort(function (a, b) { return ['month', 'quarter', 'year'].indexOf(b) - ['month', 'quarter', 'year'].indexOf(a); });
-    var html = '';
-    grains.forEach(function (g) {
-      var list = byGrain[g].slice();
-      list.sort(function (a, b) { return String(a.period) < String(b.period) ? 1 : String(a.period) > String(b.period) ? -1 : 0; });
-      html += '<div class="rs-tl-month-title">' + esc(grainLabel(g)) + ' — ' + list.length + ' node' + (list.length === 1 ? '' : 's') + '</div>';
-      html += list.map(function (n) {
-        var sentenceHtml = (n.sentences || []).map(function (sn) {
-          var citeHtml = (sn.cites || []).map(function (cid) {
-            var c = (idx && idx.citations) ? idx.citations[cid] : null;
-            if (!c) return '<span class="rs-cite">' + esc(cid.slice(0, 18)) + '</span>';
-            var txt = c.publisher ? c.publisher : (c.title ? c.title : cid.slice(0, 18));
-            if (c.date) txt += ' · ' + fmtDate(c.date);
-            return '<span class="rs-cite">' + esc(txt) + '</span>';
-          }).join(' ');
-          return '<div class="rs-tl-sentence">' + esc(sn.sentence) + ' <span class="rs-tl-cites">' + citeHtml + '</span></div>';
-        }).join('');
-        return '<div class="rs-tl-entry">' +
-          '<div class="rs-tl-entry-date">' + esc(n.period) + '</div>' +
-          '<div class="rs-tl-entry-headline">' + sentenceHtml + '</div>' +
-        '</div>';
+    years.sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; });
+    var GRAIN_ORDER = ['month', 'quarter', 'year'];
+    function entryHtml(n) {
+      var sentenceHtml = (n.sentences || []).map(function (sn) {
+        var citeHtml = (sn.cites || []).map(function (cid) {
+          var c = (idx && idx.citations) ? idx.citations[cid] : null;
+          if (!c) return '<span class="rs-cite">' + esc(cid.slice(0, 18)) + '</span>';
+          var txt = c.publisher ? c.publisher : (c.title ? c.title : cid.slice(0, 18));
+          if (c.date) txt += ' · ' + fmtDate(c.date);
+          return '<span class="rs-cite">' + esc(txt) + '</span>';
+        }).join(' ');
+        return '<div class="rs-tl-sentence">' + esc(sn.sentence) + ' <span class="rs-tl-cites">' + citeHtml + '</span></div>';
       }).join('');
+      return '<div class="rs-tl-entry">' +
+        '<div class="rs-tl-entry-date">' + esc(n.period) + '</div>' +
+        '<div class="rs-tl-entry-headline">' + sentenceHtml + '</div>' +
+      '</div>';
+    }
+    var html = '';
+    years.forEach(function (y, yi) {
+      var open = yi === 0;
+      var list = byYear[y];
+      var grains = [];
+      var byGrain = {};
+      list.forEach(function (n) {
+        var g = n.grain || 'year';
+        if (grains.indexOf(g) === -1) grains.push(g);
+        if (!byGrain[g]) byGrain[g] = [];
+        byGrain[g].push(n);
+      });
+      grains.sort(function (a, b) { return GRAIN_ORDER.indexOf(b) - GRAIN_ORDER.indexOf(a); });
+      var inner = '';
+      grains.forEach(function (g) {
+        var gl = byGrain[g].slice();
+        gl.sort(function (a, b) { return String(a.period) < String(b.period) ? 1 : String(a.period) > String(b.period) ? -1 : 0; });
+        inner += '<div class="rs-tl-month-title">' + esc(grainLabel(g)) + ' — ' + gl.length + ' node' + (gl.length === 1 ? '' : 's') + '</div>';
+        inner += gl.map(entryHtml).join('');
+      });
+      var pid = 'rsTlYear_' + esc(timelineState.seg) + '_' + esc(y);
+      html += '<div class="rs-tl-year' + (open ? ' open' : '') + '">' +
+        '<button type="button" class="rs-tl-year-head" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + pid + '">' +
+          '<span class="rs-tl-year-caret" aria-hidden="true"></span>' +
+          '<span class="rs-tl-year-label">' + esc(y) + '</span>' +
+          '<span class="rs-tl-year-count">' + list.length + ' node' + (list.length === 1 ? '' : 's') + '</span>' +
+        '</button>' +
+        '<div class="rs-tl-year-body" id="' + pid + '"' + (open ? '' : ' hidden') + '>' + inner + '</div>' +
+      '</div>';
     });
     body.innerHTML = html || '<div class="intel-empty">No entries.</div>';
+    body.querySelectorAll('.rs-tl-year-head').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (panel) panel.hidden = expanded;
+        btn.parentNode.classList.toggle('open', !expanded);
+      });
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -942,11 +980,49 @@
   }
 
   // ---------------------------------------------------------------------------
+  // KB stats strip under the Research header (kb_stats.json: counts, kb_through, built_at)
+  // ---------------------------------------------------------------------------
+  function renderKbStats() {
+    var tab = document.getElementById('tab-research');
+    if (!tab) return;
+    var el = document.getElementById('researchKbStats');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'researchKbStats';
+      el.className = 'rs-kbstats';
+      var fresh = document.getElementById('researchFreshness');
+      tab.insertBefore(el, fresh ? fresh.nextSibling : tab.firstChild);
+    }
+    var k = KB_DATA.kbStats;
+    if (!k || !k.counts) {
+      el.innerHTML = '<span class="rs-kbstats-empty">Knowledge base statistics unavailable (kb_stats.json not loaded).</span>';
+      return;
+    }
+    var c = k.counts, m = k.meta || {};
+    var items = [
+      ['Documents', c.documents],
+      ['Chunks', c.chunks],
+      ['Claims', c.claims],
+      ['Events', c.events]
+    ].filter(function (x) { return x[1] != null; });
+    var html = items.map(function (x) {
+      return '<span class="rs-kbstats-item"><span class="rs-kbstats-val">' + esc(fmtNum(x[1])) + '</span><span class="rs-kbstats-label">' + esc(x[0]) + '</span></span>';
+    }).join('');
+    if (k.years_covered && k.years_covered.length === 2) {
+      html += '<span class="rs-kbstats-item"><span class="rs-kbstats-val">' + esc(k.years_covered[0]) + '–' + esc(k.years_covered[1]) + '</span><span class="rs-kbstats-label">Years covered</span></span>';
+    }
+    if (m.kb_through) html += '<span class="rs-kbstats-item"><span class="rs-kbstats-val">' + esc(fmtDate(m.kb_through)) + '</span><span class="rs-kbstats-label">KB through</span></span>';
+    if (m.built_at) html += '<span class="rs-kbstats-item"><span class="rs-kbstats-val">' + esc(fmtDate(m.built_at)) + '</span><span class="rs-kbstats-label">As of (built)</span></span>';
+    el.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------------------
   // Master render dispatch
   // ---------------------------------------------------------------------------
   function renderResearchTab() {
     if (!document.getElementById('tab-research')) return;
     renderFreshnessBanner();
+    renderKbStats();
     renderSentiment(document.getElementById('researchSentiment'));
     renderTimeline();
     renderScorecard(document.getElementById('researchScorecard'));

@@ -1,0 +1,202 @@
+name: KB Weekly Cloud (KB to website)
+
+# Weekly KB refresh + site export entirely in GitHub Actions (no laptop).
+# The KB (book + broker-report text) lives ONLY in the private Hugging Face dataset; it is pulled into the runner,
+# updated, and pushed back. Only data/kb_site/** is ever committed to main. See docs/KB_CLOUD_WEEKLY.md.
+#
+# Scheduled workflows run from main, so this file must live on main; the KB code (kb/*.py) lives on the
+# kb-build branch and is overlaid into the runner workspace without being committed.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Monday 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      since_days:
+        description: 'Ingest documents published in the last N days'
+        required: false
+        default: '14'
+      extractor:
+        description: 'Extraction provider: rules | llm | auto (default rules; llm/auto need the LLM key secrets)'
+        required: false
+        default: 'rules'
+      dry_run:
+        description: 'true = run everything but do NOT commit to main and do NOT push the KB to Hugging Face'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kb-weekly-cloud
+  cancel-in-progress: false
+
+env:
+  KB_HF_REPO: ${{ vars.KB_HF_REPO || 'yieldchaser/shipping-kb' }}
+  KB_CODE_REF: ${{ vars.KB_CODE_REF || 'kb-build' }}
+  KB_EXTRACTOR: ${{ github.event.inputs.extractor || vars.KB_EXTRACTOR || 'rules' }}
+  SINCE_DAYS: ${{ github.event.inputs.since_days || '14' }}
+  DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+  PYTHONUNBUFFERED: '1'
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  kb-weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+
+    steps:
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "kb-weekly-bot"
+          git config user.email "bot@shipping"
+
+      - name: Overlay KB code from the kb-build branch (not committed)
+        run: |
+          git fetch -q origin "${KB_CODE_REF}"
+          # git archive + tar writes the working tree only, so nothing lands in the index / commit.
+          git archive "origin/${KB_CODE_REF}" kb | tar -x -C .
+          test -f kb/ingest_weekly.py
+          test -f kb/cloud/hf_store.py
+          echo "KB code overlaid from origin/${KB_CODE_REF} at $(git rev-parse --short origin/${KB_CODE_REF})"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # duckdb is pinned to the version that wrote the KB file; bump it deliberately, together with the KB.
+          pip install "duckdb==1.5.6" numpy pandas pyarrow psutil rapidfuzz "splink==5.0.0" tiktoken pyyaml \
+            huggingface_hub zstandard requests beautifulsoup4 lxml pdfplumber openpyxl sqlglot
+
+      - name: Check extractor flag
+        run: |
+          if ! python -m kb.ingest_weekly --help | grep -q -- '--extractor'; then
+            echo "::error::kb.ingest_weekly on origin/${KB_CODE_REF} has no --extractor flag. W16 (kb/extract_rules + --extractor rules|llm|auto) must be merged to ${KB_CODE_REF} first."
+            exit 1
+          fi
+
+      - name: Record run start
+        run: |
+          echo "RUN_START=$(date -u '+%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
+          echo "SINCE=$(date -u -d "${SINCE_DAYS} days ago" +%F)" >> "$GITHUB_ENV"
+
+      - name: Pull and unpack KB from Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "$HF_TOKEN" || { echo "::error::secret HF_TOKEN is not set"; exit 1; }
+          python -m kb.cloud.hf_store pull --dest "$RUNNER_TEMP/kb_pull"
+          python -m kb.cloud.unpack --src "$RUNNER_TEMP/kb_pull/current" --root . --delete-parts
+          rm -rf "$RUNNER_TEMP/kb_pull"
+          df -h /
+          ls -la kb/state | head -20
+
+      - name: Write embedding credential (optional)
+        id: embed
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          if [ -z "$NVIDIA_API_KEY" ]; then
+            echo "have_key=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::NVIDIA_API_KEY secret not set; --vec-append will be skipped (vector index stays as of the last run)."
+            exit 0
+          fi
+          # kb.p4a_embed reads refs.NVIDIA_API_KEY from ~/.dsh/.credentials.yaml
+          python - <<'PY'
+          import os, pathlib, yaml
+          p = pathlib.Path.home() / ".dsh" / ".credentials.yaml"
+          p.parent.mkdir(parents=True, exist_ok=True)
+          p.write_text(yaml.safe_dump({"refs": {"NVIDIA_API_KEY": os.environ["NVIDIA_API_KEY"]}}), encoding="utf-8")
+          p.chmod(0o600)
+          PY
+          echo "have_key=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ingest new documents
+        run: |
+          NOPIN=""
+          [ "${KB_EXTRACTOR}" = "rules" ] && NOPIN="--no-pin"   # rules extractor needs no AMD keys
+          python -m kb.ingest_weekly --since "$SINCE" --extractor "$KB_EXTRACTOR" $NOPIN
+
+      - name: Repair pass for docs journaled this run
+        run: |
+          NOPIN=""
+          [ "${KB_EXTRACTOR}" = "rules" ] && NOPIN="--no-pin"
+          python -m kb.ingest_weekly --repair-journal-since "$RUN_START" --extractor "$KB_EXTRACTOR" $NOPIN
+
+      - name: Append embeddings
+        if: steps.embed.outputs.have_key == 'true'
+        run: python -m kb.ingest_weekly --vec-append --no-pin
+
+      - name: Rebuild full-text index
+        run: python -m kb.ingest_weekly --fts --no-pin
+
+      - name: Rebuild P6 summaries
+        run: python -m kb.ingest_weekly --p6 --no-pin
+
+      - name: Export site data
+        run: |
+          # Broker Library: index the new issues, re-attach cached per-doc summaries, rebuild the digest
+          python -X utf8 kb/library_index.py
+          python -X utf8 kb/library_summarize.py --merge-only
+          python -X utf8 kb/library_now.py
+          python -m kb.site_export --all
+          python -m kb.desk_facts
+
+      - name: Commit data/kb_site to main
+        if: env.DRY_RUN != 'true'
+        run: |
+          git add -f data/kb_site
+          if git diff --staged --quiet; then
+            echo "No data/kb_site changes to commit."
+            exit 0
+          fi
+          # Refuse anything that is not under data/kb_site/ (the KB overlay is deliberately never staged).
+          if git diff --staged --name-only | grep -qv '^data/kb_site/'; then
+            echo "::error::staged files outside data/kb_site/:"; git diff --staged --name-only | grep -v '^data/kb_site/'
+            exit 1
+          fi
+          git commit -m "kb: weekly cloud refresh $(date -u +%Y-%m-%d) [skip ci]"
+          OWNED_PATHS='^data/kb_site/' bash scripts/ci/rebase_push.sh
+
+      - name: Checkpoint ledger and pack KB
+        if: env.DRY_RUN != 'true'
+        run: |
+          python - <<'PY'
+          import sqlite3
+          c = sqlite3.connect("kb/state/ledger.sqlite")
+          c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+          c.close()
+          PY
+          KB_THROUGH=$(grep -o '"kb_through": *"[0-9-]*"' data/kb_site/timeline.json | head -1 | grep -o '[0-9]\{4\}-[0-9-]*' || true)
+          [ -n "$KB_THROUGH" ] || KB_THROUGH=$(date -u +%F)
+          python -m kb.cloud.pack --out "$RUNNER_TEMP/kb_pack" --kb-through "$KB_THROUGH"
+          df -h /
+
+      - name: Push KB to Hugging Face
+        if: env.DRY_RUN != 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m kb.cloud.hf_store push --pack-dir "$RUNNER_TEMP/kb_pack"
+
+      - name: Dry-run summary
+        if: env.DRY_RUN == 'true'
+        run: |
+          echo "dry_run=true: nothing committed or pushed. data/kb_site changes that would be committed:"
+          git status --short data/kb_site | head -50

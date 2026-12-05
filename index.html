@@ -30,6 +30,44 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" defer></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* Leaflet NaN guard. A map whose tab is hidden is resized to 0x0 by invalidateSize();
+       flyTo/fitBounds then divide by that size and throw "Invalid LatLng object: (NaN, NaN)"
+       (also as async animation-frame errors). Non-finite targets are ignored; a 0x0 map
+       jumps to the target without animation instead. */
+    (function () {
+      if (!window.L || !L.Map || L.Map.__finiteGuard) return;
+      L.Map.__finiteGuard = true;
+      var proto = L.Map.prototype;
+      function finiteLatLng(t) {
+        try {
+          var ll = L.latLng(t);
+          return ll && isFinite(ll.lat) && isFinite(ll.lng) ? ll : null;
+        } catch (e) { return null; }
+      }
+      function hasSize(m) { var s = m.getSize(); return s.x > 0 && s.y > 0; }
+      var flyTo = proto.flyTo, setView = proto.setView, fitBounds = proto.fitBounds;
+      proto.flyTo = function (target, zoom, options) {
+        var ll = finiteLatLng(target);
+        if (!ll) return this;
+        if (zoom != null && !isFinite(zoom)) return this;
+        if (!hasSize(this)) return setView.call(this, ll, zoom == null ? this.getZoom() : zoom, { animate: false });
+        return flyTo.call(this, ll, zoom, options);
+      };
+      proto.setView = function (center, zoom, options) {
+        if (!finiteLatLng(center)) return this;
+        if (zoom != null && !isFinite(zoom)) return this;
+        return setView.call(this, center, zoom, options);
+      };
+      proto.fitBounds = function (bounds, options) {
+        var b;
+        try { b = L.latLngBounds(bounds); } catch (e) { return this; }
+        if (!b.isValid() || !finiteLatLng(b.getSouthWest()) || !finiteLatLng(b.getNorthEast())) return this;
+        if (!hasSize(this)) return setView.call(this, b.getCenter(), this.getZoom(), { animate: false });
+        return fitBounds.call(this, b, options);
+      };
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -240,6 +278,16 @@
 
     .header-ships svg {
       opacity: 0.9;
+    }
+
+    /* Narrow phones: the sailing sprites start at left:100% and sit past the
+       viewport edge. Clip them horizontally to the header so they cannot widen the page. */
+    @media (max-width: 420px) {
+      .header-ships {
+        overflow-x: clip;
+        overflow-y: visible;
+        max-width: 100%;
+      }
     }
 
     .header h1 {

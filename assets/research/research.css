@@ -472,3 +472,70 @@
 }
 .rs-chart-wrap { position: relative; height: 240px; padding-right: 12px; }
 .rs-foot { font-size: var(--fs-micro); color: var(--text-muted); margin-top: 10px; }
+
+/* Sentiment empty sub-sections */
+.rs-sub-title {
+  font-size: var(--fs-subhead);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin: 12px 0 4px;
+}
+.rs-empty-compact { padding: 0.75rem 1rem; text-align: left; }
+
+/* KB stats strip */
+.rs-kbstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0 0 12px 2px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.rs-kbstats-item { display: inline-flex; flex-direction: column; }
+.rs-kbstats-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.rs-kbstats-label {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rs-kbstats-empty { font-size: var(--fs-micro); color: var(--text-muted); }
+
+/* Timeline: collapsible years */
+.rs-tl-year { border-bottom: 1px solid var(--border); }
+.rs-tl-year-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 4px;
+  background: none;
+  border: 0;
+  color: var(--text-bright);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rs-tl-year-head:hover { background: rgba(88,166,255,0.06); }
+.rs-tl-year-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rs-tl-year-caret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--text-muted);
+  transform: rotate(-90deg);
+  transition: transform 0.15s ease;
+}
+.rs-tl-year.open .rs-tl-year-caret { transform: rotate(0deg); }
+.rs-tl-year-label { font-size: var(--fs-subhead); font-weight: 700; }
+.rs-tl-year-count { font-size: var(--fs-micro); color: var(--text-muted); }
+.rs-tl-year-body { padding: 6px 0 4px 8px; }
+.rs-tl-year-body[hidden] { display: none; }
