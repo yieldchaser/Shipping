@@ -539,7 +539,7 @@ def test_make_job_is_byte_identical_per_pack_and_mode():
     j3 = B.make_job("p4b_cand", "deepseek-v4.1-flash", "json_object", pack)
     assert j3["job_key"] != j1["job_key"]
     assert j1["max_tokens"] == 2500 and j1["temperature"] == 0.0
-    assert j1["messages"][0]["content"] == S.STATIC_PROMPT
+    assert j1["messages"][0]["content"] == S.STATIC_PROMPT + B.JSON_HINT  # Token Lab needs lowercase "json"
     # one call carries every block of the pack, each with its own prompt id
     user = j1["messages"][1]["content"]
     for block in pack["blocks"]:
@@ -1012,3 +1012,20 @@ def test_supplement_reference_logs_an_unmeasured_fill_spend_as_unmeasured(monkey
     msgs.clear()
     assert B.supplement_reference("m1", ["C1"], 1.0) == 1
     assert any("spend=$0.0000" in m for m in msgs)
+
+
+def test_parse_extraction_maps_json_mode_records_list():
+    """json_object answers often use one flat `records` list; it must not parse as an empty extraction."""
+    raw = json.dumps({"record_extraction": {"no_content": False, "records": [
+        {"type": "state_fact", "edge": "FIXED", "src": "E1", "dst": "E2", "sids": [1], "chunk": "c1",
+         "attrs_printed": [{"key": "rate", "value_as_printed": "$12,500"}]},
+        {"type": "claim", "kind": "forecast", "direction": "up", "sids": [2], "chunk": "c1"},
+        {"type": "event", "event_type": "weather", "summary": "fog at Qingdao", "sids": [3]},
+        {"type": "state_fact", "edge": "NOT_AN_EDGE", "src": "E1", "dst": "E2", "sids": [1], "chunk": "c1"}]}})
+    ext, err = S.parse_extraction(raw)
+    assert err is None
+    assert len(ext.state_facts) == 1 and ext.state_facts[0].type == "FIXED"
+    assert len(ext.claims) == 1 and ext.claims[0].confidence == 0.5
+    assert ext.events == []  # no chunk and no single-chunk default: dropped, never guessed
+    ext2, _ = S.parse_extraction(raw, default_chunk="c1")
+    assert len(ext2.events) == 1 and ext2.events[0].chunk == "c1"

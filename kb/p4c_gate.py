@@ -120,7 +120,7 @@ def gate_pack(pack: dict, pass_name: str, model: str, mode: str) -> dict:
         for block, cid in zip(pack["blocks"], pack["chunk_ids"]):
             out["chunks"][cid] = _empty_chunk(pack, cid, reason="blank_answer")
         return out
-    ext, err = parse_extraction(text)
+    ext, err = parse_extraction(text, default_chunk="c1" if len(pack.get("chunk_ids") or []) == 1 else None)
     if ext is None:
         call["schema_fail"] = True
         call["error"] = str(err)[:200]

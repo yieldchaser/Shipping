@@ -421,7 +421,72 @@ def chunk_ids_schema(chunk_blocks: list[dict]) -> dict:
     return tool_schema([b["cid"] for b in chunk_blocks])
 
 
-def parse_extraction(raw: str) -> tuple[Extraction | None, str | None]:
+def _first(r: dict, *keys: str):
+    for k in keys:
+        v = r.get(k)
+        if v not in (None, ""):
+            return v
+    return None
+
+
+def _normalize(doc: dict, default_chunk: str | None) -> dict:
+    """Map json_object-mode answers onto the tool schema (2026-12-06).
+
+    Without tool calling, DeepSeek often answers with one flat `records` list (each item carrying its
+    own `type`), omits `chunk` on single-block packs, or omits `no_content`/`confidence`. This only
+    renames/re-files fields the model actually returned; it never creates a value. Records that still
+    do not fit are dropped one by one by `_salvage`, not the whole answer.
+    """
+    out = {k: list(doc.get(k) or []) for k in ("state_facts", "events", "claims", "new_entities")}
+    edge_types, event_types = set(EDGE_TYPES), set(EVENT_TYPES)
+    for r in doc.get("records") or []:
+        if not isinstance(r, dict):
+            continue
+        t = r.get("type")
+        if t == "state_fact" or t in edge_types:
+            edge = t if t in edge_types else _first(r, "edge", "edge_type", "subtype")
+            out["state_facts"].append({**r, "type": edge})
+        elif t == "claim" or r.get("kind") == "claim" or (t in CLAIM_KINDS and "src" not in r):
+            kind = _first(r, "claim_kind", "subtype") if t == "claim" else None
+            if kind is None:
+                kind = r.get("kind") if r.get("kind") in CLAIM_KINDS else (t if t in CLAIM_KINDS else None)
+            out["claims"].append({**r, "kind": kind})
+        elif t == "event" or t in event_types:
+            et = t if t in event_types else _first(r, "event_type", "subtype")
+            out["events"].append({**r, "type": et})
+        elif t in ("new_entity", "entity"):
+            out["new_entities"].append({**r, "type": _first(r, "entity_type", "subtype")})
+    n_items = sum(len(v) for v in out.values())
+    no_content = doc.get("no_content")
+    out["no_content"] = bool(no_content) if isinstance(no_content, bool) else n_items == 0
+    if default_chunk:
+        for k in ("state_facts", "events", "claims", "new_entities"):
+            for item in out[k]:
+                if isinstance(item, dict) and not item.get("chunk"):
+                    item["chunk"] = default_chunk
+    for k in ("state_facts", "events", "claims"):
+        for item in out[k]:
+            if isinstance(item, dict) and item.get("confidence") is None:
+                # the model's self-rating is absent; use the neutral midpoint, never a high value
+                item["confidence"] = 0.5
+    return out
+
+
+def _salvage(doc: dict) -> tuple[Extraction, int]:
+    """Validate item by item; keep every item that passes. Returns (model, n_dropped)."""
+    keep, dropped = {"no_content": doc["no_content"]}, 0
+    item_model = {"state_facts": StateFact, "events": Event, "claims": Claim, "new_entities": NewEntity}
+    for k, M in item_model.items():
+        keep[k] = []
+        for item in doc.get(k) or []:
+            try:
+                keep[k].append(M.model_validate(item))
+            except ValidationError:
+                dropped += 1
+    return Extraction(**keep), dropped
+
+
+def parse_extraction(raw: str, default_chunk: str | None = None) -> tuple[Extraction | None, str | None]:
     """Validate a raw tool-call argument string. Returns (model, error)."""
     try:
         doc = json.loads(raw)
@@ -434,12 +499,20 @@ def parse_extraction(raw: str) -> tuple[Extraction | None, str | None]:
         if key in doc and isinstance(doc[key], dict):
             doc = doc[key]
             break
-    try:
-        return Extraction.model_validate(doc), None
-    except ValidationError as exc:
-        first = exc.errors()[0]
-        loc = ".".join(str(p) for p in first["loc"])
-        return None, f"schema: {loc}: {first['msg']}"
+    strict_err = "schema: records-list answer"
+    if not doc.get("records"):  # a flat `records` list validates as an EMPTY Extraction: never take that path
+        try:
+            return Extraction.model_validate(doc), None
+        except ValidationError as exc:
+            first = exc.errors()[0]
+            loc = ".".join(str(p) for p in first["loc"])
+            strict_err = f"schema: {loc}: {first['msg']}"
+    norm = _normalize(doc, default_chunk)
+    ext, dropped = _salvage(norm)
+    n = len(ext.state_facts) + len(ext.events) + len(ext.claims) + len(ext.new_entities)
+    if n == 0 and not ext.no_content and dropped:
+        return None, strict_err
+    return ext, None
 
 
 NUMBER_RE = re.compile(r"\d[\d,\./\-]*")

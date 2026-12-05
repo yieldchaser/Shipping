@@ -306,6 +306,8 @@ def chunk_rows_for(con: duckdb.DuckDBPyConnection, d: dict, secs: list[dict],
             toks = C1.num_tokens(body)
             nsha = C1.sha256_hex(C1.normalize(body).encode("utf-8"))
             is_dup = first_by_norm.get(nsha)
+            if is_dup == cid:  # re-ingest of an existing doc: a chunk is never a duplicate of itself
+                is_dup = None
             extract = is_dup is None
             if is_dup is None:
                 first_by_norm[nsha] = cid
