@@ -18,6 +18,7 @@ import math
 import numpy as np
 import pandas as pd
 
+from scripts.intel import phase as PH
 from scripts.intel.common import (
     HARD_WEIGHTS, PILLAR_LABEL, QUAL_WEIGHT, SECTORS, SEG_LABEL, ZONES, ordinal, r,
     series_list, signed, zone_of,
@@ -388,6 +389,7 @@ def build(pill: dict, frames: dict, rates: dict, units: pd.DataFrame, alerts: di
             "regimes": regimes(seg, df, rates.get(seg), units),
             "zone_returns": zone_returns(seg, df, rates),
             "outlook": state_outlook(seg, df, rates),
+            "phase": PH.summary(seg, scored, rates),
         }
     return {
         "method": {

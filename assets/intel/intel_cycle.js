@@ -206,7 +206,7 @@
     });
   }
 
-  var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'NO EDGE: WAIT': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
+  var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'HOLD': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
   var calls = {};
   function playCard(s) {
     var d = calls['buy-' + seg];
@@ -220,8 +220,8 @@
       '<p class="ix-small" style="line-height:1.5;margin-top:8px">' + f.esc(d.verdict) + '</p>' +
       '<div style="margin-top:8px"><b class="ix-c-softgreen" style="font-size:12.5px">Do</b>' + li(d['do']) + '</div>' +
       '<div style="margin-top:8px"><b class="ix-c-coral" style="font-size:12.5px">Don’t</b>' + li(d.dont) + '</div>' +
-      (d.record ? '<p class="ix-small" style="line-height:1.5;margin-top:8px"><b class="' + (d.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (d.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(d.record.call) + ' calls, replayed week by week, were right ' + Math.round(d.record.right_pct) + '% of the time over 6 months (' + f.num(d.record.weeks) + ' weeks).</p>' : '') +
-      '<div class="ix-note">6-month move ' + f.signed(d.edge, 1) + ' pts vs an average week · ' + f.esc(d.confidence).toLowerCase() + ' confidence. <button class="ix-link" data-call="' + f.esc(d.id) + '">Full evidence →</button></div></div>';
+      (d.record ? '<p class="ix-small" style="line-height:1.5;margin-top:8px"><b class="' + (d.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (d.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(d.record.call) + ' calls, replayed week by week, were right ' + Math.round(d.record.right_pct) + '% of the time over 12 months (' + f.num(d.record.weeks) + ' weeks).</p>' : '') +
+      '<div class="ix-note">' + (d.phase ? 'Cycle phase: ' + f.esc(d.phase.phase) + ' since ' + f.my(d.phase.since) + ' · ' : '') + 'timing ' + f.signed(d.edge, 1) + ' pts vs an average week · ' + f.esc(d.confidence).toLowerCase() + ' confidence. <button class="ix-link" data-call="' + f.esc(d.id) + '">Full evidence →</button></div></div>';
   }
   function callBias(s) {
     var d = calls['buy-' + seg];

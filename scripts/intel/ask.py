@@ -18,6 +18,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from scripts.intel import phase as PH
 from scripts.intel.common import (
     SECTORS, SEG_LABEL, SITE, PILLAR_LABEL, dmy, ordinal, plural, r, signed, write_json,
 )
@@ -96,7 +97,7 @@ SECTOR_NAME = {"dry_bulk": "dry bulk", "tanker": "tankers", "gas": "gas carriers
 # all-weeks base rate, and it only fires when the signals agree and the
 # samples are large. Contrarian behaviour (buy low, sell high) shows up here
 # only when the history of this segment actually rewards it.
-ACTIONS = ["SELL / AVOID", "LEAN AVOID", "NO EDGE: WAIT", "LEAN BUY", "BUY"]
+ACTIONS = ["SELL / AVOID", "LEAN AVOID", "HOLD", "LEAN BUY", "BUY"]
 PLAYS = {
     "BUY": (["Buy exposure in stages: modern second-hand ships or shares trading below asset value.",
              "Charter ships in on period (1-3 years) while the market still prices weakness.",
@@ -107,9 +108,9 @@ PLAYS = {
                   "Prefer assets priced below what they currently earn."],
                  ["Commit all capital now; the edge is modest.",
                   "Pay for assets priced off peak earnings."]),
-    "NO EDGE: WAIT": (["Keep charter cover matched to your book and keep optionality.",
-                       "Act only on asset-specific value (price clearly below earnings power)."],
-                      ["Make a large directional bet: history shows no reliable edge from here."]),
+    "HOLD": (["Keep what you own; keep charter cover matched to your book.",
+              "Act only on asset-specific value (a ship priced clearly below its earnings power)."],
+             ["Buy into a mid-cycle market or sell good ships cheaply: the money is made near the lows and highs."]),
     "LEAN AVOID": (["Trim weaker or older assets into strength.",
                     "Add period cover (fix ships out) to protect earnings."],
                    ["Add new exposure at current prices.",
@@ -203,67 +204,65 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     p_up = sum(ups) / len(ups) if ups else None
     if edge is None:
         return None
-    if edge >= 10 and (p_up or 0) >= 60:
-        i = 4
-    elif edge >= 4:
-        i = 3
-    elif edge <= -10 and (p_up or 100) <= 45:
-        i = 0
-    elif edge <= -4:
-        i = 1
-    else:
-        i = 2
     signs = [s["excess"] for s in ev if s.get("excess") is not None]
     agree = sum(1 for x in signs if (x > 0) == (edge > 0) and abs(x) >= 2)
     conf = "High" if agree == len(signs) and len(signs) >= 3 and nb.get("episodes", 0) >= 4 else "Medium" if agree >= max(2, len(signs) - 1) else "Low"
     notes = []
-    if c["peak_risk"] and i >= 3:
-        i -= 1
+    # The cycle phase sets the direction (buy near lows, sell near highs, hold in between);
+    # the weekly evidence above only sets how hard to lean (timing). See scripts/intel/phase.py.
+    ph = c.get("phase") or {}
+    pdir = ph.get("dir", 0)
+    action = PH.call_for(pdir, edge)
+    if pdir == 1 and action == "LEAN BUY":
+        notes.append("Buy zone, but past weeks like this one saw further weakness first: buy in stages.")
+    elif pdir == -1 and action == "LEAN AVOID":
+        notes.append("Sell zone, but momentum may carry rates higher for a while: sell into strength in stages.")
+    elif pdir == 0 and edge is not None and abs(edge) >= 4:
+        notes.append(f"Mid-cycle: the weekly evidence leans {'up' if edge > 0 else 'down'} ({signed(edge)} pts over 6 months), "
+                     "a trading signal, not a reason to buy or sell ships.")
+    if c["peak_risk"] and action == "BUY":
+        action = "LEAN BUY"
         notes.append("Downgraded one step: peak-risk flag (high levels, fading momentum, tone rolling over).")
-    if conf == "Low" and i in (0, 4):
-        i = 1 if i == 0 else 3
-        notes.append("Signals disagree, so the call is kept to a lean.")
-    # Calibrate on our own record: how did this call type do in this segment when the
-    # card is replayed week by week with only the data known at the time (replay.py)?
+    # Calibrate on our own record: how did the phase-led call do in this segment when it
+    # is replayed week by week with only the data known at the time (replay.py)?
     record = None
-    srec = (((rp or {}).get("segments") or {}).get(key) or {}).get("scorecard", {}).get(ACTIONS[i])
+    srec = (((rp or {}).get("segments") or {}).get(key) or {}).get("scorecard", {}).get(action)
     if srec and srec.get("right_pct") is not None:
-        sign = 1 if i >= 3 else -1
+        sign = 1 if action in ("BUY", "LEAN BUY") else -1
         weak = srec["right_pct"] < 55 or sign * (srec.get("excess_vs_all") or 0) <= 0
-        record = {"call": ACTIONS[i], "weeks": srec["weeks"], "episodes": srec["episodes"],
+        record = {"call": action, "weeks": srec["weeks"], "episodes": srec["episodes"],
                   "right_pct": srec["right_pct"], "excess_vs_all": srec["excess_vs_all"],
-                  "median_fwd26": srec["median_fwd26"], "reliable": not weak}
+                  "median_fwd52": srec.get("median_fwd52"), "reliable": not weak}
         if weak:
             conf = "Low"
-            if i in (0, 4):
-                i = 1 if i == 0 else 3
-    # Overlapping weeks are not independent: High needs 8+ separate market episodes
-    # behind both the closest-match evidence and the call's own replayed record.
+    # Confidence needs separate market episodes, not overlapping weeks.
     eps = [x for x in (nb.get("episodes"), (record or {}).get("episodes")) if x is not None]
     ep = min(eps) if eps else 0
     if ep < 4 and conf != "Low":
         conf = "Low"
         notes.append(f"Only {ep} separate past episodes behind this call, so confidence is low.")
-        if i in (0, 4):
-            i = 1 if i == 0 else 3
     elif ep < 8 and conf == "High":
         conf = "Medium"
         notes.append(f"Only {ep} separate past episodes behind this call, so confidence is capped at medium.")
-    action = ACTIONS[i]
     dos, donts = (list(x) for x in PLAYS[action])
     nb26 = nb.get("26w") or {}
     head = {
-        "BUY": f"Buy. When {name} looked like this before, the benchmark rose over the next 6 months",
-        "LEAN BUY": f"Lean buy. Similar past states for {name} were followed by better-than-usual rates",
-        "NO EDGE: WAIT": f"No edge. Past states like today's for {name} led nowhere in particular",
-        "LEAN AVOID": f"Lean avoid. Similar past states for {name} were followed by weaker-than-usual rates",
-        "SELL / AVOID": f"Sell or avoid. When {name} looked like this before, rates fell over the next 6 months",
+        "BUY": f"Buy. {name} is in the buy zone of its cycle: earnings and the Cycle Score are near the low end of their history",
+        "LEAN BUY": f"Buy in stages. {name} is in the buy zone of its cycle, but the near-term evidence still points lower",
+        "HOLD": f"Hold. {name} is mid-cycle: not cheap enough to buy, not stretched enough to sell",
+        "LEAN AVOID": f"Sell into strength. {name} is in the sell zone of its cycle, though momentum may carry rates higher first",
+        "SELL / AVOID": f"Sell or avoid. {name} is in the sell zone of its cycle: earnings and the Cycle Score are near the top of their history",
     }[action]
-    if nb26.get("median") is not None:
-        head += (f" (closest past cases: median {signed(nb26['median'])}%, higher in {round(nb26['up'])}% of them, "
-                 f"vs {signed(base.get('median'))}% for an average week).")
+    if ph.get("heat") is not None:
+        bits = [f"Cycle Score {round(ph['score'])}" if ph.get("score") is not None else None,
+                (f"earnings at the {_pct_word(ph['earnings_pct'])} of their history"
+                 + (" (Baltic Dirty Tanker Index)" if ph.get("earnings_proxy") else "")) if ph.get("earnings_pct") is not None else None]
+        head += f" (cycle heat {round(ph['heat'])}/100: {', '.join(b for b in bits if b)}; in this phase since {_my(ph['since'])})."
     else:
         head += "."
+    if nb26.get("median") is not None:
+        notes.insert(0, f"Timing: the closest past states moved {signed(nb26['median'])}% over the next 6 months "
+                        f"(higher in {round(nb26['up'])}% of them) vs {signed(base.get('median'))}% for an average week.")
     pts = []
     lvl, assets, mom = p.get("rate_level"), p.get("asset_values"), p.get("spot_momentum")
     if lvl is not None:
@@ -280,11 +279,12 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     risk = None
     if nb26.get("p25") is not None:
         risk = f"Bad case: a quarter of the closest past states saw the benchmark {('fall' if nb26['p25'] < 0 else 'rise only')} {signed(nb26['p25'])}% or worse over 6 months."
-    pills = [_pill("Call", action), _pill("Confidence", conf), _pill("6-month move vs normal", f"{signed(edge)} pts"),
+    pills = [_pill("Call", action), _pill("Cycle phase", ph.get("phase") or "n/a"), _pill("Confidence", conf), _pill("6-month timing vs normal", f"{signed(edge)} pts"),
              _pill("Cycle Score", f"{round(c['score'])} / 100 \u00b7 {zone}")]
     return {"id": f"buy-{key}", "category": "Buy or Sell?", "segment": key,
             "question": f"Is it a good time to buy {name}?", "stance": action, "zone": zone, "action": action,
             "confidence": conf, "edge": r(edge, 1), "p_up": r(p_up, 0) if p_up is not None else None,
+            "phase": {k: ph.get(k) for k in ("phase", "dir", "since", "heat", "score", "earnings_pct", "earnings_proxy")} if ph else None,
             "verdict": head, "points": pts[:6], "record": record, "do": dos, "dont": donts, "risk": risk, "pills": pills,
             "evidence": ev, "base_26w": base, "books": books[:8], "horizons": {h: (nb.get(h) or {}) for h in ("13w", "26w", "52w")},
             "computed": True, "citations": []}

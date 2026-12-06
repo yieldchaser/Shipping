@@ -183,7 +183,7 @@
   }
 
   /* ---------------- rendering ---------------- */
-  var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'NO EDGE: WAIT': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
+  var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'HOLD': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
   var RV_CLS = { 'Supported': 'ix-c-softgreen', 'Contradicted': 'ix-c-coral', 'Not proven': 'ix-c-slate' };
   function pc(v) { return v == null ? '—' : f.signed(v, 1) + '%'; }
   /* Buy-or-sell decision card: the call, what to do / not do, and the evidence behind it. */
@@ -192,11 +192,12 @@
     var head = '<div class="ix-card-hd"><span class="ix-lbl">Buy or sell? · ' + f.esc((cyc && cyc.segments[c.segment] || {}).label || c.segment) + '</span>' +
       '<span class="ix-badge ' + cls + '" style="font-weight:700">' + f.esc(c.action) + '</span></div>';
     var stats = '<div class="ix-statrow" style="margin:10px 0">' +
-      '<div class="ix-stat"><span title="Weighted average of the evidence lines below: benchmark move over the next 6 months in past cases like today, minus the move after an average week">Move vs normal, 6m</span><b class="' + (c.edge > 0 ? 'ix-c-softgreen' : c.edge < 0 ? 'ix-c-coral' : '') + '">' + f.signed(c.edge, 1) + ' pts</b></div>' +
+      (c.phase ? '<div class="ix-stat"><span title="Buy near the lows, sell near the highs: average of the Cycle Score and where earnings sit in their own history. Buy zone at 35 or below, sell zone at 75 or above.">Cycle phase</span><b class="' + (c.phase.dir > 0 ? 'ix-c-softgreen' : c.phase.dir < 0 ? 'ix-c-coral' : '') + '">' + f.esc(c.phase.phase) + '</b><span class="ix-small ix-muted">heat ' + f.num(c.phase.heat, 0) + ' · since ' + f.my(c.phase.since) + '</span></div>' : '') +
+      '<div class="ix-stat"><span title="Timing only, it does not set the direction. Weighted average of the evidence lines below: benchmark move over the next 6 months in past cases like today, minus the move after an average week">Timing vs normal, 6m</span><b class="' + (c.edge > 0 ? 'ix-c-softgreen' : c.edge < 0 ? 'ix-c-coral' : '') + '">' + f.signed(c.edge, 1) + ' pts</b></div>' +
       '<div class="ix-stat"><span title="Average, across all evidence lines below, of the share of past cases where the benchmark was higher 6 months later">Chance of higher rates, 6m</span><b>' + (c.p_up == null ? '—' : Math.round(c.p_up) + '%') + '</b></div>' +
       '<div class="ix-stat"><span>Confidence</span><b>' + f.esc(c.confidence) + '</b></div>' +
       '<div class="ix-stat"><span>Cycle Score</span><b>' + (cyc && cyc.segments[c.segment] ? Math.round(cyc.segments[c.segment].score) + ' · ' + f.esc(c.zone) : f.esc(c.zone)) + '</b></div></div>';
-    var rec = c.record ? '<div class="ix-small" style="margin:8px 0 2px;line-height:1.5"><b class="' + (c.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (c.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(c.record.call) + ' calls for this segment, replayed week by week, were right ' + Math.round(c.record.right_pct) + '% of the time over 6 months (' + f.num(c.record.weeks) + ' weeks, ' + f.plural(c.record.episodes, 'episode') + ')' + (c.record.call !== c.action ? ', so this card is kept to a lean' : '') + '. <button class="ix-link" data-rp="' + f.esc(c.segment) + '">See the replay →</button></div>' : '';
+    var rec = c.record ? '<div class="ix-small" style="margin:8px 0 2px;line-height:1.5"><b class="' + (c.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (c.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(c.record.call) + ' calls for this segment, replayed week by week, were right ' + Math.round(c.record.right_pct) + '% of the time over 12 months (' + f.num(c.record.weeks) + ' weeks, ' + f.plural(c.record.episodes, 'episode') + ')' + (c.record.call !== c.action ? ', so this card is kept to a lean' : '') + '. <button class="ix-link" data-rp="' + f.esc(c.segment) + '">See the replay →</button></div>' : '';
     var dd = rec + '<div class="ix-dd"><div><div class="ix-lbl ix-c-softgreen">Do</div><ul>' + (c['do'] || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div><div class="ix-lbl ix-c-coral">Don\u2019t</div><ul>' + (c.dont || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div></div>';
     var out = '<article class="ix-card ix-vc ix-qcard ix-dcard" data-qid="' + f.esc(c.id) + '"' + (big ? ' style="border-color:#2a4f86"' : '') + '>' + head +
