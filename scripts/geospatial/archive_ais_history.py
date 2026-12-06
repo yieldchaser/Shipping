@@ -354,12 +354,16 @@ def build_active_trajectories_view(
 def seed_from_existing_live_fleet(geo_dir: Optional[Path] = None) -> int:
     """Reads existing signal_live_fleet_positions_*.json caches and seeds the historical archive."""
     src_geo = geo_dir or GEO_DIR
+    # signal_live_fleet_positions_tankers.json is a legacy monolith: its writer
+    # was retired when the per-sector split landed, and it last advanced
+    # 2026-09-19. Its Aframax/Suezmax/VLCC hulls are all carried by the daily
+    # vlcc_suezmax file (1,579 / 982 / 1,363 hulls today), so seeding from it
+    # only injects stale positions - it is deliberately not read here.
     sector_files = [
         src_geo / "signal_live_fleet_positions_capesize_vloc.json",
         src_geo / "signal_live_fleet_positions_vlcc_suezmax.json",
         src_geo / "signal_live_fleet_positions_lng.json",
         src_geo / "signal_live_fleet_positions_lpg.json",
-        src_geo / "signal_live_fleet_positions_tankers.json",
     ]
 
     all_positions = []

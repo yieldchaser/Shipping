@@ -650,6 +650,30 @@ def _fix_handy(seg: str, text: str, desk: str) -> str:
     return seg
 
 
+# "Panamax" outside the dry-bulk indices: a Panamax tanker = LR1 (clean) or the
+# Panamax/DPP class (dirty), both mapped to MR/LR1 like the Handy fix above.
+# Worldscale (WS 250) is a tanker-only rate unit: dry bulk never quotes it, so a
+# Panamax rate in WS is a Panamax tanker (Carib-USG, Cont-USG dirty runs).
+_LR1_CONTEXT = re.compile(r"\bLR1s?\b|\bPanamax tankers?\b|\bproduct tankers?\b|\bCPP\b|\bclean petroleum\b"
+                          r"|\bdirty petroleum\b|\bDPP\b|\bT[CD]\d+\b|\bWS\s?\d", re.I)
+_LR1_WEAK = re.compile(r"\b(?:clean|dirty) (?:products?|petroleum|tankers?|cargo(?:es)?|tonnes?)\b|\bclean MR[12]?\b", re.I)
+# Dry-bulk words that keep a Panamax unit dry-bulk even if a tanker word is nearby.
+_DRY_PANAMAX_CONTEXT = re.compile(r"\bP[1-6](?:A|TC)\b|\bBPI\b|\bBaltic Panamax\b|\bKamsarmax(?:es)?\b|\bkmx\b"
+                                  r"|\bECSA(?:m)?\b|\bgrains?\b|\bcoal\b|\bore\b|\bfertiliz\w*|\bbauxite\b|\bsupramax\b"
+                                  r"|\bultramax\b|\bhandysize\b|\bbulk(?:er)?s?\b|\bBDI\b|\bBPH\b", re.I)
+PANAMAX_TANKER_DESKS = TANKER_DESKS | {"baltic/tanker"}
+
+
+def _fix_panamax(seg: str, text: str, desk: str) -> str:
+    if seg != "Panamax":
+        return seg
+    if _DRY_PANAMAX_CONTEXT.search(text):
+        return seg
+    if desk in PANAMAX_TANKER_DESKS or _LR1_CONTEXT.search(text) or _LR1_WEAK.search(text):
+        return "MR/LR1"
+    return seg
+
+
 def build_source(source: str) -> list[dict]:
     """Build units for a non-fearnleys-api source (rule split)."""
     rows = []
@@ -681,6 +705,7 @@ def build_source(source: str) -> list[dict]:
             units = units + _complement(raw, units, generic="VLCC" if source == "poten" else None)
         for u in units:
             seg = _fix_handy(u["segment"], u["text"], desk)
+            seg = _fix_panamax(seg, u["text"], desk)
             allowed = SEGMENT_FILTER.get(disp)
             if allowed and seg not in allowed:
                 continue

@@ -164,9 +164,7 @@ def compute_signals() -> dict:
     hubs = summary_data.get("hubs", [])
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    alerts = []
-    bullish_count = 0
-    bearish_count = 0
+    candidates = []
 
     # High-impact strategic hub weights for predictive modeling
     strategic_weights = {
@@ -197,13 +195,12 @@ def compute_signals() -> dict:
         is_collapse = flag == "COLLAPSE" or z <= -1.40
 
         if is_surge:
-            bullish_count += 1
             impact_desc = (
                 f"Severe vessel queuing and berthing delays at {port_name} (Z-Score +{z:.2f}σ). "
                 f"Concentrated tonnage detention constrains prompt fleet supply across the {asset_class} basin, "
                 f"creating acute upward spot charter rate pressure on {ticker} ({idx_info.get('name')})."
             )
-            alerts.append({
+            candidates.append({
                 "id": f"SIG_{locode}_{asset_class.replace(' ', '_')}_{ticker}",
                 "port_name": port_name,
                 "locode": locode,
@@ -223,12 +220,11 @@ def compute_signals() -> dict:
             })
         elif is_collapse and weight >= 1.15:
             # Significant strategic supply collapse
-            bearish_count += 1
             impact_desc = (
                 f"Sharp arrival slowdown at {port_name} (Z-Score {z:.2f}σ). "
                 f"Terminal export reduction or weather shutdown dampens cargo stems, softening prompt demand for {ticker}."
             )
-            alerts.append({
+            candidates.append({
                 "id": f"SIG_{locode}_{asset_class.replace(' ', '_')}_{ticker}",
                 "port_name": port_name,
                 "locode": locode,
@@ -247,8 +243,70 @@ def compute_signals() -> dict:
                 "recommendation": f"Monitor forward cargo fixtures for {ticker} softening."
             })
 
+    # Merge identical per-asset anomalies at the same physical hub. The port
+    # calls feed is not split by asset class, so a multi-product hub such as
+    # Ras Laffan produces the same weekly_calls/zscore under both LNG and LPG;
+    # those must read as one signal labelled with both classes, not two.
+    def merge_key(a):
+        return (
+            a["locode"], a["weekly_calls"], a["hist_mean"], a["zscore"],
+            a["stress_flag"],
+        )
+
+    merged: dict[tuple, dict] = {}
+    order: list[tuple] = []
+    for a in candidates:
+        k = merge_key(a)
+        if k not in merged:
+            merged[k] = a
+            order.append(k)
+            continue
+        prev = merged[k]
+        prev_classes = prev["asset_class"].split(" / ")
+        new_cls = a["asset_class"]
+        if new_cls not in prev_classes:
+            prev_classes.append(new_cls)
+            prev["asset_class"] = " / ".join(prev_classes)
+        prev_tickers = prev["correlated_ticker"].split(" / ")
+        if a["correlated_ticker"] not in prev_tickers:
+            prev_tickers.append(a["correlated_ticker"])
+            prev["correlated_ticker"] = " / ".join(prev_tickers)
+            prev_ticker_names = prev["ticker_name"].split(" / ")
+            if a["ticker_name"] not in prev_ticker_names:
+                prev_ticker_names.append(a["ticker_name"])
+            prev["ticker_name"] = " / ".join(prev_ticker_names)
+            # A merged signal no longer maps to one index print.
+            prev["current_index_value"] = None
+        label = prev["asset_class"]
+        ticker = prev["correlated_ticker"]
+        if prev["stress_flag"] == "SURGE":
+            prev["projected_impact"] = (
+                f"Severe vessel queuing and berthing delays at {prev['port_name']} (Z-Score +{prev['zscore']:.2f}σ). "
+                f"Concentrated tonnage detention constrains prompt fleet supply across the {label} basin, "
+                f"creating acute upward spot charter rate pressure on {ticker} ({prev['ticker_name']})."
+            )
+            prev["recommendation"] = f"Watch {ticker} for spot rate pressure."
+        else:
+            prev["projected_impact"] = (
+                f"Sharp arrival slowdown at {prev['port_name']} (Z-Score {prev['zscore']:.2f}σ). "
+                f"Terminal export reduction or weather shutdown dampens cargo stems, softening prompt demand for {ticker}."
+            )
+            prev["recommendation"] = f"Monitor forward cargo fixtures for {ticker} softening."
+
+    alerts = [merged[k] for k in order]
+    for a in alerts:
+        # Asset-class label is now compound; keep ids slug-safe and unique.
+        a["id"] = f"SIG_{a['locode']}_{a['asset_class'].replace(' ', '_').replace('/', '-')}_{a['correlated_ticker'].replace(' ', '_').replace('/', '-')}"
+
+    bullish_count = sum(1 for a in alerts if a["stress_flag"] == "SURGE")
+    bearish_count = sum(1 for a in alerts if a["stress_flag"] == "COLLAPSE")
+
     # Sort alerts by absolute zscore
     alerts.sort(key=lambda x: abs(x["zscore"]), reverse=True)
+
+    impacted_tickers = sorted({
+        t for a in alerts for t in a["correlated_ticker"].split(" / ")
+    })
 
     payload = {
         "metadata": {
@@ -261,7 +319,7 @@ def compute_signals() -> dict:
             "total_alerts": len(alerts),
             "bullish_surges": bullish_count,
             "bearish_outages": bearish_count,
-            "impacted_tickers": sorted(list({a["correlated_ticker"] for a in alerts}))
+            "impacted_tickers": impacted_tickers
         },
         "alerts": alerts
     }

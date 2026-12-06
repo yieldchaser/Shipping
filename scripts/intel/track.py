@@ -201,6 +201,10 @@ _MDLINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
 def clean_quote(q: str) -> str:
     q = _MDLINK.sub(r"\1", q or "")
+    q = re.sub(r"\[([^\]]+)\]\([^)\s]*\)?", r"\1", q)  # links, including ones cut off mid-URL
+    q = re.sub(r"https?://\S+", "", q)  # bare URLs
+    q = re.sub(r"(^|\s)>\s*", " ", q)  # blockquote markers
+    q = re.sub(r"Figure\s+\d+\s*:[^.]*\.?", "", q, flags=re.I)  # figure captions
     q = re.sub(r"\*\*?|__", "", q)
     q = re.sub(r"[\x00-\x08\x0b-\x1f]", " ", q)
     return re.sub(r"\s+", " ", q).strip()
@@ -213,10 +217,12 @@ def clean_benchmark(b: str) -> str:
         p = p.replace("\x1f", " · ").strip()
         p = re.sub(r"\s*·\s*usd/day$", " ($/day)", p, flags=re.I)
         parts.append(p)
-    seen = []
+    seen, codes = [], set()
     for p in parts:
-        if p not in seen:
+        code = p.split()[0] if p.split() else p
+        if p not in seen and code not in codes:  # TD3C-TCE MEG-China + TD3C-TCE AG-China -> one route
             seen.append(p)
+            codes.add(code)
     return " + ".join(seen)
 
 

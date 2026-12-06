@@ -24,7 +24,7 @@ from scripts.intel.common import (
 )
 
 CATS = ["Buy or Sell?", "Cycle Timing", "Risk & Divergences", "Broker Consensus", "Fleet & Supply", "Cargo & Macro"]
-TIMING = ["capesize", "panamax", "supramax", "vlcc", "mr_clean", "lng", "vlgc"]
+TIMING = ["capesize", "panamax", "supramax", "handysize", "vlcc", "suezmax", "aframax", "mr_clean", "lng", "vlgc"]
 STANCE = {"Overheated": "Reduce / hedge", "Firm": "Hold, trail stops", "Neutral": "Neutral",
           "Soft": "Accumulate watch", "Distress": "Accumulate"}
 NARRATIVE_Q = [
@@ -220,6 +220,12 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     elif pdir == 0 and edge is not None and abs(edge) >= 4:
         notes.append(f"Mid-cycle: the weekly evidence leans {'up' if edge > 0 else 'down'} ({signed(edge)} pts over 6 months), "
                      "a trading signal, not a reason to buy or sell ships.")
+    mem = PH.SECTORS.get(key) or []
+    mdirs = {m: ((cyc["segments"].get(m) or {}).get("phase") or {}).get("dir") for m in mem}
+    if any(v == 1 for v in mdirs.values()) and any(v == -1 for v in mdirs.values()):
+        conf = "Low"
+        notes.insert(0, "Members disagree: " + "; ".join(f"{SEG_LABEL[m]} {PH.ZONE_WORD[v]}" for m, v in mdirs.items() if v is not None)
+                     + ". Decide per vessel class, not on the sector average.")
     if c["peak_risk"] and action == "BUY":
         action = "LEAN BUY"
         notes.append("Downgraded one step: peak-risk flag (high levels, fading momentum, tone rolling over).")
@@ -235,6 +241,17 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
                   "median_fwd52": srec.get("median_fwd52"), "reliable": not weak}
         if weak:
             conf = "Low"
+    # Is this segment's own record for the phase rule thin or negative? It is the
+    # buy-minus-sell 12-month median spread from the phase replay (scorecard._phase)
+    # and the number of separate phase episodes (BUY + SELL / AVOID episodes).
+    sc = (((rp or {}).get("segments") or {}).get(key) or {}).get("scorecard") or {}
+    phrec = sc.get("_phase") or {}
+    bm, sm = phrec.get("buy_median_fwd52"), phrec.get("sell_median_fwd52")
+    phase_eps = ((sc.get("BUY") or {}).get("episodes") or 0) + ((sc.get("SELL / AVOID") or {}).get("episodes") or 0)
+    spread = (bm - sm) if (bm is not None and sm is not None) else None
+    if not phrec or spread is None or spread <= 0 or phase_eps < 4:
+        conf = "Low"
+        notes.append("This segment's own record for the phase rule is thin or negative, so treat the call as low confidence.")
     # Confidence needs separate market episodes, not overlapping weeks.
     eps = [x for x in (nb.get("episodes"), (record or {}).get("episodes")) if x is not None]
     ep = min(eps) if eps else 0
@@ -246,12 +263,13 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
         notes.append(f"Only {ep} separate past episodes behind this call, so confidence is capped at medium.")
     dos, donts = (list(x) for x in PLAYS[action])
     nb26 = nb.get("26w") or {}
+    Name = name[:1].upper() + name[1:]
     head = {
-        "BUY": f"Buy. {name} is in the buy zone of its cycle: earnings and the Cycle Score are near the low end of their history",
-        "LEAN BUY": f"Buy in stages. {name} is in the buy zone of its cycle, but the near-term evidence still points lower",
-        "HOLD": f"Hold. {name} is mid-cycle: not cheap enough to buy, not stretched enough to sell",
-        "LEAN AVOID": f"Sell into strength. {name} is in the sell zone of its cycle, though momentum may carry rates higher first",
-        "SELL / AVOID": f"Sell or avoid. {name} is in the sell zone of its cycle: earnings and the Cycle Score are near the top of their history",
+        "BUY": f"Buy. {Name} is in the buy zone of its cycle (entered at heat 35 or below; it stays until heat reaches 50)",
+        "LEAN BUY": f"Buy in stages. {Name} is in the buy zone of its cycle, but the near-term evidence still points lower",
+        "HOLD": f"Hold. {Name} is mid-cycle: not cheap enough to buy, not stretched enough to sell",
+        "LEAN AVOID": f"Sell into strength. {Name} is in the sell zone of its cycle, though momentum may carry rates higher first",
+        "SELL / AVOID": f"Sell or avoid. {Name} is in the sell zone of its cycle (entered at heat 75 or above; it stays until heat falls to 65)",
     }[action]
     if ph.get("heat") is not None:
         bits = [f"Cycle Score {round(ph['score'])}" if ph.get("score") is not None else None,
@@ -266,7 +284,7 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     pts = []
     lvl, assets, mom = p.get("rate_level"), p.get("asset_values"), p.get("spot_momentum")
     if lvl is not None:
-        pts.append(f"Earnings sit at the {_pct_word(lvl)} of the last five years" + (f", ship values at the {_pct_word(assets)}" if assets is not None else "")
+        pts.append(f"Earnings sit at the {_pct_word(lvl)} of the last ten years" + (f", ship values at the {_pct_word(assets)}" if assets is not None else "")
                    + (f", momentum at the {_pct_word(mom)}." if mom is not None else "."))
     if lvl is not None and assets is not None and abs(assets - lvl) >= 20:
         pts.append("Ship prices run ahead of earnings: buyers are already paying for a recovery." if assets > lvl
@@ -279,7 +297,7 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     risk = None
     if nb26.get("p25") is not None:
         risk = f"Bad case: a quarter of the closest past states saw the benchmark {('fall' if nb26['p25'] < 0 else 'rise only')} {signed(nb26['p25'])}% or worse over 6 months."
-    pills = [_pill("Call", action), _pill("Cycle phase", ph.get("phase") or "n/a"), _pill("Confidence", conf), _pill("6-month timing vs normal", f"{signed(edge)} pts"),
+    pills = [_pill("Call", action), _pill("Cycle phase", ph.get("phase") or "n/a"), _pill("Confidence", conf), _pill("Look-alike weeks, next 6 months vs normal", f"{signed(edge)} pts"),
              _pill("Cycle Score", f"{round(c['score'])} / 100 \u00b7 {zone}")]
     return {"id": f"buy-{key}", "category": "Buy or Sell?", "segment": key,
             "question": f"Is it a good time to buy {name}?", "stance": action, "zone": zone, "action": action,
@@ -298,21 +316,23 @@ def _my(iso):
 
 def risk_cards(cyc, pulse):
     segs = {k: v for k, v in cyc["segments"].items() if k in sum(SECTORS.values(), [])}
-    peaks = [s for s, c in segs.items() if c["peak_risk"] or c["zone"] == "Overheated"]
-    troughs = [s for s, c in segs.items() if c["zone"] in ("Distress", "Soft")]
+    pdir = lambda c: (c.get("phase") or {}).get("dir")
+    peaks = sorted([s for s, c in segs.items() if pdir(c) == -1], key=lambda s: -((segs[s].get("phase") or {}).get("heat") or 0))
+    troughs = sorted([s for s, c in segs.items() if pdir(c) == 1], key=lambda s: (segs[s].get("phase") or {}).get("heat") or 0)
     div = sorted([(s, c["divergence_weeks"]) for s, c in segs.items() if c["divergence_weeks"] >= 3], key=lambda x: -x[1])
     cards = []
     pts = []
-    for s in peaks[:3]:
-        pts.append(f"{SEG_LABEL[s]}: {round(segs[s]['score'])} / 100, {segs[s]['zone'].lower()}"
-                   + (", peak risk" if segs[s]["peak_risk"] else "") + ".")
+    for s in peaks[:5]:
+        ph = segs[s]["phase"]
+        pts.append(f"{SEG_LABEL[s]}: sell zone since {_my(ph['since'])} (cycle heat {round(ph['heat'])}).")
     for s in troughs[:3]:
-        pts.append(f"{SEG_LABEL[s]}: {round(segs[s]['score'])} / 100, {segs[s]['zone'].lower()} — watch for a buying chance.")
+        ph = segs[s]["phase"]
+        pts.append(f"{SEG_LABEL[s]}: buy zone since {_my(ph['since'])} (cycle heat {round(ph['heat'])}).")
     cards.append({"id": "risk-extremes", "category": "Risk & Divergences", "segment": "all_shipping",
                   "question": "Which segments sit at cycle extremes?",
-                  "stance": "Monitor", "verdict": (f"{len(peaks)} segment(s) near a top, {len(troughs)} near a bottom." if (peaks or troughs) else "No segment is at a cycle extreme this week."),
-                  "points": pts[:4] or ["All segments score between 21 and 79."], "risk": None,
-                  "pills": [_pill("Near top", str(len(peaks))), _pill("Near bottom", str(len(troughs)))],
+                  "stance": "Monitor", "verdict": (f"{len(peaks)} segment(s) in the sell zone near a cycle top, {len(troughs)} in the buy zone near a bottom." if (peaks or troughs) else "No segment is in a buy or sell zone this week."),
+                  "points": pts[:8] or ["Every segment is mid-cycle."], "risk": None,
+                  "pills": [_pill("Sell zone", str(len(peaks))), _pill("Buy zone", str(len(troughs)))],
                   "computed": True, "citations": []})
     dpts = []
     for s, n in div[:4]:
@@ -420,22 +440,25 @@ def search_shards(units: pd.DataFrame, library: dict) -> dict:
 
 
 def _align_timing(timing, calls):
-    """The zone-based timing verdict must not contradict the buy-or-sell call."""
+    """The timing card states the same call as the buy-or-sell card: the cycle phase sets it."""
     for t in timing:
         d = calls.get(t["segment"])
         if not d:
             continue
         a, name = d["action"], SEG_LABEL[t["segment"]]
-        move = f"{signed(d['edge'])} pts vs an average week over 6 months, " if d.get("edge") is not None else ""
-        line = f"Buy-or-sell call: {a} ({move}{d['confidence'].lower()} confidence)."
-        t["points"] = [line] + t["points"][:2]
-        adds = "add" in t["verdict"] and "do not add" not in t["verdict"]
-        if a in ("SELL / AVOID", "LEAN AVOID") and (adds or t["zone"] in ("Soft", "Distress", "Neutral")):
-            t["verdict"] = f"{name} is {t['zone'].lower()}, but past states like this were followed by weaker rates: hold what you have, do not add."
-        elif a in ("BUY", "LEAN BUY") and t["zone"] in ("Overheated", "Firm") and not adds:
-            t["verdict"] = f"{name} is {t['zone'].lower()}, yet past states like this were followed by firmer rates: no need to sell, add only on dips."
-        elif a in ("BUY", "LEAN BUY") and t["zone"] == "Neutral":
-            t["verdict"] = f"{name} has no strong cycle signal, but past states like this were followed by firmer rates: build exposure selectively."
+        ph = d.get("phase") or {}
+        heat = f" (cycle heat {round(ph['heat'])}/100)" if ph.get("heat") is not None else ""
+        since = f", since {_my(ph['since'])}" if ph.get("since") else ""
+        timing_txt = f"; past look-alike weeks moved {signed(d['edge'])} pts vs an average week over 6 months" if d.get("edge") is not None else ""
+        t["points"] = [f"Buy-or-sell call: {a} (cycle phase: {ph.get('phase', 'n/a')}{since}{timing_txt})."] + t["points"][:2]
+        t["verdict"] = {
+            "BUY": f"{name} is in its buy zone{heat}: buy in stages.",
+            "LEAN BUY": f"{name} is in its buy zone{heat}, but the near-term evidence still points lower: buy slowly, in stages.",
+            "HOLD": f"{name} is mid-cycle{heat}: hold what you own, no new buying or selling.",
+            "LEAN AVOID": f"{name} is in its sell zone{heat}, but momentum may carry rates higher first: sell into strength, in stages.",
+            "SELL / AVOID": f"{name} is in its sell zone{heat}: sell into strength, do not add.",
+        }[a]
+        t["stance"] = ph.get("stance") or t["stance"]
 
 def build(cyc, pulse, track, units, library, rb=None, rp=None) -> dict:
     desk = json.load(open(SITE / "desk.json", encoding="utf-8")) if (SITE / "desk.json").exists() else {}

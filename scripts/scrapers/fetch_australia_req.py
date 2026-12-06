@@ -39,6 +39,36 @@ _CTX = ssl.create_default_context()
 _CTX.check_hostname = False
 _CTX.verify_mode = ssl.CERT_NONE
 
+# industry.gov.au read timeouts are common (each quarterly candidate URL used
+# to burn a 30s timeout with no retry, so the run spent minutes on dead urls
+# and the step still reported no rows). Bound every attempt, retry three times
+# with backoff, and give up quickly so the cached repo copy is used instead.
+HTTP_TIMEOUT = 20
+HTTP_RETRIES = 3
+
+
+def _urlopen_with_retry(req, timeout=HTTP_TIMEOUT, retries=HTTP_RETRIES):
+    import time
+    last = None
+    for attempt in range(1, retries + 1):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout, context=_CTX)
+        except urllib.error.HTTPError as e:
+            if e.code < 500:
+                raise  # 4xx (dead candidate URL): no point retrying
+            last = e
+            logging.warning("Fetch attempt %d/%d failed (%s): %s",
+                            attempt, retries, getattr(req, "full_url", "url")[:80], e)
+            if attempt < retries:
+                time.sleep(2 ** attempt)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            logging.warning("Fetch attempt %d/%d failed (%s): %s",
+                            attempt, retries, getattr(req, "full_url", "url")[:80], e)
+            if attempt < retries:
+                time.sleep(2 ** attempt)
+    raise last
+
 def get_candidate_editions() -> list[dict]:
     """Dynamically discover latest editions from DISR landing page and generate quarterly candidates."""
     candidates = []
@@ -49,7 +79,7 @@ def get_candidate_editions() -> list[dict]:
     landing_url = "https://www.industry.gov.au/publications/resources-and-energy-quarterly"
     try:
         req = urllib.request.Request(landing_url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
-        with urllib.request.urlopen(req, timeout=15, context=_CTX) as resp:
+        with _urlopen_with_retry(req, timeout=15) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
             matches = re.findall(r'href="([^"]*historical-data\.xlsx)"', html, re.IGNORECASE)
             for m in matches:
@@ -115,7 +145,7 @@ TARGETS = [
 def _download(url: str, dest: Path) -> bool:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30, context=_CTX) as r:
+        with _urlopen_with_retry(req) as r:
             raw = r.read()
         if len(raw) < 100_000:  # xlsx is ~3.6MB; anything smaller is an error page
             logging.warning("Suspiciously small payload (%d bytes) from %s", len(raw), url[:80])

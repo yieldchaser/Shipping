@@ -65,10 +65,12 @@
   var CALLCOL = { 'BUY': 'rgba(43,183,163,0.30)', 'LEAN BUY': 'rgba(43,183,163,0.14)', 'HOLD': 'rgba(0,0,0,0)', 'LEAN AVOID': 'rgba(240,119,107,0.14)', 'SELL / AVOID': 'rgba(240,119,107,0.30)' };
   var VCOL = { caught: '#2bb7a3', late: '#f2b84b', missed: '#9aa4b2', 'wrong way': '#f0776b' };
   function rLabel(s) { return RSEGL[s] || SEGL[s] || s; }
+  // pass mark: right at least 55% of the time; fewer than 4 separate episodes is too small to judge
   function rightCell(x) {
     if (!x || x.right_pct == null) return '<span class="ix-muted">—</span>';
+    var small = (x.episodes || 0) < 4;
     var good = x.right_pct >= 55;
-    return '<b class="' + (good ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + Math.round(x.right_pct) + '%</b> <span class="ix-muted ix-small">' + f.num(x.weeks) + ' wks</span>';
+    return '<b class="' + (small ? 'ix-muted' : good ? 'ix-c-softgreen' : 'ix-c-coral') + '"' + (small ? ' title="Only ' + (x.episodes || 0) + ' separate episode(s): too few to judge"' : '') + '>' + Math.round(x.right_pct) + '%</b> <span class="ix-muted ix-small">' + f.num(x.weeks) + ' wks' + (small ? ' · small sample' : '') + '</span>';
   }
   // what brokers' 8-week outlook said at the big bottoms and tops
   function brokerRead(b) {
@@ -107,10 +109,12 @@
     var segs = Object.keys(rpl.segments);
     return '<div class="ix-section" id="ixReplay" style="margin-top:0"><div class="ix-h"><h3>Would our call have caught it?</h3><span class="ix-meta">The buy/sell call rebuilt for every week since 2001 using only what was known that week, then checked against what rates did over the next 12 months. Buy near the lows, sell near the highs.</span></div>' +
       '<div class="ix-statrow">' +
+      (s.phase && s.phase.buy_median_fwd52 != null ? stat(f.signed(s.phase.buy_median_fwd52, 0) + '% vs ' + f.signed(s.phase.sell_median_fwd52, 0) + '%', 'median rate move over the next 12 months after buy-zone weeks vs sell-zone weeks', 'ix-c-softgreen') : '') +
       stat(P.BUY ? Math.round(P.BUY.right_pct) + '%' : '—', 'of BUY weeks were followed by higher rates 12 months on (' + f.num((P.BUY || {}).weeks) + ' weeks)', 'ix-c-softgreen') +
       stat(P['SELL / AVOID'] ? Math.round(P['SELL / AVOID'].right_pct) + '%' : '—', 'of SELL weeks were followed by lower rates 12 months on (' + f.num((P['SELL / AVOID'] || {}).weeks) + ' weeks)', 'ix-c-coral') +
       stat((T.caught || 0) + ' / ' + ((T.caught || 0) + (T.late || 0) + (T.missed || 0) + (T['wrong way'] || 0)), 'big turns caught in advance', '') +
       stat(T['wrong way'] || 0, 'turns where we pointed the wrong way', 'ix-c-coral') + '</div>' +
+      '<p class="ix-small ix-muted" style="margin:2px 0 6px">A call "holds" in a segment when it was right at least 55% of the time over 12 months and beat an average week; under 4 separate episodes is marked small sample. Weeks overlap, so episodes matter more than week counts.</p>' +
       '<p class="ix-small" style="line-height:1.55;margin:6px 0 10px">' + caveat() + '</p>' +
       '<div id="ixRpTable"></div>' +
       '<div class="ix-card" style="margin-top:12px"><div class="ix-controls"><label>Segment <select class="ix-select" id="ixRpSeg">' + segs.map(function (k) { return '<option value="' + k + '"' + (k === rSeg ? ' selected' : '') + '>' + f.esc(rLabel(k)) + '</option>'; }).join('') + '</select></label>' +

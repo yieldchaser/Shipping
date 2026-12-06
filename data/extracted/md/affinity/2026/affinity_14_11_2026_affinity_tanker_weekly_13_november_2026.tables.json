@@ -233,7 +233,10 @@
       "arrows": [
         "↓Softer",
         "↓Softer"
-      ]
+      ],
+      "issue_date": "2026-11-13",
+      "report_week": 46,
+      "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
     },
     "BDA": {
       "metrics": [
@@ -250,6 +253,35 @@
         10.3,
         10.7,
         11.5
+      ],
+      "issue_date": "2026-11-13",
+      "report_week": 46,
+      "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf",
+      "records": [
+        {
+          "issue_date": "2026-11-13",
+          "report_week": 46,
+          "segment": "TKR/LRG",
+          "price_usd_per_ldt": 522.9,
+          "change_wow": 10.3,
+          "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
+        },
+        {
+          "issue_date": "2026-11-13",
+          "report_week": 46,
+          "segment": "TKR/MED",
+          "price_usd_per_ldt": 531.8,
+          "change_wow": 10.7,
+          "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
+        },
+        {
+          "issue_date": "2026-11-13",
+          "report_week": 46,
+          "segment": "TKR/SML",
+          "price_usd_per_ldt": 537.2,
+          "change_wow": 11.5,
+          "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
+        }
       ]
     },
     "BALTIC TCE DIRTY": [
@@ -261,7 +293,10 @@
         "value": 1056208.0,
         "value_raw": "1,056,208",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -271,7 +306,10 @@
         "value": 141063.0,
         "value_raw": "141,063",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -281,7 +319,10 @@
         "value": 277472.0,
         "value_raw": "277,472",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -291,7 +332,10 @@
         "value": 85775.0,
         "value_raw": "85,775",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -301,7 +345,10 @@
         "value": 151618.0,
         "value_raw": "151,618",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -311,7 +358,10 @@
         "value": 232090.0,
         "value_raw": "232,090",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -321,7 +371,10 @@
         "value": 78274.0,
         "value_raw": "78,274",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -331,7 +384,10 @@
         "value": 87694.0,
         "value_raw": "87,694",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE DIRTY",
@@ -341,7 +397,10 @@
         "value": 154300.0,
         "value_raw": "154,300",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       }
     ],
     "BALTIC TCE CLEAN": [
@@ -353,7 +412,10 @@
         "value": 296831.0,
         "value_raw": "296,831",
         "unit": "USD/day",
-        "wow": "↑Firmer"
+        "wow": "↑Firmer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -363,7 +425,10 @@
         "value": 14687.0,
         "value_raw": "14,687",
         "unit": "USD/day",
-        "wow": "↑Firmer"
+        "wow": "↑Firmer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -373,7 +438,10 @@
         "value": 207023.0,
         "value_raw": "207,023",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -383,7 +451,10 @@
         "value": 66785.0,
         "value_raw": "66,785",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -393,7 +464,10 @@
         "value": 62233.0,
         "value_raw": "62,233",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -403,7 +477,10 @@
         "value": 223211.0,
         "value_raw": "223,211",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -413,7 +490,10 @@
         "value": 47726.0,
         "value_raw": "47,726",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -423,7 +503,10 @@
         "value": 119503.0,
         "value_raw": "119,503",
         "unit": "USD/day",
-        "wow": "↑Firmer"
+        "wow": "↑Firmer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -433,7 +516,10 @@
         "value": 294036.0,
         "value_raw": "294,036",
         "unit": "USD/day",
-        "wow": "↑Firmer"
+        "wow": "↑Firmer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       },
       {
         "card": "BALTIC TCE CLEAN",
@@ -443,7 +529,10 @@
         "value": 47470.0,
         "value_raw": "47,470",
         "unit": "USD/day",
-        "wow": "↓Softer"
+        "wow": "↓Softer",
+        "issue_date": "2026-11-13",
+        "report_week": 46,
+        "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf"
       }
     ]
   },
@@ -453,5 +542,9 @@
     "6",
     "6"
   ],
-  "missing_values": []
+  "missing_values": [],
+  "stem": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026",
+  "source_file": "affinity_14_11_2026_affinity_tanker_weekly_13_november_2026.pdf",
+  "issue_date": "2026-11-13",
+  "report_week": 46
 }

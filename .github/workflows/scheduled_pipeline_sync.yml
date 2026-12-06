@@ -43,7 +43,12 @@ jobs:
           python scripts/cargo/build_commodity_flow_matrix.py
           python scripts/geospatial/build_chokepoint_cache.py
           python scripts/backtest_macro_health_radar.py
-          python scripts/backfill_historical_data.py
+          # Reads the Fearnleys Hasura backend, which read-timed-out at 60s on
+          # 2026-12-05/06 and took the whole job down before the remaining
+          # builders ran. The script now retries 3x at 90s; `continue` (not
+          # `|| true`) keeps its exit code out of the job without masking a
+          # later builder's failure.
+          python scripts/backfill_historical_data.py || echo "::warning title=Historical backfill::Fearnleys backfill did not complete; remaining builders continue"
           python scripts/scenario_snapshot_schema.py
           python scripts/verify/build_provenance_manifest.py
 

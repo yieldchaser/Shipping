@@ -11,7 +11,7 @@
     { id: 'cycle', label: 'Cycle & Turning Points' },
     { id: 'track', label: 'Track Record' },
     { id: 'ask', label: 'Ask the Desk' },
-    { id: 'library', label: 'Library & Phases' }
+    { id: 'library', label: 'Library & Zones' }
   ];
   var ZONE_COLOR = { Distress: 'teal', Soft: 'softgreen', Neutral: 'slate', Firm: 'amber', Overheated: 'coral' };
   var COLOR_HEX = { teal: '#2bb7a3', softgreen: '#6cc788', slate: '#8592a6', amber: '#e3b341', coral: '#f0776b', cobalt: '#4d7dff' };

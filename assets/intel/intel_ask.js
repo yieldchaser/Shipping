@@ -11,7 +11,7 @@
   'use strict';
   var I = window.Intel, f = I.fmt;
   var data = null, cyc = null, el = null, cat = null, pending = null, pendingQ = null;
-  var idx = null, idxYears = [];
+  var idx = null, idxYears = [], yearPromises = {};
 
   /* ---------------- engine config (re-uses the legacy QA localStorage keys) ---------------- */
   var PROVIDERS = {
@@ -118,26 +118,75 @@
     ys.forEach(function (y) { n += v[y].docs || 0; });
     return f.num((data.search.library || {}).docs) + ' report summaries and ' + f.num(n) + ' broker statements' + (ys.length ? ' since ' + ys[0] : '') + ' (latest two years first; "Search all years" for the rest)';
   }
-  function ensureIndex(allYears) {
+  /* One in-flight Promise per source (library, each year): concurrent calls share
+   * it, and a source already loaded is never fetched or appended twice. The
+   * index is rebuilt from the accumulated docs after every load. */
+  var libLoaded = false, idxPending = {};  // idxPending: docs loaded but not yet in idx
+  function ensureIndex(allYears, q, onProgress) {
     var years = Object.keys((data.search || {}).voice || {}).sort().reverse();
     var want = allYears ? years : years.slice(0, 2);
-    var need = want.filter(function (y) { return idxYears.indexOf(y) < 0; });
-    if (idx && !need.length) return Promise.resolve(idx);
-    var loads = [idx ? Promise.resolve(null) : I.load(data.search.library.file)]
-      .concat(need.map(function (y) { return I.load(data.search.voice[y].file); }));
-    return Promise.all(loads).then(function (res) {
-      var docs = idx ? idx.docs : [];
-      if (res[0]) res[0].docs.forEach(function (d) { d.k = 'r'; docs.push(d); });
-      res.slice(1).forEach(function (r) { r.docs.forEach(function (d) { d.k = 'v'; docs.push(d); }); });
-      need.forEach(function (y) { idxYears.push(y); });
-      idx = buildIndex(docs);
-      return idx;
+    // If the query names an indexed year (1990-2030) not loaded yet, load it too.
+    var qy = (String(q || '').match(/\b(19\d{2}|20[0-3]\d)\b/g) || []).filter(function (y) {
+      var n = +y; return n >= 1990 && n <= 2030 && years.indexOf(y) >= 0;
+    })[0];
+    if (qy && want.indexOf(qy) < 0) want = want.concat([qy]);
+    var needLib = !libLoaded && data.search && data.search.library;
+    var needYears = want.filter(function (y) { return idxYears.indexOf(y) < 0; });
+    if (idx && !needLib && !needYears.length) return Promise.resolve(idx);
+    // Progress counts years only ("Loading year N of M"); the library is quick.
+    var total = needYears.length, loaded = 0;
+    if (onProgress && total) onProgress(loaded, total);
+    var chain = Promise.resolve();
+    if (needLib) chain = chain.then(function () { return loadLib(); });
+    needYears.forEach(function (y) {
+      chain = chain.then(function () {
+        return loadYear(y).then(function () { loaded++; if (onProgress) onProgress(loaded, total); });
+      });
     });
+    return chain.then(function () { commit(); return idx; });
+  }
+  /* Rebuild the index from docs in idx plus docs loaded since the last commit. */
+  function commit() {
+    var docs = idx ? idx.docs.slice() : [];
+    Object.keys(idxPending).forEach(function (k) {
+      var d = idxPending[k];
+      if (docs.indexOf(d) < 0) docs.push(d);
+    });
+    idxPending = {};
+    idx = buildIndex(docs);
+  }
+  function loadLib() {
+    if (!yearPromises.__lib) yearPromises.__lib = I.load(data.search.library.file).then(function (r) {
+      libLoaded = true;
+      r.docs.forEach(function (d, n) { d.k = 'r'; d._k = 'r' + n; idxPending[d._k] = d; });
+      return r.docs;
+    });
+    return yearPromises.__lib;
+  }
+  function loadYear(y) {
+    if (!yearPromises[y]) yearPromises[y] = I.load(data.search.voice[y].file).then(function (r) {
+      if (idxYears.indexOf(y) < 0) idxYears.push(y);
+      r.docs.forEach(function (d, n) { d.k = 'v'; d._k = y + ':' + n; idxPending[d._k] = d; });
+      return r.docs;
+    });
+    return yearPromises[y];
+  }
+
+  /* Strip YAML front matter and markdown syntax from a snippet before showing it. */
+  function cleanSnippet(text) {
+    var t = String(text || '');
+    t = t.replace(/^\s*---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    t = t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+    t = t.replace(/^[ \t]*#{1,6}[ \t]+/gm, '');
+    t = t.replace(/(\*\*|__)(.*?)\1/g, '$2');
+    t = t.replace(/\*(.*?)\*/g, '$1');
+    t = t.replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1$2');
+    return t.replace(/`+/g, '');
   }
 
   function highlight(text, q) {
     var words = toks(q).concat(norm(toks(q)));
-    var t = String(text || '');
+    var t = cleanSnippet(text);
     if (t.length > 420) {
       var lo = t.toLowerCase(), pos = -1;
       words.some(function (w) { pos = lo.indexOf(w); return pos >= 0; });
@@ -291,6 +340,17 @@
     wireCards(grid);
   }
 
+  function dedupeHits(hits) {
+    // Same document and same snippet shown twice adds nothing.
+    var seen = {}, out = [];
+    hits.forEach(function (h) {
+      var k = (h.d.u || h.d.p || '') + '|' + String(h.d.d || '') + '|' + String(h.d.x || '').slice(0, 200);
+      if (seen[k]) return;
+      seen[k] = 1; out.push(h);
+    });
+    return out;
+  }
+
   function evidenceList(hits, q) {
     if (!hits.length) return '<div class="ix-empty">No matching reports or broker statements. Try different words, or search all years.</div>';
     return hits.map(function (h, i) {
@@ -358,22 +418,26 @@
     var ev = document.createElement('div');
     ev.className = 'ix-card';
     if (card) ev.style.marginTop = '14px';
-    ev.innerHTML = '<div class="ix-skel" style="height:120px"></div>';
+    var progTxt = allYears ? '<div class="ix-small ix-muted" id="ixProg">Loading years…</div>' : '';
+    ev.innerHTML = progTxt + '<div class="ix-skel" style="height:120px"></div>';
     box.appendChild(ev);
-    ensureIndex(allYears).then(function (ix) {
-      var hits = bm25(ix, q, 8);
-      var e = engine();
+    ensureIndex(allYears, q, function (done, total) {
+      var p = ev.querySelector('#ixProg');
+      if (p && total) p.textContent = 'Loading year ' + done + ' of ' + total + '…';
+    }).then(function (ix) {
+      var hits = dedupeHits(bm25(ix, q, 16)).slice(0, 8), e = engine();
       var synthBar = !hits.length ? '' : engineReady(e)
         ? '<button class="ix-btn ix-btn-primary" data-synth>Write an answer with ' + f.esc(e.label) + '</button>'
         : '<span class="ix-small ix-muted">Want a written summary? <button class="ix-link" data-eng>Connect a model</button> (your own key, stored only in this browser).</span>';
+      var yearTxt = (allYears ? '' : ' (report summaries + broker notes from ' + idxYears.slice().sort().join(', ') + ')');
       ev.innerHTML = '<div class="ix-card-hd"><span class="ix-lbl">From the reports and broker notes</span><span class="ix-small ix-muted">' + f.plural(ix.N, 'document') +
-        ' searched' + (allYears ? '' : ' (report summaries + broker notes from ' + idxYears.slice().sort().join(', ') + ')') + '</span></div>' +
+        ' searched' + yearTxt + '</span></div>' +
         '<div id="ixSynth" style="margin-top:10px">' + synthBar + '</div>' +
         '<div style="margin-top:6px">' + evidenceList(hits, q) + '</div>' +
         (allYears ? '' : '<button class="ix-link" data-all style="margin-top:8px">Search all years</button>');
-      var s = ev.querySelector('[data-synth]'); if (s) s.addEventListener('click', function () { synth(q, hits, ev.querySelector('#ixSynth')); });
-      var en = ev.querySelector('[data-eng]'); if (en) en.addEventListener('click', engineModal);
-      var al = ev.querySelector('[data-all]'); if (al) al.addEventListener('click', function () { ask(q, true); });
+      var syn = ev.querySelector('[data-synth]'); if (syn) syn.addEventListener('click', function () { synth(q, hits, ev.querySelector('#ixSynth')); });
+      var eng = ev.querySelector('[data-eng]'); if (eng) eng.addEventListener('click', engineModal);
+      var all = ev.querySelector('[data-all]'); if (all) all.addEventListener('click', function () { ask(q, true); });
     }).catch(function (err) { ev.innerHTML = '<div class="ix-err">Search index failed to load: ' + f.esc(err.message) + '</div>'; });
     var top = box.getBoundingClientRect().top;
     if (top < 0 || top > window.innerHeight - 80) box.scrollIntoView({ block: 'start', behavior: 'smooth' });

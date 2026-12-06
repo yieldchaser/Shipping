@@ -216,7 +216,11 @@ def main():
             "total_monthly_records": len(df),
             "total_reports": len(reports_out),
             "currency": "GBP (£)",
-            "coverage": "May 2018 – August 2026 (97 Months Continuous)"
+            # Span computed from the series itself; the old hardcoded
+            # "May 2018 – August 2026 (97 Months Continuous)" froze while the
+            # series advanced to October 2026.
+            "coverage": (f"{df['date'].min().strftime('%B %Y')} – {df['date'].max().strftime('%B %Y')} "
+                         f"({df['date'].dt.to_period('M').nunique()} Months)")
         },
         "kpis": {
             "large_ahts": categories_out.get("large_ahts", {}),

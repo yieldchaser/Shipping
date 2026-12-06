@@ -55,6 +55,27 @@ SGX_CURVE_FILES = {
     "handysize": ROOT / "data" / "futures" / "sgx_handysize_futures.csv",
 }
 
+# Official fund facts (single source of truth for every fee printed in the brief).
+# Figures copied from the 2026-02-17 SEC 424B3 prospectus fee disclosure,
+# Amplify Commodity Trust (CIK 1610940), cross-checked against amplifyetfs.com
+# (Key Information "Data as of 12/04/2026"). Do not round or guess.
+# The EDGAR filename does not encode the fund; the cover page is authoritative:
+#   ...301 = Breakwave DRY BULK Shipping ETF (BDRY); ...302 = Breakwave TANKER Shipping ETF (BWET).
+#   BDRY: https://www.sec.gov/Archives/edgar/data/1610940/000121390026016644/ea027613301-424b3_amplify.htm
+#         Sponsor Fee >= 0.15%/yr (or $125,000) + Breakwave CTA Fee 1.45%/yr
+#         = 1.60% Management Fee; expense cap 3.50%/yr through 2026-12-31.
+#   BWET: https://www.sec.gov/Archives/edgar/data/1610940/000121390026016648/ea027613302-424b3_amplify.htm
+#         Sponsor Fee >= 0.30%/yr (or $50,000) + Breakwave CTA Fee 1.45%/yr
+#         = 1.75% Management Fee; expense cap 3.50%/yr through 2026-12-31.
+ETF_FUND_FACTS = {
+    "bdry": {"ter_pct": 3.50, "mgmt_pct": 1.60,
+             "src": "https://www.sec.gov/Archives/edgar/data/1610940/000121390026016644/ea027613301-424b3_amplify.htm",
+             "as_of": "2026-12-04"},
+    "bwet": {"ter_pct": 3.50, "mgmt_pct": 1.75,
+             "src": "https://www.sec.gov/Archives/edgar/data/1610940/000121390026016648/ea027613302-424b3_amplify.htm",
+             "as_of": "2026-12-04"},
+}
+
 CSV_FILES = {
     "bdi": ROOT / "data" / "indices" / "bdiy_historical.csv",
     "capesize": ROOT / "data" / "indices" / "cape_historical.csv",
@@ -323,38 +344,111 @@ def load_sgx_curve_data() -> dict[str, list[dict]]:
     return curves
 
 
+# Vessel class as it appears at the start of an FFA holding name.
+HOLDING_CLASS_PATTERNS = [
+    (re.compile(r"^capesize\b", re.I), "capesize"),
+    (re.compile(r"^panamax\b", re.I), "panamax"),
+    (re.compile(r"^supramax\b", re.I), "supramax"),
+    (re.compile(r"^handysize\b", re.I), "handysize"),
+    (re.compile(r"^td3c\b", re.I), "vlcc"),
+    (re.compile(r"^td20\b", re.I), "suezmax"),
+]
+# Expiry month token at the end of an FFA holding name, e.g. "M Dec 26" / "M Jan 27".
+HOLDING_EXPIRY_RE = re.compile(r"\b([A-Z]{3})\s+(\d{2})\s*$", re.I)
+_MONTH_NUM = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+)}
+
+
+def parse_holding_class(name: str) -> str | None:
+    n = str(name or "").strip()
+    for pat, cls in HOLDING_CLASS_PATTERNS:
+        if pat.match(n):
+            return cls
+    return None
+
+
+def parse_holding_expiry(name: str) -> int | None:
+    """Chronological sort key (year*12 + month) from the contract's expiry month."""
+    m = HOLDING_EXPIRY_RE.search(str(name or "").strip())
+    if not m:
+        return None
+    mon = _MONTH_NUM.get(m.group(1).lower())
+    if not mon:
+        return None
+    return 2000 + int(m.group(2)) * 12 + mon
+
+
 def compute_etf_curve_metrics(fund_key: str, holdings: list[dict], curves: dict) -> dict:
     if not holdings:
         return {}
-    
-    # Sort holdings by weight descending
-    sorted_h = sorted(holdings, key=lambda x: float(x.get("weight") or 0), reverse=True)
-    prompt_h = sorted_h[0] if len(sorted_h) > 0 else {}
-    next_h = sorted_h[1] if len(sorted_h) > 1 else {}
-    
-    prompt_px = prompt_h.get("price", 0.0)
-    next_px = next_h.get("price", 0.0)
-    
-    # Implied monthly roll yield
-    roll_spread_pct = 0.0
+
+    # Roll yield is only meaningful between two adjacent expiries of the SAME
+    # vessel class. The old code took the two highest-weight holdings, which
+    # compared a Capesize prompt with a Panamax prompt and printed a roll yield
+    # between unrelated contracts. Group by class, keep the class carrying the
+    # most weight, then use its two nearest consecutive expiries.
+    groups: dict[str, list[dict]] = {}
+    for h in holdings:
+        cls = parse_holding_class(h.get("name", ""))
+        expiry = parse_holding_expiry(h.get("name", ""))
+        if not cls or expiry is None:
+            continue
+        groups.setdefault(cls, []).append({"h": h, "expiry": expiry})
+    for cls in groups:
+        groups[cls].sort(key=lambda x: x["expiry"])
+
+    best_cls = None
+    best_weight = -1.0
+    for cls, members in groups.items():
+        if len(members) < 2:
+            continue
+        w = sum(float(m["h"].get("weight") or 0) for m in members)
+        if w > best_weight:
+            best_weight = w
+            best_cls = cls
+
+    prompt_h = {}
+    next_h = {}
+    roll_spread_pct = None
+    if best_cls:
+        pair = groups[best_cls][:2]
+        prompt_h, next_h = pair[0]["h"], pair[1]["h"]
+        prompt_px = float(prompt_h.get("price") or 0)
+        next_px = float(next_h.get("price") or 0)
+        if prompt_px > 0 and next_px > 0:
+            roll_spread_pct = round(((prompt_px - next_px) / prompt_px) * 100, 2)
+
     regime = "NEUTRAL"
-    if prompt_px > 0 and next_px > 0:
-        roll_spread_pct = round(((prompt_px - next_px) / prompt_px) * 100, 2)
+    if roll_spread_pct is not None:
         regime = "BACKWARDATION_CARRY" if roll_spread_pct > 0 else ("CONTANGO_DRAG" if roll_spread_pct < 0 else "FLAT")
-        
+
     is_bdry = (fund_key.lower() == "bdry")
-    summary_30d = (
-        f"30-Day Hold: Direct bet on {prompt_h.get('name', 'Prompt')} settling above ${prompt_px:,.0f}/day with {abs(roll_spread_pct):.1f}% monthly {regime.replace('_', ' ').lower()}."
-        if is_bdry else
-        f"30-Day Hold: Direct bet on {prompt_h.get('name', 'Prompt')} settling above WS {prompt_px:.1f} (~${round(prompt_px*1000):,}/d) with {abs(roll_spread_pct):.1f}% monthly {regime.replace('_', ' ').lower()}."
-    )
-    summary_90d = (
-        f"90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat {abs(roll_spread_pct*3):.1f}% cumulative 3-month {regime.replace('_', ' ').lower()}."
-    )
+    prompt_name = prompt_h.get("name", "Prompt")
+    prompt_px = float(prompt_h.get("price") or 0)
+    if prompt_h:
+        if roll_spread_pct is None:
+            carry = "no same-class adjacent expiry is available for a roll yield"
+        else:
+            carry = f"{abs(roll_spread_pct):.1f}% monthly {regime.replace('_', ' ').lower()} between the nearest same-class expiries"
+        settle = (f"${prompt_px:,.0f}/day" if is_bdry else f"{prompt_px:.3f} USD/MT")
+        summary_30d = f"30-Day Hold: Direct bet on {prompt_name} settling above {settle} ({carry})."
+        if roll_spread_pct is None:
+            summary_90d = f"90-Day Hold: Traverses prompt through Q-strip. Roll yield not shown: no adjacent same-class expiries in the holdings file."
+        else:
+            roll_word = "Roll gain (backwardation)" if roll_spread_pct >= 0 else "Roll cost (contango)"
+            summary_90d = (f"90-Day Hold: Traverses prompt through Q-strip. {roll_word} accrues {abs(roll_spread_pct):.1f}% "
+                           f"per month, if the curve stays unchanged.")
+    else:
+        summary_30d = "30-Day Hold: No parsed prompt contract with an adjacent same-class expiry; roll yield n/a."
+        summary_90d = "90-Day Hold: Roll yield not shown: no adjacent same-class expiries in the holdings file."
+    _facts = ETF_FUND_FACTS.get(fund_key.lower(), {})
+    _ter = _facts.get("ter_pct")
+    _ter_txt = f"{_ter:.2f}%" if _ter is not None else "n/a"
     summary_180d = (
-        f"180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and 1.45% OER."
+        f"180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap {_ter_txt}/yr per the SEC prospectus)."
     )
-    
+
     return {
         "prompt_contract": prompt_h,
         "next_contract": next_h,
@@ -667,7 +761,9 @@ def _build_analytics_context(snapshot: dict, spreads: dict) -> str:
     
     lines.append("\nETF CONSTITUENTS & FORWARD ROLL DYNAMICS:")
     if bdry_m:
-        lines.append(f"  BDRY (Dry Bulk): Prompt {bdry_m['prompt_contract'].get('name','')} (${bdry_m['prompt_contract'].get('price',0):,.0f}/d) -> Next {bdry_m['next_contract'].get('name','')} (${bdry_m['next_contract'].get('price',0):,.0f}/d) | Monthly Roll Yield: {bdry_m['implied_roll_yield_pct']:+.2f}% ({bdry_m['curve_regime']})")
+        bdry_roll = bdry_m.get('implied_roll_yield_pct')
+        bdry_roll_s = f"{bdry_roll:+.2f}%" if bdry_roll is not None else "n/a"
+        lines.append(f"  BDRY (Dry Bulk): Prompt {bdry_m['prompt_contract'].get('name','')} (${bdry_m['prompt_contract'].get('price',0):,.0f}/d) -> Next {bdry_m['next_contract'].get('name','')} (${bdry_m['next_contract'].get('price',0):,.0f}/d) | Monthly Roll Yield: {bdry_roll_s} ({bdry_m['curve_regime']})")
         lines.append(f"    * {bdry_m['holding_bet_summary_30d']}")
         lines.append(f"    * {bdry_m['holding_bet_summary_90d']}")
     # Add Physical Freight, Period Time Charter & Capital Cycle Signals
@@ -2094,6 +2190,34 @@ def _template_cross_sector(snapshot: dict, dry_conf: str, tanker_conf: str) -> d
     }
 
 
+def _cycle_call_line() -> str:
+    """The buy/sell call shown on the Intelligence tab (cycle phase), so the
+    desk note never recommends something different from the site's call.
+    Read from data/kb_site/cycle_score.json (built by scripts.intel.build)."""
+    try:
+        d = json.loads((ROOT / "data" / "kb_site" / "cycle_score.json").read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    if not isinstance(d, dict):
+        return ""
+    words = {1: "BUY", -1: "SELL / AVOID", 0: "HOLD"}
+    parts = []
+    for key, name in (("dry_bulk", "Dry bulk"), ("tanker", "Tankers"), ("gas", "Gas")):
+        ph = ((d.get("segments") or {}).get(key) or {}).get("phase") or {}
+        if "dir" not in ph:
+            continue
+        since = str(ph.get("since") or "")
+        try:
+            since_txt = datetime.strptime(since[:10], "%Y-%m-%d").strftime("%b %Y")
+        except ValueError:
+            since_txt = since
+        parts.append(f"{name} {words.get(ph.get('dir'), 'HOLD')}" + (f" (since {since_txt})" if since_txt else ""))
+    if not parts:
+        return ""
+    return ("Cycle call on the Intelligence tab: " + "; ".join(parts) +
+            ". This note reads short-term rates only and does not change that call.")
+
+
 def _template_executive_tldr(dry_entry: dict, tanker_entry: dict, cross_sector: dict, macro_note: str) -> list[str]:
     dry_conf = dry_entry.get("confluence_type", "").replace("_", " ").title()
     tanker_conf = tanker_entry.get("confluence_type", "").replace("_", " ").title()
@@ -2103,7 +2227,7 @@ def _template_executive_tldr(dry_entry: dict, tanker_entry: dict, cross_sector: 
     risk = dry_entry.get("risk_note") or tanker_entry.get("risk_note") or "Watch for moving average breakdown."
 
     return [
-        f"Where we are: dry bulk is {_conf_plain(dry_entry.get('confluence_type'))}; tankers are {_conf_plain(tanker_entry.get('confluence_type'))}. {rv}",
+        f"Where we are (short-term rates): dry bulk reads {_conf_plain(dry_entry.get('confluence_type'))}; tankers read {_conf_plain(tanker_entry.get('confluence_type'))}. {rv}",
         f"What to do: {pos}",
         f"What to watch: {cat} What would change the view: {risk}"
     ]
@@ -2431,6 +2555,14 @@ def main() -> None:
     if not isinstance(cross_sector, dict) or not cross_sector.get("relative_value"):
         cross_sector = _template_cross_sector(snapshot, dry_entry["confluence_type"], tanker_entry["confluence_type"])
 
+    cycle_line = _cycle_call_line()
+    if cycle_line:
+        cross_sector = dict(cross_sector)
+        prior = cross_sector.get("positioning_recommendation")
+        if prior:
+            cross_sector["tactical_note"] = prior
+        cross_sector["positioning_recommendation"] = cycle_line
+
     tldr_raw = (llm_payload or {}).get("executive_tldr")
     if isinstance(tldr_raw, list) and len(tldr_raw) > 0:
         executive_tldr = [_clean_text(str(b)) for b in tldr_raw if _clean_text(str(b))]
@@ -2438,6 +2570,9 @@ def main() -> None:
         executive_tldr = [_clean_text(b) for b in tldr_raw.split("\n") if _clean_text(b)]
     else:
         executive_tldr = _template_executive_tldr(dry_entry, tanker_entry, cross_sector, macro_note)
+    if cycle_line:
+        executive_tldr = [b for b in executive_tldr if not str(b).lower().startswith("what to do")]
+        executive_tldr.insert(min(1, len(executive_tldr)), f"What to do: {cycle_line}")
 
     output = {
         "generated_at": generated_at,

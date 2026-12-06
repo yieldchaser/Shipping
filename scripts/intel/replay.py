@@ -112,7 +112,7 @@ def replay_segment(seg: str, scored: dict, rates: dict, frames: dict) -> pd.Data
         return None
     fw52 = _fwd_members(seg, idx, rates, 52)
     ht = PH.heat(seg, scored, rates)
-    pt = PH.track(ht).reindex(idx, method="ffill") if ht is not None and len(ht) else pd.Series(0, index=idx)
+    pt = PH.track(ht, PH.peak_trigger(seg, scored, rates, ht)).reindex(idx, method="ffill") if ht is not None and len(ht) else pd.Series(0, index=idx)
     cols = [c for c in HARD_WEIGHTS if c in df and df[c].notna().sum() >= 156]
     X = df.loc[idx, cols]
     zone = s.map(lambda v: zone_of(v)["name"])

@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/intel/intel.css?v=15">
+  <link rel="stylesheet" href="assets/intel/intel.css?v=16">
   <link rel="stylesheet" href="assets/brokerdesk/desk_extras.css?v=1">
   <style>
     *,
@@ -4717,6 +4717,7 @@
     }
     .cp-btn-group {
       display: flex;
+      flex-wrap: wrap;
       gap: 4px;
     }
     .cp-toggle-btn {
@@ -8880,6 +8881,63 @@ html.auth-locked body > *:not(#authGateModal) {
     // =====================================================================
     // CANONICAL ETF ACCOUNTING & SCENARIO ENGINE (SINGLE SOURCE OF TRUTH)
     // =====================================================================
+
+    // OFFICIAL FUND FACTS (single source of truth for every fee the UI shows).
+    // Figures copied from the current SEC prospectus fee disclosure for each
+    // fund, both filed 2026-02-17 by Amplify Commodity Trust (CIK 1610940).
+    // NOTE: the EDGAR primary-document filename does not encode the fund; the
+    // cover page is authoritative. ...302 is the Tanker (BWET) prospectus and
+    // ...301 is the Dry Bulk (BDRY) prospectus (confirmed from each cover page).
+    //   BDRY 424B3 (Dry Bulk): https://www.sec.gov/Archives/edgar/data/1610940/000121390026016644/ea027613301-424b3_amplify.htm
+    //          fee text: Sponsor Fee = greater of 0.15%/yr of avg daily net assets or $125,000;
+    //          + Breakwave CTA Fee 1.45%/yr = "Management Fee"; expense cap 3.50%/yr
+    //          through 2026-12-31 (Breakwave waives CTA fee, Sponsor assumes Other Expenses).
+    //          0.15 + 1.45 = 1.60% structured management fee; capped at 3.50% TER.
+    //   BWET 424B3 (Tanker): https://www.sec.gov/Archives/edgar/data/1610940/000121390026016648/ea027613302-424b3_amplify.htm
+    //          fee text: Sponsor Fee = greater of 0.30%/yr of avg daily net assets or $50,000;
+    //          + Breakwave CTA Fee 1.45%/yr = "Management Fee"; expense cap 3.50%/yr
+    //          through 2026-12-31 (Breakwave waives CTA fee, Sponsor assumes Other Expenses).
+    //          0.30 + 1.45 = 1.75% structured management fee; capped at 3.50% TER.
+    // Fund sites (amplifyetfs.com/bdry, /bwet) confirmed "Total Expense Ratio 3.50%",
+    // Key Information "Data as of 12/04/2026". terPct = total annual fund operating
+    // expenses AFTER the contractual expense cap. mgmtPct = the structured Management
+    // Fee (Sponsor Fee + CTA Fee) BEFORE the cap. Neither is rounded or guessed.
+    var ETF_FUND_FACTS = {
+      bdry: {
+        terPct: 3.50, mgmtPct: 1.60,
+        src: 'https://www.sec.gov/Archives/edgar/data/1610940/000121390026016644/ea027613301-424b3_amplify.htm',
+        asOf: '2026-12-04',
+        // Benchmark Portfolio weights, BDRY prospectus: 50% Capesize / 40% Panamax / 10% Supramax.
+        benchmarkPct: '50% Capesize (5TC), 40% Panamax (5TC), 10% Supramax (10TC)'
+      },
+      bwet: {
+        terPct: 3.50, mgmtPct: 1.75,
+        src: 'https://www.sec.gov/Archives/edgar/data/1610940/000121390026016648/ea027613302-424b3_amplify.htm',
+        asOf: '2026-12-04',
+        // Benchmark Portfolio weights, BWET prospectus: 90% TD3C (VLCC) / 10% TD20 (Suezmax).
+        benchmarkPct: '90% TD3C VLCC (MEG-China), 10% TD20 Suezmax (WAF-UKC)'
+      }
+    };
+    window.ETF_FUND_FACTS = ETF_FUND_FACTS;
+    // Cash collateral yield = latest 3-month US T-bill rate (FRED DTB3, written
+    // daily to data/macro/tbill_3m.csv by scripts/scrapers/fetch_tbill_rate.py).
+    // Stays null (shown as n/a, 0% in the math) until the file loads.
+    var ETF_CASH_COLLATERAL_YIELD_PCT = null;
+    var ETF_CASH_COLLATERAL_YIELD_ASOF = null;
+    fetch('data/macro/tbill_3m.csv', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var rows = (t || '').trim().split(/\r?\n/);
+      for (var k = rows.length - 1; k > 0; k--) {
+        var c = rows[k].split(',');
+        var v = parseFloat(c[1]);
+        if (c[0] && isFinite(v)) { ETF_CASH_COLLATERAL_YIELD_PCT = v; ETF_CASH_COLLATERAL_YIELD_ASOF = c[0]; break; }
+      }
+    }).catch(function () {});
+    function etfCashYieldText() {
+      return ETF_CASH_COLLATERAL_YIELD_PCT != null
+        ? ('cash collateral earns the 3-month T-bill rate, ' + ETF_CASH_COLLATERAL_YIELD_PCT.toFixed(2) + '% on ' + ETF_CASH_COLLATERAL_YIELD_ASOF + ' (FRED DTB3)')
+        : 'cash collateral earns the T-bill rate (rate not loaded)';
+    }
+
     window.ETF_ENGINE = {
       normalizeHoldings: function(rawRows, etfKey) {
         var isBdry = (etfKey === 'bdry');
@@ -9160,7 +9218,10 @@ html.auth-locked body > *:not(#authGateModal) {
             var dPrev = new Date(dates[t - 1] + 'T00:00:00Z');
             var dtDays = Math.round((dCur - dPrev) / (1000 * 60 * 60 * 24));
             var bDays = Math.max(1, Math.min(isNaN(dtDays) ? 1 : dtDays, 3));
-            cashYield = ((0.0485 - 0.0145) / 252) * bDays;
+            // Net cash drag uses the fund's official TER from ETF_FUND_FACTS and,
+            // for the collateral yield, ETF_CASH_COLLATERAL_YIELD_PCT (null when no
+            // T-bill series is in the repo) - no hard-coded 4.85%/1.45% pair.
+            cashYield = ((ETF_CASH_COLLATERAL_YIELD_PCT != null ? ETF_CASH_COLLATERAL_YIELD_PCT / 100 : 0) - (ETF_FUND_FACTS[isBdry ? 'bdry' : 'bwet'].terPct / 100)) / 252 * bDays;
             netRet = weightedFreightRet * grossExposureRatio + cashYield;
 
             p_sim = p_sim * (1 + netRet);
@@ -9200,7 +9261,8 @@ html.auth-locked body > *:not(#authGateModal) {
           var rollingVar = dailyReturnsSim.length > 1 ? (dailyReturnsSim.reduce(function(a, b) { return a + Math.pow(b - rollingMeanRet, 2); }, 0) / (dailyReturnsSim.length - 1)) : 0;
           var rollingStd = Math.sqrt(rollingVar);
           var rollingAnnVol = rollingStd * Math.sqrt(252) * 100;
-          var rollingSharpe = rollingAnnVol > 0 ? ((rollingMeanRet * 252 - 0.0485) / (rollingAnnVol / 100)) : 0;
+          // Sharpe excess return uses the same sourced cash yield; null -> 0 risk-free leg.
+          var rollingSharpe = rollingAnnVol > 0 ? ((rollingMeanRet * 252 - (ETF_CASH_COLLATERAL_YIELD_PCT != null ? ETF_CASH_COLLATERAL_YIELD_PCT / 100 : 0)) / (rollingAnnVol / 100)) : 0;
           var rollingSqSpread = spreads.length ? (spreads.reduce(function(a, b) { return a + (b * b); }, 0) / spreads.length) : 0;
           var rollingRmseSpread = Math.sqrt(rollingSqSpread);
 
@@ -11426,7 +11488,8 @@ html.auth-locked body > *:not(#authGateModal) {
 
           // In forward scenarios: futures return calculated strictly from PRIOR-DAY notional/exposure
           var weightedFreightRet = (t > 0 && prevFutNotional > 0) ? (heldPnl / prevFutNotional) : 0;
-          var cashFeeDrag = (0.0485 - 0.0145) / 252;
+          // Net cash drag from official TER + sourced cash yield (null -> 0 yield leg).
+          var cashFeeDrag = ((ETF_CASH_COLLATERAL_YIELD_PCT != null ? ETF_CASH_COLLATERAL_YIELD_PCT / 100 : 0) - (ETF_FUND_FACTS[isBdry ? 'bdry' : 'bwet'].terPct / 100)) / 252;
           var netDailyRet = t === 0 ? 0 : ((weightedFreightRet * exposureRatio) + cashFeeDrag);
 
           if (t > 0) {
@@ -11445,7 +11508,7 @@ html.auth-locked body > *:not(#authGateModal) {
           var variance = dailyReturns.length > 1 ? (dailyReturns.reduce(function(a, b) { return a + Math.pow(b - meanRet, 2); }, 0) / (dailyReturns.length - 1)) : 0;
           var stdDev = Math.sqrt(variance);
           var annVol = stdDev * Math.sqrt(252) * 100;
-          var sharpe = annVol > 0 ? ((meanRet * 252 - 0.0485) / (annVol / 100)) : 0;
+          var sharpe = annVol > 0 ? ((meanRet * 252 - (ETF_CASH_COLLATERAL_YIELD_PCT != null ? ETF_CASH_COLLATERAL_YIELD_PCT / 100 : 0)) / (annVol / 100)) : 0;
 
           this.timeline.push({
             day: t,
@@ -12183,7 +12246,7 @@ html.auth-locked body > *:not(#authGateModal) {
 
       <div class="stats-row mb-20">
         <div class="stat-card sc-percentile">
-          <div class="stat-label" data-tooltip="All-Time Percentile - ranks today's reading against every daily close since the dataset begins (~2008). 50th = median of all time. 95th+ = historically extreme overvaluation; 5th or below = historically extreme undervaluation.">All-Time Rank</div>
+          <div class="stat-label" data-tooltip="All-Time Percentile - ranks today's reading against every daily close since the dataset begins. 50th = median of all time. 95th+ = historically extreme overvaluation; 5th or below = historically extreme undervaluation." data-tt-sbr="dataset-start">All-Time Rank</div>
           <div class="stat-value" id="statAlltime">-</div>
           <div class="stat-sub">vs full history</div>
         </div>
@@ -12198,12 +12261,12 @@ html.auth-locked body > *:not(#authGateModal) {
           <div class="stat-sub">last 5 years</div>
         </div>
         <div class="stat-card sc-zscore">
-          <div class="stat-label" data-tooltip="Vs this time of year - measures price deviation from the 'Time-of-Year' historical norm. It benchmarks today's value against the exact same trading day across all prior years (e.g. Day 75 of 2026 vs Day 75 of 2012-2025). A score of +2.0 indicates today is 2 standard deviations above the seasonal average, signaling an abnormal freight spike or capacity crunch relative to historical patterns.">Vs Season (sd)</div>
+          <div class="stat-label" data-tooltip="Vs this time of year - measures price deviation from the 'Time-of-Year' historical norm. It benchmarks today's value against the exact same trading day across all prior years. A score of +2.0 indicates today is 2 standard deviations above the seasonal average, signaling an abnormal freight spike or capacity crunch relative to historical patterns.">Vs Season (sd)</div>
           <div class="stat-value" id="statZscore">-</div>
           <div class="stat-sub">vs same trading day</div>
         </div>
         <div class="stat-card sc-drawdown">
-          <div class="stat-label" data-tooltip="Peak Retracement (52-Week) - tracks current correction depth from the rolling 1-year high. Freight spikes often 'flush' 30-50% before finding structural support.">Drawdown</div>
+          <div class="stat-label" data-tooltip="Peak Retracement (52-Week) - tracks current correction depth from the rolling 1-year high. A deep reading marks a large drawdown from the past year's peak.">Drawdown</div>
           <div class="stat-value" id="statDrawdown">-</div>
           <div class="stat-sub">from 52-week high</div>
         </div>
@@ -12221,7 +12284,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <div class="context-value" id="ctx5yAvg">-</div>
         </div>
         <div class="context-card">
-          <div class="context-label" data-tooltip="Structural Deviation - current rate distance (%) from the 5Y cycle baseline. Multi-year rallies typically overshoot this mean by +100% to +150% before mean-reverting.">vs 5Y Mean %</div>
+          <div class="context-label" data-tooltip="Structural Deviation - current rate distance (%) from the 5Y cycle baseline. Large positive readings mark rallies stretched far above their 5-year mean.">vs 5Y Mean %</div>
           <div class="context-value" id="ctx5yDev">-</div>
         </div>
         <div class="context-card">
@@ -12276,7 +12339,7 @@ html.auth-locked body > *:not(#authGateModal) {
       <!-- Drawdown Chart -->
       <div class="chart-container mb-20">
         <div class="chart-header">
-          <div class="chart-title" id="drawdownChartTitle" data-tooltip="Peak Retracement (52-Week) - tracks the current depth of correction from the rolling 1-year high. Freight spikes are often followed by 30-50% 'flushes' before stabilizing.">Drawdown % (Last 5 Years)</div>
+          <div class="chart-title" id="drawdownChartTitle" data-tooltip="Peak Retracement (52-Week) - tracks the current depth of correction from the rolling 1-year high. Each point shows how far price sits below its trailing peak.">Drawdown % (Last 5 Years)</div>
           <div class="flex-row" style="gap:4px;align-items:center;">
             <button class="toggle-btn" id="ddBtn1y" onclick="setDrawdownWindow('1y')" data-tooltip="Set the 52-week-high drawdown chart window to 1Y.">1Y</button>
             <button class="toggle-btn" id="ddBtn3y" onclick="setDrawdownWindow('3y')" data-tooltip="Set the 52-week-high drawdown chart window to 3Y.">3Y</button>
@@ -12405,7 +12468,7 @@ html.auth-locked body > *:not(#authGateModal) {
             <p style="margin-bottom:12px"><strong style="color:var(--text)">Max Drawdown:</strong> The maximum
               percentage decline from any peak to subsequent trough within the selected lookback window.</p>
             <p style="margin-bottom:0"><strong style="color:var(--text)">Algorithmic Signal:</strong> The signal badge
-              is derived from a combination of 5Y percentile rank, 252-day Z-score, and all-time rank. Backtested on BDI since 1991 (n=8,930): extreme overbought readings historically preceded below-average forward returns, while deep-distress signals historically marked asymmetric forward-return zones in this strongly mean-reverting index.</p>
+              is derived from a combination of 5Y percentile rank, 252-day Z-score, and all-time rank. <span data-sbr="since">Backtested on BDI:</span> extreme overbought readings historically preceded below-average forward returns, while deep-distress signals historically marked asymmetric forward-return zones in this strongly mean-reverting index.</p>
           </div>
         </div>
       </div>
@@ -12544,7 +12607,7 @@ html.auth-locked body > *:not(#authGateModal) {
       <!-- SECTION: Heatmaps - styled as full-width cards with integrated controls -->
       <div class="chart-section mb-20" id="quarterlyHeatmapSection">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-          <div class="chart-header-title" style="margin-bottom:0" data-tooltip="Quarterly Heatmap - aggregates Jan-Mar into Q1, Apr-Jun into Q2 etc., reducing noise and exposing multi-month structural biases (e.g., Q4 is historically the strongest quarter for Capesize rates).">Quarterly Heatmap</div>
+          <div class="chart-header-title" style="margin-bottom:0" data-tooltip="Quarterly Heatmap - aggregates Jan-Mar into Q1, Apr-Jun into Q2 etc., reducing noise and exposing multi-month structural biases.">Quarterly Heatmap</div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <div class="heatmap-view-row">
               <label for="heatmapViewSelect" data-tooltip="Switch between absolute values and QoQ % change.">View:</label>
@@ -12607,7 +12670,7 @@ html.auth-locked body > *:not(#authGateModal) {
       <div class="etf-grid" id="etfGrid"></div>
 
       <!-- ===================================================================== -->
-      <!-- 1. DAILY FREIGHT & ETF MARKET INTELLIGENCE BRIEF (SERVER AI POWERED) -->
+      <!-- 1. DAILY FREIGHT & ETF MARKET INTELLIGENCE BRIEF (SERVER PIPELINE; template or LLM per engine badge) -->
       <!-- ===================================================================== -->
       <div class="chart-container mb-20" id="etfDailyBriefCard" style="margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,0.4);position:relative;">
         
@@ -12622,8 +12685,8 @@ html.auth-locked body > *:not(#authGateModal) {
               </div>
               <span>Daily ETF Portfolio &amp; Roll Dynamics Brief</span>
               <span id="etfBriefDateBadge" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(56,139,253,0.15);color:#58a6ff;border:1px solid rgba(56,139,253,0.3);">…</span>
-              <span id="etfBriefEngineBadge" style="font-size:var(--fs-micro);font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(63,185,80,0.15);color:#3fb950;border:1px solid rgba(63,185,80,0.3);display:inline-flex;align-items:center;gap:4px;" data-tooltip="Synthesized via server-side quantitative pipeline &amp; LLM models. Zero client-side API keys required.">
-                <svg width="8" height="8" viewBox="0 0 24 24" fill="#3fb950"><circle cx="12" cy="12" r="12"/></svg> AI Grounded
+              <span id="etfBriefEngineBadge" style="font-size:var(--fs-micro);font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(139,148,158,0.15);color:var(--text-muted);border:1px solid var(--border);display:inline-flex;align-items:center;gap:4px;" data-tooltip="Loading. The badge states whether this brief was generated by an LLM provider or by the deterministic template pipeline once the brief payload loads.">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" opacity="0.7"><circle cx="12" cy="12" r="12"/></svg> …
               </span>
             </div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.4;">
@@ -12674,8 +12737,8 @@ html.auth-locked body > *:not(#authGateModal) {
               </div>
               <span>ETF &amp; Scenario Intelligence Copilot</span>
               <span id="etfQaFundBadge" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(88,166,255,0.15);color:#58a6ff;border:1px solid rgba(88,166,255,0.3);">BDRY (Dry Bulk)</span>
-              <span id="etfQaLiveStatusBadge" style="font-size:var(--fs-micro);font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(63,185,80,0.15);color:#3fb950;border:1px solid rgba(63,185,80,0.3);display:inline-flex;align-items:center;gap:4px;">
-                <svg width="8" height="8" viewBox="0 0 24 24" fill="#3fb950"><circle cx="12" cy="12" r="12"/></svg> AI Grounded
+              <span id="etfQaLiveStatusBadge" style="font-size:var(--fs-micro);font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(63,185,80,0.15);color:#3fb950;border:1px solid rgba(63,185,80,0.3);display:inline-flex;align-items:center;gap:4px;" data-tooltip="Answers are generated by an LLM provider you select (Groq/OpenRouter) using that provider's API key held in your browser. Prompts are built locally from holdings, forward curves and filings; the model is called directly from the browser.">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="#3fb950"><circle cx="12" cy="12" r="12"/></svg> LLM Grounded
               </span>
             </div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
@@ -13345,27 +13408,27 @@ html.auth-locked body > *:not(#authGateModal) {
             <span class="chip-name">Historical Replay (SEC Filings)</span>
             <span class="chip-tag pos" id="simHistDaysBadge">—</span>
           </button>
-          <button class="sim-scenario-chip" id="scenChip_china_stimulus" onclick="SIM_CONTROLLER.loadScenario('china_stimulus')" data-tooltip="Simulates infrastructure stimulus surge driving strong Capesize iron ore imports into Qingdao (+2.5%/day Cape, +1.5%/day Pana).">
+          <button class="sim-scenario-chip" id="scenChip_china_stimulus" onclick="SIM_CONTROLLER.loadScenario('china_stimulus')" data-tooltip="Illustrative preset (not a measured forecast): infrastructure stimulus surge lifting Capesize iron ore imports into Qingdao (+2.5%/day Cape, +1.5%/day Pana shocks applied by the simulator).">
             <span class="chip-dot chip-dot-bull"></span>
             <span class="chip-name">China Stimulus Rally</span>
             <span class="chip-tag pos">High Volatility Rally</span>
           </button>
-          <button class="sim-scenario-chip" id="scenChip_red_sea_spike" onclick="SIM_CONTROLLER.loadScenario('red_sea_spike')" data-tooltip="Simulates geopolitical chokepoint rerouting around Cape of Good Hope, squeezing tanker ton-mile demand (+3.0%/day VLCC, +2.5%/day Suez).">
+          <button class="sim-scenario-chip" id="scenChip_red_sea_spike" onclick="SIM_CONTROLLER.loadScenario('red_sea_spike')" data-tooltip="Illustrative preset (not a measured forecast): geopolitical chokepoint rerouting around the Cape of Good Hope lifting tanker ton-mile demand (+3.0%/day VLCC, +2.5%/day Suez shocks applied by the simulator).">
             <span class="chip-dot chip-dot-bull"></span>
             <span class="chip-name">Red Sea / Tanker Spike</span>
             <span class="chip-tag pos">Tanker Ton-Mile Spike</span>
           </button>
-          <button class="sim-scenario-chip" id="scenChip_monsoon_lull" onclick="SIM_CONTROLLER.loadScenario('monsoon_lull')" data-tooltip="Simulates seasonal construction slowdown and industrial shipping demand contraction (-1.5%/day Dry Bulk, -0.4%/day Tankers).">
+          <button class="sim-scenario-chip" id="scenChip_monsoon_lull" onclick="SIM_CONTROLLER.loadScenario('monsoon_lull')" data-tooltip="Illustrative preset (not a measured forecast): seasonal construction slowdown and shipping demand contraction (-1.5%/day Dry Bulk, -0.4%/day Tankers shocks applied by the simulator).">
             <span class="chip-dot chip-dot-bear"></span>
             <span class="chip-name">Monsoon Lull</span>
             <span class="chip-tag neg">Seasonal Contraction</span>
           </button>
-          <button class="sim-scenario-chip" id="scenChip_contango_drag" onclick="SIM_CONTROLLER.loadScenario('contango_drag')" data-tooltip="Simulates persistent forward curve contango eroding fund NAV through negative calendar roll carry (-0.8%/day roll drag).">
+          <button class="sim-scenario-chip" id="scenChip_contango_drag" onclick="SIM_CONTROLLER.loadScenario('contango_drag')" data-tooltip="Illustrative preset (not a measured roll yield): a persistent contango erodes fund NAV. The simulator applies an assumed -0.8%/day Cape (and -0.7%/day VLCC) price shock, not a measured calendar roll drag.">
             <span class="chip-dot chip-dot-warn"></span>
             <span class="chip-name">Contango Roll Drag</span>
             <span class="chip-tag warn">Negative Roll Drag</span>
           </button>
-          <button class="sim-scenario-chip" id="scenChip_fast_roll" onclick="SIM_CONTROLLER.loadScenario('fast_roll')" data-tooltip="Simulates rapid front-month prompt lot decay into expanding deferred forward contracts (+1.8%/day momentum).">
+          <button class="sim-scenario-chip" id="scenChip_fast_roll" onclick="SIM_CONTROLLER.loadScenario('fast_roll')" data-tooltip="Illustrative preset (not a measured forecast): rapid front-month prompt lot decay into deferred contracts (+1.8%/day Cape, +1.5%/day VLCC momentum shock applied by the simulator).">
             <span class="chip-dot chip-dot-accent"></span>
             <span class="chip-name">Fast Roll Beta</span>
             <span class="chip-tag accent">Prompt Momentum</span>
@@ -13506,10 +13569,10 @@ html.auth-locked body > *:not(#authGateModal) {
               <div class="att-card" id="attCashCard" data-tt-type="etf-waterfall-card" data-tt-component="cash" style="cursor:help;">
                 <div class="att-label">Cash &amp; Fee Drag</div>
                 <div class="att-val neg" id="attCashVal">—</div>
-                <div class="att-sub">T-Bills minus Fund OER</div>
+                <div class="att-sub">Cash yield (n/a) minus Fund TER</div>
               </div>
             </div>
-            <div class="sim-waterfall-chart-wrap" data-tooltip="<div class='rt-title'>3-Way Waterfall Attribution Chart</div><div class='rt-row'><span class='rt-label'>Bar 1 (Green/Red)</span><span class='rt-val'>Freight Move (Beta Contribution)</span></div><div class='rt-row'><span class='rt-label'>Bar 2 (Gold/Green)</span><span class='rt-val'>Roll Carry (Contango/Backwardation)</span></div><div class='rt-row'><span class='rt-label'>Bar 3 (Blue)</span><span class='rt-val'>Net Cash Yield (T-Bills minus OER)</span></div><div class='rt-row'><span class='rt-label'>Bar 4 (Dark Green/Red)</span><span class='rt-val'>Total Net Daily Return</span></div><div class='rt-note'>Visual bar breakdown of today's return components. Hover individual bars for precise percentage values.</div>">
+            <div class="sim-waterfall-chart-wrap" data-tooltip="<div class='rt-title'>3-Way Waterfall Attribution Chart</div><div class='rt-row'><span class='rt-label'>Bar 1 (Green/Red)</span><span class='rt-val'>Freight Move (Beta Contribution)</span></div><div class='rt-row'><span class='rt-label'>Bar 2 (Gold/Green)</span><span class='rt-val'>Roll Carry (Contango/Backwardation)</span></div><div class='rt-row'><span class='rt-label'>Bar 3 (Blue)</span><span class='rt-val'>Net Cash Yield (cash yield n/a minus TER)</span></div><div class='rt-row'><span class='rt-label'>Bar 4 (Dark Green/Red)</span><span class='rt-val'>Total Net Daily Return</span></div><div class='rt-note'>Visual bar breakdown of today's return components. Hover individual bars for precise percentage values.</div>">
               <canvas id="simWaterfallChart"></canvas>
             </div>
           </div>
@@ -13532,7 +13595,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <div class="hud-val" id="simHudPnl">—</div>
                 <div class="hud-sub" id="simHudPnlSub">Awaiting simulator start…</div>
               </div>
-              <div class="sim-hud-kpi" data-tt-type="etf-sim-kpi" data-tt-title="Annualized Sharpe Ratio" data-tt-formula="(Mean Daily Return − (4.85% / 252)) / StdDev × √252" data-tt-desc="Risk-adjusted excess return per unit of total risk benchmarked against the 4.85% Treasury risk-free rate." style="cursor:help;">
+              <div class="sim-hud-kpi" data-tt-type="etf-sim-kpi" data-tt-title="Annualized Sharpe Ratio" data-tt-formula="(Mean Daily Return − Risk-Free / 252) / StdDev × √252" data-tt-desc="Risk-adjusted excess return per unit of total risk. No T-bill/money-market series is stored in this dataset, so the risk-free leg is 0% (n/a) rather than a hard-coded rate." style="cursor:help;">
                 <div class="hud-label">Sharpe Ratio (Ann.)</div>
                 <div class="hud-val" id="simHudSharpe" style="color:var(--accent);">0.00</div>
                 <div class="hud-sub" id="simHudSharpeSub">Risk-free rate: Treasuries baseline</div>
@@ -13807,7 +13870,7 @@ html.auth-locked body > *:not(#authGateModal) {
               </div>
             </div>
             <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;padding:0 2px;">
-              Latest settlement prices per contract month. Click any point to view full contract history below, or open the contract archive to explore expired contracts — labels show each one's archived traded-day count (SGX records settlements only on cleared sessions; daily depth is available from Mar 2026).
+              Latest settlement prices per contract month. Click any point to view full contract history below, or open the contract archive to explore expired contracts — labels show each one's archived traded-day count (SGX records settlements only on cleared sessions; recent months carry daily depth, older expiries print sparsely).
             </div>
             <div id="ffaNoData"
               style="display:none;color:var(--text-muted);font-size:13px;padding:20px 0;text-align:center;">
@@ -13834,7 +13897,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <!-- 7b. SGX Iron Ore Forward Term Structure (FEF 62% vs M65F 65% & Lump Premium) -->
           <div class="chart-container mb-20" id="ironOreForwardContainer" style="margin-top:4px;">
             <div class="chart-header">
-              <div class="chart-title" id="ironOreFwdTitle" data-tooltip="SGX Iron Ore Forward Term Structure - Singapore Exchange official cleared forward curves across 40 delivery tenors (prompt to Dec 2029). Tracks TSI 62% Fe (FEF), Fastmarkets 65% Fe Carajas (M65F), and Platts Lump Premium (LPF). High-grade 65/62 spread directly drives Brazilian Capesize C3 long-haul ton-mile expansion." data-tt-type="concept-sgx-iron-ore">SGX Iron Ore Forward Term Structure (62% FEF vs 65% M65F &amp; Lump) <span class="badge" style="font-size:var(--fs-micro);font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(88,166,255,0.12);color:#58a6ff;border:1px solid rgba(88,166,255,0.25);margin-left:6px;">40 Contracts</span> <span id="ironOreRegimeBadge" class="badge" style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(88,166,255,0.15);color:#58a6ff;border:1px solid rgba(88,166,255,0.3);margin-left:6px;display:none;"></span></div>
+              <div class="chart-title" id="ironOreFwdTitle" data-tooltip="SGX Iron Ore Forward Term Structure - Singapore Exchange official cleared forward curves across the live delivery tenors on the latest cleared curve. Tracks TSI 62% Fe (FEF), Fastmarkets 65% Fe Carajas (M65F), and Platts Lump Premium (LPF). High-grade 65/62 spread directly drives Brazilian Capesize C3 long-haul ton-mile expansion." data-tt-type="concept-sgx-iron-ore">SGX Iron Ore Forward Term Structure (62% FEF vs 65% M65F &amp; Lump) <span class="badge" id="ironOreFwdCountBadge" style="font-size:var(--fs-micro);font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(88,166,255,0.12);color:#58a6ff;border:1px solid rgba(88,166,255,0.25);margin-left:6px;">—</span> <span id="ironOreRegimeBadge" class="badge" style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(88,166,255,0.15);color:#58a6ff;border:1px solid rgba(88,166,255,0.3);margin-left:6px;display:none;"></span></div>
               <div class="flex-row" style="gap:6px;align-items:center;flex-wrap:wrap;">
                 <div style="display:flex;gap:4px;flex-wrap:wrap;">
                   <button class="toggle-btn active" id="oreFwdBtn62" onclick="setOreFwdProduct('62')" data-tooltip="TSI 62% Fe Standard benchmark futures forward curve (FEF)">62% Standard (FEF)</button>
@@ -13844,7 +13907,7 @@ html.auth-locked body > *:not(#authGateModal) {
                   <button class="toggle-btn" id="oreFwdBtnAll" onclick="setOreFwdProduct('all')" data-tooltip="Overlay 62% Standard, 65% Carajás, and quality spread across dual axes">All Curves</button>
                 </div>
                 <select id="oreContractPick" onchange="onOrePickChange()" onfocus="ensureOreArchiveLoaded()"
-                  data-tooltip="Select any active forward contract (40 contracts) or browse historical/expired contracts from the SGX Iron Ore archive." data-tt-type="concept-ore-archive"
+                  data-tooltip="Select any active forward contract or browse historical/expired contracts from the SGX Iron Ore archive." data-tt-type="concept-ore-archive"
                   style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:11px;font-family:inherit;max-width:190px;cursor:pointer;">
                   <option value="">Contract archive…</option>
                 </select>
@@ -13882,7 +13945,7 @@ html.auth-locked body > *:not(#authGateModal) {
               </div>
             </div>
             <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;padding:0 2px;">
-              Official SGX settlement curves across 40 monthly tenors through Dec 2029. Click any data point to drill down into historical contract settlement history, or use the contract archive selector to view expired contracts back to 2018.
+              Official SGX settlement curves across every live monthly tenor. Click any data point to drill down into historical contract settlement history, or use the contract archive selector to view expired contracts back to 2018.
             </div>
             <div id="ironOreFwdNoData" style="display:none;color:var(--text-muted);font-size:13px;padding:20px 0;text-align:center;">
               SGX Iron Ore forward curve data not available.
@@ -14102,7 +14165,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <!-- 10. Vessel-Class Contribution to BDI -->
           <div class="chart-container mb-20">
             <div class="chart-header">
-              <div class="chart-title" data-tooltip="BDI Attribution - decomposes daily moves by weighting (Capesize 50%, Panamax 40%, Supramax 10%). Reveals whether a rally is broad-based or driven by a specific commodity sector (e.g. Iron Ore vs. Grains).">BDI Daily Change - Vessel Class Contribution</div>
+              <div class="chart-title" data-tooltip="BDI Attribution - decomposes daily moves by the BDI's own weighting (Capesize 40%, Panamax 30%, Supramax 30%, the index composition since March 2018). Contribution = weight x that class's daily % change. Reveals whether a rally is broad-based or driven by a specific commodity sector (e.g. Iron Ore vs. Grains).">BDI Daily Change - Vessel Class Contribution</div>
               <div class="flex-row" style="gap:6px;align-items:center;">
                 <button class="toggle-btn active" id="bdiContribBtn3m" onclick="setBDIContribWindow('3m')" data-tooltip="Set the BDI attribution chart window to 3 months.">3M</button>
                 <button class="toggle-btn" id="bdiContribBtn6m" onclick="setBDIContribWindow('6m')" data-tooltip="Set the BDI attribution chart window to 6 months.">6M</button>
@@ -14128,7 +14191,7 @@ html.auth-locked body > *:not(#authGateModal) {
             </div>
             <div class="chart-canvas-wrap" style="height:320px"><canvas id="bdiContribChart"></canvas></div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:8px;padding:0 4px;">
-              Approximate decomposition: 50% Capesize, 40% Panamax, 10% Supramax.
+              Approximate decomposition: 40% Capesize, 30% Panamax, 30% Supramax (BDI composition since March 2018). Contribution = weight &times; the class's daily % change.
             </div>
             <!-- BDI Divergence Alert Badge -->
             <div id="bdiDivergenceBadge" style="margin-top:10px;" data-tooltip="Speculative Cape vs Geared Vessels: compares 30D cumulative Capesize contribution against combined Panamax+Supramax contribution. A large positive divergence signals speculative Capesize-driven rallies. A large negative signals geared-vessel structural demand." data-tt-type="bdi-divergence-alert"></div>
@@ -15077,9 +15140,9 @@ html.auth-locked body > *:not(#authGateModal) {
           <div class="tracking-sub" id="trackingSubTitle">Measured port calls across <span id="trackingTotalHubs">2,995</span> commercial ports &amp; terminals, disruptions &amp; 28 strategic maritime chokepoints &middot; IMF PortWatch (<span id="trackingPwHubs">1,979</span> monitored hubs) &amp; Signal Ocean (<span id="trackingSoHubs">1,016</span> terminals)</div>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="tracking-live-tag" data-tooltip="IMF PortWatch releases official econometric port call data with an official ~7-day publication lag. Live vessel positions, lineups and chokepoints update in real-time.">
+          <div class="tracking-live-tag" data-tooltip="IMF PortWatch publishes port-call data weekly, about a week behind the calendar date. The date shown is the newest day present in the downloaded file, not today. Vessel positions and chokepoint telemetry update separately.">
             <span class="tracking-live-dot"></span>
-            PORTWATCH DATA (Reporting Lag: <span id="portwatchLagDate">Sep 11</span>) &middot; <span id="trackingHUDRefreshNote">Live AIS Active</span>
+            PORTWATCH DATA (to <span id="portwatchLagDate">—</span> &middot; IMF publishes weekly, ~1 week behind) &middot; <span id="trackingHUDRefreshNote">Refresh —</span>
           </div>
           <div class="tracking-live-tag" id="hudPredictiveStrip" style="border-color:rgba(240,136,62,0.4); color:#f0883e; background:rgba(240,136,62,0.1);" data-tooltip="Predictive freight signals: physical port congestion anomalies correlated with forward Baltic spot rates.">
             <span class="tracking-live-dot" style="background:#f0883e;"></span>
@@ -15093,7 +15156,7 @@ html.auth-locked body > *:not(#authGateModal) {
         <div class="tracking-kpi-card" data-tooltip="Latest observed daily commercial vessel arrivals across the IMF PortWatch global network, published with an official 7-day reporting lag." data-tt-type="tracking-hud" data-tt-title="Port Calls Across Universe" data-tt-val="latest observed day · PortWatch expanded feed" data-tt-fresh="" data-tt-desc="Latest observed daily commercial vessel arrivals across the IMF PortWatch global network, published with an official 7-day reporting lag.">
           <div class="tracking-kpi-label">Port Calls <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><line x1="12" y1="1" x2="12" y2="10"/></svg></span></div>
           <div class="tracking-kpi-val" id="hudUniverseCalls">—</div>
-          <div class="tracking-kpi-sub accent" id="hudUniverseCallsSub">IMF AIS &middot; Sep 11 (7d reporting lag)</div>
+          <div class="tracking-kpi-sub accent" id="hudUniverseCallsSub">PortWatch data to — (IMF publishes weekly, ~1 week behind)</div>
         </div>
         <div class="tracking-kpi-card" data-tooltip="Rolling 7-day moving average of daily commercial vessel arrivals across the measured PortWatch universe, smoothing day-of-week cargo handling seasonality." data-tt-type="tracking-hud" data-tt-title="7-Day Average Calls" data-tt-val="calls per day · trailing week" data-tt-fresh="" data-tt-desc="Rolling 7-day moving average of daily commercial vessel arrivals across the measured PortWatch universe, smoothing day-of-week cargo handling seasonality.">
           <div class="tracking-kpi-label">7-Day Avg Calls <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span></div>
@@ -15208,7 +15271,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                   <div>
                     <div class="port-history-title" id="phTitle" style="font-size:14px; font-weight:700; color:#fff;">Port Call History &mdash; IMF PortWatch</div>
-                    <div class="port-history-sub" id="phSub" style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:2px;">43 classic hubs &middot; daily calls 2019&ndash;present &middot; 5Y same-window mean <span id="phLatestWrap" hidden>&middot; latest <span id="phLatest"></span></span></div>
+                    <div class="port-history-sub" id="phSub" style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:2px;">43 classic hubs &middot; daily calls 2019&ndash;present &middot; 5Y same-window mean <span id="phLatestWrap" hidden>&middot; <span id="phLatestLabel">PortWatch data to</span> <span id="phLatest"></span> (IMF publishes weekly, ~1 week behind)</span></div>
                   </div>
                   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <select id="phPortSelect" class="ph-select" onchange="setPortHistoryPort(this.value)" aria-label="Select port for call history" data-tooltip="Strategic maritime hub selector covering 43 classic ports with daily history and 5Y baselines." data-tt-type="portwatch-callout" data-tt-context="note"><!-- populated by initPortHistory --></select>
@@ -17241,7 +17304,7 @@ html.auth-locked body > *:not(#authGateModal) {
         </div>
         <div class="tracking-live-tag">
           <span class="tracking-live-dot"></span>
-          97 MONTHS SEABREEZE ARCHIVE (2018–2026)
+          <span id="offshoreArchiveTag">SEABREEZE INTELLIGENCE ARCHIVE</span>
         </div>
       </div>
 
@@ -17300,10 +17363,10 @@ html.auth-locked body > *:not(#authGateModal) {
 
         <div style="display:flex; gap:6px; align-items:center;">
           <div style="font-size:11px; font-weight:600; color:var(--text-muted); margin-right:4px;">RANGE:</div>
-          <button class="cp-toggle-btn active" id="btnOffshoreRangeAll" onclick="setOffshoreRange('all')" data-tooltip="Full 8-year historical archive from Seabrokers Seabreeze reports (May 2018–August 2026).">Max (8Y)</button>
-          <button class="cp-toggle-btn" id="btnOffshoreRange5y" onclick="setOffshoreRange('5y')" data-tooltip="Medium-term 5-year cyclical lookback (2021–2026).">5Y</button>
-          <button class="cp-toggle-btn" id="btnOffshoreRange3y" onclick="setOffshoreRange('3y')" data-tooltip="3-year rolling trend capturing post-2022 market tightness and dayrate acceleration (2023–2026).">3Y</button>
-          <button class="cp-toggle-btn" id="btnOffshoreRange1y" onclick="setOffshoreRange('1y')" data-tooltip="Trailing 12-month short-term spot chartering momentum (2025–2026).">1Y</button>
+          <button class="cp-toggle-btn active" id="btnOffshoreRangeAll" onclick="setOffshoreRange('all')" data-tooltip="Full historical archive from Seabrokers Seabreeze reports, back to the first monthly assessment.">Max</button>
+          <button class="cp-toggle-btn" id="btnOffshoreRange5y" onclick="setOffshoreRange('5y')" data-tooltip="Medium-term 5-year cyclical lookback.">5Y</button>
+          <button class="cp-toggle-btn" id="btnOffshoreRange3y" onclick="setOffshoreRange('3y')" data-tooltip="3-year rolling trend capturing recent market tightness and dayrate acceleration.">3Y</button>
+          <button class="cp-toggle-btn" id="btnOffshoreRange1y" onclick="setOffshoreRange('1y')" data-tooltip="Trailing 12-month short-term spot chartering momentum.">1Y</button>
         </div>
       </div>
 
@@ -17313,7 +17376,7 @@ html.auth-locked body > *:not(#authGateModal) {
         <div class="offshore-chart-drawer">
           <div class="offshore-drawer-header">
             <div>
-              <h3 style="margin:0 0 4px; font-size:14px; font-weight:700; color:#fff;" id="offshoreChartTitle">North Sea &amp; Global OSV Dayrates (2018–2026)</h3>
+              <h3 style="margin:0 0 4px; font-size:14px; font-weight:700; color:#fff;" id="offshoreChartTitle">North Sea &amp; Global OSV Dayrates</h3>
               <div style="font-size:11px; color:var(--text-muted);" id="offshoreChartSub">Monthly Spot Benchmark Series · Seabrokers Seabreeze Archive</div>
             </div>
             <div style="font-size:11px; color:var(--text-muted); font-family:IBM Plex Mono, monospace;" id="offshoreChartLegendInfo">
@@ -17334,7 +17397,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
                   <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
                 </svg>
-                Monthly OSV Dayrate Ledger (<span id="offshoreLedgerCountBadge">371</span>)
+                Monthly OSV Dayrate Ledger (<span id="offshoreLedgerCountBadge">—</span>)
               </div>
               <input type="text" id="offshoreSearchInput" class="tracking-input" placeholder="Filter month or vessel..." oninput="onOffshoreSearchInput()" style="width:160px;" data-tooltip="Filter ledger records by month (e.g. '2026-08') or vessel category (e.g. 'AHTS', 'PSV').">
             </div>
@@ -17356,7 +17419,7 @@ html.auth-locked body > *:not(#authGateModal) {
               </table>
             </div>
             <div class="tracking-table-footer" style="padding:8px 12px; background:#0e141c; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-              <span id="offshorePageInfo" style="font-size:11px; color:var(--text-muted); font-family:IBM Plex Mono, monospace;">Showing 1–50 of 371 records</span>
+              <span id="offshorePageInfo" style="font-size:11px; color:var(--text-muted); font-family:IBM Plex Mono, monospace;">Loading ledger…</span>
               <div style="display:flex; gap:6px;">
                 <button id="btnOffshorePrev" class="tracking-page-btn" onclick="prevOffshorePage()" data-tooltip="Previous 50 ledger entries.">Prev</button>
                 <button id="btnOffshoreNext" class="tracking-page-btn" onclick="nextOffshorePage()" data-tooltip="Next 50 ledger entries.">Next</button>
@@ -17371,7 +17434,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--yellow);">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
                 </svg>
-                Seabreeze Intelligence Publications (<span id="offshoreReportsCountBadge">97</span>)
+                Seabreeze Intelligence Publications (<span id="offshoreReportsCountBadge">—</span>)
               </div>
               <span style="font-size:var(--fs-micro); color:var(--text-muted); font-family:IBM Plex Mono, monospace;">PDF DOWNLOADS</span>
             </div>
@@ -17899,7 +17962,7 @@ html.auth-locked body > *:not(#authGateModal) {
 
     // Product config
     const PRODUCTS = {
-      bdiy: { label: 'Baltic Dry Index (BDI)', file: 'data/indices/bdiy_historical.csv', color: '#58a6ff', tt: 'Baltic Dry Index (BDI) - the global gold standard for dry bulk freight across Capesize (50%), Panamax (40%), and Supramax (10%) vessels. A primary leading indicator of global industrial demand and raw material trade velocity.' },
+      bdiy: { label: 'Baltic Dry Index (BDI)', file: 'data/indices/bdiy_historical.csv', color: '#58a6ff', tt: 'Baltic Dry Index (BDI) - the global gold standard for dry bulk freight, composed since March 2018 of Capesize (40%), Panamax (30%), and Supramax (30%) time-charter averages. A primary leading indicator of global industrial demand and raw material trade velocity.' },
       bdry_spot: { label: 'BDRY Spot Composite', file: null, color: '#f0c040', computed: true, tt: 'Synthetic BDRY Spot - a weighted composite index based on Solactive methodology (50% Cape, 40% Panamax, 10% Supramax). Serves as the fundamental \'Spot Anchor\' for the BDRY ETF pricing model.' },
       cape: { label: 'Capesize', file: 'data/indices/cape_historical.csv', color: '#3fb950', tt: 'Capesize Vessels (180K DWT) - the heavyweights of the dry bulk fleet, primarily hauling iron ore and coal. Highly sensitive to Chinese infrastructure cycles and global steel production sentiment.' },
       panama: { label: 'Panamax', file: 'data/indices/panama_historical.csv', color: '#d29922', tt: 'Panamax Vessels (82K DWT) - the global workhorse for grain and thermal coal trade. Balanced by seasonal harvest cycles and transit capacity through the Panama and Suez Canals.' },
@@ -17925,6 +17988,9 @@ html.auth-locked body > *:not(#authGateModal) {
 
     // BDRY Spot weights (Solactive index methodology)
     const BDRY_WEIGHTS = { cape: 0.50, panama: 0.40, suprama: 0.10 };
+    // BDI composition since March 2018: Capesize 40 / Panamax 30 / Supramax 30.
+    // Distinct from the BDRY holdings weights above; used for BDI attribution.
+    const BDI_WEIGHTS = { cape: 0.40, panama: 0.30, suprama: 0.30 };
 
     const PRODUCT_KEYS = Object.keys(PRODUCTS);
 
@@ -18403,6 +18469,120 @@ html.auth-locked body > *:not(#authGateModal) {
       chartRegistry[id] = new Chart(canvas.getContext('2d'), config);
       return chartRegistry[id];
     }
+
+    // ---------------------------------------------------------------------
+    // Cargo provenance badges: LIVE only when the card's own data is current.
+    // A monthly series is current when its latest period is >= the previous
+    // calendar month; a weekly/daily series within 10 days. Otherwise the
+    // badge shows "as of <Mon YYYY>" with an amber (est) style instead of a
+    // green LIVE that overstates a feed which may have stopped months ago.
+    // ---------------------------------------------------------------------
+    var BADGE_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function _badgePeriodKey(d) {
+      if (!d) return null;
+      var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+      return y * 100 + m;
+    }
+    function _badgeNow() { return new Date(); }
+    function _badgeParseDate(v) {
+      if (v == null || v === '') return null;
+      var s = String(v).trim();
+      // ISO date or datetime
+      var mIso = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s);
+      if (mIso) return new Date(Date.UTC(+mIso[1], +mIso[2] - 1, mIso[3] ? +mIso[3] : 1));
+      // "Mon YYYY" or "YYYY Qn"
+      var mMon = /^([A-Za-z]{3})[a-z]*\s+(\d{4})$/.exec(s);
+      if (mMon) {
+        var mi = BADGE_MONTHS.map(function (x) { return x.toLowerCase(); }).indexOf(mMon[1].toLowerCase());
+        if (mi >= 0) return new Date(Date.UTC(+mMon[2], mi, 1));
+      }
+      var mQ = /^(\d{4})\s+Q([1-4])$/.exec(s);
+      if (mQ) return new Date(Date.UTC(+mQ[1], (+mQ[2] - 1) * 3, 1));
+      // "Dec 4" (year inferred)
+      var mDM = /^([A-Za-z]{3})[a-z]*\s+(\d{1,2})$/.exec(s);
+      if (mDM) {
+        var mi2 = BADGE_MONTHS.map(function (x) { return x.toLowerCase(); }).indexOf(mDM[1].toLowerCase());
+        if (mi2 >= 0) {
+          var now = _badgeNow();
+          var dt = new Date(Date.UTC(now.getUTCFullYear(), mi2, +mDM[2]));
+          if (dt.getTime() > now.getTime() + 86400000) dt = new Date(Date.UTC(now.getUTCFullYear() - 1, mi2, +mDM[2]));
+          return dt;
+        }
+      }
+      return null;
+    }
+    function _badgeFmtMonth(dt) { return BADGE_MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear(); }
+
+    // Returns 'live' or 'stale' plus display text, for a parsed data date.
+    function cargoBadgeState(dt, cadence) {
+      var now = _badgeNow();
+      if (!dt || isNaN(dt.getTime())) return { level: 'stale', label: 'as of —' };
+      // Reference the PUBLISHED period end exactly as the source states it
+      // (we parse to the first of the month for ordering, add no days here).
+      var ageDays = Math.floor((now.getTime() - dt.getTime()) / 86400000);
+      if (cadence === 'weekly') {
+        return ageDays <= 10
+          ? { level: 'live', label: 'LIVE' }
+          : { level: 'stale', label: 'as of ' + _badgeFmtMonth(dt) };
+      }
+      // monthly (default): latest period must be >= previous calendar month.
+      // Jan -> Feb works, but Aug -> Sep across a year rollover needs the
+      // numeric y*100+m compare (e.g. 202512 >= 202511).
+      var prev = _badgePeriodKey(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)));
+      return _badgePeriodKey(dt) >= prev
+        ? { level: 'live', label: 'LIVE' }
+        : { level: 'stale', label: 'as of ' + _badgeFmtMonth(dt) };
+    }
+
+    // Look a dataset's own last date out of the cargo cache provenance registry.
+    // Covers monthly and weekly series (quarterly/annual are treated as stale
+    // unless their period is the current quarter, which is rare and safe).
+    function cargoDatasetDate(datasetKey) {
+      var cs = (window.DATA && window.DATA.cargoSummary) || {};
+      var reg = (cs.provenance_registry && cs.provenance_registry.datasets) || {};
+      var ds = reg[datasetKey];
+      if (!ds) return null;
+      // as_of is the human month label ("2026-10", "2026 Q1"); max_date is the
+      // first-of-month ordering key. Prefer as_of for display.
+      var raw = ds.as_of || ds.max_date || null;
+      // For monthly series max_date is the first of the month; parse fine.
+      return _badgeParseDate(raw);
+    }
+
+    // Last date in an already-loaded monthly series object (e.g. a
+    // { "2026-10": 12.3 } map or an array of {date: ...} rows). Used for the
+    // cards that are not in the cargo provenance registry.
+    function _lastSeriesDate(series) {
+      if (!series) return null;
+      if (Array.isArray(series)) {
+        for (var i = series.length - 1; i >= 0; i--) {
+          var d = _badgeParseDate(series[i] && (series[i].date || series[i].dateStr));
+          if (d) return d;
+        }
+        return null;
+      }
+      if (typeof series === 'object') {
+        var ks = Object.keys(series).filter(function (k) { return _badgeParseDate(k); }).sort();
+        return ks.length ? _badgeParseDate(ks[ks.length - 1]) : null;
+      }
+      return null;
+    }
+    window._lastSeriesDate = _lastSeriesDate;
+
+    function setCargoBadge(el, datasetKey, cadence) {
+      if (!el) return;
+      var state = cargoBadgeState(cargoDatasetDate(datasetKey), cadence || 'monthly');
+      el.textContent = state.label;
+      el.className = state.level === 'live' ? 'cargo-badge-live' : 'cargo-badge-est';
+      el.style.fontSize = el.style.fontSize || '11px';
+      el.setAttribute('data-tt-type', 'cargo-generic-card');
+      el.setAttribute('data-tt-title', 'Data feed status');
+      el.setAttribute('data-tt-val', state.level === 'live' ? 'Current as of its publication cadence' : 'Showing the latest published period');
+      el.setAttribute('data-tt-note', 'LIVE means the latest period is current for that feed\'s cadence; otherwise the badge shows the data month last received.');
+    }
+    window.cargoDatasetDate = cargoDatasetDate;
+    window.cargoBadgeState = cargoBadgeState;
 
     // Aligned data cache: memoize expensive date-join passes per (chartKey, productKey, viewMode)
     var _alignedCache = {};
@@ -19266,6 +19446,8 @@ html.auth-locked body > *:not(#authGateModal) {
                     if (pcLatest) {
                       var phLatestEl = document.getElementById('phLatest');
                       if (phLatestEl) { phLatestEl.textContent = pcLatest; if (phLatestEl.parentElement) phLatestEl.parentElement.hidden = false; }
+                      var phLabelEl = document.getElementById('phLatestLabel');
+                      if (phLabelEl) phLabelEl.textContent = 'PortWatch data to';
                     }
                   }
                 } else {
@@ -19286,7 +19468,7 @@ html.auth-locked body > *:not(#authGateModal) {
     function renderTrackingHUDRefreshNote() {
       var el = document.getElementById('trackingHUDRefreshNote') || document.getElementById('hudRefreshNote');
       var ts = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      if (el) el.textContent = 'Updated ' + ts;
+      if (el) { el.textContent = 'Page loaded ' + ts; el.title = 'Time this page was opened (your clock). Data dates are shown on each card.'; }
       var cards = document.querySelectorAll('[data-tt-type="tracking-hud"]');
       cards.forEach(function (card) {
         if (!card.getAttribute('data-tt-fresh')) {
@@ -19750,6 +19932,7 @@ html.auth-locked body > *:not(#authGateModal) {
             DATA.commodityFlowMatrix = matrixResp.value;
           }
           try { if (typeof updateCargoHud === 'function') updateCargoHud(); } catch (e) {}
+          try { if (typeof updateCargoBadges === 'function') updateCargoBadges(); } catch (e) {}
         } catch (e) {
           console.warn('[cargo cache fetch]', e);
         }
@@ -19828,6 +20011,9 @@ html.auth-locked body > *:not(#authGateModal) {
       try {
         if (typeof fetchSignalBaseRates === 'function') {
           fetchSignalBaseRates();
+        }
+        if (typeof renderSignalBaseRateCopy === 'function') {
+          renderSignalBaseRateCopy();
         }
         // Load Tier 1 dashboard master view manifest (201 KB, <= 250 KB target)
         const masterResp = await fetch('data/views/dashboard_master.json');
@@ -20194,6 +20380,59 @@ function buildMaster() {
         b.n.toLocaleString('en-US') + ') against ' + f(u.mean_pct) +
         '% for any random day. Base rate, not a forecast.';
     }
+
+    // Fill the static methodology/tooltip copy with the numbers actually in
+    // signal_base_rates.json (first measurable date, series start, n). Elements
+    // carry data-sbr-* placeholders; if the fetch fails the numbers are simply
+    // left out rather than showing a stale hard-coded figure.
+    function renderSignalBaseRateCopy() {
+      fetchSignalBaseRates().then(function (d) {
+        if (!d || !d.header) return;
+        var h = d.header;
+        var uncond = (d.buckets || {}).unconditional || {};
+        var nTxt = (typeof uncond.n === 'number') ? uncond.n.toLocaleString('en-US') : '';
+        var sinceYr = (h.first_measurable || '').slice(0, 4);
+        var startYr = (h.series_start || '').slice(0, 4);
+        // Inline copy: replace the text with the measured strings. On a failed
+        // fetch we leave the static placeholder (which carries no numbers)
+        // rather than deleting it, so labels never disappear.
+        document.querySelectorAll('[data-sbr]').forEach(function (el) {
+          var mode = el.getAttribute('data-sbr');
+          var txt = '';
+          if (mode === 'since') {
+            txt = sinceYr ? ('Backtested on BDI since ' + sinceYr + (nTxt ? ' (n=' + nTxt + ')' : '') + ': ') : '';
+          } else if (mode === 'dataset-start') {
+            txt = startYr ? ('since the dataset begins (' + startYr + ')') : '';
+          } else if (mode === 'series-start') {
+            txt = sinceYr ? ('since ' + sinceYr) : '';
+          }
+          if (txt) el.textContent = txt;
+        });
+        // Tooltips carry the same clauses: strip the old clause, then append the
+        // measured one as its own sentence. If the fetch produced no numbers the
+        // clause is left out entirely (no stale year). Splitting on '.' is unsafe
+        // because z-score text contains decimals.
+        var sbrClauses = {
+          'dataset-start': startYr ? ('History starts ' + startYr + '.') : '',
+          'series-start': sinceYr ? ('Standardised backtest starts ' + sinceYr + ' (BDI series from ' + (startYr || '1985') + ').') : ''
+        };
+        document.querySelectorAll('[data-tt-sbr]').forEach(function (el) {
+          var mode = el.getAttribute('data-tt-sbr');
+          var tip = el.getAttribute('data-tooltip');
+          if (!tip) return;
+          var clause = sbrClauses[mode] || '';
+          var base = tip
+            .replace(/\s*since the dataset begins(\s*\([^)]*\))?/i, '')
+            .replace(/\s*since 2008\b/i, '')
+            .replace(/\s+\./g, '.')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+          if (base && !/[.!?]$/.test(base)) base += '.';
+          el.setAttribute('data-tooltip', base + (clause ? ' ' + clause : ''));
+        });
+      }).catch(function () {});
+    }
+    window.renderSignalBaseRateCopy = renderSignalBaseRateCopy;
 
     function tradingSignal(stats) {
       if (!stats) return { label: 'Mid-range', text: '<svg class="signal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mid-range', cls: 'signal-wait signal-mid' };
@@ -23868,39 +24107,49 @@ function buildMaster() {
       // We probe both the deployed local path and raw.githubusercontent.com in parallel,
       // selecting whichever payload has the most recent timestamp. This eliminates
       // GitHub Pages deployment latency (~3-4 min) so fresh commits are seen instantly.
-      try {
-        const fetchPayload = async (url, timeoutMs) => {
-          const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-          if (!r.ok) throw new Error('!ok');
-          const data = await r.json();
-          const q = data?.quotes?.[ticker];
-          if (q && q.price != null) {
-            const timeVal = new Date(q.market_time_utc || data.updated_at_utc || 0).getTime();
-            return {
-              meta: {
-                regularMarketPrice: q.price,
-                regularMarketChangePercent: q.change_percent,
-                previousClose: q.previous_close,
-                symbol: ticker,
-                marketTimeUtc: q.market_time_utc
-              },
-              source: 'cached',
-              timeVal: isNaN(timeVal) ? 0 : timeVal,
-              payload: data
-            };
-          }
-          throw new Error('nodata');
-        };
+      // Cold loads on mobile routinely take longer than 3 s, so the first probe gets
+      // 10 s; if both fail we retry once before declaring the quote STALE.
+      const fetchPayload = async (url, timeoutMs) => {
+        const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+        if (!r.ok) throw new Error('!ok');
+        const data = await r.json();
+        const q = data?.quotes?.[ticker];
+        if (q && q.price != null) {
+          const timeVal = new Date(q.market_time_utc || data.updated_at_utc || 0).getTime();
+          return {
+            meta: {
+              regularMarketPrice: q.price,
+              regularMarketChangePercent: q.change_percent,
+              previousClose: q.previous_close,
+              symbol: ticker,
+              marketTimeUtc: q.market_time_utc
+            },
+            source: 'cached',
+            timeVal: isNaN(timeVal) ? 0 : timeVal,
+            payload: data
+          };
+        }
+        throw new Error('nodata');
+      };
 
-        const probeRepoCache = () => fetchPayload(`data/etf/live_quotes.json?_t=${Date.now()}`, 3000);
-        const probeRawGit = () => fetchPayload(`https://raw.githubusercontent.com/yieldchaser/Shipping/main/data/etf/live_quotes.json?_t=${Date.now()}`, 3500);
-
+      const probeOnce = async () => {
+        const probeRepoCache = () => fetchPayload(`data/etf/live_quotes.json?_t=${Date.now()}`, 10000);
+        const probeRawGit = () => fetchPayload(`https://raw.githubusercontent.com/yieldchaser/Shipping/main/data/etf/live_quotes.json?_t=${Date.now()}`, 10000);
         const results = await Promise.allSettled([probeRawGit(), probeRepoCache()]);
-        const candidates = results
+        return results
           .filter(r => r.status === 'fulfilled' && r.value?.meta?.regularMarketPrice != null)
           .map(r => r.value)
           .sort((a, b) => b.timeVal - a.timeVal);
+      };
 
+      try {
+        let candidates = [];
+        try { candidates = await probeOnce(); } catch (e) { candidates = []; }
+        if (!candidates.length) {
+          // One retry: the first cold request often times out while DNS/TLS warms up.
+          try { candidates = await probeOnce(); } catch (e) { candidates = []; }
+        }
+        if (_quoteVers[ticker] !== qVer) return; // superseded by a newer fetch
         if (candidates.length > 0) {
           const best = candidates[0];
           meta = best.meta;
@@ -24012,11 +24261,20 @@ function buildMaster() {
         }
         if (badge) {
           var staleMins = _lastEtfFetchTime ? Math.round((Date.now() - _lastEtfFetchTime) / 60000) : '?';
-          badge.textContent = '● STALE ' + (staleMins > 0 ? (staleMins + 'm+') : '') + ' (live unavailable)';
+          // The price fallback below prints "as of <market_time_utc date>" (not the
+          // build date), so say when that official quote was struck rather than
+          // implying the feed is broken today.
+          var _staleAsOf = '';
+          var _sq = DATA.etfLiveQuotes && DATA.etfLiveQuotes.quotes && DATA.etfLiveQuotes.quotes[ticker];
+          if (_sq && _sq.market_time_utc) {
+            var _sd = new Date(_sq.market_time_utc);
+            if (!isNaN(_sd.getTime())) _staleAsOf = _sd.toLocaleDateString([], { month: 'short', day: 'numeric' });
+          }
+          badge.textContent = '● STALE ' + (staleMins > 0 ? (staleMins + 'm+') : '') + (_staleAsOf ? ' · as of ' + _staleAsOf : '') + ' (live unavailable)';
           badge.style.display = 'inline-block';
           badge.style.background = 'rgba(248, 81, 73, 0.15)';
           badge.style.color = '#f85149';
-          badge.setAttribute('data-tooltip', 'Live quote could not be fetched. Showing last confirmed session close; retries every 5 minutes.');
+          badge.setAttribute('data-tooltip', 'Live quote could not be fetched after a retry. Showing the last confirmed session close' + (_staleAsOf ? ' from ' + _staleAsOf : '') + '; retries every 5 minutes.');
         }
       }
     }
@@ -24321,9 +24579,9 @@ function buildMaster() {
         <div class="etf-metric-label">NAV</div>
         <div class="etf-metric-value etf-nav-val" id="etfNav_${etfKey}">-</div>
       </div>
-      <div class="etf-metric" data-tooltip="Annual fund expense ratio covering advisory, management, custody, administrative, and exchange clearing fees deducted from fund assets.">
+      <div class="etf-metric" data-tooltip="Total annual fund operating expenses (after the contractual expense cap) from the SEC prospectus, deducted from fund assets. Source: ${(ETF_FUND_FACTS[(etfKey||'').toLowerCase()]||{}).src || 'SEC prospectus'}.">
         <div class="etf-metric-label">Expense Ratio</div>
-        <div class="etf-metric-value" style="color:var(--text-muted)">3.50%</div>
+        <div class="etf-metric-value" style="color:var(--text-muted)">${(ETF_FUND_FACTS[(etfKey||'').toLowerCase()] && ETF_FUND_FACTS[(etfKey||'').toLowerCase()].terPct != null) ? ETF_FUND_FACTS[(etfKey||'').toLowerCase()].terPct.toFixed(2) + '%' : 'n/a'}</div>
       </div>
       <div class="etf-metric" data-tooltip="Target Exposure Ratio = Total Futures Notional / Net Assets. Targets approximately 100% unleveraged direct exposure to the freight index.">
         <div class="etf-metric-label">Exposure Ratio</div>
@@ -25799,7 +26057,7 @@ function buildMaster() {
           '<div class="stat-value ' + pctColor(stats.pctl5y) + '">' + (stats.pctl5y * 100).toFixed(1) + '%</div>' +
           '</div>' +
           '<div class="stat-card sc-zscore" style="min-width:110px">' +
-          '<div class="stat-label" data-tooltip="Seasonal Variance for ' + prod.label + ' - standard deviations away (' + stats.zScore.toFixed(2) + 'σ) from the historical mean for this exact calendar day since 2008. Spots \'unseasonal\' freight rallies.">Z-Score</div>' +
+          '<div class="stat-label" data-tooltip="Seasonal Variance for ' + prod.label + ' - standard deviations away (' + stats.zScore.toFixed(2) + 'σ) from the historical mean for this exact calendar day." data-tt-sbr="series-start">Z-Score</div>' +
           '<div class="stat-value ' + (stats.zScore < -1 ? 'val-red' : stats.zScore > 1 ? 'val-green' : 'val-yellow') + '">' + stats.zScore.toFixed(2) + '</div>' +
           '</div>' +
           '<div class="stat-card sc-drawdown" style="min-width:110px">' +
@@ -30880,7 +31138,7 @@ function buildMaster() {
           const kt = importKtMap[latestDate];
           const cTxt = (c != null) ? `<strong>${Math.round(c).toLocaleString('en-US')}</strong>` : '<strong>n/a</strong>';
           const ktTxt = (kt != null) ? `<strong>${Math.round(kt).toLocaleString('en-US')} kt</strong>` : '<strong>n/a</strong>';
-          badge.innerHTML = `Daily Port Calls: ${cTxt} | Dry-Bulk Imports: ${ktTxt} (${latestDate})`;
+          badge.innerHTML = `Daily Port Calls: ${cTxt} | Dry-Bulk Imports: ${ktTxt} · PortWatch data to ${latestDate} (IMF publishes weekly, ~1 week behind)`;
         }
         badge.style.color = 'var(--accent)';
       }
@@ -32360,8 +32618,18 @@ function renderFearnleysSnpTable() {
           (pv.span ? ' · ' + pv.span : '') + (unitParts.length ? ' · ' + unitParts.join(' & ') : '');
       }
       if (badgeEl) {
-        badgeEl.textContent = 'LIVE';
-        badgeEl.className = 'cargo-badge-live';
+        // Volume is the longer-cadence side of the pair; judge by whichever
+        // of the two series is older and past its cadence.
+        var vDate = cargoDatasetDate('brazil_exports');
+        var fDate = _lastSeriesDate(pairData.months && pairData.freight_data
+          ? pairData.months.map(function (m, i) { return { date: m, v: pairData.freight_data[i] }; })
+            .filter(function (x) { return x.v != null; })
+          : null);
+        var useDate = vDate;
+        if (fDate && (!useDate || fDate.getTime() < useDate.getTime())) useDate = fDate;
+        var fst = cargoBadgeState(useDate, 'monthly');
+        badgeEl.textContent = fst.label;
+        badgeEl.className = fst.level === 'live' ? 'cargo-badge-live' : 'cargo-badge-est';
       }
 
       destroyChart('flagshipOriginFreightChart');
@@ -32776,14 +33044,19 @@ function renderFearnleysSnpTable() {
           if (badge && env.years && env.years[env.latest_year]) {
             var lastV = env.years[env.latest_year].filter(v => v !== null).slice(-1)[0];
             var period = getLatestPeriodLabel(env.months, env.years[env.latest_year], env.latest_year);
-            if (lastV != null) badge.innerHTML = 'Port Hedland: <strong>' + lastV + ' Mt/mo</strong> (' + period + ')';
+            // Make the data month explicit so the card can never read as "now".
+            if (lastV != null) badge.innerHTML = 'Port Hedland: <strong>' + lastV + ' Mt/mo</strong> (data month ' + (period || '—') + ')';
           }
         }
         var destDt = (ppa.latest_destinations && ppa.latest_destinations.date) || 'August 2026';
         var destTitle = document.getElementById('ppaDestinationTitle');
         if (destTitle) destTitle.textContent = 'Port Hedland Export Destinations (' + destDt + ')';
         var destBadge = document.getElementById('ppaDestinationBadge');
-        if (destBadge) destBadge.textContent = 'LIVE ' + destDt.toUpperCase();
+        if (destBadge) {
+          setCargoBadge(destBadge, 'pilbara_iron_ore', 'monthly');
+          var destMonth = (ppa.latest_destinations && ppa.latest_destinations.date) || destDt;
+          if (destMonth) destBadge.textContent = destBadge.textContent + ' · ' + destMonth;
+        }
 
         if (ppa.latest_destinations && ppa.latest_destinations.destinations) {
           var destGrid = document.getElementById('ppaDestinationsGrid');
@@ -34198,8 +34471,83 @@ function renderFearnleysSnpTable() {
       }
     }
 
+    // Static provenance-strip badges, bound to the dataset each card renders.
+    // The old markup stamped every strip "LIVE"; several feeds (Brazil/cargo
+    // monthly files, REQ quarterly, landed-cost ERS) are commonly 1+ months
+    // behind, so the badge now reflects the card's own data date.
+    var CARGO_BADGE_BINDINGS = {
+      flagshipOriginFreightContainer: ['brazil_exports', 'monthly'],
+      commodityMatrixContainer: ['commodity_flow_matrix', 'monthly'],
+      brazilExportsContainer: ['brazil_exports', 'monthly'],
+      ppaThroughputContainer: ['pilbara_iron_ore', 'monthly'],
+      majorMinersContainer: ['pilbara_iron_ore', 'monthly'],   // miners_quarterly - judge by latest month
+      eiaExportsContainer: ['us_crude_exports', 'weekly'],
+      newcastleCoalContainer: ['newcastle_coal', 'monthly'],
+      indonesiaCoalContainer: ['indonesia_coal', 'monthly'],
+      guineaBauxiteContainer: ['guinea_bauxite', 'monthly'],
+      australiaReqContainer: ['australia_req', 'monthly'],
+      argentinaGrainContainer: ['argentina_grain', 'monthly'],
+      usdaExportSalesContainer: ['usda_export_commitments', 'weekly'],
+      usdaInspectionsContainer: ['usda_grain_inspections', 'weekly'],
+      vesselQueueContainer: ['usda_loading_queues', 'weekly'],
+      grainFreightContainer: ['usda_export_commitments', 'weekly'],
+      whoFeedsChinaContainer: ['who_feeds_china', 'monthly'],
+      chinaBulletinContainer: ['china_customs_bulletin', 'monthly'],
+      brazilDestContainer: ['brazil_destinations', 'monthly'],
+      worldSteelContainer: ['world_steel', 'monthly'],
+      restockingContainer: ['__iron_ore_restocking', 'daily'],
+      commodityContainer: ['__commodity_monthly', 'monthly'],
+      containerIndexContainer: ['__clci', 'daily']
+    };
+
+    function _badgeDataDate(key) {
+      if (key === '__iron_ore_restocking') return _lastSeriesDate(window.DATA && window.DATA.ironOreRestocking);
+      if (key === '__commodity_monthly') return _lastSeriesDate(_commodityData);
+      if (key === '__clci') {
+        var d = _lastSeriesDate(window.DATA && window.DATA.fbx);
+        var c = _lastSeriesDate(window.DATA && window.DATA.raw && window.DATA.raw['clci']);
+        if (c && (!d || c.getTime() > d.getTime())) d = c;
+        return d;
+      }
+      return cargoDatasetDate(key);
+    }
+
+    function updateCargoBadges() {
+      Object.keys(CARGO_BADGE_BINDINGS).forEach(function (containerId) {
+        var container = document.getElementById(containerId);
+        if (!container) return;
+        var badges = container.querySelectorAll('.cargo-provenance-strip .cargo-badge-live, .cargo-provenance-strip .cargo-badge-est');
+        if (!badges.length) return;
+        var b = CARGO_BADGE_BINDINGS[containerId];
+        var dt = _badgeDataDate(b[0]);
+        var state = cargoBadgeState(dt, b[1]);
+        badges.forEach(function (el) {
+          el.textContent = state.label;
+          el.className = state.level === 'live' ? 'cargo-badge-live' : 'cargo-badge-est';
+        });
+      });
+      // Header HUD cards: the four strip badges mirror the card data above.
+      var hudBind = [
+        ['cargoHudIronOre', 'pilbara_iron_ore', 'monthly'],
+        ['cargoHudGrains', 'usda_export_commitments', 'weekly'],
+        ['cargoHudFixtures', 'commodity_flow_matrix', 'monthly'],
+        ['cargoHudC3C5Spread', 'brazil_exports', 'monthly']
+      ];
+      hudBind.forEach(function (hb) {
+        var card = document.getElementById(hb[0]);
+        if (!card) return;
+        var badge = card.closest('.cargo-hud-card') && card.closest('.cargo-hud-card').querySelector('.cargo-badge-live, .cargo-badge-est');
+        if (!badge) return;
+        var st = cargoBadgeState(cargoDatasetDate(hb[1]), hb[2]);
+        badge.textContent = st.label;
+        badge.className = st.level === 'live' ? 'cargo-badge-live' : 'cargo-badge-est';
+      });
+    }
+    window.updateCargoBadges = updateCargoBadges;
+
     function renderCargoTab() {
       try { updateCargoHud(); } catch (e) { console.error("[Cargo HUD]", e); }
+      try { updateCargoBadges(); } catch (e) { console.error("[Cargo badges]", e); }
       var dead = function () { return window.currentTab !== 'cargo'; };
       try { renderFlagshipOriginFreightChart(); } catch (e) { console.error('[Cargo Flagship]', e); }
       if (dead()) return;
@@ -36824,6 +37172,15 @@ function renderSignalsTab(productKey) {
       refreshOrePick(true);
 
       var rows = DATA.sgxIronOreForward || [];
+      var countBadge = document.getElementById('ironOreFwdCountBadge');
+      var endTenor = '';
+      if (rows.length) {
+        var lastRow = rows[rows.length - 1];
+        endTenor = (lastRow.delivery_month && lastRow.delivery_year) ? (lastRow.delivery_month + ' ' + lastRow.delivery_year) : '';
+      }
+      if (countBadge) {
+        countBadge.textContent = rows.length ? (rows.length + ' Contracts' + (endTenor ? ' · prompt to ' + endTenor : '')) : '—';
+      }
       if (!rows.length) {
         if (noDataEl) noDataEl.style.display = '';
         canvas.style.display = 'none';
@@ -37995,17 +38352,22 @@ function renderSignalsTab(productKey) {
       const labels = displayRows.map(r => fmtDate(r.date));
 
       // --- Compute contributions ---
+      // BDI itself is a 40/30/30 Capesize/Panamax/Supramax blend. Contribution
+      // = weight x class daily % change, normalised by the weighted index level
+      // so the three bars sum to the BDI's own % change.
+      const bdiWeightedTotal = r => (r.cape != null && r.panama != null && r.suprama != null)
+        ? (BDI_WEIGHTS.cape * r.cape + BDI_WEIGHTS.panama * r.panama + BDI_WEIGHTS.suprama * r.suprama) : null;
       const capeContrib = displayRows.map(r => {
-        const tot = r.bdry_spot || (r.cape != null && r.panama != null && r.suprama != null ? (BDRY_WEIGHTS.cape * r.cape + BDRY_WEIGHTS.panama * r.panama + BDRY_WEIGHTS.suprama * r.suprama) : null);
-        return (r.cape_change != null && r.cape != null && tot > 0) ? (BDRY_WEIGHTS.cape * r.cape * r.cape_change) / tot : (r.cape_change != null ? r.cape_change * BDRY_WEIGHTS.cape : 0);
+        const tot = bdiWeightedTotal(r);
+        return (r.cape_change != null && r.cape != null && tot > 0) ? (BDI_WEIGHTS.cape * r.cape * r.cape_change) / tot : (r.cape_change != null ? r.cape_change * BDI_WEIGHTS.cape : 0);
       });
       const panaContrib = displayRows.map(r => {
-        const tot = r.bdry_spot || (r.cape != null && r.panama != null && r.suprama != null ? (BDRY_WEIGHTS.cape * r.cape + BDRY_WEIGHTS.panama * r.panama + BDRY_WEIGHTS.suprama * r.suprama) : null);
-        return (r.panama_change != null && r.panama != null && tot > 0) ? (BDRY_WEIGHTS.panama * r.panama * r.panama_change) / tot : (r.panama_change != null ? r.panama_change * BDRY_WEIGHTS.panama : 0);
+        const tot = bdiWeightedTotal(r);
+        return (r.panama_change != null && r.panama != null && tot > 0) ? (BDI_WEIGHTS.panama * r.panama * r.panama_change) / tot : (r.panama_change != null ? r.panama_change * BDI_WEIGHTS.panama : 0);
       });
       const supraContrib = displayRows.map(r => {
-        const tot = r.bdry_spot || (r.cape != null && r.panama != null && r.suprama != null ? (BDRY_WEIGHTS.cape * r.cape + BDRY_WEIGHTS.panama * r.panama + BDRY_WEIGHTS.suprama * r.suprama) : null);
-        return (r.suprama_change != null && r.suprama != null && tot > 0) ? (BDRY_WEIGHTS.suprama * r.suprama * r.suprama_change) / tot : (r.suprama_change != null ? r.suprama_change * BDRY_WEIGHTS.suprama : 0);
+        const tot = bdiWeightedTotal(r);
+        return (r.suprama_change != null && r.suprama != null && tot > 0) ? (BDI_WEIGHTS.suprama * r.suprama * r.suprama_change) / tot : (r.suprama_change != null ? r.suprama_change * BDI_WEIGHTS.suprama : 0);
       });
 
       // --- Helper: rolling sum over last N days ---
@@ -38066,9 +38428,9 @@ function renderSignalsTab(productKey) {
       if (mode === 'daily') {
         // Compute badge in daily mode too (using last 30 data points)
         const all = rows;
-        const last30cape = all.slice(-30).map(r => r.cape_change * BDRY_WEIGHTS.cape);
-        const last30pana = all.slice(-30).map(r => r.panama_change * BDRY_WEIGHTS.panama);
-        const last30supra = all.slice(-30).map(r => r.suprama_change * BDRY_WEIGHTS.suprama);
+        const last30cape = all.slice(-30).map(r => r.cape_change * BDI_WEIGHTS.cape);
+        const last30pana = all.slice(-30).map(r => r.panama_change * BDI_WEIGHTS.panama);
+        const last30supra = all.slice(-30).map(r => r.suprama_change * BDI_WEIGHTS.suprama);
         const sum = arr => arr.reduce((a, b) => a + (b || 0), 0);
         const divergence = sum(last30cape) - (sum(last30pana) + sum(last30supra));
         const badge = document.getElementById('bdiDivergenceBadge');
@@ -40032,11 +40394,11 @@ function _paintBrief(el, tsEl, data) {
         if (!bias) return '';
         const b = String(bias).toUpperCase();
         let cls = 'bias-neutral', label = b.replace(/_/g, ' ');
-        if (b.includes('LONG') && !b.includes('SPREAD')) { cls = 'bias-long'; label = '▲ Lean: buy'; }
-        else if (b.includes('SHORT') && !b.includes('SPREAD')) { cls = 'bias-short'; label = '▼ Lean: sell'; }
-        else if (b.includes('SPREAD')) { cls = 'bias-spread'; label = 'Lean: ' + label.toLowerCase(); }
-        else { label = '● Lean: ' + label.toLowerCase(); }
-        return `<span class="brief-badge-bias ${cls}">${esc(label)}</span>`;
+        if (b.includes('LONG') && !b.includes('SPREAD')) { cls = 'bias-long'; label = '▲ Short-term rates: firm'; }
+        else if (b.includes('SHORT') && !b.includes('SPREAD')) { cls = 'bias-short'; label = '▼ Short-term rates: soft'; }
+        else if (b.includes('SPREAD')) { cls = 'bias-spread'; label = 'Spread setup: ' + label.toLowerCase(); }
+        else { label = '● Short-term rates: ' + label.toLowerCase(); }
+        return `<span class="brief-badge-bias ${cls}" data-tooltip="Short-term read of rates and broker tone (days to weeks). Not a buy/sell call: the call is the cycle phase at the top of the Intelligence tab.">${esc(label)}</span>`;
       }
 
       function momentumBadgeHtml(grade) {
@@ -42207,7 +42569,7 @@ function _paintBrief(el, tsEl, data) {
             label: "Cash collateral Treasury yield vs Total Expense Ratio"
           },
           {
-            q: "What are the CME and SGX clearing house initial margin (15%) and daily variation margin requirements for " + fundUpper + " futures holdings?",
+            q: "What are the CME and SGX clearing house initial margin and daily variation margin requirements for " + fundUpper + " futures holdings?",
             label: "CME & SGX clearing house margin requirements"
           },
           {
@@ -42469,13 +42831,26 @@ function _paintBrief(el, tsEl, data) {
       var dateBadge = document.getElementById('etfBriefDateBadge');
       if (dateBadge && data.brief_date) dateBadge.textContent = data.brief_date;
 
-      // Update engine badge
+      // Update engine badge from the brief's own generation record. A template
+      // brief is deterministic Python, not an LLM, so it must not claim "AI Grounded".
       var engBadge = document.getElementById('etfBriefEngineBadge');
       if (engBadge && data.generation) {
+        var genMode = String(data.generation.mode || '').toLowerCase();
         var prov = (data.generation.provider_used || 'LLM').toUpperCase();
         var mod = data.generation.model ? (' (' + data.generation.model + ')') : '';
-        engBadge.innerHTML = '<svg width="8" height="8" viewBox="0 0 24 24" fill="#3fb950"><circle cx="12" cy="12" r="12"/></svg> AI Grounded';
-        engBadge.setAttribute('data-tooltip', 'Synthesized via ' + prov + mod + ' server pipeline. Zero client-side API keys required.');
+        if (genMode === 'template') {
+          engBadge.innerHTML = '<svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" opacity="0.7"><circle cx="12" cy="12" r="12"/></svg> Template (no AI)';
+          engBadge.style.background = 'rgba(139,148,158,0.15)';
+          engBadge.style.color = 'var(--text-muted)';
+          engBadge.style.borderColor = 'var(--border)';
+          engBadge.setAttribute('data-tooltip', 'Generated by the deterministic template model (no LLM provider was available). Numbers are computed directly from the market CSVs.');
+        } else {
+          engBadge.innerHTML = '<svg width="8" height="8" viewBox="0 0 24 24" fill="#3fb950"><circle cx="12" cy="12" r="12"/></svg> AI Grounded';
+          engBadge.style.background = 'rgba(63,185,80,0.15)';
+          engBadge.style.color = '#3fb950';
+          engBadge.style.borderColor = 'rgba(63,185,80,0.3)';
+          engBadge.setAttribute('data-tooltip', 'Synthesized via ' + prov + mod + ' server pipeline. Zero client-side API keys required.');
+        }
       }
 
       var esc = function(str) {
@@ -42520,11 +42895,13 @@ function _paintBrief(el, tsEl, data) {
       var bdryPromptPx = bdryH.prompt_contract?.price ? ('$' + Number(bdryH.prompt_contract.price).toLocaleString('en-US') + '/d') : (snap.capesize?.value ? ('$' + Number(snap.capesize.value).toLocaleString('en-US') + '/d') : 'n/a');
       var bdryNextName = bdryH.next_contract?.name ? bdryH.next_contract.name.replace(/Capesize 5TC FFA 180kt Timecharter Average M /i, '').replace(/ INDEX/i, '').trim() : 'Next Month';
       var bdryNextPx = bdryH.next_contract?.price ? ('$' + Number(bdryH.next_contract.price).toLocaleString('en-US') + '/d') : 'n/a';
-      var bdryRollYield = (typeof bdryH.implied_roll_yield_pct === 'number') ? bdryH.implied_roll_yield_pct : 0;
-      var bdryRegime = bdryH.curve_regime || (bdryRollYield > 0 ? 'BACKWARDATION_CARRY' : (bdryRollYield < 0 ? 'CONTANGO_DRAG' : 'FLAT'));
-      var bdryRegimeLabel = bdryRegime === 'BACKWARDATION_CARRY' ? ('+' + bdryRollYield.toFixed(2) + '%/mo Backwardation Carry') : (bdryRollYield.toFixed(2) + '%/mo Contango Friction');
-      var bdryRegimeBg = bdryRollYield >= 0 ? 'rgba(63,185,80,0.15)' : 'rgba(210,153,34,0.15)';
-      var bdryRegimeColor = bdryRollYield >= 0 ? '#3fb950' : '#e3b341';
+      var bdryRollYield = (typeof bdryH.implied_roll_yield_pct === 'number') ? bdryH.implied_roll_yield_pct : null;
+      var bdryRollKnown = bdryRollYield != null;
+      var bdryRegime = bdryH.curve_regime || (bdryRollKnown ? (bdryRollYield > 0 ? 'BACKWARDATION_CARRY' : (bdryRollYield < 0 ? 'CONTANGO_DRAG' : 'FLAT')) : 'FLAT');
+      var bdryRegimeLabel = !bdryRollKnown ? 'n/a' :
+        (bdryRegime === 'BACKWARDATION_CARRY' ? ('+' + bdryRollYield.toFixed(2) + '%/mo Backwardation Carry') : (bdryRollYield.toFixed(2) + '%/mo Contango Friction'));
+      var bdryRegimeBg = !bdryRollKnown ? 'rgba(139,148,158,0.12)' : (bdryRollYield >= 0 ? 'rgba(63,185,80,0.15)' : 'rgba(210,153,34,0.15)');
+      var bdryRegimeColor = !bdryRollKnown ? 'var(--text-muted)' : (bdryRollYield >= 0 ? '#3fb950' : '#e3b341');
       var bdryHurdleText = bdryH.holding_bet_summary_30d || '60-day position requires physical Capesize spot settlements to average above forward marks to overcome roll friction.';
       
       var bdryCapePrompt = bdryH.prompt_contract?.price ? ('$' + Number(bdryH.prompt_contract.price).toLocaleString('en-US') + '/d') : (snap.capesize?.value ? (Number(snap.capesize.value).toLocaleString('en-US') + ' pts') : 'n/a');
@@ -42533,17 +42910,19 @@ function _paintBrief(el, tsEl, data) {
 
       // BWET dynamic values
       var bwetPromptName = bwetH.prompt_contract?.name ? bwetH.prompt_contract.name.replace(/TD3C FFA 270kt Middle East Gulf to China USD\/MT M /i, '').replace(/ INDEX/i, '').trim() : 'Prompt Month';
-      var bwetPromptPx = bwetH.prompt_contract?.price ? ('WS ' + Number(bwetH.prompt_contract.price).toFixed(1)) : 'n/a';
+      var bwetPromptPx = bwetH.prompt_contract?.price ? (Number(bwetH.prompt_contract.price).toFixed(3) + ' USD/MT') : 'n/a';
       var bwetNextName = bwetH.next_contract?.name ? bwetH.next_contract.name.replace(/TD3C FFA 270kt Middle East Gulf to China USD\/MT M /i, '').replace(/ INDEX/i, '').trim() : 'Next Month';
-      var bwetNextPx = bwetH.next_contract?.price ? ('WS ' + Number(bwetH.next_contract.price).toFixed(1)) : 'n/a';
-      var bwetRollYield = (typeof bwetH.implied_roll_yield_pct === 'number') ? bwetH.implied_roll_yield_pct : 0;
-      var bwetRegime = bwetH.curve_regime || (bwetRollYield > 0 ? 'BACKWARDATION_CARRY' : (bwetRollYield < 0 ? 'CONTANGO_DRAG' : 'FLAT'));
-      var bwetRegimeLabel = bwetRegime === 'BACKWARDATION_CARRY' ? ('+' + bwetRollYield.toFixed(2) + '%/mo Backwardation Carry') : (bwetRollYield.toFixed(2) + '%/mo Contango Friction');
-      var bwetRegimeBg = bwetRollYield >= 0 ? 'rgba(63,185,80,0.15)' : 'rgba(210,153,34,0.15)';
-      var bwetRegimeColor = bwetRollYield >= 0 ? '#3fb950' : '#e3b341';
+      var bwetNextPx = bwetH.next_contract?.price ? (Number(bwetH.next_contract.price).toFixed(3) + ' USD/MT') : 'n/a';
+      var bwetRollYield = (typeof bwetH.implied_roll_yield_pct === 'number') ? bwetH.implied_roll_yield_pct : null;
+      var bwetRollKnown = bwetRollYield != null;
+      var bwetRegime = bwetH.curve_regime || (bwetRollKnown ? (bwetRollYield > 0 ? 'BACKWARDATION_CARRY' : (bwetRollYield < 0 ? 'CONTANGO_DRAG' : 'FLAT')) : 'FLAT');
+      var bwetRegimeLabel = !bwetRollKnown ? 'n/a' :
+        (bwetRegime === 'BACKWARDATION_CARRY' ? ('+' + bwetRollYield.toFixed(2) + '%/mo Backwardation Carry') : (bwetRollYield.toFixed(2) + '%/mo Contango Friction'));
+      var bwetRegimeBg = !bwetRollKnown ? 'rgba(139,148,158,0.12)' : (bwetRollYield >= 0 ? 'rgba(63,185,80,0.15)' : 'rgba(210,153,34,0.15)');
+      var bwetRegimeColor = !bwetRollKnown ? 'var(--text-muted)' : (bwetRollYield >= 0 ? '#3fb950' : '#e3b341');
       var bwetHurdleText = bwetH.holding_bet_summary_30d || '60-day position captures positive prompt carry while holding asymmetric exposure to winter refinery restocking cycles.';
 
-      var bwetVlccPrompt = bwetH.prompt_contract?.price ? ('WS ' + Number(bwetH.prompt_contract.price).toFixed(1)) : 'n/a';
+      var bwetVlccPrompt = bwetH.prompt_contract?.price ? (Number(bwetH.prompt_contract.price).toFixed(3) + ' USD/MT') : 'n/a';
       var bwetSuezPrompt = snap.dirty_tanker?.value ? (Number(snap.dirty_tanker.value).toLocaleString('en-US') + ' pts') : 'n/a';
 
       var dryHtml = '';
@@ -42552,6 +42931,12 @@ function _paintBrief(el, tsEl, data) {
         var dbBias = db.positioning_bias || 'NEUTRAL';
         var dbBiasColor = dbBias === 'LONG' ? 'var(--green)' : (dbBias === 'SHORT' ? 'var(--red)' : 'var(--text-muted)');
         var bdryThesis = bdryHurdleText.replace(/^30-Day Hold:\s*/i, '').replace(/Capesize 5TC FFA 180kt Timecharter Average M /gi, 'Capesize ');
+        var _bdryRollNote = '';
+        if (bdryRollKnown && bdryPromptPx !== 'n/a' && bdryNextPx !== 'n/a') {
+          _bdryRollNote = (bdryRollYield >= 0 ? ' Roll gain (backwardation): ' : ' Roll cost (contango): ') + Math.abs(bdryRollYield).toFixed(1) + '% per month, if the curve stays unchanged.';
+        } else {
+          _bdryRollNote = ' Roll yield: n/a (no adjacent same-class expiries in the holdings file).';
+        }
 
         dryHtml = '<div class="etf-brief-panel ' + (dryIsFocus ? 'active-focus' : '') + '" id="etfBriefPanelDry">' +
           '<div class="etf-brief-panel-head">' +
@@ -42590,7 +42975,7 @@ function _paintBrief(el, tsEl, data) {
               '<span style="font-weight:600;color:var(--text);">Prompt: <strong style="color:#58a6ff;">' + esc(bdryPromptPx) + '</strong> (' + esc(bdryPromptName) + ') &rarr; Next: <strong style="color:var(--text);">' + esc(bdryNextPx) + '</strong> (' + esc(bdryNextName) + ')</span>' +
               '<span style="font-size:var(--fs-micro);padding:2px 6px;border-radius:4px;background:' + bdryRegimeBg + ';color:' + bdryRegimeColor + ';font-weight:600;">' + esc(bdryRegimeLabel) + '</span>' +
             '</div>' +
-            '<div style="color:var(--text-muted);font-size:var(--fs-micro);line-height:1.35;"><strong>30-Day Holding Thesis:</strong> ' + esc(bdryThesis) + '</div>' +
+            '<div style="color:var(--text-muted);font-size:var(--fs-micro);line-height:1.35;"><strong>30-Day Holding Thesis:</strong> ' + esc(bdryThesis) + esc(_bdryRollNote) + '</div>' +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.08);border-radius:5px;margin-top:6px;font-size:var(--fs-micro);color:var(--text-muted);">' +
             '<span><strong style="color:var(--text);">Roll Schedule:</strong> 5-Day Window (1st–5th business day)</span>' +
@@ -42609,6 +42994,12 @@ function _paintBrief(el, tsEl, data) {
         var tkBias = tk.positioning_bias || 'NEUTRAL';
         var tkBiasColor = tkBias === 'LONG' ? 'var(--green)' : (tkBias === 'SHORT' ? 'var(--red)' : 'var(--text-muted)');
         var bwetThesis = bwetHurdleText.replace(/^30-Day Hold:\s*/i, '').replace(/TD3C FFA 270kt Middle East Gulf to China USD\/MT M /gi, 'VLCC ');
+        var _bwetRollNote = '';
+        if (bwetRollKnown) {
+          _bwetRollNote = (bwetRollYield >= 0 ? ' Roll gain (backwardation): ' : ' Roll cost (contango): ') + Math.abs(bwetRollYield).toFixed(1) + '% per month, if the curve stays unchanged.';
+        } else {
+          _bwetRollNote = ' Roll yield: n/a (no adjacent same-class expiries in the holdings file).';
+        }
 
         tankerHtml = '<div class="etf-brief-panel ' + (tankerIsFocus ? 'active-focus' : '') + '" id="etfBriefPanelTanker">' +
           '<div class="etf-brief-panel-head">' +
@@ -42642,7 +43033,7 @@ function _paintBrief(el, tsEl, data) {
               '<span style="font-weight:600;color:var(--text);">Prompt: <strong style="color:#f0883e;">' + esc(bwetPromptPx) + '</strong> (' + esc(bwetPromptName) + ') &rarr; Next: <strong style="color:var(--text);">' + esc(bwetNextPx) + '</strong> (' + esc(bwetNextName) + ')</span>' +
               '<span style="font-size:var(--fs-micro);padding:2px 6px;border-radius:4px;background:' + bwetRegimeBg + ';color:' + bwetRegimeColor + ';font-weight:600;">' + esc(bwetRegimeLabel) + '</span>' +
             '</div>' +
-            '<div style="color:var(--text-muted);font-size:var(--fs-micro);line-height:1.35;"><strong>30-Day Holding Thesis:</strong> ' + esc(bwetThesis) + '</div>' +
+            '<div style="color:var(--text-muted);font-size:var(--fs-micro);line-height:1.35;"><strong>30-Day Holding Thesis:</strong> ' + esc(bwetThesis) + esc(_bwetRollNote) + '</div>' +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.08);border-radius:5px;margin-top:6px;font-size:var(--fs-micro);color:var(--text-muted);">' +
             '<span><strong style="color:var(--text);">Roll Schedule:</strong> 5-Day Window (1st–5th business day)</span>' +
@@ -42866,7 +43257,10 @@ function _paintBrief(el, tsEl, data) {
         pred.holdings.forEach(function(h, idx) {
           var lots = h.Lots || h.disclosedLots || 0;
           var px = h.unitPrice || h.startingPrice || 0;
-          var pxStr = fKey === 'bwet' ? ("WS " + px + " (~$" + Math.round(px * 1000) + "/day TCE)") : ("$" + Number(px).toLocaleString('en-US') + "/day");
+          // Print the contract's own quoted unit. BWET's TD3C/TD20 settle in USD/MT;
+          // the old "WS n (~$n,000/day TCE)" multiplied the price by 1,000, which
+          // was not a rate the contract quotes (and WS does not scale to $/day).
+          var pxStr = fKey === 'bwet' ? (Number(px).toFixed(3) + " USD/MT") : ("$" + Number(px).toLocaleString('en-US') + "/day");
           var mult = h.multiplier || 1.0;
           var notional = lots * mult * px;
           var notionalStr = "$" + (notional / 1e6).toFixed(2) + "M";
@@ -42881,20 +43275,46 @@ function _paintBrief(el, tsEl, data) {
 
       // 2. Multi-Horizon Bet Resolution Roadmap & Hurdle Rates
       lines.push("\n--- MULTI-HORIZON BET RESOLUTION ROADMAP & HURDLE RATES (1M, 3M, 6M, 1Y, MULTI-YEAR) ---");
-      var sortedH = (pred.holdings || []).slice().sort(function(a, b) {
-        return (b.weight || 0) - (a.weight || 0);
+      // Same rule as the brief builder and the Python producer: roll yield only
+      // between the two nearest consecutive expiries of one vessel class (the
+      // class carrying the most weight). Comparing the two highest-weight
+      // holdings mixed Capesize against Panamax and produced a nonsense spread.
+      var _MONNUM = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+      var _expiryKey = function(name) {
+        var m = /\b([A-Z]{3})\s+(\d{2})\s*$/i.exec(String(name || ''));
+        if (!m || !_MONNUM[m[1].toLowerCase()]) return null;
+        return 2000 + (parseInt(m[2], 10) * 12) + _MONNUM[m[1].toLowerCase()];
+      };
+      var _groups = {};
+      (pred.holdings || []).forEach(function(h) {
+        var cls = h.class || h.route_class;
+        var ex = _expiryKey(h.Name);
+        if (!cls || ex == null) return;
+        (_groups[cls] = _groups[cls] || []).push({ h: h, ex: ex });
       });
-      var promptH = sortedH[0] || {};
-      var nextH = sortedH[1] || {};
+      var _bestCls = null, _bestW = -1;
+      Object.keys(_groups).forEach(function(c) {
+        if (_groups[c].length < 2) return;
+        var w = _groups[c].reduce(function(a, x) { return a + (x.h.weight || 0); }, 0);
+        if (w > _bestW) { _bestW = w; _bestCls = c; }
+      });
+      var promptH = {}, nextH = {}, rollYieldPct = null;
+      if (_bestCls) {
+        _groups[_bestCls].sort(function(a, b) { return a.ex - b.ex; });
+        promptH = _groups[_bestCls][0].h;
+        nextH = _groups[_bestCls][1].h;
+        var promptPx = promptH.unitPrice || promptH.startingPrice || 0;
+        var nextPx = nextH.unitPrice || nextH.startingPrice || 0;
+        if (promptPx > 0 && nextPx > 0) rollYieldPct = ((promptPx - nextPx) / promptPx) * 100;
+      }
       var promptName = promptH.Name || 'Prompt Contract';
       var nextName = nextH.Name || 'Next Contract';
-      var promptPx = promptH.unitPrice || promptH.startingPrice || 0;
-      var nextPx = nextH.unitPrice || nextH.startingPrice || 0;
-      var promptPxStr = fKey === 'bwet' ? ("WS " + promptPx + " (~$" + Math.round(promptPx * 1000) + "/day TCE)") : ("$" + Number(promptPx).toLocaleString('en-US') + "/day");
-      var nextPxStr = fKey === 'bwet' ? ("WS " + nextPx + " (~$" + Math.round(nextPx * 1000) + "/day TCE)") : ("$" + Number(nextPx).toLocaleString('en-US') + "/day");
-      var rollYieldPct = (promptPx > 0 && nextPx > 0) ? (((promptPx - nextPx) / promptPx) * 100) : 0;
-      var rollRegime = rollYieldPct > 0 ? "Backwardation Carry" : (rollYieldPct < 0 ? "Contango Drag" : "Flat");
-      var rollYieldStr = (rollYieldPct >= 0 ? "+" : "") + rollYieldPct.toFixed(2) + "%/mo " + rollRegime;
+      var _pxNum = promptH.unitPrice || promptH.startingPrice || 0;
+      var _nxNum = nextH.unitPrice || nextH.startingPrice || 0;
+      var promptPxStr = !promptH.Name ? 'n/a' : (fKey === 'bwet' ? (Number(_pxNum).toFixed(3) + " USD/MT") : ("$" + Number(_pxNum).toLocaleString('en-US') + "/day"));
+      var nextPxStr = !nextH.Name ? 'n/a' : (fKey === 'bwet' ? (Number(_nxNum).toFixed(3) + " USD/MT") : ("$" + Number(_nxNum).toLocaleString('en-US') + "/day"));
+      var rollRegime = rollYieldPct == null ? null : (rollYieldPct > 0 ? "Backwardation Carry" : (rollYieldPct < 0 ? "Contango Drag" : "Flat"));
+      var rollYieldStr = rollYieldPct == null ? "n/a" : ((rollYieldPct >= 0 ? "+" : "") + rollYieldPct.toFixed(2) + "%/mo " + rollRegime);
 
       if (fKey === 'bdry') {
         lines.push("  • 1-MONTH HOLDING HORIZON (T0 -> T30):");
@@ -42907,21 +43327,21 @@ function _paintBrief(el, tsEl, data) {
         lines.push("    - Active Basket: Traversal across prompt through next 2 quarterly monthly strips.");
         lines.push("    - Resolution: Front contracts expire sequentially into realized cash; portfolio rolls into deferred strips.");
         lines.push("    - What you are betting on: Consecutive physical prompt cash settlements + forward curve repricing higher.");
-        lines.push("    - Carry / Hurdle Rate: ~" + (rollYieldPct * 3).toFixed(1) + "% cumulative 3-month " + rollRegime.toLowerCase() + " friction.");
+        lines.push("    - Carry / Hurdle Rate: " + (rollYieldPct == null ? "n/a" : (rollYieldPct.toFixed(1) + "% per month, if the curve stays unchanged")) + ".");
         
         lines.push("  • 6-MONTH HOLDING HORIZON (T0 -> T180):");
         lines.push("    - Active Basket: Traversal across 6 monthly roll cycles capturing seasonal freight transitions.");
         lines.push("    - Resolution: 5 monthly contracts expire; fund rolls through quarterly forward contracts.");
         lines.push("    - What you are betting on: Seasonal freight rallies outperforming forward pricing curves.");
-        lines.push("    - Seasonal Benchmark: Autumn Q4 historically has ~68% positive win rate vs Q1 winter lull (~38% win rate).");
+        lines.push("    - Seasonal Benchmark: no win-rate series is stored in this dataset, so Q4-vs-Q1 hit rates are not quoted.");
         
         lines.push("  • 1-YEAR HOLDING HORIZON (T0 -> T365):");
         lines.push("    - Active Basket: Full annual rollover across all quarterly strips into subsequent calendar strip.");
-        lines.push("    - Carry & Cost Drag: Statutory 1.45% OER + cumulative annual roll decay offset by ~4.85% Treasury collateral yield.");
-        lines.push("    - What you are betting on: Structural macro fleet utilization tightening (global dry bulk ton-mile demand growth exceeding net fleet supply additions of ~2.8%).");
+        lines.push("    - Carry & Cost Drag: " + ETF_FUND_FACTS[fKey].terPct.toFixed(2) + "% total expense ratio (SEC prospectus) plus cumulative annual roll decay; " + etfCashYieldText() + ".");
+        lines.push("    - What you are betting on: Structural macro fleet utilization tightening (ton-mile demand growth outpacing net fleet supply additions).");
         
         lines.push("  • MULTI-YEAR MACRO CYCLE (1Y -> 3Y):");
-        lines.push("    - Historical Shipping Benchmark: Average Capesize bull run lasts ~184 days (+142.4% gain); average bear correction lasts ~146 days (-58.1% drop). Full macro cycles average 330–420 days.");
+        lines.push("    - Historical Shipping Benchmark: no cycle-duration series is stored in this dataset, so average bull/bear run lengths and drawdowns are not quoted.");
         lines.push("    - What you are betting on: S&P secondhand vessel valuation re-rating, long-term shipyard delivery bottlenecks, and global commodity supercycles.");
       } else {
         lines.push("  • 1-MONTH HOLDING HORIZON (T0 -> T30):");
@@ -42931,7 +43351,7 @@ function _paintBrief(el, tsEl, data) {
         
         lines.push("  • 3-MONTH HOLDING HORIZON (T0 -> T90):");
         lines.push("    - Active Basket: Traversal across prompt through next 3 forward monthly contracts.");
-        lines.push("    - Carry / Hurdle Rate: ~" + (rollYieldPct * 3).toFixed(1) + "% cumulative 3-month " + rollRegime.toLowerCase() + " as seasonal curve evolves.");
+        lines.push("    - Carry / Hurdle Rate: " + (rollYieldPct == null ? "n/a" : (rollYieldPct.toFixed(1) + "% per month, if the curve stays unchanged")) + ".");
         
         lines.push("  • 6-MONTH TO 1-YEAR HORIZON (T0 -> T365):");
         lines.push("    - What you are betting on: Global crude tanker fleet ton-mile expansion (OPEC+ supply shifts, Atlantic basin crude exports to Asia) overcoming fleet supply additions.");
@@ -42972,8 +43392,8 @@ function _paintBrief(el, tsEl, data) {
         var rollPct = pred.rollProgressPct != null ? pred.rollProgressPct : (bdayCur / bdaysTotal * 100);
         lines.push("  Calendar Roll Progress: " + rollPct.toFixed(1) + "% (" + bdayCur + " of " + bdaysTotal + " roll days elapsed)");
         lines.push("  Prompt Lot Decay Rule: Lots transfer linearly from front month to next-quarter strip across first 15 business days.");
-        lines.push("  Benchmark Allocation: " + (fKey === 'bdry' ? "50% Capesize (5TC), 40% Panamax (5TC), 10% Supramax (58TC)" : "90% VLCC (TD3C MEG-China), 10% Suezmax (TD20 WAF-UKC)"));
-        lines.push("  Statutory Fees & Cash: Total Expense Ratio (TER) = 3.50% (OER 1.45%) | Cash Collateral Yield = 4.85% (BlackRock AGPXX) | Initial Margin = 15% (CME/SGX)");
+        lines.push("  Benchmark Allocation (SEC prospectus): " + ETF_FUND_FACTS[fKey].benchmarkPct);
+        lines.push("  Statutory Fees & Cash: Total Expense Ratio (TER) = " + ETF_FUND_FACTS[fKey].terPct.toFixed(2) + "% (SEC prospectus) | Management Fee (Sponsor + CTA) = " + ETF_FUND_FACTS[fKey].mgmtPct.toFixed(2) + "% | Cash Collateral Yield = n/a (no rate series in this dataset) | Initial Margin = n/a (exchange-specific, not in this dataset)");
       }
 
       // 5. Active Browser UI State
@@ -43760,6 +44180,8 @@ function initPortHistory() {
     sel.value = portHistoryPort;
   }
   var latestEl = document.getElementById('phLatest');
+  var phLabel = document.getElementById('phLatestLabel');
+  if (phLabel) phLabel.textContent = 'PortWatch data to';
   if (latestEl && latestStr) { latestEl.textContent = latestStr; if (latestEl.parentElement) latestEl.parentElement.hidden = false; }
 }
 
@@ -44689,12 +45111,20 @@ function updateTrackingHUD() {
       if (mo && !isNaN(dy)) dateLabel = mo + ' ' + dy;
     }
   }
-  if (sub0) sub0.textContent = dateLabel ? ('IMF PortWatch AIS \u00b7 ' + dateLabel + ' (7d reporting lag)') : 'awaiting PortWatch feed';
+  if (sub0) sub0.textContent = dateLabel ? ('PortWatch data to ' + dateLabel + ' (IMF publishes weekly, ~1 week behind)') : 'awaiting PortWatch feed';
   if (lagEl && dateLabel) lagEl.textContent = dateLabel;
   var sub7 = document.getElementById('hudCalls7dSub');
-  if (sub7) sub7.textContent = (k.avg7 != null) ? 'Trailing 7-day mean of daily calls' : 'awaiting PortWatch feed';
+  if (sub7) sub7.textContent = (k.avg7 != null) ? ('Trailing 7-day mean · PortWatch data to ' + (dateLabel || '—') + ' (IMF publishes weekly, ~1 week behind)') : 'awaiting PortWatch feed';
   var subD = document.getElementById('hudDisruptionsSub');
-  if (subD) subD.textContent = disr.length ? (ongoing.length + ' of ' + disr.length + ' events flagged ongoing') : 'awaiting disruptions feed';
+  if (subD) {
+    // The events table is IMF's curated disruption list; new events after
+    // 2026-08-14 arrive only via the GeoPulse successor layer (merged by the
+    // collector). Say which one the newest event came from.
+    var disrMax = '';
+    disr.forEach(function(x) { if (x.fromdate && x.fromdate > disrMax) disrMax = x.fromdate; });
+    var srcTxt = disr.some(function(x) { return x.source_layer === 'geopulse_events'; }) ? 'IMF GeoPulse, events to ' + (disrMax || '—') : 'IMF curated list, events to ' + (disrMax || '—');
+    subD.textContent = disr.length ? (ongoing.length + ' of ' + disr.length + ' events flagged ongoing · ' + srcTxt) : 'awaiting disruptions feed';
+  }
   var subB = document.getElementById('hudCpBelowBaselineSub');
   if (subB) subB.textContent = cpsWithBase ? ('of ' + cpsWithBase + ' with measured baseline') : 'awaiting chokepoint cache';
   var subR = document.getElementById('hudRedSeaDivertedSub');
@@ -50171,13 +50601,13 @@ function escapeHtml(str) {
         else if (type === 'concept-ffa-archive') {
           html = `<div class="rt-title">SGX FFA Contract Archive</div>`;
           html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Pick any expired contract</strong> to study how it traded through its life: listing, run-up into expiry, and final settlement. The <strong>·Nd</strong> suffix shows how many traded days the archive holds, because SGX publishes settlements only on sessions that actually cleared.</div>`;
-          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Data availability tiers (verified at source)</strong>: daily granularity from Mar 2026 onward (our live collection); sparse traded-day prints only for 2024–2025 expiries: SGX redacts lookback prices outside its entitlement window (volume and open-interest remain fully archived back to 2022 in the CSVs).</div>`;
+          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Data availability tiers (verified at source)</strong>: daily granularity for the most recent live months (our live collection); sparse traded-day prints only for older expiries: SGX redacts lookback prices outside its entitlement window (volume and open-interest remain fully archived back to 2022 in the CSVs).</div>`;
           html += `<div class="rt-note" style="border-top:1px solid rgba(48,54,61,0.5);padding-top:4px;text-align:center;">Archive history (~2-6 MB per vessel class) loads once, on first open, then stays in memory for the session.</div>`;
         }
         else if (type === 'concept-ore-archive') {
           html = `<div class="rt-title">SGX Iron Ore Contract Archive</div>`;
-          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Pick any active forward contract (40 delivery tenors) or expired contract</strong> to inspect its full historical lifecycle: original listing, pre-expiry price discovery, and final cleared settlement against TSI/Fastmarkets spot averages. The <strong>·Nd</strong> suffix indicates how many traded daily sessions the archive holds.</div>`;
-          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Deep Historical Coverage (2018–2029)</strong>: 144 contracts for TSI 62% Fe (FEF), 120 contracts for Carajás 65% Fe (M65F), and 120 contracts for Platts Lump Premium (LPF). Contracts are grouped chronologically by delivery expiry year.</div>`;
+          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Pick any active forward contract or expired contract</strong> to inspect its full historical lifecycle: original listing, pre-expiry price discovery, and final cleared settlement against TSI/Fastmarkets spot averages. The <strong>·Nd</strong> suffix indicates how many traded daily sessions the archive holds.</div>`;
+          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Deep Historical Coverage (2018–2029)</strong>: 144 contracts for TSI 62% Fe (FEF), 120 for Carajás 65% Fe (M65F, expiries through 2028) and 120 for Platts Lump Premium (LPF, expiries through 2027). Contracts are grouped chronologically by delivery expiry year.</div>`;
           html += `<div class="rt-note" style="border-top:1px solid rgba(48,54,61,0.5);padding-top:4px;text-align:center;">Loaded on demand directly from official Singapore Exchange historical clearing records.</div>`;
         }
         else if (type === 'concept-qa-fastpath') {
@@ -50405,7 +50835,14 @@ function escapeHtml(str) {
         else if (type === 'concept-sgx-iron-ore') {
           html = `<div class="rt-title">SGX Iron Ore Forward Term Structure</div>`;
           html += `<div class="rt-row"><span class="rt-label">Exchange Benchmark</span><span class="rt-val">Singapore Exchange (SGX)</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">Forward Tenors</span><span class="rt-val">40 Monthly Tenors (Prompt to Dec 2029)</span></div>`;
+          var _oreFwdRows = window.DATA && DATA.sgxIronOreForward ? DATA.sgxIronOreForward : [];
+          var _oreTenorTxt = 'Monthly Tenors on the Live Curve';
+          if (_oreFwdRows.length) {
+            var _oreLast = _oreFwdRows[_oreFwdRows.length - 1];
+            var _oreEnd = (_oreLast.delivery_month && _oreLast.delivery_year) ? (' (Prompt to ' + _oreLast.delivery_month + ' ' + _oreLast.delivery_year + ')') : '';
+            _oreTenorTxt = _oreFwdRows.length + ' Monthly Tenors' + _oreEnd;
+          }
+          html += `<div class="rt-row"><span class="rt-label">Forward Tenors</span><span class="rt-val">${_oreTenorTxt}</span></div>`;
           html += `<div class="rt-row"><span class="rt-label">Standard Lot</span><span class="rt-val">100 DMT / Lot (Cash Cleared)</span></div>`;
           html += `<div class="rt-row"><span class="rt-label">Tracked Curves</span><span class="rt-val">TSI 62%, Fastmarkets 65%, Lump (LPF)</span></div>`;
           html += `<div style="font-size:11px;color:#8b949e;margin:8px 0 4px;line-height:1.4;"><strong>Macro Shipping Multiplier</strong>: Widening 65/62 Carajás spread incentivizes Chinese mills to import Brazilian ore (~11,000 nm, 38 days) over Australian ore (~3,500 nm, 12 days), driving a massive ~3.1x ton-mile expansion for Capesize shipping demand.</div>`;
@@ -50647,8 +51084,8 @@ function escapeHtml(str) {
           } else if (comp === 'cash') {
             html = `<div class="rt-title">Collateral Yield & Fee Drag</div>`;
             html += `<div class="rt-row"><span class="rt-label">Net Daily Yield</span><span class="rt-val ${valCls}">${val}</span></div>`;
-            html += `<div class="rt-row"><span class="rt-label">Statutory Equation</span><span class="rt-val">(4.85% - 1.45%) / 252</span></div>`;
-            html += `<div class="rt-note">Net return on unencumbered cash collateral held in Treasury bills / money market repos (4.85% APY) minus the fund's 1.45% statutory operating expense ratio (OER).</div>`;
+            html += `<div class="rt-row"><span class="rt-label">Statutory Equation</span><span class="rt-val">(Cash Yield − ${(ETF_FUND_FACTS[(typeof _deconstETFKey !== 'undefined' ? _deconstETFKey : 'bdry')] || ETF_FUND_FACTS.bdry).terPct.toFixed(2)}%) / 252</span></div>`;
+            html += `<div class="rt-note">Net return on unencumbered cash collateral held in Treasury bills / money market repos. ${ETF_CASH_COLLATERAL_YIELD_PCT != null ? ('Cash yield = 3-month T-bill ' + ETF_CASH_COLLATERAL_YIELD_PCT.toFixed(2) + '% (FRED DTB3, ' + ETF_CASH_COLLATERAL_YIELD_ASOF + ')') : 'Cash yield n/a (T-bill rate not loaded)'}; the subtracted ${(ETF_FUND_FACTS[(typeof _deconstETFKey !== 'undefined' ? _deconstETFKey : 'bdry')] || ETF_FUND_FACTS.bdry).terPct.toFixed(2)}% is the fund's total expense ratio from the SEC prospectus.</div>`;
           }
         }
         else if (type === 'etf-sim-kpi') {
@@ -51649,9 +52086,9 @@ function escapeHtml(str) {
         }
         else if (type === 'concept-etf-dailybrief') {
           html = `<div class="rt-title">Daily Freight &amp; ETF Market Intelligence Brief</div>`;
-          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Server-Side Synthesis</strong>: AI-grounded daily intelligence report compiling multi-factor freight desk sentiment, term structure slopes, and forward curve roll dynamics.</div>`;
+          html += `<div style="font-size:11px;color:#8b949e;margin-bottom:8px;line-height:1.35;"><strong>Server-Side Synthesis</strong>: daily intelligence report compiling multi-factor freight desk sentiment, term structure slopes, and forward curve roll dynamics. The engine badge above states whether it was produced by an LLM provider or by the deterministic template pipeline.</div>`;
           html += `<div class="rt-row"><span class="rt-label">Coverage</span><span class="rt-val" style="color:var(--accent);">Macro, BDRY (Dry Bulk), BWET (Tankers)</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">Engine Architecture</span><span class="rt-val">Quantitative Pipeline &amp; LLM Ensemble</span></div>`;
+          html += `<div class="rt-row"><span class="rt-label">Engine Architecture</span><span class="rt-val">Quantitative Pipeline (template or LLM, per badge)</span></div>`;
           html += `<div class="rt-note">Zero client-side API keys required. Updated continuously alongside institutional market closes.</div>`;
         }
         else if (type === 'concept-etf-copilot') {
@@ -52170,19 +52607,18 @@ function escapeHtml(str) {
           const cat = (data && data.categories) ? data.categories[segKey] : null;
           if (cat) {
             const rateGbp = Math.round(cat.latest_dayrate_gbp || 0);
-            const rateUsd = Math.round(rateGbp * 1.28);
             const yoy = cat.yoy_change_pct != null ? (cat.yoy_change_pct >= 0 ? '+' : '') + cat.yoy_change_pct.toFixed(1) + '%' : 'n/a';
             const yoyCls = (cat.yoy_change_pct || 0) >= 0 ? 'pos' : 'neg';
             const mom = cat.mom_pct != null ? (cat.mom_pct >= 0 ? '+' : '') + cat.mom_pct.toFixed(1) + '%' : null;
             const momCls = (cat.mom_pct || 0) >= 0 ? 'pos' : 'neg';
             html = `<div class="rt-title">${cat.name || cat.label}: Spot Benchmark</div>`;
-            html += `<div class="rt-row"><span class="rt-label">Latest Dayrate</span><span class="rt-val" style="color:var(--accent);font-weight:700;">£${rateGbp.toLocaleString('en-US')} / d (~$${rateUsd.toLocaleString('en-US')})</span></div>`;
+            html += `<div class="rt-row"><span class="rt-label">Latest Dayrate</span><span class="rt-val" style="color:var(--accent);font-weight:700;">£${rateGbp.toLocaleString('en-US')} / d</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">YoY Momentum</span><span class="rt-val ${yoyCls}">${yoy} (vs same month last year)</span></div>`;
             if (mom) html += `<div class="rt-row"><span class="rt-label">MoM Velocity</span><span class="rt-val ${momCls}">${mom}</span></div>`;
             if (cat.utilization_pct != null) html += `<div class="rt-row"><span class="rt-label">Fleet Utilisation</span><span class="rt-val">${cat.utilization_pct}%</span></div>`;
             if (cat.hi_52w) html += `<div class="rt-row"><span class="rt-label">52-Week Range</span><span class="rt-val">£${Math.round(cat.lo_52w || 0).toLocaleString('en-US')} – £${Math.round(cat.hi_52w).toLocaleString('en-US')}</span></div>`;
             if (cat.all_time_hi) html += `<div class="rt-row"><span class="rt-label">All-Time Peak</span><span class="rt-val" style="color:#f0883e;">£${Math.round(cat.all_time_hi).toLocaleString('en-US')} / d</span></div>`;
-            html += `<div class="rt-note">Direct monthly broker assessments from Seabrokers Seabreeze intelligence archive (2018–2026). YoY compares latest fixture rates against the Aug 2025 North Sea spot trough. Click to isolate segment.</div>`;
+            html += `<div class="rt-note">Direct monthly broker assessments from the Seabrokers Seabreeze intelligence archive. YoY compares the latest fixture rate against the same month a year earlier. Click to isolate segment.</div>`;
           }
         }
         else if (type === 'offshore-ledger-row') {
@@ -52196,7 +52632,6 @@ function escapeHtml(str) {
 
           html = `<div class="rt-title">${cat} · ${date}</div>`;
           html += `<div class="rt-row"><span class="rt-label">Average Fixture Rate</span><span class="rt-val" style="color:var(--accent);font-weight:700;">£${Math.round(rate).toLocaleString('en-US')} / d</span></div>`;
-          if (rate > 0) html += `<div class="rt-row"><span class="rt-label">Est. USD Value</span><span class="rt-val">$${Math.round(rate * 1.28).toLocaleString('en-US')} / d (1.28x)</span></div>`;
           if (min > 0 && max > 0) html += `<div class="rt-row"><span class="rt-label">Reported Spot Range</span><span class="rt-val">£${Math.round(min).toLocaleString('en-US')} – £${Math.round(max).toLocaleString('en-US')}</span></div>`;
           if (!isNaN(yoy)) {
             const yCls = yoy >= 0 ? 'pos' : 'neg';
@@ -53185,16 +53620,24 @@ function plotBunkerPortMarkers() {
   })();
 }
 
-// 'Active' = quoted within 60 days of the newest port observation in the
-// cache. This was a literal '2026-09-01' with a pill reading 'Active / Sep
-// 2026 (161)', which would have silently drifted as the archive moved on.
+// 'Active' = quoted within the last 60 days. This used to anchor the window
+// to the newest date in the archive, so once the feed stalled (last quote
+// 2026-10-26) every port looked "recent" forever. Anchor to today instead and
+// state how old the newest quote is on the pill.
 var BUNKER_ACTIVE_WINDOW_DAYS = 60;
-function bunkerActiveCutoff() {
+function _bunkerTodayISO() {
+  var n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+}
+function bunkerLatestQuoteDate() {
   var ports = (DATA.bunkerSummary && DATA.bunkerSummary.ports) || [];
   var newest = '';
   for (var i = 0; i < ports.length; i++) if (ports[i].latest_date && ports[i].latest_date > newest) newest = ports[i].latest_date;
-  if (!newest) return '0000-00-00';
-  var d = new Date(Date.parse(newest + 'T00:00:00Z') - BUNKER_ACTIVE_WINDOW_DAYS * 86400000);
+  return newest;
+}
+function bunkerActiveCutoff() {
+  var today = Date.parse(_bunkerTodayISO() + 'T00:00:00Z');
+  var d = new Date(today - BUNKER_ACTIVE_WINDOW_DAYS * 86400000);
   return d.toISOString().slice(0, 10);
 }
 function updateBunkerStatusPills() {
@@ -53202,12 +53645,18 @@ function updateBunkerStatusPills() {
   if (!ports.length) return;
   var cut = bunkerActiveCutoff();
   var nActive = ports.filter(function (p) { return p.latest_date && p.latest_date >= cut; }).length;
+  var newest = bunkerLatestQuoteDate();
+  var ageTxt = '';
+  if (newest) {
+    var age = Math.round((Date.parse(_bunkerTodayISO() + 'T00:00:00Z') - Date.parse(newest + 'T00:00:00Z')) / 86400000);
+    ageTxt = ' · latest quote ' + age + 'd ago';
+  }
   var all = document.getElementById('bunkerPillStatusAll');
   var act = document.getElementById('bunkerPillStatusActive');
   if (all) all.textContent = 'All Ports (' + ports.length + ')';
   if (act) {
-    act.textContent = 'Quoted since ' + cut.slice(5) + ' (' + nActive + ')';
-    act.setAttribute('data-tooltip', 'Ports with a quote within ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days of the newest port observation in the archive (' + nActive + ' of ' + ports.length + ').');
+    act.textContent = 'Quoted since ' + cut.slice(5) + ageTxt + ' (' + nActive + ')';
+    act.setAttribute('data-tooltip', 'Ports with a quote in the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days (' + nActive + ' of ' + ports.length + '). Newest quote in the archive: ' + (newest || 'none') + '.');
   }
 }
 window.updateBunkerStatusPills = updateBunkerStatusPills;
@@ -53412,7 +53861,7 @@ function renderBunkersSpotTable() {
 
     var hi5Text = p.hi5_spread ? '$' + p.hi5_spread.toFixed(2) : '—';
 
-    // Relative to the newest port observation (were literal 2026-01-01 / 2026-08-01).
+    // Thresholds relative to today (they were literal 2026-01-01 / 2026-08-01).
     var _bkActiveCut = bunkerActiveCutoff();
     var _bkAncientCut = new Date(Date.parse(_bkActiveCut + 'T00:00:00Z') - 305 * 86400000).toISOString().slice(0, 10);
     var statusHtml = '<span class="bunker-normal-pill">Normal</span>';
@@ -56539,8 +56988,14 @@ function renderFearnGas(kind) {
     FDESK[stateKey] = hk || (pref.length ? pref : keys)[0];
   }
   if (sel && !sel.options.length) {
+    // Group by a display subgroup: LPG butane and propane FOB print the same
+    // route label, so split them by grade or the groups read as duplicates.
+    var dispSub = function (s) {
+      var m = /^LPG\/FOB-(BUTANE|PROPANE)$/i.exec(String(s.subtype || ''));
+      return m ? 'LPG/FOB-' + m[1].toUpperCase() : s.subtype;
+    };
     var bySub = {};
-    keys.forEach(function (k) { (bySub[labels[k].subtype] = bySub[labels[k].subtype] || []).push(k); });
+    keys.forEach(function (k) { (bySub[dispSub(labels[k])] = bySub[dispSub(labels[k])] || []).push(k); });
     sel.innerHTML = Object.keys(bySub).sort().map(function (sub) {
       return '<optgroup label="' + escapeHtml(sub) + '">' + bySub[sub].map(function (k) {
         return '<option value="' + escapeHtml(k) + '"' + (k === FDESK[stateKey] ? ' selected' : '') + '>' + escapeHtml(prettyGasLabel(k, labels[k])) + ' · ' + labels[k].n + 'm</option>';
@@ -56686,6 +57141,10 @@ function prettyGasLabel(k, s) {
   }
   var sub = s ? s.subtype : (/(_tc)$/i.test(k) ? 'TC' : (/FOB/i.test(k) ? 'FOB' : (/SPOT/i.test(k) ? 'SPOT' : '')));
   var unit = s && s.unit ? s.unit : 'usd';
+  // LPG FOB quotes come in butane and propane grades on the same route; without
+  // the grade the two labels are identical while the values differ.
+  var _grade = /^LPG\/FOB-(BUTANE|PROPANE)$/i.exec(String(sub || ''));
+  if (_grade) body += ' · ' + cap(_grade[1]);
   // LPG hire is quoted per month (VLGC 1Y TC 1,150,000 in 2019 = ~$38k/day);
   // labelling it '/day' overstated it thirty-fold.
   if (s && s.type === 'LPG' && sub === 'TC') return body + ' ($/month)';
@@ -57665,9 +58124,26 @@ function populateFearnLabels(cache) {
   var names = Object.keys(cache.labels).filter(function (l) { return cache.labels[l].type === FEARN_STATE.type; });
   names.sort(function (a, b) { return cache.labels[b].n - cache.labels[a].n; });
   if (names.indexOf(FEARN_STATE.label) < 0) FEARN_STATE.label = names[0];
+  // Options with the same (label, unit) would read as duplicates. That happens
+  // for LPG FOB: butane and propane quotes on one route share label and unit.
+  // Show the grade so each option is unique. Other desks keep their old text.
+  var routeOf = function (s) { return String(s.route || ''); };
+  var groups = {};
+  names.forEach(function (l) {
+    var s = cache.labels[l];
+    var k = routeOf(s) + '|' + s.unit;
+    (groups[k] = groups[k] || []).push(l);
+  });
+  var hintOf = function (l, s) {
+    var k = routeOf(s) + '|' + s.unit;
+    if ((groups[k] || []).length < 2) return '';
+    var m = /^LPG\/FOB-(BUTANE|PROPANE)$/i.exec(String(s.subtype || ''));
+    return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : '';
+  };
   sel.innerHTML = names.map(function (l) {
     var s = cache.labels[l];
-    return '<option value="' + escapeHtml(l) + '"' + (l === FEARN_STATE.label ? ' selected' : '') + '>' + escapeHtml(s.route || l) + ' · ' + s.unit + ' · ' + s.n + 'm</option>';
+    var hint = hintOf(l, s);
+    return '<option value="' + escapeHtml(l) + '"' + (l === FEARN_STATE.label ? ' selected' : '') + '>' + escapeHtml(routeOf(s) || l) + (hint ? ' · ' + hint : '') + ' · ' + s.unit + ' · ' + s.n + 'm</option>';
   }).join('');
 }
 
@@ -58263,6 +58739,27 @@ function renderOffshoreTab() {
   renderOffshoreMainChart();
   renderOffshoreLedgerTable();
   renderOffshoreReports();
+  renderOffshoreArchiveTag();
+}
+
+// Hero tag: month count and year span are read from the reports actually in
+// data/derived/offshore_summary.json. Static markup carries no number.
+function renderOffshoreArchiveTag() {
+  var el = document.getElementById('offshoreArchiveTag');
+  if (!el) return;
+  var data = window.DATA && DATA.offshoreSummary;
+  var reports = (data && data.reports) || [];
+  var months = reports.map(function (r) { return String(r.date || '').slice(0, 7); })
+    .filter(function (m) { return /^\d{4}-\d{2}$/.test(m); });
+  if (!months.length) { el.textContent = 'SEABREEZE INTELLIGENCE ARCHIVE'; return; }
+  months.sort();
+  var uniq = new Set(months);
+  var yrA = months[0].slice(0, 4), yrB = months[months.length - 1].slice(0, 4);
+  // Data through the latest assessment month: the monthly report carries the
+  // prior month's dayrates, so the tag shows the month the numbers are for.
+  var latest = (data && data.metadata && data.metadata.updated) ? String(data.metadata.updated).slice(0, 7) : months[months.length - 1];
+  var latestLabel = /^\d{4}-\d{2}$/.test(latest) ? new Date(latest + '-01T00:00:00Z').toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : latest;
+  el.textContent = uniq.size + ' MONTHS SEABREEZE ARCHIVE' + (yrA !== yrB ? ' (' + yrA + '–' + yrB + ')' : ' (' + yrA + ')') + ' · AS OF ' + latestLabel.toUpperCase();
 }
 
 function renderOffshoreKPIs() {
@@ -58389,7 +58886,7 @@ function renderOffshoreMainChart() {
 
   if (titleEl) {
     if (seg === 'all') {
-      titleEl.textContent = 'North Sea & Global OSV Market Trajectory (2018–2026)';
+      titleEl.textContent = 'North Sea & Global OSV Market Trajectory';
     } else {
       titleEl.textContent = `${catMeta[seg].name} — Market Cycle Profile`;
     }
@@ -58572,8 +59069,7 @@ function renderOffshoreMainChart() {
               if (item.dataset.yAxisID === 'y1' || metric === 'util') {
                 return ' ' + item.dataset.label + ': ' + val + '%';
               }
-              const valUsd = Math.round(val * 1.28);
-              return ' ' + item.dataset.label + ': £' + Math.round(val).toLocaleString('en-US') + ' / d (~$' + valUsd.toLocaleString('en-US') + ')';
+              return ' ' + item.dataset.label + ': £' + Math.round(val).toLocaleString('en-US') + ' / d';
             }
           }
         }
@@ -59085,15 +59581,15 @@ function renderPortStressEnvelopeChart() {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initTooltipTranslations); }
     else { initTooltipTranslations(); }
   </script>
-  <script src="assets/intel/intel_core.js?v=15"></script>
-  <script src="assets/intel/intel_today.js?v=15"></script>
-  <script src="assets/intel/intel_pulse.js?v=15"></script>
-  <script src="assets/intel/intel_cycle.js?v=15"></script>
-  <script src="assets/intel/intel_track.js?v=15"></script>
-  <script src="assets/intel/intel_ask.js?v=15"></script>
-  <script src="assets/intel/intel_library.js?v=15"></script>
+  <script src="assets/intel/intel_core.js?v=16"></script>
+  <script src="assets/intel/intel_today.js?v=16"></script>
+  <script src="assets/intel/intel_pulse.js?v=16"></script>
+  <script src="assets/intel/intel_cycle.js?v=16"></script>
+  <script src="assets/intel/intel_track.js?v=16"></script>
+  <script src="assets/intel/intel_ask.js?v=16"></script>
+  <script src="assets/intel/intel_library.js?v=16"></script>
   <script src="assets/brokerdesk/desk_extras.js?v=2"></script>
-  <script src="assets/brokerdesk/pipeline_status.js?v=2"></script>
+  <script src="assets/brokerdesk/pipeline_status.js?v=3"></script>
 </body>
 
 </html>

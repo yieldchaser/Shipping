@@ -93,6 +93,9 @@ jobs:
       - name: Build Intelligence data
         run: python -m scripts.intel.build
 
+      - name: QA gate
+        run: python -m scripts.intel.qa_gate
+
       - name: Commit and push
         run: |
           rm -f data/sentiment/units.jsonl.gz   # human-readable copy, not needed in the repo

@@ -144,7 +144,7 @@ def regime_changes(cyc: dict, pulse: dict, frames: dict) -> list:
                 sev = "high" if last["zone"] in ("Overheated", "Distress") else "moderate"
                 out.append({"severity": sev, "segment": SEG_LABEL[s],
                             "title": f"Confirmed move into {last['zone']} ({round(sc[-1])} / 100)",
-                            "detail": f"Three weeks in {last['zone']} after {prev}. Suggested stance: {zone_of(sc[-1])['bias'].lower()}."})
+                            "detail": f"Three weeks in {last['zone']} after {prev}. Stance (cycle phase): {c['bias'].lower()}."})
             else:
                 z_now = zone_of(sc[-1])["name"]
                 margin = min(abs(sc[-1] - e) for e in (20.5, 39.5, 60.5, 79.5))
@@ -218,7 +218,7 @@ def brief_for(week_idx: int, cyc: dict, pulse: dict, frames: dict) -> dict | Non
             t += f"; broker tone {tone_word(tone)}"
         lines.append(t + ".")
     ranked = sorted(secs, key=lambda s: -s[1])
-    head = f"Strongest sector: {SEG_LABEL[ranked[0][0]]}"
+    head = f"Hottest market (highest cycle score): {SEG_LABEL[ranked[0][0]]}"
     if ranked[-1][2]["name"] in ("Soft", "Distress"):
         head += f"; {SEG_LABEL[ranked[-1][0]]} is the weak spot"
     head += "."

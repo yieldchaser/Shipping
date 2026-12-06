@@ -2176,12 +2176,12 @@
       "fetch_method": "MAGyP Official Port Loading Harvester",
       "fetch_script": "scripts/scrapers/fetch_argentina_grain.py",
       "output_file": "data/commodities/argentina_grain_exports_monthly.csv",
-      "row_count": 57,
+      "row_count": 58,
       "date_span": [
         "2022-01-01",
-        "2026-09-01"
+        "2026-10-01"
       ],
-      "last_fetched_utc": "2026-11-16T15:51:17.531275+00:00",
+      "last_fetched_utc": "2026-12-06T21:32:19.963858+00:00",
       "unit": "Mt / month",
       "is_derived": false,
       "derivation": null,

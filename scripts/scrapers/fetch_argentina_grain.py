@@ -223,10 +223,21 @@ def fetch_and_parse_file(pair, fname, url):
             if not cells:
                 continue
             first = cells[0]
-            if first.startswith("Total "):
-                p_name = first.replace("Total ", "").replace("CONSTITUCIN", "CONSTITUCION").replace("CONSTITUCIÓN", "CONSTITUCION").strip()
+            # MAGyP writes the port subtotal labels without a space in most files ("TotalBAHIABLANCA",
+            # "TotalSANLORENZO"), so a "Total " check dropped every port row and left basin sums at zero.
+            # "Total general" is not a port.
+            if first.upper().startswith("TOTAL") and first != "Total general":
+                p_name = re.sub(r"^Total\s*", "", first, flags=re.I).strip().upper()
                 p_name = re.sub(r"[^A-Z\s]", "", p_name)
                 p_name = re.sub(r"\s+", " ", p_name).strip()
+                # One interannual page prints chapter names with the space, the other without ("SANLORENZO"),
+                # and the same month appears in both files: canonicalise so the (date, port) dedupe collapses
+                # them instead of summing the month twice.
+                canon = {"BAHIABLANCA": "BAHIA BLANCA", "SANLORENZO": "SAN LORENZO", "SANPEDRO": "SAN PEDRO",
+                         "VILLACONSTITUCION": "VILLA CONSTITUCION", "VILLACONSTITUCIN": "VILLA CONSTITUCION",
+                         "VILLA CONSTITUCIN": "VILLA CONSTITUCION",  # accented Ó dropped before this map runs
+                         "QUEQUEN": "NECOCHEA"}  # MAGyP also prints Quequen alone in some files
+                p_name = canon.get(p_name, p_name)
                 if tot_idx < len(cells):
                     p_val = parse_num(cells[tot_idx])
                     if p_val > 0:

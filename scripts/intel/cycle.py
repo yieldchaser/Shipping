@@ -391,6 +391,11 @@ def build(pill: dict, frames: dict, rates: dict, units: pd.DataFrame, alerts: di
             "outlook": state_outlook(seg, df, rates),
             "phase": PH.summary(seg, scored, rates),
         }
+        # One stance everywhere: the cycle phase's, not the zone's (zone stance kept for reference).
+        so = segs_out[seg]
+        so["zone_bias"] = so["bias"]
+        if so["phase"]:
+            so["bias"] = so["phase"]["stance"]
     return {
         "method": {
             "hard_weights": {PILLAR_LABEL[k]: v for k, v in HARD_WEIGHTS.items()},

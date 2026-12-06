@@ -33,9 +33,9 @@
     var d = QMAP['buy-' + seg];
     if (!d) return '';
     return '<button class="ix-call" data-q="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b>' +
-      ' <span class="ix-small ix-muted" title="The cycle phase sets buy / hold / sell (buy near lows, sell near highs). Timing: 6-month benchmark move in past cases like today vs an average week; it only sets how hard to lean.">' +
+      ' <span class="ix-small ix-muted" title="The cycle phase sets buy / hold / sell (buy near lows, sell near highs). Look-alikes: how the benchmark moved over the next 6 months after past weeks that looked like this one, compared with an average week (percentage points). Context only; the phase sets the call.">' +
       (d.phase ? f.esc(PHASE_WORD[d.phase.phase] || d.phase.phase) + ' since ' + f.esc(f.my ? f.my(d.phase.since) : d.phase.since.slice(0, 7)) + ' · ' : '') +
-      'timing ' + f.signed(d.edge, 0) + ' pts' + (d.action === 'HOLD' ? '' : ' · ' + f.esc(d.confidence).toLowerCase() + ' confidence') + '</span></button>';
+      'look-alikes ' + f.signed(d.edge, 0) + ' pts vs normal (6m)' + (d.action === 'HOLD' ? '' : ' · ' + f.esc(d.confidence).toLowerCase() + ' confidence') + '</span></button>';
   }
   function verdictCard(v) {
     var c = I.ZONE_COLOR[v.zone] || 'slate';
@@ -113,7 +113,7 @@
           '<div class="ix-section"><div class="ix-h"><h3>Ask the desk</h3><span class="ix-meta">Answers are computed from the cycle, pulse and track-record data. No key needed.</span></div>' +
           '<form class="ix-ask" id="ixTodayAsk"><input class="ix-input" name="q" placeholder="e.g. Is now a good time to add VLCC exposure?" aria-label="Ask a question" autocomplete="off"><button class="ix-btn ix-btn-primary" type="submit">Ask</button></form>' +
           '<div class="ix-chips">' + chips + '</div></div>' +
-          '<div class="ix-section"><div class="ix-h"><h3>Daily FFA &amp; ETF desk note</h3><span class="ix-meta">Daily note on the freight ETF holdings and FFA curve. Written by a language model from the holdings file and corpus; separate from the Cycle Score.</span></div><div id="ixDailySlot"></div></div>';
+          '<div class="ix-section"><div class="ix-h"><h3>Daily FFA &amp; ETF desk note</h3><span class="ix-meta">Daily note on short-term rates, the freight ETF holdings and the FFA curve, built each morning from the holdings file, rate data and broker reports. It does not change the buy/sell call above.</span></div><div id="ixDailySlot"></div></div>';
         el.querySelectorAll('[data-sector]').forEach(function (c) {
           function go() { I.go('cycle', c.dataset.sector); }
           c.addEventListener('click', go);

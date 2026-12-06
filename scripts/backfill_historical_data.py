@@ -17,6 +17,7 @@ import json
 import os
 import pandas as pd
 import numpy as np
+import time
 from datetime import datetime
 
 GQL_URL = "https://pbrokerapp.hasura.app/v1/graphql"
@@ -25,6 +26,32 @@ GQL_HEADERS = {
     "Origin": "https://fearnpulse.com",
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126"
 }
+
+# The broker backend regularly takes >60s under the 2000-present query (it read-
+# timed-out on 2026-12-05 and -06 and killed the whole sync job, skipping the
+# cargo cache / chokepoints / port calls / fleet supply / macro builders that
+# run after it). Give it a 90s window, three tries, and on total failure return
+# an empty frame so the remaining stages still run.
+GQL_TIMEOUT = 90
+GQL_RETRIES = 3
+
+
+def gql_post(body, timeout=GQL_TIMEOUT, retries=GQL_RETRIES):
+    last = None
+    for attempt in range(1, retries + 1):
+        try:
+            r = requests.post(GQL_URL, json=body, headers=GQL_HEADERS, timeout=timeout)
+            if r.status_code == 200:
+                return r
+            last = f"HTTP {r.status_code}"
+            print(f"  [warn] Fearnleys GraphQL {last} (attempt {attempt}/{retries})")
+        except requests.RequestException as e:
+            last = e
+            print(f"  [warn] Fearnleys GraphQL {e} (attempt {attempt}/{retries})")
+        if attempt < retries:
+            time.sleep(5 * attempt)
+    print(f"  [warn] Fearnleys GraphQL unreachable after {retries} attempts ({last}); continuing without it")
+    return None
 
 def backfill_bdi():
     print("=== Backfilling BDI (1985 - 2007) ===")
@@ -107,8 +134,8 @@ def fetch_fearnleys_rates():
             "dateTo": "2026-12-31"
         }
     }
-    r = requests.post(GQL_URL, json=body, headers=GQL_HEADERS, timeout=60)
-    if r.status_code != 200:
+    r = gql_post(body)
+    if r is None:
         print("Failed to query Fearnleys GraphQL")
         return pd.DataFrame()
 
@@ -171,8 +198,8 @@ def fetch_and_save_vessel_valuations():
         info{route rate_type rate_subtype}
       }
     }"""
-    r = requests.post(GQL_URL, json={"query": query}, headers=GQL_HEADERS, timeout=60)
-    if r.status_code == 200:
+    r = gql_post({"query": query})
+    if r is not None and r.status_code == 200:
         rows = []
         for rm in r.json().get("data", {}).get("rate_meta", []):
             info = rm.get("info", {})

@@ -66,10 +66,15 @@ for d, p in sorted(rows.items()):
         "provenance": "icap_ape_eu_ets_daily",
     })
 
-cols = list(existing.columns) if len(existing.columns) else None
+# The live file already carries a `provenance` column, so appending it again
+# produced a duplicate column label; pd.concat then reindexed by the duplicate
+# axis ("Reindexing only valid with uniquely valued Index objects") and the
+# whole run died before it could write. Only add the column when it is absent.
 bf = pd.DataFrame(backfill)
-if cols:
-    bf = bf.reindex(columns=cols + ["provenance"], fill_value="")
+if len(existing.columns):
+    bf = bf.reindex(columns=list(existing.columns), fill_value="")
+    if "provenance" not in existing.columns:
+        bf["provenance"] = "icap_ape_eu_ets_daily"
 combined = pd.concat([existing, bf], ignore_index=True) \
     .sort_values("date").drop_duplicates(subset="date", keep="last").reset_index(drop=True)
 combined.to_csv(OUT, index=False, lineterminator="\n")
