@@ -19,7 +19,7 @@
     { label: 'Gas & box', segs: ['lng', 'vlgc', 'container'] }
   ];
   var BANDS = [[0, 20, 'teal'], [20, 40, 'softgreen'], [40, 60, 'slate'], [60, 80, 'amber'], [80, 100, 'coral']];
-  var data = null, seg = null, el = null, range = 260, sim = {};
+  var data = null, seg = null, el = null, range = 260, sim = {}, showTone = true;
 
   var zoneBands = {
     id: 'ixZoneBands',
@@ -150,10 +150,10 @@
   function historyChart(s) {
     var H = s.history, n = H.weeks.length, from = range ? Math.max(0, n - range) : 0;
     var labels = H.weeks.slice(from);
-    var ds = [{ label: 'Cycle Score', data: H.score.slice(from), borderColor: '#e6edf3', borderWidth: 2, pointRadius: 0, tension: 0.15, spanGaps: true }];
+    var ds = [{ label: 'Cycle Score', data: H.score.slice(from), borderColor: '#e6edf3', borderWidth: 2, pointRadius: 0, tension: 0.15, spanGaps: 2 }];
     if (I.state.mode === 'quant') {
-      ds.push({ label: 'Hard data', data: H.hard.slice(from), borderColor: I.COLOR_HEX.cobalt, borderWidth: 1.2, pointRadius: 0, borderDash: [4, 3], spanGaps: true });
-      if (H.qual.some(function (v) { return v != null; })) ds.push({ label: 'Broker tone (pct)', data: H.qual.slice(from), borderColor: I.COLOR_HEX.amber, borderWidth: 1, pointRadius: 0, spanGaps: false });
+      ds.push({ label: 'Hard data', data: H.hard.slice(from), borderColor: I.COLOR_HEX.cobalt, borderWidth: 1.2, pointRadius: 0, borderDash: [4, 3], spanGaps: 2 });
+      if (H.qual.some(function (v) { return v != null; })) ds.push({ label: 'Broker tone (pct)', data: showTone ? H.qual.slice(from) : [], borderColor: 'rgba(227,179,65,0.55)', borderWidth: 1, pointRadius: 0, spanGaps: false });
     }
     I.chart(el.querySelector('#ixHist'), 'cyc_hist', {
       type: 'line', data: { labels: labels, datasets: ds }, plugins: [zoneBands],
@@ -220,12 +220,13 @@
       '<p class="ix-small" style="line-height:1.5;margin-top:8px">' + f.esc(d.verdict) + '</p>' +
       '<div style="margin-top:8px"><b class="ix-c-softgreen" style="font-size:12.5px">Do</b>' + li(d['do']) + '</div>' +
       '<div style="margin-top:8px"><b class="ix-c-coral" style="font-size:12.5px">Don’t</b>' + li(d.dont) + '</div>' +
-      '<div class="ix-note">Edge ' + f.signed(d.edge, 1) + ' pts vs an average week · ' + f.esc(d.confidence).toLowerCase() + ' confidence. <button class="ix-link" data-call="' + f.esc(d.id) + '">Full evidence →</button></div></div>';
+      (d.record ? '<p class="ix-small" style="line-height:1.5;margin-top:8px"><b class="' + (d.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (d.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(d.record.call) + ' calls, replayed week by week, were right ' + Math.round(d.record.right_pct) + '% of the time over 6 months (' + f.num(d.record.weeks) + ' weeks).</p>' : '') +
+      '<div class="ix-note">6-month move ' + f.signed(d.edge, 1) + ' pts vs an average week · ' + f.esc(d.confidence).toLowerCase() + ' confidence. <button class="ix-link" data-call="' + f.esc(d.id) + '">Full evidence →</button></div></div>';
   }
   function callBias(s) {
     var d = calls['buy-' + seg];
     if (!d) return '<div class="ix-bias" style="margin-top:10px">Stance: <b class="ix-c-' + (I.ZONE_COLOR[s.zone] || 'slate') + '">' + f.esc(s.bias) + '</b></div>';
-    return '<button class="ix-call" data-call="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b> <span class="ix-small ix-muted">edge ' + f.signed(d.edge, 0) + ' · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
+    return '<button class="ix-call" data-call="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b> <span class="ix-small ix-muted" title="6-month benchmark move in past cases like today, vs an average week">' + f.signed(d.edge, 0) + ' pts vs normal · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
   }
 
   function draw() {
@@ -241,15 +242,16 @@
       '<div class="ix-kv" style="margin-top:12px"><span>4-week change</span><b>' + f.signed(s.chg_4w, 1) + '</b></div>' +
       '<div class="ix-kv"><span title="90% of the score">Hard data</span><b>' + f.num(s.hard) + '</b></div>' +
       '<div class="ix-kv"><span title="10% of the score">Broker tone</span><b>' + qualTxt + '</b></div>' +
-      '<div class="ix-kv ix-q"><span title="Broker tone percentile minus hard-data score">Divergence</span><b>' + f.signed(s.divergence, 1) + '</b></div>' +
+      '<div class="ix-kv ix-q"><span title="Broker tone percentile minus hard-data score">Tone minus data</span><b>' + f.signed(s.divergence, 1) + '</b></div>' +
       '<div class="ix-kv ix-q"><span title="Share of past weeks with this pillar mix that preceded a peak rather than a trough">Peak vs trough odds</span><b>' + f.rate(s.p_peak) + ' / ' + f.rate(s.p_trough) + '</b></div>' +
       '<div class="ix-kv ix-q"><span>Pillars scored</span><b>' + s.pillars_active + ' of ' + s.pillars_total + '</b></div>' +
       '</div><div><p class="ix-attr">' + f.esc(s.attribution) + '</p>' + regimeLine(s) +
       '<div style="margin-top:14px">' + pillarRows(s) + '</div></div></div></div>' +
       '<div class="ix-row"><div class="ix-card"><div class="ix-card-hd"><span class="ix-lbl">Score history</span><div>' +
       [[104, '2y'], [260, '5y'], [0, '10y']].map(function (r) { return '<button class="ix-seg" data-range="' + r[0] + '" aria-pressed="' + (range === r[0]) + '">' + r[1] + '</button>'; }).join('') +
+      '<label class="ix-small ix-q" style="margin-left:10px"><input type="checkbox" data-tone' + (showTone ? ' checked' : '') + '> Broker tone line</label>' +
       '</div></div><div class="ix-chart ix-chart-md" id="ixHist" style="margin-top:10px"></div>' +
-      '<div class="ix-note">Shaded bands: Distress 0–20, Soft 21–39, Neutral 40–60, Firm 61–79, Overheated 80–100.<span class="ix-q"> Dashed line: hard data only.</span></div></div>' +
+      '<div class="ix-note">Shaded bands: Distress 0–20, Soft 21–39, Neutral 40–60, Firm 61–79, Overheated 80–100.<span class="ix-q"> White: Cycle Score. Dashed blue: hard market data only. Amber: broker tone as a percentile of its own history.</span></div></div>' +
       playCard(s) + '</div>' +
       '<div class="ix-row"><div class="ix-card"><span class="ix-lbl">Historical analogues</span><div style="margin-top:10px">' + analogueTable(s, rateLabel) + '</div></div>' +
       '<div class="ix-card ix-q"><span class="ix-lbl">Cycle compass (last 10 weeks)</span><div class="ix-chart ix-chart-sm" id="ixCompass" style="margin-top:10px"></div></div>' +
@@ -260,6 +262,7 @@
       '<button class="ix-link" data-go-regimes>See all regimes for ' + f.esc(s.label) + ' →</button></div></div>';
 
     el.querySelectorAll('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { seg = b.dataset.seg; I.setSeg(seg); draw(); }); });
+    var tb = el.querySelector('[data-tone]'); if (tb) tb.addEventListener('change', function () { showTone = tb.checked; historyChart(s); });
     el.querySelectorAll('[data-range]').forEach(function (b) { b.addEventListener('click', function () { range = Number(b.dataset.range); el.querySelectorAll('[data-range]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); historyChart(s); }); });
     el.querySelectorAll('[data-call]').forEach(function (b) { b.addEventListener('click', function () { var id = b.dataset.call; I.go('ask'); setTimeout(function () { I.views.ask.openQuestion(id); }, 0); }); });
     var gr = el.querySelector('[data-go-regimes]'); if (gr) gr.addEventListener('click', function () { I.go('library', seg); });

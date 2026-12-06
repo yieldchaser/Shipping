@@ -352,9 +352,10 @@ def score_units(df: pd.DataFrame, provider: Provider, workers: int = 6,
                     ex.shutdown(cancel_futures=True)
                     raise
             if n % log_every == 0 or n == len(batches):
-                rate = done / max(1e-9, time.time() - t0) * 60
+                mins = max(1e-9, time.time() - t0) / 60
+                eta = (len(batches) - n) * mins / n
                 print(f"[score_v2] {n}/{len(batches)} batches, {done} units ok, {failed} failed, "
-                      f"{rate:.0f}/min, cost~{provider.cost:.3f}", flush=True)
+                      f"{done / mins:.0f} units/min, ETA {eta:.0f} min, cost~{provider.cost:.3f}", flush=True)
     return cache
 
 

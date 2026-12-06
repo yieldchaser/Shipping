@@ -396,6 +396,16 @@ def build_positioning_series() -> dict[str, pd.Series]:
     with open(path, encoding="utf-8", errors="replace") as f:
         d = json.load(f)
     ps = d.get("ports_series", {})
+    # Only complete PortWatch weeks (Sunday week-ends on or before the last day of
+    # daily data). Live arrival snapshots appended by the fleet sync are a different
+    # measure, and a week still in progress reads as a collapse.
+    data_end = None
+    daily = os.path.join(L._repo_root(), "data/congestion/port_calls_daily.csv")
+    if os.path.exists(daily):
+        try:
+            data_end = pd.to_datetime(pd.read_csv(daily, usecols=["date"])["date"], errors="coerce").max()
+        except Exception:
+            data_end = None
     # group by asset class from the key suffix (e.g. AUNCL_dry_bulk -> dry_bulk)
     from collections import defaultdict
     by_class = defaultdict(list)
@@ -410,6 +420,9 @@ def build_positioning_series() -> dict[str, pd.Series]:
                 continue
             df = pd.DataFrame(sl)
             df["d"] = pd.to_datetime(df["d"])
+            df = df[df["d"].dt.dayofweek == 6]
+            if data_end is not None:
+                df = df[df["d"] <= data_end]
             df = df.set_index("d")["z"].dropna()
             frames.append(df)
         if not frames:
@@ -551,7 +564,10 @@ def segment_pillar_frame(seg: str, rates: dict[str, pd.Series],
                "aframax": "tankers", "mr_clean": "tankers", "lng": "lng"}
     pc = pos_map.get(seg)
     if pc and pc in positioning:
-        df["positioning"] = rolling_pct(positioning[pc])
+        # PortWatch publishes with about a week's lag: carry the last complete
+        # week forward up to 2 weeks (known at the time, so no look-ahead).
+        pp = rolling_pct(positioning[pc])
+        df["positioning"] = pp.reindex(pp.index.union(df.index)).sort_index().ffill(limit=2).reindex(df.index)
         _reg("positioning", seg, "data/derived/port_stress_summary.json",
              f"ports_series[*_{pc}].series[].z (mean z across ports)",
              "weekly mean port-call z-score percentile vs trailing 520 weeks",

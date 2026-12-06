@@ -31,6 +31,20 @@ COMPOSITE_W = {
 }
 
 
+
+def _good_quotes(q):
+    """Quotes worth showing: commentary, not a fragment or a list of rates."""
+    t = q.quote.astype(str)
+    words = t.str.split().str.len()
+    digits = t.str.count(r"[0-9]") / t.str.len().clip(lower=1)
+    ok = (words >= 8) & (digits < 0.08)
+    return q[ok] if ok.any() else q
+
+
+def _cap(t):
+    t = str(t).strip()
+    return t[:1].upper() + t[1:] if t else t
+
 def _fwd(rate: pd.Series, idx: pd.DatetimeIndex, weeks: int) -> pd.Series:
     """Benchmark % change from each week in idx to `weeks` later (NaN past the end)."""
     rt = rate.dropna()
@@ -248,8 +262,9 @@ def analogues(seg: str, df: pd.DataFrame, rate: pd.Series, units: pd.DataFrame, 
                   & units.quote.notna()]
         quote = None
         if len(q):
+            q = _good_quotes(q)
             qq = q.loc[q.spot.abs().sort_values(ascending=False).index[0]]
-            quote = {"desk": qq.desk, "date": qq.published.strftime("%Y-%m-%d"), "text": qq.quote,
+            quote = {"desk": qq.desk, "date": qq.published.strftime("%Y-%m-%d"), "text": _cap(qq.quote),
                      "spot": r(qq.spot, 0)}
         out.append({"week": ts.strftime("%Y-%m-%d"), "distance": r(float(d.loc[ts]), 1),
                     "pillars_compared": [PILLAR_LABEL[c] for c in cols],
@@ -423,9 +438,10 @@ def regimes(seg: str, df: pd.DataFrame, rate: pd.Series | None, units: pd.DataFr
                   units.week.between(t0 - pd.Timedelta(weeks=2), t0 + pd.Timedelta(weeks=3))]
         quote = None
         if len(q):
+            q = _good_quotes(q)
             target = 1 if z in ("Firm", "Overheated") else (-1 if z in ("Soft", "Distress") else 0)
             qq = q.loc[(q.spot - target * 3).abs().sort_values().index[0]] if target else q.iloc[0]
-            quote = {"desk": qq.desk, "date": qq.published.strftime("%Y-%m-%d"), "text": qq.quote}
+            quote = {"desk": qq.desk, "date": qq.published.strftime("%Y-%m-%d"), "text": _cap(qq.quote)}
         weeks = b - a + 1
         imp = weeks * (abs(float(seg_sc.mean()) - 50) / 50 + 0.2)
         res.append({"zone": z, "start": t0.strftime("%Y-%m-%d"), "end": t1.strftime("%Y-%m-%d"),

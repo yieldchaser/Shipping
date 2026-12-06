@@ -9,7 +9,7 @@
     var d = QMAP['buy-' + seg];
     if (!d) return '';
     return '<button class="ix-call" data-q="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b>' +
-      ' <span class="ix-small ix-muted">edge ' + f.signed(d.edge, 0) + ' · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
+      ' <span class="ix-small ix-muted" title="6-month benchmark move in past cases like today, vs an average week">' + f.signed(d.edge, 0) + ' pts vs normal · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
   }
   function verdictCard(v) {
     var c = I.ZONE_COLOR[v.zone] || 'slate';

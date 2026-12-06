@@ -445,6 +445,57 @@ def _vessel_in_text(t: str) -> str | None:
     return None
 
 
+_PROSE_KEEP = ("Capesize", "Panamax", "Supramax", "Handysize", "VLCC", "Suezmax", "Aframax", "MR/LR1", "LNG", "LPG",
+               "Containers", "S&P", "Demolition/Scrap")
+
+
+def _split_prose(text: str, inherit: bool = True) -> list[dict]:
+    """Generic splitter for essay-style and outlook reports (Poten, Signal, Fearnleys
+    monthly outlooks, Lion, Clarksons commentary...), where headings rarely name a
+    segment. Each prose paragraph (15+ words, not a table or list of numbers) is a unit
+    for the vessel class it names, else the class named by the nearest heading above it,
+    else the report's dominant class when the report names one at least twice.
+    Paragraphs with no class at all (pure macro) are skipped."""
+    body = text.split("\n---", 2)[-1] if text.startswith("---") else text
+    blocks, head_seg = [], None
+    for chunk in re.split(r"\n\s*\n", body):
+        lines = [l for l in chunk.splitlines() if l.strip()]
+        if not lines:
+            continue
+        h = re.match(r"^#{1,6}\s+(.+)$", lines[0].strip())
+        if h:
+            head_seg = seg_from_text(h.group(1)) or _vessel_in_text(h.group(1))
+            lines = lines[1:]
+        para = re.sub(r"\s+", " ", " ".join(l.strip() for l in lines if not l.lstrip().startswith(("|", "!", "<", "```"))
+                                             and not _is_noise(l))).strip()
+        para = re.sub(r"^[-*>]\s+", "", para)
+        if re.search(r"Interactive Data & Source|^\**(?:Figure|Exhibit|Chart|Table) \d|> Unit:|X-axis:|^\*Source|^\*\"?The Signal Ocean Platform data|best of our knowledge", para):
+            continue  # chart captions, data-source notes, disclaimers
+        words = para.split()
+        if len(words) < 15:
+            continue
+        digits = sum(ch.isdigit() for ch in para)
+        if digits > 0.25 * len(para):  # a row of numbers, not commentary
+            continue
+        # "Capesize: ... - Panamax: ..." style paragraphs carry one view per segment
+        parts = re.split(r"(?:^|\s-\s|\s)(?=\**(?:Capesize|Panamax|Kamsarmax|Supramax|Ultramax|Handysize|VLCC|Suezmax|Aframax)\**\s*(?:SE Africa|[A-Z][a-z]+ )?\s*:)", para)
+        parts = [x.strip(" -") for x in parts if len(x.split()) >= 8]
+        for x in (parts if len(parts) > 1 else [para]):
+            blocks.append((x, head_seg))
+    segs = [_vessel_in_text(p) for p, _ in blocks]
+    named = [s for s in segs if s in _PROSE_KEEP and s not in ("S&P", "Demolition/Scrap")]
+    dom = None
+    if named and inherit:
+        top = max(set(named), key=named.count)
+        dom = top if named.count(top) >= 2 else None
+    units = []
+    for (p, hs), s in zip(blocks, segs):
+        sg = s if s in _PROSE_KEEP else (hs if hs in _PROSE_KEEP else dom)
+        if sg:
+            units.append({"segment": sg, "text": p[:1500]})
+    return units
+
+
 # Directory -> split function for the sources with rich per-segment prose.
 SPLITTERS = {
     "baltic": _split_md_by_heading,
@@ -455,7 +506,16 @@ SPLITTERS = {
     "gibson": _split_gibson,
     "affinity": _split_affinity,
     "intermodal": _split_intermodal,
+    "poten": _split_prose,
+    "fearnleys-md": _split_prose,
+    "ssy": _split_prose,
+    "lion": _split_prose,
 }
+
+# Sources whose own splitter misses some report formats (dailies, essays): files that
+# yield nothing get a second pass with the generic prose splitter.
+PROSE_FALLBACK = {"signal", "breakwave", "baltic", "star_asia", "intermodal", "banchero_costa", "affinity", "gibson",
+                  "advanced_shipping", "xclusiv"}
 
 # Sources handled generically by heading split, with desk dirs.
 BALTIC_DESKS = ("dry", "tanker", "gas", "container", "ningbo")
@@ -531,13 +591,15 @@ def build_source(source: str) -> list[dict]:
         try:
             units = splitter(raw)
         except Exception:
-            continue
+            units = []
+        if not units and source in PROSE_FALLBACK:
+            units = _split_prose(raw, inherit=False)
         for u in units:
             seg = u["segment"]
             allowed = SEGMENT_FILTER.get(disp)
             if allowed and seg not in allowed:
                 continue
-            if seg in ("S&P", "Demolition/Scrap") and source not in ("xclusiv",):
+            if seg in ("S&P", "Demolition/Scrap") and source not in ("xclusiv", "lion"):
                 continue
             t = clean_text(u["text"])
             if len(t.split()) < 8:
@@ -591,7 +653,8 @@ def build_demolition(source: str | None = None) -> list[dict]:
 
 ALL_SOURCES = ["fearnleys", "baltic", "banchero_costa", "intermodal", "gibson",
                "affinity", "star_asia", "advanced_shipping", "xclusiv", "clarksons",
-               "breakwave", "drewry", "poten", "signal", "best_oasis", "gms", "athenian"]
+               "breakwave", "drewry", "poten", "signal", "best_oasis", "gms", "athenian",
+               "fearnleys-md", "ssy", "lion"]
 
 
 def build_all(args) -> list[dict]:

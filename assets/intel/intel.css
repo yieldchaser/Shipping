@@ -101,8 +101,9 @@
 .ix-div-bar .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #33415a; }
 .ix-div-bar .fill { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; }
 .ix-div-bar .pin { position: absolute; top: -3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; border: 1.5px solid var(--text-muted); background: var(--bg); }
-.ix-bar-row { display: grid; grid-template-columns: 150px minmax(0,1fr) 64px; gap: 10px; align-items: center; padding: 5px 0; font-size: 12.5px; }
+.ix-bar-row { display: grid; grid-template-columns: 190px minmax(0,1fr) 64px; gap: 10px; align-items: center; padding: 5px 0; font-size: 12.5px; }
 .ix-bar-row .v { text-align: right; color: var(--text-bright); }
+.ix-bar-row > span:first-child .ix-small { white-space: nowrap; }
 .ix-pct-bar { position: relative; height: 10px; background: #0d131b; border-radius: 3px; overflow: hidden; }
 .ix-pct-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ix-cobalt); opacity: .85; }
 .ix-pct-bar .half { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #4a5a78; }

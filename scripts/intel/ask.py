@@ -133,7 +133,7 @@ def _sig(name, d, base, extra=""):
             "excess": r(d["median"] - base["median"], 1) if base and base.get("median") is not None else None}
 
 
-def decision_card(key, cyc, pulse, track, rb=None):
+def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     c = cyc["segments"].get(key)
     if not c:
         return None
@@ -223,6 +223,20 @@ def decision_card(key, cyc, pulse, track, rb=None):
     if conf == "Low" and i in (0, 4):
         i = 1 if i == 0 else 3
         notes.append("Signals disagree, so the call is kept to a lean.")
+    # Calibrate on our own record: how did this call type do in this segment when the
+    # card is replayed week by week with only the data known at the time (replay.py)?
+    record = None
+    srec = (((rp or {}).get("segments") or {}).get(key) or {}).get("scorecard", {}).get(ACTIONS[i])
+    if srec and srec.get("right_pct") is not None:
+        sign = 1 if i >= 3 else -1
+        weak = srec["right_pct"] < 55 or sign * (srec.get("excess_vs_all") or 0) <= 0
+        record = {"call": ACTIONS[i], "weeks": srec["weeks"], "episodes": srec["episodes"],
+                  "right_pct": srec["right_pct"], "excess_vs_all": srec["excess_vs_all"],
+                  "median_fwd26": srec["median_fwd26"], "reliable": not weak}
+        if weak:
+            conf = "Low"
+            if i in (0, 4):
+                i = 1 if i == 0 else 3
     action = ACTIONS[i]
     dos, donts = (list(x) for x in PLAYS[action])
     nb26 = nb.get("26w") or {}
@@ -254,12 +268,12 @@ def decision_card(key, cyc, pulse, track, rb=None):
     risk = None
     if nb26.get("p25") is not None:
         risk = f"Bad case: a quarter of the closest past states saw the benchmark {('fall' if nb26['p25'] < 0 else 'rise only')} {signed(nb26['p25'])}% or worse over 6 months."
-    pills = [_pill("Call", action), _pill("Confidence", conf), _pill("Edge vs average week", f"{signed(edge)} pts"),
+    pills = [_pill("Call", action), _pill("Confidence", conf), _pill("6-month move vs normal", f"{signed(edge)} pts"),
              _pill("Cycle Score", f"{round(c['score'])} / 100 \u00b7 {zone}")]
     return {"id": f"buy-{key}", "category": "Buy or Sell?", "segment": key,
             "question": f"Is it a good time to buy {name}?", "stance": action, "zone": zone, "action": action,
             "confidence": conf, "edge": r(edge, 1), "p_up": r(p_up, 0) if p_up is not None else None,
-            "verdict": head, "points": pts[:5], "do": dos, "dont": donts, "risk": risk, "pills": pills,
+            "verdict": head, "points": pts[:6], "record": record, "do": dos, "dont": donts, "risk": risk, "pills": pills,
             "evidence": ev, "base_26w": base, "books": books[:8], "horizons": {h: (nb.get(h) or {}) for h in ("13w", "26w", "52w")},
             "computed": True, "citations": []}
 
@@ -391,12 +405,33 @@ def search_shards(units: pd.DataFrame, library: dict) -> dict:
     return {"library": {"file": "search/library.json", "docs": len(lib_docs)}, "voice": shards}
 
 
-def build(cyc, pulse, track, units, library, rb=None) -> dict:
+
+def _align_timing(timing, calls):
+    """The zone-based timing verdict must not contradict the buy-or-sell call."""
+    for t in timing:
+        d = calls.get(t["segment"])
+        if not d:
+            continue
+        a, name = d["action"], SEG_LABEL[t["segment"]]
+        move = f"{signed(d['edge'])} pts vs an average week over 6 months, " if d.get("edge") is not None else ""
+        line = f"Buy-or-sell call: {a} ({move}{d['confidence'].lower()} confidence)."
+        t["points"] = [line] + t["points"][:2]
+        adds = "add" in t["verdict"] and "do not add" not in t["verdict"]
+        if a in ("SELL / AVOID", "LEAN AVOID") and (adds or t["zone"] in ("Soft", "Distress", "Neutral")):
+            t["verdict"] = f"{name} is {t['zone'].lower()}, but past states like this were followed by weaker rates: hold what you have, do not add."
+        elif a in ("BUY", "LEAN BUY") and t["zone"] in ("Overheated", "Firm") and not adds:
+            t["verdict"] = f"{name} is {t['zone'].lower()}, yet past states like this were followed by firmer rates: no need to sell, add only on dips."
+        elif a in ("BUY", "LEAN BUY") and t["zone"] == "Neutral":
+            t["verdict"] = f"{name} has no strong cycle signal, but past states like this were followed by firmer rates: build exposure selectively."
+
+def build(cyc, pulse, track, units, library, rb=None, rp=None) -> dict:
     desk = json.load(open(SITE / "desk.json", encoding="utf-8")) if (SITE / "desk.json").exists() else {}
     narr_p = SITE / "ask_narratives.json"
     narr = json.load(open(narr_p, encoding="utf-8")).get("items", {}) if narr_p.exists() else {}
-    cards = [c for c in (decision_card(k, cyc, pulse, track, rb or {}) for k in DECISION_KEYS) if c]
-    cards += [c for c in (timing_card(s, cyc, pulse, track) for s in TIMING) if c]
+    cards = [c for c in (decision_card(k, cyc, pulse, track, rb or {}, rp) for k in DECISION_KEYS) if c]
+    timing = [c for c in (timing_card(s, cyc, pulse, track) for s in TIMING) if c]
+    _align_timing(timing, {c["segment"]: c for c in cards})
+    cards += timing
     cards += risk_cards(cyc, pulse)
     cards += consensus_cards(pulse, track)
     cards += narrative_cards(desk, narr)
