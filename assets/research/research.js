@@ -603,8 +603,9 @@
         var seenCite = {};
         var citeHtml = (sn.cites || []).map(function (cid) {
           var c = (idx && idx.citations) ? idx.citations[cid] : null;
-          var txt = !c ? cid.slice(0, 18) : (c.publisher ? c.publisher : (c.title ? c.title : cid.slice(0, 18)));
-          if (c && c.date) txt += ' · ' + fmtDate(c.date);
+          if (!c || !(c.publisher || c.title)) return '';   // never show raw internal ids (obs:123...)
+          var txt = c.publisher ? c.publisher : c.title;
+          if (c.date) txt += ' · ' + fmtDate(c.date);
           if (seenCite[txt]) return '';
           seenCite[txt] = 1;
           return '<span class="rs-cite">' + esc(txt) + '</span>';
@@ -633,7 +634,7 @@
       grains.forEach(function (g) {
         var gl = byGrain[g].slice();
         gl.sort(function (a, b) { return String(a.period) < String(b.period) ? 1 : String(a.period) > String(b.period) ? -1 : 0; });
-        inner += '<div class="rs-tl-month-title">' + esc(grainLabel(g)) + ' — ' + gl.length + ' node' + (gl.length === 1 ? '' : 's') + '</div>';
+        inner += '<div class="rs-tl-month-title">' + esc(grainLabel(g)) + ' — ' + gl.length + (gl.length === 1 ? ' entry' : ' entries') + '</div>';
         inner += gl.map(entryHtml).join('');
       });
       var pid = 'rsTlYear_' + esc(timelineState.seg) + '_' + esc(y);
@@ -641,7 +642,7 @@
         '<button type="button" class="rs-tl-year-head" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + pid + '">' +
           '<span class="rs-tl-year-caret" aria-hidden="true"></span>' +
           '<span class="rs-tl-year-label">' + esc(y) + '</span>' +
-          '<span class="rs-tl-year-count">' + list.length + ' node' + (list.length === 1 ? '' : 's') + '</span>' +
+          '<span class="rs-tl-year-count">' + list.length + (list.length === 1 ? ' entry' : ' entries') + '</span>' +
         '</button>' +
         '<div class="rs-tl-year-body" id="' + pid + '"' + (open ? '' : ' hidden') + '>' + inner + '</div>' +
       '</div>';
