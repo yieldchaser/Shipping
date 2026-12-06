@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-04T20:13:50.579946+00:00",
-  "brief_date": "2026-12-04",
+  "generated_at": "2026-12-06T15:13:02.004561+00:00",
+  "brief_date": "2026-12-06",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
         "name": "Capesize 5TC FFA 180kt Timecharter Average M Dec 26",
         "ticker": "C5TCM Z26 INDEX",
         "lots": 135.0,
-        "price": 38389.0,
-        "market_value": 5182515.0,
-        "weight": 18.63
+        "price": 40232.0,
+        "market_value": 5431320.0,
+        "weight": 18.76
       },
       "next_contract": {
         "name": "Panamax 5TC FFA 82kt Timecharter Average M Dec 26",
         "ticker": "P5TCM Z26 INDEX",
         "lots": 200.0,
-        "price": 20443.0,
-        "market_value": 4088600.0,
-        "weight": 14.7
+        "price": 21329.0,
+        "market_value": 4265800.0,
+        "weight": 14.74
       },
-      "implied_roll_yield_pct": 46.75,
+      "implied_roll_yield_pct": 46.98,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $38,389/day with 46.8% monthly backwardation carry.",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 140.2% cumulative 3-month backwardation carry.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $40,232/day with 47.0% monthly backwardation carry.",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 140.9% cumulative 3-month backwardation carry.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and 1.45% OER.",
       "total_active_contracts": 12
     },
@@ -31,22 +31,22 @@
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
         "ticker": "DD3CM F27 INDEX",
         "lots": 175.0,
-        "price": 182.795,
-        "market_value": 31989125.0,
-        "weight": 27.13
+        "price": 178.494,
+        "market_value": 31236450.0,
+        "weight": 27.69
       },
       "next_contract": {
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Feb 27",
         "ticker": "DD3CM G27 INDEX",
         "lots": 200.0,
-        "price": 142.795,
-        "market_value": 28559000.0,
-        "weight": 24.22
+        "price": 141.885,
+        "market_value": 28377000.0,
+        "weight": 25.15
       },
-      "implied_roll_yield_pct": 21.88,
+      "implied_roll_yield_pct": 20.51,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27 settling above WS 182.8 (~$182,795/d) with 21.9% monthly backwardation carry.",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 65.6% cumulative 3-month backwardation carry.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27 settling above WS 178.5 (~$178,494/d) with 20.5% monthly backwardation carry.",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Requires spot to beat 61.5% cumulative 3-month backwardation carry.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and 1.45% OER.",
       "total_active_contracts": 8
     }
@@ -56,22 +56,20 @@
     "provider_used": "template",
     "model": "",
     "provider_order": [
-      "groq",
       "nim",
       "openrouter",
       "ollama"
     ],
     "attempted_providers": [
-      "groq",
       "nim",
       "openrouter",
       "ollama"
     ]
   },
   "executive_tldr": [
-    "Regime Split: Dry Bulk is in Neutral while Tankers exhibit Bull Confluence. Dry Bulk and Tanker sectors are closely balanced (Z-differential +0.21σ), favoring segment-specific selection over broad sector rotations.",
-    "Tactical Desk Strategy: Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades.",
-    "Catalyst & Risk Boundary: Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment. Invalidation Trigger: A rapid expansion beyond ±1.0σ Z-score would break the current range-bound regime."
+    "Where we are: dry bulk is neutral; tankers are bullish (prices and broker reports agree). Dry bulk and tankers are about equally strong against their own history, so pick vessel classes rather than sectors.",
+    "What to do: Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades.",
+    "What to watch: Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment. What would change the view: A sharp move out of the current range, up or down, would end the sideways market."
   ],
   "market_snapshot": {
     "bdi": {
@@ -144,8 +142,8 @@
       "momentum_grade": "UP",
       "positioning_bias": "NEUTRAL",
       "confidence_score": 0.45,
-      "confluence_note": "Signal alignment is mixed for dry bulk (Z=+1.36sigma); conviction remains limited. Of 6 Breakwave reports: Sentiment 3 pos/0 neg/3 neu; Momentum 0 pos/3 neg/3 neu; Fundamentals 0 pos/0 neg/6 neu.",
-      "summary": "Dry Bulk is in distribution regime at 3298.0, with z-score +1.36sigma and ROC60 -6.0%. Recent analyst sentiment skews neutral (neutral:3, positive:3). Signal alignment is mixed for dry bulk (Z=+1.36sigma); conviction remains limited. Of 6 Breakwave reports: Sentiment 3 pos/0 neg/3 neu; Momentum 0 pos/3 neg/3 neu; Fundamentals 0 pos/0 neg/6 neu.",
+      "confluence_note": "No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
+      "summary": "Dry Bulk rates are high but stalling at 3,298, above their usual range, down 6% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
       "key_signals": [
         "Quant: BDI value=3298.0, z=+1.36sigma, 5Y percentile=98.1%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
@@ -153,10 +151,10 @@
         "Latest report 2026-11-24: momentum=neutral, fundamentals=neutral."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
-      "outlook": "dry bulk outlook is range-bound until either quant momentum or analyst tone breaks decisively.",
+      "outlook": "Expect dry bulk to move sideways until rates or analyst tone break out.",
       "catalyst_watch": "Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment.",
       "watch": "Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment.",
-      "risk_note": "A rapid expansion beyond ±1.0σ Z-score would break the current range-bound regime.",
+      "risk_note": "A sharp move out of the current range, up or down, would end the sideways market.",
       "report_dates": [
         "2026-11-24",
         "2026-11-10",
@@ -171,8 +169,8 @@
       "momentum_grade": "UP",
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
-      "confluence_note": "Quant momentum and analyst signals align bullishly for tanker (Z=+1.37sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
-      "summary": "Tanker is in expansion regime at 2617.0, with z-score +1.37sigma and ROC60 +44.8%. Recent analyst sentiment skews positive (neutral:2, positive:4). Quant momentum and analyst signals align bullishly for tanker (Z=+1.37sigma). Of 6 Breakwave reports: Sentiment 4 pos/0 neg/2 neu; Momentum 2 pos/4 neg/0 neu; Fundamentals 6 pos/0 neg/0 neu.",
+      "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
+      "summary": "Tanker rates are rising at 2,617, above their usual range, up 45% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
       "key_signals": [
         "Quant: CLEAN_TANKER value=2617.0, z=+1.37sigma, 5Y percentile=98.7%.",
         "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
@@ -180,7 +178,7 @@
         "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
-      "outlook": "Bias stays constructive for tanker while momentum and sentiment remain aligned.",
+      "outlook": "Stay constructive on tanker while rates and analyst tone keep pointing up.",
       "catalyst_watch": "Upcoming OPEC+ production quota decisions and Middle East route fixture volume are the near-term catalysts.",
       "watch": "Upcoming OPEC+ production quota decisions and Middle East route fixture volume are the near-term catalysts.",
       "risk_note": "A sudden compression in crude arbitrage margins or rapid fleet repositioning would invalidate the upside thesis.",
@@ -196,7 +194,7 @@
   },
   "macro_note": "Cross-sector signals are mixed with no broad confluence across dry bulk and tanker segments.",
   "cross_sector_analysis": {
-    "relative_value": "Dry Bulk and Tanker sectors are closely balanced (Z-differential +0.21σ), favoring segment-specific selection over broad sector rotations.",
+    "relative_value": "Dry bulk and tankers are about equally strong against their own history, so pick vessel classes rather than sectors.",
     "dominant_driver": "Global industrial commodity restocking cycles and regional geopolitical rerouting across key maritime choke points.",
     "positioning_recommendation": "Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades."
   },
