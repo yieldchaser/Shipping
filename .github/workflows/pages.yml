@@ -28,6 +28,7 @@ on:
       - "Monthly CFTC Statements Ingest"
       - "Live ETF Quotes Poller (BDRY/BWET)"
       - "SEC Filings Weekly"
+      - "KB Weekly Cloud (KB to website)"
       - "Test Health (regression ratchet)"
     types:
       - completed
