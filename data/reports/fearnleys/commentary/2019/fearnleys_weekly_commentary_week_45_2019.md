@@ -6,7 +6,7 @@ week: 45
 date_range: "2019-11-04 to 2019-11-08"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-05 23:30:54"
+generated_at: "2026-12-06 16:38:57"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 45, 2019
