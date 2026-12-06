@@ -50,7 +50,8 @@ def _line(fw: pd.Series, mask: pd.Series, known: pd.Series, base: float, min_n=2
     v = fw[sel]
     if len(v) < min_n or _episodes(v.index) < min_ep:
         return None
-    return {"excess": float(v.median() - base), "up": float((v > 0).mean() * 100), "n": int(len(v))}
+    return {"excess": float(v.median() - base), "up": float((v > 0).mean() * 100), "n": int(len(v)),
+            "ep": _episodes(v.index)}
 
 
 def _call(ev: dict) -> tuple[float | None, float | None, str | None, str]:
@@ -80,6 +81,13 @@ def _call(ev: dict) -> tuple[float | None, float | None, str | None, str]:
     xs = [s["excess"] for s in ev.values() if s]
     agree = sum(1 for x in xs if (x > 0) == (edge > 0) and abs(x) >= 2)
     conf = "High" if agree == len(xs) and len(xs) >= 3 else "Medium" if agree >= max(2, len(xs) - 1) else "Low"
+    # Overlapping weeks are not independent: confidence also needs separate market
+    # episodes behind every line of evidence (8+ for High, 4+ for Medium).
+    ep = min((s.get("ep", 99) for s in ev.values() if s), default=0)
+    if ep < 4:
+        conf = "Low"
+    elif ep < 8 and conf == "High":
+        conf = "Medium"
     if conf == "Low" and i in (0, 4):
         i = 1 if i == 0 else 3
     return edge, p_up, CALLS[i], conf
@@ -132,7 +140,8 @@ def replay_segment(seg: str, scored: dict, rates: dict, frames: dict) -> pd.Data
                 nn = d.nsmallest(60).index
                 v = fw[nn]
                 if _episodes(nn) >= 3:
-                    ev["neighbours"] = {"excess": float(v.median() - base), "up": float((v > 0).mean() * 100), "n": int(len(v))}
+                    ev["neighbours"] = {"excess": float(v.median() - base), "up": float((v > 0).mean() * 100), "n": int(len(v)),
+                                        "ep": _episodes(nn)}
         z = zone.iloc[i]
         if not pd.isna(mom.iloc[i]):
             side = (mom >= 50) if mom.iloc[i] >= 50 else (mom < 50)
@@ -259,19 +268,46 @@ def scorecard(rp: pd.DataFrame) -> dict:
     return out
 
 
+def _sector_frames(frames: dict) -> dict:
+    """Broker tone for the sectors: the average of their member segments."""
+    out = dict(frames)
+    for sec in ("dry_bulk", "tanker", "gas"):
+        mem = rulebook.SECTOR_MEMBERS.get(sec) or {"gas": ["lng", "vlgc"]}.get(sec) or []
+        parts = [frames[m][[c for c in ("spot_ma8", "outlook_ma8", "p10", "p90") if c in frames[m]]]
+                 for m in mem if m in frames and frames[m] is not None and "spot_ma8" in frames[m]]
+        if parts:
+            out[sec] = pd.concat(parts).groupby(level=0).mean().sort_index()
+    return out
+
+
+def broker_read(turns: list[dict]) -> dict | None:
+    """What brokers' 8-week outlook said at the bottoms vs at the tops."""
+    res = {}
+    for kind in ("trough", "peak"):
+        ol = [t["brokers"]["outlook_ma8"] for t in turns
+              if t["kind"] == kind and t.get("brokers") and t["brokers"].get("outlook_ma8") is not None]
+        if ol:
+            right = sum(1 for v in ol if (v >= 0.5 if kind == "trough" else v <= -0.5))
+            wrong = sum(1 for v in ol if (v <= -0.5 if kind == "trough" else v >= 0.5))
+            res[kind] = {"n": len(ol), "outlook_avg": _r(sum(ol) / len(ol)), "right_way": right, "wrong_way": wrong}
+    return res or None
+
+
 def build(scored: dict, rates: dict, frames: dict) -> tuple[dict, dict]:
     segs, lazy = {}, {}
+    tone_frames = _sector_frames(frames)  # broker context at turns only; the call uses the live inputs
     for seg in SEGS:
         rp = replay_segment(seg, scored, rates, frames)
         if rp is None or rp.empty:
             continue
         b = _bench(seg, rp.index.union(scored[seg].index), rates)
-        turns = turn_audit(seg, rp, b, frames) if b is not None else []
+        turns = turn_audit(seg, rp, b, tone_frames) if b is not None else []
         last = rp.iloc[-1]
         segs[seg] = {"first": rp.index[0].strftime("%Y-%m-%d"), "last": rp.index[-1].strftime("%Y-%m-%d"),
                      "now": {"call": last.call, "edge": _r(last.edge), "confidence": last.confidence},
                      "scorecard": scorecard(rp), "turns": turns,
-                     "turns_summary": {k: sum(1 for t in turns if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")}}
+                     "turns_summary": {k: sum(1 for t in turns if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")},
+                     "broker_read": broker_read(turns)}
         bw = b.reindex(rp.index) if b is not None else None
         lazy[seg] = {"weeks": [d.strftime("%Y-%m-%d") for d in rp.index], "edge": [_r(v) for v in rp.edge],
                      "call": list(rp.call), "fwd26": [_r(v) for v in rp.fwd26],
@@ -286,6 +322,15 @@ def build(scored: dict, rates: dict, frames: dict) -> tuple[dict, dict]:
                          "right_pct": _r(sum((r["right_pct"] or 0) * r["weeks"] for r in rows) / w, 0) if rows[0]["right_pct"] is not None else None,
                          "excess_vs_all": _r(sum(r["excess_vs_all"] * r["weeks"] for r in rows) / w)}
     allt = [t for k, s in segs.items() if k not in ("dry_bulk", "tanker", "gas") for t in s["turns"]]
-    summary = {"pooled": pooled, "turns": {k: sum(1 for t in allt if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")},
+    br = {}
+    for k, v in segs.items():
+        if k in ("dry_bulk", "tanker", "gas") or not v.get("broker_read"):
+            continue
+        for kind, x in v["broker_read"].items():
+            a = br.setdefault(kind, {"n": 0, "sum": 0.0, "right_way": 0, "wrong_way": 0})
+            a["n"] += x["n"]; a["sum"] += x["outlook_avg"] * x["n"]; a["right_way"] += x["right_way"]; a["wrong_way"] += x["wrong_way"]
+    broker_pooled = {kind: {"n": a["n"], "outlook_avg": _r(a["sum"] / a["n"]), "right_way": a["right_way"], "wrong_way": a["wrong_way"]}
+                     for kind, a in br.items() if a["n"]}
+    summary = {"pooled": pooled, "broker_read": broker_pooled, "turns": {k: sum(1 for t in allt if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")},
                "method": __doc__.split("\n\n", 1)[1].strip()}
     return {"segments": segs, "summary": summary}, lazy

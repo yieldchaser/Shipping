@@ -4,6 +4,9 @@ on:
   schedule:
     # 12:00 PM UTC — after morning report ingest (8-9:30 AM) and data update (10:30 AM)
     - cron: '0 12 * * 1-5'
+    # backup: GitHub sometimes drops a scheduled run (none fired on 2026-12-05);
+    # skipped below when today's brief already exists
+    - cron: '0 17 * * 1-5'
   workflow_run:
     workflows:
       - Process Knowledge Base
@@ -54,6 +57,9 @@ jobs:
           if [ ! -f "knowledge/derived/signals.jsonl" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "signals.jsonl not found — skipping brief generation."
+          elif [ "${{ github.event_name }}" = "schedule" ] &&                [ "$(git log -1 --format=%cs -- knowledge/briefs/latest.json)" = "$(date -u +%F)" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Today's brief already exists (backup schedule) — skipping."
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi

@@ -189,8 +189,7 @@
 /* responsive */
 @media (max-width: 1180px) { .ix-grid4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .ix-row { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
-  .ix-grid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; }
-  .ix-grid4 > .ix-card { flex: 0 0 86%; scroll-snap-align: start; }
+  .ix-grid4 { gap: 10px; }  /* all sectors stay visible: 2 columns, 1 below 520px */
   .ix-grid2 { grid-template-columns: 1fr; }
   .ix-hero { grid-template-columns: 1fr; }
   .ix-card { padding: 14px; }
@@ -246,3 +245,4 @@
 @media (max-width:640px){.ix-dd{grid-template-columns:1fr}.ix-dcard .ix-statrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ix-call{display:block;width:100%;text-align:left;margin-top:8px;padding:6px 8px;border:1px solid var(--ix-border);border-radius:6px;background:rgba(255,255,255,.02);color:var(--text-muted);font:inherit;font-size:13px;cursor:pointer}
 .ix-call:hover,.ix-call:focus-visible{border-color:#2a4f86;outline:none}
+@media (max-width: 520px) { .ix-grid4 { grid-template-columns: 1fr; } }

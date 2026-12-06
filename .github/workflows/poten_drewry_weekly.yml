@@ -77,7 +77,7 @@ jobs:
           echo "poten_rc=$poten_rc" >> "$GITHUB_ENV"
           cat poten_run.log
           python scripts/scrapers/fetch_drewry_canva_indices.py || true
-          python scripts/scrapers/fetch_drewry_ais_weekly.py || true
+          python scripts/scrapers/fetch_drewry_ais_weekly.py --lookback 4 --spread 4 || true  # 4 weeks back: Drewry sometimes uploads late
           python scripts/scrapers/fetch_drewry_opinions_incremental.py || true
           python scripts/extract/publishers/run_drewry_opinions.py || true
           python scripts/extract/publishers/run_drewry_ais_charts.py || true

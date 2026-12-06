@@ -309,7 +309,7 @@ def label_en_bloc(rows: list[dict]) -> None:
         if k < 0 or rows[k]["page"] != r["page"]:
             continue
         head = rows[k]["cells"]["price"]
-        if not has_digit(head) or re.search(r"each|en[\s-]?bloc", head, re.I):
+        if not has_digit(head) or re.search(r"\beach\b|en[\s-]?bloc", head, re.I):
             continue
         for m in range(k, j + 1):
             rows[m]["cells"]["price"] = f"{head} {r['cells']['price']}"

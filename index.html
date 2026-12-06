@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/intel/intel.css?v=11">
+  <link rel="stylesheet" href="assets/intel/intel.css?v=14">
   <link rel="stylesheet" href="assets/brokerdesk/desk_extras.css?v=1">
   <style>
     *,
@@ -12183,7 +12183,7 @@ html.auth-locked body > *:not(#authGateModal) {
 
       <div class="stats-row mb-20">
         <div class="stat-card sc-percentile">
-          <div class="stat-label" data-tooltip="All-Time Percentile - ranks today's reading against every daily close since the dataset begins (~2008). 50th = median of all time. 95th+ = historically extreme overvaluation; 5th or below = historically extreme undervaluation.">All-Time Pctl</div>
+          <div class="stat-label" data-tooltip="All-Time Percentile - ranks today's reading against every daily close since the dataset begins (~2008). 50th = median of all time. 95th+ = historically extreme overvaluation; 5th or below = historically extreme undervaluation.">All-Time Rank</div>
           <div class="stat-value" id="statAlltime">-</div>
           <div class="stat-sub">vs full history</div>
         </div>
@@ -12198,7 +12198,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <div class="stat-sub">last 5 years</div>
         </div>
         <div class="stat-card sc-zscore">
-          <div class="stat-label" data-tooltip="Seasonal Z-Score - measures price deviation from the 'Time-of-Year' historical norm. It benchmarks today's value against the exact same trading day across all prior years (e.g. Day 75 of 2026 vs Day 75 of 2012-2025). A score of +2.0 indicates today is 2 standard deviations above the seasonal average, signaling an abnormal freight spike or capacity crunch relative to historical patterns.">Z-Score</div>
+          <div class="stat-label" data-tooltip="Vs this time of year - measures price deviation from the 'Time-of-Year' historical norm. It benchmarks today's value against the exact same trading day across all prior years (e.g. Day 75 of 2026 vs Day 75 of 2012-2025). A score of +2.0 indicates today is 2 standard deviations above the seasonal average, signaling an abnormal freight spike or capacity crunch relative to historical patterns.">Vs Season (sd)</div>
           <div class="stat-value" id="statZscore">-</div>
           <div class="stat-sub">vs same trading day</div>
         </div>
@@ -15000,7 +15000,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <div class="chart-header">
             <div>
               <div class="chart-title" data-tooltip="Backtest lab — test any macro or broker signal against realized future market returns. Point-in-time composite; forwards are strictly realized historical outcomes, not model forecasts.">Backtest Lab <span id="fearnBacktestCount" style="font-size:11px;color:var(--text-muted);font-weight:400;"></span></div>
-              <div style="font-size:11px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;margin-top:2px;">Signal backtest engine · Realized future returns · Zero parameter optimization or curve fitting</div>
+              <div style="font-size:11px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;margin-top:2px;">Signal backtest engine · Realized future returns · Score bands set on the same 2018–26 data (in-sample)</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <label style="font-size:11px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;">Signal:
@@ -19684,6 +19684,23 @@ html.auth-locked body > *:not(#authGateModal) {
       ]);
       return intelligenceLoadPromise;
     }
+
+    // Macro Heat band stats, read from the backtest CSV (was hard-coded and drifted).
+    // Days overlap (each carries a 3-month forward window), so episodes are counted
+    // as runs of days in the band separated by more than 30 calendar days.
+    function macroBand(lo) {
+      const rows = (DATA.macroBacktest || []).filter(r => r.total_score != null && r.bdi_3m != null && isFinite(r.bdi_3m));
+      const hi = lo >= 75 ? 101 : lo >= 60 ? 75 : lo >= 45 ? 60 : 45;
+      const sel = rows.filter(r => r.total_score >= lo && r.total_score < hi);
+      if (!sel.length) return null;
+      let ep = 0, prev = null;
+      sel.forEach(r => { const t = Date.parse(r.d); if (prev == null || t - prev > 30 * 864e5) ep++; prev = t; });
+      const avg = sel.reduce((a, r) => a + r.bdi_3m, 0) / sel.length;
+      return { avg, win: Math.round(sel.filter(r => r.bdi_3m > 0).length / sel.length * 100), n: sel.length, ep };
+    }
+    function mbAvg(lo) { const b = macroBand(lo); return b ? (b.avg >= 0 ? '+' : '−') + Math.abs(b.avg).toFixed(1) + '%' : 'n/a'; }
+    function mbWin(lo) { const b = macroBand(lo); return b ? String(b.win) : 'n/a'; }
+    function mbN(lo) { const b = macroBand(lo); return b ? b.n.toLocaleString('en-US') + ' sessions, ~' + b.ep + ' episodes' : 'n/a'; }
 
     let offshoreSummaryLoadPromise = null;
     function loadOffshoreSummary() {
@@ -37405,20 +37422,20 @@ function renderSignalsTab(productKey) {
 
       let label = '', cls = '';
       if (currentPrice > ma200 && roc60 > 0) {
-        label = 'EXPANSION'; cls = 'regime-expansion';
+        label = 'RISING, ABOVE TREND'; cls = 'regime-expansion';
       } else if (currentPrice > ma200 && roc60 <= 0) {
-        label = 'DISTRIBUTION'; cls = 'regime-distribution';
+        label = 'HIGH BUT FADING'; cls = 'regime-distribution';
       } else if (currentPrice <= ma200 && roc60 > 0) {
-        label = 'ACCUMULATION'; cls = 'regime-accumulation';
+        label = 'LOW BUT RECOVERING'; cls = 'regime-accumulation';
       } else {
-        label = 'CONTRACTION'; cls = 'regime-contraction';
+        label = 'FALLING, BELOW TREND'; cls = 'regime-contraction';
       }
 
       el.textContent = label;
       el.className = 'regime-badge ' + cls;
       el.style.display = 'inline-block';
       const assetLabel = (PRODUCTS[productKey] && PRODUCTS[productKey].label) || 'Selected Asset';
-      const tt = `Trend Lifecycle for ${assetLabel} - classifies market state using MA(200) anchor and 60-day velocity. Current: ${label} (MA200: ${fmt(ma200)}, ROC60: ${roc60.toFixed(1)}%).  Expansion (>MA200, ROC>0),  Distribution (>MA200, ROC<0), Accumulation (<MA200, ROC>0),  Contraction (<MA200, ROC<0).`;
+      const tt = `Trend for ${assetLabel}: where the index sits against its 200-day average (${fmt(ma200)}) and its change over the last 60 trading days (${roc60.toFixed(1)}%). Rising = above average and going up; high but fading = above average, going down; low but recovering = below average, going up; falling = below average, going down.`;
       el.setAttribute('data-tooltip', tt);
       el.removeAttribute('title');
     }
@@ -39138,30 +39155,30 @@ function renderSignalsTab(productKey) {
         const strongest = pillars.slice().sort((a, b) => (b.score / b.max) - (a.score / a.max))[0];
 
         if (total >= 75) {
-          // Overheated - Reversal Risk (>=75 pts) — Backtest fwd 3M BDI: -23.8% avg, 10% win rate (81 days)
+          // Overheated - Reversal Risk (>=75 pts) — band stats computed at runtime from macro_health_score_backtest.csv (mbAvg/mbWin/mbN)
           plays = [
-            { tag: 'Cycle-Top Discipline', title: 'Trim Beta Into Strength', note: 'Composite heat is at reversal-risk extremes. Since 2018 this band preceded a -23.8% average 3M BDI drawdown (10% win rate). Reduce ETF/FFA longs on strength rather than adding.', accent: '#f85149' },
+            { tag: 'Cycle-Top Discipline', title: 'Trim Beta Into Strength', note: 'Composite heat is at reversal-risk extremes. Since 2018 this band preceded a ' + mbAvg(75) + ' average 3M BDI drawdown (' + mbWin(75) + '% win rate). Reduce ETF/FFA longs on strength rather than adding.', accent: '#f85149' },
             { tag: 'Defensive Carry',      title: 'Harvest Backwardation Without Direction', note: 'Prompt freight trades at extreme premiums. Express caution via covered TC cover or selling forward strength — not by chasing spot beta.', accent: '#e3b341' },
             { tag: 'Invalidation Level',   title: 'Re-Rate Bullish Only Above Prior Highs', note: 'Weakest pillar: ' + weakest.label + ' (' + weakest.score + '/' + weakest.max + '). Only re-rate bullish if breadth improves while the composite holds above 75.', accent: '#f85149' }
           ];
         } else if (total >= 60) {
-          // Late-Cycle Strength (60-74) — Backtest fwd 3M BDI: -5.3% avg, 38% win rate (387 days)
+          // Late-Cycle Strength (60-74) — band stats computed at runtime from macro_health_score_backtest.csv (mbAvg/mbWin/mbN)
           plays = [
-            { tag: 'Late-Cycle Bias',     title: 'Hold Cores With Trailing Stops', note: 'Momentum is strong but the cycle is late: this band averaged -5.3% fwd 3M BDI (38% win) since 2018. Run winners with a 20-day EMA trailing stop; sell rips, do not chase.', accent: '#e3b341' },
+            { tag: 'Late-Cycle Bias',     title: 'Hold Cores With Trailing Stops', note: 'Momentum is strong but the cycle is late: this band averaged ' + mbAvg(60) + ' fwd 3M BDI (' + mbWin(60) + '% win) since 2018. Run winners with a 20-day EMA trailing stop; sell rips, do not chase.', accent: '#e3b341' },
             { tag: 'Risk Governor',       title: 'Watch ' + weakest.label + ' Bottleneck', note: 'Current governor: ' + weakest.label + ' at ' + weakest.score + '/' + weakest.max + '. Deterioration here historically led the index down into the mid-cycle band.', accent: '#e3b341' },
             { tag: 'Hedge Execution',     title: 'Own Crash Protection While It Is Cheap', note: 'FFA puts / put spreads remain reasonably priced before heat peaks. Rolling hedges here beats hedging after the top band prints.', accent: '#58a6ff' }
           ];
         } else if (total >= 45) {
-          // Mid-Cycle Equilibrium (45-59) — Backtest fwd 3M BDI: +8.8% avg, 44% win rate (736 days)
+          // Mid-Cycle Equilibrium (45-59) — band stats computed at runtime from macro_health_score_backtest.csv (mbAvg/mbWin/mbN)
           plays = [
-            { tag: 'Balance Sheet',       title: 'Equal-Weight Dry Bulk / Tanker Parity', note: 'Hold 50/50 BDRY/BWET allocation. Mid-cycle conditions produced +8.8% average fwd 3M BDI since 2018 — constructive but rangebound. Monitor for breakout above 60 (late-cycle) or breakdown below 45 (value).', accent: '#58a6ff' },
+            { tag: 'Balance Sheet',       title: 'Equal-Weight Dry Bulk / Tanker Parity', note: 'Hold 50/50 BDRY/BWET allocation. Mid-cycle conditions produced ' + mbAvg(45) + ' average fwd 3M BDI since 2018 — constructive but rangebound. Monitor for breakout above 60 (late-cycle) or breakdown below 45 (value).', accent: '#58a6ff' },
             { tag: 'Basis Watch',         title: 'Monitor Futures Basis Roll Drag', note: 'Neutral basis signals flat carry. Avoid speculative ETF overweights while roll cost is non-accretive.', accent: '#e3b341' },
             { tag: 'Accumulation Ladder', title: 'Scale In Toward The Trough Band', note: 'Historically the highest-quality entries occurred as the composite fell below 45. Ladder limit orders under the band rather than waiting for the print.', accent: '#3fb950' }
           ];
         } else {
-          // Trough - Accumulation Zone (<45) — Backtest fwd 3M BDI: +34.7% avg, 70% win rate (780 days)
+          // Trough - Accumulation Zone (<45) — band stats computed at runtime from macro_health_score_backtest.csv (mbAvg/mbWin/mbN)
           plays = [
-            { tag: 'Generational Value',  title: 'Accumulate Near Scrap Value Floor', note: 'Deep trough readings preceded +34.7% average fwd 3M BDI with a 70% win rate since 2018. Capesize S&P values near scrap floors provide asymmetric entry for patient capital.', accent: '#3fb950' },
+            { tag: 'Generational Value',  title: 'Accumulate Near Scrap Value Floor', note: 'Deep trough readings preceded ' + mbAvg(0) + ' average fwd 3M BDI with a ' + mbWin(0) + '% win rate since 2018. Capesize S&P values near scrap floors provide asymmetric entry for patient capital.', accent: '#3fb950' },
             { tag: 'Vol Harvesting',      title: 'Sell Implied Vol via Covered TC', note: 'Cyclical volatility peaks in troughs; sell forward time-charter contracts above depressed spot to harvest risk premium while owning the rebound.', accent: '#3fb950' },
             { tag: 'Confirmation Watch',  title: 'Inventory-Led Restocking Trigger', note: 'Watch weekly Chinese port inventory percentile draws and FFA basis inflection — the strongest historical bottom confirmations.', accent: '#e3b341' }
           ];
@@ -39592,12 +39609,12 @@ function renderSignalsTab(productKey) {
       // is pro-cyclical (IC +0.48; bull confluence preceded +25% avg fwd 3M).
       const evDry = {
         BULL_CONFLUENCE: 'Backtest 2018-26: +12.1% avg fwd 3M BDI (55% win, n=22) - broadly in line with neutral regimes.',
-        BEAR_CONFLUENCE: 'Backtest 2018-26: +75.7% avg fwd 3M BDI (61% win, n=18) - dry-bulk bearish consensus has historically marked cycle-bottom value zones.',
+        BEAR_CONFLUENCE: 'Backtest 2018-26: +75.7% avg fwd 3M BDI (61% win, n=18) - small sample (2018-26); bearish consensus has tended to mark cycle-bottom value zones.',
         DIVERGENCE: 'Backtest 2018-26: +5.6% avg fwd 3M BDI (50% win, n=26).',
         NEUTRAL: 'Backtest 2018-26: +8.2% avg fwd 3M BDI (46% win, n=134).'
       };
       const evTanker = {
-        BULL_CONFLUENCE: 'Backtest 2018-26: +24.8% avg fwd 3M tanker index (54% win, n=22) - tanker analyst sentiment has carried genuine positive information.',
+        BULL_CONFLUENCE: 'Backtest 2018-26: +24.8% avg fwd 3M tanker index (54% win, n=22; small sample, overlapping windows).',
         BEAR_CONFLUENCE: 'Rare signal in sample - treat as cautionary, not a timing trigger.',
         DIVERGENCE: 'Backtest 2018-26: +15.6% avg fwd 3M tanker index with an 86% win rate (n=21) - fear-heavy divergences resolved upward.',
         NEUTRAL: 'Backtest 2018-26: -2.7% avg fwd 3M tanker index (38% win, n=27).'
@@ -39952,19 +39969,38 @@ function _paintBrief(el, tsEl, data) {
       function metricChip(label, value, rawVal) {
         if (!value) return '';
         const ttMap = {
-          'Regime': 'Current trend phase (Expansion, Accumulation, Distribution, or Contraction) based on momentum crossovers.',
-          'Level': 'The absolute spot rate or index level at the time of brief generation.',
-          'Z': 'Standard deviations from the 252-day rolling mean. Signals extremes.',
-          'ROC60': '60-day Rate of Change. Measures the velocity of the current trend.',
-          'PCTL5Y': '5-Year Percentile. Ranks current levels against a half-decade of historical context.'
+          'Trend': 'Where the index sits against its 200-day average and which way it has moved over the last three months.',
+          'Level': 'The index level when the note was written.',
+          'Vs 1-yr average': 'How far the index is from its one-year average, in standard deviations (about 2 or more is rare).',
+          '3-month change': 'Change over the last 60 trading days (about three months).',
+          '5-year rank': 'Share of readings in the last five years that were lower than today.'
         };
         const tt = ttMap[label] || '';
         let vStyle = '';
-        if (label === 'Z' && rawVal != null) { const n = Number(rawVal); if (n > 0.5) vStyle = 'color:var(--green);font-weight:700;'; else if (n < -0.5) vStyle = 'color:var(--red);font-weight:700;'; }
-        if (label === 'ROC60' && rawVal != null) { const n = Number(rawVal); if (n > 5) vStyle = 'color:var(--green);font-weight:700;'; else if (n < -5) vStyle = 'color:var(--red);font-weight:700;'; }
+        if (label === 'Vs 1-yr average' && rawVal != null) { const n = Number(rawVal); if (n > 0.5) vStyle = 'color:var(--green);font-weight:700;'; else if (n < -0.5) vStyle = 'color:var(--red);font-weight:700;'; }
+        if (label === '3-month change' && rawVal != null) { const n = Number(rawVal); if (n > 5) vStyle = 'color:var(--green);font-weight:700;'; else if (n < -5) vStyle = 'color:var(--red);font-weight:700;'; }
         let extra = '';
-        if (label === 'PCTL5Y' && rawVal != null) { const pv = Math.round(Number(rawVal) * 100); const cls = pv <= 25 ? 'pf-low' : pv >= 75 ? 'pf-high' : 'pf-mid'; extra = '<div class="pctl-row" style="margin:2px 0;"><div class="pctl-track"><div class="pctl-fill ' + cls + '" style="width:' + pv + '%"></div></div></div>'; }
+        if (label === '5-year rank' && rawVal != null) { const pv = Math.round(Number(rawVal) * 100); const cls = pv <= 25 ? 'pf-low' : pv >= 75 ? 'pf-high' : 'pf-mid'; extra = '<div class="pctl-row" style="margin:2px 0;"><div class="pctl-track"><div class="pctl-fill ' + cls + '" style="width:' + pv + '%"></div></div></div>'; }
         return `<span class="brief-kpi" data-tooltip="${tt}"><span class="brief-kpi-k">${esc(label)}</span><span class="brief-kpi-v" style="${vStyle}">${esc(value)}</span>${extra}</span>`;
+      }
+
+      function vsUsual(z) {
+        const n = Number(z);
+        if (!isFinite(n)) return 'n/a';
+        if (n >= 1.5) return 'well above usual';
+        if (n >= 0.5) return 'above usual';
+        if (n > -0.5) return 'near usual';
+        if (n > -1.5) return 'below usual';
+        return 'well below usual';
+      }
+
+      function trendPlain(regime) {
+        const r = String(regime || '').toUpperCase();
+        if (r.includes('EXPANSION')) return 'Rising, above average';
+        if (r.includes('DISTRIBUTION')) return 'High but fading';
+        if (r.includes('ACCUMULATION')) return 'Low but recovering';
+        if (r.includes('CONTRACTION')) return 'Falling, below average';
+        return regime ? String(regime).replace(/_/g, ' ').toLowerCase() : 'n/a';
       }
 
       function renderSubMarkets(vesselKey, marketSnapshot) {
@@ -39975,10 +40011,10 @@ function _paintBrief(el, tsEl, data) {
             return `<span class="brief-sub-pill"><strong>${esc(label)}</strong> ${esc('data n/a')}</span>`;
           }
           const parts = [];
-          if (sub.value != null) parts.push(`lvl ${fmtNum(sub.value)}`);
-          if (sub.z_score_252d != null) parts.push(`z ${signed(sub.z_score_252d, 2)}`);
-          if (sub.roc60 != null) parts.push(`roc ${fmtPercent(sub.roc60, 1)}`);
-          return `<span class="brief-sub-pill"><strong>${esc(label)}</strong> ${esc(parts.join(' | '))}</span>`;
+          if (sub.value != null) parts.push(fmtNum(sub.value));
+          if (sub.z_score_252d != null) parts.push(vsUsual(sub.z_score_252d));
+          if (sub.roc60 != null) parts.push(`${fmtPercent(sub.roc60, 1)} in 3m`);
+          return `<span class="brief-sub-pill"><strong>${esc(label)}</strong> ${esc(parts.join(' · '))}</span>`;
         }).filter(Boolean).join('');
       }
 
@@ -39987,19 +40023,19 @@ function _paintBrief(el, tsEl, data) {
         const clean = marketSnapshot?.clean_tanker;
         const dirty = marketSnapshot?.dirty_tanker;
         if (!clean && !dirty) return '';
-        const cleanTxt = `clean ${clean?.value != null ? fmtNum(clean.value) : 'n/a'} (roc ${clean?.roc60 != null ? fmtPercent(clean.roc60, 1) : 'n/a'})`;
-        const dirtyTxt = `dirty ${dirty?.value != null ? fmtNum(dirty.value) : 'n/a'} (roc ${dirty?.roc60 != null ? fmtPercent(dirty.roc60, 1) : 'n/a'})`;
-        return `Segment breadth: ${cleanTxt}, ${dirtyTxt}.`;
+        const cleanTxt = `clean ${clean?.value != null ? fmtNum(clean.value) : 'n/a'} (${clean?.roc60 != null ? fmtPercent(clean.roc60, 1) : 'n/a'} in 3 months)`;
+        const dirtyTxt = `dirty ${dirty?.value != null ? fmtNum(dirty.value) : 'n/a'} (${dirty?.roc60 != null ? fmtPercent(dirty.roc60, 1) : 'n/a'} in 3 months)`;
+        return `Clean and dirty tankers: ${cleanTxt}, ${dirtyTxt}.`;
       }
 
       function biasBadgeHtml(bias) {
         if (!bias) return '';
         const b = String(bias).toUpperCase();
         let cls = 'bias-neutral', label = b.replace(/_/g, ' ');
-        if (b.includes('LONG') && !b.includes('SPREAD')) { cls = 'bias-long'; label = '▲ BIAS: LONG'; }
-        else if (b.includes('SHORT') && !b.includes('SPREAD')) { cls = 'bias-short'; label = '▼ BIAS: SHORT'; }
-        else if (b.includes('SPREAD')) { cls = 'bias-spread'; label = label; }
-        else { label = '● BIAS: ' + label; }
+        if (b.includes('LONG') && !b.includes('SPREAD')) { cls = 'bias-long'; label = '▲ Lean: buy'; }
+        else if (b.includes('SHORT') && !b.includes('SPREAD')) { cls = 'bias-short'; label = '▼ Lean: sell'; }
+        else if (b.includes('SPREAD')) { cls = 'bias-spread'; label = 'Lean: ' + label.toLowerCase(); }
+        else { label = '● Lean: ' + label.toLowerCase(); }
         return `<span class="brief-badge-bias ${cls}">${esc(label)}</span>`;
       }
 
@@ -40011,13 +40047,13 @@ function _paintBrief(el, tsEl, data) {
         else if (g === 'UP') { cls = 'mom-up'; icon = '▲'; }
         else if (g === 'DOWN') { cls = 'mom-down'; icon = '▼'; }
         else if (g === 'STRONG_DOWN') { cls = 'mom-strong-down'; icon = '▼▼'; }
-        return `<span class="brief-badge-momentum ${cls}">${icon} Momentum: ${esc(g.replace(/_/g, ' '))}</span>`;
+        return `<span class="brief-badge-momentum ${cls}">${icon} Momentum: ${esc(g.replace(/_/g, ' ').toLowerCase())}</span>`;
       }
 
       function convictionMeterHtml(score) {
         if (score == null) return '';
         const pct = Math.round(Number(score) * 100);
-        return `<span class="brief-conviction-meter" data-tooltip="Analyst and quantitative signal agreement strength (0-100%)">
+        return `<span class="brief-conviction-meter" data-tooltip="How far broker reports and the market data agree (0-100%)">
           <span>Conviction: ${pct}%</span>
           <div class="brief-conviction-bar"><div class="brief-conviction-fill" style="width:${pct}%"></div></div>
         </span>`;
@@ -40032,11 +40068,11 @@ function _paintBrief(el, tsEl, data) {
         const regimeEmoji = emojiMap[s?.regime_emoji] || s?.regime_emoji || '';
         const regimeText = [regimeEmoji, s?.regime].filter(Boolean).join(' ') || 'N/A';
         const kpiHtml = [
-          metricChip('Regime', regimeText),
+          metricChip('Trend', trendPlain(s?.regime)),
           metricChip('Level', s?.value != null ? fmtNum(s.value) : 'n/a'),
-          metricChip('Z', s?.z_score_252d != null ? signed(s.z_score_252d, 2) : 'n/a', s?.z_score_252d),
-          metricChip('ROC60', s?.roc60 != null ? fmtPercent(s.roc60, 1) : 'n/a', s?.roc60),
-          metricChip('PCTL5Y', s?.pctl_5y != null ? fmtPercent(Number(s.pctl_5y) * 100, 1, false) : 'n/a', s?.pctl_5y),
+          metricChip('Vs 1-yr average', s?.z_score_252d != null ? vsUsual(s.z_score_252d) + ' (' + signed(s.z_score_252d, 1) + ')' : 'n/a', s?.z_score_252d),
+          metricChip('3-month change', s?.roc60 != null ? fmtPercent(s.roc60, 1) : 'n/a', s?.roc60),
+          metricChip('5-year rank', s?.pctl_5y != null ? fmtPercent(Number(s.pctl_5y) * 100, 0, false) : 'n/a', s?.pctl_5y),
         ].join('');
 
         const subHtml = renderSubMarkets(vesselKey, snap);
@@ -40069,7 +40105,7 @@ function _paintBrief(el, tsEl, data) {
           <div class="brief-card-header">
             <div>
               <div class="brief-card-title">${esc(title)}</div>
-              <div class="brief-card-sub">${esc(regimeText)}</div>
+              <div class="brief-card-sub">${esc(trendPlain(s?.regime))}</div>
               <div class="brief-kpi-row">${kpiHtml}</div>
               ${subHtml ? `<div class="brief-sub-row">${subHtml}</div>` : ''}
             </div>
@@ -40087,9 +40123,10 @@ function _paintBrief(el, tsEl, data) {
             let chipsHtml = '';
             let noteText = vcData.confluence_note;
             if (tallyMatch) {
-              const sTxt = tallyMatch[1].trim();
-              const mTxt = tallyMatch[2].trim();
-              const fTxt = tallyMatch[3].trim();
+              const tally = t => t.trim().replace(/\bpos\b/g, 'positive').replace(/\bneg\b/g, 'negative').replace(/\bneu\b/g, 'neutral').replace(/\s*\/\s*/g, ', ');
+              const sTxt = tally(tallyMatch[1]);
+              const mTxt = tally(tallyMatch[2]);
+              const fTxt = tally(tallyMatch[3]);
               chipsHtml = `
                 <div class="brief-synth-chips">
                   <span class="brief-synth-chip"><span style="color:#93c5fd;">Sentiment:</span> <strong>${esc(sTxt)}</strong></span>
@@ -40103,7 +40140,7 @@ function _paintBrief(el, tsEl, data) {
             return `
               <div class="brief-conf-note ${cfg.cls}">
                 <div class="brief-conf-head">
-                  <span class="brief-conf-title">${cIcon} Signal Synthesis & Multi-Factor Confluence</span>
+                  <span class="brief-conf-title">${cIcon} Do the signals agree?</span>
                   ${chipsHtml}
                 </div>
                 <div class="brief-conf-body">${esc(noteText)}</div>
@@ -51389,10 +51426,10 @@ function escapeHtml(str) {
           const redDot = '<svg width="9" height="9" viewBox="0 0 9 9" style="vertical-align:middle;margin-right:5px;display:inline-block;" aria-hidden="true"><circle cx="4.5" cy="4.5" r="4" fill="#f85149"/></svg>';
           html = `<div class="rt-title">Executive Macro Heat Radar</div>`;
           html += `<div class="rt-row"><span class="rt-label">Score Range</span><span class="rt-val">0–100 composite index (5 pillars × 20 pts each)</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">75–100</span><span class="rt-val" style="color:#f85149">${redDot}Overheated: Reversal Risk (fwd 3M BDI avg: −23.8%, 10% win)</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">60–74</span><span class="rt-val" style="color:#e3b341">${yellowDot}Late-Cycle Strength (fwd 3M BDI avg: −5.3%, 38% win)</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">45–59</span><span class="rt-val" style="color:#58a6ff">${blueDot}Mid-Cycle Equilibrium (fwd 3M BDI avg: +8.8%, 44% win)</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">0–44</span><span class="rt-val" style="color:#3fb950">${greenDot}Trough: Accumulation Zone (fwd 3M BDI avg: +34.7%, 70% win)</span></div>`;
+          html += `<div class="rt-row"><span class="rt-label">75–100</span><span class="rt-val" style="color:#f85149">${redDot}Overheated: Reversal Risk (fwd 3M BDI avg: ${mbAvg(75)}, ${mbWin(75)}% win)</span></div>`;
+          html += `<div class="rt-row"><span class="rt-label">60–74</span><span class="rt-val" style="color:#e3b341">${yellowDot}Late-Cycle Strength (fwd 3M BDI avg: ${mbAvg(60)}, ${mbWin(60)}% win)</span></div>`;
+          html += `<div class="rt-row"><span class="rt-label">45–59</span><span class="rt-val" style="color:#58a6ff">${blueDot}Mid-Cycle Equilibrium (fwd 3M BDI avg: ${mbAvg(45)}, ${mbWin(45)}% win)</span></div>`;
+          html += `<div class="rt-row"><span class="rt-label">0–44</span><span class="rt-val" style="color:#3fb950">${greenDot}Trough: Accumulation Zone (fwd 3M BDI avg: ${mbAvg(0)}, ${mbWin(0)}% win)</span></div>`;
           html += `<div class="rt-note">Freight is a strongly mean-reverting cycle: high composite heat has preceded BDI drawdowns, deep troughs preceded rebounds (2018–2026 backtest, 1,984 sessions). Aggregates: Freight Momentum (graded MA-gap + ROC), Term Structure Slope (continuous spread map), Futures Basis (continuous basis map), Port Restocking (inverted expanding percentile), Asset Cycle Heat (margin percentile tent).</div>`;
         }
         else if (type === 'macro-trend-badge') {
@@ -51418,25 +51455,25 @@ function escapeHtml(str) {
             'mhr-bear': {
               range: '75–100 pts',
               stance: 'Cycle-Top Discipline: Trim Beta, Hedge, Avoid New Longs',
-              backtest: 'Fwd 3M BDI: −23.8% avg · 10% win rate (81 sessions since 2018)',
+              backtest: 'Fwd 3M BDI: ' + mbAvg(75) + ' avg · ' + mbWin(75) + '% win rate (' + mbN(75) + ' since 2018)',
               desc: 'Composite heat is at cyclical extremes. Momentum and backwardation peak exactly at cycle tops in a mean-reverting freight market: treat high readings as a reversal-risk gauge, not a buy signal.'
             },
             'mhr-mid': {
               range: '60–74 pts',
               stance: 'Late-Cycle Strength: Hold With Trailing Stops, Sell Rips',
-              backtest: 'Fwd 3M BDI: −5.3% avg · 38% win rate (387 sessions)',
+              backtest: 'Fwd 3M BDI: ' + mbAvg(60) + ' avg · ' + mbWin(60) + '% win rate (' + mbN(60) + ')',
               desc: 'Strong readings with the cycle already extended. Run winners with tight trailing stops and pre-position hedges; historical forward returns in this band were mildly negative on average.'
             },
             'mhr-constructive': {
               range: '45–59 pts',
               stance: 'Mid-Cycle Equilibrium: Balanced 50/50 Dry/Tanker Parity',
-              backtest: 'Fwd 3M BDI: +8.8% avg · 44% win rate (736 sessions)',
+              backtest: 'Fwd 3M BDI: ' + mbAvg(45) + ' avg · ' + mbWin(45) + '% win rate (' + mbN(45) + ')',
               desc: 'Balanced supply-demand fundamentals with positive average drift. Hold equal-weight BDRY/BWET exposure; ladder accumulation toward the trough boundary rather than chasing strength.'
             },
             'mhr-bull': {
               range: '0–44 pts',
               stance: 'Trough Accumulation: Scrap-Floor Value & Covered Charters',
-              backtest: 'Fwd 3M BDI: +34.7% avg · 70% win rate (780 sessions)',
+              backtest: 'Fwd 3M BDI: ' + mbAvg(0) + ' avg · ' + mbWin(0) + '% win rate (' + mbN(0) + ')',
               desc: 'Deep trough zone where vessel valuations approach scrap floors and sentiment capitulates. Historically the highest-conviction asymmetric entry window for long-horizon capital.'
             }
           };
@@ -51510,7 +51547,7 @@ function escapeHtml(str) {
               {
                 title: 'Cycle-Top Discipline: Trim Beta Into Strength',
                 objective: 'Reduce directional exposure at reversal-risk extremes',
-                rules: 'Composite heat >= 75 preceded a −23.8% average fwd 3M BDI move with a 10% win rate since 2018. Reduce ETF/FFA longs into strength rather than adding.',
+                rules: 'Composite heat >= 75 preceded a ' + mbAvg(75) + ' average fwd 3M BDI move with a ' + mbWin(75) + '% win rate since 2018. Reduce ETF/FFA longs into strength rather than adding.',
                 metric: 'Composite Score >= 75 pts (Overheated: Reversal Risk band)',
                 risk: 'Do not short outright: late-cycle squeezes can extend; use trailing stops on remaining longs.'
               },
@@ -51533,7 +51570,7 @@ function escapeHtml(str) {
               {
                 title: 'Late-Cycle Bias: Hold Cores With Trailing Stops',
                 objective: 'Stay engaged while respecting late-cycle forward-return asymmetry',
-                rules: 'This band averaged −5.3% fwd 3M BDI (38% win) since 2018. Run winners with a 20-day EMA trailing stop; sell rips rather than chasing.',
+                rules: 'This band averaged ' + mbAvg(60) + ' fwd 3M BDI (' + mbWin(60) + '% win) since 2018. Run winners with a 20-day EMA trailing stop; sell rips rather than chasing.',
                 metric: 'Composite Score 60–74 pts (Late-Cycle Strength band)',
                 risk: 'Escalate hedging if the composite prints >= 75 (reversal-risk band).'
               },
@@ -51556,7 +51593,7 @@ function escapeHtml(str) {
               {
                 title: 'Balance Sheet Mandate: Symmetric Sector Allocation',
                 objective: 'Maintain balanced exposure across dry bulk and tanker segments',
-                rules: 'Deploy 50/50 capital parity between BDRY and BWET. Mid-cycle conditions produced +8.8% average fwd 3M BDI since 2018: constructive but rangebound.',
+                rules: 'Deploy 50/50 capital parity between BDRY and BWET. Mid-cycle conditions produced ' + mbAvg(45) + ' average fwd 3M BDI since 2018: constructive but rangebound.',
                 metric: 'Composite Macro Score between 45 and 59 pts',
                 risk: 'Rebalance monthly; ladder accumulation toward < 45 rather than chasing > 60.'
               },
@@ -51570,7 +51607,7 @@ function escapeHtml(str) {
               {
                 title: 'Accumulation Ladder: Scale Toward The Trough Band',
                 objective: 'Position for the historically strongest forward-return window',
-                rules: 'The < 45 band produced +34.7% avg fwd 3M with a 70% win rate. Stage limit orders under the band boundary instead of waiting for the print.',
+                rules: 'The < 45 band produced ' + mbAvg(0) + ' avg fwd 3M with a ' + mbWin(0) + '% win rate. Stage limit orders under the band boundary instead of waiting for the print.',
                 metric: 'Composite distance to 45 + weakest-pillar trajectory',
                 risk: 'Tranche entries into 3 equal parts; deploy the final tranche only on spot ROC confirmation.'
               }
@@ -51579,7 +51616,7 @@ function escapeHtml(str) {
               {
                 title: 'Generational Value: Scrap-Floor Asset Accumulation',
                 objective: 'Exploit deep-cycle distress with asymmetric margin of safety',
-                rules: 'Trough readings (< 45) preceded +34.7% average fwd 3M BDI with a 70% win rate since 2018. Accumulate hard assets and low-leverage operators on severe weakness.',
+                rules: 'Trough readings (< 45) preceded ' + mbAvg(0) + ' average fwd 3M BDI with a ' + mbWin(0) + '% win rate since 2018. Accumulate hard assets and low-leverage operators on severe weakness.',
                 metric: 'Asset Cycle Heat near percentile lows (margin compressed toward scrap)',
                 risk: 'Require minimum 24-month liquidity runway to endure extended cycle troughs.'
               },
@@ -59048,13 +59085,13 @@ function renderPortStressEnvelopeChart() {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initTooltipTranslations); }
     else { initTooltipTranslations(); }
   </script>
-  <script src="assets/intel/intel_core.js?v=11"></script>
-  <script src="assets/intel/intel_today.js?v=11"></script>
-  <script src="assets/intel/intel_pulse.js?v=11"></script>
-  <script src="assets/intel/intel_cycle.js?v=11"></script>
-  <script src="assets/intel/intel_track.js?v=11"></script>
-  <script src="assets/intel/intel_ask.js?v=11"></script>
-  <script src="assets/intel/intel_library.js?v=11"></script>
+  <script src="assets/intel/intel_core.js?v=14"></script>
+  <script src="assets/intel/intel_today.js?v=14"></script>
+  <script src="assets/intel/intel_pulse.js?v=14"></script>
+  <script src="assets/intel/intel_cycle.js?v=14"></script>
+  <script src="assets/intel/intel_track.js?v=14"></script>
+  <script src="assets/intel/intel_ask.js?v=14"></script>
+  <script src="assets/intel/intel_library.js?v=14"></script>
   <script src="assets/brokerdesk/desk_extras.js?v=2"></script>
   <script src="assets/brokerdesk/pipeline_status.js?v=2"></script>
 </body>

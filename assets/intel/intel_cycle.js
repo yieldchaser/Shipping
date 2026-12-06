@@ -121,8 +121,8 @@
   function regimeLine(s) {
     var r = (s.regimes || [])[s.regimes.length - 1];
     if (!r) return '';
-    var txt = 'Confirmed regime: <b class="ix-c-' + I.ZONE_COLOR[r.zone] + '">' + r.zone + '</b> since ' + f.dmy(r.start) + ' (' + f.plural(r.weeks, 'week') + ')';
-    if (r.zone !== s.zone) txt += '. This week reads <b>' + s.zone + '</b>; a new regime is confirmed after 3 weeks.';
+    var txt = 'Current phase: <b class="ix-c-' + I.ZONE_COLOR[r.zone] + '">' + r.zone + '</b> since ' + f.dmy(r.start) + ' (' + f.plural(r.weeks, 'week') + ')';
+    if (r.zone !== s.zone) txt += '. This week reads <b>' + s.zone + '</b>; a new phase is confirmed after 3 weeks.';
     return '<div class="ix-small" style="margin-top:8px">' + txt + '</div>';
   }
 
@@ -259,7 +259,7 @@
       '<div class="ix-row">' + simulator(s) + '<div class="ix-card ix-q"><span class="ix-lbl">Method</span><p class="ix-note">' + f.esc(data.method.note) +
       ' Weights: ' + Object.keys(data.method.hard_weights).map(function (k) { return f.esc(k) + ' ' + Math.round(data.method.hard_weights[k] * 1000) / 10 + '%'; }).join(', ') +
       '. The hard-data score carries 90% and broker tone 10% when at least three statements were filed in the last 4 weeks.</p>' +
-      '<button class="ix-link" data-go-regimes>See all regimes for ' + f.esc(s.label) + ' →</button></div></div>';
+      '<button class="ix-link" data-go-regimes>See all phases for ' + f.esc(s.label) + ' →</button></div></div>';
 
     el.querySelectorAll('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { seg = b.dataset.seg; I.setSeg(seg); draw(); }); });
     var tb = el.querySelector('[data-tone]'); if (tb) tb.addEventListener('change', function () { showTone = tb.checked; historyChart(s); });

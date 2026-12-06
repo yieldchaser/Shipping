@@ -1265,11 +1265,16 @@ def build_system_message() -> str:
         "the numbers cannot tell you: the fragility, the second-order effects, the regime risks.\n\n"
 
         "CRITICAL WRITING RULES:\n"
+        "RULE 0 — PLAIN ENGLISH FIRST. Readers are shipowners and investors, not quants. "
+        "Never print statistic labels: no 'z-score', 'σ', 'ROC60', 'percentile=', 'MA200', 'confluence', "
+        "'regime', 'distribution', 'accumulation'. Translate them: 'rates are higher than on 98% of days in the last five years', "
+        "'up 53% in three months', 'prices and broker reports both point up', 'the rally is losing pace'. "
+        "Short sentences. One idea per sentence.\n\n"
         "RULE 1 — NO DATA TRANSCRIPTION. Never write a sentence whose sole purpose is to repeat a number "
         "from the data table. Numbers must appear inside a sentence that interprets their significance. "
         "BAD: 'BDI ROC60: +53.3%' or 'Capesize Z-score: +2.59σ'. "
-        "GOOD: 'A +53.3% ROC60 on the BDI signals one of the fastest six-month recoveries since 2020, "
-        "placing the current cycle firmly in acceleration territory rather than mere mean-reversion.'\n\n"
+        "GOOD: 'The BDI is up 53% in three months, one of the fastest recoveries since 2020, "
+        "so this looks like a real upturn rather than a bounce.'\n\n"
 
         "RULE 1A — STRICT UNIT INTEGRITY (INDEX POINTS vs CHARTER RATES): "
         "Baltic freight indices (BDI, BCI, BPI, BSI, BHSI, BDTI, BCTI) are unitless index POINTS (e.g. '3,083 points' or 'breakout above 3,200 points on the BDI'). "
@@ -1278,7 +1283,7 @@ def build_system_message() -> str:
 
         "RULE 2 — ANALYTICAL LAYERING. Each sentence in 'summary' must add a new analytical layer: "
         "(1) WHERE the market is — level, regime, and historical context in one sentence. "
-        "(2) HOW FAST it got there — momentum characterization with Z-score and ROC60 giving the rate-of-change story. "
+        "(2) HOW FAST it got there — in plain words (e.g. 'up 53% in three months, unusually fast'). "
         "(3) WHAT THE ANALYSTS THINK — synthesize the Breakwave signal consensus into a qualitative verdict, "
         "noting any divergence between their tone and the quant readings. "
         "(4) SO WHAT — the actionable conclusion: what this confluence means for positioning over the next 2-4 weeks.\n\n"
@@ -1286,8 +1291,8 @@ def build_system_message() -> str:
         "RULE 3 — KEY SIGNALS MUST BE INSIGHTS, NOT LABELS. "
         "Each entry in 'key_signals' must be a full analytical sentence explaining WHY the signal matters. "
         "BAD: 'BDI: 3001.0' or 'Capesize Z-score: +2.59σ'. "
-        "GOOD: 'Capesize rates at 4,976 sit +2.59σ above their 252-day mean — a level historically "
-        "associated with sustained FFA curve steepening as forward holders hedge into strength.' "
+        "GOOD: 'Capesize rates at 4,976 are far above their level of the past year, which in the past "
+        "has pushed FFA prices further out the curve higher as holders hedge into strength.' "
         "GOOD: 'The Capesize-Panamax spread of +2,693 points is at its widest since Q4 2023, "
         "indicating that iron ore and coal voyages are crowding out grain-driven demand for smaller vessels.'\n\n"
 
@@ -1474,7 +1479,7 @@ Return ONLY valid JSON matching this schema:
     }}
   }},
   "cross_sector_analysis": {{
-    "relative_value": "<1 sentence comparing dry vs tanker with specific Z-differential or spread value — name which sector has better risk-reward and articulate the structural reason>",
+    "relative_value": "<1 sentence comparing dry vs tanker in plain words (which is stronger against its own history, or a spread value) — name which sector has better risk-reward and articulate the structural reason>",
     "dominant_driver": "<1 sentence naming the single most consequential macro force for BOTH sectors today — be specific, not generic>",
     "positioning_recommendation": "<1 sentence: specific cross-sector trade with named vehicles, entry rationale, and exit trigger>"
   }},
@@ -1985,7 +1990,7 @@ def call_llm_payload(messages: list) -> tuple[dict | None, str | None, list[str]
 
 def _sentiment_mix(signals: list[dict]) -> tuple[str, float, str]:
     if not signals:
-        return "neutral", 0.0, "no recent analyst sentiment records"
+        return "neutral", 0.0, "no recent reports"
     sentiments = [_clean_text(s.get("sentiment")) or "neutral" for s in signals]
     counts = Counter(sentiments)
     dominant = counts.most_common(1)[0][0]
@@ -2001,44 +2006,27 @@ def _template_confluence_note(
     qual_score: float,
     tally: dict | None = None,
 ) -> str:
-    z_txt = _fmt_signed(z_score, 2, "sigma")
     tally_str = ""
-    if tally:
-        tally_str = (
-            f" Of {tally['n']} Breakwave reports: "
-            f"Sentiment {tally['sp']} pos/{tally['sn']} neg/{tally['su']} neu; "
-            f"Momentum {tally['mp']} pos/{tally['mn']} neg/{tally['mu']} neu; "
-            f"Fundamentals {tally['fp']} pos/{tally['fn']} neg/{tally['fu']} neu."
-        )
+    if tally and tally.get("n"):
+        tally_str = (f" Of the last {tally['n']} Breakwave reports, {tally['sp']} read positive "
+                     f"and {tally['sn']} negative.")
     if confluence == "BULL_CONFLUENCE":
-        return (
-            f"Quant momentum and analyst signals align bullishly for {label} "
-            f"(Z={z_txt}).{tally_str}"
-        )
+        return f"Rates and analyst reports both point up for {label}.{tally_str}"
     if confluence == "BEAR_CONFLUENCE":
-        return (
-            f"Quant momentum and analyst signals align bearishly for {label} "
-            f"(Z={z_txt}).{tally_str}"
-        )
+        return f"Rates and analyst reports both point down for {label}.{tally_str}"
     if confluence == "DIVERGENCE":
-        return (
-            f"Quant and analyst signals disagree for {label} (Z={z_txt}): "
-            f"rates are elevated but fundamentals are under pressure.{tally_str}"
-        )
-    return (
-        f"Signal alignment is mixed for {label} (Z={z_txt}); "
-        f"conviction remains limited.{tally_str}"
-    )
+        return f"Rates are high for {label}, but analysts see weaker fundamentals.{tally_str}"
+    return f"No clear direction for {label}; rates and analyst reports do not line up.{tally_str}"
 
 
 def _template_outlook(confluence: str, label: str) -> str:
     if confluence == "BULL_CONFLUENCE":
-        return f"Bias stays constructive for {label} while momentum and sentiment remain aligned."
+        return f"Stay constructive on {label} while rates and analyst tone keep pointing up."
     if confluence == "BEAR_CONFLUENCE":
-        return f"Bias stays defensive for {label} unless sentiment and momentum materially improve."
+        return f"Stay defensive on {label} until rates or analyst tone clearly improve."
     if confluence == "DIVERGENCE":
-        return f"{label} remains tactical; resolution should come from either analyst upgrades or price mean reversion."
-    return f"{label} outlook is range-bound until either quant momentum or analyst tone breaks decisively."
+        return f"Trade {label} short-term only; wait for analysts to upgrade or rates to come back down."
+    return f"Expect {label} to move sideways until rates or analyst tone break out."
 
 
 def _template_watch(confluence: str, latest_signal: dict | None) -> str:
@@ -2051,6 +2039,24 @@ def _template_watch(confluence: str, latest_signal: dict | None) -> str:
     if confluence == "BEAR_CONFLUENCE":
         return "Watch for sentiment stabilization that could trigger a countertrend rebound."
     return "Watch for a clear break in both momentum and analyst tone."
+
+
+_CONF_PLAIN = {"BULL_CONFLUENCE": "bullish (prices and broker reports agree)",
+               "BEAR_CONFLUENCE": "bearish (prices and broker reports agree)",
+               "DIVERGENCE": "mixed (prices and broker reports disagree)", "NEUTRAL": "neutral"}
+_REGIME_PLAIN = {"EXPANSION": "rising", "DISTRIBUTION": "high but stalling", "ACCUMULATION": "low but recovering",
+                 "CONTRACTION": "falling"}
+
+
+def _conf_plain(c: str) -> str:
+    return _CONF_PLAIN.get(str(c or "").upper().replace(" ", "_"), str(c or "neutral").replace("_", " ").lower())
+
+
+def _level_plain(z: float | None) -> str:
+    if z is None:
+        return ""
+    return ("far above their usual range" if z >= 2 else "above their usual range" if z >= 1 else
+            "far below their usual range" if z <= -2 else "below their usual range" if z <= -1 else "within their usual range")
 
 
 def _template_macro_note(dry_conf: str, tanker_conf: str) -> str:
@@ -2070,13 +2076,13 @@ def _template_cross_sector(snapshot: dict, dry_conf: str, tanker_conf: str) -> d
     z_diff = dry_z - tanker_z
 
     if z_diff > 0.5:
-        rv = f"Dry Bulk displays stronger statistical momentum than Tankers (Z-differential {_fmt_signed(z_diff, 2)}σ), favoring dry bulk spread positioning."
+        rv = "Dry bulk rates are running stronger than tanker rates against their own history."
         pos = "Overweight Dry Bulk (BDI/Capesize) relative to Tanker assets on favorable commodity restocking momentum."
     elif z_diff < -0.5:
-        rv = f"Tankers outperform Dry Bulk on quantitative velocity (Z-differential {_fmt_signed(z_diff, 2)}σ), favoring energy freight over industrial dry bulk."
+        rv = "Tanker rates are running stronger than dry bulk rates against their own history."
         pos = "Overweight Dirty Tankers (BDTI/VLCC) relative to Dry Bulk on resilient crude flows."
     else:
-        rv = f"Dry Bulk and Tanker sectors are closely balanced (Z-differential {_fmt_signed(z_diff, 2)}σ), favoring segment-specific selection over broad sector rotations."
+        rv = "Dry bulk and tankers are about equally strong against their own history, so pick vessel classes rather than sectors."
         pos = "Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades."
 
     dom = "Global industrial commodity restocking cycles and regional geopolitical rerouting across key maritime choke points."
@@ -2097,9 +2103,9 @@ def _template_executive_tldr(dry_entry: dict, tanker_entry: dict, cross_sector: 
     risk = dry_entry.get("risk_note") or tanker_entry.get("risk_note") or "Watch for moving average breakdown."
 
     return [
-        f"Regime Split: Dry Bulk is in {dry_conf} while Tankers exhibit {tanker_conf}. {rv}",
-        f"Tactical Desk Strategy: {pos}",
-        f"Catalyst & Risk Boundary: {cat} Invalidation Trigger: {risk}"
+        f"Where we are: dry bulk is {_conf_plain(dry_entry.get('confluence_type'))}; tankers are {_conf_plain(tanker_entry.get('confluence_type'))}. {rv}",
+        f"What to do: {pos}",
+        f"What to watch: {cat} What would change the view: {risk}"
     ]
 
 
@@ -2136,8 +2142,10 @@ def _template_vessel_entry(
     tally = dict(n=len(qual_signals), sp=sp, sn=sn, su=su, mp=mp, mn=mn, mu=mu, fp=fp, fn=fn, fu=fu)
 
     summary_parts = [
-        f"{label.title()} is in {primary_regime.lower()} regime at {primary_value if primary_value is not None else 'N/A'}, "
-        f"with z-score {_fmt_signed(z_for_logic, 2, 'sigma')} and ROC60 {_fmt_signed(primary_roc, 1, '%')}.",
+        f"{label.title()} rates are {_REGIME_PLAIN.get(str(primary_regime).upper(), 'mixed')}"
+        + (f" at {primary_value:,.0f}" if isinstance(primary_value, (int, float)) else "")
+        + (f", {_level_plain(z_for_logic)}" if z_for_logic is not None else "")
+        + (f", {'up' if primary_roc >= 0 else 'down'} {abs(primary_roc):.0f}% in three months" if isinstance(primary_roc, (int, float)) else "") + ".",
         f"Recent analyst sentiment skews {dominant_sentiment} ({sentiment_mix}).",
         _template_confluence_note(pre_conf, label, z_for_logic, qual_score, tally=tally),
     ]
@@ -2196,13 +2204,13 @@ def _template_vessel_entry(
         confidence_score = 0.55
         trade_idea = f"No outright high-conviction direction: trade the relative-value spread between {primary_key.upper()} and {secondary_key.upper()} rather than outright directional beta."
         catalyst_watch = "Resolution of the tension between spot rate levels and analyst fundamental grades in the next reporting print."
-        risk_note = "A breakdown in rate-of-change momentum below ROC60=0.0% would confirm that fundamentals are dragging spot prices lower."
+        risk_note = "If rates turn lower over three months, weak fundamentals are winning."
     else:
         positioning_bias = "NEUTRAL"
         confidence_score = 0.45
         trade_idea = "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals."
         catalyst_watch = "Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment."
-        risk_note = "A rapid expansion beyond ±1.0σ Z-score would break the current range-bound regime."
+        risk_note = "A sharp move out of the current range, up or down, would end the sideways market."
 
     return {
         "confluence_type": pre_conf if pre_conf in CONFLUENCE_TYPES else "NEUTRAL",

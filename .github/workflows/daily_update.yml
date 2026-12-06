@@ -30,7 +30,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        pip install requests beautifulsoup4 pandas lxml holidays numpy playwright pyarrow fastparquet
+        pip install requests beautifulsoup4 pandas lxml holidays numpy playwright pyarrow fastparquet openpyxl
         playwright install --with-deps chromium
 
     - name: Pull latest before run

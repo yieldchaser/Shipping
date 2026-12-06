@@ -29,6 +29,7 @@ on:
       - "Live ETF Quotes Poller (BDRY/BWET)"
       - "SEC Filings Weekly"
       - "KB Weekly Cloud (KB to website)"
+      - "Intelligence tab (daily build)"
       - "Test Health (regression ratchet)"
     types:
       - completed

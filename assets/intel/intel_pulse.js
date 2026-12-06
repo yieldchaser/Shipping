@@ -25,7 +25,7 @@
     return order.filter(function (k) { return data.sectors[k]; }).map(function (k) {
       var s = data.sectors[k];
       return '<div class="ix-bar-row" title="' + f.esc(s.label + ': ' + f.plural(s.n_stmts, 'statement') + ' this week; raw mean ' + f.tone(s.mean_raw) + ', shrunk toward the 3-year norm (' + f.tone(s.prior_3y) + ') when thin') + '">' +
-        '<span>' + (k === 'all_shipping' ? '<b>' + f.esc(s.label) + '</b>' : f.esc(s.label)) + ' <span class="ix-muted ix-small">' + (s.n_stmts ? s.n_stmts : 'no') + ' stmt' + (s.n_stmts === 1 ? '' : 's') + '</span></span>' +
+        '<span>' + (k === 'all_shipping' ? '<b>' + f.esc(s.label) + '</b>' : f.esc(s.label)) + ' <span class="ix-muted ix-small">' + (s.n_stmts ? s.n_stmts : 'no') + ' statement' + (s.n_stmts === 1 ? '' : 's') + '</span></span>' +
         divBar(s.shrunk, s.four_weeks_ago) + '<span class="v" style="color:' + f.toneColor(s.shrunk) + '">' + f.tone(s.shrunk) + '</span></div>';
     }).join('') + '<div class="ix-note">Scale −5 (distress) to +5 (owners set terms). Hollow marker: 4 weeks ago. Thin weeks are pulled toward each sector’s 3-year norm.</div>';
   }
@@ -49,10 +49,10 @@
     var lines = [];
     ['below_p10', 'above_p90'].forEach(function (k) {
       var e = ex[k]; if (!e || !e.weeks) return;
-      lines.push('<li>Consensus ' + (k === 'below_p10' ? 'below p10' : 'above p90') + ' (' + f.plural(e.weeks, 'week') + '): benchmark ' + (e.avg_12w >= 0 ? 'rose ' : 'fell ') +
+      lines.push('<li>Brokers ' + (k === 'below_p10' ? 'unusually bearish (their bottom 10%)' : 'unusually bullish (their top 10%)') + ', ' + f.plural(e.weeks, 'week') + ': benchmark ' + (e.avg_12w >= 0 ? 'rose ' : 'fell ') +
         Math.abs(e.avg_12w).toFixed(1) + '%' + ' on average over the next 12 weeks; up ' + Math.round(e.share_up) + '% of the time.</li>');
     });
-    if (!lines.length) return '<div class="ix-note">Consensus has not yet crossed its out-of-sample p10/p90 bands often enough to test what follows.</div>';
+    if (!lines.length) return '<div class="ix-note">Brokers have not yet been unusually bullish or bearish often enough to test what follows.</div>';
     return '<div class="ix-card" style="margin-top:12px;padding:12px 14px"><span class="ix-lbl">Signal history</span>' +
       (which ? '<p class="ix-small" style="margin:6px 0 0"><b class="ix-c-amber">Now: consensus is ' + which[1] + '.</b></p>' : '') +
       '<ul class="ix-small" style="margin:6px 0 0;padding-left:18px;line-height:1.55">' + lines.join('') + '</ul>' +
@@ -74,7 +74,7 @@
     return '<div class="ix-wave-meta">Week ending <b>' + f.dmy(l.week) + '</b>: consensus <b style="color:' + f.toneColor(l.spot_ma8) + '">' + f.tone(l.spot_ma8) + '</b> (8w avg)' +
       (l.outlook_ma8 != null ? ', outlook <b>' + f.tone(l.outlook_ma8) + '</b>' : '') + '. Trend: <b>' + f.esc((l.inflection || {}).state || '—') + '</b>.' +
       '<span class="ix-q"> Normal range ' + f.tone(l.p10) + ' to ' + f.tone(l.p90) + '; seasonal norm ' + f.tone(l.seasonal) + '; hedging ' + (l.hedge_ma8 == null ? '—' : Math.round(l.hedge_ma8 * 100) + '% of statements') + '; ' + f.plural(l.n_desks, 'desk') + ', ' + f.plural(l.n_stmts, 'statement') + ' this week.</span>' +
-      ' Anchor desk: ' + f.esc(w.anchor || '—') + '.</div>';
+      ' Lead desk (most consistent coverage): ' + f.esc(w.anchor || '—') + '.</div>';
   }
 
   function drawWave() {
@@ -88,7 +88,7 @@
       var labels = sl(w.weeks);
       var ds = [
         { label: 'p10', data: showBand ? sl(w.p10) : [], borderColor: 'transparent', pointRadius: 0, fill: false, spanGaps: GAP },
-        { label: 'Normal range (p10–p90)', data: showBand ? sl(w.p90) : [], borderColor: 'transparent', backgroundColor: 'rgba(77,125,255,0.10)', pointRadius: 0, fill: '-1', spanGaps: GAP },
+        { label: 'Normal range (middle 80%)', data: showBand ? sl(w.p90) : [], borderColor: 'transparent', backgroundColor: 'rgba(77,125,255,0.10)', pointRadius: 0, fill: '-1', spanGaps: GAP },
         { label: 'Consensus (' + ma + 'w)', data: sl(w['spot_ma' + ma]), borderColor: I.COLOR_HEX.cobalt, borderWidth: 2, pointRadius: 0, tension: 0.2, spanGaps: GAP },
         { label: 'Outlook (' + ma + 'w)', data: showOl ? sl(w['outlook_ma' + ma]) : [], borderColor: I.COLOR_HEX.amber, borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, tension: 0.2, spanGaps: GAP }
       ];
@@ -233,7 +233,7 @@
       '<div class="ix-controls"><span>Average <span>' + [4, 8, 12].map(function (m) { return '<button class="ix-seg" data-ma="' + m + '" aria-pressed="' + (ma === m) + '">' + m + 'w</button>'; }).join('') + '</span></span>' +
       '<span>Range <span>' + [[52, '1y'], [156, '3y'], [0, 'All']].map(function (r) { return '<button class="ix-seg" data-range="' + r[0] + '" aria-pressed="' + (range === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</span></span>' +
       '<label><input type="checkbox" data-ov' + (overlay ? ' checked' : '') + '> Overlay benchmark rate</label>' +
-      '<label><input type="checkbox" data-cmp' + (compare ? ' checked' : '') + '> Compare anchor desk</label>' +
+      '<label><input type="checkbox" data-cmp' + (compare ? ' checked' : '') + '> Show lead desk alone</label>' +
       '<label title="Where desks give a forward view: average outlook score (dashed amber). Many segments have few outlook statements, so this line has gaps."><input type="checkbox" data-ol' + (showOl ? ' checked' : '') + '> Outlook line</label>' +
       '<label title="Each segment’s normal range of consensus (10th to 90th percentile, trailing)"><input type="checkbox" data-band' + (showBand ? ' checked' : '') + '> Normal range</label>' +
       '<button class="ix-link" data-csv>CSV</button></div>' +
@@ -277,8 +277,8 @@
       { k: 'desk', label: 'Desk', fmt: function (r) { return f.esc(r.desk) + ' <span class="ix-muted ix-small ix-q">T' + r.tier + '</span>'; } },
       { k: 'mean_4w', label: 'Tone', r: true, fmt: function (r) { return '<span style="color:' + f.toneColor(r.mean_4w) + '">' + f.tone(r.mean_4w) + '</span>'; } },
       { k: 'house_mean', label: 'House norm', r: true, tip: 'This desk’s long-run average tone', fmt: function (r) { return f.tone(r.house_mean); } },
-      { k: 'z', label: 'vs norm', r: true, tip: 'Standard deviations from the desk’s own norm', fmt: function (r) { return '<b class="' + (r.z > 0 ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + f.signed(r.z, 1) + 'σ</b>'; }, sort: function (r) { return Math.abs(r.z); } },
-      { k: 'n', label: 'Stmts', r: true, q: true }
+      { k: 'z', label: 'vs own norm', r: true, tip: 'How far this desk is from its own usual tone, in standard deviations (beyond ±2 is rare)', fmt: function (r) { return '<b class="' + (r.z > 0 ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + f.signed(r.z, 1) + '</b>'; }, sort: function (r) { return Math.abs(r.z); } },
+      { k: 'n', label: 'Statements', r: true, q: true }
     ], data.leaderboard || [], { sortKey: 'z', maxH: 360 });
 
     var th = data.themes || {};
