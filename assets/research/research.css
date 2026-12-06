@@ -539,3 +539,6 @@
 .rs-tl-year-count { font-size: var(--fs-micro); color: var(--text-muted); }
 .rs-tl-year-body { padding: 6px 0 4px 8px; }
 .rs-tl-year-body[hidden] { display: none; }
+
+/* Chart containers must be positioned so the site's DOM chart tooltip anchors to them (it was invisible). */
+.intel-section div:has(> canvas), #researchSentimentHistory { position: relative; }
