@@ -59,6 +59,109 @@
   }
   var SEGL = { capesize: 'Capesize', panamax: 'Panamax', supramax: 'Supramax', handysize: 'Handysize', vlcc: 'VLCC', suezmax: 'Suezmax', aframax: 'Aframax', mr_clean: 'MR/LR', lng: 'LNG', vlgc: 'VLGC', container: 'Container' };
 
+  /* ---------------- replay: the buy/sell call, rebuilt week by week with only the data known then ---------------- */
+  var rpl = null, rSeg = 'tanker';
+  var RSEGL = { dry_bulk: 'Dry bulk', tanker: 'Tankers', gas: 'Gas' };
+  var CALLCOL = { 'BUY': 'rgba(43,183,163,0.30)', 'LEAN BUY': 'rgba(43,183,163,0.14)', 'NO EDGE: WAIT': 'rgba(0,0,0,0)', 'LEAN AVOID': 'rgba(240,119,107,0.14)', 'SELL / AVOID': 'rgba(240,119,107,0.30)' };
+  var VCOL = { caught: '#2bb7a3', late: '#f2b84b', missed: '#9aa4b2', 'wrong way': '#f0776b' };
+  function rLabel(s) { return RSEGL[s] || SEGL[s] || s; }
+  function rightCell(x) {
+    if (!x || x.right_pct == null) return '<span class="ix-muted">—</span>';
+    var good = x.right_pct >= 55;
+    return '<b class="' + (good ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + Math.round(x.right_pct) + '%</b> <span class="ix-muted ix-small">' + f.num(x.weeks) + ' wks</span>';
+  }
+  function caveat() {
+    // written from the scorecard so it stays true after every rebuild
+    var good = [], weak = [], none = [];
+    Object.keys(rpl.segments).forEach(function (k) {
+      if (/^(dry_bulk|tanker|gas)$/.test(k)) return;
+      var sc = rpl.segments[k].scorecard || {}, b = sc.BUY, sl = sc['SELL / AVOID'];
+      var bOk = b && b.right_pct >= 55 && (b.excess_vs_all || 0) > 0;
+      var sOk = sl && sl.right_pct >= 55 && (sl.excess_vs_all || 0) < 0;
+      if (bOk) good.push(rLabel(k));
+      if (sOk) weak.push(rLabel(k));
+      if (!bOk && !sOk) none.push(rLabel(k));
+    });
+    var P = (rpl.summary || {}).pooled || {}, b = P.BUY || {}, sl = P['SELL / AVOID'] || {};
+    var list = function (a) { return a.length ? a.join(', ') : 'none'; };
+    return 'Read this before trusting a call: BUY weeks were right <b>' + Math.round(b.right_pct || 0) + '%</b> of the time, SELL weeks <b>' + Math.round(sl.right_pct || 0) + '%</b> (50% is a coin flip). ' +
+      'BUY has worked in <b class="ix-c-softgreen">' + f.esc(list(good)) + '</b>. ' +
+      (weak.length ? 'SELL has worked in <b class="ix-c-coral">' + f.esc(list(weak)) + '</b>. ' : 'SELL has not beaten a coin flip in any segment. ') +
+      'Neither call has had a reliable edge in <b class="ix-c-amber">' + f.esc(list(none)) + '</b>. ' +
+      'The live cards carry their own record and are kept to a lean where it is weak.';
+  }
+  function replaySection() {
+    if (!rpl) return '';
+    if (I.replaySeg && rpl.segments[I.replaySeg]) { rSeg = I.replaySeg; I.replaySeg = null; }
+    var s = rpl.summary || {}, P = s.pooled || {}, T = s.turns || {};
+    var stat = function (v, l, cls) { return '<div class="ix-stat"><b class="' + (cls || '') + '">' + v + '</b><span>' + l + '</span></div>'; };
+    var segs = Object.keys(rpl.segments);
+    return '<div class="ix-section" id="ixReplay" style="margin-top:0"><div class="ix-h"><h3>Would our call have caught it?</h3><span class="ix-meta">The buy/sell call rebuilt for every week since 2001 using only what was known that week, then checked against what rates did over the next 6 months.</span></div>' +
+      '<div class="ix-statrow">' +
+      stat(P.BUY ? Math.round(P.BUY.right_pct) + '%' : '—', 'of BUY weeks were followed by higher rates (' + f.num((P.BUY || {}).weeks) + ' weeks)', 'ix-c-softgreen') +
+      stat(P['SELL / AVOID'] ? Math.round(P['SELL / AVOID'].right_pct) + '%' : '—', 'of SELL weeks were followed by lower rates (' + f.num((P['SELL / AVOID'] || {}).weeks) + ' weeks)', 'ix-c-coral') +
+      stat((T.caught || 0) + ' / ' + ((T.caught || 0) + (T.late || 0) + (T.missed || 0) + (T['wrong way'] || 0)), 'big turns caught in advance', '') +
+      stat(T['wrong way'] || 0, 'turns where we pointed the wrong way', 'ix-c-coral') + '</div>' +
+      '<p class="ix-small" style="line-height:1.55;margin:6px 0 10px">' + caveat() + '</p>' +
+      '<div id="ixRpTable"></div>' +
+      '<div class="ix-card" style="margin-top:12px"><div class="ix-controls"><label>Segment <select class="ix-select" id="ixRpSeg">' + segs.map(function (k) { return '<option value="' + k + '"' + (k === rSeg ? ' selected' : '') + '>' + f.esc(rLabel(k)) + '</option>'; }).join('') + '</select></label>' +
+      '<span class="ix-small"><span style="background:rgba(43,183,163,0.45);padding:0 6px">&nbsp;</span> buy call &nbsp; <span style="background:rgba(240,119,107,0.45);padding:0 6px">&nbsp;</span> sell call &nbsp; line: benchmark vs its 5-year median (log scale) &nbsp; ▲▼ big turns</span></div>' +
+      '<div class="ix-chart ix-chart-md" id="ixRpChart"></div><div id="ixRpMeta"></div><div id="ixRpTurns" style="margin-top:10px"></div></div></div>';
+  }
+  function drawReplay() {
+    if (!rpl || !el.querySelector('#ixRpTable')) return;
+    var rows = Object.keys(rpl.segments).map(function (k) { var v = rpl.segments[k]; return Object.assign({ seg: k }, v); });
+    I.table(el.querySelector('#ixRpTable'), [
+      { k: 'seg', label: 'Segment', fmt: function (r) { return '<b>' + f.esc(rLabel(r.seg)) + '</b> <span class="ix-muted ix-small">since ' + f.my(r.first) + '</span>'; } },
+      { k: 'buy', label: 'BUY right', r: true, tip: 'Share of BUY weeks followed by a higher benchmark 6 months later', sort: function (r) { return (r.scorecard.BUY || {}).right_pct || 0; }, fmt: function (r) { return rightCell(r.scorecard.BUY); } },
+      { k: 'lbuy', label: 'LEAN BUY right', r: true, sort: function (r) { return (r.scorecard['LEAN BUY'] || {}).right_pct || 0; }, fmt: function (r) { return rightCell(r.scorecard['LEAN BUY']); } },
+      { k: 'sell', label: 'SELL right', r: true, tip: 'Share of SELL / AVOID weeks followed by a lower benchmark 6 months later', sort: function (r) { return (r.scorecard['SELL / AVOID'] || {}).right_pct || 0; }, fmt: function (r) { return rightCell(r.scorecard['SELL / AVOID']); } },
+      { k: 'turns', label: 'Big turns: caught · late · missed · wrong way', r: true, sort: function (r) { return r.turns_summary.caught || 0; }, fmt: function (r) { var t = r.turns_summary; return '<span class="ix-c-softgreen">' + (t.caught || 0) + '</span> · <span class="ix-c-amber">' + (t.late || 0) + '</span> · ' + (t.missed || 0) + ' · <span class="ix-c-coral">' + (t['wrong way'] || 0) + '</span>'; } },
+      { k: 'now', label: 'Replayed call now', fmt: function (r) { return f.esc(r.now.call || '—') + ' <span class="ix-muted ix-small">' + f.signed(r.now.edge, 1) + '</span>'; } }
+    ], rows, { limit: 20, onRow: function (r) { rSeg = r.seg; el.querySelector('#ixRpSeg').value = rSeg; drawReplayChart(); } });
+    el.querySelector('#ixRpSeg').addEventListener('change', function (e) { rSeg = e.target.value; drawReplayChart(); });
+    drawReplayChart();
+  }
+  function drawReplayChart() {
+    var box = el.querySelector('#ixRpChart'), seg = rSeg, S = rpl.segments[seg];
+    Intel.skeleton(box, 1);
+    return I.load('replay/' + seg + '.json').then(function (z) {
+      var labels = z.weeks, bench = z.bench || [];
+      var bands = z.call.map(function () { return 1; });
+      var tIdx = {}; (S.turns || []).forEach(function (t) { tIdx[t.week] = t; });
+      var marks = labels.map(function (w, i) { return tIdx[w] && bench[i] != null ? bench[i] : null; });
+      var ds = [
+        { type: 'bar', label: 'Call', data: bands, yAxisID: 'yb', backgroundColor: z.call.map(function (c) { return CALLCOL[c] || 'rgba(0,0,0,0)'; }), borderWidth: 0, barPercentage: 1, categoryPercentage: 1 },
+        { type: 'line', label: 'Benchmark', data: bench, borderColor: '#e6edf3', borderWidth: 1.6, pointRadius: 0, spanGaps: 2, yAxisID: 'y' },
+        { type: 'line', label: 'Turn', data: marks, showLine: false, yAxisID: 'y', pointRadius: 6,
+          pointStyle: labels.map(function (w) { return tIdx[w] && tIdx[w].kind === 'peak' ? 'triangle' : 'triangle'; }),
+          rotation: labels.map(function (w) { return tIdx[w] && tIdx[w].kind === 'peak' ? 180 : 0; }),
+          pointBackgroundColor: labels.map(function (w) { var t = tIdx[w]; return t ? VCOL[t.verdict] : 'transparent'; }), pointBorderColor: '#0d1117' }
+      ];
+      I.chart(box, 'replay', { type: 'bar', data: { labels: labels, datasets: ds }, options: { ariaLabel: rLabel(seg) + ' replayed call vs benchmark',
+        scales: { x: I.axis({ ticks: { color: '#7a8494', maxTicksLimit: 8, maxRotation: 0, callback: function (v) { return f.my(labels[v]); } } }),
+                  y: I.axis({ type: 'logarithmic', min: Math.max(0.05, 0.85 * Math.min.apply(null, bench.filter(function (v) { return v != null && v > 0; }))), ticks: { color: '#7a8494', maxTicksLimit: 6, callback: function (v) { return f.num(v, 1) + '×'; } } }),
+                  yb: { display: false, min: 0, max: 1 } } } },
+        function (pts) {
+          var i = pts[0].dataIndex, t = tIdx[labels[i]];
+          var rows = [{ label: 'Call that week', color: '#e6edf3', valueText: z.call[i] || '—' }, { label: 'Edge', color: '#e6edf3', valueText: f.signed(z.edge[i], 1) + ' pts' },
+                      { label: 'Benchmark vs 5y median', color: '#e6edf3', valueText: bench[i] == null ? '—' : f.num(bench[i], 2) + '×' },
+                      { label: 'Next 6 months', color: z.fwd26[i] > 0 ? '#2bb7a3' : '#f0776b', valueText: z.fwd26[i] == null ? 'not known yet' : f.signed(z.fwd26[i], 0) + '%' }];
+          if (t) rows.push({ label: (t.kind === 'trough' ? 'Bottom' : 'Top') + ' (' + t.verdict + ')', color: '#f2b84b', valueText: f.signed(t.move_pct, 0) + '% to ' + f.dmy(t.extreme) });
+          return { title: 'Week ending ' + f.dmy(labels[i]), rows: rows };
+        });
+      var sc = S.scorecard || {};
+      el.querySelector('#ixRpMeta').innerHTML = '<div class="ix-wave-meta">' + f.esc(rLabel(seg)) + ', replayed ' + f.dmy(S.first) + ' to ' + f.dmy(S.last) + '. Rank correlation between the edge and the next 6 months: <b>' + f.signed(sc._corr, 2) + '</b> over ' + f.num(sc._weeks) + ' weeks (0 = no skill).</div>';
+      I.table(el.querySelector('#ixRpTurns'), [
+        { k: 'week', label: 'Turn', fmt: function (r) { return (r.kind === 'trough' ? '▲ Bottom ' : '▼ Top ') + f.dmy(r.week); } },
+        { k: 'move_pct', label: 'Move after', tip: 'Move of the benchmark relative to its own 5-year median, from this turn to the next one', r: true, fmt: function (r) { return '<b class="' + (r.move_pct > 0 ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + f.signed(r.move_pct, 0) + '%</b> <span class="ix-muted ix-small">to ' + f.my(r.extreme) + '</span>'; } },
+        { k: 'verdict', label: 'Our call', fmt: function (r) { return '<b style="color:' + (VCOL[r.verdict] || 'inherit') + '">' + f.esc(r.verdict) + '</b>' + (r.lead_weeks != null && r.verdict === 'caught' ? ' <span class="ix-muted ix-small">' + f.plural(r.lead_weeks, 'week') + ' ahead</span>' : ''); } },
+        { k: 'right_share_8w', label: 'Right-way weeks, 8w before', r: true, fmt: function (r) { return r.right_share_8w == null ? '—' : Math.round(r.right_share_8w) + '%'; } },
+        { k: 'brokers', label: 'Brokers then (tone · outlook)', r: true, sort: function (r) { return r.brokers ? r.brokers.outlook_ma8 : -9; }, fmt: function (r) { var b = r.brokers; if (!b) return '<span class="ix-muted">—</span>'; return '<span style="color:' + f.toneColor(b.spot_ma8) + '">' + f.tone(b.spot_ma8) + '</span> · <span style="color:' + f.toneColor(b.outlook_ma8) + '">' + f.tone(b.outlook_ma8) + '</span>'; } }
+      ], (S.turns || []).slice().reverse(), { limit: 10 });
+    }).catch(function (e) { box.innerHTML = '<div class="ix-err">Replay unavailable: ' + f.esc(e.message) + '</div>'; });
+  }
+
   /* ---------------- rulebook: book + desk rules, each backtested per segment ---------------- */
   var VCLS = { 'Supported': 'ix-c-softgreen', 'Contradicted': 'ix-c-coral', 'Mixed': 'ix-c-amber', 'Not proven': 'ix-c-slate', 'Not testable with site data': 'ix-c-slate' };
   function vbadge(v) { return '<span class="ix-badge ' + (VCLS[v] || 'ix-c-slate') + '">' + f.esc(v === 'Not testable with site data' ? 'No data to test' : v) + '</span>'; }
@@ -89,7 +192,7 @@
   function rulebook() {
     if (!rb || !(rb.rules || []).length) return '';
     var t = rb.totals || {};
-    return '<div class="ix-section" id="ixRulebook" style="margin-top:0"><div class="ix-h"><h3>The rulebook: which buy and sell rules actually worked</h3><span class="ix-meta">Rules from ' + f.plural((rb.books || []).length, 'reference book') +
+    return '<div class="ix-section" id="ixRulebook"><div class="ix-h"><h3>The rulebook: which buy and sell rules actually worked</h3><span class="ix-meta">Rules from ' + f.plural((rb.books || []).length, 'reference book') +
       ' and the desk’s own contrarian playbook, each tested on every segment since 1999. Trailing percentiles only, so no hindsight.</span></div>' +
       '<div class="ix-statrow" style="margin-bottom:12px"><div class="ix-stat"><b>' + f.num(t.desk_rules) + '</b><span>desk rules</span></div>' +
       '<div class="ix-stat"><b>' + f.num(t.statements) + '</b><span>statements from the books</span></div>' +
@@ -112,7 +215,7 @@
       { k: 'on', label: 'On now', cls: 'ix-wrap', sort: function (r) { return (r.active_now || []).length; }, fmt: function (r) { return (r.active_now || []).length ? '<b class="ix-c-amber">' + r.active_now.map(function (s) { return f.esc(SEGL[s] || ({ dry_bulk: 'Dry bulk', tanker: 'Tankers' })[s] || s); }).join(', ') + '</b>' : '<span class="ix-muted">—</span>'; } }
     ], rules, { limit: 12, onRow: ruleDrawer });
     I.table(el.querySelector('#ixCases'), [
-      { k: 'week', label: 'Week', fmt: function (r) { return f.dmy(r.week) + ' <span class="ix-muted ix-small">' + f.esc(r.case) + '</span>'; } },
+      { k: 'week', label: 'Week', fmt: function (r) { var c = String(r.case || '').replace(/^[A-Z][a-z]{2,8} \d{4} /, ''); return f.dmy(r.week) + (c ? ' <span class="ix-muted ix-small">' + f.esc(c) + '</span>' : ''); } },
       { k: 'label', label: 'Segment' },
       { k: 'score', label: 'Score then', r: true, fmt: function (r) { return f.num(r.score, 0); } },
       { k: 'rate_level', label: 'Earnings pctile', r: true, tip: 'Benchmark vs its own last 5 years (0-100)', fmt: function (r) { return r.rate_level == null ? '—' : f.num(r.rate_level, 0); } },
@@ -163,7 +266,7 @@
     var t = data.tone;
     var segs = [];
     (t.by_desk_segment || []).forEach(function (r) { if (segs.indexOf(r.segment_label) < 0) segs.push(r.segment_label); });
-    el.innerHTML = rulebook() +
+    el.innerHTML = replaySection() + rulebook() +
       '<div class="ix-section"><div class="ix-h"><h3>Does broker tone call the next move?</h3><span class="ix-meta">' + f.plural(t.n_calls, 'directional statement') + ' since ' + f.my(t.first) + '. A call is a hit when the benchmark moves the way the tone pointed. Coin-flip baseline: 50%.</span></div></div>' +
       '<div class="ix-controls"><span>Horizon ' + ['1w', '4w', '8w'].map(function (h) { return '<button class="ix-seg" data-hz="' + h + '" aria-pressed="' + (hz === h) + '">' + h.replace('w', ' week' + (h === '1w' ? '' : 's')) + '</button>'; }).join('') + '</span>' +
       '<span class="ix-small">Dot: hit rate · whisker: 95% interval · dashed: 50%. <span class="ix-c-teal">Green</span> = reliably better than chance.</span></div>' +
@@ -176,7 +279,7 @@
       '<p class="ix-note">Entry price: ' + f.esc(data.method.entry) + '. Baseline: ' + f.esc(data.method.baseline) + '. Intervals are Wilson 95%. Past hit rates do not guarantee future accuracy.</p>';
     el.querySelectorAll('[data-hz]').forEach(function (b) { b.addEventListener('click', function () { hz = b.dataset.hz; el.querySelectorAll('[data-hz]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); drawTables(); }); });
     el.querySelector('#ixSegF').addEventListener('change', function (e) { segFilter = e.target.value; drawTables(); });
-    drawTables(); consensusTable(); leadLag(); drawRulebook();
+    drawTables(); consensusTable(); leadLag(); drawReplay(); drawRulebook();
     I.table(el.querySelector('#ixFcTable'), [
       { k: 'desk', label: 'Desk' }, { k: 'segment_label', label: 'Segment' },
       { k: 'n', label: 'Scored', r: true }, { k: 'hits', label: 'Hits', r: true },
@@ -188,7 +291,7 @@
   I.views.track = {
     render: function (root) {
       el = root;
-      return Promise.all([I.load('track_record.json'), I.load('rulebook.json').catch(function () { return null; })]).then(function (r) { data = r[0]; rb = r[1]; draw(); });
+      return Promise.all([I.load('track_record.json'), I.load('rulebook.json').catch(function () { return null; }), I.load('replay.json').catch(function () { return null; })]).then(function (r) { data = r[0]; rb = r[1]; rpl = r[2]; draw(); });
     }
   };
 })();

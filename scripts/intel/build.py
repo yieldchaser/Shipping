@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.intel import ask, cycle, library, pulse, rulebook, today, track
+from scripts.intel import ask, cycle, library, pulse, rulebook, today, track, replay
 from scripts.intel.common import SCHEMA_VERSION, SITE, utc_now, write_json
 
 RATE_LABEL = {"capesize": "Capesize 180k T/C ($/day)", "panamax": "Panamax 75k T/C ($/day)", "supramax": "Supramax 58k T/C ($/day)", "handysize": "Baltic Handysize Index", "vlcc": "VLCC MEG–Far East (WS)", "suezmax": "Suezmax WAF–UKC (WS)", "aframax": "Aframax Caribs–USG (WS)", "mr_clean": "Baltic Clean Tanker Index", "lng": "LNG spot West ($/day)", "vlgc": "VLGC spot ($/day)", "container": "Drewry WCI composite ($/FEU)"}
@@ -63,8 +63,14 @@ def main() -> int:
     print(f"[intel] cycle: {len(cyc['segments'])} segments ({time.time() - t0:.0f}s)")
     rb = rulebook.build(scored, rates, frames)
     print(f"[intel] rulebook: {rb['totals']} ({time.time() - t0:.0f}s)")
+    rpl, rpl_lazy = replay.build(scored, rates, frames)
+    print(f"[intel] replay: {rpl['summary']['turns']} ({time.time() - t0:.0f}s)")
     lib = library.build()
-    ak = ask.build(cyc, pul, trk, units, lib, rb)
+    # statements each publisher contributes to Broker Pulse (Fearnleys channels pooled)
+    tone = units.desk.replace({"Fearnleys PDF": "Fearnleys", "Fearnleys Research": "Fearnleys"}).value_counts()
+    for p in lib["publishers"]:
+        p["tone"] = int(tone.get(p["name"], 0))
+    ak = ask.build(cyc, pul, trk, units, lib, rb, rpl)
     tops = [q["id"] for q in ak["questions"] if q["category"] == "Buy or Sell?"][:4]
     pipe = pipeline_summary()
     tc = today.build(cyc, pul, frames, pipe, tops)
@@ -100,7 +106,10 @@ def main() -> int:
         "ask_playbook.json": {**meta, **ak},
         "library_digest.json": {**meta, **lib},
         "rulebook.json": {**meta, **rb},
+        "replay.json": {**meta, **rpl},
     }
+    for seg, obj in rpl_lazy.items():
+        write_json(f"replay/{seg}.json", obj)
     for name, obj in files.items():
         write_json(name, obj)
 
@@ -108,7 +117,7 @@ def main() -> int:
     entries = {}
     for p in sorted(SITE.rglob("*.json")):
         rel = p.relative_to(SITE).as_posix()
-        if not (rel in files or rel.startswith(("pulse_waves/", "library_pub/", "search/"))):
+        if not (rel in files or rel.startswith(("pulse_waves/", "library_pub/", "search/", "replay/"))):
             continue
         b = p.read_bytes()
         try:

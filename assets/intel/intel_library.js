@@ -38,6 +38,7 @@
       { k: 'tier', label: 'Type', fmt: function (p) { return f.esc(p.tier_label); } },
       { k: 'issues', label: 'Issues', r: true, fmt: function (p) { return f.num(p.issues); } },
       { k: 'summarised', label: 'Summarised', r: true, q: true, fmt: function (p) { return f.num(p.summarised); } },
+      { k: 'tone', label: 'In Pulse', r: true, fmt: function (p) { return p.tone ? f.num(p.tone) : '<span class="ix-muted" title="Not read for broker tone: tables, deal lists, company filings or outside the tracked segments">—</span>'; } },
       { k: 'cadence', label: 'Cadence', fmt: function (p) { return f.esc(p.cadence || '—'); } },
       { k: 'first', label: 'Since', fmt: function (p) { return f.my(p.first); } },
       { k: 'latest', label: 'Latest', fmt: function (p) { return f.dmy(p.latest); } },

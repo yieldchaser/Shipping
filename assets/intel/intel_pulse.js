@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var I = window.Intel, f = I.fmt;
-  var data = null, el = null, seg = null, ma = 8, range = 156, overlay = false, compare = false, voiceFilter = null, desk = null, dRange = 0;
+  var data = null, el = null, seg = null, ma = 8, range = 156, overlay = false, compare = false, showOl = true, showBand = true, voiceFilter = null, desk = null, dRange = 0;
   var waveCache = {};
 
   function wave(s) {
@@ -34,7 +34,8 @@
     var keys = Object.keys(data.waves);
     return '<div class="ix-segpills" role="group" aria-label="Segment">' + '<div class="grp">' + keys.map(function (k) {
       var w = data.waves[k], l = w.latest || {};
-      return '<button class="ix-seg" style="border-radius:5px" data-seg="' + k + '" aria-pressed="' + (k === seg) + '">' + f.esc(w.label) +
+      var empty = l.spot == null && l.spot_ma8 == null;
+      return '<button class="ix-seg" style="border-radius:5px' + (empty ? ';opacity:.45' : '') + '" data-seg="' + k + '" aria-pressed="' + (k === seg) + '"' + (empty ? ' title="No scored broker commentary for this segment yet"' : '') + '>' + f.esc(w.label) +
         (l.spot_ma8 != null ? ' <span style="color:' + f.toneColor(l.spot_ma8) + '">' + f.tone(l.spot_ma8) + '</span>' : '') + '</button>';
     }).join('') + '</div></div>';
   }
@@ -48,8 +49,8 @@
     var lines = [];
     ['below_p10', 'above_p90'].forEach(function (k) {
       var e = ex[k]; if (!e || !e.weeks) return;
-      lines.push('<li>Consensus ' + (k === 'below_p10' ? 'below p10' : 'above p90') + ' (' + f.plural(e.weeks, 'week') + '): benchmark ' + (e.avg_12w >= 0 ? 'rose' : 'fell') +
-        ' ' + f.pct(e.avg_12w) + ' on average over the next 12 weeks; up ' + Math.round(e.share_up) + '% of the time.</li>');
+      lines.push('<li>Consensus ' + (k === 'below_p10' ? 'below p10' : 'above p90') + ' (' + f.plural(e.weeks, 'week') + '): benchmark ' + (e.avg_12w >= 0 ? 'rose ' : 'fell ') +
+        Math.abs(e.avg_12w).toFixed(1) + '%' + ' on average over the next 12 weeks; up ' + Math.round(e.share_up) + '% of the time.</li>');
     });
     if (!lines.length) return '<div class="ix-note">Consensus has not yet crossed its out-of-sample p10/p90 bands often enough to test what follows.</div>';
     return '<div class="ix-card" style="margin-top:12px;padding:12px 14px"><span class="ix-lbl">Signal history</span>' +
@@ -57,6 +58,15 @@
       '<ul class="ix-small" style="margin:6px 0 0;padding-left:18px;line-height:1.55">' + lines.join('') + '</ul>' +
       '<div class="ix-note">Baseline: ' + f.pct(ex.base_avg_12w) + ' average 12-week move over ' + f.plural(ex.n_base, 'week') + '. Bands use only data available at the time (no look-ahead). Small samples; treat as context.</div></div>';
   }
+
+  // Lines bridge at most 2 missing weeks; longer gaps (no commentary) stay visible as breaks.
+  // y range fitted to what is drawn (whole points, at least ±2, at most ±5)
+  function yBound(sets) {
+    var m = 0;
+    sets.forEach(function (a) { (a || []).forEach(function (v) { if (v != null && isFinite(v)) m = Math.max(m, Math.abs(v)); }); });
+    return Math.max(2, Math.min(5, Math.ceil(m + 0.25)));
+  }
+  var GAP = 2;
 
   function waveMeta(w) {
     var l = w.latest || {};
@@ -77,19 +87,19 @@
       var sl = function (a) { return (a || []).slice(from); };
       var labels = sl(w.weeks);
       var ds = [
-        { label: 'p10', data: sl(w.p10), borderColor: 'transparent', pointRadius: 0, fill: false, spanGaps: true },
-        { label: 'Normal range (p10–p90)', data: sl(w.p90), borderColor: 'transparent', backgroundColor: 'rgba(77,125,255,0.10)', pointRadius: 0, fill: '-1', spanGaps: true },
-        { label: 'Consensus (' + ma + 'w)', data: sl(w['spot_ma' + ma]), borderColor: I.COLOR_HEX.cobalt, borderWidth: 2, pointRadius: 0, tension: 0.2, spanGaps: true },
-        { label: 'Outlook (' + ma + 'w)', data: sl(w['outlook_ma' + ma]), borderColor: I.COLOR_HEX.amber, borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, tension: 0.2, spanGaps: true }
+        { label: 'p10', data: showBand ? sl(w.p10) : [], borderColor: 'transparent', pointRadius: 0, fill: false, spanGaps: GAP },
+        { label: 'Normal range (p10–p90)', data: showBand ? sl(w.p90) : [], borderColor: 'transparent', backgroundColor: 'rgba(77,125,255,0.10)', pointRadius: 0, fill: '-1', spanGaps: GAP },
+        { label: 'Consensus (' + ma + 'w)', data: sl(w['spot_ma' + ma]), borderColor: I.COLOR_HEX.cobalt, borderWidth: 2, pointRadius: 0, tension: 0.2, spanGaps: GAP },
+        { label: 'Outlook (' + ma + 'w)', data: showOl ? sl(w['outlook_ma' + ma]) : [], borderColor: I.COLOR_HEX.amber, borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, tension: 0.2, spanGaps: GAP }
       ];
       if (I.state.mode === 'quant') ds.push({ label: 'Weekly reading', data: sl(w.spot), type: 'scatter', borderColor: 'transparent', backgroundColor: 'rgba(230,237,243,0.35)', pointRadius: 2 });
-      if (compare && w.anchor_spot) ds.push({ label: (w0.anchor || 'Anchor') + ' alone', data: sl(w.anchor_spot), borderColor: I.COLOR_HEX.teal, borderWidth: 1.2, pointRadius: 0, spanGaps: true });
+      if (compare && w.anchor_spot) ds.push({ label: (w0.anchor || 'Anchor') + ' alone', data: sl(w.anchor_spot), borderColor: I.COLOR_HEX.teal, borderWidth: 1.2, pointRadius: 0, spanGaps: GAP });
       var scales = {
         x: I.axis({ ticks: { color: '#7a8494', maxTicksLimit: 8, maxRotation: 0, callback: function (v) { return f.my(labels[v]); } } }),
-        y: I.axis({ min: -5, max: 5, ticks: { stepSize: 1, color: '#7a8494', callback: function (v) { return f.signed(v, 0); } } })
+        y: (function () { var b = yBound(ds.map(function (d) { return d.data; })); return I.axis({ min: -b, max: b, ticks: { stepSize: 1, color: '#7a8494', callback: function (v) { return f.signed(v, 0); } } }); })()
       };
       if (overlay && w.rate) {
-        ds.push({ label: w.rate_label || 'Benchmark', data: sl(w.rate), borderColor: 'rgba(200,208,220,0.55)', borderWidth: 1, pointRadius: 0, yAxisID: 'y2', spanGaps: true });
+        ds.push({ label: w.rate_label || 'Benchmark', data: sl(w.rate), borderColor: 'rgba(200,208,220,0.55)', borderWidth: 1, pointRadius: 0, yAxisID: 'y2', spanGaps: GAP });
         scales.y2 = I.axis({ position: 'right', grid: { display: false }, ticks: { color: '#7a8494', maxTicksLimit: 6, callback: function (v) { return f.num(v); } } });
       }
       I.chart(box, 'pulse_wave', { type: 'line', data: { labels: labels, datasets: ds }, options: { ariaLabel: w0.label + ' broker consensus wave', scales: scales } },
@@ -129,9 +139,17 @@
         box.innerHTML = '<div class="ix-empty">No desk has 26+ weeks of scored commentary on ' + f.esc(data.waves[seg].label) + ' yet.</div>'; meta.innerHTML = '';
         return;
       }
-      if (desks.indexOf(desk) < 0) desk = desks.indexOf('Fearnleys') >= 0 ? 'Fearnleys' : (desks.indexOf(w.anchor) >= 0 ? w.anchor : desks[0]);
+      // Weeks with a note, all-time and in the last year: label the options and pick a well-covered default.
+      var cov = {};
+      desks.forEach(function (d) {
+        var a = w.per_desk[d], n = a.length;
+        cov[d] = { all: a.filter(function (x) { return x != null; }).length,
+                   yr: a.slice(Math.max(0, n - 52)).filter(function (x) { return x != null; }).length };
+      });
+      desks.sort(function (a, b) { return cov[b].yr - cov[a].yr || cov[b].all - cov[a].all; });
+      if (desks.indexOf(desk) < 0) desk = cov.Fearnleys && cov.Fearnleys.yr >= 26 ? 'Fearnleys' : desks[0];
       sel.disabled = false;
-      sel.innerHTML = desks.map(function (d) { return '<option' + (d === desk ? ' selected' : '') + '>' + f.esc(d) + '</option>'; }).join('');
+      sel.innerHTML = desks.map(function (d) { return '<option value="' + f.esc(d) + '"' + (d === desk ? ' selected' : '') + '>' + f.esc(d) + ' · ' + cov[d].yr + ' of last 52 wks</option>'; }).join('');
       var raw = w.per_desk[desk], avg = rollMean(raw, 8);
       var n = w.weeks.length, from = dRange ? Math.max(0, n - dRange) : 0;
       var first = raw.findIndex(function (v) { return v != null; });
@@ -139,11 +157,11 @@
       var labels = w.weeks.slice(from), bars = raw.slice(from), line = avg.slice(from);
       var ds = [
         { type: 'bar', label: 'Weekly commentary score', data: bars, backgroundColor: bars.map(function (v) { return v == null ? 'transparent' : v >= 0 ? 'rgba(43,183,163,0.75)' : 'rgba(240,119,107,0.75)'; }), borderWidth: 0, barPercentage: 1, categoryPercentage: 0.9 },
-        { type: 'line', label: '8-week average', data: line, borderColor: I.COLOR_HEX.amber, borderWidth: 2, pointRadius: 0, tension: 0.25, spanGaps: true }
+        { type: 'line', label: '8-week average', data: line, borderColor: I.COLOR_HEX.amber, borderWidth: 2, pointRadius: 0, tension: 0.25, spanGaps: false }
       ];
       I.chart(box, 'pulse_desk', { type: 'bar', data: { labels: labels, datasets: ds }, options: { ariaLabel: desk + ' weekly sentiment, ' + data.waves[seg].label,
         scales: { x: I.axis({ ticks: { color: '#7a8494', maxTicksLimit: 8, maxRotation: 0, callback: function (v) { return f.my(labels[v]); } } }),
-                  y: I.axis({ min: -5, max: 5, ticks: { stepSize: 1, color: '#7a8494', callback: function (v) { return f.signed(v, 0); } } }) } } },
+                  y: (function () { var b = yBound([bars, line]); return I.axis({ min: -b, max: b, ticks: { stepSize: 1, color: '#7a8494', callback: function (v) { return f.signed(v, 0); } } }); })() } } },
         function (pts) {
           return { title: desk + ' · week ending ' + f.dmy(labels[pts[0].dataIndex]),
             rows: pts.filter(function (p) { return p.raw != null; }).map(function (p) { return { label: p.dataset.label, color: p.dataset.type === 'line' ? I.COLOR_HEX.amber : (p.raw >= 0 ? I.COLOR_HEX.teal : I.COLOR_HEX.coral), valueText: f.tone(p.raw) }; }) };
@@ -154,7 +172,9 @@
       meta.innerHTML = '<div class="ix-wave-meta"><b>' + f.esc(desk) + '</b> on ' + f.esc(data.waves[seg].label) + ': ' + f.plural(v.length, 'week') + ' of scored commentary since ' + f.my(w.weeks[first]) +
         '. Latest (' + f.dmy(w.weeks[lastI]) + ') <b style="color:' + f.toneColor(raw[lastI]) + '">' + f.tone(raw[lastI]) + '</b>, 8-week average <b>' + f.tone(avg[lastI]) + '</b>' +
         '; long-run average ' + f.tone(mean) + ', positive in ' + Math.round(100 * v.filter(function (x) { return x > 0; }).length / v.length) + '% of weeks. ' +
-        'Scores are the raw −5 to +5 rating of each weekly note, before the desk’s house bias is removed.</div>';
+        'Scores are the raw −5 to +5 rating of each weekly note, before the desk’s house bias is removed.' +
+        (w.weeks.length - 1 - lastI >= 8 ? ' <b class="ix-c-amber">No note from this desk on this segment for ' + (w.weeks.length - 1 - lastI) + ' weeks.</b>' : '') +
+        (v.length < 0.5 * (w.weeks.length - first) ? ' Coverage is patchy (notes in ' + Math.round(100 * v.length / (w.weeks.length - first)) + '% of weeks); gaps are left blank, not joined.' : '') + '</div>';
     }).catch(function (e) { box.innerHTML = '<div class="ix-err">Desk data unavailable: ' + f.esc(e.message) + '</div>'; });
   }
 
@@ -214,6 +234,8 @@
       '<span>Range <span>' + [[52, '1y'], [156, '3y'], [0, 'All']].map(function (r) { return '<button class="ix-seg" data-range="' + r[0] + '" aria-pressed="' + (range === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</span></span>' +
       '<label><input type="checkbox" data-ov' + (overlay ? ' checked' : '') + '> Overlay benchmark rate</label>' +
       '<label><input type="checkbox" data-cmp' + (compare ? ' checked' : '') + '> Compare anchor desk</label>' +
+      '<label title="Where desks give a forward view: average outlook score (dashed amber). Many segments have few outlook statements, so this line has gaps."><input type="checkbox" data-ol' + (showOl ? ' checked' : '') + '> Outlook line</label>' +
+      '<label title="Each segment’s normal range of consensus (10th to 90th percentile, trailing)"><input type="checkbox" data-band' + (showBand ? ' checked' : '') + '> Normal range</label>' +
       '<button class="ix-link" data-csv>CSV</button></div>' +
       '<div class="ix-chart ix-chart-md" id="ixWave"></div><div id="ixWaveMeta"></div></div>' +
       '<div class="ix-card"><span class="ix-lbl">Sector tone this week</span><div style="margin-top:12px">' + sectorsBlock() + '</div></div></div>' +
@@ -227,7 +249,9 @@
       '<div class="ix-section ix-q"><div class="ix-h"><h3>Market drivers cited</h3><span class="ix-meta">Drivers named in statements over the last 4 weeks and the tone attached to them.</span></div><div id="ixDrivers"></div></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>Latest broker voice</h3><span class="ix-meta">Most recent statement per desk and segment, with tone change vs the desk’s previous note.</span></div><div id="ixVoice"></div></div>' +
       '<div class="ix-section ix-q"><div class="ix-h"><h3>Sources and tiers</h3><span class="ix-meta">Tier 4 sources (reprints, aggregators) are excluded from consensus.</span></div><div id="ixTiers"></div></div>' +
-      '<p class="ix-note">' + f.esc(data.scale.note) + ' Each statement is scored by a language model on a fixed rubric with dates masked, then calibrated against a hand-labelled set (mean absolute error ≤ 0.5). Each desk’s long-run house bias is removed before averaging.</p>';
+      '<p class="ix-note">' + f.esc(data.scale.note) + ' Each statement is scored by a language model (DeepSeek-V4.1-Flash) on a fixed rubric with dates masked; on 71 hand-labelled statements its mean absolute error is 0.47 points and 99% land within one point.' +
+      (t.local_model ? ' ' + f.num(t.local_model) + ' statements (mostly from archives added in December 2026) are scored for now by a local model trained on the language model’s own scores (r = 0.85 weekly, out of sample) until the language model reaches them.' : '') +
+      ' Each desk’s long-run house bias is removed before averaging.</p>';
 
     el.querySelectorAll('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { seg = b.dataset.seg; I.setSeg(seg); el.querySelectorAll('[data-seg]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); drawWave(); drawDesk(); }); });
     el.querySelector('#ixDeskSel').addEventListener('change', function (e) { desk = e.target.value; drawDesk(); });
@@ -236,6 +260,8 @@
     el.querySelectorAll('[data-range]').forEach(function (b) { b.addEventListener('click', function () { range = Number(b.dataset.range); el.querySelectorAll('[data-range]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); drawWave(); }); });
     el.querySelector('[data-ov]').addEventListener('change', function (e) { overlay = e.target.checked; drawWave(); });
     el.querySelector('[data-cmp]').addEventListener('change', function (e) { compare = e.target.checked; drawWave(); });
+    el.querySelector('[data-ol]').addEventListener('change', function (e) { showOl = e.target.checked; drawWave(); });
+    el.querySelector('[data-band]').addEventListener('change', function (e) { showBand = e.target.checked; drawWave(); });
     el.querySelector('[data-csv]').addEventListener('click', function () {
       wave(seg).then(function (w) {
         I.csv('broker_consensus_' + seg + '.csv', ['week', 'consensus_raw', 'consensus_ma8', 'outlook_ma8', 'p10', 'p90', 'desks', 'statements', 'benchmark'],

@@ -58,15 +58,15 @@ TIER = {
     "Intermodal": 1, "Banchero Costa": 1, "Clarksons": 1, "Seabrokers": 1,
     "Xclusiv": 1,
     "GMS": 2, "Best Oasis": 2, "Star Asia": 2, "Lion": 2, "Athenian": 2,
-    "Advanced Shipping": 2,
+    "Advanced Shipping": 2, "Fearnleys Research": 2,
     "Baltic Exchange": 3, "Breakwave": 3, "Drewry": 3, "Signal": 3,
     "Hellenic Shipping News": 4,
 }
 TIER_LABEL = {1: "Chartering desk", 2: "Specialist desk", 3: "Research / index", 4: "Aggregator"}
-_DRY = ["Fearnleys", "SSY", "Intermodal", "Banchero Costa", "Baltic Exchange", "Breakwave", "Xclusiv"]
-_DIRTY = ["Gibson", "Poten", "Affinity", "Fearnleys", "Intermodal", "Banchero Costa", "Signal"]
-_CLEAN = ["Gibson", "Affinity", "Fearnleys", "Banchero Costa", "Signal"]
-_GAS = ["Fearnleys", "Poten", "Gibson", "Affinity", "Clarksons"]
+_DRY = ["Fearnleys", "Fearnleys Research", "SSY", "Intermodal", "Banchero Costa", "Baltic Exchange", "Breakwave", "Xclusiv"]
+_DIRTY = ["Gibson", "Poten", "Affinity", "Fearnleys", "Fearnleys Research", "Intermodal", "Banchero Costa", "Signal"]
+_CLEAN = ["Gibson", "Poten", "Affinity", "Fearnleys", "Banchero Costa", "Signal"]
+_GAS = ["Fearnleys", "Fearnleys Research", "Poten", "Gibson", "Affinity", "Clarksons"]
 BASKET = {
     **{s: _DRY for s in SECTORS["dry_bulk"]},
     "vlcc": _DIRTY, "suezmax": _DIRTY, "aframax": _DIRTY, "mr_clean": _CLEAN,

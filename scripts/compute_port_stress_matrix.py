@@ -152,6 +152,8 @@ def build_port_arrival_matrices(df: pd.DataFrame):
         port_df = port_df.set_index("date").sort_index()
         weekly = port_df[col_use].resample("W-SUN").sum().reset_index()
         weekly.columns = ["date", "live_calls"]
+        # A week still in progress sums fewer days and reads as a collapse: drop it.
+        weekly = weekly[weekly["date"] <= port_df.index.max()]
 
         weekly["year"] = weekly["date"].dt.isocalendar().year
         weekly["week"] = weekly["date"].dt.isocalendar().week

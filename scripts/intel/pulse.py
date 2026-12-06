@@ -415,7 +415,8 @@ def build(df: pd.DataFrame | None = None) -> tuple[dict, dict]:
         "totals": {"statements": int(len(df)), "desks": int(df.desk.nunique()),
                    "first": df.published.min().strftime("%Y-%m-%d"),
                    "last": df.published.max().strftime("%Y-%m-%d"),
-                   "tier4_excluded": int((df.tier == 4).sum())},
+                   "tier4_excluded": int((df.tier == 4).sum()),
+                   "local_model": int(df.pv.astype(str).str.startswith("local").sum()) if "pv" in df else 0},
     }
     return payload, frames
 

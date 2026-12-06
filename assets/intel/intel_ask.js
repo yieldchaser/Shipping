@@ -187,11 +187,12 @@
     var head = '<div class="ix-card-hd"><span class="ix-lbl">Buy or sell? · ' + f.esc((cyc && cyc.segments[c.segment] || {}).label || c.segment) + '</span>' +
       '<span class="ix-badge ' + cls + '" style="font-weight:700">' + f.esc(c.action) + '</span></div>';
     var stats = '<div class="ix-statrow" style="margin:10px 0">' +
-      '<div class="ix-stat"><span>Edge vs an average week</span><b class="' + (c.edge > 0 ? 'ix-c-softgreen' : c.edge < 0 ? 'ix-c-coral' : '') + '">' + f.signed(c.edge, 1) + ' pts</b></div>' +
-      '<div class="ix-stat"><span title="Average, across all evidence lines below, of the share of past cases where the benchmark was higher 6 months later">Rose afterwards, all evidence</span><b>' + (c.p_up == null ? '—' : Math.round(c.p_up) + '%') + '</b></div>' +
+      '<div class="ix-stat"><span title="Weighted average of the evidence lines below: benchmark move over the next 6 months in past cases like today, minus the move after an average week">Move vs normal, 6m</span><b class="' + (c.edge > 0 ? 'ix-c-softgreen' : c.edge < 0 ? 'ix-c-coral' : '') + '">' + f.signed(c.edge, 1) + ' pts</b></div>' +
+      '<div class="ix-stat"><span title="Average, across all evidence lines below, of the share of past cases where the benchmark was higher 6 months later">Chance of higher rates, 6m</span><b>' + (c.p_up == null ? '—' : Math.round(c.p_up) + '%') + '</b></div>' +
       '<div class="ix-stat"><span>Confidence</span><b>' + f.esc(c.confidence) + '</b></div>' +
       '<div class="ix-stat"><span>Cycle Score</span><b>' + (cyc && cyc.segments[c.segment] ? Math.round(cyc.segments[c.segment].score) + ' · ' + f.esc(c.zone) : f.esc(c.zone)) + '</b></div></div>';
-    var dd = '<div class="ix-dd"><div><div class="ix-lbl ix-c-softgreen">Do</div><ul>' + (c['do'] || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div>' +
+    var rec = c.record ? '<div class="ix-small" style="margin:8px 0 2px;line-height:1.5"><b class="' + (c.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (c.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(c.record.call) + ' calls for this segment, replayed week by week, were right ' + Math.round(c.record.right_pct) + '% of the time over 6 months (' + f.num(c.record.weeks) + ' weeks, ' + f.plural(c.record.episodes, 'episode') + ')' + (c.record.call !== c.action ? ', so this card is kept to a lean' : '') + '. <button class="ix-link" data-rp="' + f.esc(c.segment) + '">See the replay →</button></div>' : '';
+    var dd = rec + '<div class="ix-dd"><div><div class="ix-lbl ix-c-softgreen">Do</div><ul>' + (c['do'] || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div><div class="ix-lbl ix-c-coral">Don\u2019t</div><ul>' + (c.dont || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div></div>';
     var out = '<article class="ix-card ix-vc ix-qcard ix-dcard" data-qid="' + f.esc(c.id) + '"' + (big ? ' style="border-color:#2a4f86"' : '') + '>' + head +
       '<h4>' + f.esc(c.question) + '</h4><div class="verdict">' + f.esc(c.verdict) + '</div>' + stats + dd;
@@ -268,6 +269,11 @@
       I.go('track');
       var n = 0;
       (function seek() { var t = document.getElementById('ixRulebook'); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); else if (n++ < 60) requestAnimationFrame(seek); })();
+    }); });
+    root.querySelectorAll('[data-rp]').forEach(function (b) { b.addEventListener('click', function () {
+      I.replaySeg = b.dataset.rp; I.go('track');
+      var n = 0;
+      (function seek() { var t = document.getElementById('ixReplay'); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); else if (n++ < 60) requestAnimationFrame(seek); })();
     }); });
     root.querySelectorAll('[data-log]').forEach(function (b) { b.addEventListener('click', function () { logDecision(b.dataset.log); }); });
     root.querySelectorAll('[data-cyc]').forEach(function (b) { b.addEventListener('click', function () { I.go('cycle', b.dataset.cyc); }); });

@@ -86,12 +86,14 @@ SEGMENT_FILTER = {
     "Breakwave": ["Capesize", "Panamax", "Supramax", "Handysize",
                   "VLCC", "Suezmax", "Aframax", "MR/LR1"],
     "Drewry": ["Containers"],
-    "Poten": ["MR/LR1"],
+    "Poten": ["VLCC", "Suezmax", "Aframax", "MR/LR1", "LNG", "LPG"],
     "Xclusiv": ["Capesize", "Panamax", "Supramax", "Handysize",
                 "VLCC", "Suezmax", "Aframax", "MR/LR1", "S&P", "Demolition/Scrap"],
     "Best Oasis": ["Demolition/Scrap"],
     "GMS": ["Demolition/Scrap"],
     "Athenian": ["Demolition/Scrap"],
+    "SSY": ["Capesize"],
+    "Lion": ["Demolition/Scrap"],
 }
 
 # Source dir name -> display name used in units/aggregation.
@@ -114,6 +116,9 @@ SOURCE_NAMES = {
     "best_oasis": "Best Oasis",
     "gms": "GMS",
     "athenian": "Athenian",
+    "fearnleys-md": "Fearnleys Research",
+    "ssy": "SSY",
+    "lion": "Lion",
 }
 
 RATE_SERIES = {

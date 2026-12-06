@@ -26,10 +26,14 @@ Front-end modules live in `assets/intel/` under `window.Intel`. Bump the `?v=N` 
 3. `scripts.intel.rulebook_extract` (local only, needs the private KB) paraphrases timing rules
    from the reference books onto a fixed indicator vocabulary. No book text is stored; a guard
    drops any rule that copies 8 or more consecutive words.
-4. `scripts.intel.build` computes pulse, cycle, track record, rulebook, the decision cards and the
-   library digest, then writes a manifest with SHA-256 per file.
+4. `scripts.sentiment.score_local` scores whatever the LLM has not reached with a keyless model
+   (TF-IDF ridge + multinomial logistic blend) retrained on every LLM label each run, so the daily
+   build keeps working when an API key expires. LLM scores always replace local ones.
+5. `scripts.intel.build` computes pulse, cycle, track record, rulebook, the point-in-time replay of
+   the call (`replay.py`), the decision cards and the library digest, then writes a manifest with
+   SHA-256 per file.
 
-`.github/workflows/intel_daily.yml` reruns steps 1, 2 (only if an AMD key secret exists) and 4 daily.
+`.github/workflows/intel_daily.yml` reruns steps 1, 2 (if an AMD key secret works), 4 and 5 daily.
 
 ## Method
 
@@ -57,9 +61,17 @@ Front-end modules live in `assets/intel/` under `window.Intel`. Bump the `?v=N` 
   and anything smaller is NO EDGE: WAIT. A peak-risk flag downgrades a buy one step, and Low
   confidence (evidence lines disagree) caps the call at a lean.
 
+- **Replay.** `replay.py` rebuilds the card for every week since 2001 from data known that week
+  (neighbours and rule records only from weeks whose 6-month outcome was already known) and
+  scores the calls against what followed. Each live card carries its call type's replayed record;
+  a weak record (right under 55% of weeks, or a wrong-sign excess) forces Low confidence and a lean.
+  Big turns (moves of +60% or -40% between pivots) are audited: caught, late, missed or wrong way.
+
 ## Limits
 
-- Per-desk sentiment history only goes back as far as the scored broker archive (2019 onwards).
+- Per-desk sentiment history only goes back as far as each desk's archive.
+- Crude tanker benchmarks start in May 2018, so the tanker model has far less history than dry bulk.
+- See `docs/INTEL_AUDIT_LOG.md` for every open finding.
 - Book rules cover only indicators the site can measure; many book rules are untestable and
   are shown as such.
 - Nothing here is investment advice; the cards report what history did after similar states.
