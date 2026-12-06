@@ -3,15 +3,22 @@
   'use strict';
   var I = window.Intel, f = I.fmt;
 
-  var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'NO EDGE: WAIT': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
+  var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'HOLD': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
   var QMAP = {};
-  var CALL_DIR = { 'BUY': 1, 'LEAN BUY': 1, 'NO EDGE: WAIT': 0, 'LEAN AVOID': -1, 'SELL / AVOID': -1 };
+  var PHASE_WORD = { 'Accumulate': 'Buy zone', 'Hold': 'Mid-cycle', 'Sell into strength': 'Sell zone' };
+  var CALL_DIR = { 'BUY': 1, 'LEAN BUY': 1, 'HOLD': 0, 'LEAN AVOID': -1, 'SELL / AVOID': -1 };
   // A sector call can come from one member alone (Gas BUY = LNG while VLGC is avoid):
   // name the members that point the other way.
   function splitNote(seg, members) {
     var d = QMAP['buy-' + seg];
     if (!d || !members || !members.length) return '';
     var dir = CALL_DIR[d.action] || 0;
+    if (dir === 0) {
+      var pick = function (k) { return members.filter(function (m) { var md = QMAP['buy-' + m.segment]; return md && (CALL_DIR[md.action] || 0) === k; }).map(function (m) { return m.label; }); };
+      var b = pick(1), sl = pick(-1);
+      if (!b.length && !sl.length) return '';
+      return '<div class="ix-small ix-muted" style="margin-top:4px">Split: ' + [b.length ? f.esc(b.join(', ')) + ' buy' : '', sl.length ? f.esc(sl.join(', ')) + ' sell' : ''].filter(Boolean).join('; ') + '</div>';
+    }
     var other = members.filter(function (m) {
       var md = QMAP['buy-' + m.segment];
       return md && dir !== 0 && (CALL_DIR[md.action] || 0) === -dir;
@@ -19,14 +26,16 @@
     if (!other.length) return '';
     var same = members.filter(function (m) { var md = QMAP['buy-' + m.segment]; return md && (CALL_DIR[md.action] || 0) === dir; });
     return '<div class="ix-small ix-muted" style="margin-top:4px">Split: ' +
-      (same.length ? f.esc(same.map(function (m) { return m.label; }).join(', ')) + ' ' + (dir > 0 ? 'buy' : 'avoid') + '; ' : '') +
-      f.esc(other.map(function (m) { return m.label; }).join(', ')) + ' ' + (dir > 0 ? 'avoid' : 'buy') + '</div>';
+      (same.length ? f.esc(same.map(function (m) { return m.label; }).join(', ')) + ' ' + (dir > 0 ? 'buy' : 'sell') + '; ' : '') +
+      f.esc(other.map(function (m) { return m.label; }).join(', ')) + ' ' + (dir > 0 ? 'sell' : 'buy') + '</div>';
   }
   function callLine(seg) {
     var d = QMAP['buy-' + seg];
     if (!d) return '';
     return '<button class="ix-call" data-q="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b>' +
-      ' <span class="ix-small ix-muted" title="6-month benchmark move in past cases like today, vs an average week">' + f.signed(d.edge, 0) + ' pts vs normal · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
+      ' <span class="ix-small ix-muted" title="The cycle phase sets buy / hold / sell (buy near lows, sell near highs). Timing: 6-month benchmark move in past cases like today vs an average week; it only sets how hard to lean.">' +
+      (d.phase ? f.esc(PHASE_WORD[d.phase.phase] || d.phase.phase) + ' since ' + f.esc(f.my ? f.my(d.phase.since) : d.phase.since.slice(0, 7)) + ' · ' : '') +
+      'timing ' + f.signed(d.edge, 0) + ' pts' + (d.action === 'HOLD' ? '' : ' · ' + f.esc(d.confidence).toLowerCase() + ' confidence') + '</span></button>';
   }
   function verdictCard(v) {
     var c = I.ZONE_COLOR[v.zone] || 'slate';

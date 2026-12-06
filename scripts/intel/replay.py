@@ -1,6 +1,11 @@
 """Point-in-time replay of the buy/sell call: what would the decision card have said,
 week by week, using only what was known that week? And did it catch the big turns?
 
+The call follows the cycle phase (phase.py): buy near the lows, sell near the highs,
+hold in between. The weekly evidence below only sets how hard to lean (BUY vs LEAN BUY,
+SELL vs LEAN AVOID); it can no longer flip the direction. Calls are judged on the next
+12 months. The evidence-only call is kept as "timing" and scored alongside for comparison.
+
 For every segment and every week t the card's evidence is rebuilt from data dated
 before t, with outcomes that were already known at t:
 
@@ -28,13 +33,14 @@ import math
 import numpy as np
 import pandas as pd
 
+from scripts.intel import phase as PH
 from scripts.intel import rulebook
 from scripts.intel.common import HARD_WEIGHTS, zone_of
 from scripts.intel.cycle import _episodes, _fwd_members
 
 H = 26
 WEIGHTS = {"neighbours": 0.40, "zone_momentum": 0.25, "zone": 0.10, "rules": 0.15, "brokers": 0.10}
-CALLS = ["SELL / AVOID", "LEAN AVOID", "NO EDGE: WAIT", "LEAN BUY", "BUY"]
+CALLS = ["SELL / AVOID", "LEAN AVOID", "HOLD", "LEAN BUY", "BUY"]
 SEGS = ["capesize", "panamax", "supramax", "handysize", "vlcc", "suezmax", "aframax", "mr_clean", "lng", "vlgc",
         "dry_bulk", "tanker", "gas"]
 START_HIST = 156  # weeks of state history before the first replayed week
@@ -104,6 +110,9 @@ def replay_segment(seg: str, scored: dict, rates: dict, frames: dict) -> pd.Data
     fw = _fwd_members(seg, idx, rates, H)
     if fw.notna().sum() < 104:
         return None
+    fw52 = _fwd_members(seg, idx, rates, 52)
+    ht = PH.heat(seg, scored, rates)
+    pt = PH.track(ht).reindex(idx, method="ffill") if ht is not None and len(ht) else pd.Series(0, index=idx)
     cols = [c for c in HARD_WEIGHTS if c in df and df[c].notna().sum() >= 156]
     X = df.loc[idx, cols]
     zone = s.map(lambda v: zone_of(v)["name"])
@@ -158,8 +167,11 @@ def replay_segment(seg: str, scored: dict, rates: dict, frames: dict) -> pd.Data
                            "up": float(np.mean([x["up"] for _, x in on])), "n": int(min(x["n"] for _, x in on))}
         if hi is not None and (hi.iloc[i] or lo.iloc[i]):
             ev["brokers"] = _line(fw, hi if hi.iloc[i] else lo, known, base, min_n=10, min_ep=2)
-        edge, p_up, call, conf = _call(ev)
+        edge, p_up, _timing, conf = _call(ev)
+        ph = int(pt.iloc[i]) if pt.iloc[i] == pt.iloc[i] else 0
+        call = PH.call_for(ph, edge)
         rows.append({"week": t0, "score": float(s.iloc[i]), "zone": z, "edge": edge, "p_up": p_up, "call": call,
+                     "phase": ph, "timing": _timing, "fwd52": fw52.iloc[i],
                      "confidence": conf, "rules_on": [rid for rid, _ in on], "fwd26": fw.iloc[i], "base": base,
                      "lines": {k: _r(v["excess"]) for k, v in ev.items() if v}})
     return pd.DataFrame(rows).set_index("week") if rows else None
@@ -252,19 +264,34 @@ def turn_audit(seg: str, rp: pd.DataFrame, b: pd.Series, frames: dict) -> list[d
 
 
 def scorecard(rp: pd.DataFrame) -> dict:
-    done = rp[rp.fwd26.notna()]
+    """Each call judged on what the benchmark did over the next 12 months (cycle calls)."""
+    done = rp[rp.fwd52.notna()]
     out = {}
     for c in CALLS:
         x = done[done.call == c]
         if len(x) < 5:
             continue
-        good = (x.fwd26 > 0) if c in ("BUY", "LEAN BUY") else (x.fwd26 < 0) if c in ("SELL / AVOID", "LEAN AVOID") else None
-        out[c] = {"weeks": int(len(x)), "episodes": _episodes(x.index), "median_fwd26": _r(x.fwd26.median()),
-                  "excess_vs_all": _r(x.fwd26.median() - done.fwd26.median()),
+        good = (x.fwd52 > 0) if c in ("BUY", "LEAN BUY") else (x.fwd52 < 0) if c in ("SELL / AVOID", "LEAN AVOID") else None
+        out[c] = {"weeks": int(len(x)), "episodes": _episodes(x.index), "median_fwd52": _r(x.fwd52.median()),
+                  "excess_vs_all": _r(x.fwd52.median() - done.fwd52.median()),
                   "right_pct": _r(good.mean() * 100, 0) if good is not None else None}
     if len(done) > 20:
-        out["_corr"] = _r(done[["edge", "fwd26"]].corr(method="spearman").iloc[0, 1], 2)
+        out["_corr"] = _r(done[["phase", "fwd52"]].corr(method="spearman").iloc[0, 1], 2)
         out["_weeks"] = int(len(done))
+        b, sl = done[done.phase == 1].fwd52, done[done.phase == -1].fwd52
+        out["_phase"] = {"buy_weeks": int(len(b)), "sell_weeks": int(len(sl)),
+                         "buy_median_fwd52": _r(b.median()) if len(b) else None,
+                         "sell_median_fwd52": _r(sl.median()) if len(sl) else None,
+                         "all_median_fwd52": _r(done.fwd52.median()),
+                         "changes_per_year": _r((rp.phase != rp.phase.shift()).sum() / max(1, len(rp) / 52), 1)}
+        # the old weekly card (evidence only, no cycle phase) for comparison
+        tb = done[done.timing.isin(["BUY", "LEAN BUY"])].fwd52
+        ts = done[done.timing.isin(["SELL / AVOID", "LEAN AVOID"])].fwd52
+        tdir = rp.timing.map({"BUY": 1, "LEAN BUY": 1, "SELL / AVOID": -1, "LEAN AVOID": -1}).fillna(0)
+        out["_weekly"] = {"buy_weeks": int(len(tb)), "sell_weeks": int(len(ts)),
+                          "buy_median_fwd52": _r(tb.median()) if len(tb) else None,
+                          "sell_median_fwd52": _r(ts.median()) if len(ts) else None,
+                          "changes_per_year": _r((tdir != tdir.shift()).sum() / max(1, len(rp) / 52), 1)}
     return out
 
 
@@ -302,15 +329,18 @@ def build(scored: dict, rates: dict, frames: dict) -> tuple[dict, dict]:
             continue
         b = _bench(seg, rp.index.union(scored[seg].index), rates)
         turns = turn_audit(seg, rp, b, tone_frames) if b is not None else []
+        tw = turn_audit(seg, rp.assign(call=rp.timing), b, {}) if b is not None else []
         last = rp.iloc[-1]
         segs[seg] = {"first": rp.index[0].strftime("%Y-%m-%d"), "last": rp.index[-1].strftime("%Y-%m-%d"),
-                     "now": {"call": last.call, "edge": _r(last.edge), "confidence": last.confidence},
+                     "now": {"call": last.call, "edge": _r(last.edge), "confidence": last.confidence, "phase": PH.NAMES[int(last.phase)]},
                      "scorecard": scorecard(rp), "turns": turns,
                      "turns_summary": {k: sum(1 for t in turns if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")},
-                     "broker_read": broker_read(turns)}
+                     "broker_read": broker_read(turns),
+                     "turns_weekly": {k: sum(1 for t in tw if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")}}
         bw = b.reindex(rp.index) if b is not None else None
         lazy[seg] = {"weeks": [d.strftime("%Y-%m-%d") for d in rp.index], "edge": [_r(v) for v in rp.edge],
-                     "call": list(rp.call), "fwd26": [_r(v) for v in rp.fwd26],
+                     "call": list(rp.call), "fwd26": [_r(v) for v in rp.fwd26], "fwd52": [_r(v) for v in rp.fwd52],
+                     "phase": [int(v) for v in rp.phase],
                      "bench": [_r(v, 3) for v in bw] if bw is not None else None,
                      "lines": list(rp.lines)}
     pooled = {}
@@ -331,6 +361,18 @@ def build(scored: dict, rates: dict, frames: dict) -> tuple[dict, dict]:
             a["n"] += x["n"]; a["sum"] += x["outlook_avg"] * x["n"]; a["right_way"] += x["right_way"]; a["wrong_way"] += x["wrong_way"]
     broker_pooled = {kind: {"n": a["n"], "outlook_avg": _r(a["sum"] / a["n"]), "right_way": a["right_way"], "wrong_way": a["wrong_way"]}
                      for kind, a in br.items() if a["n"]}
-    summary = {"pooled": pooled, "broker_read": broker_pooled, "turns": {k: sum(1 for t in allt if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")},
+    def _pool(key):
+        rows = [v["scorecard"].get(key) for k, v in segs.items() if k not in ("dry_bulk", "tanker", "gas") and v["scorecard"].get(key)]
+        res = {}
+        for side in ("buy", "sell"):
+            xs = [(x[side + "_median_fwd52"], x[side + "_weeks"]) for x in rows if x.get(side + "_median_fwd52") is not None and x[side + "_weeks"]]
+            w = sum(n for _, n in xs)
+            res[side + "_median_fwd52"] = _r(sum(m * n for m, n in xs) / w) if w else None
+            res[side + "_weeks"] = w
+        cp = [x["changes_per_year"] for x in rows if x.get("changes_per_year") is not None]
+        res["changes_per_year"] = _r(sum(cp) / len(cp), 1) if cp else None
+        return res
+    tws = {k: sum(v["turns_weekly"][k] for kk, v in segs.items() if kk not in ("dry_bulk", "tanker", "gas")) for k in ("caught", "late", "missed", "wrong way")}
+    summary = {"pooled": pooled, "phase": _pool("_phase"), "weekly": {**_pool("_weekly"), "turns": tws}, "broker_read": broker_pooled, "turns": {k: sum(1 for t in allt if t["verdict"] == k) for k in ("caught", "late", "missed", "wrong way")},
                "method": __doc__.split("\n\n", 1)[1].strip()}
     return {"segments": segs, "summary": summary}, lazy
