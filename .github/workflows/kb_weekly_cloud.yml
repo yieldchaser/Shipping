@@ -83,11 +83,13 @@ jobs:
           python -m pip install --upgrade pip
           # duckdb is pinned to the version that wrote the KB file; bump it deliberately, together with the KB.
           pip install "duckdb==1.5.6" numpy pandas pyarrow psutil rapidfuzz "splink==5.0.0" tiktoken pyyaml \
-            huggingface_hub zstandard requests beautifulsoup4 lxml pdfplumber openpyxl sqlglot
+            huggingface_hub zstandard requests beautifulsoup4 lxml pdfplumber openpyxl sqlglot             "pydantic>=2" scipy tokenizers
 
       - name: Check extractor flag
         run: |
-          if ! python -m kb.ingest_weekly --help | grep -q -- '--extractor'; then
+          # Fail loudly on an import error (a missing dependency used to masquerade as "no --extractor flag").
+          python -m kb.ingest_weekly --help > "$RUNNER_TEMP/ingest_help.txt"
+          if ! grep -q -- '--extractor' "$RUNNER_TEMP/ingest_help.txt"; then
             echo "::error::kb.ingest_weekly on origin/${KB_CODE_REF} has no --extractor flag. W16 (kb/extract_rules + --extractor rules|llm|auto) must be merged to ${KB_CODE_REF} first."
             exit 1
           fi
@@ -162,6 +164,8 @@ jobs:
           python -X utf8 kb/library_now.py
           python -m kb.site_export --all
           python -m kb.desk_facts
+          # per-publisher broker_series/ copies are not used by the site (it reads broker_series.json)
+          rm -rf data/kb_site/broker_series
 
       - name: Commit data/kb_site to main
         if: env.DRY_RUN != 'true'
