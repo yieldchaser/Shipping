@@ -1,0 +1,306 @@
+{
+ "schema": "sentiment_golden_v2",
+ "note": "Reference labels for the -5..+5 dual-score rubric (owner's view). Labelled by hand by the lead engineer on 2026-12-06 from a stratified sample (10 per old tone value, 2008-2026, 250-1400 chars). Text is resolved from data/sentiment/units.parquet.gz by text_hash. null = the statement gives no view of that kind. Gate: MAE <= 0.5 on items where both sides are non-null, and null agreement >= 0.8.",
+ "items": [
+  {
+   "text_hash": "0a62eae5209a0b46731e2156024027d1f91d12fa",
+   "segment": "Aframax",
+   "spot": -1,
+   "outlook": 2
+  },
+  {
+   "text_hash": "7a7c9d85679f290689d97aeea228b00efecdb3a1",
+   "segment": "Panamax",
+   "spot": 2,
+   "outlook": null
+  },
+  {
+   "text_hash": "f4f183eae6c2822fa48667d39fecdc07cfb18ef4",
+   "segment": "MR/LR1",
+   "spot": 3,
+   "outlook": null
+  },
+  {
+   "text_hash": "fb6bd842a97dfe8a25a60360269efa21a13f9a17",
+   "segment": "Handysize",
+   "spot": 1,
+   "outlook": null
+  },
+  {
+   "text_hash": "73fab43998531023c495546aaaf26e1311d2e578",
+   "segment": "Capesize",
+   "spot": -2,
+   "outlook": null
+  },
+  {
+   "text_hash": "06073d3b82bf62740fd2fed974a6476ee5f4fe16",
+   "segment": "Suezmax",
+   "spot": -4,
+   "outlook": -3
+  },
+  {
+   "text_hash": "c9a52654f38d1ecc566299a56bb2b3d523780e86",
+   "segment": "VLCC",
+   "spot": 4,
+   "outlook": 2
+  },
+  {
+   "text_hash": "b80aa68d8973a52fe1a440aa5aa4b57f82427ad4",
+   "segment": "VLCC",
+   "spot": null,
+   "outlook": null
+  },
+  {
+   "text_hash": "f47f95d264d0edbaf47ba92dbbb92801259f0300",
+   "segment": "Aframax",
+   "spot": 4,
+   "outlook": null
+  },
+  {
+   "text_hash": "2b1c4859c3fdae9fdd41b2075becc2af9d6c6a59",
+   "segment": "Capesize",
+   "spot": 2,
+   "outlook": 1
+  },
+  {
+   "text_hash": "caa64a489d03664acc59d4d851bd3754f08aaf75",
+   "segment": "Aframax",
+   "spot": 5,
+   "outlook": null
+  },
+  {
+   "text_hash": "659ee62bbe0de2583e3db49eedbe1ae450c5811a",
+   "segment": "Capesize",
+   "spot": 0,
+   "outlook": null
+  },
+  {
+   "text_hash": "1344a39e3f586c6e0084ef33dc146d44877f2e46",
+   "segment": "Panamax",
+   "spot": 0,
+   "outlook": null
+  },
+  {
+   "text_hash": "c0d7f7aef635f9e88fc913b23968a964651b0f32",
+   "segment": "Containers",
+   "spot": 3,
+   "outlook": 2
+  },
+  {
+   "text_hash": "35c2a9804606118510af8a61ed6915459fa9c04b",
+   "segment": "VLCC",
+   "spot": 4,
+   "outlook": null
+  },
+  {
+   "text_hash": "46161aaf4fc0d63cea2d5d38dcf18af8f0402184",
+   "segment": "Suezmax",
+   "spot": 3,
+   "outlook": 2
+  },
+  {
+   "text_hash": "3526564fdca3354266ce28209c8deef7b0ffb1d7",
+   "segment": "Aframax",
+   "spot": 3,
+   "outlook": null
+  },
+  {
+   "text_hash": "b8ae4cf50cec997b385946b1d88190dd68bc145a",
+   "segment": "VLCC",
+   "spot": null,
+   "outlook": null
+  },
+  {
+   "text_hash": "9e3663cee46ae74022cd3183ca92287fe60c5877",
+   "segment": "LNG",
+   "spot": null,
+   "outlook": null
+  },
+  {
+   "text_hash": "f4945285276c177e6e09c0ce1c4c468f2b85c517",
+   "segment": "Aframax",
+   "spot": -1,
+   "outlook": -1
+  },
+  {
+   "text_hash": "0ab01f38dc35712efe44a2cfab397d862a78b142",
+   "segment": "MR/LR1",
+   "spot": 3,
+   "outlook": 2
+  },
+  {
+   "text_hash": "0564c3ea0dde9fe8769a2f1c04094373299eafbc",
+   "segment": "Capesize",
+   "spot": -1,
+   "outlook": 1
+  },
+  {
+   "text_hash": "bcf3200d103b0ad77acc87435d22ce89f2f79df7",
+   "segment": "Aframax",
+   "spot": 5,
+   "outlook": 1
+  },
+  {
+   "text_hash": "e44c0bf003c162ba8577e7454a35c0b9b331ef29",
+   "segment": "Suezmax",
+   "spot": 0,
+   "outlook": 0
+  },
+  {
+   "text_hash": "b23767cd251b9232273ccf396094d68434338ab2",
+   "segment": "Handysize",
+   "spot": -1,
+   "outlook": null
+  },
+  {
+   "text_hash": "f35fa05258330f3649f072cfe0221059277d2951",
+   "segment": "Suezmax",
+   "spot": -2,
+   "outlook": -2
+  },
+  {
+   "text_hash": "b8a7426c775f5357c6c449d094366ce0258f0c79",
+   "segment": "MR/LR1",
+   "spot": 1,
+   "outlook": -1
+  },
+  {
+   "text_hash": "cf38a3cdf8bbd73b296011bf2263c700c3e365b3",
+   "segment": "Aframax",
+   "spot": -1,
+   "outlook": 0
+  },
+  {
+   "text_hash": "e4e80ccb12da5a7d7711c38a7626c4553d2960f0",
+   "segment": "Supramax",
+   "spot": 3,
+   "outlook": 1
+  },
+  {
+   "text_hash": "5029a706e1103e11eb1cc836ccc84bc08ec79ee8",
+   "segment": "Suezmax",
+   "spot": -2,
+   "outlook": null
+  },
+  {
+   "text_hash": "dad5df0cca23ad0addd3608abeb4b0a4ed6d29c4",
+   "segment": "VLCC",
+   "spot": 0,
+   "outlook": -1
+  },
+  {
+   "text_hash": "3b590ffe294f46fa8a4a8b4dd4c9d69842a7ac65",
+   "segment": "Supramax",
+   "spot": 3,
+   "outlook": 2
+  },
+  {
+   "text_hash": "39cb37321c2a69f805daba27208cff0448483dc8",
+   "segment": "Aframax",
+   "spot": 3,
+   "outlook": 1
+  },
+  {
+   "text_hash": "d3a2e3dbaba48aae967154a26f5127f5f393a80c",
+   "segment": "VLCC",
+   "spot": -1,
+   "outlook": 0
+  },
+  {
+   "text_hash": "c3509cd590616508d5f91f757c95dae4703c6d57",
+   "segment": "MR/LR1",
+   "spot": 0,
+   "outlook": 1
+  },
+  {
+   "text_hash": "90e3ed84ffe3f00285a85d155896b34202e7e81f",
+   "segment": "VLCC",
+   "spot": 0,
+   "outlook": -1
+  },
+  {
+   "text_hash": "c6c86a3057168647956f525db8e2cdac90df4ba5",
+   "segment": "Capesize",
+   "spot": -2,
+   "outlook": null
+  },
+  {
+   "text_hash": "35a026e5aa42c53d685af3060a21b3f5e1420c29",
+   "segment": "Handysize",
+   "spot": -3,
+   "outlook": null
+  },
+  {
+   "text_hash": "e9d32bf1010008346d61cda9c71efa91e7e3028f",
+   "segment": "Capesize",
+   "spot": 4,
+   "outlook": 4
+  },
+  {
+   "text_hash": "87dc3362500d72de913bb8c6a9d7b9674a4ee9da",
+   "segment": "Supramax",
+   "spot": -3,
+   "outlook": null
+  },
+  {
+   "text_hash": "15802643f995e1665abe859b7bef24b1b2a7d376",
+   "segment": "Panamax",
+   "spot": -2,
+   "outlook": -1
+  },
+  {
+   "text_hash": "e1dab0ae84f8a35bb037b2e6200250420756088e",
+   "segment": "VLCC",
+   "spot": -4,
+   "outlook": 0
+  },
+  {
+   "text_hash": "eae98030babfabce49eff3e4a420e34ee888439c",
+   "segment": "Capesize",
+   "spot": -2,
+   "outlook": null
+  },
+  {
+   "text_hash": "bd156694b0e2004100808c1b1b5377b3c017463a",
+   "segment": "Supramax",
+   "spot": -2,
+   "outlook": -2
+  },
+  {
+   "text_hash": "f7693184b1ed4fb2baaa25104105f7dcff684c1e",
+   "segment": "Suezmax",
+   "spot": 0,
+   "outlook": null
+  },
+  {
+   "text_hash": "ea921a3eb6432199222a4aaa622bde70b4dce411",
+   "segment": "Panamax",
+   "spot": -2,
+   "outlook": null
+  },
+  {
+   "text_hash": "7172cbfe9c1e48195d39cb0f3df618a921c492ff",
+   "segment": "Capesize",
+   "spot": -2,
+   "outlook": -2
+  },
+  {
+   "text_hash": "2dcb734eae1fdf3e8bdb7e7ff9295d81041eb5fd",
+   "segment": "VLCC",
+   "spot": -3,
+   "outlook": -1
+  },
+  {
+   "text_hash": "728082fac5eccdb1ba29dd0fe5e1a6879f2dc756",
+   "segment": "Suezmax",
+   "spot": 4,
+   "outlook": 2
+  },
+  {
+   "text_hash": "6da0a9df9f12a9045d2c32ab953f17dac06939f9",
+   "segment": "Aframax",
+   "spot": 2,
+   "outlook": 0
+  }
+ ]
+}
