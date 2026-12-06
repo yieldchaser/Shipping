@@ -87,7 +87,8 @@ def sector_verdict(sec: str, cyc: dict, pulse: dict) -> dict | None:
     if n_now:
         chip.append(plural(n_now, "statement") + " this week")
     if spread is not None:
-        chip.append(f"outlook spread {signed(spread)}")
+        chip.append("brokers expect " + ("better" if spread >= 0.3 else "worse" if spread <= -0.3 else "little change")
+                    + f" ({signed(spread)})")
     return {
         "sector": sec, "label": SEG_LABEL[sec], "score": round(c["score"]), "score_exact": c["score"],
         "zone": zone, "color": c["color"], "badge": badge, "bias": c["bias"], "chg_4w": c["chg_4w"],
@@ -110,11 +111,11 @@ def segment_matrix(cyc: dict, pulse: dict) -> list:
         if c["peak_risk"]:
             status.append("Peak risk")
         if c["divergence_weeks"] >= 3:
-            status.append(f"Tone vs rates {c['divergence_weeks']}w")
+            status.append(f"Brokers out of step with rates, {c['divergence_weeks']} wks")
         if c["zone"] == "Distress":
-            status.append("Accumulation zone")
+            status.append("Washed out: buy zone")
         if c["zone"] == "Overheated":
-            status.append("Distribution zone")
+            status.append("Overheated: sell zone")
         rows.append({
             "segment": s, "label": SEG_LABEL[s], "sector": next(k for k, v in SECTORS.items() if s in v),
             "score": round(c["score"]), "score_exact": c["score"], "zone": c["zone"], "color": c["color"],
@@ -151,7 +152,7 @@ def regime_changes(cyc: dict, pulse: dict, frames: dict) -> list:
                     sev = "high" if z_now in ("Overheated", "Distress") else "low"
                     out.append({"severity": sev, "segment": SEG_LABEL[s],
                                 "title": f"Reading {z_now} ({round(sc[-1])} / 100), not yet confirmed",
-                                "detail": f"Regime is still {last['zone']}; the move is confirmed if it holds for 3 weeks."})
+                                "detail": f"Still counted as {last['zone']}; the move is confirmed if it holds for 3 weeks."})
         if c["peak_risk"]:
             out.append({"severity": "high", "segment": SEG_LABEL[s], "title": "Peak risk",
                         "detail": c["attribution"]})

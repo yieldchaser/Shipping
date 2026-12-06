@@ -73,7 +73,7 @@ def timing_card(seg, cyc, pulse, track):
         "Firm": f"{SEG_LABEL[seg]} is firm" + (" but showing peak-risk signals: hold existing exposure with tight stops, do not add." if c["peak_risk"] else ": hold exposure, add only on dips."),
         "Neutral": f"{SEG_LABEL[seg]} has no strong cycle edge: be selective.",
         "Soft": f"{SEG_LABEL[seg]} is soft: start a watch list for entries as tone turns.",
-        "Distress": f"{SEG_LABEL[seg]} is at distress levels: historically the best accumulation window.",
+        "Distress": f"{SEG_LABEL[seg]} is at distress levels: historically the best time to buy.",
     }[c["zone"]]
     pills = [_pill("Cycle Score", f"{round(c['score'])} / 100"), _pill("Zone", c["zone"]),
              _pill("4-week change", signed(c["chg_4w"])),
@@ -237,6 +237,18 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
             conf = "Low"
             if i in (0, 4):
                 i = 1 if i == 0 else 3
+    # Overlapping weeks are not independent: High needs 8+ separate market episodes
+    # behind both the closest-match evidence and the call's own replayed record.
+    eps = [x for x in (nb.get("episodes"), (record or {}).get("episodes")) if x is not None]
+    ep = min(eps) if eps else 0
+    if ep < 4 and conf != "Low":
+        conf = "Low"
+        notes.append(f"Only {ep} separate past episodes behind this call, so confidence is low.")
+        if i in (0, 4):
+            i = 1 if i == 0 else 3
+    elif ep < 8 and conf == "High":
+        conf = "Medium"
+        notes.append(f"Only {ep} separate past episodes behind this call, so confidence is capped at medium.")
     action = ACTIONS[i]
     dos, donts = (list(x) for x in PLAYS[action])
     nb26 = nb.get("26w") or {}
@@ -295,7 +307,7 @@ def risk_cards(cyc, pulse):
         pts.append(f"{SEG_LABEL[s]}: {round(segs[s]['score'])} / 100, {segs[s]['zone'].lower()}"
                    + (", peak risk" if segs[s]["peak_risk"] else "") + ".")
     for s in troughs[:3]:
-        pts.append(f"{SEG_LABEL[s]}: {round(segs[s]['score'])} / 100, {segs[s]['zone'].lower()} — accumulation watch.")
+        pts.append(f"{SEG_LABEL[s]}: {round(segs[s]['score'])} / 100, {segs[s]['zone'].lower()} — watch for a buying chance.")
     cards.append({"id": "risk-extremes", "category": "Risk & Divergences", "segment": "all_shipping",
                   "question": "Which segments sit at cycle extremes?",
                   "stance": "Monitor", "verdict": (f"{len(peaks)} segment(s) near a top, {len(troughs)} near a bottom." if (peaks or troughs) else "No segment is at a cycle extreme this week."),
@@ -392,8 +404,9 @@ def search_shards(units: pd.DataFrame, library: dict) -> dict:
                              "x": (it["summary"] + " " + " ".join(it.get("points") or []))[:900],
                              "u": it.get("md")})
     write_json("search/library.json", {"kind": "report summaries", "docs": lib_docs})
-    cut = units.published.max() - pd.Timedelta(days=3 * 365)
-    u = units[(units.published >= cut) & (units.tier <= 3)].sort_values("published", ascending=False)
+    # every year gets its own shard; the page loads the latest two by default and
+    # the rest only when "Search all years" is asked for
+    u = units[units.tier <= 3].sort_values("published", ascending=False)
     shards = {}
     for yr, g in u.groupby(u.published.dt.year):
         docs = [{"p": x.desk, "s": SEG_LABEL.get(x.seg, x.seg), "d": x.published.strftime("%Y-%m-%d"),

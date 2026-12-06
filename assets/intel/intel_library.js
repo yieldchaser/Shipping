@@ -24,6 +24,7 @@
   }
 
   function freshBadge(p) {
+    if (p.freshness === 'ended') return '<span class="ix-badge ix-muted" title="' + f.esc(p.ended_note || 'No longer published') + '">Ended</span>';
     if (p.freshness === 'stale') return '<span class="ix-badge ix-c-coral" title="No issue for more than 3x the usual gap">Stale</span>';
     if (p.freshness === 'late') return '<span class="ix-badge ix-c-amber" title="Next issue is overdue">Late</span>';
     return '<span class="ix-small ix-muted">' + f.esc(f.ago(p.latest)) + '</span>';
@@ -75,7 +76,7 @@
 
   function regimeStrip(rs) {
     var total = rs.reduce(function (a, r) { return a + r.weeks; }, 0);
-    var h = '<div style="display:flex;height:22px;border-radius:4px;overflow:hidden;margin-top:10px" role="img" aria-label="Regime history strip">';
+    var h = '<div style="display:flex;height:22px;border-radius:4px;overflow:hidden;margin-top:10px" role="img" aria-label="Phase history strip">';
     rs.forEach(function (r) {
       h += '<div style="flex:' + r.weeks + ' 0 0;background:' + I.COLOR_HEX[I.ZONE_COLOR[r.zone]] + ';opacity:.85" title="' +
         f.esc(r.zone + ': ' + f.dmy(r.start) + ' to ' + f.dmy(r.end) + ' (' + r.weeks + 'w)') + '"></div>';
@@ -89,14 +90,14 @@
     return '<div class="ix-tl-item ix-c-' + c + '"><div style="color:var(--text)"><b class="ix-c-' + c + '">' + f.esc(r.zone) + '</b> <span class="ix-small ix-muted">' +
       f.dmy(r.start) + ' – ' + f.dmy(r.end) + ' · ' + f.plural(r.weeks, 'week') + '</span></div>' +
       '<div class="ix-small" style="color:var(--text)">Score ' + f.num(r.low) + '–' + f.num(r.peak) + ' (avg ' + f.num(r.avg) + ')' +
-      (r.rate_move_pct != null ? ' · benchmark ' + f.pct(r.rate_move_pct) + ' over the regime' : '') + '</div>' +
+      (r.rate_move_pct != null ? ' · benchmark ' + f.pct(r.rate_move_pct) + ' over the phase' : '') + '</div>' +
       (r.quote ? '<blockquote class="ix-quote" style="margin-top:6px">' + f.esc(r.quote.text || r.quote) + (r.quote.desk ? '<cite>' + f.esc(r.quote.desk) + ', ' + f.dmy(r.quote.date) + '</cite>' : '') + '</blockquote>' : '') + '</div>';
   }
 
   function drawRegimes() {
     var s = cyc.segments[seg], rs = s.regimes || [];
     var box = el.querySelector('#ixReg');
-    if (!rs.length) { box.innerHTML = '<div class="ix-empty">No regime history.</div>'; return; }
+    if (!rs.length) { box.innerHTML = '<div class="ix-empty">No phase history.</div>'; return; }
     var recent = rs.slice(-6).reverse();
     var major = rs.slice().filter(function (r) { return r.weeks >= 8; }).sort(function (a, b) { return b.importance - a.importance; }).slice(0, 8)
       .sort(function (a, b) { return a.start < b.start ? 1 : -1; });
@@ -108,9 +109,9 @@
     }).join('');
     box.innerHTML = regimeStrip(rs) +
       '<div class="ix-pills" style="margin-top:10px">' + share + '</div>' +
-      '<div class="ix-grid2" style="margin-top:14px"><div><div class="ix-lbl" style="margin-bottom:10px">Latest regimes</div><div class="ix-tl">' + recent.map(regimeItem).join('') + '</div></div>' +
-      '<div><div class="ix-lbl" style="margin-bottom:10px">Defining regimes</div><div class="ix-tl">' + major.map(regimeItem).join('') + '</div></div></div>' +
-      '<div class="ix-note">A regime is a run of weeks in one Cycle Score zone. A change is confirmed only after 3 consecutive weeks in the new zone, so one-week blips do not count. Share of time in each zone since ' + f.my(rs[0].start) + ' shown above.</div>';
+      '<div class="ix-grid2" style="margin-top:14px"><div><div class="ix-lbl" style="margin-bottom:10px">Latest phases</div><div class="ix-tl">' + recent.map(regimeItem).join('') + '</div></div>' +
+      '<div><div class="ix-lbl" style="margin-bottom:10px">Defining phases</div><div class="ix-tl">' + major.map(regimeItem).join('') + '</div></div></div>' +
+      '<div class="ix-note">A phase is a run of weeks in one Cycle Score zone. A change is confirmed only after 3 consecutive weeks in the new zone, so one-week blips do not count. Share of time in each zone since ' + f.my(rs[0].start) + ' shown above.</div>';
   }
 
   function draw() {
@@ -118,7 +119,7 @@
     var tiers = {};
     (lib.publishers || []).forEach(function (p) { tiers[p.tier] = p.tier_label; });
     el.innerHTML =
-      '<div class="ix-h"><h3>Cycle regimes</h3><span class="ix-meta">How long each market phase lasted and what the benchmark did.</span></div>' +
+      '<div class="ix-h"><h3>Market phases</h3><span class="ix-meta">How long each market phase lasted and what the benchmark did.</span></div>' +
       '<div class="ix-card"><div class="ix-segpills" role="group" aria-label="Segment"><div class="grp">' +
       SEG_ORDER.filter(function (k) { return cyc.segments[k]; }).map(function (k) { return '<button class="ix-seg" style="border-radius:5px" data-seg="' + k + '" aria-pressed="' + (k === seg) + '">' + f.esc(cyc.segments[k].label) + '</button>'; }).join('') +
       '</div></div><div id="ixReg"></div></div>' +

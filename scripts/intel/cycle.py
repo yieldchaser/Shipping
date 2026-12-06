@@ -296,7 +296,7 @@ PLAYBOOK = {
     ],
     "Distress": [
         ("Chartering", "Avoid locking in long cover at trough rates."),
-        ("Assets", "Historically the best accumulation window for modern tonnage; demolition limits supply."),
+        ("Assets", "Historically the best time to buy modern tonnage; demolition limits supply."),
         ("Hedging", "Close shorts; consider buying forward cover cheaply."),
     ],
 }

@@ -148,20 +148,31 @@ def _creds() -> dict:
         return {}
 
 
+def _env(name: str) -> str:
+    """CI passes keys as environment variables (GitHub secrets)."""
+    import os
+    return (os.environ.get(name) or "").strip()
+
+
 def read_key(name: str) -> str:
-    """Read a key from the credentials file (refs.*, top-level fallback for _9/_10)."""
+    """Read a key from the environment (CI) or the credentials file (refs.*, top-level)."""
     cred = _creds()
-    key = (cred.get("refs") or {}).get(name) or cred.get(name) or ""
+    key = _env(name) or (cred.get("refs") or {}).get(name) or cred.get(name) or ""
     if not key:
         raise RuntimeError(f"no credential {name}")
     return key
 
 
 def key_pool(names: list[str]) -> list[str]:
-    """All configured keys among `names` (order preserved)."""
+    """All configured keys among `names` (order preserved): environment first, then the credentials file."""
     cred = _creds()
     refs = cred.get("refs") or {}
-    return [(refs.get(n) or cred.get(n)) for n in names if (refs.get(n) or cred.get(n))]
+    out = []
+    for n in names:
+        k = _env(n) or refs.get(n) or cred.get(n)
+        if k and k not in out:
+            out.append(k)
+    return out
 
 
 # ---------------------------------------------------------------------------

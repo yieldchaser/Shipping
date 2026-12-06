@@ -5,6 +5,23 @@
 
   var CALL_CLS = { 'BUY': 'ix-c-softgreen', 'LEAN BUY': 'ix-c-softgreen', 'NO EDGE: WAIT': 'ix-c-slate', 'LEAN AVOID': 'ix-c-amber', 'SELL / AVOID': 'ix-c-coral' };
   var QMAP = {};
+  var CALL_DIR = { 'BUY': 1, 'LEAN BUY': 1, 'NO EDGE: WAIT': 0, 'LEAN AVOID': -1, 'SELL / AVOID': -1 };
+  // A sector call can come from one member alone (Gas BUY = LNG while VLGC is avoid):
+  // name the members that point the other way.
+  function splitNote(seg, members) {
+    var d = QMAP['buy-' + seg];
+    if (!d || !members || !members.length) return '';
+    var dir = CALL_DIR[d.action] || 0;
+    var other = members.filter(function (m) {
+      var md = QMAP['buy-' + m.segment];
+      return md && dir !== 0 && (CALL_DIR[md.action] || 0) === -dir;
+    });
+    if (!other.length) return '';
+    var same = members.filter(function (m) { var md = QMAP['buy-' + m.segment]; return md && (CALL_DIR[md.action] || 0) === dir; });
+    return '<div class="ix-small ix-muted" style="margin-top:4px">Split: ' +
+      (same.length ? f.esc(same.map(function (m) { return m.label; }).join(', ')) + ' ' + (dir > 0 ? 'buy' : 'avoid') + '; ' : '') +
+      f.esc(other.map(function (m) { return m.label; }).join(', ')) + ' ' + (dir > 0 ? 'avoid' : 'buy') + '</div>';
+  }
   function callLine(seg) {
     var d = QMAP['buy-' + seg];
     if (!d) return '';
@@ -20,7 +37,7 @@
       '<div class="ix-card-hd"><span class="ix-lbl">' + f.esc(v.label) + '</span>' + I.zoneBadge(v.zone) + '</div>' +
       '<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span class="ix-score">' + f.num(v.score) + '<small>/100</small></span>' +
       '<span class="ix-small ' + (v.chg_4w > 0 ? 'ix-c-softgreen' : v.chg_4w < 0 ? 'ix-c-coral' : 'ix-muted') + '" title="Change over 4 weeks">' + f.signed(v.chg_4w, 1) + ' in 4w</span></div>' +
-      (callLine(v.sector) || '<div class="ix-bias">Stance: <b class="ix-c-' + c + '">' + f.esc(v.bias) + '</b></div>') +
+      (callLine(v.sector) || '<div class="ix-bias">Stance: <b class="ix-c-' + c + '">' + f.esc(v.bias) + '</b></div>') + splitNote(v.sector, v.members) +
       '<p class="ix-body">' + f.esc(v.text) + '</p>' +
       '<div class="ix-pills" style="margin-top:10px">' + members + '</div>' +
       '<div class="ix-foot"><span>' + f.esc(v.evidence || '') + '</span>' + (v.thin ? '<span title="Fewer than 5 broker statements this week; tone carries little weight">thin week</span>' : '') + '</div>' +
@@ -28,7 +45,7 @@
   }
 
   function alerts(list) {
-    if (!list || !list.length) return '<div class="ix-empty">No regime changes this week. Every segment stayed in its zone.</div>';
+    if (!list || !list.length) return '<div class="ix-empty">No phase changes this week. Every segment stayed in its zone.</div>';
     return list.map(function (a) {
       return '<div class="ix-alert"><span class="ix-sev ix-sev-' + f.esc(a.severity) + '">' + f.esc(a.severity) + '</span>' +
         '<div><b>' + f.esc(a.segment) + ' — ' + f.esc(a.title) + '</b><p>' + f.esc(a.detail) + '</p></div></div>';
@@ -42,10 +59,10 @@
     { k: 'chg_4w', label: '4w chg', r: true, fmt: function (r) { return f.signed(r.chg_4w, 1); } },
     { k: 'call', label: 'Buy or sell', tip: 'Data-backed call: what the benchmark did after past weeks like this one', sort: function (r) { var d = QMAP['buy-' + r.segment]; return d ? d.edge : null; },
       fmt: function (r) { var d = QMAP['buy-' + r.segment]; return d ? '<b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b>' : '<span class="ix-muted">—</span>'; } },
-    { k: 'status', label: 'Brokers vs data', tip: 'Whether broker tone agrees with the hard-data score', fmt: function (r) { return f.esc(r.status || '—'); } },
+    { k: 'status', label: 'Flags', tip: 'Peak risk, brokers out of step with rates for 3+ weeks, or an extreme zone. "Aligned" when none apply.', fmt: function (r) { return f.esc(r.status || '—'); } },
     { k: 'inflection', label: 'Tone trend', q: true, fmt: function (r) { return f.esc(r.inflection || '—'); } },
     { k: 'tone_ma8', label: 'Tone (8w)', r: true, q: true, tip: 'Desk-adjusted broker tone, −5..+5, 8-week average', fmt: function (r) { return r.tone_ma8 == null ? '—' : '<span style="color:' + f.toneColor(r.tone_ma8) + '">' + f.tone(r.tone_ma8) + '</span>'; } },
-    { k: 'outlook_spread', label: 'Outlook spread', r: true, q: true, tip: 'Forward view minus current view; positive = brokers expect improvement', fmt: function (r) { return f.signed(r.outlook_spread, 1); } },
+    { k: 'outlook_spread', label: 'Brokers expect', r: true, q: true, tip: 'Brokers’ forward view minus their view of the market today: positive = they expect it to improve', fmt: function (r) { return f.signed(r.outlook_spread, 1); } },
     { k: 'n_desks', label: 'Desks', r: true, q: true, fmt: function (r) { return f.num(r.n_desks); } }
   ];
 

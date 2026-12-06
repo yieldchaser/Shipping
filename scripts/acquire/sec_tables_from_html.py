@@ -34,7 +34,7 @@ CORPUS = ROOT / "corpus" / "10-companies"
 CACHE = ROOT / ".reparse_staging" / "sec_html"
 IDENTITY = "Antigravity Research research@shippinganalytics.com"
 NUMRE = re.compile(r"^[\$€£]?\s*\(?-?[\d,]*\.?\d+\)?\s*%?$")
-UNIT = re.compile(r"thousands|millions|billions|in (US)?\$|^\(?(US)?\$|^\(?(USD|EUR|NOK)|^\(?amounts? in", re.I)
+UNIT = re.compile(r"thousands|millions|billions|in (US)?\$|^\(?(US)?\$|^\(?(USD|EUR|NOK)\b|^\(?amounts? in", re.I)
 NUMTOK = re.compile(r"\d[\d,]*\.?\d*")
 
 

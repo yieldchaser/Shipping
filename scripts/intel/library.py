@@ -62,8 +62,18 @@ def clean_title(title: str, series: str | None, pub: str, date: str) -> str:
     return t
 
 
+_CJK = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+
+def _foreign(t) -> bool:
+    """The KB summariser occasionally answers in Chinese (23 issues by 2026-12)."""
+    return bool(t) and len(_CJK.findall(json.dumps(t, ensure_ascii=False))) > 5
+
+
 def _summary(x) -> dict:
     s = x.get("summary")
+    if _foreign(s):
+        return {"text": None, "points": [], "numbers": [], "flag": None}
     if isinstance(s, str):
         return {"text": s.strip() or None, "points": [], "numbers": [], "flag": None}
     if not isinstance(s, dict):
@@ -116,6 +126,13 @@ def _rel(u):
     return p if (not tr or p in tr) else None
 
 
+# Feeds that stopped for a known reason: shown as "Ended", not "Stale".
+ENDED = {
+    "mmi": "Replaced by Shanghai Metals Market (SMM) daily from Sep 2026",
+    "golden_ocean": "Merged into CMB.Tech in 2025; no further filings",
+}
+
+
 def build() -> dict:
     idx = json.load(open(LIB / "index.json", encoding="utf-8"))
     now = json.load(open(LIB / "now.json", encoding="utf-8"))
@@ -139,7 +156,7 @@ def build() -> dict:
                     continue
                 sm = _summary(x)
                 issues.append({
-                    "date": date, "title": clean_title(x.get("title"), x.get("series"), name, date),
+                    "date": date, "title": clean_title(None if _foreign(x.get("title")) else x.get("title"), x.get("series"), name, date),
                     "series": x.get("series"), "summary": sm["text"], "points": sm["points"],
                     "numbers": sm["numbers"], "flag": sm["flag"],
                     "segments": [s for s in (x.get("segments") or []) if isinstance(s, str)][:6],
@@ -169,12 +186,14 @@ def build() -> dict:
         if cad_days and latest:
             age = (pd.Timestamp(now["now"]) - pd.Timestamp(latest)).days
             stale = "stale" if age > max(3 * cad_days, 21) else ("late" if age > 2 * cad_days + 3 else None)
+        if slug in ENDED:
+            stale = "ended"
         out_slug = slug
         write_json(f"{OUT_DIR}/{out_slug}.json", {"publisher": name, "issues": uniq})
         pubs.append({"slug": out_slug, "name": name, "tier": tier, "tier_label": tier_label,
                      "issues": len(uniq), "summarised": sum(1 for i in uniq if i["summary"]),
                      "first": uniq[-1]["date"] if uniq else meta.get("first"), "latest": latest,
-                     "cadence": cad, "freshness": stale,
+                     "cadence": cad, "freshness": stale, "ended_note": ENDED.get(slug),
                      "series": sorted((meta.get("series") or {}).keys())[:8]})
     pubs.sort(key=lambda p: (p["tier"], p["name"]))
 

@@ -113,6 +113,11 @@
     out.sort(function (a, c) { return c.s - a.s; });
     return out.slice(0, k || 8);
   }
+  function searchScope() {
+    var v = (data.search || {}).voice || {}, ys = Object.keys(v).sort(), n = 0;
+    ys.forEach(function (y) { n += v[y].docs || 0; });
+    return f.num((data.search.library || {}).docs) + ' report summaries and ' + f.num(n) + ' broker statements' + (ys.length ? ' since ' + ys[0] : '') + ' (latest two years first; "Search all years" for the rest)';
+  }
   function ensureIndex(allYears) {
     var years = Object.keys((data.search || {}).voice || {}).sort().reverse();
     var want = allYears ? years : years.slice(0, 2);
@@ -156,7 +161,7 @@
     if (/dry\s*bulk/i.test(q) && out.indexOf('dry_bulk') < 0) out.push('dry_bulk');
     return out;
   }
-  var DECIDE_RX = /(buy|buying|sell|selling|invest|investing|purchase|acquire|enter|exit|get (in|out)|good time|bad time|right time|should (i|we)|what to do|go long|go short|time to)/i;
+  var DECIDE_RX = /\b(buy|buying|sell|selling|invest|investing|purchase|acquire|enter|exit|get (in|out)|good time|bad time|right time|should (i|we)|what to do|go long|go short|time to)\b/i;
   function matchQuestion(q) {
     var qt = norm(toks(q)), segs = segsIn(q), best = null;
     // "Good time to buy dry bulk?" / "should I sell tankers" -> that segment's buy-or-sell decision card
@@ -441,8 +446,8 @@
       '<div class="ix-h"><h3>Ask the desk</h3><span class="ix-engine">Engine: <span id="ixEngLbl"></span> <button class="ix-btn" data-eng aria-label="Answer engine settings">⚙ Engine</button></span></div>' +
       '<form class="ix-ask" id="ixAskForm" style="margin-top:0"><input class="ix-input" id="ixQ" placeholder="Ask about a segment, cargo, risk or broker view…" aria-label="Question" autocomplete="off">' +
       '<button class="ix-btn ix-btn-primary" type="submit">Search</button></form>' +
-      '<div class="ix-note">Answers come first from computed data (Cycle Score, broker pulse, track record), then from a search of ' + f.num((data.search.library || {}).docs) +
-      ' report summaries and broker statements. Nothing leaves your browser unless you connect a model.</div>' +
+      '<div class="ix-note">Answers come first from computed data (Cycle Score, broker pulse, track record), then from a search of ' + searchScope() +
+      '. Nothing leaves your browser unless you connect a model.</div>' +
       '<div id="ixAnswer" style="margin-top:14px"></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>Prepared answers</h3><span class="ix-meta">Refreshed with every weekly build.</span></div>' +
       '<div class="ix-chips" style="margin:0 0 12px"><button class="ix-chip" data-cat="" aria-pressed="' + (!cat) + '">All</button>' +

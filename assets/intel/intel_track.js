@@ -53,8 +53,8 @@
     return I.table(el.querySelector('#ixCons'), [
       { k: 'seg', label: 'Segment', fmt: function (r) { return f.esc(SEGL[r.seg] || r.seg); } },
       { k: 'base_avg_12w', label: 'Any week', r: true, tip: 'Average 12-week benchmark move across all weeks', fmt: function (r) { return f.pct(r.base_avg_12w); } },
-      { k: 'below_p10', label: 'After very bearish consensus (< p10)', nosort: true, fmt: function (r) { return cell(r.below_p10); } },
-      { k: 'above_p90', label: 'After very bullish consensus (> p90)', nosort: true, fmt: function (r) { return cell(r.above_p90); } }
+      { k: 'below_p10', label: 'After brokers were unusually bearish', tip: 'Broker consensus in the bottom 10% of its own history up to that week', nosort: true, fmt: function (r) { return cell(r.below_p10); } },
+      { k: 'above_p90', label: 'After brokers were unusually bullish', tip: 'Broker consensus in the top 10% of its own history up to that week', nosort: true, fmt: function (r) { return cell(r.above_p90); } }
     ], rows, {});
   }
   var SEGL = { capesize: 'Capesize', panamax: 'Panamax', supramax: 'Supramax', handysize: 'Handysize', vlcc: 'VLCC', suezmax: 'Suezmax', aframax: 'Aframax', mr_clean: 'MR/LR', lng: 'LNG', vlgc: 'VLGC', container: 'Container' };
@@ -69,6 +69,22 @@
     if (!x || x.right_pct == null) return '<span class="ix-muted">—</span>';
     var good = x.right_pct >= 55;
     return '<b class="' + (good ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + Math.round(x.right_pct) + '%</b> <span class="ix-muted ix-small">' + f.num(x.weeks) + ' wks</span>';
+  }
+  // what brokers' 8-week outlook said at the big bottoms and tops
+  function brokerRead(b) {
+    if (!b || (!b.trough && !b.peak)) return '';
+    var part = function (x, kind) {
+      if (!x) return '';
+      var lean = x.outlook_avg >= 0.5 ? 'upbeat' : x.outlook_avg <= -0.5 ? 'downbeat' : 'flat';
+      return 'at ' + f.plural(x.n, kind) + ' their outlook averaged <b>' + f.signed(x.outlook_avg, 1) + '</b> (' + lean + '), pointing the right way ' + x.right_way + ' time' + (x.right_way === 1 ? '' : 's') + ' and the wrong way ' + x.wrong_way;
+    };
+    var bits = [part(b.trough, 'bottom'), part(b.peak, 'top')].filter(Boolean);
+    return '<div class="ix-wave-meta" style="margin-top:4px">What brokers were saying: ' + bits.join('; ') + '. Outlook on the −5 to +5 scale, 8-week average at the turn.</div>';
+  }
+  function brokerLine() {
+    var b = (rpl.summary || {}).broker_read || {}, t = b.trough, p = b.peak;
+    if (!t || !p) return '';
+    return 'Broker outlook is no guide at turns: at ' + p.n + ' big tops it averaged ' + f.signed(p.outlook_avg, 1) + ' (bearish only ' + p.right_way + ' times), at ' + t.n + ' bottoms ' + f.signed(t.outlook_avg, 1) + ' (bullish ' + t.right_way + ' times). ';
   }
   function caveat() {
     // written from the scorecard so it stays true after every rebuild
@@ -88,6 +104,7 @@
       'BUY has worked in <b class="ix-c-softgreen">' + f.esc(list(good)) + '</b>. ' +
       (weak.length ? 'SELL has worked in <b class="ix-c-coral">' + f.esc(list(weak)) + '</b>. ' : 'SELL has not beaten a coin flip in any segment. ') +
       'Neither call has had a reliable edge in <b class="ix-c-amber">' + f.esc(list(none)) + '</b>. ' +
+      brokerLine() +
       'The live cards carry their own record and are kept to a lean where it is weak.';
   }
   function replaySection() {
@@ -151,7 +168,7 @@
           return { title: 'Week ending ' + f.dmy(labels[i]), rows: rows };
         });
       var sc = S.scorecard || {};
-      el.querySelector('#ixRpMeta').innerHTML = '<div class="ix-wave-meta">' + f.esc(rLabel(seg)) + ', replayed ' + f.dmy(S.first) + ' to ' + f.dmy(S.last) + '. Rank correlation between the edge and the next 6 months: <b>' + f.signed(sc._corr, 2) + '</b> over ' + f.num(sc._weeks) + ' weeks (0 = no skill).</div>';
+      el.querySelector('#ixRpMeta').innerHTML = '<div class="ix-wave-meta">' + f.esc(rLabel(seg)) + ', replayed ' + f.dmy(S.first) + ' to ' + f.dmy(S.last) + '. How well the strength of the call lined up with the next 6 months (rank correlation): <b>' + f.signed(sc._corr, 2) + '</b> over ' + f.num(sc._weeks) + ' weeks (0 = no better than chance, 1 = perfect).</div>' + brokerRead(S.broker_read);
       I.table(el.querySelector('#ixRpTurns'), [
         { k: 'week', label: 'Turn', fmt: function (r) { return (r.kind === 'trough' ? '▲ Bottom ' : '▼ Top ') + f.dmy(r.week); } },
         { k: 'move_pct', label: 'Move after', tip: 'Move of the benchmark relative to its own 5-year median, from this turn to the next one', r: true, fmt: function (r) { return '<b class="' + (r.move_pct > 0 ? 'ix-c-softgreen' : 'ix-c-coral') + '">' + f.signed(r.move_pct, 0) + '%</b> <span class="ix-muted ix-small">to ' + f.my(r.extreme) + '</span>'; } },
@@ -273,10 +290,10 @@
       '<div id="ixDesk"></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>By desk and segment</h3><span class="ix-meta"><label>Segment <select class="ix-select" id="ixSegF"><option value="">All</option>' + segs.map(function (s) { return '<option' + (s === segFilter ? ' selected' : '') + '>' + f.esc(s) + '</option>'; }).join('') + '</select></label></span></div><div id="ixDeskSeg"></div></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>When a desk is at its loudest</h3><span class="ix-meta">Statements at ±4 or beyond only. Loud calls are where an edge, or a contrarian signal, should show up first.</span></div><div id="ixExtreme"></div></div>' +
-      '<div class="ix-section"><div class="ix-h"><h3>Consensus at extremes</h3><span class="ix-meta">Average benchmark move over the 12 weeks after the consensus wave left its out-of-sample p10–p90 band.</span></div><div id="ixCons"></div></div>' +
+      '<div class="ix-section"><div class="ix-h"><h3>When brokers were unusually bullish or bearish</h3><span class="ix-meta">Average benchmark move over the next 12 weeks after the broker consensus left its normal range (top or bottom 10% of its own history up to then).</span></div><div id="ixCons"></div></div>' +
       '<div class="ix-section ix-q"><div class="ix-h"><h3>Who moves first</h3><span class="ix-meta">Cross-correlation of each desk’s tone with the consensus, −4 to +4 weeks.</span></div><div id="ixLead"></div></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>Explicit forecasts</h3><span class="ix-meta">Calls with a stated direction and horizon, scored against the segment benchmark. Through ' + f.dmy(data.forecasts && data.forecasts.kb_through) + '.</span></div>' + forecasts() + '</div>' +
-      '<p class="ix-note">Entry price: ' + f.esc(data.method.entry) + '. Baseline: ' + f.esc(data.method.baseline) + '. Intervals are Wilson 95%. Past hit rates do not guarantee future accuracy.</p>';
+      '<p class="ix-note">Entry price: ' + f.esc(data.method.entry) + '. Baseline: ' + f.esc(data.method.baseline) + '. Ranges are 95% confidence intervals. Past hit rates do not guarantee future accuracy.</p>';
     el.querySelectorAll('[data-hz]').forEach(function (b) { b.addEventListener('click', function () { hz = b.dataset.hz; el.querySelectorAll('[data-hz]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); drawTables(); }); });
     el.querySelector('#ixSegF').addEventListener('change', function (e) { segFilter = e.target.value; drawTables(); });
     drawTables(); consensusTable(); leadLag(); drawReplay(); drawRulebook();

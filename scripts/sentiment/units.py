@@ -449,7 +449,59 @@ _PROSE_KEEP = ("Capesize", "Panamax", "Supramax", "Handysize", "VLCC", "Suezmax"
                "Containers", "S&P", "Demolition/Scrap")
 
 
-def _split_prose(text: str, inherit: bool = True) -> list[dict]:
+_VESSEL_PATS = [
+    ("Capesize", r"\bcapesizes?\b|\bcapes\b|\bnewcastlemax(?:es)?\b"),
+    ("Panamax", r"\bkamsarmax(?:es)?\b|\bpanamax(?:es)?\b"),
+    ("Supramax", r"\bultramax(?:es)?\b|\bsupramax(?:es)?\b|\bsupras?\b"),
+    ("Handysize", r"\bhandysizes?\b|\bhandymax(?:es)?\b|\bhandy(?:ies|es)?\b"),
+    ("VLCC", r"\bvlccs?\b"),
+    ("Suezmax", r"\bsuezmax(?:es)?\b"),
+    ("Aframax", r"\baframax(?:es)?\b|\blr2s?\b"),
+    ("MR/LR1", r"\blr1s?\b|\bmrs?\b"),
+    ("LNG", r"\blngs?\b"),
+    ("LPG", r"\blpgs?\b|\bvlgcs?\b"),
+    ("Containers", r"\bcontainer(?:ship)?s?\b"),
+]
+
+
+def _vessel_first(t: str) -> str | None:
+    """The vessel class named first in the text (the paragraph's subject), unlike
+    _vessel_in_text which checks classes in a fixed order."""
+    best = None
+    for seg, pat in _VESSEL_PATS:
+        m = re.search(pat, t, re.I)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), seg)
+    return best[1] if best else None
+
+
+# Paragraphs that are not freight commentary: ship sales and orders, scrap prices,
+# stock-market wrap-ups. Skipped by the complement pass (the scorer would give them
+# no freight view anyway, and their vessel class is usually the asset sold).
+_NOT_FREIGHT = re.compile(
+    r"\b(?:sold|reported sold|en bloc|placed an order|ordered|inked|newbuild\w*|resales?|ldt|recycl\w*|demo(?:lition)? market"
+    r"|dow jones|nasdaq|s&p 500|ftse|nikkei|basis points|interest rates?)\b", re.I)
+
+
+def _key(t: str) -> str:
+    return re.sub(r"[^a-z]", "", t.lower())
+
+
+def _complement(raw: str, units: list[dict], generic: str | None = None) -> list[dict]:
+    """Prose paragraphs the source's own splitter did not keep (its format only
+    matches part of the report): add them by the class they name first."""
+    have = " ".join(_key(u["text"]) for u in units)
+    extra = []
+    for u in _split_prose(raw, inherit=False, generic=generic, first=True):
+        k = _key(u["text"])[:60]
+        if not k or k in have or _NOT_FREIGHT.search(u["text"]):
+            continue
+        extra.append(u)
+        have += " " + _key(u["text"])
+    return extra
+
+
+def _split_prose(text: str, inherit: bool = True, generic: str | None = None, first: bool = False) -> list[dict]:
     """Generic splitter for essay-style and outlook reports (Poten, Signal, Fearnleys
     monthly outlooks, Lion, Clarksons commentary...), where headings rarely name a
     segment. Each prose paragraph (15+ words, not a table or list of numbers) is a unit
@@ -482,7 +534,7 @@ def _split_prose(text: str, inherit: bool = True) -> list[dict]:
         parts = [x.strip(" -") for x in parts if len(x.split()) >= 8]
         for x in (parts if len(parts) > 1 else [para]):
             blocks.append((x, head_seg))
-    segs = [_vessel_in_text(p) for p, _ in blocks]
+    segs = [(_vessel_first(p) if first else _vessel_in_text(p)) for p, _ in blocks]
     named = [s for s in segs if s in _PROSE_KEEP and s not in ("S&P", "Demolition/Scrap")]
     dom = None
     if named and inherit:
@@ -491,9 +543,21 @@ def _split_prose(text: str, inherit: bool = True) -> list[dict]:
     units = []
     for (p, hs), s in zip(blocks, segs):
         sg = s if s in _PROSE_KEEP else (hs if hs in _PROSE_KEEP else dom)
+        if not sg and generic and _TANKER_GENERIC.search(p):
+            sg = generic  # "the tanker market..." with no class named
         if sg:
             units.append({"segment": sg, "text": p[:1500]})
     return units
+
+
+# Market-wide tanker commentary that names no vessel class (Poten essays).
+_TANKER_GENERIC = re.compile(r"\b(?:crude )?tankers? (?:market|rates?|freight|sector|owners|earnings|demand)\b"
+                             r"|\bfreight rates\b.*\btankers?\b|\btankers?\b.*\bfreight rates\b", re.I)
+
+
+def _split_poten(text: str) -> list[dict]:
+    # Poten's benchmark view is crude: market-wide tanker paragraphs count as VLCC
+    return _split_prose(text, generic="VLCC")
 
 
 # Directory -> split function for the sources with rich per-segment prose.
@@ -506,7 +570,7 @@ SPLITTERS = {
     "gibson": _split_gibson,
     "affinity": _split_affinity,
     "intermodal": _split_intermodal,
-    "poten": _split_prose,
+    "poten": _split_poten,
     "fearnleys-md": _split_prose,
     "ssy": _split_prose,
     "lion": _split_prose,
@@ -516,6 +580,10 @@ SPLITTERS = {
 # yield nothing get a second pass with the generic prose splitter.
 PROSE_FALLBACK = {"signal", "breakwave", "baltic", "star_asia", "intermodal", "banchero_costa", "affinity", "gibson",
                   "advanced_shipping", "xclusiv"}
+
+# Sources whose own splitter keeps only the parts of a report that fit its format;
+# the prose paragraphs it skipped are added by `_complement`.
+COMPLEMENT = PROSE_FALLBACK | {"poten", "fearnleys-md"}  # not the Fearnleys PDF: it repeats the API comments
 
 # Sources handled generically by heading split, with desk dirs.
 BALTIC_DESKS = ("dry", "tanker", "gas", "container", "ningbo")
@@ -567,11 +635,26 @@ def build_fearnleys_api() -> list[dict]:
     return rows
 
 
+# "Handy" in a tanker report is a product tanker (Handy/MR), not a dry Handysize bulker.
+_TANKER_CONTEXT = re.compile(r"\bWS ?\d|worldscale|\bT[CD]\d|\bcpp\b|\bdpp\b|product tankers?|\bLR[12]s?\b|\bMRs?\b", re.I)
+_TANKER_WEAK = re.compile(r"\bclean\b|\bdirty\b", re.I)
+_DRY_CONTEXT = re.compile(r"\bB?H?SI\b|\bbulk|\bgrains?\b|\bcoal\b|\bore\b|fertili[sz]er|\bsteel\b|\bpetcoke\b|\bsupramax\b|\bultramax\b", re.I)
+TANKER_DESKS = {"gibson", "poten", "baltic/tanker"}
+
+
+def _fix_handy(seg: str, text: str, desk: str) -> str:
+    if seg != "Handysize":
+        return seg
+    if desk in TANKER_DESKS or _TANKER_CONTEXT.search(text) or (_TANKER_WEAK.search(text) and not _DRY_CONTEXT.search(text)):
+        return "MR/LR1"
+    return seg
+
+
 def build_source(source: str) -> list[dict]:
     """Build units for a non-fearnleys-api source (rule split)."""
     rows = []
     disp = SOURCE_NAMES.get(source, source)
-    for p, _ in _iter_md_files(source):
+    for p, desk in _iter_md_files(source):
         try:
             raw = p.read_text(encoding="utf-8", errors="replace")
         except Exception:
@@ -594,8 +677,10 @@ def build_source(source: str) -> list[dict]:
             units = []
         if not units and source in PROSE_FALLBACK:
             units = _split_prose(raw, inherit=False)
+        elif source in COMPLEMENT:
+            units = units + _complement(raw, units, generic="VLCC" if source == "poten" else None)
         for u in units:
-            seg = u["segment"]
+            seg = _fix_handy(u["segment"], u["text"], desk)
             allowed = SEGMENT_FILTER.get(disp)
             if allowed and seg not in allowed:
                 continue
