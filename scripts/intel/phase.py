@@ -7,10 +7,11 @@ rule into a signal:
     heat = average of (Cycle Score, earnings percentile)
 
 * Cycle Score: the 0-100 composite (rates, momentum, assets, demand, broker tone).
-* Earnings percentile: where the 8-week average rate sits against its whole history
-  up to that week (needs 3 years of history). Crude tankers use the Baltic Dirty
-  Tanker Index (2007+) because the route rates only start in 2018, which made the
-  2021 tanker bottom look ordinary.
+* Earnings percentile: where the 8-week average rate sits against the trailing
+  20 years up to that week (needs 3 years of history). A 20-year window keeps the
+  1970s-90s monthly era from making modern lows look mid-cycle. Crude tankers use
+  the Baltic Dirty Tanker Index (2007+) because the route rates only start in
+  2018, which made the 2021 tanker bottom look ordinary.
 
 Phase rule (hysteresis, so it does not flip on noise):
     Accumulate          enter when heat <= 35, leave when heat >= 50
@@ -28,8 +29,6 @@ Everything is point-in-time: every input at week t uses only data up to t.
 """
 from __future__ import annotations
 
-import bisect
-
 import numpy as np
 import pandas as pd
 
@@ -42,6 +41,7 @@ SECTORS = {"dry_bulk": ["capesize", "panamax", "supramax", "handysize"],
            "tanker": ["vlcc", "suezmax", "aframax", "mr_clean"],
            "gas": ["lng", "vlgc"]}
 MIN_HIST = 156
+WINDOW = 1040  # 20 years of weeks: trailing window for the earnings percentile
 
 
 def _weekly(s: pd.Series) -> pd.Series:
@@ -50,16 +50,19 @@ def _weekly(s: pd.Series) -> pd.Series:
 
 
 def earnings_pct(rate: pd.Series) -> pd.Series:
-    """Percentile of the 8-week average rate against all earlier weeks (point-in-time)."""
-    r8 = rate.rolling(8, min_periods=4).mean()
-    hist: list[float] = []
-    out = np.full(len(r8), np.nan)
-    for i, v in enumerate(r8.values):
+    """Percentile of the 8-week average rate against the trailing 20 years (point-in-time)."""
+    w = rate.dropna().resample("W-FRI").last().ffill(limit=6).dropna()
+    r8 = w.rolling(8, min_periods=4).mean()
+    vals = r8.values
+    out = np.full(len(vals), np.nan)
+    for i in range(len(vals)):
+        v = vals[i]
         if v != v:
             continue
-        bisect.insort(hist, v)
-        if len(hist) >= MIN_HIST:
-            out[i] = bisect.bisect_left(hist, v) / len(hist) * 100
+        h = vals[max(0, i - WINDOW + 1):i + 1]
+        h = h[~np.isnan(h)]
+        if len(h) >= MIN_HIST:
+            out[i] = (h < v).sum() / len(h) * 100
     return pd.Series(out, index=r8.index)
 
 
@@ -74,14 +77,14 @@ def long_rate(seg: str, rates: dict) -> pd.Series | None:
             _BDTI = _weekly(L.dirtytanker())
         return _BDTI
     r = rates.get(seg)
-    return _weekly(r) if r is not None else None
+    return _weekly(r).ffill(limit=6) if r is not None else None
 
 
 def heat(seg: str, scored: dict, rates: dict) -> pd.Series | None:
     """Average of Cycle Score and earnings percentile, weekly. Sectors average their members."""
     if seg in SECTORS:
         parts = [h for h in (heat(m, scored, rates) for m in SECTORS[seg]) if h is not None]
-        return pd.concat(parts, axis=1).mean(axis=1).dropna() if parts else None
+        return pd.concat(parts, axis=1).ffill(limit=3).mean(axis=1).dropna() if parts else None
     df = scored.get(seg)
     score = df["score"].dropna() if df is not None and "score" in df else None
     lr = long_rate(seg, rates)
@@ -114,11 +117,12 @@ def track(h: pd.Series) -> pd.Series:
 
 
 def call_for(phase: int, edge: float | None) -> str:
-    """The buy/sell call: the phase sets the direction, the weekly evidence only sets the strength."""
+    """The phase alone sets the call. The weekly evidence did not add skill to the
+    strength split in replay (LEAN BUY beat BUY), so it is shown as context only."""
     if phase == 1:
-        return "BUY" if edge is None or edge >= -4 else "LEAN BUY"
+        return "BUY"
     if phase == -1:
-        return "SELL / AVOID" if edge is None or edge <= 4 else "LEAN AVOID"
+        return "SELL / AVOID"
     return "HOLD"
 
 

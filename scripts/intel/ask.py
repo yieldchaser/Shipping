@@ -241,6 +241,17 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
                   "median_fwd52": srec.get("median_fwd52"), "reliable": not weak}
         if weak:
             conf = "Low"
+    # Is this segment's own record for the phase rule thin or negative? It is the
+    # buy-minus-sell 12-month median spread from the phase replay (scorecard._phase)
+    # and the number of separate phase episodes (BUY + SELL / AVOID episodes).
+    sc = (((rp or {}).get("segments") or {}).get(key) or {}).get("scorecard") or {}
+    phrec = sc.get("_phase") or {}
+    bm, sm = phrec.get("buy_median_fwd52"), phrec.get("sell_median_fwd52")
+    phase_eps = ((sc.get("BUY") or {}).get("episodes") or 0) + ((sc.get("SELL / AVOID") or {}).get("episodes") or 0)
+    spread = (bm - sm) if (bm is not None and sm is not None) else None
+    if not phrec or spread is None or spread <= 0 or phase_eps < 4:
+        conf = "Low"
+        notes.append("This segment's own record for the phase rule is thin or negative, so treat the call as low confidence.")
     # Confidence needs separate market episodes, not overlapping weeks.
     eps = [x for x in (nb.get("episodes"), (record or {}).get("episodes")) if x is not None]
     ep = min(eps) if eps else 0
@@ -273,7 +284,7 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     pts = []
     lvl, assets, mom = p.get("rate_level"), p.get("asset_values"), p.get("spot_momentum")
     if lvl is not None:
-        pts.append(f"Earnings sit at the {_pct_word(lvl)} of the last five years" + (f", ship values at the {_pct_word(assets)}" if assets is not None else "")
+        pts.append(f"Earnings sit at the {_pct_word(lvl)} of the last ten years" + (f", ship values at the {_pct_word(assets)}" if assets is not None else "")
                    + (f", momentum at the {_pct_word(mom)}." if mom is not None else "."))
     if lvl is not None and assets is not None and abs(assets - lvl) >= 20:
         pts.append("Ship prices run ahead of earnings: buyers are already paying for a recovery." if assets > lvl
