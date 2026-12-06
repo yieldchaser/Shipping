@@ -1,0 +1,204 @@
+/* Broker Desk extras: Deal Flow, Broker Series, SSY Capesize routes, and the
+   header pipeline-status pill + slide-over drawer. Prefix dx- (desk extras),
+   ps- (pipeline status). Uses the site tokens (--card, --border, --accent ...). */
+
+:root {
+  --dx-teal: #2dd4bf;
+  --dx-amber: #e3b341;
+  --dx-coral: #f85149;
+  --dx-slate: #7a8494;
+  --dx-cobalt: #4d9aff;
+}
+
+.dx-root { min-width: 0; font-variant-numeric: tabular-nums; }
+.dx-root * { box-sizing: border-box; }
+.dx-sub { font-size: 11px; color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+.dx-meta { font-size: 11px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+.dx-loading, .dx-empty { color: var(--text-muted); font-size: 12px; padding: 16px 4px; min-height: 48px; }
+.dx-error { color: var(--dx-coral); font-size: 12px; padding: 12px 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dx-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dx-up { color: var(--green); }
+.dx-down { color: var(--red); }
+.dx-flat { color: var(--text-muted); }
+
+/* Segmented control and small buttons */
+.dx-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; flex-shrink: 0; }
+.dx-seg-btn {
+  padding: 4px 12px; border: none; background: var(--card); color: var(--text-muted);
+  font-size: 11px; font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.dx-seg-btn + .dx-seg-btn { border-left: 1px solid var(--border); }
+.dx-seg-btn:hover { color: var(--text); }
+.dx-seg-btn.active { background: var(--accent); color: #fff; }
+.dx-seg-btn:focus-visible, .dx-more:focus-visible, .dx-pill:focus-visible, .dx-tr-click:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.dx-more {
+  margin: 8px 0 0; padding: 4px 12px; border-radius: 5px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--accent); font-size: 11px; font-family: inherit; cursor: pointer;
+}
+.dx-more:hover { border-color: var(--accent); }
+
+/* Chart wrapper: positioned so the site's DOM tooltip anchors inside it */
+.dx-chart { position: relative; width: 100%; height: 260px; margin-top: 10px; }
+.dx-chart.dx-chart-sm { height: 200px; }
+.dx-chart canvas { max-width: 100%; }
+
+/* Compact tables */
+.dx-table-wrap { overflow-x: auto; margin-top: 12px; max-width: 100%; }
+.dx-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.dx-table th {
+  text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text-muted); padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  position: sticky; top: 0; background: var(--card);
+}
+.dx-table th.dx-num { text-align: right; }
+.dx-table td { padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); }
+.dx-table tbody tr:hover td { background: rgba(255,255,255,0.025); }
+.dx-tr-click { cursor: pointer; }
+.dx-tr-click.active td { background: rgba(77,154,255,0.07); }
+.dx-table .dx-detail-row td { padding: 4px 10px 10px; background: transparent; }
+.dx-table .dx-detail-row:hover td { background: transparent; }
+.dx-basin { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 16px 0 2px; }
+.dx-basin:first-of-type { margin-top: 8px; }
+.dx-tag {
+  display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 10px; line-height: 16px; border-radius: 8px;
+  border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; vertical-align: 1px;
+}
+.dx-tag.dx-tag-amber { color: var(--dx-amber); border-color: rgba(227,179,65,0.4); background: rgba(227,179,65,0.08); }
+.dx-tag.dx-tag-coral { color: var(--dx-coral); border-color: rgba(248,81,73,0.4); background: rgba(248,81,73,0.08); }
+.dx-tag.dx-tag-slate { color: var(--dx-slate); border-color: rgba(122,132,148,0.4); }
+.dx-tag.dx-tag-teal { color: var(--dx-teal); border-color: rgba(45,212,191,0.4); background: rgba(45,212,191,0.08); }
+
+.dx-foot { font-size: 11px; color: var(--text-muted); line-height: 1.55; margin-top: 10px; max-width: 110ch; }
+.dx-foot p { margin: 0 0 4px; }
+.dx-foot details { margin-top: 6px; }
+.dx-foot summary { cursor: pointer; color: var(--text-muted); }
+.dx-foot summary:hover { color: var(--text); }
+
+/* Deal flow */
+.dx-kpis { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+.dx-kpis b { color: var(--text); font-weight: 600; }
+
+/* Broker series */
+.dx-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.dx-search { position: relative; flex: 1 1 240px; max-width: 360px; }
+.dx-search input {
+  width: 100%; padding: 6px 28px 6px 10px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-size: 12px; font-family: inherit;
+}
+.dx-search input:focus { outline: none; border-color: var(--accent); }
+.dx-search button {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: none; background: none;
+  color: var(--text-muted); cursor: pointer; font-size: 14px; padding: 2px 6px; line-height: 1;
+}
+.dx-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.dx-pill {
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-muted); font-size: 11px; font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.dx-pill:hover { color: var(--text); }
+.dx-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(77,154,255,0.1); }
+.dx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.dx-pub {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; min-width: 0;
+}
+.dx-pub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.dx-pub-name { font-size: 13px; font-weight: 600; color: var(--text-bright, #fff); min-width: 0; overflow-wrap: anywhere; }
+.dx-pub-count { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.dx-kv {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 7px 0; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.dx-kv-l { min-width: 0; flex: 1 1 auto; }
+.dx-kv-title { font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
+.dx-kv-sub { font-size: 11px; color: var(--text-muted); overflow-wrap: anywhere; margin-top: 1px; }
+.dx-kv-r { text-align: right; flex: 0 0 auto; max-width: 52%; }
+.dx-kv-val { font-size: 13px; font-weight: 600; color: var(--text-bright, #fff); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dx-kv-unit { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.dx-kv-date { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; }
+.dx-pub details { margin-top: 6px; }
+.dx-pub summary { cursor: pointer; font-size: 11px; color: var(--text-muted); padding: 4px 0; }
+.dx-pub summary:hover { color: var(--text); }
+
+@media (max-width: 480px) {
+  .dx-grid { grid-template-columns: minmax(0, 1fr); }
+  .dx-chart { height: 220px; }
+  .dx-seg-btn { padding: 4px 8px; }
+}
+
+/* ---------------- Pipeline status pill + drawer ---------------- */
+.ps-pill {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: 10px;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  color: var(--text-muted); font-size: 11px; font-family: inherit; cursor: pointer; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ps-pill:hover { color: var(--text); border-color: var(--text-muted); }
+.ps-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ps-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dx-slate); flex-shrink: 0; }
+.ps-dot.ps-ok { background: var(--green); }
+.ps-dot.ps-warn { background: var(--dx-amber); }
+.ps-dot.ps-stale { background: var(--dx-coral); }
+.ps-dot.ps-superseded { background: var(--dx-slate); }
+.ps-pill .ps-warn-txt { color: var(--dx-amber); }
+.ps-pill .ps-stale-txt { color: var(--dx-coral); }
+.ps-caret { font-size: 9px; opacity: 0.8; }
+.ps-inline { cursor: pointer; background: none; border: none; color: inherit; font: inherit; padding: 0; text-decoration: underline dotted; }
+
+.ps-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; opacity: 0;
+  pointer-events: none; transition: opacity 0.18s ease;
+}
+.ps-backdrop.ps-open { opacity: 1; pointer-events: auto; }
+.ps-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 440px; max-width: 100vw; z-index: 10001;
+  background: var(--card); border-left: 1px solid var(--border); box-shadow: -18px 0 40px rgba(0,0,0,0.45);
+  display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.ps-drawer.ps-open { transform: translateX(0); visibility: visible; transition: transform 0.2s ease, visibility 0s; }
+.ps-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+.ps-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ps-title { font-size: 15px; font-weight: 600; color: var(--text-bright, #fff); margin: 0; }
+.ps-asof { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.ps-close {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); border-radius: 6px;
+  width: 28px; height: 28px; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0;
+}
+.ps-close:hover { color: var(--text); border-color: var(--text-muted); }
+.ps-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ps-summary { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.ps-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px;
+  border: 1px solid var(--border); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.ps-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 12px 18px 24px; min-width: 0; }
+.ps-group { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 14px 0 8px; }
+.ps-group:first-child { margin-top: 2px; }
+.ps-card {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg);
+  min-width: 0; overflow: hidden;
+}
+.ps-card.ps-warn { border-color: rgba(227,179,65,0.4); }
+.ps-card.ps-stale { border-color: rgba(248,81,73,0.45); }
+.ps-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ps-name { font-size: 13px; font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.ps-state { flex-shrink: 0; }
+.ps-detail { font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; overflow-wrap: anywhere; }
+.ps-stages { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 11px; color: var(--text-muted); }
+.ps-stage { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ps-stage-note { flex: 1 0 100%; font-size: 11px; color: var(--text-muted); overflow-wrap: anywhere; white-space: normal; }
+.ps-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px; }
+.ps-row-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.ps-row-meta { color: var(--text-muted); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+.ps-foot { font-size: 11px; color: var(--text-muted); line-height: 1.55; margin-top: 14px; }
+.ps-error { color: var(--dx-coral); font-size: 12px; }
+
+@media (max-width: 480px) {
+  .ps-pill { margin-left: 6px; }
+  .ps-pill .ps-long { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-drawer, .ps-backdrop { transition: none; }
+}
+@media print { .ps-pill, .ps-drawer, .ps-backdrop { display: none !important; } }

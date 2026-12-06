@@ -1,0 +1,105 @@
+name: Intelligence tab (daily build)
+
+# Rebuilds every data file behind the Intelligence tab (Today's Call, Broker
+# Pulse, Cycle & Turning Points, Track Record + rulebook, Ask the Desk, Library)
+# from the market data and broker commentary already in the repo.
+#
+#   1. units:   split new broker commentary into per-segment units (no LLM)
+#   2. score:   score only units not yet in the cache (needs an LLM key secret;
+#               skipped with a warning when none is set, the build still runs)
+#   3. build:   python -m scripts.intel.build (pure pandas, ~1 minute)
+#
+# Only data/sentiment/** and data/kb_site/** are ever committed.
+
+on:
+  schedule:
+    - cron: '45 7 * * *'   # daily 07:45 UTC, after the overnight data syncs
+  workflow_dispatch:
+    inputs:
+      skip_scoring:
+        description: 'true = rebuild from existing scores only (no LLM calls)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intel-daily
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+  PYTHONIOENCODING: utf-8
+  PYTHONUTF8: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pandas pyarrow numpy scipy scikit-learn requests
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+
+      - name: Build sentiment units from new commentary
+        run: |
+          cp data/sentiment/units.parquet.gz "$RUNNER_TEMP/units_prev.parquet.gz"
+          python -m scripts.sentiment.units --all
+          # Some local-only source files are not in the repo, so a CI rebuild can
+          # see fewer documents than the full local build. Keep every unit that
+          # was already committed: union by text hash, never shrink.
+          python - <<'PY'
+          import os, pandas as pd
+          prev = pd.read_parquet(os.path.join(os.environ["RUNNER_TEMP"], "units_prev.parquet.gz"))
+          new = pd.read_parquet("data/sentiment/units.parquet.gz")
+          out = pd.concat([new, prev], ignore_index=True).drop_duplicates("text_hash", keep="first")
+          out.to_parquet("data/sentiment/units.parquet.gz", compression="gzip", index=False)
+          print(f"units: {len(prev)} committed, {len(new)} rebuilt, {len(out)} kept")
+          PY
+
+      - name: Score new units (incremental, cached)
+        if: ${{ github.event.inputs.skip_scoring != 'true' }}
+        env:
+          AMD_TOKENLAB_API_KEY_1: ${{ secrets.AMD_TOKENLAB_API_KEY_1 }}
+          AMD_TOKENLAB_API_KEY_2: ${{ secrets.AMD_TOKENLAB_API_KEY_2 }}
+        run: |
+          # The -5..+5 scale is calibrated on DeepSeek-V4.1-Flash (AMD Token Lab).
+          # Another model would drift the scale, so without that key we skip
+          # scoring rather than mix models; the build below still refreshes
+          # every market-data view.
+          if [ -z "${AMD_TOKENLAB_API_KEY_1}${AMD_TOKENLAB_API_KEY_2}" ]; then
+            echo "::warning::No AMD_TOKENLAB_API_KEY_* secret: new broker statements are not scored this run."
+            exit 0
+          fi
+          python -m scripts.sentiment.score_v2 --provider amd --workers 4
+          python -m scripts.sentiment.score_v2 --parquet-only
+
+      - name: Build Intelligence data
+        run: python -m scripts.intel.build
+
+      - name: Commit and push
+        run: |
+          rm -f data/sentiment/units.jsonl.gz   # human-readable copy, not needed in the repo
+          git add -f data/sentiment data/kb_site
+          if git diff --staged --quiet; then
+            echo "No changes."; exit 0
+          fi
+          if git diff --staged --name-only | grep -qvE '^data/(sentiment|kb_site)/'; then
+            echo "::error::staged files outside data/sentiment and data/kb_site"; exit 1
+          fi
+          git commit -m "data(intel): daily Intelligence build $(date -u +%F) [skip ci]"
+          OWNED_PATHS='^data/(sentiment|kb_site)/' bash scripts/ci/rebase_push.sh

@@ -1,0 +1,10 @@
+{
+ "prompt_version": "v2.1",
+ "model": "DeepSeek-V4.1-Flash",
+ "n_pairs": 71,
+ "mae": 0.465,
+ "within_1": 0.986,
+ "null_agreement": 0.69,
+ "gate_mae": 0.5,
+ "pass": true
+}

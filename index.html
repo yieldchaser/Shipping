@@ -71,8 +71,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/research/research.css">
-  <link rel="stylesheet" href="assets/research/health_cycle.css">
+  <link rel="stylesheet" href="assets/intel/intel.css?v=8">
+  <link rel="stylesheet" href="assets/brokerdesk/desk_extras.css?v=1">
   <style>
     *,
     *::before,
@@ -12085,13 +12085,12 @@ html.auth-locked body > *:not(#authGateModal) {
     <span class="tab-sep" aria-hidden="true"></span>
     <!-- Physical market -->
     <button class="tab-btn" data-tab="tracking">Tracking</button>
-    <button class="tab-btn" data-tab="cargo">Cargo &amp; Trade Flows</button>
+    <button class="tab-btn" data-tab="cargo">Cargo &amp; Flows</button>
     <button class="tab-btn" data-tab="bunkers">Bunkers</button>
     <button class="tab-btn" data-tab="offshore">Offshore</button>
     <span class="tab-sep" aria-hidden="true"></span>
     <!-- Research -->
     <button class="tab-btn" data-tab="intelligence">Intelligence</button>
-    <button class="tab-btn" data-tab="research">Research</button>
   </div>
   </div><!-- /tabs-bar-outer -->
 
@@ -15039,355 +15038,27 @@ html.auth-locked body > *:not(#authGateModal) {
       
     </div>
 
-    <!-- ── Intelligence Tab ──────────────────────────────────────────────── -->
-
-    <!-- ===== TAB: INTELLIGENCE ===== -->
+    <!-- ── Intelligence Tab (assets/intel/*; data from data/kb_site, built by scripts/intel/build.py) ── -->
     <div class="tab-panel" id="tab-intelligence">
-
-      <!-- Section 1: Signal & Confluence Engine -->
-      <div class="intel-section">
+      <div id="ixRoot"><div class="intel-empty">Loading intelligence&hellip;</div></div>
+      <!-- Daily FFA & ETF desk note (legacy renderer _renderDailyBrief); moved into Today's Call by intel_today.js -->
+      <div id="ixDailyBrief" class="intel-section" hidden>
         <div class="intel-section-title">
-           Signal &amp; Confluence Engine
-          <span class="intel-section-meta" id="intelAlertsTs"></span>
-        </div>
-        <div id="intelAlertGrid">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 1b: Executive Macro Health Radar -->
-      <div class="intel-section">
-        <div class="intel-section-title">
-          <div class="icon-tile icon-tile-accent icon-tile-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          &nbsp;Executive Macro Health Radar
-          <span class="intel-section-meta" id="mhrTimestamp"></span>
-        </div>
-        <div class="mhr-wrap">
-          <div class="mhr-header">
-            <div data-tt-type="macro-health-radar-gauge" style="cursor:help;display:inline-block;">
-              <div class="mhr-title">Shipping Macro Heat Score</div>
-              <div class="mhr-subtitle">5-pillar cycle-heat composite · contrarian at extremes · 0–100 pts</div>
-            </div>
-            <div id="mhrRegimeBadge" class="mhr-regime-badge mhr-mid">—</div>
-          </div>
-          <div class="mhr-body">
-            <div class="mhr-score-panel">
-              <div class="mhr-score-label">Composite Score</div>
-              <div id="mhrScoreNum" class="mhr-score-num mhr-mid">—</div>
-              <div class="mhr-score-label">/ 100 pts</div>
-              <div id="mhrTrendBadge" class="mhr-trend-badge" style="display:none;"></div>
-              <div id="mhrCommodityNote" class="mhr-commodity-note"></div>
-              <div class="mhr-pillars" id="mhrPillars">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-            <div class="mhr-radar-panel">
-              <div class="mhr-radar-wrap">
-                <canvas id="mhrRadarCanvas" class="mhr-radar-canvas"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="mhr-playbook-header">Institutional Tactical Playbook</div>
-          <div class="mhr-playbook" id="mhrPlaybook">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 1c: Market Health v2 + Cycle Compass (W9) -->
-      <div class="intel-section">
-        <div class="intel-section-title">
-          <div class="icon-tile icon-tile-accent icon-tile-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-          &nbsp;Market Health v2 + Cycle Compass
-        </div>
-        <div id="kb-health-cycle-v2"></div>
-      </div>
-
-      <!-- Section 2: Daily Market Brief -->
-      <div class="intel-section">
-        <div class="intel-section-title">
-          <div class="icon-tile icon-tile-green icon-tile-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div> &nbsp;Daily Market Brief
           <span class="intel-section-meta" id="intelBriefTs"></span>
           <span class="brief-stale-badge" id="briefStaleBadge"></span>
           <span class="brief-nav">
-            <button class="brief-nav-btn" id="briefPrev" onclick="_briefNav(-1)" data-tooltip="Step back to the previous daily brief in the archive. Disabled when the oldest available brief is shown; archive span comes from the briefs manifest.">◀ Prev</button>
-            <button class="brief-nav-btn" id="briefNext" onclick="_briefNav(1)" data-tooltip="Step forward to the next newer daily brief. Disabled when the latest brief is already shown.">Next ▶</button>
+            <button class="brief-nav-btn" id="briefPrev" onclick="_briefNav(-1)" data-tooltip="Previous daily note in the archive.">&#9664; Prev</button>
+            <button class="brief-nav-btn" id="briefNext" onclick="_briefNav(1)" data-tooltip="Next newer daily note.">Next &#9654;</button>
           </span>
         </div>
-        <div id="intelBriefContent">
-          <div class="intel-empty">Loading...</div>
-        </div>
+        <div id="intelBriefContent"><div class="intel-empty">Loading...</div></div>
       </div>
-
-      <!-- Ask the KB lives in the Research tab now. -->
-      <div class="intel-section">
-        <div class="intel-section-title">
-          Ask the KB
-          <span class="intel-section-meta"></span>
-        </div>
-        <div style="padding: 12px 16px; color: var(--text-muted); font-size: var(--fs-body);">
-          The Research Q&amp;A copilot has moved to the Research tab.
-          <a href="#" data-tab-link="research" style="color: var(--accent); text-decoration: none;">Ask questions in Research&nbsp;→</a>
-        </div>
-      </div>
-
     </div><!-- /tab-intelligence -->
-
-    <!-- ── Research Tab ───────────────────────────────────────────────── -->
-    <div class="tab-panel" id="tab-research">
-
-      <!-- Section 1: Broker Sentiment -->
-      <div class="intel-section" id="researchSentiment">
-        <div class="intel-section-title">
-          Broker Sentiment
-          <span class="intel-section-meta" id="researchSentimentMeta"></span>
-        </div>
-        <div id="researchSentimentGauges"></div>
-        <div id="researchSentimentRankings"></div>
-        <div id="researchSentimentHeatmap"></div>
-        <div id="researchSentimentDivergences"></div>
-        <div id="researchSentimentHistory" style="height:240px;"></div>
-        <div id="researchSentimentTrackRecord"></div>
-        <div id="researchSentimentBody" style="display:none;"></div>
-      </div>
-
-      <!-- Section 2: Market Timeline -->
-      <div class="intel-section" id="researchTimeline">
-        <div class="intel-section-title">
-          Market Timeline
-          <span class="intel-section-meta"></span>
-        </div>
-        <div id="researchTimelineControls"></div>
-        <div id="researchTimelineCrumbs"></div>
-        <div id="researchTimelineBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 3: Forecast Scorecard -->
-      <div class="intel-section" id="researchScorecard">
-        <div class="intel-section-title">
-          Forecast Scorecard
-          <span class="intel-section-meta" id="researchScorecardMeta"></span>
-        </div>
-        <div id="researchScorecardBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 4: Desk Questions -->
-      <div class="intel-section" id="researchDesk">
-        <div class="intel-section-title">
-          Desk Questions
-          <span class="intel-section-meta" id="researchDeskMeta"></span>
-        </div>
-        <div id="researchDeskBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 5: Hidden Links -->
-      <div class="intel-section" id="researchLinks">
-        <div class="intel-section-title">Hidden Links <span class="intel-section-meta"></span></div>
-        <div id="researchLinksBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 6: Deals -->
-      <div class="intel-section" id="researchDeals">
-        <div class="intel-section-title">Deals <span class="intel-section-meta"></span></div>
-        <div id="researchDealsBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 7: Broker Data -->
-      <div class="intel-section" id="researchBroker">
-        <div class="intel-section-title">
-          Broker Data
-          <span class="intel-section-meta" id="researchBrokerMeta"></span>
-        </div>
-        <div id="researchBrokerBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section 8: Pipeline Health -->
-      <div class="intel-section" id="researchHealth">
-        <div class="intel-section-title">
-          Pipeline Health
-          <span class="intel-section-meta" id="researchHealthMeta"></span>
-        </div>
-        <div id="researchHealthBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Ask the KB (moved from Intelligence Q&A copilot) -->
-      <div class="intel-section">
-        <div class="intel-section-title"><div class="icon-tile icon-tile-accent icon-tile-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div> &nbsp;Research Q&amp;A<span style="font-size:var(--fs-micro);font-weight:600;color:var(--text-muted);margin-left:8px;" data-tooltip=" " data-tt-type="concept-qa-fastpath">indexed retrieval</span></div>
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;">
-          <div class="qa-key-row">
-            <span class="qa-key-label" data-tooltip="Select AI inference provider. Direct client-side CORS execution.">Provider</span>
-            <select id="qaProvider" class="qa-key-input qa-provider-select" data-tt-type="llm-provider-info" onchange="onQAProviderChange()">
-              <option value="groq" selected>Groq (Ultra Fast - GPT OSS 120B / Qwen 3.6)</option>
-              <option value="openrouter">OpenRouter (Multi-Model)</option>
-            </select>
-            <span id="qaProviderStatus" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px;background:var(--text-muted);vertical-align:middle;" data-tooltip="Provider connection status"></span>
-            <span class="qa-key-label" id="qaApiKeyLabel" data-tooltip="API Key is stored exclusively in your browser's localStorage. Never sent to our servers — direct client-side execution.">Groq Key</span>
-            <input type="password" id="qaApiKey" class="qa-key-input" placeholder="gsk_... (stored only in localStorage)" data-tooltip="API Key is stored exclusively in your browser's localStorage. Never sent to our servers — direct client-side execution." />
-            <span class="qa-key-label" data-tooltip="Select from flagship open-weights and proprietary models, or choose 'Custom Model (Manual)...' to enter any model ID.">Model</span>
-            <select id="qaModel" class="qa-key-input qa-model-select" data-tt-type="llm-model-info" onchange="onQAModelSelectChange(this, 'qa')"></select>
-            <button class="qa-key-btn" onclick="saveQASettings()" data-tooltip="Save provider, API key, and model preferences to browser localStorage.">Save</button>
-            <span id="qaKeyStatus" style="font-size:11px;color:var(--green);"></span>
-          </div>
-          <div class="qa-scope-row">
-            <span class="qa-scope-lbl">Scope:</span>
-            <label class="qa-scope-item" data-tooltip="Breakwave Advisors bi-weekly reports — analyst signals, conviction grades, and market insights."><input type="checkbox" id="qaSrcBreakwave" checked onchange="onQAScopeChange(false)"> Breakwave</label>
-            <label class="qa-scope-item" data-tooltip="Baltic Exchange official weekly market commentary and vessel-class rate breakdowns."><input type="checkbox" id="qaSrcBaltic" checked onchange="onQAScopeChange(false)"> Baltic</label>
-            <label class="qa-scope-item" data-tooltip="Hellenic weekly charter rate benchmarks (time-charter and spot) and vessel valuations."><input type="checkbox" id="qaSrcHellenic" checked onchange="onQAScopeChange(false)"> Hellenic</label>
-            <label class="qa-scope-item" data-tooltip="China iron ore import volumes and price trends — the primary Capesize demand driver."><input type="checkbox" id="qaSrcIronOre" onchange="onQAScopeChange(false)"> Iron Ore</label>
-            <label class="qa-scope-item" data-tooltip="Newbuild orderbooks, demolition/scrapping rates, and fleet supply analysis."><input type="checkbox" id="qaSrcShipbuilding" onchange="onQAScopeChange(false)"> Shipbuilding</label>
-            <label class="qa-scope-item" data-tooltip="Shipping reference textbooks and foundational domain knowledge (no time-series data)."><input type="checkbox" id="qaSrcBooks" onchange="onQAScopeChange(false)"> Books</label>
-            <label class="qa-scope-item" style="border-left:1px solid rgba(88,166,255,0.18);padding-left:8px;margin-left:4px;" data-tooltip="Search only wiki summaries for speed — skips daily reports and chunks."><input type="checkbox" id="qaSrcWikiOnly" onchange="onQAScopeChange(true)"> Wiki only (fast)</label>
-            <label class="qa-scope-item" style="border-left:1px solid rgba(88,166,255,0.18);padding-left:8px;margin-left:4px;" data-tooltip="Live Web Search: queries online broker portals and breaking freight prints via web plugins."><input type="checkbox" id="qaSrcWebSearch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:2px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Web Search (Live)</label>
-            <label class="qa-scope-item" style="border-left:1px solid rgba(88,166,255,0.18);padding-left:8px;margin-left:4px;" data-tooltip="Deep Research: loads 10-year historical archives (2014–2026) and up to 60 context passages."><input type="checkbox" id="qaDeepResearch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:2px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Deep Research</label>
-          </div>
-          <div class="qa-input-row">
-            <textarea id="qaQuery" class="qa-textarea" placeholder="e.g. What is today's confluence verdict across dry bulk and tanker markets? What are analysts saying about iron ore stockpiles?" data-tooltip="Type a freight-market question here. Answers ground in the selected scope (Breakwave, Baltic, Hellenic...) with inline citations. Ctrl+Enter runs the query." onkeydown="if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();runQAQuery()}"></textarea>
-            <button id="qaSubmitBtn" class="qa-submit" onclick="runQAQuery()" data-tooltip="Runs the typed question against the active provider/model with the selected scope. Uses your own API key from localStorage; nothing is sent to the app servers.">Ask</button>
-          </div>
-          <div class="sq-wrap">
-  <p class="sq-label">Suggested research queries</p>
-  <div class="sq-tabs" id="tabs">
-    <button class="sq-tab active" data-cat="briefing" data-tooltip="Show suggested daily-briefing research questions.">Daily Briefing</button>
-    <button class="sq-tab" data-cat="signals" data-tooltip="Show suggested market-signal research questions.">Market Signals</button>
-    <button class="sq-tab" data-cat="supply" data-tooltip="Show suggested fleet-supply research questions.">Fleet Supply</button>
-    <button class="sq-tab" data-cat="macro" data-tooltip="Show suggested macro and cargo research questions.">Macro &amp; Cargo</button>
-    <button class="sq-tab" data-cat="tonmile" data-tooltip="Show suggested ton-mile and trade-flow research questions.">Ton-Mile &amp; Trade Flows</button>
-    <button class="sq-tab" data-cat="trade" data-tooltip="Show suggested trade-strategy research questions.">Trade Strategy</button>
-  </div>
-
-  <div class="sq-panel visible" id="panel-briefing">
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the current confluence verdict and executive positioning takeaway across dry bulk and tanker markets?')">Today's top trade &amp; confluence verdict</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What are the top downside risks and thesis invalidation triggers flagged in the latest reports?')">Biggest downside risks &amp; invalidation triggers</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Compare Breakwave analyst sentiment against Baltic spot rate momentum for dry bulk this week.')">Breakwave sentiment vs Baltic spot momentum</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Summarize the latest Hellenic Shipping News charter rates and vessel valuations update.')">Latest Hellenic charter rates &amp; valuations</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What are the key near-term catalysts (customs data, OPEC+ meetings, EIA prints) flagged across all reports?')">Key near-term macro catalysts</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the most contrarian or unexpected signal in the recent analyst reports?')">Most contrarian analyst signal</button>
-  </div>
-
-  <div class="sq-panel" id="panel-signals">
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What quantitative regime (Distribution, Expansion, Accumulation, Contraction) is dry bulk in, and what is the 60-day ROC?')">Dry bulk regime &amp; ROC60 momentum</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What quantitative regime is the tanker market in, and is dirty outperforming clean?')">Tanker regime &amp; clean vs dirty split</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What does the current Capesize-Panamax spread reveal about commodity demand patterns?')">Capesize–Panamax spread significance</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Which vessel class has the most extreme 252-day Z-score right now, and what does it imply?')">Most overbought / oversold vessel class</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Are there any active Divergence signals where quant momentum contradicts analyst fundamentals?')">Active Divergence signals check</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Explain how multi-factor confluence scoring is computed (50% fundamentals, 30% sentiment, 20% momentum).')">How confluence scoring is computed</button>
-  </div>
-
-  <div class="sq-panel" id="panel-supply">
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the current Capesize and Newcastlemax orderbook-to-fleet ratio and delivery schedule?')">Capesize orderbook &amp; delivery schedule</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Does the current Clarksons gross-tonnage orderbook surge indicate 2008-style oversupply for dry bulk and tankers?')">Clarksons 405.9m GT orderbook vs 2008</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the VLCC and Suezmax orderbook status through 2027, and how tight is shipyard berth supply?')">Tanker orderbook &amp; shipyard berths</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the Panamax and Supramax fleet supply outlook and scrapping rate trend?')">Panamax / Supramax fleet growth &amp; scrapping</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Are 5-year secondhand Capesize and VLCC prices trading near newbuild parity, and what is the implied charter yield?')">5Y secondhand asset values vs newbuild parity</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Are demolition/scrapping prices rising or falling in Bangladesh, India, and Pakistan?')">Subcontinent ship demolition price trends</button>
-  </div>
-
-  <div class="sq-panel" id="panel-macro">
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How are Chinese steel production, mill profit margins, and iron ore port inventories affecting Capesize rates?')">Chinese steel margins &amp; iron ore demand</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What do the latest World Bank commodity prices (iron ore, thermal coal, grains, copper) imply for dry bulk and tanker cargo demand, and do they confirm or contradict current freight momentum?')">World Bank commodity drivers vs freight momentum</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What does the Capesize Atlantic C3 vs Pacific C5 freight spread reveal about tonnage supply and voyage TCE premiums?')">Atlantic C3 vs Pacific C5 freight skew</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How are Middle East geopolitical tensions, Strait of Hormuz risks, and Red Sea diversions impacting tanker ton-miles?')">Hormuz / Red Sea geopolitical ton-mile impacts</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the global crude demand and OPEC+ production quota outlook for dirty tankers?')">OPEC+ production &amp; dirty tanker demand</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How are refinery utilization rates and product export margins driving Clean Tanker (CPP) earnings?')">Refinery runs &amp; clean tanker demand</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the long-term ton-mile trajectory for bauxite and minor bulk trades from West Africa to China?')">West Africa bauxite &amp; minor bulk ton-miles</button>
-  </div>
-
-  <div class="sq-panel" id="panel-tonmile">
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Compare the ton-mile impact of Brazil-to-China (~11,000 NM) vs Australia-to-China (~3,500 NM, ~3.1x distance ratio) iron ore routes and their effect on Capesize C3 vs C5 freight rates.')">Capesize Brazil vs Australia ton-mile geometry (~3.1x distance)</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How does the long-haul bauxite and iron ore corridor from Guinea (Simandou) to China structurally expand Capesize and Newcastlemax ton-mile demand?')">Guinea Simandou bauxite &amp; ore ton-mile expansion</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How do Panama Canal draught restrictions and Gatun Lake water levels divert US Gulf grain exports via the Cape of Good Hope, expanding Panamax ton-miles?')">Panama Canal grain reroutings &amp; Panamax ton-miles</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the impact of Red Sea avoidance and Ukraine Black Sea corridor shifts on Supramax and Ultramax trading routes?')">Red Sea &amp; Black Sea grain route dislocations</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How does a shift in Chinese crude sourcing from the Middle East to Atlantic Basin barrels (Brazil, Guyana, US Gulf) expand VLCC ton-miles and TD3C earnings?')">VLCC Atlantic vs MEG crude ton-mile geometry</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Quantify the ton-mile demand expansion from Suez Canal avoidance forcing Suezmax and Aframax tankers onto the Cape of Good Hope route.')">Suezmax &amp; Aframax Cape of Good Hope rerouting uplift</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How do Ship-to-Ship (STS) crude lightering operations in the Mediterranean and Arabian Gulf tie up active tanker fleet supply?')">STS transfer hubs &amp; tanker fleet supply friction</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How do European refinery runs and CPC Black Sea crude export vulnerabilities drive Suezmax TD20 and Aframax freight rates?')">European refinery crude intake &amp; CPC Black Sea risks</button>
-  </div>
-
-  <div class="sq-panel" id="panel-trade">
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the current relative-value trade between dry bulk (BDI) and dirty tankers (BDTI)?')">Dry Bulk vs Tankers relative-value skew</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Which vessel segment (Capesize, Panamax, Supramax, VLCC, Suezmax) offers the most asymmetric risk-reward today?')">Best risk-reward vessel segment today</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('How is the current Singapore Hi-5 bunker spread driving scrubber vs non-scrubber TCE earnings for Capesize and VLCC?')">Hi-5 bunker spread &amp; scrubber TCE uplift</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What specific catalyst or data print would trigger a long Capesize FFA position?')">Capesize FFA entry &amp; invalidation triggers</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('What is the 3-6 month consensus outlook for VLCC Middle East-Asia (TD3C) TCE earnings?')">3-6 month VLCC TD3C earnings consensus</button>
-    <button class="sq-q" data-tooltip="One-click research query: loads this question into the box and runs it with citations from the selected scope." onclick="sq('Based on current statistical percentiles and fundamental sentiment, what is the optimal multi-asset allocation?')">Optimal multi-asset freight allocation</button>
-  </div>
-
-  <p class="sq-hint">Select a category above, then click any question to run it instantly with live grounding.</p>
-</div>
-
-<script>
-function sq(q) {
-  window.sq = sq; 
-  const el = document.getElementById('qaQuery');
-  if (el) el.value = q; 
-  if (typeof runQAQuery === 'function') runQAQuery(); 
-}
-window.sq = sq;
-
-function triggerSignalCopilot(q) {
-  const intelNavBtn = document.getElementById('nav-intelligence') || document.querySelector('[data-tab="research"]');
-  if (intelNavBtn) intelNavBtn.click();
-  setTimeout(function() {
-    const el = document.getElementById('qaQuery');
-    if (el) el.value = q;
-    if (typeof runQAQuery === 'function') runQAQuery();
-  }, 120);
-}
-window.triggerSignalCopilot = triggerSignalCopilot;
-
-const intelTabsContainer = document.getElementById('tabs');
-if (intelTabsContainer) {
-  intelTabsContainer.addEventListener('click', function(e) {
-    const tab = e.target.closest('.sq-tab');
-    if (!tab) return;
-    intelTabsContainer.querySelectorAll('.sq-tab').forEach(t => t.classList.remove('active'));
-    const parentContainer = intelTabsContainer.parentElement || document;
-    parentContainer.querySelectorAll('.sq-panel').forEach(p => p.classList.remove('visible'));
-    tab.classList.add('active');
-    const targetPanel = document.getElementById('panel-' + tab.dataset.cat);
-    if (targetPanel) targetPanel.classList.add('visible');
-  });
-}
-</script>
-          <div id="qaResultPanel" style="display:none;" class="qa-result-panel">
-            <div id="qaStatus" class="qa-status"></div>
-            <div id="qaAnswer" class="qa-answer"></div>
-            <div id="qaCitations" class="qa-cit-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section: Broker Library -->
-      <div class="intel-section" id="researchLibrary">
-        <div class="intel-section-title">Broker Library <span class="intel-section-meta" id="researchLibraryMeta"></span></div>
-        <div id="researchLibraryBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-      <!-- Section: SSY Capesize Routes -->
-      <div class="intel-section" id="researchRoutes">
-        <div class="intel-section-title">SSY Capesize Routes <span class="intel-section-meta" id="researchRoutesMeta"></span></div>
-        <div id="researchRoutesBody">
-          <div class="intel-empty">Loading...</div>
-        </div>
-      </div>
-
-    </div><!-- /tab-research -->
+    <script>
+      // Old Research / Signal copilot entry points now route to Intelligence > Ask the Desk.
+      window.sq = function (q) { if (window.Intel) { window.Intel.go('ask'); setTimeout(function () { window.Intel.views.ask && window.Intel.views.ask.ask(q); }, 0); } };
+      window.triggerSignalCopilot = window.sq;
+    </script>
 
     <div class="tab-panel" id="tab-tracking">
       <!-- HERO HEADER (Tracking = PortWatch port-activity intelligence, not vessel AIS) -->
@@ -20081,11 +19752,8 @@ if (intelTabsContainer) {
       'signals': loadSignalsData,
       'cargo': loadCargoData,
       'fearnleys': loadFearnleysData,
-      'intelligence': loadIntelligenceData,
-      // research.js loads after this block; resolve lazily so a bare name here
-      // cannot throw at script-evaluation time.
-      'research': function () {
-        return (typeof window.loadResearchData === 'function') ? window.loadResearchData() : Promise.resolve(true);
+      'intelligence': function () {
+        return (window.Intel && typeof window.Intel.preload === 'function') ? window.Intel.preload() : Promise.resolve(true);
       },
       'tracking': loadTrackingData,
       'bunkers': loadBunkersData,
@@ -25030,6 +24698,9 @@ function buildMaster() {
       // The Yearly tab was folded into the Dashboard; keep old links working.
       var _scrollToHistory = false;
       if (tabId === 'yearly-dash') { tabId = 'dashboard'; _scrollToHistory = true; }
+      // Research was merged into Intelligence (Dec 2026); keep old links working.
+      if (tabId === 'research') tabId = 'intelligence';
+      if (tabId !== 'intelligence' && DATA.loaded && window.Intel && window.Intel.state.mounted && /^#intel/.test(location.hash || '') && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
       currentTab = tabId;
@@ -25091,15 +24762,8 @@ function buildMaster() {
       if (tabId === 'cargo') renderCargoTab();
       if (tabId === 'fearnleys') renderFearnleysTab();
       if (tabId === 'intelligence') {
-        renderIntelligenceTab();
-        // Market Health v2 + Cycle Compass (W9 renderer, self-contained module).
-        try {
-          if (typeof window.KBHealthCycle === 'object' && window.KBHealthCycle && typeof window.KBHealthCycle.render === 'function') {
-            window.KBHealthCycle.render('kb-health-cycle-v2');
-          }
-        } catch (e) { console.error('[KBHealthCycle] render error:', e); }
+        if (window.Intel && typeof window.Intel.enter === 'function') window.Intel.enter();
       }
-      if (tabId === 'research') { window.renderResearchTab(); if (typeof window.renderLibraryRoutes === 'function') window.renderLibraryRoutes(); }
       if (tabId === 'tracking') renderTrackingTab();
       if (tabId === 'bunkers') renderBunkersTab();
       if (tabId === 'offshore') { if (typeof loadOffshoreSummary === 'function') loadOffshoreSummary(); renderOffshoreTab(); }
@@ -25503,6 +25167,7 @@ function buildMaster() {
       };
 
       panel.querySelectorAll('button, select, input, textarea, [role="button"], .chip, .segmented-btn, .btn, .control, .leaflet-marker-icon, .toggle-btn, .cp-toggle-btn, .tracking-pill, .tracking-status-btn, .tracking-subview-btn, .tracking-layer-chk, .corr-btn, .dl-btn, .cp-page-btn, .brief-nav-btn, .sq-tab, .sq-q, .sent-matrix-toggle, .pill-btn, .dist-calc-btn, .signal-vessel-btn').forEach(function (el) {
+        if (el.closest && el.closest('#ixRoot')) return; // Intelligence views carry their own labels
         if (hasValidTip(el)) return;
         var tag = el.tagName.toLowerCase();
         var type = (el.getAttribute('type') || '').toLowerCase();
@@ -25655,7 +25320,7 @@ function buildMaster() {
         renderQuarterlyTab(currentProduct); renderMonthlyDash(currentProduct); renderHeatmaps(currentProduct);
       });
       if (currentTab === 'signals') renderSignalsTab(currentProduct);
-      if (currentTab === 'intelligence') renderIntelligenceTab();
+      if (currentTab === 'intelligence' && window.Intel && window.Intel.refresh) window.Intel.refresh();
       if (currentTab === 'etfs') {
         renderETFTab();
         try { if (typeof renderETFDeconstructionEngine === 'function') renderETFDeconstructionEngine(); } catch (e) {}
@@ -40595,6 +40260,7 @@ function _paintBrief(el, tsEl, data) {
             ${remainingSources > 0 ? `<span class="qa-cit">+${remainingSources} more</span>` : ''}
           </div>
         </div>`;
+      el.innerHTML = el.innerHTML.replace(/(\d)\s?sigma\b/g, "$1σ").replace(/\bsigma\b/g, "σ");
     }
 
     // Q&A Assistant
@@ -44461,7 +44127,7 @@ window.refreshVisibleCharts = window.refreshVisibleCharts || function refreshVis
       dashboard: ['renderDashboard', true], seasonality: ['renderQuarterlyTab', true],
       indices: ['renderIndicesTab', true], etfs: ['renderETFTab', true],
       signals: ['renderSignalsTab', true],
-      fearnleys: ['renderFearnleysTab', true], intelligence: ['renderIntelligenceTab', true],
+      fearnleys: ['renderFearnleysTab', true], intelligence: ['IntelRefresh', false],
       tracking: ['renderTrackingTab', false], cargo: ['renderCargoTab', true], bunkers: ['renderBunkersTab', true],
       offshore: ['renderOffshoreTab', true]
     };
@@ -54977,7 +54643,9 @@ var FDESK_ICONS = {
   9:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="10" rx="1"/><rect x="13" y="4" width="8" height="10" rx="1"/><path d="M5 18h14M7 14v4m10-4v4"/></svg>',
   10: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   11: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg>',
-  12: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
+  12: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  13: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="9"/><rect x="10.5" y="6" width="3" height="14"/><rect x="16" y="14" width="3" height="6"/></svg>',
+  14: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>'
 };
 
 // Display order groups the desk the way it is used: rates, then assets, then
@@ -54990,11 +54658,13 @@ var FDESK_SECTIONS = [
   { id: 2,  name: 'TC Rates',      grp: 'rates' },
   { id: 12, name: 'Newbuilding',   grp: 'assets' },
   { id: 5,  name: 'S&P & Assets',  grp: 'assets' },
+  { id: 13, name: 'Deal Flow',     grp: 'assets' },
   { id: 6,  name: 'LNG Desk',      grp: 'gas' },
   { id: 7,  name: 'LPG Desk',      grp: 'gas' },
   { id: 8,  name: 'Fixtures Tape', grp: 'flow' },
   { id: 10, name: 'Broker Voice',  grp: 'flow' },
   { id: 9,  name: 'Series Museum', grp: 'tools' },
+  { id: 14, name: 'Broker Series', grp: 'tools' },
   { id: 11, name: 'Backtest Lab',  grp: 'tools' }
 ];
 
@@ -55118,7 +54788,7 @@ function initFearnSubNav() {
       var sep = (_prevGrp && s.grp !== _prevGrp) ? '<span aria-hidden="true" style="width:1px;align-self:stretch;margin:4px 4px;background:var(--border);"></span>' : '';
       _prevGrp = s.grp;
       var ic = FDESK_ICONS[s.id] || '';
-      var FDESK_SECTION_DESC = { 1: 'Broker-desk dashboard: TC rates, newbuilding prices, S-P/resale and gas tiles in desk order, all values from the Fearnleys caches.', 2: 'Time-charter desk: spot vs period rates, the spot/TC cycle quadrant, period TC term structure, the Alibra period TCE matrix and the Atlantic vs Pacific basin spread.', 3: 'Daily tanker route assessments from the Fearnleys daily cache: per-group tiles with last print, day delta and live/frozen state; click a tile for the full daily chart.', 4: 'Baltic dry-route benchmarks (Capesize, Panamax, Supramax) daily from the dry-route cache; click a tile for its full daily history.', 12: 'Newbuilding prices by vessel family, monthly means in USD millions from the NB price cache.', 5: 'Secondhand values: age ladder with scrap overlay, secondhand-to-newbuild parity, 10-year values vs scrap floor, and the S&P deal ledger.', 6: 'LNG desk: broker gas valuations grouped by subtype with the gas-extra overlay cache.', 7: 'LPG desk: broker gas valuations grouped by subtype; archived BLPG blocks disclosed in the chart tooltip.', 8: 'Fixtures tape: brokered fixture records from 2024 onward with search and desk filters.', 9: 'Series museum: every archived series in the monthly cache, searchable by name, full history plotted.', 10: 'Broker voice: desk commentary archive from the broker-comments caches.', 11: 'Backtest lab: replay historical desk series against simple strategy rules; educational tool, not advice.' };
+      var FDESK_SECTION_DESC = { 1: 'Broker-desk dashboard: TC rates, newbuilding prices, S-P/resale and gas tiles in desk order, all values from the Fearnleys caches.', 2: 'Time-charter desk: spot vs period rates, the spot/TC cycle quadrant, period TC term structure, the Alibra period TCE matrix and the Atlantic vs Pacific basin spread.', 3: 'Daily tanker route assessments from the Fearnleys daily cache: per-group tiles with last print, day delta and live/frozen state; click a tile for the full daily chart.', 4: 'Baltic dry-route benchmarks (Capesize, Panamax, Supramax) daily from the dry-route cache; click a tile for its full daily history.', 12: 'Newbuilding prices by vessel family, monthly means in USD millions from the NB price cache.', 5: 'Secondhand values: age ladder with scrap overlay, secondhand-to-newbuild parity, 10-year values vs scrap floor, and the S&P deal ledger.', 6: 'LNG desk: broker gas valuations grouped by subtype with the gas-extra overlay cache.', 7: 'LPG desk: broker gas valuations grouped by subtype; archived BLPG blocks disclosed in the chart tooltip.', 8: 'Fixtures tape: brokered fixture records from 2024 onward with search and desk filters.', 9: 'Series museum: every archived series in the monthly cache, searchable by name, full history plotted.', 10: 'Broker voice: desk commentary archive from the broker-comments caches.', 11: 'Backtest lab: replay historical desk series against simple strategy rules; educational tool, not advice.', 13: 'Deal flow: weekly and monthly deal counts with median prices for secondhand sales and newbuilding orders ($M) and demolition sales ($/LDT).', 14: 'Broker series: latest published rates, prices and indices from each broker desk, with units and freshness.' };
       var fdesc = FDESK_SECTION_DESC[s.id] || 'Broker desk sub-section.';
       return sep + '<button class="tracking-status-btn" data-fsec="' + s.id + '" data-tooltip="' + fdesc + '" onclick="switchFearnSection(' + s.id + ')" style="font-size:11px;display:inline-flex;align-items:center;gap:5px;">' + ic + '<span>' + s.name + '</span></button>';
     }).join('');
@@ -55129,7 +54799,8 @@ function initFearnSubNav() {
 }
 function switchFearnSection(id) {
   FDESK.sec = id;
-  for (var i = 1; i <= 12; i++) {
+  if (window.DeskExtras) window.DeskExtras.ensureSections();
+  for (var i = 1; i <= 14; i++) {
     var el = document.getElementById('fearnSec' + i);
     if (el) el.style.display = (i === id) ? '' : 'none';
   }
@@ -55181,7 +54852,8 @@ function renderFearnSection(id) {
   if (id === 1) return done(renderFearnOverview)();
   if (id === 2) { fearnLoadDeskCaches(done(function () { var pk = fearnDeskProduct(); try { renderTimeCharterChart(pk); } catch(e){} try { renderMarketCycleQuadrantChart(pk); } catch(e){} renderFearnTc(); try { renderTCEMatrixTable(); } catch(e){} try { renderBasinSpreadChart(pk); } catch(e){} })); return; }
   if (id === 3) return done(function () { renderFearnTank(); try { renderTankerForwardChart(); } catch(e){} })();
-  if (id === 4) { fearnLoadDeskCaches(done(function () { renderFearnDryGrid(); renderFearnNb(); })); return; }
+  if (id === 4) { fearnLoadDeskCaches(done(function () { renderFearnDryGrid(); renderFearnNb(); if (window.DeskExtras) window.DeskExtras.renderSsy(); })); return; }
+  if (id === 13 || id === 14) return done(function () { if (window.DeskExtras) window.DeskExtras.render(id); })();
   if (id === 12) { fearnLoadDeskCaches(done(function () { renderFearnNb(); if (typeof renderFleetSupplyOrderbook === "function") renderFleetSupplyOrderbook(); })); return; }
   if (id === 5) { fearnLoadDeskCaches(done(function () { renderFearnAc(); try { renderVesselValuationsChart(fearnDeskProduct()); } catch(e){} try { renderFearnleysSnpTable(); } catch(e){} })); return; }
   if (id === 6) { fearnLoadDeskCaches(done(function () { renderFearnGas('LNG'); renderFearnGasFamily('LNG'); })); return; }
@@ -59376,9 +59048,15 @@ function renderPortStressEnvelopeChart() {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initTooltipTranslations); }
     else { initTooltipTranslations(); }
   </script>
-  <script src="assets/research/research.js"></script>
-  <script src="assets/research/library_routes.js"></script>
-  <script src="assets/research/health_cycle.js"></script>
+  <script src="assets/intel/intel_core.js?v=8"></script>
+  <script src="assets/intel/intel_today.js?v=8"></script>
+  <script src="assets/intel/intel_pulse.js?v=8"></script>
+  <script src="assets/intel/intel_cycle.js?v=8"></script>
+  <script src="assets/intel/intel_track.js?v=8"></script>
+  <script src="assets/intel/intel_ask.js?v=8"></script>
+  <script src="assets/intel/intel_library.js?v=8"></script>
+  <script src="assets/brokerdesk/desk_extras.js?v=2"></script>
+  <script src="assets/brokerdesk/pipeline_status.js?v=2"></script>
 </body>
 
 </html>
