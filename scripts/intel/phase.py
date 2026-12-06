@@ -35,6 +35,8 @@ import pandas as pd
 
 RULE = {"buy_in": 35, "buy_out": 50, "sell_in": 75, "sell_out": 65, "dwell": 13}
 NAMES = {1: "Accumulate", 0: "Hold", -1: "Sell into strength"}
+STANCE = {1: "Buy in stages", 0: "Hold: no new buying or selling", -1: "Sell into strength"}
+ZONE_WORD = {1: "buy zone", 0: "mid-cycle", -1: "sell zone"}
 LONG_PROXY = {"vlcc": "bdti", "suezmax": "bdti", "aframax": "bdti"}
 SECTORS = {"dry_bulk": ["capesize", "panamax", "supramax", "handysize"],
            "tanker": ["vlcc", "suezmax", "aframax", "mr_clean"],
@@ -137,7 +139,7 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
     ep = earnings_pct(lr).reindex(h.index).ffill(limit=2) if lr is not None else None
     df = scored.get(seg)
     sc = df["score"].reindex(h.index).ffill(limit=2) if df is not None and "score" in df else None
-    return {"phase": NAMES[now], "dir": now, "since": start.strftime("%Y-%m-%d"),
+    return {"phase": NAMES[now], "dir": now, "stance": STANCE[now], "since": start.strftime("%Y-%m-%d"),
             "weeks_in": int((p.index[-1] - start).days // 7) + 1,
             "heat": round(float(h.iloc[-1]), 1),
             "earnings_pct": round(float(ep.iloc[-1]), 0) if ep is not None and ep.iloc[-1] == ep.iloc[-1] else None,

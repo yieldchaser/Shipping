@@ -88,7 +88,7 @@
         return '<div class="ix-bar-row"><label for="ixSim_' + p.k + '">' + p.label + '</label><input type="range" min="1" max="99" step="1" id="ixSim_' + p.k + '" data-k="' + p.k + '" value="' + Math.round(s.pillars[p.k]) + '"><span class="v" data-v="' + p.k + '">' + Math.round(s.pillars[p.k]) + '</span></div>';
       }).join('') +
       '<div class="ix-kv" style="margin-top:8px;font-size:14px"><span>Simulated score</span><b id="ixSimOut" style="color:var(--text-bright)">' + f.num(s.score) + '</b></div>' +
-      '<div class="ix-small ix-muted" id="ixSimZone">' + f.esc(s.zone) + ' · ' + f.esc(s.bias) + '</div></div>';
+      '<div class="ix-small ix-muted" id="ixSimZone">Zone: ' + f.esc(s.zone) + '</div><div class="ix-note">Shows the Cycle Score and its zone only. The buy/sell call also uses where earnings sit in their own history, so a zone change alone does not change the call.</div></div>';
     // (base is captured in wireSim)
   }
   function wireSim(s) {
@@ -101,8 +101,7 @@
       out = Math.max(0, Math.min(100, out));
       var z = zoneOf(out);
       box.querySelector('#ixSimOut').innerHTML = f.num(out) + ' <span class="ix-small ix-muted">(' + f.signed(out - s.score, 1) + ')</span>';
-      var bias = (data.method.zones || []).filter(function (x) { return x.name === z; })[0];
-      box.querySelector('#ixSimZone').innerHTML = '<span class="ix-c-' + I.ZONE_COLOR[z] + '">' + z + '</span> · ' + f.esc(bias ? bias.bias : '');
+      box.querySelector('#ixSimZone').innerHTML = 'Zone: <span class="ix-c-' + I.ZONE_COLOR[z] + '">' + z + '</span>';
     }
     box.querySelectorAll('input[type=range]').forEach(function (r) { r.addEventListener('input', upd); });
     box.querySelector('[data-reset]').addEventListener('click', function () {
@@ -121,9 +120,15 @@
   function regimeLine(s) {
     var r = (s.regimes || [])[s.regimes.length - 1];
     if (!r) return '';
-    var txt = 'Current phase: <b class="ix-c-' + I.ZONE_COLOR[r.zone] + '">' + r.zone + '</b> since ' + f.dmy(r.start) + ' (' + f.plural(r.weeks, 'week') + ')';
-    if (r.zone !== s.zone) txt += '. This week reads <b>' + s.zone + '</b>; a new phase is confirmed after 3 weeks.';
-    return '<div class="ix-small" style="margin-top:8px">' + txt + '</div>';
+    var txt = 'Cycle Score zone: <b class="ix-c-' + I.ZONE_COLOR[r.zone] + '">' + r.zone + '</b> since ' + f.dmy(r.start) + ' (' + f.plural(r.weeks, 'week') + ')';
+    if (r.zone !== s.zone) txt += '. This week reads <b>' + s.zone + '</b>; a zone change is confirmed after 3 weeks.';
+    var ph = s.phase, PW = { 'Accumulate': 'ix-c-softgreen', 'Hold': '', 'Sell into strength': 'ix-c-coral' };
+    var pl = '';
+    if (ph) {
+      pl = '<div class="ix-small" style="margin-top:4px" title="Buy near the lows, sell near the highs: cycle heat = average of the Cycle Score and where earnings sit in their own history. Buy zone at 35 or below (until 50), sell zone at 75 or above (until 65).">Cycle phase (sets the buy/sell call): <b class="' + (PW[ph.phase] || '') + '">' + f.esc(ph.phase) + '</b> since ' + f.dmy(ph.since) + ' · heat ' + f.num(ph.heat, 0) +
+        ((ph.changes || []).length > 1 ? '<br><span class="ix-muted">Recent phase changes: ' + ph.changes.slice(-6).reverse().map(function (c) { return f.my(c.week) + ' ' + f.esc(c.phase); }).join(' · ') + '</span>' : '') + '</div>';
+    }
+    return '<div class="ix-small" style="margin-top:8px">' + txt + '</div>' + pl;
   }
 
   function analogueTable(s, rateLabel) {
@@ -259,7 +264,7 @@
       '<div class="ix-row">' + simulator(s) + '<div class="ix-card ix-q"><span class="ix-lbl">Method</span><p class="ix-note">' + f.esc(data.method.note) +
       ' Weights: ' + Object.keys(data.method.hard_weights).map(function (k) { return f.esc(k) + ' ' + Math.round(data.method.hard_weights[k] * 1000) / 10 + '%'; }).join(', ') +
       '. The hard-data score carries 90% and broker tone 10% when at least three statements were filed in the last 4 weeks.</p>' +
-      '<button class="ix-link" data-go-regimes>See all phases for ' + f.esc(s.label) + ' →</button></div></div>';
+      '<button class="ix-link" data-go-regimes>See all zone runs for ' + f.esc(s.label) + ' →</button></div></div>';
 
     el.querySelectorAll('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { seg = b.dataset.seg; I.setSeg(seg); draw(); }); });
     var tb = el.querySelector('[data-tone]'); if (tb) tb.addEventListener('change', function () { showTone = tb.checked; historyChart(s); });

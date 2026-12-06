@@ -144,7 +144,7 @@ def regime_changes(cyc: dict, pulse: dict, frames: dict) -> list:
                 sev = "high" if last["zone"] in ("Overheated", "Distress") else "moderate"
                 out.append({"severity": sev, "segment": SEG_LABEL[s],
                             "title": f"Confirmed move into {last['zone']} ({round(sc[-1])} / 100)",
-                            "detail": f"Three weeks in {last['zone']} after {prev}. Suggested stance: {zone_of(sc[-1])['bias'].lower()}."})
+                            "detail": f"Three weeks in {last['zone']} after {prev}. Stance (cycle phase): {c['bias'].lower()}."})
             else:
                 z_now = zone_of(sc[-1])["name"]
                 margin = min(abs(sc[-1] - e) for e in (20.5, 39.5, 60.5, 79.5))
