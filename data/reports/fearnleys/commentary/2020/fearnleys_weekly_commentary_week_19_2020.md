@@ -6,7 +6,7 @@ week: 19
 date_range: "2020-05-04 to 2020-05-07"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-06 16:38:58"
+generated_at: "2026-12-06 23:39:50"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 19, 2020
