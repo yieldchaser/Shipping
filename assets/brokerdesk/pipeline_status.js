@@ -133,7 +133,7 @@
     if (!pill) return;
     var s = summary;
     if (!s.ready) {
-      var txt = s.failed ? 'Pipelines unavailable' : 'Pipelines…';
+      var txt = s.failed ? 'Broker reports unavailable' : 'Broker reports…';
       pill.innerHTML = '<span class="ps-dot" aria-hidden="true"></span><span>' + txt + '</span><span class="ps-caret" aria-hidden="true">▾</span>';
       pill.setAttribute('aria-label', s.failed ? 'Pipeline status unavailable. Open for details.' : 'Pipeline status loading');
       return;
@@ -142,8 +142,8 @@
       (s.warn ? '<span class="ps-long ps-warn-txt"> · ' + s.warn + ' warn</span>' : '') +
       (s.stale ? '<span class="ps-long ps-stale-txt"> · ' + s.stale + ' stale</span>' : '') +
       '<span class="ps-caret" aria-hidden="true">▾</span>';
-    pill.title = 'Data pipeline status as of ' + fmtDate(s.asOf) + (s.superseded ? ' (' + s.superseded + ' superseded channel not counted)' : '');
-    pill.setAttribute('aria-label', 'Pipeline status: ' + s.ok + ' of ' + s.active + ' pipelines OK, ' + plural(s.warn, 'warning') + ', ' + s.stale + ' stale. Open details.');
+    pill.title = 'Broker report pipelines as of ' + fmtDate(s.asOf) + (s.superseded ? ' (' + s.superseded + ' superseded channel not counted)' : '');
+    pill.setAttribute('aria-label', 'Broker report pipeline status: ' + s.ok + ' of ' + s.active + ' pipelines OK, ' + plural(s.warn, 'warning') + ', ' + s.stale + ' stale. Open details.');
   }
 
   function mountPill() {
@@ -177,7 +177,7 @@
     drawer.setAttribute('aria-modal', 'true');
     drawer.setAttribute('aria-labelledby', 'psTitle');
     drawer.setAttribute('aria-hidden', 'true');
-    drawer.innerHTML = '<div class="ps-head"><div class="ps-head-row"><div><h2 class="ps-title" id="psTitle">Data Pipeline Status</h2><div class="ps-asof" id="psAsOf"></div></div>' +
+    drawer.innerHTML = '<div class="ps-head"><div class="ps-head-row"><div><h2 class="ps-title" id="psTitle">Broker Report Pipelines</h2><div class="ps-asof" id="psAsOf"></div></div>' +
       '<button type="button" class="ps-close" id="psClose" aria-label="Close pipeline status">×</button></div><div class="ps-summary" id="psSummary"></div></div>' +
       '<div class="ps-body" id="psBody"></div>';
     document.body.appendChild(backdrop);

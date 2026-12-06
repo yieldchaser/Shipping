@@ -43,6 +43,13 @@ jobs:
     - name: Download and process ETF holdings & generate authoritative snapshot bundle
       run: python scripts/update_etf_holdings.py
 
+    - name: Rebuild daily dollar-P&L decomposition
+      # bdry/bwet_daily_dollar_decomposition.csv sat frozen at 2026-08-13: the
+      # engine in run_daily_return_backtests.py was only ever called by tests, so
+      # nothing wrote the CSVs from the growing holdings history. Regenerate them
+      # from the holdings this job just appended.
+      run: PYTHONPATH=scripts python -c "import run_daily_return_backtests as r; [r.run_daily_dollar_decomposition(f)[0].to_csv(f'data/etf/{f.lower()}_daily_dollar_decomposition.csv', index=False, lineterminator='\n') for f in ('BDRY','BWET')]"
+
     - name: Rebuild provenance manifest
       # This job appends rows to data/etf/*.csv. Without this step the manifest
       # keeps the previous row counts and test_manifest_matches_files goes red on

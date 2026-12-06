@@ -297,7 +297,7 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     risk = None
     if nb26.get("p25") is not None:
         risk = f"Bad case: a quarter of the closest past states saw the benchmark {('fall' if nb26['p25'] < 0 else 'rise only')} {signed(nb26['p25'])}% or worse over 6 months."
-    pills = [_pill("Call", action), _pill("Cycle phase", ph.get("phase") or "n/a"), _pill("Confidence", conf), _pill("6-month timing vs normal", f"{signed(edge)} pts"),
+    pills = [_pill("Call", action), _pill("Cycle phase", ph.get("phase") or "n/a"), _pill("Confidence", conf), _pill("Look-alike weeks, next 6 months vs normal", f"{signed(edge)} pts"),
              _pill("Cycle Score", f"{round(c['score'])} / 100 \u00b7 {zone}")]
     return {"id": f"buy-{key}", "category": "Buy or Sell?", "segment": key,
             "question": f"Is it a good time to buy {name}?", "stance": action, "zone": zone, "action": action,
@@ -449,7 +449,7 @@ def _align_timing(timing, calls):
         ph = d.get("phase") or {}
         heat = f" (cycle heat {round(ph['heat'])}/100)" if ph.get("heat") is not None else ""
         since = f", since {_my(ph['since'])}" if ph.get("since") else ""
-        timing_txt = f"; 6-month timing {signed(d['edge'])} pts vs an average week" if d.get("edge") is not None else ""
+        timing_txt = f"; past look-alike weeks moved {signed(d['edge'])} pts vs an average week over 6 months" if d.get("edge") is not None else ""
         t["points"] = [f"Buy-or-sell call: {a} (cycle phase: {ph.get('phase', 'n/a')}{since}{timing_txt})."] + t["points"][:2]
         t["verdict"] = {
             "BUY": f"{name} is in its buy zone{heat}: buy in stages.",

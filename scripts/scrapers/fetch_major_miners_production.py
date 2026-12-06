@@ -694,6 +694,18 @@ def main():
 
     registry_df = registry_df[CSV_COLUMNS]
 
+    # Date sanity check: drop any row whose `date` is not a parseable ISO date
+    # or falls outside 1990..current year + 1. Catches truncated/mis-parsed
+    # dates (e.g. an accession number leaking into the date field) without
+    # ever rewriting a plausible date.
+    parsed_dates = pd.to_datetime(registry_df["date"], errors="coerce")
+    max_year = datetime.now().year + 1
+    bad_date = parsed_dates.isna() | (parsed_dates.dt.year < 1990) | (parsed_dates.dt.year > max_year)
+    if bad_date.any():
+        for _, row in registry_df[bad_date].iterrows():
+            logger.warning("Dropping row with out-of-range date %r (%s)", row["date"], row["miner"])
+        registry_df = registry_df[~bad_date].reset_index(drop=True)
+
     # Sort deterministically: calendar date then miner
     registry_df = registry_df.sort_values(by=["date", "miner"]).reset_index(drop=True)
 

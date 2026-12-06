@@ -200,7 +200,13 @@ def status_for(entry: dict, f: dict, today: date) -> Tuple[str, int]:
         return f"SUPERSEDED (new issues arrive via {entry['superseded_by']})", 0
     if not latest:
         return "NO DATED ISSUES", -1
-    due_from = date.fromisoformat(latest)
+    # age is measured from the newest fetched raw issue, never from a derived series: a feed
+    # whose downloader stopped must not read CURRENT because a joined series is still fresh.
+    # (PPA's raw corpus sat at 2026-07-28 while its commodity CSV ran on; the max() above hid
+    # that and the pill reported "CURRENT (34d)" for a raw feed 4+ months dead.) Fall back to
+    # the parsed MD / series date only when the channel has no raw issues at all.
+    anchor = f["latest_raw_date"] or f["latest_md_date"] or f.get("latest_series_date", "")
+    due_from = date.fromisoformat(anchor)
     if entry.get("issue_dated_covered_month"):
         # issues are dated the 1st of the month they cover and published at the start of the NEXT month
         # (Seabrokers: the 2026-09-01 issue appears ~2026-10-01), so the clock starts at that publication date

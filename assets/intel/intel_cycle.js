@@ -125,7 +125,7 @@
     var ph = s.phase, PW = { 'Accumulate': 'ix-c-softgreen', 'Hold': '', 'Sell into strength': 'ix-c-coral' };
     var pl = '';
     if (ph) {
-      pl = '<div class="ix-small" style="margin-top:4px" title="Buy near the lows, sell near the highs: cycle heat = average of the Cycle Score and where earnings sit in their own history. Buy zone at 35 or below (until 50), sell zone at 75 or above (until 65).">Cycle phase (sets the buy/sell call): <b class="' + (PW[ph.phase] || '') + '">' + f.esc(ph.phase) + '</b> since ' + f.dmy(ph.since) + ' · heat ' + f.num(ph.heat, 0) +
+      pl = '<div class="ix-small" style="margin-top:4px" title="Buy near the lows, sell near the highs: cycle heat = average of the Cycle Score and where earnings sit in their own history. Buy zone at 35 or below (until 50), sell zone at 75 or above (until 65). Also sell when earnings are in the top 5% of the last 10 years. A phase lasts at least 13 weeks.">Cycle phase (sets the buy/sell call): <b class="' + (PW[ph.phase] || '') + '">' + f.esc(ph.phase) + '</b> since ' + f.dmy(ph.since) + (ph.reason ? ' (' + f.esc(ph.reason) + ')' : '') + ' · heat now ' + f.num(ph.heat, 0) +
         ((ph.changes || []).length > 1 ? '<br><span class="ix-muted">Recent phase changes: ' + ph.changes.slice(-6).reverse().map(function (c) { return f.my(c.week) + ' ' + f.esc(c.phase); }).join(' · ') + '</span>' : '') + '</div>';
     }
     return '<div class="ix-small" style="margin-top:8px">' + txt + '</div>' + pl;
@@ -226,12 +226,12 @@
       '<div style="margin-top:8px"><b class="ix-c-softgreen" style="font-size:12.5px">Do</b>' + li(d['do']) + '</div>' +
       '<div style="margin-top:8px"><b class="ix-c-coral" style="font-size:12.5px">Don’t</b>' + li(d.dont) + '</div>' +
       (d.record ? '<p class="ix-small" style="line-height:1.5;margin-top:8px"><b class="' + (d.record.reliable ? 'ix-c-softgreen' : 'ix-c-amber') + '">' + (d.record.reliable ? 'Track record holds here' : 'Weak track record here') + ':</b> past ' + f.esc(d.record.call) + ' calls, replayed week by week, were right ' + Math.round(d.record.right_pct) + '% of the time over 12 months (' + f.num(d.record.weeks) + ' weeks).</p>' : '') +
-      '<div class="ix-note">' + (d.phase ? 'Cycle phase: ' + f.esc(d.phase.phase) + ' since ' + f.my(d.phase.since) + ' · ' : '') + 'timing ' + f.signed(d.edge, 1) + ' pts vs an average week · ' + f.esc(d.confidence).toLowerCase() + ' confidence. <button class="ix-link" data-call="' + f.esc(d.id) + '">Full evidence →</button></div></div>';
+      '<div class="ix-note">' + (d.phase ? 'Cycle phase: ' + f.esc(d.phase.phase) + ' since ' + f.my(d.phase.since) + ' · ' : '') + 'look-alike weeks ' + f.signed(d.edge, 1) + ' pts vs an average week over 6 months · ' + f.esc(d.confidence).toLowerCase() + ' confidence. <button class="ix-link" data-call="' + f.esc(d.id) + '">Full evidence →</button></div></div>';
   }
   function callBias(s) {
     var d = calls['buy-' + seg];
     if (!d) return '<div class="ix-bias" style="margin-top:10px">Stance: <b class="ix-c-' + (I.ZONE_COLOR[s.zone] || 'slate') + '">' + f.esc(s.bias) + '</b></div>';
-    return '<button class="ix-call" data-call="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b> <span class="ix-small ix-muted" title="6-month benchmark move in past cases like today, vs an average week">' + f.signed(d.edge, 0) + ' pts vs normal · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
+    return '<button class="ix-call" data-call="' + f.esc(d.id) + '" title="Open the buy-or-sell evidence">Buy or sell: <b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b> <span class="ix-small ix-muted" title="The cycle phase sets the call. Look-alikes: benchmark move over the next 6 months after past weeks like this one, vs an average week (context only).">' + (s.phase ? f.esc(s.phase.phase) + ' since ' + f.my(s.phase.since) + (s.phase.reason ? ' (' + f.esc(s.phase.reason) + ')' : '') + ' · ' : '') + 'look-alikes ' + f.signed(d.edge, 0) + ' pts vs normal · ' + f.esc(d.confidence).toLowerCase() + ' confidence</span></button>';
   }
 
   function draw() {

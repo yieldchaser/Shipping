@@ -218,7 +218,7 @@ def brief_for(week_idx: int, cyc: dict, pulse: dict, frames: dict) -> dict | Non
             t += f"; broker tone {tone_word(tone)}"
         lines.append(t + ".")
     ranked = sorted(secs, key=lambda s: -s[1])
-    head = f"Strongest sector: {SEG_LABEL[ranked[0][0]]}"
+    head = f"Hottest market (highest cycle score): {SEG_LABEL[ranked[0][0]]}"
     if ranked[-1][2]["name"] in ("Soft", "Distress"):
         head += f"; {SEG_LABEL[ranked[-1][0]]} is the weak spot"
     head += "."

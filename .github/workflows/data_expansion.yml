@@ -119,13 +119,18 @@ jobs:
 
       - name: PortWatch expanded universe (2065 ports) refresh
         # scripts/scrapers/fetch_portwatch_ports_expanded.py --refresh:
-        # masters (2065-port universe + 28 chokepoints) and the 132-event
-        # disruptions feed are refreshed verbatim; the daily expanded table is
-        # updated INCREMENTALLY (ArcGIS DATE literal: date > max stored in the
-        # hot file). ObjectId-keyset pagination (no deep offsets - the layer
-        # rejects them) + rate-limited pages keep the public service healthy.
+        # masters (2065-port universe + 28 chokepoints) are refreshed verbatim;
+        # the disruptions feed is IMF's frozen curated layer (last edited
+        # 2026-08-15) extended with newer GeoPulse events; the daily expanded
+        # table is updated INCREMENTALLY (ArcGIS DATE literal: date > max
+        # stored in the hot file). ObjectId-keyset pagination (no deep offsets -
+        # the layer rejects them) + rate-limited pages keep the service healthy.
         # Backfills of missing history (per-year shards) are manual runs of
         # --backfill (resumable: existing year outputs are skipped).
+        #
+        # Non-fatal so a PortWatch outage cannot block the commit of the other
+        # collectors; a freshness guard below raises a loud annotation when the
+        # disruptions feed stops advancing.
         continue-on-error: true
         timeout-minutes: 15
         run: |
@@ -133,6 +138,39 @@ jobs:
           if [ -f scripts/geospatial/build_voyage_history.py ]; then python scripts/geospatial/build_voyage_history.py; fi
           # the dashboard's ports view is built from the two masters refreshed above (it had no writer after 09-18)
           python scripts/derived/build_unified_ports_master.py
+
+      - name: PortWatch disruptions freshness guard
+        # The disruptions file stalled silently for three months (last write
+        # 2026-09-09) while this workflow kept passing. Warn loudly - do not
+        # fail - when the newest event is older than 60 days: IMF's curated
+        # layer freezes, so age here is real signal, not a transient outage.
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, datetime, glob
+          files = glob.glob('data/congestion/portwatch_disruptions.csv')
+          if not files:
+              print('::warning title=PortWatch disruptions missing::data/congestion/portwatch_disruptions.csv does not exist')
+              raise SystemExit(0)
+          dates = []
+          with open(files[0], newline='', encoding='utf-8') as fh:
+              for row in csv.DictReader(fh):
+                  d = (row.get('fromdate') or '')[:10]
+                  if len(d) == 10:
+                      dates.append(d)
+          if not dates:
+              print('::warning title=PortWatch disruptions undated::portwatch_disruptions.csv has no parseable fromdate values')
+              raise SystemExit(0)
+          newest = max(dates)
+          try:
+              age = (datetime.date.today() - datetime.date.fromisoformat(newest)).days
+          except ValueError:
+              print(f'::warning title=PortWatch disruptions date::unparseable newest fromdate {newest!r}')
+              raise SystemExit(0)
+          print(f'portwatch_disruptions.csv newest event {newest} ({age}d old, {len(dates)} rows)')
+          if age > 60:
+              print(f'::warning title=PortWatch disruptions stale::newest event is {age}d old ({newest}); IMF curated layer frozen and GeoPulse merge produced nothing newer')
+          PY
 
       - name: Commit and push changes
         run: |

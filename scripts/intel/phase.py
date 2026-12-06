@@ -17,6 +17,10 @@ Phase rule (hysteresis, so it does not flip on noise):
     Accumulate          enter when heat <= 35, leave when heat >= 50
     Sell into strength  enter when heat >= 75, leave when heat <= 65
     Hold                everything else
+    Also enter Sell when earnings are in the top 5% of the trailing 10 years and
+    mean(Cycle Score, that percentile) >= 60 (catches fast spikes such as
+    Capesize Oct-2021 that the 20-year percentile is too slow for; tested on
+    pre-2015 data and 2015-2026: out-of-sample spread and wrong-way share unchanged).
     A phase must last at least 13 weeks before it can change.
 
 How the thresholds were chosen: 2,160 combinations (4 heat signals x thresholds x
@@ -42,6 +46,7 @@ SECTORS = {"dry_bulk": ["capesize", "panamax", "supramax", "handysize"],
            "gas": ["lng", "vlgc"]}
 MIN_HIST = 156
 WINDOW = 1040  # 20 years of weeks: trailing window for the earnings percentile
+PEAK = {"window": 520, "pct": 95, "heat": 60}  # 10-year earnings-percentile Sell override
 
 
 def _weekly(s: pd.Series) -> pd.Series:
@@ -49,8 +54,8 @@ def _weekly(s: pd.Series) -> pd.Series:
     return s.resample("W-FRI").last().dropna() if len(s) else s
 
 
-def earnings_pct(rate: pd.Series) -> pd.Series:
-    """Percentile of the 8-week average rate against the trailing 20 years (point-in-time)."""
+def earnings_pct(rate: pd.Series, window: int = WINDOW) -> pd.Series:
+    """Percentile of the 8-week average rate against the trailing window (default 20 years; point-in-time)."""
     w = rate.dropna().resample("W-FRI").last().ffill(limit=6).dropna()
     r8 = w.rolling(8, min_periods=4).mean()
     vals = r8.values
@@ -59,7 +64,7 @@ def earnings_pct(rate: pd.Series) -> pd.Series:
         v = vals[i]
         if v != v:
             continue
-        h = vals[max(0, i - WINDOW + 1):i + 1]
+        h = vals[max(0, i - window + 1):i + 1]
         h = h[~np.isnan(h)]
         if len(h) >= MIN_HIST:
             out[i] = (h < v).sum() / len(h) * 100
@@ -96,11 +101,31 @@ def heat(seg: str, scored: dict, rates: dict) -> pd.Series | None:
     return pd.concat(cols, axis=1).mean(axis=1, skipna=True).dropna()
 
 
-def track(h: pd.Series) -> pd.Series:
-    """Phase per week: 1 Accumulate, 0 Hold, -1 Sell into strength."""
+def peak_trigger(seg: str, scored: dict, rates: dict, h: pd.Series) -> pd.Series | None:
+    """Weeks where earnings sit in the top 5% of the trailing 10 years and the
+    average of (Cycle Score, that percentile) is >= 60. The 20-year percentile is
+    slow at cycle tops (Capesize Oct-2021: heat 72.8, under the 75 Sell line).
+    Segments only; sectors follow their heat."""
+    if seg in SECTORS:
+        return None
+    lr = long_rate(seg, rates)
+    if lr is None or not len(lr):
+        return None
+    ep = earnings_pct(lr, PEAK["window"]).reindex(h.index).ffill(limit=2)
+    df = scored.get(seg)
+    sc = df["score"].reindex(h.index).ffill(limit=2) if df is not None and "score" in df else None
+    mix = pd.concat([x for x in (sc, ep) if x is not None], axis=1).mean(axis=1, skipna=True)
+    return (ep >= PEAK["pct"]) & (mix >= PEAK["heat"])
+
+
+def track(h: pd.Series, peak: pd.Series | None = None) -> pd.Series:
+    """Phase per week: 1 Accumulate, 0 Hold, -1 Sell into strength.
+    `peak` (optional, aligned to h): weeks that also enter Sell under the
+    10-year earnings override; the 13-week minimum stay still applies."""
     a, b, c, e, dwell = (RULE[k] for k in ("buy_in", "buy_out", "sell_in", "sell_out", "dwell"))
     out = np.zeros(len(h), dtype=int)
     state = since = 0
+    pk = peak.reindex(h.index).fillna(False).values if peak is not None else None
     for i, v in enumerate(h.values):
         since += 1
         new = state
@@ -110,6 +135,8 @@ def track(h: pd.Series) -> pd.Series:
             new = -1 if v >= c else 0
         elif state == -1 and v <= e:
             new = 1 if v <= a else 0
+        if pk is not None and pk[i] and state >= 0 and new >= 0:
+            new = -1
         if new != state and since >= dwell:
             state, since = new, 0
         out[i] = state
@@ -131,7 +158,8 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
     h = heat(seg, scored, rates)
     if h is None or len(h) < 52:
         return None
-    p = track(h)
+    pk = peak_trigger(seg, scored, rates, h)
+    p = track(h, pk)
     now = int(p.iloc[-1])
     start = p.index[-1]
     for d, v in zip(p.index[::-1], p.values[::-1]):
@@ -140,15 +168,31 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
         start = d
     changes = p[p != p.shift()]
     lr = long_rate(seg, rates) if seg not in SECTORS else None
+    h0 = float(h.loc[start])
+    pk0 = bool(pk.reindex(h.index).fillna(False).loc[start]) if pk is not None else False
+    if now == -1:
+        reason = ("heat reached %d (sell line 75)" % round(h0) if h0 >= RULE["sell_in"] else
+                  "earnings in the top 5%% of the last 10 years (heat %d)" % round(h0) if pk0 else
+                  "heat crossed 75 earlier; the 13-week minimum stay delayed the switch")
+    elif now == 1:
+        reason = ("heat fell to %d (buy line 35)" % round(h0) if h0 <= RULE["buy_in"] else
+                  "heat fell under 35 earlier; the 13-week minimum stay delayed the switch")
+    else:
+        reason = "heat between the buy and sell lines"
+    ep10 = None
+    if lr is not None and len(lr):
+        e10 = earnings_pct(lr, PEAK["window"]).reindex(h.index).ffill(limit=2)
+        ep10 = round(float(e10.iloc[-1]), 0) if e10.iloc[-1] == e10.iloc[-1] else None
     ep = earnings_pct(lr).reindex(h.index).ffill(limit=2) if lr is not None else None
     df = scored.get(seg)
     sc = df["score"].reindex(h.index).ffill(limit=2) if df is not None and "score" in df else None
     return {"phase": NAMES[now], "dir": now, "stance": STANCE[now], "since": start.strftime("%Y-%m-%d"),
             "weeks_in": int((p.index[-1] - start).days // 7) + 1,
             "heat": round(float(h.iloc[-1]), 1),
+            "reason": reason, "earnings_pct_10y": ep10,
             "earnings_pct": round(float(ep.iloc[-1]), 0) if ep is not None and ep.iloc[-1] == ep.iloc[-1] else None,
             "score": round(float(sc.iloc[-1]), 1) if sc is not None and sc.iloc[-1] == sc.iloc[-1] else None,
             "earnings_proxy": "Baltic Dirty Tanker Index" if LONG_PROXY.get(seg) == "bdti" else None,
             "history_from": h.index[0].strftime("%Y-%m-%d"),
             "changes": [{"week": d.strftime("%Y-%m-%d"), "phase": NAMES[int(v)]} for d, v in changes.items()][-12:],
-            "rule": RULE}
+            "rule": dict(RULE, peak_10y_pct=PEAK["pct"], peak_min_heat=PEAK["heat"])}

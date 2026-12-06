@@ -148,13 +148,22 @@ def build_port_arrival_matrices(df: pd.DataFrame):
         # Ensure numeric calls
         port_df[col_use] = pd.to_numeric(port_df[col_use], errors="coerce").fillna(0)
 
-        # Build weekly aggregates (resample by week ending Sunday)
+        # Build weekly aggregates (resample by week ending Sunday). Count the
+        # observed daily rows per week so we can drop weeks that are not
+        # complete: a partial week (either still in progress, or missing days
+        # in the source feed) sums fewer calls and reads as a false COLLAPSE.
         port_df = port_df.set_index("date").sort_index()
-        weekly = port_df[col_use].resample("W-SUN").sum().reset_index()
-        weekly.columns = ["date", "live_calls"]
-        # A week still in progress sums fewer days and reads as a collapse: drop it.
-        weekly = weekly[weekly["date"] <= port_df.index.max()]
+        weekly = port_df[col_use].resample("W-SUN").agg(["sum", "count"]).reset_index()
+        weekly.columns = ["date", "live_calls", "observed_days"]
+        source_max = port_df.index.max()
+        n_before = len(weekly)
+        weekly = weekly[(weekly["date"] <= source_max) & (weekly["observed_days"] >= 7)]
+        logging.info(
+            "%s (%s): dropped %d incomplete week(s) (source max %s)",
+            pname, pid, n_before - len(weekly), source_max.strftime("%Y-%m-%d"),
+        )
 
+        weekly = weekly.reset_index(drop=True)
         weekly["year"] = weekly["date"].dt.isocalendar().year
         weekly["week"] = weekly["date"].dt.isocalendar().week
 

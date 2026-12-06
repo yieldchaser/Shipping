@@ -80,6 +80,11 @@ PORTS_DB_URL = f"{SERVICE_BASE}/PortWatch_ports_database/FeatureServer/0/query"
 CHOKEPOINTS_DB_URL = f"{SERVICE_BASE}/PortWatch_chokepoints_database/FeatureServer/0/query"
 DISRUPTIONS_URL = f"{SERVICE_BASE}/portwatch_disruptions_database/FeatureServer/0/query"
 DAILY_URL = f"{SERVICE_BASE}/Daily_Ports_Data/FeatureServer/0/query"
+# IMF stopped editing portwatch_disruptions_database on 2026-08-15 (layer
+# editingInfo.dataLastEditDate; newest event 2026-08-14). New events are now
+# published only on the GeoPulse layers (GDACS-sourced, edited daily).
+GEOPULSE_EVENTS_URL = f"{SERVICE_BASE}/geopulse_events/FeatureServer/0/query"
+GEOPULSE_EXPOSURES_URL = f"{SERVICE_BASE}/geopulse_exposures_by_country/FeatureServer/0/query"
 
 PORTS_MASTER_OUT = GEOSPATIAL_DIR / "portwatch_ports_master.csv"
 CHOKEPOINTS_OUT = CONGESTION_DIR / "chokepoints_master.csv"
@@ -164,7 +169,8 @@ class QueryError(RuntimeError):
     """ArcGIS query failed for good after all retries."""
 
 
-def query_layer(url: str, params: dict, page_size: int = PAGE_SIZE) -> list[dict]:
+def query_layer(url: str, params: dict, page_size: int = PAGE_SIZE,
+                id_field: str = "ObjectId") -> list[dict]:
     """ObjectId-KEYSET paged ArcGIS query returning attribute dicts.
 
     The FeatureServer rejects deep resultOffset values on where-filtered
@@ -189,12 +195,15 @@ def query_layer(url: str, params: dict, page_size: int = PAGE_SIZE) -> list[dict
     while True:
         where = params.get("where") or "1=1"
         p = dict(params,
-                 where=f"({where}) AND ObjectId > {int(last_max)}",
-                 orderByFields="ObjectId",
+                 where=f"({where}) AND {id_field} > {int(last_max)}",
+                 orderByFields=id_field,
                  resultRecordCount=page_size,
                  returnGeometry="false")
-        # no resultOffset: keyset pages always start at ObjectId > last_max
+        # no resultOffset: keyset pages always start at id > last_max
         p.pop("resultOffset", None)
+        if id_field != "ObjectId":
+            # the records table answers ObjectId as a property only when asked
+            p["outFields"] = p["outFields"] + "," + id_field
         data = _get_json(url, p)
         if "error" in (data or {}):
             raise QueryError(
@@ -204,11 +213,14 @@ def query_layer(url: str, params: dict, page_size: int = PAGE_SIZE) -> list[dict
         if not feats:
             break
         out.extend(f["attributes"] for f in feats if isinstance(f, dict) and "attributes" in f)
-        page_max = max(int(f["attributes"]["ObjectId"]) for f in feats
-                       if isinstance(f, dict) and f.get("attributes")
-                       and f["attributes"].get("ObjectId") is not None)
+        page_ids = [int(f["attributes"][id_field]) for f in feats
+                    if isinstance(f, dict) and f.get("attributes")
+                    and f["attributes"].get(id_field) is not None]
+        if not page_ids:
+            # a page whose rows carry no id field cannot advance keyset paging
+            raise QueryError(f"ArcGIS page has no {id_field} (where={p.get('where')!r})")
+        last_max = max(page_ids)
         done = (len(feats) < page_size) or not data.get("exceededTransferLimit")
-        last_max = page_max
         if done:
             break
         time.sleep(PAGE_SLEEP + random.uniform(0.0, 1.0))  # rate limit: server throttles bursts
@@ -255,7 +267,13 @@ def disruptions_to_rows(attrs_list: list[dict]) -> list[dict]:
     rows = []
     for a in attrs_list:
         r = dict(a)
-        r["fromdate"] = epoch_ms_to_iso(r.get("fromdate"))
+        fd = r.get("fromdate")
+        if isinstance(fd, str):
+            # the frozen layer answers ISO strings; keep them intact (the
+            # merge compares them as dates and int() would fail on them)
+            r["fromdate"] = fd[:10]
+        else:
+            r["fromdate"] = epoch_ms_to_iso(fd)
         todate_iso = epoch_ms_to_iso(r.get("todate"))
         r["todate"] = todate_iso
         r["ongoing"] = 1 if not todate_iso else 0
@@ -318,14 +336,187 @@ def fetch_chokepoints_database() -> pd.DataFrame:
     return df
 
 
+def _geopulse_events(since: str = "") -> pd.DataFrame:
+    """GeoPulse event points (with lon/lat) + IMF's own exposed-port count.
+
+    Port exposure = the `ALL` row (one total per event episode) of
+    geopulse_exposures_by_country, so country rows are never double-counted.
+    `since` (ISO date) bounds the query by fromdate: only events after the
+    frozen layer's newest event can ever be appended, so there is no reason to
+    walk 600+ rows / several exposure pages for history that is kept as published.
+    """
+    where = "1=1"
+    if since:
+        where = f"fromdate >= DATE '{since}'"
+    feats: list[dict] = []
+    last = 0
+    while True:
+        data = _get_json(GEOPULSE_EVENTS_URL, {
+            "where": f"({where}) AND ObjectId > {last}", "outFields": "*",
+            "orderByFields": "ObjectId", "returnGeometry": "true", "outSR": "4326",
+            "resultRecordCount": PAGE_SIZE})
+        fs = data.get("features") or []
+        if not fs:
+            break
+        for f in fs:
+            a = dict(f.get("attributes") or {})
+            g = f.get("geometry") or {}
+            a["_lon"], a["_lat"] = g.get("x"), g.get("y")
+            feats.append(a)
+        last = max(int(f["attributes"]["ObjectId"]) for f in fs)
+        if len(fs) < PAGE_SIZE and not data.get("exceededTransferLimit"):
+            break
+    ev = pd.DataFrame(feats)
+    if ev.empty:
+        return ev
+    # The exposures table pages badly on `where=1=1`: the layer's maxRecordCount
+    # caps a page at 1000 rows and the first page holds 1000 of 1464, so a
+    # single unpaged fetch silently drops every event whose ObjectId/eventid
+    # sorts after the cap (AKVAN-26 among them). Query only the events found
+    # above, keyset-paged, and take the `ALL` aggregate (the source's own total).
+    ids = sorted({int(x) for x in ev["eventid"].dropna()})
+    # keyset paging advances on the table's real key (ObjectId); `1=1` pages
+    # silently stop at the layer's 1000-row page cap (1464 rows exist), which
+    # dropped every event sorting past the cap (AKVAN-26 among them).
+    ex = pd.DataFrame(query_layer(GEOPULSE_EXPOSURES_URL, {
+        "where": f"eventid IN ({','.join(str(i) for i in ids)})",
+        "outFields": "ObjectId,eventid,episodeid,areaid,ports"})) if ids else pd.DataFrame()
+    if not ex.empty:
+        ex = ex[ex["episodeid"] == ex.groupby("eventid")["episodeid"].transform("max")]
+        allrows = ex[ex["areaid"].astype(str).str.upper() == "ALL"]
+        ports = pd.to_numeric(allrows["ports"], errors="coerce").groupby(allrows["eventid"]).max()
+        ev["_ports"] = ev["eventid"].map(ports)
+    else:
+        ev["_ports"] = pd.NA
+    return ev
+
+
+def merge_geopulse(old: pd.DataFrame, gp: pd.DataFrame) -> pd.DataFrame:
+    """Frozen disruptions table + GeoPulse updates/new events, same schema.
+
+    - Events already in the frozen table keep their rows (they carry the
+      source's affectedports list); todate/ongoing are refreshed from
+      GeoPulse when the same eventid is there (GDACS events end; the frozen
+      layer never closes them).
+    - GeoPulse events newer than the frozen table's last event are appended
+      when they expose at least one port (IMF exposure count), or when the
+      exposure is not computed yet and the event is RED or current. affectedports stays
+      empty (GeoPulse publishes no port list), n_affectedports = exposure.
+    - Non-GDACS curated events (eventtype OT, e.g. Red Sea / Hormuz) are only
+      in the frozen table and are kept as published.
+    """
+    if gp is None or gp.empty:
+        return old
+    out = old.copy()
+    if "source_layer" not in out.columns:
+        # The layer stopped adding events on 2026-08-15, but CI kept rewriting
+        # the file WITHOUT this column (a plain refresh over the committed
+        # 137-row file) and committing it back, which is why the feed looked
+        # dead from 2026-09-09. Always carry the column through.
+        out["source_layer"] = "portwatch_disruptions_database"
+    g = gp.copy()
+    g["eventid"] = pd.to_numeric(g["eventid"], errors="coerce")
+    g = g.dropna(subset=["eventid"])
+    g["eventid"] = g["eventid"].astype("int64")
+    # Geopulse answers epoch-ms ints OR ISO strings depending on the layer;
+    # epoch_ms_to_iso passes strings through but some arrive as tz-aware
+    # Timestamps ("2026-11-16T18:00:00+00:00"), so normalize every form to a
+    # plain YYYY-MM-DD.
+    g["fromdate"] = g["fromdate"].map(epoch_ms_to_iso).astype(str).str[:10]
+    g["todate"] = g["todate"].map(epoch_ms_to_iso).astype(str).str[:10]
+    cur = pd.to_numeric(g.get("iscurrent"), errors="coerce").fillna(0).astype(int)
+    # iscurrent stays 1 on the newest event of a series long after it ends
+    # (AKVAN-26: todate 2026-11-18, still iscurrent=1 on 2026-12-07), so an
+    # event only counts as ongoing if its end date is within the last 7 days.
+    recent = (pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=7)).strftime("%Y-%m-%d")
+    ended = g["todate"].astype(str).str.len().gt(0) & (g["todate"].astype(str) < recent)
+    g["ongoing"] = (cur.astype(bool) & ~ended).astype(int)
+    gi = g.set_index("eventid")
+    if not out.empty:
+        ids = pd.to_numeric(out["eventid"], errors="coerce")
+        hit = ids.isin(gi.index)
+        for i in out.index[hit]:
+            r = gi.loc[int(ids[i])]
+            if isinstance(r, pd.DataFrame):
+                r = r.iloc[-1]
+            if r["todate"]:
+                out.at[i, "todate"] = r["todate"]
+            out.at[i, "ongoing"] = int(r["ongoing"])
+    known = set(pd.to_numeric(out["eventid"], errors="coerce").dropna().astype("int64")) if not out.empty else set()
+    new = g[~g["eventid"].isin(known)].copy()
+    # Only extend AFTER the frozen layer's newest event: earlier GeoPulse
+    # events were not in IMF's curated disruption list, keep history as published.
+    if not out.empty:
+        cutoff = out["fromdate"].astype(str).max()
+        new = new[new["fromdate"].astype(str) >= cutoff]
+    lvl = new["alertlevel"].astype(str).str.upper()
+    # An event with 0 exposed ports (ARNAB/MURASU, both inland China quakes and
+    # cyclones whose tracks miss the coast) is not a port disruption; the
+    # earlier rule let RED events through with n_affectedports=0. Keep a RED or
+    # still-open event only while its exposure has not been computed yet.
+    ports = pd.to_numeric(new.get("_ports"), errors="coerce")
+    pending = ports.isna() & ((lvl == "RED") | (new["ongoing"] == 1))
+    new = new[pending | (ports.fillna(0) > 0)]
+    rows = []
+    for _, r in new.iterrows():
+        nports = pd.to_numeric(r.get("_ports"), errors="coerce")
+        rows.append({
+            "eventid": int(r["eventid"]),
+            "eventtype": r.get("eventtype"),
+            "eventname": r.get("eventname"),
+            "htmlname": r.get("eventname"),
+            "htmldescription": f"{str(r.get('alertlevel') or '').title()} alert ({r.get('source') or 'GeoPulse'})",
+            "alertlevel": str(r.get("alertlevel") or "").upper(),
+            "country": r.get("affectedcountries_display") or "",
+            "fromdate": r["fromdate"],
+            "year": int(r["fromdate"][:4]) if r["fromdate"] else None,
+            "todate": r["todate"],
+            "severitytext": r.get("severity") or "",
+            "lat": r.get("_lat"),
+            "long": r.get("_lon"),
+            "editdate": epoch_ms_to_iso(r.get("datemodified")),
+            "affectedports": "",
+            "n_affectedports": int(nports) if pd.notna(nports) else 0,
+            "ongoing": int(r["ongoing"]),
+            "source_layer": "geopulse_events",
+        })
+    if rows:
+        out = pd.concat([out, pd.DataFrame(rows)], ignore_index=True)
+    out["source_layer"] = out["source_layer"].fillna("portwatch_disruptions_database")
+    out["_d"] = out["fromdate"].astype(str)
+    out = out.sort_values(["_d", "eventid"]).drop(columns="_d").reset_index(drop=True)
+    return out
+
+
 def fetch_disruptions() -> pd.DataFrame:
-    logging.info("Fetching portwatch_disruptions_database...")
-    attrs = query_layer(DISRUPTIONS_URL, {"where": "1=1", "outFields": "*",
-                                          "orderByFields": "ObjectId"})
-    rows = disruptions_to_rows(attrs)
-    df = pd.DataFrame(rows)
-    logging.info("  %d disruption events (%d ongoing)",
-                 len(df), int(pd.to_numeric(df.get("ongoing"), errors="coerce").fillna(0).sum()))
+    logging.info("Fetching portwatch_disruptions_database (frozen by IMF 2026-08-15)...")
+    frozen_failed, stored_all = False, pd.DataFrame()
+    try:
+        attrs = query_layer(DISRUPTIONS_URL, {"where": "1=1", "outFields": "*",
+                                              "orderByFields": "ObjectId"})
+        old = pd.DataFrame(disruptions_to_rows(attrs))
+    except QueryError as e:
+        logging.warning("frozen disruptions layer unavailable (%s); using stored file", e)
+        old = pd.read_csv(DISRUPTIONS_OUT) if DISRUPTIONS_OUT.exists() else pd.DataFrame()
+        stored_all, frozen_failed = old.copy(), True
+        if "source_layer" in old.columns:
+            old = old[old["source_layer"].fillna("portwatch_disruptions_database")
+                      == "portwatch_disruptions_database"].drop(columns="source_layer")
+    logging.info("Fetching geopulse_events + exposures (live successor)...")
+    try:
+        since = old["fromdate"].astype(str).max()[:10] if not old.empty else ""
+        gp = _geopulse_events(since=since)
+    except Exception as e:  # noqa: BLE001 - any GeoPulse failure must not lose stored rows
+        logging.warning("::warning::GeoPulse events unavailable (%s); disruptions not extended", e)
+        gp = pd.DataFrame()
+    if gp.empty and frozen_failed and not stored_all.empty:
+        logging.warning("::warning::both disruption sources failed; keeping stored file unchanged")
+        return stored_all
+    df = merge_geopulse(old, gp)
+    logging.info("  %d disruption events (%d ongoing; %d from GeoPulse; newest %s)",
+                 len(df), int(pd.to_numeric(df.get("ongoing"), errors="coerce").fillna(0).sum()),
+                 int((df.get("source_layer") == "geopulse_events").sum()) if "source_layer" in df else 0,
+                 df["fromdate"].astype(str).max() if len(df) else "-")
     return df
 
 

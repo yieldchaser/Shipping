@@ -71,7 +71,20 @@ def panel_rect(page):
             if r.x0 > 400 and r.width > 150 and r.height > 300:
                 if best is None or r.get_area() > best.get_area():
                     best = r
-    return best
+    if best is not None:
+        return best
+    # Layout from the 2026-12-04 issue: A4 landscape, the grey panel is gone and the
+    # four cards sit in the right column under their titles with per-cell shading.
+    # The card titles are still exact vocabulary, so synthesize a panel that encloses
+    # them and runs to the page's right edge (prose stays left of the panel).
+    sp = spans(page)
+    anchors = [s for s in sp if s["t"].strip() in CARD_TITLES]
+    if not anchors:
+        return None
+    x0 = min(s["x0"] for s in anchors) - 6
+    y0 = min(s["y0"] for s in anchors) - 6
+    y1 = max((s["y1"] for s in sp if s["x0"] >= x0), default=page.rect.y1)
+    return pymupdf.Rect(x0, y0, page.rect.x1, y1 + 2)
 
 
 def spans(page):
@@ -330,17 +343,28 @@ def parse_route_card(name, rows):
 
 
 def parse_bda(name, rows):
-    hdr = None
-    for r in rows:
-        if any(BDA_METRIC_RE.search(c["t"]) or c["t"].strip() == "(USD/LDT)"
-               for c in r["cells"]):
-            hdr = r
-            break
-    metrics = []
-    if hdr:
-        for c in hdr["cells"]:
-            for m in BDA_METRIC_RE.finditer(c["t"]):
-                metrics.append(m.group(0))
+    # The 2026-12-04 layout wraps the narrow BDA header: "TKR/ME" over "D", on its
+    # own row, so the three metric labels do not share a row. Rejoin the fragment...
+    for i, r in enumerate(rows):
+        for c in r["cells"]:
+            if c["t"].strip() == "TKR/ME":
+                for ri, rj in enumerate(rows):
+                    if ri == i or len(rj["cells"]) != 1:
+                        continue
+                    frag = rj["cells"][0]
+                    if (frag["t"].strip() == "D"
+                            and c["x0"] - 6 <= frag["x0"] <= c["x1"] + 6
+                            and 0 < abs(frag["y0"] - c["y0"]) < 20):
+                        c["t"] = "TKR/MED"
+                        rj["cells"] = []
+                        break
+    # ...and collect the labels across ALL rows, ordered by x, so they come through
+    # TKR/LRG, TKR/MED, TKR/SML whichever row each landed on. (A row-scoped scan
+    # found only the first metric-bearing row and dropped the other two.)
+    metrics = sorted((c["x0"], m.group(0)) for r in rows
+                     for c in r["cells"] for m in [BDA_METRIC_RE.search(c["t"])] if m)
+    metrics = [m for _, m in metrics]
+    hdr = next((r for r in rows if any(c["t"].strip() == "(USD/LDT)" for c in r["cells"])), None)
     if not metrics:
         metrics = ["TKR/LRG", "TKR/MED", "TKR/SML"]
     value_row = delta_row = None
