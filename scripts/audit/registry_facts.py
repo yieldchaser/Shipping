@@ -73,6 +73,10 @@ def collect(root: Path, registry: List[dict], untracked: List[str], parse_date, 
         others_m = [d for c, d in mddirs.items() if c != cid and d.resolve() != mdd.resolve()
                     and mdd.resolve() in d.resolve().parents]
         prefix = e["folder"].rstrip("/") + "/"
+        # channels marked "superseded by <this folder>" still deliver issues of this publisher (Clarksons Hellas
+        # weekly PDFs came back through corpus/02-hellenic/shipbuilding from 2026-11-20); their MDs count here too
+        alias = tuple(x["folder"].rstrip("/") + "/" for x in registry if x is not e and x.get("folder")
+                      and str(x.get("superseded_by") or "").startswith(e["folder"].rstrip("/")))
 
         # ---- raw corpus
         raw: Dict[str, Optional[date]] = {}
@@ -108,7 +112,7 @@ def collect(root: Path, registry: List[dict], untracked: List[str], parse_date, 
                 h = _head(p, 4000)
                 m = FM_SRC.search(h[:1500])
                 src = m.group(1).strip() if m else ""
-                if split_by_source and not src.replace("\\", "/").startswith(prefix):
+                if split_by_source and not src.replace("\\", "/").startswith((prefix,) + alias):
                     continue
                 m = FM_DATE.search(h[:1500])
                 d = parse_date(m.group(1)) if m else None
@@ -122,6 +126,13 @@ def collect(root: Path, registry: List[dict], untracked: List[str], parse_date, 
         md_by_src = {m[2].replace("\\", "/").lstrip("./"): m[1] for m in mds if m[2] and m[1]}
         for rp in [k for k, d in raw.items() if d is None]:
             raw[rp] = md_by_src.get(rp)
+        # an MD proves its raw file was fetched, even when that file arrived through another channel's folder
+        # (Clarksons Hellas weekly PDFs land in corpus/02-hellenic/shipbuilding/pdfs since 2026-11-20 while this
+        # entry's folder stopped at 11-13, so "fetched" went RED with MDs current to 12-04)
+        if not same_tree:
+            for src, d in md_by_src.items():
+                if src not in raw and src.lower().endswith(RAW_EXT) and (root / src).exists():
+                    raw[src] = d
 
         n_md = len(mds)
         sidecars = sum(1 for m in mds if m[0].with_name(m[0].name[:-3] + ".tables.json").exists())
