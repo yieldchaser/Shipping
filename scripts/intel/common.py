@@ -202,7 +202,24 @@ def wilson(hits: int, n: int, z: float = 1.96):
     return (max(0.0, c - h), min(1.0, c + h))
 
 
+def _finite(o):
+    """NaN/inf -> None (JSON null), recursively; numpy scalars to plain Python."""
+    if isinstance(o, dict):
+        return {k: _finite(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_finite(v) for v in o]
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        try:
+            o = o.item()
+        except (ValueError, AttributeError):
+            pass
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    return o
+
+
 def write_json(name: str, obj, compact=True) -> Path:
+    obj = _finite(obj)
     p = SITE / name
     p.parent.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(obj, ensure_ascii=False, separators=(",", ":") if compact else None,
