@@ -23,6 +23,16 @@ Phase rule (hysteresis, so it does not flip on noise):
     pre-2015 data and 2015-2026: out-of-sample spread and wrong-way share unchanged).
     A phase must last at least 13 weeks before it can change.
 
+Trend confirmation (added 2026-12-08, after the 2025-26 tanker rally): a new Sell
+needs the 8-week average rate to be no higher than 8 weeks earlier (the rise has
+stalled), and a new Accumulate needs it to be no lower (the fall has stopped).
+Cheap stays cheap and dear stays dear for longer than a level rule expects, so a
+level-only rule sold crude tankers from Oct-2025 straight into a record rally.
+Chosen on pre-2015 data only. Every lookback from 4 to 13 weeks helped; 8 is the
+middle of that range, not the best-scoring point. Ten segments, one-year rate move
+after Accumulate minus after Sell: train (pre-2015) +0.42 -> +0.61 log points; test
+(2015-2026) +0.63 -> +0.84; Sell weeks followed by a 30%+ rise: 13% -> 4% out of sample.
+
 How the thresholds were chosen: 2,160 combinations (4 heat signals x thresholds x
 minimum stay) were scored on data before 2015 and checked on 2015-2026. This rule
 ranked in the top group on both, beat the old weekly card in every segment out of
@@ -47,6 +57,7 @@ SECTORS = {"dry_bulk": ["capesize", "panamax", "supramax", "handysize"],
 MIN_HIST = 156
 WINDOW = 1040  # 20 years of weeks: trailing window for the earnings percentile
 PEAK = {"window": 520, "pct": 95, "heat": 60}  # 10-year earnings-percentile Sell override
+CONFIRM = 8  # weeks: trend confirmation lookback for new Sell / Accumulate phases
 
 
 def _weekly(s: pd.Series) -> pd.Series:
@@ -118,14 +129,54 @@ def peak_trigger(seg: str, scored: dict, rates: dict, h: pd.Series) -> pd.Series
     return (ep >= PEAK["pct"]) & (mix >= PEAK["heat"])
 
 
-def track(h: pd.Series, peak: pd.Series | None = None) -> pd.Series:
+def _rate8(seg: str, rates: dict) -> pd.Series | None:
+    lr = long_rate(seg, rates)
+    if lr is None or not len(lr):
+        return None
+    w = lr.dropna().resample("W-FRI").last().ffill(limit=6)
+    return w.where(w > 0).rolling(8, min_periods=4).mean()
+
+
+def trend_ok(seg: str, rates: dict, idx: pd.DatetimeIndex) -> tuple[pd.Series, pd.Series]:
+    """(sell_ok, buy_ok) per week: the 8-week average rate has stopped rising / falling
+    versus CONFIRM weeks earlier. Sectors need a majority of their members. Unknown = allowed."""
+    members = SECTORS.get(seg, [seg])
+    sells, buys = [], []
+    for m in members:
+        r8 = _rate8(m, rates)
+        if r8 is None:
+            continue
+        prev = r8.shift(CONFIRM)
+        known = r8.notna() & prev.notna()
+        sells.append(((r8 <= prev) | ~known).astype(float).reindex(idx).ffill(limit=2))
+        buys.append(((r8 >= prev) | ~known).astype(float).reindex(idx).ffill(limit=2))
+    if not sells:
+        allow = pd.Series(True, index=idx)
+        return allow, allow
+    s = pd.concat(sells, axis=1).mean(axis=1).fillna(1.0) >= 0.5
+    b = pd.concat(buys, axis=1).mean(axis=1).fillna(1.0) >= 0.5
+    return s, b
+
+
+def phases(seg: str, scored: dict, rates: dict, h: pd.Series) -> pd.Series:
+    """The full rule for one segment or sector: heat bands, 10-year peak override, trend confirmation."""
+    so, bo = trend_ok(seg, rates, h.index)
+    return track(h, peak_trigger(seg, scored, rates, h), so, bo)
+
+
+def track(h: pd.Series, peak: pd.Series | None = None, sell_ok: pd.Series | None = None,
+          buy_ok: pd.Series | None = None) -> pd.Series:
     """Phase per week: 1 Accumulate, 0 Hold, -1 Sell into strength.
     `peak` (optional, aligned to h): weeks that also enter Sell under the
-    10-year earnings override; the 13-week minimum stay still applies."""
+    10-year earnings override; the 13-week minimum stay still applies.
+    `sell_ok` / `buy_ok` (optional): a new Sell / Accumulate is only entered on weeks
+    where these are True (trend confirmation); leaving a phase is never blocked."""
     a, b, c, e, dwell = (RULE[k] for k in ("buy_in", "buy_out", "sell_in", "sell_out", "dwell"))
     out = np.zeros(len(h), dtype=int)
     state = since = 0
     pk = peak.reindex(h.index).fillna(False).values if peak is not None else None
+    so = sell_ok.reindex(h.index).fillna(True).values if sell_ok is not None else None
+    bo = buy_ok.reindex(h.index).fillna(True).values if buy_ok is not None else None
     for i, v in enumerate(h.values):
         since += 1
         new = state
@@ -137,6 +188,10 @@ def track(h: pd.Series, peak: pd.Series | None = None) -> pd.Series:
             new = 1 if v <= a else 0
         if pk is not None and pk[i] and state >= 0 and new >= 0:
             new = -1
+        if new == -1 and state != -1 and so is not None and not so[i]:
+            new = state
+        if new == 1 and state != 1 and bo is not None and not bo[i]:
+            new = state
         if new != state and since >= dwell:
             state, since = new, 0
         out[i] = state
@@ -159,7 +214,8 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
     if h is None or len(h) < 52:
         return None
     pk = peak_trigger(seg, scored, rates, h)
-    p = track(h, pk)
+    so, bo = trend_ok(seg, rates, h.index)
+    p = track(h, pk, so, bo)
     now = int(p.iloc[-1])
     start = p.index[-1]
     for d, v in zip(p.index[::-1], p.values[::-1]):
@@ -179,6 +235,16 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
                   "heat fell under 35 earlier; the 13-week minimum stay delayed the switch")
     else:
         reason = "heat between the buy and sell lines"
+        hn = float(h.iloc[-1])
+        if hn >= RULE["sell_in"]:
+            reason = "rates are high but still rising: the rule waits for the rise to stall before selling"
+        elif hn <= RULE["buy_in"]:
+            reason = "rates are low but still falling: the rule waits for the fall to stop before buying"
+    trend = None
+    r8 = _rate8(seg, rates) if seg not in SECTORS else None
+    if r8 is not None and len(r8.dropna()) > CONFIRM:
+        r = r8.dropna()
+        trend = round(float((r.iloc[-1] / r.iloc[-1 - CONFIRM] - 1) * 100), 1)
     ep10 = None
     if lr is not None and len(lr):
         e10 = earnings_pct(lr, PEAK["window"]).reindex(h.index).ffill(limit=2)
@@ -195,4 +261,5 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
             "earnings_proxy": "Baltic Dirty Tanker Index" if LONG_PROXY.get(seg) == "bdti" else None,
             "history_from": h.index[0].strftime("%Y-%m-%d"),
             "changes": [{"week": d.strftime("%Y-%m-%d"), "phase": NAMES[int(v)]} for d, v in changes.items()][-12:],
-            "rule": dict(RULE, peak_10y_pct=PEAK["pct"], peak_min_heat=PEAK["heat"])}
+            "trend_8w_pct": trend,
+            "rule": dict(RULE, peak_10y_pct=PEAK["pct"], peak_min_heat=PEAK["heat"], confirm_weeks=CONFIRM)}
