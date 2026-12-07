@@ -67,7 +67,9 @@ def main() -> int:
         try:
             asof = dt.date.fromisoformat(str(m)[:10])
             age = (dt.datetime.now(dt.timezone.utc).date() - asof).days
-            ok &= _check("market_as_of", 0 <= age <= 10, f"{asof} is {age} days old (UTC today, limit 10)")
+            # Weeks are labelled by their Friday (resample W-FRI), so mid-week data carries this
+            # week's Friday: up to 6 days ahead is the current week, not a future date.
+            ok &= _check("market_as_of", -6 <= age <= 10, f"{asof} is {age} days old (UTC today; current week's Friday to 10 days)")
         except ValueError:
             ok &= _check("market_as_of", False, f"unparseable value {m!r}")
     else:
