@@ -20,7 +20,7 @@ import pandas as pd
 from scripts.intel.ask import NARRATIVE_Q
 from scripts.intel.common import SEG_LABEL, SITE, utc_now
 from scripts.intel.pulse import load_units, _clean_text
-from scripts.sentiment.score_v2 import get_provider
+from scripts.sentiment.score_v2 import get_providers
 
 KEYS = {
     "s1-orderbook-dry": (["orderbook", "order book", "newbuilding", "deliveries", "fleet growth", "contracting"], ["capesize", "panamax", "supramax", "handysize", "sp"]),
@@ -78,7 +78,8 @@ def ground(text: str, cited: list[dict]) -> bool:
 
 
 def run():
-    prov = get_provider()
+    provs = get_providers(first="github")
+    print("[ask_llm] providers: " + ", ".join(f"{p.name}:{p.model}" for p in provs))
     units = load_units()
     cutoff = units.published.max() - pd.Timedelta(days=90)
     p = SITE / "ask_narratives.json"
@@ -98,11 +99,18 @@ def run():
         body = "\n\n".join(f"[{i + 1}] {e['desk']} · {e['segment']} · {e['date']}\n{e['text']}" for i, e in enumerate(ev))
         msgs = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": f"Question: {question}\n\nExcerpts:\n{body}\n\nReturn json only."}]
-        try:
-            txt = prov.chat(msgs, max_tokens=900)
-            obj = json.loads(re.search(r"\{[\s\S]*\}", txt).group(0))
-        except Exception as e:
-            print(f"[ask_llm] {qid}: failed {e} (keeping previous if present)")
+        obj, errs = None, []
+        for prov in list(provs):
+            try:
+                txt = prov.chat(msgs, max_tokens=900)
+                obj = json.loads(re.search(r"\{[\s\S]*\}", txt).group(0))
+                break
+            except Exception as e:  # auth/quota/exhausted: fail over, and stop using a provider that failed
+                errs.append(f"{prov.name}: {e}")
+                if len(provs) > 1:
+                    provs.remove(prov)
+        if obj is None:
+            print(f"[ask_llm] {qid}: failed {'; '.join(errs)} (keeping previous if present)")
             continue
 
         def keep(s):
@@ -134,7 +142,7 @@ def run():
         fresh += 1
         print(f"[ask_llm] {qid}: ok ({len(ev)} excerpts, {len(cites)} cited)")
     p.write_text(json.dumps({"built_utc": utc_now(), "items": out}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[ask_llm] wrote {len(out)} narratives ({fresh} refreshed), cost~{prov.cost:.4f}")
+    print(f"[ask_llm] wrote {len(out)} narratives ({fresh} refreshed), cost~{sum(p.cost for p in provs):.4f}")
     return 0
 
 

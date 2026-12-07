@@ -146,20 +146,28 @@
     pill.setAttribute('aria-label', 'Broker report pipeline status: ' + s.ok + ' of ' + s.active + ' pipelines OK, ' + plural(s.warn, 'warning') + ', ' + s.stale + ' stale. Open details.');
   }
 
+  /* The pill lives in the Intelligence tab's sub-bar, not the global header (owner, 2026-12-07).
+     That sub-bar is built lazily when the tab first opens, so wait for it. */
+  var waitingForHost = false;
+  function intelHost() { return document.querySelector('#tab-intelligence .ix-subbar > div:last-child'); }
   function mountPill() {
     if (pill || !document.body) return;
+    var host = intelHost();
+    if (!host) {
+      if (!waitingForHost && window.MutationObserver) {
+        waitingForHost = true;
+        var mo = new MutationObserver(function () { if (intelHost()) { mo.disconnect(); waitingForHost = false; mountPill(); } });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
+      return;
+    }
     pill = document.createElement('button');
     pill.type = 'button';
     pill.className = 'ps-pill';
     pill.id = 'pipelineStatusPill';
     pill.setAttribute('aria-haspopup', 'dialog');
     pill.setAttribute('aria-expanded', 'false');
-    var anchor = document.getElementById('updatedAt');
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(pill, anchor.nextSibling);
-    else {
-      var bar = document.querySelector('.index-bar') || document.querySelector('.header');
-      if (bar) bar.appendChild(pill);
-    }
+    host.insertBefore(pill, host.firstChild);
     pill.addEventListener('click', function () { if (isOpen) close(); else open(); });
     renderPill();
   }

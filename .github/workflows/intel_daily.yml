@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  models: read  # GitHub Models for scripts/intel/ask_llm.py (free, uses GITHUB_TOKEN)
 
 concurrency:
   group: intel-daily
@@ -92,16 +93,17 @@ jobs:
 
       - name: Refresh Desk Q&A narrative cards (Fleet & Supply / Cargo & Macro)
         if: ${{ github.event.inputs.skip_scoring != 'true' }}
+        # GitHub Models (this job's GITHUB_TOKEN + `models: read`) first: free, nothing to rotate.
+        # Key secrets, when present, are fail-over only.
         env:
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AMD_TOKENLAB_API_KEY_1: ${{ secrets.AMD_TOKENLAB_API_KEY_1 }}
           AMD_TOKENLAB_API_KEY_11: ${{ secrets.AMD_TOKENLAB_API_KEY_11 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          if [ -n "${AMD_TOKENLAB_API_KEY_1}${AMD_TOKENLAB_API_KEY_11}" ]; then
-            python -m scripts.intel.ask_llm \
-              || echo "::warning::ask_llm failed (key expired or rate-limited?); keeping previously committed ask_narratives.json."
-          else
-            echo "::warning::No AMD_TOKENLAB_API_KEY_* secret; keeping previously committed ask_narratives.json."
-          fi
+          python -m scripts.intel.ask_llm \
+            || echo "::warning::ask_llm failed on every provider; keeping previously committed ask_narratives.json."
 
       - name: Build Intelligence data
         run: python -m scripts.intel.build

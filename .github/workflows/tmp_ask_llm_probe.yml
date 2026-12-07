@@ -1,0 +1,21 @@
+# TEMPORARY: proves ask_llm runs on GitHub Models in CI. Delete before merge.
+name: tmp ask_llm probe
+on:
+  pull_request:
+    paths: ['scripts/intel/ask_llm.py', '.github/workflows/tmp_ask_llm_probe.yml']
+permissions:
+  contents: read
+  models: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pandas pyarrow numpy
+      - env:
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m scripts.intel.ask_llm
+          git diff --stat data/kb_site/ask_narratives.json
