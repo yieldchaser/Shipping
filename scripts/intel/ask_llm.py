@@ -78,7 +78,7 @@ def ground(text: str, cited: list[dict]) -> bool:
 
 
 def run():
-    provs = get_providers(first="github")
+    provs = get_providers()
     print("[ask_llm] providers: " + ", ".join(f"{p.name}:{p.model}" for p in provs))
     units = load_units()
     cutoff = units.published.max() - pd.Timedelta(days=90)

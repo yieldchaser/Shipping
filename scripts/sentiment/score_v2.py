@@ -226,19 +226,18 @@ def get_provider(prefer: str | None = None) -> Provider:
 def get_providers(first: str | None = None) -> list[Provider]:
     """Every configured provider, `first` (by name) moved to the front, for callers that fail over.
 
-    Includes GitHub Models, which needs no key we supply: inside GitHub Actions the workflow's own
-    GITHUB_TOKEN works when the job grants `permissions: models: read` (free tier, rate-limited).
+    Key-based providers come first when a secret is set; LOCAL_LLM_URL (an OpenAI-compatible server
+    started in the job, e.g. Ollama on the runner) is the keyless provider that never expires.
     """
     cands = []
-    tok = os.environ.get("GITHUB_MODELS_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if tok:
-        cands.append(Provider("github", "https://models.github.ai/inference/chat/completions",
-                              os.environ.get("ASK_GH_MODEL", "openai/gpt-4.1"), [tok], 10))
     for name in ("amd", "groq", "openrouter", "gemini"):
         try:
             cands.append(get_provider(prefer=name))
         except RuntimeError:
             break
+    if os.environ.get("LOCAL_LLM_URL"):
+        cands.append(Provider("local", os.environ["LOCAL_LLM_URL"].rstrip("/") + "/chat/completions",
+                              os.environ.get("LOCAL_LLM_MODEL", "qwen2.5:3b"), ["local"], 600))
     seen, out = set(), []
     for c in cands:
         if c.name not in seen:
@@ -247,7 +246,7 @@ def get_providers(first: str | None = None) -> list[Provider]:
     if first:
         out.sort(key=lambda c: c.name != first)
     if not out:
-        raise RuntimeError("no LLM provider configured (set GITHUB_TOKEN with models: read, or an API key)")
+        raise RuntimeError("no LLM provider configured (set LOCAL_LLM_URL or an API key)")
     return out
 
 

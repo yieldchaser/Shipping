@@ -5,7 +5,6 @@ on:
     paths: ['scripts/intel/ask_llm.py', '.github/workflows/tmp_ask_llm_probe.yml']
 permissions:
   contents: read
-  models: read
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -15,7 +14,11 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install pandas pyarrow numpy
       - env:
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOCAL_LLM_URL: http://127.0.0.1:11434/v1
+          LOCAL_LLM_MODEL: qwen2.5:3b
         run: |
-          python -m scripts.intel.ask_llm
-          git diff --stat data/kb_site/ask_narratives.json
+          curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1
+          (ollama serve >/dev/null 2>&1 &) ; sleep 5
+          ollama pull "$LOCAL_LLM_MODEL" >/dev/null 2>&1
+          time python -m scripts.intel.ask_llm
+          git diff data/kb_site/ask_narratives.json | head -60
