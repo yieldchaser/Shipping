@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-10-19T08:03:26.128503+00:00",
+  "generated_at": "2026-12-07T05:17:15.087310+00:00",
   "source": "General Administration of Customs of the People's Republic of China (GACC)",
-  "api_provider": "chinadata.live / api/v2",
+  "api_provider": "chinadata.live SSR + trade-page-data (2026-12-02T143831Z)",
   "commodities": {
     "2601": {
       "commodity": "Iron ore",
@@ -9,77 +9,107 @@
       "shipping_class": "Capesize",
       "rationale": "Primary Capesize driver; captures Australia C5 vs Brazil C3 origin split",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 3527,
-        "partner_count": 42,
-        "total_value_usd": 1087320273514,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 108,
+        "total_value_usd": 1299922015734,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Australia",
-          "share_pct": 61.06,
-          "value_usd": 663897100131
+          "share_pct": 61.1,
+          "value_usd": 794232393903
         },
         {
           "partner": "Brazil",
-          "share_pct": 21.53,
-          "value_usd": 234142503747
+          "share_pct": 21.61,
+          "value_usd": 280848467779
         },
         {
           "partner": "South Africa",
-          "share_pct": 3.73,
-          "value_usd": 40600285399
+          "share_pct": 3.91,
+          "value_usd": 50883682361
         },
         {
           "partner": "India",
-          "share_pct": 2.2,
-          "value_usd": 23972894148
+          "share_pct": 2.06,
+          "value_usd": 26814649844
         },
         {
           "partner": "Peru",
-          "share_pct": 1.82,
-          "value_usd": 19829967090
+          "share_pct": 1.71,
+          "value_usd": 22280811339
         }
       ],
       "latest_partners": [
         {
           "partner": "Australia",
-          "share_pct": 55.5,
-          "value_usd": 5751779666,
+          "share_pct": 60.23,
+          "value_usd": 5967885930,
           "rank": 1
         },
         {
           "partner": "Brazil",
-          "share_pct": 25.58,
-          "value_usd": 2651207144,
+          "share_pct": 21.63,
+          "value_usd": 2142813163,
           "rank": 2
         },
         {
           "partner": "South Africa",
-          "share_pct": 3.09,
-          "value_usd": 320694653,
+          "share_pct": 4.16,
+          "value_usd": 412525494,
           "rank": 3
         },
         {
-          "partner": "Peru",
-          "share_pct": 2.01,
-          "value_usd": 208271399,
+          "partner": "Guinea",
+          "share_pct": 2.88,
+          "value_usd": 285296267,
           "rank": 4
         },
         {
-          "partner": "Guinea",
-          "share_pct": 1.93,
-          "value_usd": 200191976,
+          "partner": "Canada",
+          "share_pct": 1.65,
+          "value_usd": 163062990,
           "rank": 5
+        },
+        {
+          "partner": "Peru",
+          "share_pct": 1.51,
+          "value_usd": 149318505,
+          "rank": 6
+        },
+        {
+          "partner": "Russia",
+          "share_pct": 1.26,
+          "value_usd": 124733983,
+          "rank": 7
+        },
+        {
+          "partner": "Chile",
+          "share_pct": 1.12,
+          "value_usd": 110653352,
+          "rank": 8
+        },
+        {
+          "partner": "Mauritania",
+          "share_pct": 0.84,
+          "value_usd": 83034043,
+          "rank": 9
+        },
+        {
+          "partner": "Sierra Leone",
+          "share_pct": 0.73,
+          "value_usd": 72403459,
+          "rank": 10
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/2601?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/2601/?flow=import"
     },
     "2701": {
       "commodity": "Coal",
@@ -87,77 +117,95 @@
       "shipping_class": "Panamax / Supramax",
       "rationale": "Key Panamax/Supramax lane; Indonesia & Australia thermal/coking coal imports",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 1287,
-        "partner_count": 19,
-        "total_value_usd": 241297805080,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 59,
+        "total_value_usd": 289373617222,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
-          "partner": "Russia",
-          "share_pct": 26.86,
-          "value_usd": 64819223245
+          "partner": "Australia",
+          "share_pct": 28.3,
+          "value_usd": 81902101107
         },
         {
-          "partner": "Australia",
-          "share_pct": 24.12,
-          "value_usd": 58200705317
+          "partner": "Russia",
+          "share_pct": 24.79,
+          "value_usd": 71749561899
         },
         {
           "partner": "Indonesia",
-          "share_pct": 19.0,
-          "value_usd": 45849539652
+          "share_pct": 18.16,
+          "value_usd": 52556441831
         },
         {
           "partner": "Mongolia",
-          "share_pct": 17.54,
-          "value_usd": 42333570715
+          "share_pct": 16.37,
+          "value_usd": 47374867408
         },
         {
           "partner": "Canada",
-          "share_pct": 6.34,
-          "value_usd": 15296100980
+          "share_pct": 6.07,
+          "value_usd": 17561239623
         }
       ],
       "latest_partners": [
         {
-          "partner": "Russia",
-          "share_pct": 32.31,
-          "value_usd": 1053704700,
+          "partner": "Australia",
+          "share_pct": 38.9,
+          "value_usd": 1567185225,
           "rank": 1
         },
         {
-          "partner": "Australia",
-          "share_pct": 29.76,
-          "value_usd": 970432222,
+          "partner": "Russia",
+          "share_pct": 31.08,
+          "value_usd": 1251965505,
           "rank": 2
         },
         {
           "partner": "Mongolia",
-          "share_pct": 21.08,
-          "value_usd": 687577806,
+          "share_pct": 15.46,
+          "value_usd": 622900473,
           "rank": 3
         },
         {
           "partner": "Indonesia",
-          "share_pct": 8.02,
-          "value_usd": 261540502,
+          "share_pct": 8.92,
+          "value_usd": 359472474,
           "rank": 4
         },
         {
           "partner": "Canada",
-          "share_pct": 5.3,
-          "value_usd": 172913519,
+          "share_pct": 5.13,
+          "value_usd": 206629561,
           "rank": 5
+        },
+        {
+          "partner": "Malaysia",
+          "share_pct": 0.12,
+          "value_usd": 4999649,
+          "rank": 6
+        },
+        {
+          "partner": "Kyrgyzstan",
+          "share_pct": 0.02,
+          "value_usd": 607210,
+          "rank": 7
+        },
+        {
+          "partner": "United States",
+          "share_pct": 0.0,
+          "value_usd": 2214,
+          "rank": 8
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/2701?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/2701/?flow=import"
     },
     "26060000": {
       "commodity": "Bauxite",
@@ -165,77 +213,89 @@
       "shipping_class": "Capesize / Supramax",
       "rationale": "Validates Guinea mirror from demand side; Guinea SMB/Chalco destination",
       "coverage": {
-        "first_month": "2021-01",
-        "latest_month": "2026-08",
-        "rows": 630,
-        "partner_count": 18,
-        "total_value_usd": 57241192809,
-        "observed_month_count": 68,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 49,
+        "total_value_usd": 83073162483,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 68,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Guinea",
-          "share_pct": 72.08,
-          "value_usd": 41257599849
+          "share_pct": 63.11,
+          "value_usd": 52429081845
         },
         {
           "partner": "Australia",
-          "share_pct": 19.3,
-          "value_usd": 11049247648
+          "share_pct": 23.16,
+          "value_usd": 19242589522
         },
         {
-          "partner": "T\u00fcrkiye",
-          "share_pct": 1.05,
-          "value_usd": 603885534
+          "partner": "Indonesia",
+          "share_pct": 5.16,
+          "value_usd": 4286894251
         },
         {
-          "partner": "Laos",
-          "share_pct": 0.48,
-          "value_usd": 273672168
+          "partner": "Malaysia",
+          "share_pct": 2.26,
+          "value_usd": 1876118815
         },
         {
-          "partner": "Guyana",
-          "share_pct": 0.41,
-          "value_usd": 236516567
+          "partner": "Brazil",
+          "share_pct": 1.35,
+          "value_usd": 1125108837
         }
       ],
       "latest_partners": [
         {
           "partner": "Guinea",
-          "share_pct": 78.33,
-          "value_usd": 793937233,
+          "share_pct": 80.19,
+          "value_usd": 1079096016,
           "rank": 1
         },
         {
           "partner": "Australia",
-          "share_pct": 17.95,
-          "value_usd": 181937359,
+          "share_pct": 16.8,
+          "value_usd": 226112244,
           "rank": 2
         },
         {
-          "partner": "Guyana",
-          "share_pct": 1.52,
-          "value_usd": 15392209,
+          "partner": "Türkiye",
+          "share_pct": 1.04,
+          "value_usd": 13994354,
           "rank": 3
         },
         {
           "partner": "Laos",
-          "share_pct": 0.81,
-          "value_usd": 8189409,
+          "share_pct": 0.8,
+          "value_usd": 10827957,
           "rank": 4
         },
         {
-          "partner": "T\u00fcrkiye",
-          "share_pct": 0.69,
-          "value_usd": 7030913,
+          "partner": "Guyana",
+          "share_pct": 0.72,
+          "value_usd": 9653325,
           "rank": 5
+        },
+        {
+          "partner": "Brazil",
+          "share_pct": 0.0,
+          "value_usd": 3891,
+          "rank": 6
+        },
+        {
+          "partner": "Malaysia",
+          "share_pct": 0.0,
+          "value_usd": 112,
+          "rank": 7
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/26060000?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/26060000/?flow=import"
     },
     "28182000": {
       "commodity": "Alumina",
@@ -243,77 +303,95 @@
       "shipping_class": "Handymax / Supramax",
       "rationale": "Pairs with bauxite; smelter feed imports",
       "coverage": {
-        "first_month": "2021-01",
-        "latest_month": "2026-08",
-        "rows": 1397,
-        "partner_count": 24,
-        "total_value_usd": 5689600004,
-        "observed_month_count": 68,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 60,
+        "total_value_usd": 11628320087,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 68,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Australia",
-          "share_pct": 50.53,
-          "value_usd": 2874734029
+          "share_pct": 51.56,
+          "value_usd": 5995387663
         },
         {
           "partner": "Indonesia",
-          "share_pct": 15.2,
-          "value_usd": 864657221
+          "share_pct": 11.69,
+          "value_usd": 1359325968
+        },
+        {
+          "partner": "Vietnam",
+          "share_pct": 9.96,
+          "value_usd": 1158641405
         },
         {
           "partner": "Japan",
-          "share_pct": 6.84,
-          "value_usd": 389284445
+          "share_pct": 5.64,
+          "value_usd": 656378992
         },
         {
-          "partner": "Germany",
-          "share_pct": 5.79,
-          "value_usd": 329498385
-        },
-        {
-          "partner": "France",
-          "share_pct": 2.46,
-          "value_usd": 139860199
+          "partner": "India",
+          "share_pct": 5.6,
+          "value_usd": 651242548
         }
       ],
       "latest_partners": [
         {
           "partner": "Australia",
-          "share_pct": 51.8,
-          "value_usd": 72311282,
+          "share_pct": 67.92,
+          "value_usd": 49066450,
           "rank": 1
         },
         {
-          "partner": "Indonesia",
-          "share_pct": 34.99,
-          "value_usd": 48841297,
+          "partner": "Japan",
+          "share_pct": 17.25,
+          "value_usd": 12464917,
           "rank": 2
         },
         {
-          "partner": "Japan",
-          "share_pct": 7.0,
-          "value_usd": 9777619,
+          "partner": "France",
+          "share_pct": 4.56,
+          "value_usd": 3296150,
           "rank": 3
         },
         {
           "partner": "Germany",
-          "share_pct": 2.52,
-          "value_usd": 3521197,
+          "share_pct": 4.09,
+          "value_usd": 2955773,
           "rank": 4
         },
         {
-          "partner": "France",
-          "share_pct": 2.08,
-          "value_usd": 2909166,
+          "partner": "United States",
+          "share_pct": 2.28,
+          "value_usd": 1643872,
           "rank": 5
+        },
+        {
+          "partner": "South Korea",
+          "share_pct": 2.05,
+          "value_usd": 1481038,
+          "rank": 6
+        },
+        {
+          "partner": "Indonesia",
+          "share_pct": 1.02,
+          "value_usd": 736907,
+          "rank": 7
+        },
+        {
+          "partner": "Taiwan",
+          "share_pct": 0.1,
+          "value_usd": 72246,
+          "rank": 8
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/28182000?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/28182000/?flow=import"
     },
     "1201": {
       "commodity": "Soybeans",
@@ -321,77 +399,95 @@
       "shipping_class": "Panamax",
       "rationale": "Major Panamax agricultural demand; Brazil vs US seasonal swing",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 876,
-        "partner_count": 12,
-        "total_value_usd": 423760435364,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 27,
+        "total_value_usd": 541809397229,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Brazil",
-          "share_pct": 67.85,
-          "value_usd": 287516785458
+          "share_pct": 64.53,
+          "value_usd": 349654664299
         },
         {
           "partner": "United States",
-          "share_pct": 23.41,
-          "value_usd": 99216708832
+          "share_pct": 25.75,
+          "value_usd": 139499802152
         },
         {
           "partner": "Argentina",
-          "share_pct": 4.91,
-          "value_usd": 20822371318
+          "share_pct": 5.71,
+          "value_usd": 30961862123
         },
         {
           "partner": "Uruguay",
-          "share_pct": 1.54,
-          "value_usd": 6532674887
+          "share_pct": 1.75,
+          "value_usd": 9475046644
         },
         {
           "partner": "Canada",
-          "share_pct": 1.31,
-          "value_usd": 5563784073
+          "share_pct": 1.39,
+          "value_usd": 7520246587
         }
       ],
       "latest_partners": [
         {
           "partner": "Brazil",
-          "share_pct": 87.41,
-          "value_usd": 5112115282,
+          "share_pct": 90.79,
+          "value_usd": 3465499398,
           "rank": 1
         },
         {
-          "partner": "Argentina",
-          "share_pct": 7.17,
-          "value_usd": 419434087,
+          "partner": "Uruguay",
+          "share_pct": 3.92,
+          "value_usd": 149810053,
           "rank": 2
         },
         {
-          "partner": "Uruguay",
-          "share_pct": 2.37,
-          "value_usd": 138398449,
+          "partner": "United States",
+          "share_pct": 2.35,
+          "value_usd": 89894723,
           "rank": 3
         },
         {
-          "partner": "United States",
-          "share_pct": 1.66,
-          "value_usd": 97237326,
+          "partner": "Russia",
+          "share_pct": 1.76,
+          "value_usd": 67230109,
           "rank": 4
         },
         {
-          "partner": "Russia",
-          "share_pct": 1.13,
-          "value_usd": 66049557,
+          "partner": "Argentina",
+          "share_pct": 0.99,
+          "value_usd": 37915680,
           "rank": 5
+        },
+        {
+          "partner": "Canada",
+          "share_pct": 0.13,
+          "value_usd": 4987143,
+          "rank": 6
+        },
+        {
+          "partner": "Ukraine",
+          "share_pct": 0.02,
+          "value_usd": 820753,
+          "rank": 7
+        },
+        {
+          "partner": "Ethiopia",
+          "share_pct": 0.01,
+          "value_usd": 255358,
+          "rank": 8
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/1201?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/1201/?flow=import"
     },
     "2709": {
       "commodity": "Crude oil",
@@ -399,77 +495,107 @@
       "shipping_class": "VLCC",
       "rationale": "Key VLCC driver; Arabian Gulf & Atlantic Basin flows into China",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 3187,
-        "partner_count": 41,
-        "total_value_usd": 2441158142557,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 74,
+        "total_value_usd": 2916622492155,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Russia",
-          "share_pct": 17.2,
-          "value_usd": 419858382292
+          "share_pct": 16.91,
+          "value_usd": 493164039294
         },
         {
           "partner": "Saudi Arabia",
-          "share_pct": 15.51,
-          "value_usd": 378548382371
+          "share_pct": 15.24,
+          "value_usd": 444437039841
         },
         {
           "partner": "Iraq",
-          "share_pct": 10.0,
-          "value_usd": 244143596460
+          "share_pct": 9.9,
+          "value_usd": 288768309613
         },
         {
-          "partner": "Brazil",
-          "share_pct": 7.33,
-          "value_usd": 179034643348
+          "partner": "Angola",
+          "share_pct": 7.54,
+          "value_usd": 219785788274
         },
         {
           "partner": "Oman",
-          "share_pct": 7.25,
-          "value_usd": 177015408471
+          "share_pct": 7.42,
+          "value_usd": 216558377858
         }
       ],
       "latest_partners": [
         {
           "partner": "Russia",
-          "share_pct": 28.49,
-          "value_usd": 6473746820,
+          "share_pct": 22.66,
+          "value_usd": 7738818283,
           "rank": 1
         },
         {
-          "partner": "Brazil",
-          "share_pct": 10.22,
-          "value_usd": 2322575270,
+          "partner": "Saudi Arabia",
+          "share_pct": 19.95,
+          "value_usd": 6811882248,
           "rank": 2
         },
         {
-          "partner": "Saudi Arabia",
-          "share_pct": 8.41,
-          "value_usd": 1910341446,
+          "partner": "Iraq",
+          "share_pct": 12.12,
+          "value_usd": 4139975330,
           "rank": 3
         },
         {
-          "partner": "Indonesia",
-          "share_pct": 8.19,
-          "value_usd": 1861592636,
+          "partner": "Brazil",
+          "share_pct": 8.87,
+          "value_usd": 3027854737,
           "rank": 4
         },
         {
           "partner": "UAE",
-          "share_pct": 7.92,
-          "value_usd": 1798921140,
+          "share_pct": 8.77,
+          "value_usd": 2994826802,
           "rank": 5
+        },
+        {
+          "partner": "Angola",
+          "share_pct": 5.16,
+          "value_usd": 1763027652,
+          "rank": 6
+        },
+        {
+          "partner": "Oman",
+          "share_pct": 3.58,
+          "value_usd": 1220953646,
+          "rank": 7
+        },
+        {
+          "partner": "Kuwait",
+          "share_pct": 3.07,
+          "value_usd": 1047026172,
+          "rank": 8
+        },
+        {
+          "partner": "Canada",
+          "share_pct": 2.98,
+          "value_usd": 1018471376,
+          "rank": 9
+        },
+        {
+          "partner": "Malaysia",
+          "share_pct": 1.84,
+          "value_usd": 629186778,
+          "rank": 10
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/2709?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/2709/?flow=import"
     },
     "2711": {
       "commodity": "LNG / LPG",
@@ -477,77 +603,107 @@
       "shipping_class": "Gas carrier",
       "rationale": "Seaborne LNG and LPG import demand from Australia, Qatar, US",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 2865,
-        "partner_count": 34,
-        "total_value_usd": 607007364459,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 73,
+        "total_value_usd": 704666242478,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Australia",
-          "share_pct": 19.73,
-          "value_usd": 119791432785
-        },
-        {
-          "partner": "Qatar",
-          "share_pct": 12.9,
-          "value_usd": 78296861298
+          "share_pct": 19.17,
+          "value_usd": 135072748972
         },
         {
           "partner": "Turkmenistan",
-          "share_pct": 11.98,
-          "value_usd": 72737809320
+          "share_pct": 13.35,
+          "value_usd": 94078498357
+        },
+        {
+          "partner": "Qatar",
+          "share_pct": 12.73,
+          "value_usd": 89735016528
         },
         {
           "partner": "Russia",
-          "share_pct": 11.18,
-          "value_usd": 67839219033
+          "share_pct": 10.28,
+          "value_usd": 72459102898
         },
         {
           "partner": "United States",
-          "share_pct": 10.39,
-          "value_usd": 63052295994
+          "share_pct": 10.04,
+          "value_usd": 70755375554
         }
       ],
       "latest_partners": [
         {
           "partner": "Russia",
-          "share_pct": 21.22,
-          "value_usd": 1634390259,
+          "share_pct": 22.6,
+          "value_usd": 1895693982,
           "rank": 1
         },
         {
           "partner": "Australia",
-          "share_pct": 19.57,
-          "value_usd": 1507267712,
+          "share_pct": 20.52,
+          "value_usd": 1721150079,
           "rank": 2
         },
         {
           "partner": "United States",
-          "share_pct": 12.77,
-          "value_usd": 983080131,
+          "share_pct": 15.29,
+          "value_usd": 1282314231,
           "rank": 3
         },
         {
           "partner": "Turkmenistan",
-          "share_pct": 10.21,
-          "value_usd": 785859398,
+          "share_pct": 9.74,
+          "value_usd": 817279181,
           "rank": 4
         },
         {
           "partner": "Malaysia",
-          "share_pct": 9.29,
-          "value_usd": 715718348,
+          "share_pct": 6.58,
+          "value_usd": 551737109,
           "rank": 5
+        },
+        {
+          "partner": "Qatar",
+          "share_pct": 6.22,
+          "value_usd": 521504548,
+          "rank": 6
+        },
+        {
+          "partner": "Canada",
+          "share_pct": 4.27,
+          "value_usd": 357806474,
+          "rank": 7
+        },
+        {
+          "partner": "Brunei",
+          "share_pct": 2.66,
+          "value_usd": 223475055,
+          "rank": 8
+        },
+        {
+          "partner": "Oman",
+          "share_pct": 2.13,
+          "value_usd": 178651843,
+          "rank": 9
+        },
+        {
+          "partner": "Kuwait",
+          "share_pct": 1.98,
+          "value_usd": 166062745,
+          "rank": 10
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/2711?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/2711/?flow=import"
     },
     "3102": {
       "commodity": "Fertiliser (Nitrogenous)",
@@ -555,77 +711,101 @@
       "shipping_class": "Handysize / Supramax",
       "rationale": "Minor bulk chemical fertilisers",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 1493,
-        "partner_count": 20,
-        "total_value_usd": 285168895,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 59,
+        "total_value_usd": 336714794,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Germany",
-          "share_pct": 13.87,
-          "value_usd": 39552733
-        },
-        {
-          "partner": "Indonesia",
-          "share_pct": 13.48,
-          "value_usd": 38451289
+          "share_pct": 14.09,
+          "value_usd": 47448124
         },
         {
           "partner": "Norway",
-          "share_pct": 12.13,
-          "value_usd": 34591678
+          "share_pct": 13.16,
+          "value_usd": 44326636
+        },
+        {
+          "partner": "Indonesia",
+          "share_pct": 11.42,
+          "value_usd": 38451324
         },
         {
           "partner": "Italy",
-          "share_pct": 7.59,
-          "value_usd": 21649247
+          "share_pct": 6.79,
+          "value_usd": 22849946
         },
         {
           "partner": "Oman",
-          "share_pct": 6.78,
+          "share_pct": 5.74,
           "value_usd": 19325878
         }
       ],
       "latest_partners": [
         {
-          "partner": "Poland",
-          "share_pct": 22.69,
-          "value_usd": 200819,
+          "partner": "Norway",
+          "share_pct": 20.29,
+          "value_usd": 145698,
           "rank": 1
         },
         {
-          "partner": "Germany",
-          "share_pct": 19.19,
-          "value_usd": 169858,
+          "partner": "Netherlands",
+          "share_pct": 19.34,
+          "value_usd": 138879,
           "rank": 2
         },
         {
-          "partner": "United Kingdom",
-          "share_pct": 14.68,
-          "value_usd": 129955,
+          "partner": "Poland",
+          "share_pct": 17.45,
+          "value_usd": 125354,
           "rank": 3
         },
         {
-          "partner": "Netherlands",
-          "share_pct": 11.61,
-          "value_usd": 102795,
+          "partner": "United Kingdom",
+          "share_pct": 12.23,
+          "value_usd": 87819,
           "rank": 4
         },
         {
-          "partner": "Italy",
-          "share_pct": 7.78,
-          "value_usd": 68846,
+          "partner": "India",
+          "share_pct": 9.62,
+          "value_usd": 69096,
           "rank": 5
+        },
+        {
+          "partner": "Czech Republic",
+          "share_pct": 6.96,
+          "value_usd": 49972,
+          "rank": 6
+        },
+        {
+          "partner": "Germany",
+          "share_pct": 6.52,
+          "value_usd": 46822,
+          "rank": 7
+        },
+        {
+          "partner": "France",
+          "share_pct": 4.8,
+          "value_usd": 34448,
+          "rank": 8
+        },
+        {
+          "partner": "Japan",
+          "share_pct": 2.67,
+          "value_usd": 19204,
+          "rank": 9
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/3102?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/3102/?flow=import"
     },
     "3105": {
       "commodity": "Fertilisers (NPK)",
@@ -633,77 +813,107 @@
       "shipping_class": "Handysize / Supramax",
       "rationale": "Minor bulk compound fertilisers",
       "coverage": {
-        "first_month": "2018-01",
-        "latest_month": "2026-08",
-        "rows": 2958,
-        "partner_count": 34,
-        "total_value_usd": 6526596306,
-        "observed_month_count": 104,
+        "first_month": "2015-01",
+        "latest_month": "2026-10",
+        "rows": 142,
+        "partner_count": 68,
+        "total_value_usd": 8725029606,
+        "observed_month_count": 142,
         "confirmed_zero_months": [],
-        "updated_at": null
+        "source_scope_complete": true
       },
-      "total_monthly_points": 104,
-      "latest_month": "2026-08",
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
       "top_partners_all_time": [
         {
           "partner": "Norway",
-          "share_pct": 31.54,
-          "value_usd": 2058456981
+          "share_pct": 32.14,
+          "value_usd": 2804458451
         },
         {
           "partner": "Russia",
-          "share_pct": 18.19,
-          "value_usd": 1187124231
+          "share_pct": 18.53,
+          "value_usd": 1616711358
         },
         {
           "partner": "Belgium",
-          "share_pct": 16.63,
-          "value_usd": 1085125870
+          "share_pct": 16.35,
+          "value_usd": 1426559897
         },
         {
           "partner": "Finland",
-          "share_pct": 7.94,
-          "value_usd": 518420798
+          "share_pct": 7.57,
+          "value_usd": 660898764
         },
         {
           "partner": "Israel",
-          "share_pct": 4.01,
-          "value_usd": 261446506
+          "share_pct": 3.72,
+          "value_usd": 324615918
         }
       ],
       "latest_partners": [
         {
           "partner": "Norway",
-          "share_pct": 49.88,
-          "value_usd": 34414273,
+          "share_pct": 45.32,
+          "value_usd": 34418520,
           "rank": 1
         },
         {
           "partner": "Belgium",
-          "share_pct": 21.15,
-          "value_usd": 14589978,
+          "share_pct": 16.71,
+          "value_usd": 12689181,
           "rank": 2
         },
         {
           "partner": "Russia",
-          "share_pct": 8.7,
-          "value_usd": 5999013,
+          "share_pct": 14.49,
+          "value_usd": 11007600,
           "rank": 3
         },
         {
           "partner": "Israel",
-          "share_pct": 6.05,
-          "value_usd": 4173844,
+          "share_pct": 5.52,
+          "value_usd": 4189165,
           "rank": 4
         },
         {
           "partner": "Italy",
-          "share_pct": 3.43,
-          "value_usd": 2365741,
+          "share_pct": 4.72,
+          "value_usd": 3580700,
           "rank": 5
+        },
+        {
+          "partner": "Finland",
+          "share_pct": 3.35,
+          "value_usd": 2546513,
+          "rank": 6
+        },
+        {
+          "partner": "Spain",
+          "share_pct": 2.44,
+          "value_usd": 1850562,
+          "rank": 7
+        },
+        {
+          "partner": "Germany",
+          "share_pct": 2.05,
+          "value_usd": 1553864,
+          "rank": 8
+        },
+        {
+          "partner": "Japan",
+          "share_pct": 1.0,
+          "value_usd": 760464,
+          "rank": 9
+        },
+        {
+          "partner": "Netherlands",
+          "share_pct": 0.97,
+          "value_usd": 736175,
+          "rank": 10
         }
       ],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/3105?flow=import&period=all"
+      "source_url": "https://chinadata.live/china-trade/hs/3105/?flow=import"
     },
     "72": {
       "commodity": "Steel products",
@@ -711,16 +921,129 @@
       "shipping_class": "Supramax / Handysize",
       "rationale": "China seaborne steel export outbound driver for geared bulkers",
       "coverage": {
-        "first_period": "2018-01",
-        "latest_period": "2026-08",
-        "row_count": 104,
-        "scope": "Versioned release: HS2 monthly exports/imports across public partner countries from the pinned GACC source."
+        "first_month": "2018-01",
+        "latest_month": "2026-10",
+        "partner_count": 230,
+        "total_value_usd": 532679414707,
+        "observed_month_count": 106
       },
-      "total_monthly_points": 104,
-      "latest_month": null,
-      "top_partners_all_time": [],
-      "latest_partners": [],
-      "source_url": "https://chinadata.live/api/v2/trade/hs/72?flow=export&period=all"
+      "total_monthly_points": 142,
+      "latest_month": "2026-10",
+      "top_partners_all_time": [
+        {
+          "partner": "South Korea",
+          "share_pct": 8.92,
+          "value_usd": 47496316051
+        },
+        {
+          "partner": "Vietnam",
+          "share_pct": 8.39,
+          "value_usd": 44715717893
+        },
+        {
+          "partner": "Philippines",
+          "share_pct": 5.48,
+          "value_usd": 29191220846
+        },
+        {
+          "partner": "Thailand",
+          "share_pct": 5.41,
+          "value_usd": 28809336279
+        },
+        {
+          "partner": "Indonesia",
+          "share_pct": 5.12,
+          "value_usd": 27252066234
+        },
+        {
+          "partner": "Türkiye",
+          "share_pct": 3.47,
+          "value_usd": 18471102003
+        },
+        {
+          "partner": "India",
+          "share_pct": 3.37,
+          "value_usd": 17929961866
+        },
+        {
+          "partner": "Saudi Arabia",
+          "share_pct": 3.23,
+          "value_usd": 17223680288
+        },
+        {
+          "partner": "UAE",
+          "share_pct": 2.86,
+          "value_usd": 15232424869
+        },
+        {
+          "partner": "Brazil",
+          "share_pct": 2.66,
+          "value_usd": 14177555625
+        }
+      ],
+      "latest_partners": [
+        {
+          "partner": "South Korea",
+          "share_pct": 6.12,
+          "value_usd": 391464351,
+          "rank": 1
+        },
+        {
+          "partner": "Türkiye",
+          "share_pct": 6.0,
+          "value_usd": 383490648,
+          "rank": 2
+        },
+        {
+          "partner": "Vietnam",
+          "share_pct": 5.78,
+          "value_usd": 369540405,
+          "rank": 3
+        },
+        {
+          "partner": "Indonesia",
+          "share_pct": 5.09,
+          "value_usd": 325737013,
+          "rank": 4
+        },
+        {
+          "partner": "Saudi Arabia",
+          "share_pct": 4.44,
+          "value_usd": 283689842,
+          "rank": 5
+        },
+        {
+          "partner": "Philippines",
+          "share_pct": 4.31,
+          "value_usd": 275438431,
+          "rank": 6
+        },
+        {
+          "partner": "Thailand",
+          "share_pct": 4.23,
+          "value_usd": 270258242,
+          "rank": 7
+        },
+        {
+          "partner": "India",
+          "share_pct": 3.93,
+          "value_usd": 251085831,
+          "rank": 8
+        },
+        {
+          "partner": "Pakistan",
+          "share_pct": 3.0,
+          "value_usd": 191558192,
+          "rank": 9
+        },
+        {
+          "partner": "Japan",
+          "share_pct": 2.2,
+          "value_usd": 140607459,
+          "rank": 10
+        }
+      ],
+      "source_url": "https://chinadata.live/china-trade/hs/72/?flow=export"
     }
   }
 }

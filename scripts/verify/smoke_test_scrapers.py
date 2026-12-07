@@ -821,7 +821,11 @@ def test_china_customs_demand_live():
         rows = gacc.parse_table(url, month, "import", span)
         ore = [r for r in rows if r["commodity"].lower().startswith("iron ore")]
         assert ore, "iron ore line missing"
-        note = f"Latest {month}: iron ore {ore[0]['quantity_tonnes'] / 1e6:,.1f} Mt, ${ore[0]['value_usd'] / 1e6:,.1f}M"
+        import fetch_china_customs_demand as ccd
+        sess = ccd.make_session()
+        rel = ccd.discover_release_version(sess)
+        assert rel, "missing chinadata.live release version"
+        note = f"Latest {month}: iron ore {ore[0]['quantity_tonnes'] / 1e6:,.1f} Mt, ${ore[0]['value_usd'] / 1e6:,.1f}M; chinadata SSR={rel}"
         record_result(source, True, "200", stored, expected, note)
         return True
     except Exception as e:
