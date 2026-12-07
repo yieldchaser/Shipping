@@ -122,8 +122,14 @@ jobs:
         timeout-minutes: 15
         run: python scripts/scrapers/fetch_world_steel_production.py
 
-      # chinadata.live (fetch_china_customs_demand.py) retired its API in 2026-10; the GACC monthly bulletin
-      # continues the same-scope HS lines and carries the bulletin tonnage and value series
+      # Pull GACC partner-country breakdowns and full 10-HS monthly series from chinadata.live SSR
+      - name: Scrape China Customs Partner Origins (chinadata.live SSR)
+        id: step_china_partners
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/scrapers/fetch_china_customs_demand.py --write-inbox-from ""
+
+      # The GACC monthly bulletin continues same-scope HS lines early (~7th) before partner data releases (~20th)
       - name: Scrape China Customs Monthly Bulletin (GACC)
         id: step_china_demand
         continue-on-error: true
@@ -232,6 +238,7 @@ jobs:
             'TurkStat Bulk': '${{ steps.step_turkstat.outcome }}',
             'Minor Bulks': '${{ steps.step_minor_bulks.outcome }}',
             'World Steel': '${{ steps.step_world_steel.outcome }}',
+            'China Partner Origins': '${{ steps.step_china_partners.outcome }}',
             'China Customs Bulletin': '${{ steps.step_china_demand.outcome }}',
             'Argentina Grain': '${{ steps.step_argentina_grain.outcome }}',
             'PSA Nickel': '${{ steps.step_psa_nickel.outcome }}',

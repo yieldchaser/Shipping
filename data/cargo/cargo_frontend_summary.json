@@ -1,15 +1,15 @@
 {
   "metadata": {
-    "generated_at": "2026-12-05T13:14:32Z",
-    "as_of": "2026-12-05",
+    "generated_at": "2026-12-07T05:22:22Z",
+    "as_of": "2026-12-07",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
   },
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-05T13:14:32Z",
-      "as_of": "2026-12-05",
+      "generated_at": "2026-12-07T05:22:22Z",
+      "as_of": "2026-12-07",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
     },
@@ -139,7 +139,7 @@
         "freight_note": "Guinea-to-China bauxite requires Capesize vessels traversing ~11,000 nautical miles via Cape of Good Hope, generating sustained long-haul ton-mile absorption for Atlantic Capesizes compared to shorter Pacific routes."
       },
       "who_feeds_china": {
-        "source": "China GACC customs statistics: chinadata.live HS series, continued from 2026-09 by the GACC Monthly Bulletin (same-scope lines)",
+        "source": "China GACC customs statistics: chinadata.live HS series",
         "publisher": "General Administration of Customs of the People's Republic of China",
         "method": "Monthly customs import value by HS code (USD)",
         "source_url": "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=1",
@@ -147,7 +147,7 @@
         "min_date": "2018-01",
         "max_date": "2026-10",
         "as_of": "2026-10",
-        "row_count": 974,
+        "row_count": 1060,
         "status": "LIVE_USD_DISCLAIMER",
         "disclaimer": "USD value, not tonnage (tonnage for the bulletin lines is in china_customs_bulletin)",
         "unit": "USD Millions ($M/mo)"
@@ -110961,7 +110961,7 @@
   },
   "who_feeds_china": {
     "provenance": {
-      "source": "China GACC customs statistics: chinadata.live HS series, continued from 2026-09 by the GACC Monthly Bulletin (same-scope lines)",
+      "source": "China GACC customs statistics: chinadata.live HS series",
       "publisher": "General Administration of Customs of the People's Republic of China",
       "method": "Monthly customs import value by HS code (USD)",
       "source_url": "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=1",
@@ -110969,7 +110969,7 @@
       "min_date": "2018-01",
       "max_date": "2026-10",
       "as_of": "2026-10",
-      "row_count": 974,
+      "row_count": 1060,
       "status": "LIVE_USD_DISCLAIMER",
       "disclaimer": "USD value, not tonnage (tonnage for the bulletin lines is in china_customs_bulletin)",
       "unit": "USD Millions ($M/mo)"
@@ -110977,6 +110977,42 @@
     "commodities": {
       "Alumina": {
         "dates": [
+          "2018-01",
+          "2018-02",
+          "2018-03",
+          "2018-04",
+          "2018-05",
+          "2018-06",
+          "2018-07",
+          "2018-08",
+          "2018-09",
+          "2018-10",
+          "2018-11",
+          "2018-12",
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08",
+          "2020-09",
+          "2020-10",
+          "2020-11",
+          "2020-12",
           "2021-01",
           "2021-02",
           "2021-03",
@@ -111044,9 +111080,47 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
+          37.44,
+          46.06,
+          13.92,
+          45.47,
+          17.52,
+          35.06,
+          10.46,
+          11.54,
+          27.74,
+          34.01,
+          9.31,
+          31.89,
+          42.38,
+          29.46,
+          19.36,
+          29.62,
+          29.75,
+          27.53,
+          86.28,
+          52.44,
+          59.08,
+          86.28,
+          75.89,
+          134.61,
+          157.21,
+          69.96,
+          115.84,
+          75.22,
+          83.12,
+          121.17,
+          121.23,
+          85.03,
+          114.53,
+          63.85,
+          84.25,
+          132.49,
           115.46,
           59.8,
           101.64,
@@ -111110,34 +111184,72 @@
           105.42,
           70.52,
           130.48,
-          222.42,
-          166.59,
-          173.47,
-          142.55,
-          139.59
+          222.43,
+          166.6,
+          173.52,
+          142.64,
+          140.42,
+          48.1,
+          72.25
         ],
-        "latest_value_usd_m": 139.59,
+        "latest_value_usd_m": 72.25,
         "top_partners": [
           {
             "country": "Australia",
-            "share_pct": 51.8
-          },
-          {
-            "country": "Indonesia",
-            "share_pct": 34.99
+            "share_pct": 67.92
           },
           {
             "country": "Japan",
-            "share_pct": 7.0
+            "share_pct": 17.25
+          },
+          {
+            "country": "France",
+            "share_pct": 4.56
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Handymax / Supramax",
         "hs_code": "28182000",
         "freight_note": ""
       },
       "Bauxite": {
         "dates": [
+          "2018-01",
+          "2018-02",
+          "2018-03",
+          "2018-04",
+          "2018-05",
+          "2018-06",
+          "2018-07",
+          "2018-08",
+          "2018-09",
+          "2018-10",
+          "2018-11",
+          "2018-12",
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08",
+          "2020-09",
+          "2020-10",
+          "2020-11",
+          "2020-12",
           "2021-01",
           "2021-02",
           "2021-03",
@@ -111205,9 +111317,47 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
+          369.68,
+          322.56,
+          380.39,
+          304.72,
+          375.1,
+          365.35,
+          367.45,
+          390.03,
+          366.05,
+          328.62,
+          410.61,
+          392.48,
+          427.38,
+          464.26,
+          478.67,
+          518.63,
+          477.51,
+          439.59,
+          448.14,
+          427.73,
+          330.39,
+          312.99,
+          354.21,
+          424.18,
+          465.04,
+          413.32,
+          485.29,
+          477.31,
+          440.23,
+          444.96,
+          466.73,
+          435.15,
+          358.18,
+          346.95,
+          361.72,
+          328.87,
           362.09,
           382.92,
           455.06,
@@ -111268,31 +111418,33 @@
           955.98,
           1033.66,
           1010.14,
-          1296.41,
-          1116.29,
-          1349.63,
-          1204.92,
-          1461.12,
-          1305.98,
-          1223.52,
-          1013.55
+          1297.12,
+          1110.75,
+          1347.17,
+          1203.91,
+          1459.86,
+          1300.93,
+          1219.9,
+          1011.95,
+          1217.97,
+          1345.7
         ],
-        "latest_value_usd_m": 1013.55,
+        "latest_value_usd_m": 1345.7,
         "top_partners": [
           {
             "country": "Guinea",
-            "share_pct": 78.33
+            "share_pct": 80.19
           },
           {
             "country": "Australia",
-            "share_pct": 17.95
+            "share_pct": 16.8
           },
           {
-            "country": "Guyana",
-            "share_pct": 1.52
+            "country": "T\u00fcrkiye",
+            "share_pct": 1.04
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Capesize / Supramax",
         "hs_code": "26060000",
         "freight_note": "Guinea vs Australia origin split; Guinea long-haul cape demand absorbs ~11,000 nm per voyage vs ~3,500 nm Pacific routes."
@@ -111402,7 +111554,9 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
           1826.35,
@@ -111411,7 +111565,7 @@
           1469.62,
           1598.15,
           1823.4,
-          2304.39,
+          2304.36,
           2187.36,
           1732.91,
           1615.87,
@@ -111493,39 +111647,41 @@
           2080.37,
           1953.3,
           2021.39,
-          1904.94,
-          1837.89,
+          1905.65,
+          1838.0,
           1758.94,
-          2119.3,
+          2119.28,
           2329.11,
-          2258.61,
-          2374.82,
-          3366.96,
-          2622.73,
-          1631.84,
-          2198.97,
-          2002.76,
-          2076.44,
-          2793.57,
-          3278.49,
-          3261.1
+          2258.73,
+          2375.15,
+          3366.26,
+          2627.85,
+          1638.47,
+          2203.82,
+          2009.6,
+          2089.03,
+          2813.84,
+          3331.78,
+          3269.84,
+          3684.49,
+          4028.76
         ],
-        "latest_value_usd_m": 3261.1,
+        "latest_value_usd_m": 4028.76,
         "top_partners": [
           {
-            "country": "Russia",
-            "share_pct": 32.31
+            "country": "Australia",
+            "share_pct": 38.9
           },
           {
-            "country": "Australia",
-            "share_pct": 29.76
+            "country": "Russia",
+            "share_pct": 31.08
           },
           {
             "country": "Mongolia",
-            "share_pct": 21.08
+            "share_pct": 15.46
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Panamax / Supramax",
         "hs_code": "2701",
         "freight_note": "Indonesia/Australia/Russia seaborne supply vs Mongolia overland rail/truck (non-seaborne trade corridor)."
@@ -111727,42 +111883,42 @@
           22567.75,
           24177.06,
           28330.74,
-          25398.1,
-          23322.82,
+          25398.12,
+          23322.86,
           24532.22,
-          24021.37,
-          25023.28,
-          23781.05,
-          24307.49,
-          24509.22,
-          26743.18,
-          22563.1,
-          22506.71,
-          27732.84,
-          28657.88,
-          26688.74,
-          22305.77,
-          22782.43,
-          22723.61,
-          24608.9,
-          34144.9
+          24021.72,
+          25023.29,
+          23781.71,
+          24307.9,
+          24509.06,
+          26777.42,
+          22643.44,
+          22865.92,
+          28017.4,
+          28792.44,
+          26710.58,
+          22280.88,
+          23110.87,
+          23082.68,
+          24916.46,
+          34144.93
         ],
-        "latest_value_usd_m": 34144.9,
+        "latest_value_usd_m": 34144.93,
         "top_partners": [
           {
             "country": "Russia",
-            "share_pct": 28.49
-          },
-          {
-            "country": "Brazil",
-            "share_pct": 10.22
+            "share_pct": 22.66
           },
           {
             "country": "Saudi Arabia",
-            "share_pct": 8.41
+            "share_pct": 19.95
+          },
+          {
+            "country": "Iraq",
+            "share_pct": 12.12
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "VLCC",
         "hs_code": "2709",
         "freight_note": ""
@@ -111872,12 +112028,14 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
-          1.24,
+          1.16,
           12.66,
-          2.62,
+          2.51,
           2.32,
           12.43,
           13.77,
@@ -111903,14 +112061,14 @@
           2.08,
           2.0,
           1.99,
-          2.31,
+          2.3,
           0.93,
           1.47,
           1.6,
           1.35,
           0.78,
           0.97,
-          1.0,
+          0.99,
           1.26,
           1.31,
           2.65,
@@ -111978,24 +112136,26 @@
           1.19,
           1.0,
           0.93,
-          0.89
+          0.89,
+          0.8,
+          0.72
         ],
-        "latest_value_usd_m": 0.89,
+        "latest_value_usd_m": 0.72,
         "top_partners": [
           {
+            "country": "Norway",
+            "share_pct": 20.29
+          },
+          {
+            "country": "Netherlands",
+            "share_pct": 19.34
+          },
+          {
             "country": "Poland",
-            "share_pct": 22.69
-          },
-          {
-            "country": "Germany",
-            "share_pct": 19.19
-          },
-          {
-            "country": "United Kingdom",
-            "share_pct": 14.68
+            "share_pct": 17.45
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Handysize / Supramax",
         "hs_code": "3102",
         "freight_note": ""
@@ -112105,12 +112265,14 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
           74.92,
           71.65,
-          65.89,
+          65.71,
           27.69,
           87.8,
           62.61,
@@ -112119,17 +112281,17 @@
           37.73,
           65.68,
           59.76,
-          62.01,
+          61.92,
           84.52,
           54.37,
           73.2,
           76.58,
-          73.59,
+          73.57,
           77.7,
-          42.21,
+          42.2,
           32.77,
           67.54,
-          58.75,
+          58.74,
           67.73,
           32.57,
           62.57,
@@ -112137,7 +112299,7 @@
           77.83,
           45.31,
           54.88,
-          62.3,
+          62.28,
           68.02,
           38.1,
           60.73,
@@ -112205,30 +112367,32 @@
           75.86,
           58.13,
           71.06,
-          63.94,
-          83.53,
+          63.91,
+          83.75,
           102.86,
           63.02,
           65.89,
           71.58,
-          68.99
+          68.97,
+          73.79,
+          75.94
         ],
-        "latest_value_usd_m": 68.99,
+        "latest_value_usd_m": 75.94,
         "top_partners": [
           {
             "country": "Norway",
-            "share_pct": 49.88
+            "share_pct": 45.32
           },
           {
             "country": "Belgium",
-            "share_pct": 21.15
+            "share_pct": 16.71
           },
           {
             "country": "Russia",
-            "share_pct": 8.7
+            "share_pct": 14.49
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Handysize / Supramax",
         "hs_code": "3105",
         "freight_note": ""
@@ -112366,7 +112530,7 @@
           9815.62,
           8651.5,
           8158.07,
-          9044.73,
+          9044.72,
           8208.22,
           8129.66,
           7709.85,
@@ -112427,45 +112591,45 @@
           9802.28,
           9962.34,
           11059.57,
-          9650.05,
-          9545.86,
-          9288.54,
-          9905.8,
-          9303.42,
-          9703.67,
-          9709.6,
-          10248.6,
-          11652.92,
-          11394.35,
-          11236.8,
-          12166.12,
-          11399.63,
-          9875.23,
-          10443.49,
-          10407.8,
-          10064.8,
-          11637.98,
-          10876.33,
-          10363.54,
-          10444.1,
-          9908.7
+          9650.51,
+          9546.11,
+          9288.66,
+          9906.15,
+          9303.51,
+          9703.87,
+          9710.12,
+          10259.76,
+          11661.95,
+          11396.32,
+          11237.76,
+          12191.64,
+          11448.86,
+          9857.03,
+          10585.49,
+          10735.87,
+          10140.18,
+          11492.32,
+          10745.02,
+          10339.52,
+          10441.43,
+          9908.74
         ],
-        "latest_value_usd_m": 9908.7,
+        "latest_value_usd_m": 9908.74,
         "top_partners": [
           {
             "country": "Australia",
-            "share_pct": 55.5
+            "share_pct": 60.23
           },
           {
             "country": "Brazil",
-            "share_pct": 25.58
+            "share_pct": 21.63
           },
           {
             "country": "South Africa",
-            "share_pct": 3.09
+            "share_pct": 4.16
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Capesize",
         "hs_code": "2601",
         "freight_note": "Australia vs Brazil origin split directly dictates C5 (Pacific) vs C3 (Atlantic) Capesize demand; long-haul Atlantic voyages generate substantial ton-mile absorption."
@@ -112575,7 +112739,9 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
           4271.73,
@@ -112664,41 +112830,43 @@
           7915.27,
           7151.98,
           5999.7,
-          5921.47,
+          5921.5,
           6125.21,
           6458.67,
           6321.84,
-          6651.63,
-          7074.67,
-          6412.46,
-          5523.54,
-          6246.16,
-          7126.21,
-          6426.97,
-          4795.15,
-          4925.61,
-          4819.5,
-          6565.1,
-          7111.04,
-          8037.76,
-          7700.65
+          6652.94,
+          7074.65,
+          6412.62,
+          5523.63,
+          6246.18,
+          7130.61,
+          6429.49,
+          4806.89,
+          4929.28,
+          4826.05,
+          6570.54,
+          7139.22,
+          8103.88,
+          7794.31,
+          8142.47,
+          8388.14
         ],
-        "latest_value_usd_m": 7700.65,
+        "latest_value_usd_m": 8388.14,
         "top_partners": [
           {
             "country": "Russia",
-            "share_pct": 21.22
+            "share_pct": 22.6
           },
           {
             "country": "Australia",
-            "share_pct": 19.57
+            "share_pct": 20.52
           },
           {
             "country": "United States",
-            "share_pct": 12.77
+            "share_pct": 15.29
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Gas carrier",
         "hs_code": "2711",
         "freight_note": ""
@@ -112823,19 +112991,19 @@
           3948.39,
           3421.9,
           3010.91,
-          2340.73,
-          2548.85,
+          2340.42,
+          2548.77,
           3305.97,
           1952.71,
           2010.73,
           3059.26,
           2866.06,
           2429.8,
-          3263.66,
+          3263.35,
           3667.67,
           3181.76,
           2409.13,
-          3316.29,
+          3316.27,
           3878.98,
           3239.11,
           2241.22,
@@ -112843,7 +113011,7 @@
           2622.21,
           3595.09,
           4208.25,
-          3781.71,
+          3781.65,
           3625.41,
           3747.68,
           3474.42,
@@ -112904,38 +113072,38 @@
           6095.73,
           5337.8,
           5109.83,
-          5440.66,
+          5440.63,
           5740.59,
           4351.91,
           3791.42,
           3866.5,
-          3223.56,
-          2894.07,
-          1954.97,
-          4027.56,
-          5478.12,
-          6337.28,
-          5636.28,
-          5848.29,
-          5915.0,
-          3817.2
+          3221.91,
+          2866.1,
+          1789.12,
+          4006.32,
+          5468.34,
+          6407.97,
+          5628.7,
+          5894.76,
+          5940.05,
+          3817.21
         ],
-        "latest_value_usd_m": 3817.2,
+        "latest_value_usd_m": 3817.21,
         "top_partners": [
           {
             "country": "Brazil",
-            "share_pct": 87.41
-          },
-          {
-            "country": "Argentina",
-            "share_pct": 7.17
+            "share_pct": 90.79
           },
           {
             "country": "Uruguay",
-            "share_pct": 2.37
+            "share_pct": 3.92
+          },
+          {
+            "country": "United States",
+            "share_pct": 2.35
           }
         ],
-        "partners_month": "2026-08",
+        "partners_month": "2026-10",
         "shipping_class": "Panamax",
         "hs_code": "1201",
         "freight_note": "Seasonal origin flip: Brazilian export peak (Mar-Jul) gives way to US Gulf/PNW harvest export season (Sep-Jan)."
@@ -113045,7 +113213,9 @@
           "2026-05",
           "2026-06",
           "2026-07",
-          "2026-08"
+          "2026-08",
+          "2026-09",
+          "2026-10"
         ],
         "values_usd_m": [
           3133.95,
@@ -113084,43 +113254,43 @@
           2642.04,
           3057.57,
           3505.57,
-          3588.32,
-          3312.72,
-          5477.43,
-          6125.53,
-          4756.17,
-          6667.05,
-          6145.98,
-          5829.76,
-          5854.92,
-          5340.25,
-          5684.44,
-          6221.59,
-          5264.54,
-          4005.47,
-          5489.95,
+          3589.33,
+          3313.31,
+          5477.62,
+          6126.09,
+          4756.51,
+          6667.14,
+          6146.16,
+          5830.41,
+          5855.1,
+          5340.59,
+          5684.69,
+          6221.67,
+          5264.66,
+          4005.68,
+          5490.1,
           6052.59,
-          9109.54,
-          9258.09,
-          8037.54,
-          6547.22,
-          4870.5,
-          4724.93,
-          5327.62,
-          5312.67,
-          5689.99,
+          9109.79,
+          9258.16,
+          8037.87,
+          6547.23,
+          4870.84,
+          4725.36,
+          5328.02,
+          5312.83,
+          5690.0,
           5371.21,
           7605.92,
-          7130.62,
+          7130.64,
           6351.75,
-          5269.76,
-          5053.88,
+          5269.78,
+          5053.89,
           5528.45,
           5329.75,
-          5224.8,
-          5298.68,
-          5132.81,
-          5558.75,
+          5224.88,
+          5298.69,
+          5132.82,
+          5558.76,
           4734.83,
           6669.39,
           6043.89,
@@ -113131,11 +113301,11 @@
           6458.76,
           6916.51,
           5714.16,
-          5857.71,
+          5857.72,
           5445.04,
           4903.03,
           6276.87,
-          6200.0,
+          6200.01,
           6406.76,
           5755.63,
           6179.85,
@@ -113145,17 +113315,32 @@
           6130.42,
           6630.84,
           4505.54,
-          4735.3,
-          5868.25,
-          6110.03,
-          6627.32,
-          7279.92,
-          7057.39,
-          6793.66
+          4735.33,
+          5868.3,
+          6110.05,
+          6627.3,
+          7279.95,
+          7055.19,
+          6792.61,
+          6814.93,
+          6395.37
         ],
-        "latest_value_usd_m": 6793.66,
-        "top_partners": [],
-        "partners_month": null,
+        "latest_value_usd_m": 6395.37,
+        "top_partners": [
+          {
+            "country": "South Korea",
+            "share_pct": 6.12
+          },
+          {
+            "country": "T\u00fcrkiye",
+            "share_pct": 6.0
+          },
+          {
+            "country": "Vietnam",
+            "share_pct": 5.78
+          }
+        ],
+        "partners_month": "2026-10",
         "shipping_class": "Supramax / Handysize",
         "hs_code": "72",
         "freight_note": ""
@@ -134012,7 +134197,7 @@
       74.32,
       74.33,
       69.46,
-      69.8,
+      71.5,
       73.74,
       75.44,
       69.19,
@@ -134024,20 +134209,38 @@
       82.01,
       79.75,
       78.69,
-      72.15
+      77.07
     ],
     "latest_ports_breakdown": [
       {
-        "port": "SANLORENZO",
+        "port": "SAN LORENZO",
         "basin": "Up-River Parana",
         "tonnes": 4504355.0,
         "share_pct": 54.02
       },
       {
-        "port": "BAHIABLANCA",
+        "port": "ROSARIO",
         "basin": "Up-River Parana",
+        "tonnes": 1585755.0,
+        "share_pct": 19.02
+      },
+      {
+        "port": "BAHIA BLANCA",
+        "basin": "Ocean Deepwater",
         "tonnes": 1303709.0,
         "share_pct": 15.64
+      },
+      {
+        "port": "NECOCHEA",
+        "basin": "Ocean Deepwater",
+        "tonnes": 608395.0,
+        "share_pct": 7.3
+      },
+      {
+        "port": "RAMALLO",
+        "basin": "Up-River Parana",
+        "tonnes": 127540.0,
+        "share_pct": 1.53
       },
       {
         "port": "ZARATE",
@@ -134046,13 +134249,13 @@
         "share_pct": 1.28
       },
       {
-        "port": "SANPEDRO",
+        "port": "SAN PEDRO",
         "basin": "Up-River Parana",
         "tonnes": 101250.0,
         "share_pct": 1.21
       }
     ],
-    "latest_up_river_share": 72.15,
+    "latest_up_river_share": 77.07,
     "freight_note": "Up-river Paran\u00e1 draft restrictions (~32-34 ft at Rosario/San Lorenzo) dictate smaller parcels and require Handysize or Supramax/Panamax top-off at deepwater Necochea/Bah\u00eda Blanca."
   },
   "world_steel": {
