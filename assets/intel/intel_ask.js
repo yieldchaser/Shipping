@@ -1,10 +1,7 @@
 /* Ask the Desk.
- * Tier A (default, no key): computed answer cards + local BM25 over report summaries
- *   and broker statements, entirely in the browser.
- * Tier B: optional proxy URL (e.g. a Cloudflare Worker holding the site's key).
- * Tier C: bring-your-own key (Groq / OpenRouter), stored only in this browser.
- * Model answers must cite the numbered excerpts; numbers not found in the
- * excerpts are flagged.
+ * Computed answer cards + local BM25 search over report summaries and broker
+ * statements, entirely in the browser. No model, no key (the bring-your-own-key
+ * and proxy answer engines were removed 2026-12-07: not automatic, not free).
  * Decision log / thesis tracker: notes saved in localStorage with the Cycle Score
  * at the time, compared with today's score. */
 (function () {
@@ -13,62 +10,11 @@
   var data = null, cyc = null, el = null, cat = null, pending = null, pendingQ = null;
   var idx = null, idxYears = [], yearPromises = {};
 
-  /* ---------------- engine config (re-uses the legacy QA localStorage keys) ---------------- */
-  var PROVIDERS = {
-    local: { label: 'Local search only (no key)' },
-    groq: { label: 'Groq', url: 'https://api.groq.com/openai/v1/chat/completions', key: 'qa_key_groq', model: 'qa_model_groq', def: 'openai/gpt-oss-120b' },
-    openrouter: { label: 'OpenRouter', url: 'https://openrouter.ai/api/v1/chat/completions', key: 'qa_key_openrouter', model: 'qa_model_openrouter', def: 'openai/gpt-oss-120b:free' },
-    proxy: { label: 'Site proxy URL', key: null, model: 'intel_proxy_model', def: '' }
-  };
   function ls(k, v) {
     try {
       if (v === undefined) return localStorage.getItem(k) || '';
       if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
     } catch (e) { return ''; }
-    return '';
-  }
-  function engine() {
-    var p = ls('intel_engine') || 'local';
-    if (!PROVIDERS[p]) p = 'local';
-    var c = PROVIDERS[p];
-    return { id: p, label: c.label, url: p === 'proxy' ? ls('intel_proxy_url') : c.url, key: c.key ? ls(c.key) : '', model: (c.model && ls(c.model)) || c.def };
-  }
-  function engineReady(e) { return e.id !== 'local' && !!e.url && (e.id === 'proxy' || !!e.key); }
-
-  function engineModal() {
-    var e = engine();
-    var box = I.drawer('Answer engine',
-      '<p class="ix-small" style="line-height:1.5">Local search works with no key. To get a written answer, connect a model. Keys stay in this browser (localStorage) and are sent only to the provider you pick.</p>' +
-      '<label for="ixEng">Engine</label><select class="ix-select" id="ixEng" style="width:100%">' +
-      Object.keys(PROVIDERS).map(function (k) { return '<option value="' + k + '"' + (k === e.id ? ' selected' : '') + '>' + PROVIDERS[k].label + '</option>'; }).join('') + '</select>' +
-      '<div id="ixEngFields"></div>' +
-      '<div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="ix-btn" data-clear>Forget key</button><button class="ix-btn ix-btn-primary" data-save>Save</button></div>', 'modal');
-    function fields() {
-      var id = box.querySelector('#ixEng').value, c = PROVIDERS[id], h = '';
-      if (id === 'proxy') h += '<label for="ixEngUrl">Proxy URL</label><input class="ix-input" id="ixEngUrl" style="width:100%" placeholder="https://your-worker.workers.dev/ask" value="' + f.esc(ls('intel_proxy_url')) + '">';
-      if (c.key) h += '<label for="ixEngKey">API key</label><input class="ix-input" id="ixEngKey" type="password" style="width:100%" autocomplete="off" placeholder="' + (ls(c.key) ? 'saved — leave blank to keep' : 'paste key') + '">';
-      if (c.model) h += '<label for="ixEngModel">Model</label><input class="ix-input" id="ixEngModel" style="width:100%" value="' + f.esc(ls(c.model) || c.def) + '">';
-      box.querySelector('#ixEngFields').innerHTML = h;
-    }
-    fields();
-    box.querySelector('#ixEng').addEventListener('change', fields);
-    box.querySelector('[data-save]').addEventListener('click', function () {
-      var id = box.querySelector('#ixEng').value, c = PROVIDERS[id];
-      ls('intel_engine', id);
-      var k = box.querySelector('#ixEngKey'); if (k && k.value.trim()) ls(c.key, k.value.trim());
-      var m = box.querySelector('#ixEngModel'); if (m && c.model) ls(c.model, m.value.trim());
-      var u = box.querySelector('#ixEngUrl'); if (u) ls('intel_proxy_url', u.value.trim());
-      I.closeOverlay(); updEngineLabel(); I.toast('Engine saved');
-    });
-    box.querySelector('[data-clear]').addEventListener('click', function () {
-      var c = PROVIDERS[box.querySelector('#ixEng').value];
-      if (c.key) ls(c.key, null);
-      I.toast('Key removed from this browser'); fields();
-    });
-  }
-  function updEngineLabel() {
-    var e = engine(), n = el && el.querySelector('#ixEngLbl');
-    if (n) n.textContent = e.id === 'local' ? 'Local search (no key)' : e.label + (e.model ? ' · ' + e.model : '') + (engineReady(e) ? '' : ' (not configured)');
   }
 
   /* ---------------- local search (BM25) ---------------- */
@@ -372,43 +318,6 @@
     });
   }
 
-  function synth(q, hits, out) {
-    var e = engine();
-    if (!engineReady(e)) { engineModal(); return; }
-    var facts = cycleFacts(segsIn(q));
-    var ctx = hits.map(function (h, i) { return '[' + (i + 1) + '] ' + h.d.p + ', ' + h.d.d + ': ' + String(h.d.x).slice(0, 900); }).join('\n\n');
-    var sys = 'You are a shipping market analyst. Answer ONLY from the numbered excerpts and the computed facts. Never invent numbers, dates or names. ' +
-      'Cite excerpts as [n] after each claim. If the excerpts do not answer the question, say so plainly. Plain English, at most 180 words, no headings.';
-    var user = 'Question: ' + q + '\n\n' + (facts.length ? 'Computed facts (from the site’s Cycle Score):\n' + facts.join('\n') + '\n\n' : '') + 'Excerpts:\n' + ctx;
-    out.innerHTML = '<div class="ix-skel" style="height:90px"></div>';
-    var headers = { 'Content-Type': 'application/json' };
-    if (e.key) headers.Authorization = 'Bearer ' + e.key;
-    if (e.id === 'openrouter') { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'Shipping Intelligence'; }
-    var body = { temperature: 0.1, max_tokens: 700, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] };
-    if (e.model) body.model = e.model;
-    fetch(e.url, { method: 'POST', headers: headers, body: JSON.stringify(body) }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + (t ? ': ' + t.slice(0, 160) : '')); });
-      return r.json();
-    }).then(function (j) {
-      var txt = ((((j.choices || [])[0] || {}).message || {}).content || j.answer || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-      if (!txt) throw new Error('empty answer');
-      var evText = hits.map(function (h) { return h.d.x; }).join(' ') + ' ' + facts.join(' ') + ' ' + q;
-      var grab = function (s) { return (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(function (n) { return n.replace(/,/g, ''); }); };
-      var evNums = grab(evText);
-      var bad = grab(txt.replace(/\[\d+\]/g, '')).filter(function (n, i, a) { return n.length > 1 && evNums.indexOf(n) < 0 && a.indexOf(n) === i; });
-      var html = f.esc(txt).replace(/\[(\d+)\]/g, function (m, n) { return '<sup data-ev="' + n + '">[' + n + ']</sup>'; });
-      out.innerHTML = '<div class="ix-ans-body">' + html + '</div>' +
-        (bad.length ? '<div class="ix-warn">Numbers not found in the excerpts: ' + f.esc(bad.slice(0, 8).join(', ')) + '. Treat them as unverified.</div>' : '') +
-        '<div class="ix-note">Written by ' + f.esc(e.label + (e.model ? ' (' + e.model + ')' : '')) + ' from the excerpts below. Check the sources before relying on it.</div>';
-      out.querySelectorAll('sup[data-ev]').forEach(function (s) {
-        s.addEventListener('click', function () { var t = el.querySelector('#ixEv' + s.dataset.ev); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
-      });
-    }).catch(function (err) {
-      out.innerHTML = '<div class="ix-err">The engine call failed: ' + f.esc(err.message) + '. The search results below still stand. <button class="ix-link" data-eng>Check engine settings</button></div>';
-      var b = out.querySelector('[data-eng]'); if (b) b.addEventListener('click', engineModal);
-    });
-  }
-
   function ask(q, allYears) {
     var box = el.querySelector('#ixAnswer');
     el.querySelector('#ixQ').value = q;
@@ -425,18 +334,12 @@
       var p = ev.querySelector('#ixProg');
       if (p && total) p.textContent = 'Loading year ' + done + ' of ' + total + '…';
     }).then(function (ix) {
-      var hits = dedupeHits(bm25(ix, q, 16)).slice(0, 8), e = engine();
-      var synthBar = !hits.length ? '' : engineReady(e)
-        ? '<button class="ix-btn ix-btn-primary" data-synth>Write an answer with ' + f.esc(e.label) + '</button>'
-        : '<span class="ix-small ix-muted">Want a written summary? <button class="ix-link" data-eng>Connect a model</button> (your own key, stored only in this browser).</span>';
+      var hits = dedupeHits(bm25(ix, q, 16)).slice(0, 8);
       var yearTxt = (allYears ? '' : ' (report summaries + broker notes from ' + idxYears.slice().sort().join(', ') + ')');
       ev.innerHTML = '<div class="ix-card-hd"><span class="ix-lbl">From the reports and broker notes</span><span class="ix-small ix-muted">' + f.plural(ix.N, 'document') +
         ' searched' + yearTxt + '</span></div>' +
-        '<div id="ixSynth" style="margin-top:10px">' + synthBar + '</div>' +
         '<div style="margin-top:6px">' + evidenceList(hits, q) + '</div>' +
         (allYears ? '' : '<button class="ix-link" data-all style="margin-top:8px">Search all years</button>');
-      var syn = ev.querySelector('[data-synth]'); if (syn) syn.addEventListener('click', function () { synth(q, hits, ev.querySelector('#ixSynth')); });
-      var eng = ev.querySelector('[data-eng]'); if (eng) eng.addEventListener('click', engineModal);
       var all = ev.querySelector('[data-all]'); if (all) all.addEventListener('click', function () { ask(q, true); });
     }).catch(function (err) { ev.innerHTML = '<div class="ix-err">Search index failed to load: ' + f.esc(err.message) + '</div>'; });
     var top = box.getBoundingClientRect().top;
@@ -508,19 +411,17 @@
     var cats = data.categories || [], counts = {};
     (data.questions || []).forEach(function (q) { counts[q.category] = (counts[q.category] || 0) + 1; });
     el.innerHTML =
-      '<div class="ix-h"><h3>Ask the desk</h3><span class="ix-engine">Engine: <span id="ixEngLbl"></span> <button class="ix-btn" data-eng aria-label="Answer engine settings">⚙ Engine</button></span></div>' +
+      '<div class="ix-h"><h3>Ask the desk</h3></div>' +
       '<form class="ix-ask" id="ixAskForm" style="margin-top:0"><input class="ix-input" id="ixQ" placeholder="Ask about a segment, cargo, risk or broker view…" aria-label="Question" autocomplete="off">' +
       '<button class="ix-btn ix-btn-primary" type="submit">Search</button></form>' +
       '<div class="ix-note">Answers come first from computed data (Cycle Score, broker pulse, track record), then from a search of ' + searchScope() +
-      '. Nothing leaves your browser unless you connect a model.</div>' +
+      '. Everything runs in your browser.</div>' +
       '<div id="ixAnswer" style="margin-top:14px"></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>Prepared answers</h3><span class="ix-meta">Refreshed with every weekly build.</span></div>' +
       '<div class="ix-chips" style="margin:0 0 12px"><button class="ix-chip" data-cat="" aria-pressed="' + (!cat) + '">All</button>' +
       cats.filter(function (c) { return counts[c]; }).map(function (c) { return '<button class="ix-chip" data-cat="' + f.esc(c) + '" aria-pressed="' + (cat === c) + '">' + f.esc(c) + ' <span class="ix-muted">' + counts[c] + '</span></button>'; }).join('') + '</div>' +
       '<div class="ix-qgrid" id="ixQGrid"></div></div>' +
       '<div class="ix-section"><div class="ix-h"><h3>Your decision log</h3><span class="ix-meta">Your calls vs the Cycle Score since you made them. Stored in this browser only.</span></div><div id="ixLog"></div></div>';
-    updEngineLabel();
-    el.querySelector('[data-eng]').addEventListener('click', engineModal);
     el.querySelector('#ixAskForm').addEventListener('submit', function (e) { e.preventDefault(); var q = el.querySelector('#ixQ').value.trim(); if (q) ask(q); });
     el.querySelectorAll('[data-cat]').forEach(function (b) {
       b.addEventListener('click', function () { cat = b.dataset.cat || null; el.querySelectorAll('[data-cat]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); renderGrid(); });

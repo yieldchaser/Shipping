@@ -2,9 +2,9 @@
 
 Cycle Timing / Risk & Divergences / Broker Consensus cards are computed from
 this week's numbers (cycle_score, broker_pulse, track_record) by templates.
-Fleet & Supply / Cargo & Macro cards are narratives grounded in cited broker
-excerpts (scripts/intel/ask_llm.py writes data/kb_site/ask_narratives.json);
-a narrative is only shown when every number in it appears in its evidence.
+Fleet & Supply / Cargo & Macro narrative cards are shown only if
+data/kb_site/ask_narratives.json exists. Its LLM writer was removed on
+2026-12-07 (it needed a paid key that expires), so these groups are empty.
 
 Search shards (data/kb_site/search/*.json) feed the zero-key in-browser
 search: library summaries and scored broker statements of the last 3 years.

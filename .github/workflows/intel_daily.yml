@@ -90,25 +90,6 @@ jobs:
       - name: Score anything the LLM has not reached (keyless local model)
         run: python -m scripts.sentiment.score_local
 
-      - name: Refresh Desk Q&A narrative cards (Fleet & Supply / Cargo & Macro)
-        if: ${{ github.event.inputs.skip_scoring != 'true' }}
-        # Keyless and permanent: an open model (Qwen2.5 3B) served by Ollama on the runner itself.
-        # Key secrets, when present, are tried first; the grounding check in ask_llm drops any
-        # point whose numbers are not in the cited excerpts, whichever model wrote it.
-        env:
-          LOCAL_LLM_URL: http://127.0.0.1:11434/v1
-          LOCAL_LLM_MODEL: qwen2.5:3b
-          AMD_TOKENLAB_API_KEY_1: ${{ secrets.AMD_TOKENLAB_API_KEY_1 }}
-          AMD_TOKENLAB_API_KEY_11: ${{ secrets.AMD_TOKENLAB_API_KEY_11 }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1 || echo "::warning::ollama install failed"
-          (ollama serve >/dev/null 2>&1 &) ; sleep 5
-          ollama pull "$LOCAL_LLM_MODEL" >/dev/null 2>&1 || echo "::warning::ollama pull failed"
-          python -m scripts.intel.ask_llm \
-            || echo "::warning::ask_llm failed on every provider; keeping previously committed ask_narratives.json."
-
       - name: Build Intelligence data
         run: python -m scripts.intel.build
 
