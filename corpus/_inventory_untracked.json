@@ -2,18 +2,18 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2998,
-      "untracked_bytes": 2299258132
+      "untracked_files": 2997,
+      "untracked_bytes": 2297516927
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4061,
-      "untracked_bytes": 2391798318
+      "untracked_files": 4057,
+      "untracked_bytes": 2389108169
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 19,
-      "untracked_bytes": 2643568
+      "untracked_files": 9,
+      "untracked_bytes": 2035986
     },
     {
       "path": "corpus/04-poten",
@@ -15023,11 +15023,6 @@
       "sha256": "2f3d3072b41c38fed848d40a4d98026103404a08fb8da41591764c2e8877e53c"
     },
     {
-      "path": "corpus/01-brokers/xclusiv/2026/xclusiv_2026_xclusiv-2026_12_07.pdf",
-      "bytes": 1741205,
-      "sha256": "f0b31d4815534933aa92846b0a348bbf58fc976a4558643bf7a3bd89930329ad"
-    },
-    {
       "path": "corpus/01-brokers/xclusiv/2026/xclusiv_22_09_2026_xclusiv_shipbrokers_weekly_21st_september_2026.pdf",
       "bytes": 1825129,
       "sha256": "ef0c8095f666657b720f699dff28ea2e7849f0e4419cac64265ad61b0e91dd9f"
@@ -20501,16 +20496,6 @@
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-07_mmi-daily-iron-ore-index-report-december-7-2026.html",
-      "bytes": 5279,
-      "sha256": "747d17d461bed7eeede3c1a3c8fd097f53fca1be054f810d3487f0d8ca4eaba9"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-07_mmi-daily-iron-ore-index-report-december-7-2026_07122026chinese4567_c1c78d570df6.jpg",
-      "bytes": 179458,
-      "sha256": "1ba47b1137fac2ca23a35ad7053cbf03f2bab0ae3c706f567c939e56993e8b5f"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30508,11 +30493,6 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-07_mmi-daily-iron-ore-index-report-december-7-2026_io20261207-en_230dfcc10437.pdf",
-      "bytes": 1252706,
-      "sha256": "0cdc8dd7516344e9ee44a9913ee04bfd034d4d4755bc1f1f9d5485d407f2b207"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -31901,11 +31881,6 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.pdf",
-      "bytes": 1252706,
-      "sha256": "0cdc8dd7516344e9ee44a9913ee04bfd034d4d4755bc1f1f9d5485d407f2b207"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35343,26 +35318,6 @@
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
     },
     {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-07_slowing-growth-in-steel-production-ex-china.html",
-      "bytes": 4214,
-      "sha256": "a56503e4024ccf7cc4ee75f24428da4a60fa6e4a364b1ab5f9a904b0691cb9fb"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-07_slowing-growth-in-steel-production-ex-china.md",
-      "bytes": 2708,
-      "sha256": "e9f210669357653afb9941255c5dffd43fa8403ec08348f7a3a43c1cd12f81e0"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-07_us-refiners-bet-on-diesel-faces-limitations.html",
-      "bytes": 15002,
-      "sha256": "efe6e88696688a163f2b094267f1e01c3e60a747c48131394a24e342de0496aa"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-07_us-refiners-bet-on-diesel-faces-limitations.md",
-      "bytes": 15568,
-      "sha256": "1739dcedb176d00093a16646a12538f4e24a9c0908eda92dae64af73dbb2925f"
-    },
-    {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
       "bytes": 69365,
       "sha256": "9848c9a3aaba37a9e84f8cd2263fff62c7771135c466216f51114381d1621e5f"
@@ -35406,36 +35361,6 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-07_slowing-growth-in-steel-production-ex-china_img_chart1_a8aa95d4c1ad.jpg",
-      "bytes": 91934,
-      "sha256": "120f36a1433374c29fa4c1827017cd80b1ab92a391d77fff1eb873d089b10557"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-07_slowing-growth-in-steel-production-ex-china_img_chart2_3ec9c6f67e69.jpg",
-      "bytes": 57139,
-      "sha256": "0cd1b6d6ea6bb7363374d3086944cb99d5738f949d4d043ecb8df69246b5eb6d"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-07_slowing-growth-in-steel-production-ex-china_img_chart3_6746c0191562.jpg",
-      "bytes": 96326,
-      "sha256": "9eb81da215e95ceca5048303591b1ff5d8c53288d77279daf96d48c57e130b40"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-07_us-refiners-bet-on-diesel-faces-limitations_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_0ffb4efed853.png",
-      "bytes": 93668,
-      "sha256": "b8a6a20d1d792f1c57256e96582fc5fddd0738289c8178e609f54095b48ab497"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-07_us-refiners-bet-on-diesel-faces-limitations_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_2990d040b5c8.png",
-      "bytes": 99894,
-      "sha256": "274691b9c46708b51084fadbace766637d14d4abaf16312568a3d909b17acbc2"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-07_us-refiners-bet-on-diesel-faces-limitations_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_f22f1e9ace0a.png",
-      "bytes": 131129,
-      "sha256": "6a7d0b8cbf27be80a3cae49a2012194047ad02e51fa0a7339087bd91f21060a9"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
