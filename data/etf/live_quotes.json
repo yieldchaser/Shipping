@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-07T16:31:14.064907+00:00",
+  "updated_at_utc": "2026-12-07T16:58:55.120005+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
-      "price": 13.906,
+      "price": 13.955,
       "previous_close": 13.93,
-      "change": -0.024,
-      "change_percent": -0.1723,
+      "change": 0.025,
+      "change_percent": 0.1795,
       "regular_market_day_high": 14.02,
       "regular_market_day_low": 13.9,
-      "regular_market_volume": 5172,
-      "market_time_utc": "2026-12-07T16:05:46+00:00",
+      "regular_market_volume": 6037,
+      "market_time_utc": "2026-12-07T16:50:53+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
@@ -21,32 +21,32 @@
       "extended": {
         "session": "extended",
         "session_label": "U.S. Trading Session",
-        "price": 13.9064,
-        "trade_time_et": "Dec 7, 2026 11:31 AM ET",
-        "trade_time_utc": "2026-12-07T16:31:00+00:00",
-        "volume": 5172,
-        "bid": 13.77,
+        "price": 13.955,
+        "trade_time_et": "Dec 7, 2026 11:58 AM ET",
+        "trade_time_utc": "2026-12-07T16:58:00+00:00",
+        "volume": 6037,
+        "bid": 13.9,
         "ask": 14.14,
-        "spread_pct": 2.65,
+        "spread_pct": 1.71,
         "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -1.52,
+        "vs_nav_pct": -1.18,
         "quality": "thin",
         "quality_reasons": [
-          "bid/ask spread 2.7%"
+          "bid/ask spread 1.7%"
         ],
         "source": "nasdaq"
       }
     },
     "BWET": {
       "symbol": "BWET",
-      "price": 817.4,
+      "price": 817.15,
       "previous_close": 826.0,
-      "change": -8.6,
-      "change_percent": -1.0412,
+      "change": -8.85,
+      "change_percent": -1.0714,
       "regular_market_day_high": 848.98,
       "regular_market_day_low": 805.0,
-      "regular_market_volume": 28836,
-      "market_time_utc": "2026-12-07T16:30:26+00:00",
+      "regular_market_volume": 31809,
+      "market_time_utc": "2026-12-07T16:42:26+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
@@ -56,18 +56,18 @@
       "extended": {
         "session": "extended",
         "session_label": "U.S. Trading Session",
-        "price": 817.4,
-        "trade_time_et": "Dec 7, 2026 11:31 AM ET",
-        "trade_time_utc": "2026-12-07T16:31:00+00:00",
-        "volume": 28836,
+        "price": 817.15,
+        "trade_time_et": "Dec 7, 2026 11:59 AM ET",
+        "trade_time_utc": "2026-12-07T16:59:00+00:00",
+        "volume": 31809,
         "bid": 808.62,
-        "ask": 818.64,
-        "spread_pct": 1.23,
+        "ask": 822.24,
+        "spread_pct": 1.67,
         "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -2.12,
+        "vs_nav_pct": -2.15,
         "quality": "thin",
         "quality_reasons": [
-          "bid/ask spread 1.2%"
+          "bid/ask spread 1.7%"
         ],
         "source": "nasdaq"
       }
