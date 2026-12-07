@@ -196,7 +196,7 @@
     var dd = rec + '<div class="ix-dd"><div><div class="ix-lbl ix-c-softgreen">Do</div><ul>' + (c['do'] || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div><div class="ix-lbl ix-c-coral">Don\u2019t</div><ul>' + (c.dont || []).slice(0, big ? 9 : 2).map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul></div></div>';
     var out = '<article class="ix-card ix-vc ix-qcard ix-dcard" data-qid="' + f.esc(c.id) + '"' + (big ? ' style="border-color:#2a4f86"' : '') + '>' + head +
-      '<h4>' + f.esc(c.question) + '</h4><div class="verdict">' + f.esc(c.verdict) + '</div>' + stats + dd;
+      '<h4>' + f.esc(c.question) + '</h4><div class="verdict">' + f.esc(c.verdict) + '</div>' + stats + I.momentumLine(c.momentum) + dd;
     if (big) {
       out += ((c.points || []).length ? '<div class="ix-lbl" style="margin-top:12px">Why</div><ul>' + c.points.map(function (p) { return '<li>' + f.esc(p) + '</li>'; }).join('') + '</ul>' : '') +
         (c.risk ? '<div class="risk"><b>Risk:</b> ' + f.esc(c.risk) + '</div>' : '') +

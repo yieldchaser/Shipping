@@ -78,6 +78,33 @@
     return '<span class="ix-badge ix-c-' + c + '">' + f.esc(zone || '—') + (extra ? ' · ' + f.esc(extra) : '') + '</span>';
   };
 
+  /* ---------- momentum (8-week rate trend + broker tone trend vs the call) ---------- */
+  var MO_CLS = { 'with': 'teal', 'against': 'amber', 'held': 'cobalt', 'neutral': 'slate' };
+  var MO_WORD = { 'with': 'confirms call', 'against': 'against call', 'held': 'call held back', 'neutral': 'no call change' };
+  function spark(vals, color, label) {
+    var v = (vals || []).filter(function (x) { return x != null && isFinite(x); });
+    if (v.length < 3) return '';
+    var w = 72, h = 18, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), sp = (hi - lo) || 1;
+    var pts = v.map(function (x, i) { return (i * w / (v.length - 1)).toFixed(1) + ',' + (h - 1 - (x - lo) / sp * (h - 2)).toFixed(1); }).join(' ');
+    return '<svg class="ix-spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + f.esc(label) + '"><polyline fill="none" stroke="' + color + '" stroke-width="1.5" points="' + pts + '"/></svg>';
+  }
+  Intel.momentumBadge = function (m) {
+    if (!m || m.rate_8w_pct == null) return '';
+    var arrow = m.rate_dir === 'rising' ? '▲' : m.rate_dir === 'falling' ? '▼' : '►';
+    var c = MO_CLS[m.align] || 'slate';
+    return '<span class="ix-badge ix-mo ix-c-' + c + '" title="' + f.esc(m.text || '') + '">Rates ' + arrow + ' ' + f.signed(m.rate_8w_pct, 1) + '% ' + (m.weeks || 8) + 'w · ' + (MO_WORD[m.align] || '') + '</span>';
+  };
+  Intel.momentumLine = function (m) {
+    if (!m) return '';
+    var c = COLOR_HEX[MO_CLS[m.align] || 'slate'] || 'currentColor';
+    var tone = m.tone_8w_chg == null ? '' :
+      '<span class="ix-mo-part" title="Broker tone, 8-week average, last 26 weeks (−5..+5)">Broker tone ' + spark(m.tone_spark, f.toneColor(m.tone_ma8), 'broker tone, last 26 weeks') +
+      ' <b style="color:' + f.toneColor(m.tone_ma8) + '">' + f.tone(m.tone_ma8) + '</b> (' + f.signed(m.tone_8w_chg, 2) + ' in ' + (m.weeks || 8) + 'w, ' + f.esc(m.tone_dir || '') + ')</span>';
+    var rate = m.rate_8w_pct == null ? '' :
+      '<span class="ix-mo-part" title="8-week average rate, last 26 weeks, indexed to 100">' + spark(m.rate_spark, c, 'rates, last 26 weeks') + ' ' + Intel.momentumBadge(m) + '</span>';
+    return '<div class="ix-mo-line">' + rate + tone + '<div class="ix-small ix-muted" style="flex-basis:100%">' + f.esc(m.text || '') + '</div></div>';
+  };
+
   /* ---------- data ---------- */
   var cache = {};
   var manifestP = null;

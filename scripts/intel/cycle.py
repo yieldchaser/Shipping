@@ -396,6 +396,7 @@ def build(pill: dict, frames: dict, rates: dict, units: pd.DataFrame, alerts: di
         so["zone_bias"] = so["bias"]
         if so["phase"]:
             so["bias"] = so["phase"]["stance"]
+        so["momentum"] = PH.momentum(seg, rates, frames, so["phase"])
     return {
         "method": {
             "hard_weights": {PILLAR_LABEL[k]: v for k, v in HARD_WEIGHTS.items()},

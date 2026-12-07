@@ -263,3 +263,88 @@ def summary(seg: str, scored: dict, rates: dict) -> dict | None:
             "changes": [{"week": d.strftime("%Y-%m-%d"), "phase": NAMES[int(v)]} for d, v in changes.items()][-12:],
             "trend_8w_pct": trend,
             "rule": dict(RULE, peak_10y_pct=PEAK["pct"], peak_min_heat=PEAK["heat"], confirm_weeks=CONFIRM)}
+
+
+FLAT_PCT = 2.0     # |8-week rate change| under this reads as flat
+TONE_STEP = 0.3    # change in 8-week broker tone (-5..+5 scale) that reads as a move
+SPARK = 26         # weeks shown in the sparklines
+
+
+def momentum(seg: str, rates: dict, frames: dict, ph: dict | None) -> dict | None:
+    """Momentum next to the call: the 8-week average rate versus CONFIRM weeks earlier (the
+    same input as the trend-confirmation gate), the broker-tone trend, and whether momentum
+    runs with or against the current phase. Display only: the call itself comes from track()."""
+    members = SECTORS.get(seg, [seg])
+    pcts, idx_lines, gate_sell, gate_buy = [], [], [], []
+    for m in members:
+        r8 = _rate8(m, rates)
+        if r8 is None:
+            continue
+        r = r8.dropna()
+        if len(r) <= CONFIRM:
+            continue
+        now, prev = float(r.iloc[-1]), float(r.iloc[-1 - CONFIRM])
+        pcts.append((now / prev - 1) * 100)
+        gate_sell.append(now <= prev)
+        gate_buy.append(now >= prev)
+        tail = r.iloc[-SPARK:]
+        idx_lines.append((tail / float(tail.iloc[0]) * 100).reset_index(drop=True))
+    tones, tone_lines = [], []
+    for m in members:
+        fr = frames.get(m)
+        if fr is None or "spot_ma8" not in fr:
+            continue
+        t = fr["spot_ma8"].dropna()
+        if len(t) <= CONFIRM:
+            continue
+        tones.append((float(t.iloc[-1]), float(t.iloc[-1] - t.iloc[-1 - CONFIRM])))
+        tone_lines.append(t.iloc[-SPARK:].reset_index(drop=True))
+    if not pcts and not tones:
+        return None
+    out: dict = {"weeks": CONFIRM}
+    if pcts:
+        pct = float(np.median(pcts))
+        rdir = "rising" if pct >= FLAT_PCT else "falling" if pct <= -FLAT_PCT else "flat"
+        out.update(rate_8w_pct=round(pct, 1), rate_dir=rdir,
+                   rate_spark=[round(float(v), 1) for v in pd.concat(idx_lines, axis=1).mean(axis=1)],
+                   sell_gate_open=bool(np.mean(gate_sell) >= 0.5), buy_gate_open=bool(np.mean(gate_buy) >= 0.5))
+    else:
+        rdir = None
+    if tones:
+        tn = float(np.mean([a for a, _ in tones]))
+        td = float(np.mean([b for _, b in tones]))
+        out.update(tone_ma8=round(tn, 2), tone_8w_chg=round(td, 2),
+                   tone_dir="improving" if td >= TONE_STEP else "weakening" if td <= -TONE_STEP else "steady",
+                   tone_spark=[round(float(v), 2) for v in pd.concat(tone_lines, axis=1).mean(axis=1)])
+    d = (ph or {}).get("dir", 0)
+    heat = (ph or {}).get("heat")
+    pc = out.get("rate_8w_pct")
+    pcs = f"{pc:+.1f}% in {CONFIRM} weeks" if pc is not None else ""
+    if rdir is None:
+        align, text = "neutral", "No rate history for a trend read."
+    elif d == -1:
+        if rdir == "rising":
+            align, text = "against", f"Sell call, but rates are still rising ({pcs}): sell in stages, no rush."
+        elif rdir == "falling":
+            align, text = "with", f"Rates are rolling over ({pcs}): momentum confirms the sell."
+        else:
+            align, text = "with", f"Rates have stalled ({pcs}): momentum no longer argues against the sell."
+    elif d == 1:
+        if rdir == "falling":
+            align, text = "against", f"Buy call, but rates are still falling ({pcs}): buy in stages."
+        elif rdir == "rising":
+            align, text = "with", f"Rates are turning up ({pcs}): momentum confirms the buy."
+        else:
+            align, text = "with", f"Rates have stopped falling ({pcs}): momentum no longer argues against the buy."
+    else:
+        if heat is not None and heat >= RULE["sell_in"] and not out.get("sell_gate_open", True):
+            align, text = "held", f"Sell held back: heat {round(heat)} is in the sell zone but rates are still rising ({pcs}). The sell triggers once the rise stalls."
+        elif heat is not None and heat <= RULE["buy_in"] and not out.get("buy_gate_open", True):
+            align, text = "held", f"Buy held back: heat {round(heat)} is in the buy zone but rates are still falling ({pcs}). The buy triggers once the fall stops."
+        else:
+            align, text = "neutral", f"Rates {rdir} ({pcs}); mid-cycle, so momentum does not change the call."
+    tdir = out.get("tone_dir")
+    if tdir and tdir != "steady":
+        text += f" Broker tone {tdir} ({out['tone_8w_chg']:+.2f} over {CONFIRM} weeks)."
+    out.update(align=align, text=text)
+    return out

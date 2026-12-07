@@ -128,7 +128,7 @@
       pl = '<div class="ix-small" style="margin-top:4px" title="Buy near the lows, sell near the highs: cycle heat = average of the Cycle Score and where earnings sit in their own history. Buy zone at 35 or below (until 50), sell zone at 75 or above (until 65). Also sell when earnings are in the top 5% of the last 10 years. A phase lasts at least 13 weeks.">Cycle phase (sets the buy/sell call): <b class="' + (PW[ph.phase] || '') + '">' + f.esc(ph.phase) + '</b> since ' + f.dmy(ph.since) + (ph.reason ? ' (' + f.esc(ph.reason) + ')' : '') + ' · heat now ' + f.num(ph.heat, 0) +
         ((ph.changes || []).length > 1 ? '<br><span class="ix-muted">Recent phase changes: ' + ph.changes.slice(-6).reverse().map(function (c) { return f.my(c.week) + ' ' + f.esc(c.phase); }).join(' · ') + '</span>' : '') + '</div>';
     }
-    return '<div class="ix-small" style="margin-top:8px">' + txt + '</div>' + pl;
+    return '<div class="ix-small" style="margin-top:8px">' + txt + '</div>' + pl + I.momentumLine(s.momentum);
   }
 
   function analogueTable(s, rateLabel) {

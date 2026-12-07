@@ -46,7 +46,7 @@
       '<div class="ix-card-hd"><span class="ix-lbl">' + f.esc(v.label) + '</span>' + I.zoneBadge(v.zone) + '</div>' +
       '<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span class="ix-score">' + f.num(v.score) + '<small>/100</small></span>' +
       '<span class="ix-small ' + (v.chg_4w > 0 ? 'ix-c-softgreen' : v.chg_4w < 0 ? 'ix-c-coral' : 'ix-muted') + '" title="Change over 4 weeks">' + f.signed(v.chg_4w, 1) + ' in 4w</span></div>' +
-      (callLine(v.sector) || '<div class="ix-bias">Stance: <b class="ix-c-' + c + '">' + f.esc(v.bias) + '</b></div>') + splitNote(v.sector, v.members) +
+      (callLine(v.sector) || '<div class="ix-bias">Stance: <b class="ix-c-' + c + '">' + f.esc(v.bias) + '</b></div>') + splitNote(v.sector, v.members) + I.momentumLine(v.momentum) +
       '<p class="ix-body">' + f.esc(v.text) + '</p>' +
       '<div class="ix-pills" style="margin-top:10px">' + members + '</div>' +
       '<div class="ix-foot"><span>' + f.esc(v.evidence || '') + '</span>' + (v.thin ? '<span title="Fewer than 5 broker statements this week; tone carries little weight">thin week</span>' : '') + '</div>' +
@@ -68,6 +68,7 @@
     { k: 'chg_4w', label: '4w chg', r: true, fmt: function (r) { return f.signed(r.chg_4w, 1); } },
     { k: 'call', label: 'Buy or sell', tip: 'Data-backed call: what the benchmark did after past weeks like this one', sort: function (r) { var d = QMAP['buy-' + r.segment]; return d ? d.edge : null; },
       fmt: function (r) { var d = QMAP['buy-' + r.segment]; return d ? '<b class="' + (CALL_CLS[d.action] || '') + '">' + f.esc(d.action) + '</b>' : '<span class="ix-muted">—</span>'; } },
+    { k: 'momentum', label: 'Momentum (8w)', tip: '8-week average rate vs 8 weeks earlier, and whether that runs with or against the buy/sell call. Hover a badge for the explanation.', sort: function (r) { return r.momentum ? r.momentum.rate_8w_pct : null; }, fmt: function (r) { return I.momentumBadge(r.momentum) || '<span class="ix-muted">—</span>'; } },
     { k: 'status', label: 'Flags', tip: 'Peak risk, brokers out of step with rates for 3+ weeks, or an extreme zone. "Aligned" when none apply.', fmt: function (r) { return f.esc(r.status || '—'); } },
     { k: 'inflection', label: 'Tone trend', q: true, fmt: function (r) { return f.esc(r.inflection || '—'); } },
     { k: 'tone_ma8', label: 'Tone (8w)', r: true, q: true, tip: 'Desk-adjusted broker tone, −5..+5, 8-week average', fmt: function (r) { return r.tone_ma8 == null ? '—' : '<span style="color:' + f.toneColor(r.tone_ma8) + '">' + f.tone(r.tone_ma8) + '</span>'; } },
@@ -128,8 +129,8 @@
         var rows = t.segment_matrix || [];
         I.table(el.querySelector('#ixMatrix'), MATRIX_COLS, rows, { sortKey: 'score_exact', onRow: function (r) { I.go('cycle', r.segment); } });
         el.querySelector('#ixMatrixCsv').addEventListener('click', function () {
-          I.csv('cycle_scores_' + t.market_as_of + '.csv', ['segment', 'score', 'zone', 'chg_4w', 'status', 'tone_ma8', 'outlook_spread', 'n_desks'],
-            rows.map(function (r) { return [r.label, r.score_exact, r.zone, r.chg_4w, r.status, r.tone_ma8, r.outlook_spread, r.n_desks]; }));
+          I.csv('cycle_scores_' + t.market_as_of + '.csv', ['segment', 'score', 'zone', 'chg_4w', 'status', 'tone_ma8', 'outlook_spread', 'n_desks', 'rate_8w_pct', 'momentum'],
+            rows.map(function (r) { return [r.label, r.score_exact, r.zone, r.chg_4w, r.status, r.tone_ma8, r.outlook_spread, r.n_desks, r.momentum ? r.momentum.rate_8w_pct : '', r.momentum ? r.momentum.align : '']; }));
         });
         el.querySelector('#ixTodayAsk').addEventListener('submit', function (e) {
           e.preventDefault(); var q = e.target.q.value.trim(); if (!q) return;
