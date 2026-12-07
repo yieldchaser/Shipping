@@ -1435,3 +1435,12 @@ issue_date,report_week,category,index_name,units,price,change,pct_change,contrac
 2026-11-27,48,Energy,Brent Crude (ICE),USD / bbl.,95.44,-1.13,-1.17%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_30_11_2026_star_asia_shipbroking_weekly_market_report_week_48.pdf
 2026-11-27,48,Energy,Crude Oil (Tokyo),JPY / kl,"90,700.00",-170.00,-0.19%,NOV 2026,corpus/01-brokers/star_asia/2026/star_asia_30_11_2026_star_asia_shipbroking_weekly_market_report_week_48.pdf
 2026-11-27,48,Energy,Natural Gas (Nymex),USD / MMBtu,3.49,-0.17,-4.57%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_30_11_2026_star_asia_shipbroking_weekly_market_report_week_48.pdf
+2026-12-04,49,Industrial Metals,Copper (Comex),USD / lb.,565.15,-4.40,-0.77%,MAR 2027,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Industrial Metals,3Mo Copper (LME),USD / MT,"12,424.00",+66.50,+0.54%,N/A,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Industrial Metals,3Mo Aluminium (LME),USD / MT,"2,839.00",+3.00,+0.11%,N/A,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Industrial Metals,3Mo Zinc (LME),USD / MT,"3,555.50",+7.50,+0.21%,N/A,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Industrial Metals,3Mo Tin (LME),USD / MT,"42,458.00",-88.00,-0.21%,N/A,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Energy,WTI Crude Oil (Nymex),USD / bbl.,83.17,-1.19,-1.41%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Energy,Brent Crude (ICE),USD / bbl.,91.58,-1.36,-1.46%,FEB 2027,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Energy,Crude Oil (Tokyo),JPY / kl,"86,300.00",-800.00,-0.92%,DEC 2026,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-04,49,Energy,Natural Gas (Nymex),USD / MMBtu,3.56,-0.10,-2.73%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf

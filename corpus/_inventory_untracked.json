@@ -2,13 +2,13 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2997,
-      "untracked_bytes": 2297516927
+      "untracked_files": 2999,
+      "untracked_bytes": 2298389533
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4057,
-      "untracked_bytes": 2389108169
+      "untracked_files": 4064,
+      "untracked_bytes": 2394063089
     },
     {
       "path": "corpus/03-breakwave",
@@ -5651,6 +5651,11 @@
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-25th-Sept-2026.pdf",
       "bytes": 192836,
       "sha256": "f95311df16aaa6fe4b19ed4a0a6a8be17c1179e0115c06b32cc132fcb3ec1617"
+    },
+    {
+      "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-27th-November-2026.pdf",
+      "bytes": 201779,
+      "sha256": "0ef834bc35f4a7e4c4addc336d67dcb664c3e55515b0eb52ec4df61933c86494"
     },
     {
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-28th-Aug-2026.pdf",
@@ -13668,6 +13673,11 @@
       "sha256": "68555d113f74f7565a853f684f49757aa41b72908541d4437695e75c310b1c8e"
     },
     {
+      "path": "corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf",
+      "bytes": 670827,
+      "sha256": "ee569ade9dd3fa78635e040d69013296e659f3f369a9139cdca659ce051848e4"
+    },
+    {
       "path": "corpus/01-brokers/star_asia/2026/star_asia_21_09_2026_star_asia_shipbroking_weekly_market_report_week_38.pdf",
       "bytes": 656620,
       "sha256": "452212f4aa22aac105034f38ae5fd048aed262721ec883794e40c7a73b30a7ea"
@@ -15048,6 +15058,21 @@
       "sha256": "0bba66ef4bd0790e891d2fa8957aff2678eaaf35df892acb039919ba36270d07"
     },
     {
+      "path": "corpus/02-hellenic/demolition/2026/2026-12-05_best-oasis-weekly-recycling-market-report-4-december-2026.html",
+      "bytes": 3172,
+      "sha256": "6ffb0ba968169a2b1601adf9e08dd744069067ff56ae8b1b9df803c544ad2419"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/2026/2026-12-05_gms-week-49-the-widening-gap.html",
+      "bytes": 6076,
+      "sha256": "61bce184cf2f29fbb858420c5b3a1303e95cfdd15bba8cdb460b6746babc27d3"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/2026/assets/2026-12-05_gms-week-49-the-widening-gap_78696_6c22a0f46d76.jpg",
+      "bytes": 42954,
+      "sha256": "12553d8538f4df14a8d47dace66db52828f85ac7d164fbe91d4dec998578eaf9"
+    },
+    {
       "path": "corpus/02-hellenic/demolition/pdfs/2024-04-15_Ship-recycling-market-insight-week-15-2024-Ramadan_Resurgence\u2026Or_Not.pdf",
       "bytes": 653148,
       "sha256": "a79a268821e132d8cdeb7fcd037d30c80ded62b9953ad0804fd3f7244207ab74"
@@ -15071,6 +15096,16 @@
       "path": "corpus/02-hellenic/demolition/pdfs/2026-08-15_best-oasis-weekly-recycling-market-report-14-august-2026_weekly-ship-recycling-report-08-augu_4ca6a14ecc27.pdf",
       "bytes": 1526416,
       "sha256": "52b23f9d42d155925f97c66cebc616237a05be249ba46e4de12f1473f63b3c70"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-05_best-oasis-weekly-recycling-market-report-4-december-2026_weekly-ship-recycling-report-28-nove_705ddb99cdc4.pdf",
+      "bytes": 1502060,
+      "sha256": "dcd374a9437658287b7b248b4e1324853ffb1faf15c5706665c508578d8faf4e"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-05_gms-week-49-the-widening-gap_ship-recycling-market-insight-week-4_7ffdbcc993a3.pdf",
+      "bytes": 949299,
+      "sha256": "467c11d678a306bd8ffb2244a814f82a59af60a1f666eea5817b4660e7bfd1f0"
     },
     {
       "path": "corpus/02-hellenic/demolition/pdfs/athenian/2021-07-07_athenian-shipbrokers-s-a-demolition-quick-update-week-26-2021_ship-recycling-weekly-26-2021-atheni_3c137c5215b0.pdf",
@@ -17983,6 +18018,11 @@
       "sha256": "7a526abe182eb3180698b293ecab270c9013bd392dab9c82c8d27534dac96b4e"
     },
     {
+      "path": "corpus/02-hellenic/demolition/pdfs/best_oasis/2026-12-05_best-oasis-weekly-recycling-market-repor_Weekly-Ship-Recycling-Report-28-November-04-December-2026.pdf",
+      "bytes": 1502060,
+      "sha256": "dcd374a9437658287b7b248b4e1324853ffb1faf15c5706665c508578d8faf4e"
+    },
+    {
       "path": "corpus/02-hellenic/demolition/pdfs/gms/2021-07-05_gms-week-27-double-trouble_web_818af89830b3.pdf",
       "bytes": 92695,
       "sha256": "7e926d7c780688c2730e09f8d3b78f1f80cfcc722d8d092b87398031a9b35d29"
@@ -20491,6 +20531,11 @@
       "path": "corpus/02-hellenic/demolition/pdfs/gms/2026-10-03_gms-week-40-scarcity-puts-chattogram-on-_Ship-recycling-market-insight-Week-40-10-02-2026-Scarcity-Puts-Chattogram-On-Top.pdf",
       "bytes": 936712,
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/gms/2026-12-05_gms-week-49-the-widening-gap_Ship-recycling-market-insight-Week-49-12-04-2026-The-Widening-Gap.pdf",
+      "bytes": 949299,
+      "sha256": "467c11d678a306bd8ffb2244a814f82a59af60a1f666eea5817b4660e7bfd1f0"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",

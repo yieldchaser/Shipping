@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 23:40:30Z",
+  "updated_at": "2026-12-07 05:10:46Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -2001,7 +2001,7 @@
     {
       "file": "gms_demolition_rankings_series.csv",
       "target_metric": "Gms Demolition Rankings",
-      "rows": 1116,
+      "rows": 1120,
       "columns": [
         "issue_date",
         "report_week",
@@ -2037,7 +2037,7 @@
     {
       "file": "gms_market_commentary_series.csv",
       "target_metric": "Gms Market Commentary",
-      "rows": 1301,
+      "rows": 1311,
       "columns": [
         "issue_date",
         "report_week",
@@ -2052,7 +2052,7 @@
     {
       "file": "gms_port_positions_series.csv",
       "target_metric": "Gms Port Positions",
-      "rows": 3050,
+      "rows": 3055,
       "columns": [
         "issue_date",
         "report_week",
@@ -2154,7 +2154,7 @@
     {
       "file": "hellenic_gms_demolition_series.csv",
       "target_metric": "Hellenic Gms Demolition",
-      "rows": 1116,
+      "rows": 1120,
       "columns": [
         "issue_date",
         "report_week",
@@ -2173,7 +2173,7 @@
     {
       "file": "hellenic_gms_port_positions_series.csv",
       "target_metric": "Hellenic Gms Port Positions",
-      "rows": 3050,
+      "rows": 3055,
       "columns": [
         "issue_date",
         "report_week",
@@ -3562,7 +3562,7 @@
     {
       "file": "star_asia_5y_history_series.csv",
       "target_metric": "5-Year historical bunker, freight & demolition trends",
-      "rows": 808,
+      "rows": 812,
       "columns": [
         "issue_date",
         "report_week",
@@ -3579,7 +3579,7 @@
     {
       "file": "star_asia_bunker_series.csv",
       "target_metric": "Star Asia Bunker",
-      "rows": 3044,
+      "rows": 3059,
       "columns": [
         "issue_date",
         "report_week",
@@ -3593,7 +3593,7 @@
     {
       "file": "star_asia_deals_series.csv",
       "target_metric": "Demolition beaching & arrival deals ($/LDT)",
-      "rows": 3626,
+      "rows": 3631,
       "columns": [
         "issue_date",
         "report_week",
@@ -3625,7 +3625,7 @@
     {
       "file": "star_asia_demolition_series.csv",
       "target_metric": "Indicative scrap prices by subcontinent yard ($/LDT)",
-      "rows": 3248,
+      "rows": 3264,
       "columns": [
         "issue_date",
         "report_week",
@@ -3643,7 +3643,7 @@
     {
       "file": "star_asia_ferrous_scrap_series.csv",
       "target_metric": "Ferrous scrap market insights ($/t HMS, billets, rebars)",
-      "rows": 1381,
+      "rows": 1394,
       "columns": [
         "issue_date",
         "report_week",
@@ -3666,7 +3666,7 @@
     {
       "file": "star_asia_fx_series.csv",
       "target_metric": "Star Asia Fx",
-      "rows": 1012,
+      "rows": 1016,
       "columns": [
         "issue_date",
         "report_week",
@@ -3682,7 +3682,7 @@
     {
       "file": "star_asia_iron_ore_series.csv",
       "target_metric": "Iron ore spot and derivative price benchmarks ($/t)",
-      "rows": 400,
+      "rows": 402,
       "columns": [
         "issue_date",
         "report_week",
@@ -3714,7 +3714,7 @@
     {
       "file": "star_asia_metals_energy_series.csv",
       "target_metric": "Metals and energy commodity market indicators",
-      "rows": 1436,
+      "rows": 1445,
       "columns": [
         "issue_date",
         "report_week",
@@ -3732,7 +3732,7 @@
     {
       "file": "star_asia_snp_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 3808,
+      "rows": 3820,
       "columns": [
         "issue_date",
         "report_week",
@@ -3772,7 +3772,7 @@
     {
       "file": "star_asia_valuation_matrix_series.csv",
       "target_metric": "Dry, tanker, container secondhand matrices ()",
-      "rows": 2605,
+      "rows": 2618,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 715441,
+  "total_master_stacked_rows": 715562,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 715441,
+  "total_stacked_rows": 715562,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 715746,
+  "total_rows_extracted": 715867,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 612,
     "advanced_shipping_demolition_series.csv": 2080,
@@ -4018,17 +4018,17 @@
     "gibson_bunker_prices_series.csv": 1060,
     "gibson_spot_chart_daily.csv": 9600,
     "gibson_tanker_spot_series.csv": 3710,
-    "gms_demolition_rankings_series.csv": 1116,
+    "gms_demolition_rankings_series.csv": 1120,
     "gms_demolition_sales_series.csv": 161,
-    "gms_market_commentary_series.csv": 1301,
-    "gms_port_positions_series.csv": 3050,
+    "gms_market_commentary_series.csv": 1311,
+    "gms_port_positions_series.csv": 3055,
     "hellenic_alibra_dry_tc_series.csv": 6731,
     "hellenic_alibra_tanker_tc_series.csv": 7672,
     "hellenic_best_oasis_deals_series.csv": 941,
     "hellenic_best_oasis_demolition_series.csv": 894,
     "hellenic_capesize_c3_c5_series.csv": 1164,
-    "hellenic_gms_demolition_series.csv": 1116,
-    "hellenic_gms_port_positions_series.csv": 3050,
+    "hellenic_gms_demolition_series.csv": 1120,
+    "hellenic_gms_port_positions_series.csv": 3055,
     "hellenic_iron_ore_commentary_series.csv": 1231,
     "hellenic_iron_ore_daily_series.csv": 1223,
     "hellenic_iron_ore_pdf_averages_series.csv": 11969,
@@ -4098,18 +4098,18 @@
     "ssy_capesize_index_series.csv": 934,
     "ssy_capesize_index_time_series.csv": 535,
     "ssy_route_rates_series.csv": 5350,
-    "star_asia_5y_history_series.csv": 808,
-    "star_asia_bunker_series.csv": 3044,
-    "star_asia_deals_series.csv": 3626,
-    "star_asia_demolition_series.csv": 3248,
-    "star_asia_ferrous_scrap_series.csv": 1381,
-    "star_asia_fx_series.csv": 1012,
-    "star_asia_iron_ore_series.csv": 400,
+    "star_asia_5y_history_series.csv": 812,
+    "star_asia_bunker_series.csv": 3059,
+    "star_asia_deals_series.csv": 3631,
+    "star_asia_demolition_series.csv": 3264,
+    "star_asia_ferrous_scrap_series.csv": 1394,
+    "star_asia_fx_series.csv": 1016,
+    "star_asia_iron_ore_series.csv": 402,
     "star_asia_ldt_comparison_series.csv": 1320,
-    "star_asia_metals_energy_series.csv": 1436,
-    "star_asia_snp_sales_series.csv": 3808,
+    "star_asia_metals_energy_series.csv": 1445,
+    "star_asia_snp_sales_series.csv": 3820,
     "star_asia_tc_rates_series.csv": 999,
-    "star_asia_valuation_matrix_series.csv": 2605,
+    "star_asia_valuation_matrix_series.csv": 2618,
     "xclusiv_baltic_indices_series.csv": 1904,
     "xclusiv_demo_sales_series.csv": 630,
     "xclusiv_demolition_series.csv": 2176,
