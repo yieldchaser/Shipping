@@ -224,7 +224,19 @@ def write_json(name: str, obj, compact=True) -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(obj, ensure_ascii=False, separators=(",", ":") if compact else None,
                      indent=None if compact else 1, allow_nan=False)
-    p.write_text(txt, encoding="utf-8")
+    # tmp + replace, with a short retry: on Windows a virus scanner briefly
+    # holding the target made a 6-minute build die on EINVAL (2026-12-07).
+    import os, time
+    tmp = p.with_name(p.name + ".tmp")
+    for attempt in range(5):
+        try:
+            tmp.write_text(txt, encoding="utf-8")
+            os.replace(tmp, p)
+            return p
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(0.5 * (attempt + 1))
     return p
 
 

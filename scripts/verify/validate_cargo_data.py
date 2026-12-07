@@ -238,12 +238,12 @@ def validate_major_miners():
     if miners != expected_miners:
         record_error(fname, "MINERS_SET", f"Expected miners {expected_miners}, got {miners}")
 
-    # No future quarters beyond 2026 Q2
-    valid_quarters = [
-        "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4",
-        "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4",
-        "2026 Q1", "2026 Q2"
-    ]
+    # Quarters must be well-formed and already finished: from 2018 Q1 up to the last
+    # completed quarter (a hard-coded list rejected every new quarter: 2026 Q3 in Dec 2026).
+    now = datetime.now(timezone.utc)
+    last_y, last_q = (now.year, (now.month - 1) // 3) if (now.month - 1) // 3 > 0 else (now.year - 1, 4)
+    valid_quarters = [f"{y} Q{q}" for y in range(2018, last_y + 1) for q in range(1, 5)
+                      if (y, q) <= (last_y, last_q)]
     invalid_q = set(df["quarter"].unique()) - set(valid_quarters)
     if invalid_q:
         record_error(fname, "INVALID_QUARTERS", f"Found unexpected/future quarters: {invalid_q}")

@@ -126,6 +126,61 @@ def _rel(u):
     return p if (not tr or p in tr) else None
 
 
+_FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+_META = re.compile(r"(Contact\s*:|For more information|Original URL|Source Document|Record ID|Assessment Dates|Publication Date|Issue Date|Report Week|Publisher\s*:|Category\s*:|^\s*-?\s*(Date|Source|Sector|Desk|Comment Type|Index Definition)\s*:)", re.I)
+_FILING = re.compile(r"SECURITIES EXCHANGE ACT|Registrant|FORM (10-K|10-Q|8-K|20-F|6-K)", re.I)
+_KV = re.compile(r"^-\s*[^:]{1,60}:\s")
+_SKIP = re.compile(r"^\s*(#|\||!\[|<|>|\*\*?(source|disclaimer|chart|figure|table)|(source|disclaimer|figure|chart|table)\b|[-=*_]{3,}\s*$)", re.I)
+
+
+def _lead(md_rel: str | None, limit: int = 360) -> str | None:
+    """Subtitle + opening sentences of a parsed report, for issues with no summary.
+
+    Taken verbatim from the issue's own public MD (no model, no paraphrase); the
+    site labels it "Opening lines", never "summary".
+    """
+    if not md_rel:
+        return None
+    path = SITE.parent.parent / md_rel
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            raw = fh.read(20000).replace("\r\n", "\n")   # the opening is all we need
+    except OSError:
+        return None
+    sub = None
+    m = _FM.match(raw)
+    if m:
+        sm = re.search(r'^subtitle:\s*"?(.*?)"?\s*$', m.group(1), re.M)
+        sub = sm.group(1).strip() if sm and sm.group(1).strip() else None
+        raw = raw[m.end():]
+    if _FILING.search(raw[:4000]):
+        return None   # SEC filings: the opening is legal boilerplate, not a view
+    paras = []
+    for para in re.split(r"\n\s*\n", raw):
+        # Drop parser metadata lines ("Date: ...", "- Source: ...", "Record ID: ...")
+        # and bullet "Key: value" stat lines; keep running prose only.
+        lines = [re.sub(r"[*_`]{1,3}", "", l).strip() for l in para.strip().splitlines()]
+        lines = [l for l in lines if l and not _META.search(l) and not _KV.match(l)]
+        t = " ".join(lines)
+        if not t or _SKIP.match(t) or len(t) < 60 or t.count("|") > 2:
+            continue
+        t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)        # links -> text
+        t = re.sub(r"[*_`]{1,3}", "", t).strip()
+        t = re.sub(r"^By\s?[A-Z][\w'.-]+(?: [A-Z][\w'.-]+){0,2}\s+(?=[A-ZΙ])", "", t)   # byline
+        if sub and t.lower().startswith(sub.lower()):
+            continue
+        paras.append(t)
+        if sum(len(x) for x in paras) >= limit:
+            break
+    body = " ".join(paras)
+    if len(body) > limit:
+        cut = body[:limit]
+        end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+        body = cut[:end + 1] if end > limit * 0.4 else cut.rsplit(" ", 1)[0] + " ..."
+    out = " - ".join(x for x in (sub, body) if x)
+    return out or None
+
+
 # Feeds that stopped for a known reason: shown as "Ended", not "Stale".
 ENDED = {
     "mmi": "Replaced by Shanghai Metals Market (SMM) daily from Sep 2026",
@@ -155,13 +210,15 @@ def build() -> dict:
                 if not date:
                     continue
                 sm = _summary(x)
+                md_rel = _rel(x.get("md_link")) if x.get("public_ok", True) else None
                 issues.append({
                     "date": date, "title": clean_title(None if _foreign(x.get("title")) else x.get("title"), x.get("series"), name, date),
                     "series": x.get("series"), "summary": sm["text"], "points": sm["points"],
                     "numbers": sm["numbers"], "flag": sm["flag"],
                     "segments": [s for s in (x.get("segments") or []) if isinstance(s, str)][:6],
-                    "md": _rel(x.get("md_link")) if x.get("public_ok", True) else None,
+                    "md": md_rel,
                     "pdf": _rel(x.get("src_link")),
+                    "lead": None if (sm["text"] or sm["points"]) else _lead(md_rel),
                 })
         # de-duplicate identical (date, title)
         seen, uniq = set(), []

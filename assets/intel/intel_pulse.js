@@ -163,8 +163,10 @@
         scales: { x: I.axis({ ticks: { color: '#7a8494', maxTicksLimit: 8, maxRotation: 0, callback: function (v) { return f.my(labels[v]); } } }),
                   y: (function () { var b = yBound([bars, line]); return I.axis({ min: -b, max: b, ticks: { stepSize: 1, color: '#7a8494', callback: function (v) { return f.signed(v, 0); } } }); })() } } },
         function (pts) {
-          return { title: desk + ' · week ending ' + f.dmy(labels[pts[0].dataIndex]),
-            rows: pts.filter(function (p) { return p.raw != null; }).map(function (p) { return { label: p.dataset.label, color: p.dataset.type === 'line' ? I.COLOR_HEX.amber : (p.raw >= 0 ? I.COLOR_HEX.teal : I.COLOR_HEX.coral), valueText: f.tone(p.raw) }; }) };
+          var rows = pts.filter(function (p) { return p.raw != null; }).map(function (p) { return { label: p.dataset.label, color: p.dataset.type === 'line' ? I.COLOR_HEX.amber : (p.raw >= 0 ? I.COLOR_HEX.teal : I.COLOR_HEX.coral), valueText: f.tone(p.raw) }; });
+          // Gap weeks are left blank on purpose; say so instead of an empty box.
+          if (!rows.length) rows = [{ label: 'No note from this desk on this segment that week', color: '#7a8494', valueText: '' }];
+          return { title: desk + ' · week ending ' + f.dmy(labels[pts[0].dataIndex]), rows: rows };
         });
       var v = raw.filter(function (x) { return x != null; });
       var lastI = -1; for (var i = raw.length - 1; i >= 0; i--) { if (raw[i] != null) { lastI = i; break; } }
