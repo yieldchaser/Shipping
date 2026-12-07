@@ -51,6 +51,16 @@ def main() -> int:
     ok &= _check("decision cards", n == exp,
                  f"{n} present, expected {exp} (ask.TIMING {len(ask.TIMING)} + dry_bulk/tanker/gas sectors 3; container has no phase)")
 
+    # 1b. narrative categories (when ask_narratives.json is present, Fleet & Supply and Cargo & Macro must not be empty)
+    if (SITE / "ask_narratives.json").exists():
+        by_cat = {}
+        for q in (data.get("questions") or []):
+            by_cat[q.get("category")] = by_cat.get(q.get("category"), 0) + 1
+        empty_cats = [c for c in ("Fleet & Supply", "Cargo & Macro") if by_cat.get(c, 0) == 0]
+        ok &= _check("narrative categories", not empty_cats,
+                     f"Fleet & Supply={by_cat.get('Fleet & Supply', 0)}, Cargo & Macro={by_cat.get('Cargo & Macro', 0)}"
+                     if not empty_cats else f"empty narrative categories: {empty_cats}")
+
     # 2. market_as_of freshness
     m = data.get("market_as_of")
     if m:
