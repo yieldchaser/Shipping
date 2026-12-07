@@ -298,16 +298,22 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
         pts.append(f"{tone_sig['signal']}: in past cases the benchmark moved {signed(tone_sig['mean'])}% over 12 weeks (up {round(tone_sig['up'])}% of the time).")
     elif w.get("spot_ma8") is not None:
         pts.append(f"Broker tone {signed(w['spot_ma8'])} on the \u22125 to +5 scale (8-week average), inside its normal range.")
+    mo = c.get("momentum") or {}
+    if mo.get("align") in ("against", "held"):
+        notes.insert(0, "Momentum: " + mo["text"])
     pts += notes
     risk = None
     if nb26.get("p25") is not None:
         risk = f"Bad case: a quarter of the closest past states saw the benchmark {('fall' if nb26['p25'] < 0 else 'rise only')} {signed(nb26['p25'])}% or worse over 6 months."
     pills = [_pill("Call", action), _pill("Cycle phase", ph.get("phase") or "n/a"), _pill("Confidence", conf), _pill("Look-alike weeks, next 6 months vs normal", f"{signed(edge)} pts"),
              _pill("Cycle Score", f"{round(c['score'])} / 100 \u00b7 {zone}")]
+    if mo.get("rate_8w_pct") is not None:
+        pills.append(_pill("Momentum, 8 weeks", f"rates {signed(mo['rate_8w_pct'])}%, {mo['align']}"))
     return {"id": f"buy-{key}", "category": "Buy or Sell?", "segment": key,
             "question": f"Is it a good time to buy {name}?", "stance": action, "zone": zone, "action": action,
             "confidence": conf, "edge": r(edge, 1), "p_up": r(p_up, 0) if p_up is not None else None,
             "phase": {k: ph.get(k) for k in ("phase", "dir", "since", "heat", "score", "earnings_pct", "earnings_proxy")} if ph else None,
+            "momentum": mo or None,
             "verdict": head, "points": pts[:6], "record": record, "do": dos, "dont": donts, "risk": risk, "pills": pills,
             "evidence": ev, "base_26w": base, "books": books[:8], "horizons": {h: (nb.get(h) or {}) for h in ("13w", "26w", "52w")},
             "computed": True, "citations": []}

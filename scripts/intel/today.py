@@ -94,6 +94,7 @@ def sector_verdict(sec: str, cyc: dict, pulse: dict) -> dict | None:
         "zone": zone, "color": c["color"], "badge": badge, "bias": c["bias"], "chg_4w": c["chg_4w"],
         "text": " ".join(parts), "evidence": " · ".join(chip) if chip else None,
         "thin": n_now < 5, "tone_ma8": r(tone), "spread_ma8": r(spread),
+        "phase": (c.get("phase") or {}).get("phase"), "momentum": c.get("momentum"),
         "members": [{"segment": s, "label": SEG_LABEL[s], "score": round(cyc["segments"][s]["score"]),
                      "zone": cyc["segments"][s]["zone"]} for s in mem_sorted],
     }
@@ -123,6 +124,7 @@ def segment_matrix(cyc: dict, pulse: dict) -> list:
             "tone_ma8": w.get("spot_ma8"), "outlook_spread": w.get("spread_ma8"),
             "asset_vs_spot": r(sp - w["spot_ma8"]) if sp is not None and w.get("spot_ma8") is not None else None,
             "n_desks": w.get("n_desks"), "status": " · ".join(status) if status else "Aligned",
+            "phase": (c.get("phase") or {}).get("phase"), "momentum": c.get("momentum"),
         })
     rows.sort(key=lambda x: -x["score_exact"])
     return rows
