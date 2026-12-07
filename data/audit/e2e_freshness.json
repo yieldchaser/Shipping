@@ -1,24 +1,24 @@
 {
-  "generated": "2026-12-06",
-  "red_publishers": 3,
+  "generated": "2026-12-07",
+  "red_publishers": 1,
   "publishers": [
     {
       "publisher": "Advanced Shipping & Trading",
       "category_id": "broker_advanced_shipping",
       "frequency": "Weekly",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
+      "status": "CURRENT (2d)",
+      "days_ago": 2,
       "latest_raw_date": "2026-12-05",
       "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-05 (1d)",
+          "detail": "newest raw 2026-12-05 (2d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-05 (1d)",
+          "detail": "newest MD 2026-12-05 (2d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -35,22 +35,54 @@
       "overall": "GREEN"
     },
     {
+      "publisher": "Affinity Shipbrokers",
+      "category_id": "broker_affinity",
+      "frequency": "Weekly",
+      "status": "CURRENT (2d)",
+      "days_ago": 2,
+      "latest_raw_date": "2026-12-05",
+      "latest_md_date": "2026-12-04",
+      "stages": {
+        "fetched": {
+          "state": "GREEN",
+          "detail": "newest raw 2026-12-05 (2d)",
+          "extra": "cadence Weekly"
+        },
+        "parsed": {
+          "state": "GREEN",
+          "detail": "newest MD 2026-12-05 (2d)",
+          "extra": "cadence Weekly"
+        },
+        "tables": {
+          "state": "GREEN",
+          "detail": "newest MD prints its tables (100% recent)",
+          "extra": "affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md, 40 recent MDs"
+        },
+        "series": {
+          "state": "GREEN",
+          "detail": "affinity_bda_series: 2026-12-04; affinity_indices_series: 2026-12-04; affinity_tce_series: 2026-12-04",
+          "extra": "3 series ok"
+        }
+      },
+      "overall": "GREEN"
+    },
+    {
       "publisher": "Agora Shipbroking",
       "category_id": "broker_agora",
       "frequency": "Weekly",
-      "status": "CURRENT (3d)",
-      "days_ago": 3,
+      "status": "CURRENT (4d)",
+      "days_ago": 4,
       "latest_raw_date": "2026-12-03",
       "latest_md_date": "2026-12-03",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-03 (3d)",
+          "detail": "newest raw 2026-12-03 (4d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -70,19 +102,19 @@
       "publisher": "Baltic Exchange Weekly",
       "category_id": "baltic",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "2026-12-04",
       "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-04 (2d)",
+          "detail": "newest raw 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -102,19 +134,19 @@
       "publisher": "Banchero Costa (Bancosta)",
       "category_id": "broker_banchero_costa",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (5d)",
+      "days_ago": 5,
       "latest_raw_date": "2026-12-02",
       "latest_md_date": "2026-11-30",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-02 (4d)",
+          "detail": "newest raw 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-02 (4d)",
+          "detail": "newest MD 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -134,8 +166,8 @@
       "publisher": "Breakwave Advisors",
       "category_id": "breakwave",
       "frequency": "Daily / Bi-weekly",
-      "status": "CURRENT (3d)",
-      "days_ago": 3,
+      "status": "CURRENT (4d)",
+      "days_ago": 4,
       "latest_raw_date": "2026-12-03",
       "latest_md_date": "2026-12-03",
       "stages": {
@@ -146,7 +178,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-03 (3d)",
+          "detail": "newest MD 2026-12-03 (4d)",
           "extra": "cadence Daily / Bi-weekly"
         },
         "tables": {
@@ -166,19 +198,19 @@
       "publisher": "Carriers Chartering (General Broker)",
       "category_id": "broker_carriers",
       "frequency": "Weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
+      "status": "CURRENT (7d)",
+      "days_ago": 7,
       "latest_raw_date": "2026-11-30",
       "latest_md_date": "2026-11-30",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-30 (6d)",
+          "detail": "newest raw 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -195,22 +227,54 @@
       "overall": "GREEN"
     },
     {
-      "publisher": "Drewry Opinions & World Container Index (WCI)",
-      "category_id": "drewry_opinions",
+      "publisher": "Clarksons / Clarksons Hellas",
+      "category_id": "broker_clarksons",
       "frequency": "Weekly",
       "status": "CURRENT (3d)",
       "days_ago": 3,
+      "latest_raw_date": "2026-12-04",
+      "latest_md_date": "2026-12-04",
+      "stages": {
+        "fetched": {
+          "state": "GREEN",
+          "detail": "newest raw 2026-12-04 (3d)",
+          "extra": "cadence Weekly"
+        },
+        "parsed": {
+          "state": "GREEN",
+          "detail": "newest MD 2026-12-04 (3d)",
+          "extra": "cadence Weekly"
+        },
+        "tables": {
+          "state": "GREEN",
+          "detail": "newest MD prints its tables (100% recent)",
+          "extra": "2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.md, 40 recent MDs"
+        },
+        "series": {
+          "state": "GREEN",
+          "detail": "clarksons_demolition_sales_series: 2024-02-09; clarksons_demolition_series: 2024-02-23; clarksons_desk_talk_series: 2026-07-31; clarksons_macro_series: 2026-07-31; +3 more",
+          "extra": "7 series ok"
+        }
+      },
+      "overall": "GREEN"
+    },
+    {
+      "publisher": "Drewry Opinions & World Container Index (WCI)",
+      "category_id": "drewry_opinions",
+      "frequency": "Weekly",
+      "status": "CURRENT (4d)",
+      "days_ago": 4,
       "latest_raw_date": "",
       "latest_md_date": "2026-12-03",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest MD (native-MD source) 2026-12-03 (3d)",
+          "detail": "newest MD (native-MD source) 2026-12-03 (4d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-03 (3d)",
+          "detail": "newest MD 2026-12-03 (4d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -230,8 +294,8 @@
       "publisher": "Fearnleys Broker Voice (Hasura Desk Feeds)",
       "category_id": "broker_fearnleys_voice",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "",
       "latest_md_date": "2026-12-04",
       "stages": {
@@ -242,7 +306,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -262,19 +326,19 @@
       "publisher": "Fearnleys Weekly",
       "category_id": "broker_fearnleys",
       "frequency": "Weekly",
-      "status": "CURRENT (3d)",
-      "days_ago": 3,
+      "status": "CURRENT (4d)",
+      "days_ago": 4,
       "latest_raw_date": "2026-12-03",
       "latest_md_date": "2026-12-03",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-03 (3d)",
+          "detail": "newest raw 2026-12-03 (4d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -294,19 +358,19 @@
       "publisher": "Fearnleys-MD (Econometric Research)",
       "category_id": "broker_fearnleys_md",
       "frequency": "Bi-weekly",
-      "status": "CURRENT (10d)",
-      "days_ago": 10,
+      "status": "CURRENT (11d)",
+      "days_ago": 11,
       "latest_raw_date": "2026-11-26",
       "latest_md_date": "2026-11-26",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-26 (10d)",
+          "detail": "newest raw 2026-11-26 (11d)",
           "extra": "cadence Bi-weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-26 (10d)",
+          "detail": "newest MD 2026-11-26 (11d)",
           "extra": "cadence Bi-weekly"
         },
         "tables": {
@@ -326,19 +390,19 @@
       "publisher": "Gibson Shipbrokers",
       "category_id": "broker_gibson",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "2026-12-04",
       "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-04 (2d)",
+          "detail": "newest raw 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -358,19 +422,19 @@
       "publisher": "Hellenic: Demolition Market",
       "category_id": "hellenic_demolition",
       "frequency": "Weekly",
-      "status": "CURRENT (5d)",
-      "days_ago": 5,
+      "status": "CURRENT (6d)",
+      "days_ago": 6,
       "latest_raw_date": "2026-12-01",
       "latest_md_date": "2026-11-29",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-01 (5d)",
+          "detail": "newest raw 2026-12-01 (6d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-01 (5d)",
+          "detail": "newest MD 2026-12-01 (6d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -390,19 +454,19 @@
       "publisher": "Hellenic: Dry Bulk Charter (Alibra)",
       "category_id": "hellenic_dry_charter",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (5d)",
+      "days_ago": 5,
       "latest_raw_date": "2026-12-02",
       "latest_md_date": "2026-12-02",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-02 (4d)",
+          "detail": "newest raw 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-02 (4d)",
+          "detail": "newest MD 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -422,19 +486,19 @@
       "publisher": "Hellenic: Iron Ore (MMI & SMM Daily)",
       "category_id": "hellenic_iron_ore",
       "frequency": "Daily",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "2026-12-04",
       "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-04 (2d)",
+          "detail": "newest raw 2026-12-04 (3d)",
           "extra": "cadence Daily"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Daily"
         },
         "tables": {
@@ -486,19 +550,19 @@
       "publisher": "Hellenic: Tanker Time Charter (Alibra)",
       "category_id": "hellenic_tanker_charter",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (5d)",
+      "days_ago": 5,
       "latest_raw_date": "2026-12-02",
       "latest_md_date": "2026-12-02",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-02 (4d)",
+          "detail": "newest raw 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-02 (4d)",
+          "detail": "newest MD 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -518,19 +582,19 @@
       "publisher": "Hellenic: VesselsValue Valuations",
       "category_id": "hellenic_vessel_valuations",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (5d)",
+      "days_ago": 5,
       "latest_raw_date": "2026-12-02",
       "latest_md_date": "2026-12-01",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-02 (4d)",
+          "detail": "newest raw 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-01 (5d)",
+          "detail": "newest MD 2026-12-01 (6d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -550,19 +614,19 @@
       "publisher": "ISM Coasters & Mini-Bulkers",
       "category_id": "broker_ism",
       "frequency": "Bi-weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
+      "status": "CURRENT (7d)",
+      "days_ago": 7,
       "latest_raw_date": "2026-11-30",
       "latest_md_date": "2026-11-30",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-30 (6d)",
+          "detail": "newest raw 2026-11-30 (7d)",
           "extra": "cadence Bi-weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Bi-weekly"
         },
         "tables": {
@@ -582,19 +646,19 @@
       "publisher": "Intermodal Shipbrokers",
       "category_id": "broker_intermodal",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (5d)",
+      "days_ago": 5,
       "latest_raw_date": "2026-12-02",
       "latest_md_date": "2026-12-01",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-02 (4d)",
+          "detail": "newest raw 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-02 (4d)",
+          "detail": "newest MD 2026-12-02 (5d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -614,19 +678,19 @@
       "publisher": "Lion Shipbrokers",
       "category_id": "broker_lion",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "2026-12-04",
       "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-04 (2d)",
+          "detail": "newest raw 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -678,14 +742,14 @@
       "publisher": "Pilbara Ports Authority (PPA)",
       "category_id": "ppa",
       "frequency": "Monthly",
-      "status": "CURRENT (35d)",
-      "days_ago": 35,
+      "status": "STALE (128d, cadence monthly)",
+      "days_ago": 128,
       "latest_raw_date": "2026-07-28",
       "latest_md_date": "",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "series newest 2026-10-01 (66d)",
+          "detail": "series newest 2026-10-01 (67d)",
           "extra": "cadence Monthly"
         },
         "parsed": {
@@ -710,19 +774,19 @@
       "publisher": "Poten & Partners (Tanker Opinions)",
       "category_id": "poten",
       "frequency": "Weekly",
-      "status": "DUE (13d, cadence weekly)",
-      "days_ago": 13,
+      "status": "DUE (14d, cadence weekly)",
+      "days_ago": 14,
       "latest_raw_date": "2026-11-23",
       "latest_md_date": "2026-11-23",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-23 (13d, due)",
+          "detail": "newest raw 2026-11-23 (14d, due)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-23 (13d)",
+          "detail": "newest MD 2026-11-23 (14d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -742,8 +806,8 @@
       "publisher": "SEC EDGAR: Listed Shipping & Dry Bulk Corporates (26 Issuers)",
       "category_id": "companies_sec_filings",
       "frequency": "Continuous / Periodic",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "2026-12-04",
       "latest_md_date": "2026-12-04",
       "stages": {
@@ -754,7 +818,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Continuous / Periodic"
         },
         "tables": {
@@ -774,19 +838,19 @@
       "publisher": "SSY (Simpson Spence Young)",
       "category_id": "broker_ssy",
       "frequency": "Weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
+      "status": "CURRENT (7d)",
+      "days_ago": 7,
       "latest_raw_date": "2026-11-30",
       "latest_md_date": "2026-11-27",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-30 (6d)",
+          "detail": "newest raw 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -806,19 +870,19 @@
       "publisher": "Seabrokers (Seabreeze Monthly Offshore)",
       "category_id": "seabrokers",
       "frequency": "Monthly",
-      "status": "CURRENT (35d)",
-      "days_ago": 35,
+      "status": "CURRENT (36d)",
+      "days_ago": 36,
       "latest_raw_date": "2026-10-01",
       "latest_md_date": "2026-10-01",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-10-01 (66d, due)",
+          "detail": "newest raw 2026-10-01 (67d, due)",
           "extra": "cadence Monthly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-10-01 (66d)",
+          "detail": "newest MD 2026-10-01 (67d)",
           "extra": "cadence Monthly"
         },
         "tables": {
@@ -838,19 +902,19 @@
       "publisher": "Signal Ocean (Fleet Telemetry & Monitors)",
       "category_id": "signal",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "2026-12-04",
       "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-04 (2d)",
+          "detail": "newest raw 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -870,19 +934,19 @@
       "publisher": "Star Asia Demolition",
       "category_id": "broker_star_asia",
       "frequency": "Weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
+      "status": "CURRENT (7d)",
+      "days_ago": 7,
       "latest_raw_date": "2026-11-30",
       "latest_md_date": "2026-11-27",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-30 (6d)",
+          "detail": "newest raw 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -902,19 +966,19 @@
       "publisher": "Xclusiv Shipbrokers",
       "category_id": "broker_xclusiv",
       "frequency": "Weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
+      "status": "CURRENT (7d)",
+      "days_ago": 7,
       "latest_raw_date": "2026-11-30",
       "latest_md_date": "2026-11-30",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-30 (6d)",
+          "detail": "newest raw 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-30 (6d)",
+          "detail": "newest MD 2026-11-30 (7d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -931,86 +995,22 @@
       "overall": "GREEN"
     },
     {
-      "publisher": "Affinity Shipbrokers",
-      "category_id": "broker_affinity",
-      "frequency": "Weekly",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-05",
-      "latest_md_date": "2026-12-05",
-      "stages": {
-        "fetched": {
-          "state": "GREEN",
-          "detail": "newest raw 2026-12-05 (1d)",
-          "extra": "cadence Weekly"
-        },
-        "parsed": {
-          "state": "GREEN",
-          "detail": "newest MD 2026-12-05 (1d)",
-          "extra": "cadence Weekly"
-        },
-        "tables": {
-          "state": "RED",
-          "detail": "newest MD has no table though 98% of recent MDs do",
-          "extra": "affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md"
-        },
-        "series": {
-          "state": "RED",
-          "detail": "3 series lagging: affinity_bda_series 8d behind; affinity_indices_series 8d behind; affinity_tce_series 8d behind",
-          "extra": "3 series"
-        }
-      },
-      "overall": "RED"
-    },
-    {
-      "publisher": "Clarksons / Clarksons Hellas",
-      "category_id": "broker_clarksons",
-      "frequency": "Weekly",
-      "status": "STALE (23d, cadence weekly)",
-      "days_ago": 23,
-      "latest_raw_date": "2026-11-13",
-      "latest_md_date": "2026-11-13",
-      "stages": {
-        "fetched": {
-          "state": "RED",
-          "detail": "newest raw 2026-11-13 (23d)",
-          "extra": "cadence Weekly, stale"
-        },
-        "parsed": {
-          "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (2d)",
-          "extra": "cadence Weekly"
-        },
-        "tables": {
-          "state": "GREEN",
-          "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-04_clarksons-hellas-snp-weekly-21_weekly-sales-4th-december-2026_b9d8d4d38bfc.md, 40 recent MDs"
-        },
-        "series": {
-          "state": "GREEN",
-          "detail": "clarksons_demolition_sales_series: 2024-02-09; clarksons_demolition_series: 2024-02-23; clarksons_desk_talk_series: 2026-07-31; clarksons_macro_series: 2026-07-31; +3 more",
-          "extra": "7 series ok"
-        }
-      },
-      "overall": "RED"
-    },
-    {
       "publisher": "Drewry Maritime AIS Fleet Performance",
       "category_id": "drewry_ais",
       "frequency": "Weekly",
-      "status": "STALE (24d, cadence weekly)",
-      "days_ago": 24,
+      "status": "STALE (25d, cadence weekly)",
+      "days_ago": 25,
       "latest_raw_date": "2026-11-12",
       "latest_md_date": "2026-11-12",
       "stages": {
         "fetched": {
           "state": "RED",
-          "detail": "newest raw 2026-11-12 (24d)",
+          "detail": "newest raw 2026-11-12 (25d)",
           "extra": "cadence Weekly, stale"
         },
         "parsed": {
           "state": "RED",
-          "detail": "newest MD 2026-11-12 (24d)",
+          "detail": "newest MD 2026-11-12 (25d)",
           "extra": "cadence Weekly"
         },
         "tables": {
