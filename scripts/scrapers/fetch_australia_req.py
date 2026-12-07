@@ -161,12 +161,13 @@ def _acquire_workbook() -> tuple[Path, str]:
     """Return (local_path, source_tag); raises if nothing obtainable."""
     tmp = ROOT / "scratch" / "req_live.xlsx"
     tmp.parent.mkdir(exist_ok=True)
-    last_err = None
+    tried = 0
     editions = get_candidate_editions()
     for ed in editions:
         if ed["cache"].exists() and ed["cache"].stat().st_size > 100_000:
             return ed["cache"], f"{ed['tag']}+cache"
         for u in ed["urls"]:
+            tried += 1
             tag = f"{ed['tag']}+{'wayback' if 'web.archive.org' in u else 'live'}"
             if _download(u, tmp):
                 return tmp, tag
@@ -175,7 +176,7 @@ def _acquire_workbook() -> tuple[Path, str]:
     for cand in REPO_CACHES:
         if cand.exists() and cand.stat().st_size > 100_000:
             return cand, "cached+repo"
-    raise SystemExit(f"REQ historical workbook unobtainable ({last_err}). "
+    raise SystemExit(f"REQ historical workbook unobtainable (tried {tried} remote URLs, no cached copy). "
                      "NO data written — investigate network or update EDITIONS.")
 
 
