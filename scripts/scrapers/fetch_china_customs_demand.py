@@ -775,7 +775,17 @@ def main() -> int:
     parser.add_argument("--write-inbox-from", type=str, default="2026-09", help="Write china_partner_imports_YYYY-MM.csv for months >= YYYY-MM (empty to disable)")
     parser.add_argument("--overwrite-inbox", action="store_true", help="Overwrite existing inbox CSVs for matching months")
     args = parser.parse_args()
-    process_all_commodities(write_inbox_from=args.write_inbox_from or None, overwrite_inbox=args.overwrite_inbox)
+    try:
+        process_all_commodities(write_inbox_from=args.write_inbox_from or None, overwrite_inbox=args.overwrite_inbox)
+    except requests.HTTPError as exc:
+        # chinadata.live answers 403 to GitHub-hosted runners (2026-12-07). Nothing is written, the committed
+        # data stays, and check_data_freshness.py (China Customs Monthly Imports) still fails if it goes stale.
+        if exc.response is not None and exc.response.status_code == 403:
+            msg = f"chinadata.live blocked this runner (403 on {exc.response.url}); kept committed data, refresh from a non-CI host"
+            logging.warning(msg)
+            print(f"::warning title=China partner origins blocked::{msg}", flush=True)
+            return 0
+        raise
     return 0
 
 
