@@ -2210,7 +2210,7 @@
   ],
   "china_customs_monthly_imports": {
     "source": "General Administration of Customs (GACC) / chinadata.live",
-    "last_updated": "2026-12-07T05:20:21.535702+00:00",
+    "last_updated": "2026-12-07T05:39:15.298686+00:00",
     "latest_observation": "2026-10-01",
     "rows_count": 1060,
     "status": "LIVE"

@@ -62,6 +62,8 @@
             (it.flag ? '<div class="ix-small ix-c-amber">' + f.esc(it.flag) + '</div>' : '') +
             (it.summary ? '<div class="ix-small" style="line-height:1.5;margin-top:2px">' + f.esc(it.summary) + '</div>' : '') +
             ((it.points || []).length ? '<ul class="ix-small" style="margin:4px 0 0;padding-left:16px;line-height:1.5">' + it.points.map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+            (!it.summary && !(it.points || []).length && it.lead ? '<div class="ix-small ix-muted" style="line-height:1.5;margin-top:2px" title="No summary yet for this issue: these are its opening lines, quoted from the report.">' + '<span style="text-transform:uppercase;letter-spacing:.04em;font-size:10px">Opening lines</span> ' + f.esc(it.lead) + '</div>' : '') +
+            (!it.summary && !(it.points || []).length && !it.lead ? '<div class="ix-small ix-muted" style="margin-top:2px">No summary for this issue' + (it.md ? ': open the text.' : '.') + '</div>' : '') +
             '</div>';
         }).join('');
         box.innerHTML = '<div class="ix-small ix-muted" style="margin-bottom:6px">' + f.esc(p.tier_label) + ' · ' + f.plural(p.issues, 'issue') + ' since ' + f.dmy(p.first) +

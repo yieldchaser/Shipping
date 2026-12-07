@@ -634,12 +634,6 @@ def process_all_commodities(write_inbox_from: str | None = None, overwrite_inbox
                             "value_usd": round(pv, 1) if isinstance(pv, float) and not pv.is_integer() else int(round(pv)),
                         })
 
-        # Fallback top-3 strings from all-time if a given historical month lacks partner split
-        fallback_p = [
-            f"{p['partner_name']} ({float(p.get('share', 0))*100:.1f}%)" if i < len(top_partners) else ""
-            for i, p in enumerate(top_partners[:3])
-        ] + ["", "", ""]
-
         for mon, value_usd in sorted(monthly_totals.items()):
             # Match original historical span starting 2018-01 (and 2021-01 for 26060000/28182000 unless earlier needed)
             if mon < "2018-01":
@@ -651,7 +645,9 @@ def process_all_commodities(write_inbox_from: str | None = None, overwrite_inbox
                 p1, p2, p3 = top_m[0], top_m[1], top_m[2]
                 p_cnt = len(pmap)
             else:
-                p1, p2, p3 = fallback_p[0], fallback_p[1], fallback_p[2]
+                # No partner split for this month: leave the partner columns blank.
+                # (All-time top partners must never be printed as a month's partners.)
+                p1, p2, p3 = "", "", ""
                 p_cnt = 0
 
             all_rows.append({
@@ -667,7 +663,9 @@ def process_all_commodities(write_inbox_from: str | None = None, overwrite_inbox
                 "top_partner_3": p3,
                 "source_url": source_url,
                 "publisher": "General Administration of Customs (GACC) / chinadata.live",
-                "method": f"GACC Official Release (chinadata.live SSR + trade-page-data {release_version})",
+                "method": (f"GACC Official Release (chinadata.live SSR + trade-page-data {release_version})"
+                           + ("; partner values = published monthly partner share x month total"
+                              if (pmap and len(str(partner_hs)) == 8) else "")),
             })
 
     if not all_rows:

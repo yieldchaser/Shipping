@@ -264,20 +264,25 @@ def decision_card(key, cyc, pulse, track, rb=None, rp=None):
     dos, donts = (list(x) for x in PLAYS[action])
     nb26 = nb.get("26w") or {}
     Name = name[:1].upper() + name[1:]
+    be = "are" if Name.endswith("s") else "is"   # "Tankers are", "Dry bulk is"
+    its = "their" if be == "are" else "its"
     head = {
-        "BUY": f"Buy. {Name} is in the buy zone of its cycle (entered at heat 35 or below; it stays until heat reaches 50)",
-        "LEAN BUY": f"Buy in stages. {Name} is in the buy zone of its cycle, but the near-term evidence still points lower",
-        "HOLD": f"Hold. {Name} is mid-cycle: not cheap enough to buy, not stretched enough to sell",
-        "LEAN AVOID": f"Sell into strength. {Name} is in the sell zone of its cycle, though momentum may carry rates higher first",
-        "SELL / AVOID": f"Sell or avoid. {Name} is in the sell zone of its cycle (entered at heat 75 or above; it stays until heat falls to 65)",
+        "BUY": f"Buy. {Name} {be} in the buy zone of {its} cycle",
+        "LEAN BUY": f"Buy in stages. {Name} {be} in the buy zone of {its} cycle, but the near-term evidence still points lower",
+        "HOLD": f"Hold. {Name} {be} mid-cycle: not cheap enough to buy, not stretched enough to sell",
+        "LEAN AVOID": f"Sell into strength. {Name} {be} in the sell zone of {its} cycle, though momentum may carry rates higher first",
+        "SELL / AVOID": f"Sell or avoid. {Name} {be} in the sell zone of {its} cycle",
     }[action]
+    zone_rule = {"BUY": "the buy zone starts at heat 35 and holds until heat reaches 50",
+                 "SELL / AVOID": "the sell zone starts at heat 75 and holds until heat falls to 65"}.get(action)
     if ph.get("heat") is not None:
         bits = [f"Cycle Score {round(ph['score'])}" if ph.get("score") is not None else None,
                 (f"earnings at the {_pct_word(ph['earnings_pct'])} of their history"
                  + (" (Baltic Dirty Tanker Index)" if ph.get("earnings_proxy") else "")) if ph.get("earnings_pct") is not None else None]
-        head += f" (cycle heat {round(ph['heat'])}/100: {', '.join(b for b in bits if b)}; in this phase since {_my(ph['since'])})."
+        head += (f" (since {_my(ph['since'])}). Cycle heat is {round(ph['heat'])}/100 ({', '.join(b for b in bits if b)})"
+                 + (f"; {zone_rule}." if zone_rule else "."))
     else:
-        head += "."
+        head += "." + (f" {zone_rule[:1].upper()}{zone_rule[1:]}." if zone_rule else "")
     if nb26.get("median") is not None:
         notes.insert(0, f"Timing: the closest past states moved {signed(nb26['median'])}% over the next 6 months "
                         f"(higher in {round(nb26['up'])}% of them) vs {signed(base.get('median'))}% for an average week.")
