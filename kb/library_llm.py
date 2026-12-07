@@ -29,7 +29,7 @@ if os.environ.get("LIB_PROVIDER") == "enclave":
 # YAML entries; _8 is under refs. _key() reads both locations and rotates.
 KEY_NAMES = ["AMD_TOKENLAB_API_KEY_5", "AMD_TOKENLAB_API_KEY_6", "AMD_TOKENLAB_API_KEY_7", "AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10"]
 USER_AGENT = "shipping-kb/1.0"
-STOP_BUDGET_USD = 0.5
+STOP_BUDGET_USD = float(os.environ.get("LIB_STOP_BUDGET", "0.5"))
 if os.environ.get("LIB_PROVIDER") == "enclave":
     KEY_NAMES = ["ENCLAVE_API_KEY"]
 elif os.environ.get("LIB_KEYS"):  # parallel shards: one key pool per process

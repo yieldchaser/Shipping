@@ -17,11 +17,34 @@ from pathlib import Path
 
 import zstandard
 
-from kb.cloud.pack import IO_CHUNK, MANIFEST, ROOT, _sha256_file
+from kb.cloud.pack import BUNDLE_SUFFIX, IO_CHUNK, MANIFEST, ROOT, _sha256_file
 
 
 class PackError(RuntimeError):
     pass
+
+
+def extract_bundle(tar_path: Path, dest_dir: Path) -> int:
+    """Extract a pack bundle (flat tar of regular files) into dest_dir; rejects any member with a path."""
+    import tarfile
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with tarfile.open(tar_path, "r") as tf:
+        for m in tf:
+            name = m.name
+            if not m.isfile() or "/" in name or "\\" in name or name in ("", ".", ".."):
+                raise PackError(f"unsafe bundle member {name!r} in {tar_path.name}")
+            src = tf.extractfile(m)
+            tmp = dest_dir / (name + ".unpack.tmp")
+            with tmp.open("wb") as out:
+                while True:
+                    b = src.read(IO_CHUNK)
+                    if not b:
+                        break
+                    out.write(b)
+            os.replace(tmp, dest_dir / name)
+            n += 1
+    return n
 
 
 def verify_parts(src: Path, manifest: dict) -> None:
@@ -72,6 +95,10 @@ def unpack(src: Path, root: Path, delete_parts: bool = False) -> dict:
             if size != fe["bytes"] or h.hexdigest() != fe["sha256"]:
                 raise PackError(f"file sha256/size mismatch {rel}")
             os.replace(tmp, dest)
+            if rel.endswith(BUNDLE_SUFFIX):
+                n = extract_bundle(dest, root / rel[: -len(BUNDLE_SUFFIX)])
+                dest.unlink()
+                print(f"extracted {n} files from {rel}", flush=True)
         except BaseException:
             if tmp.exists():
                 tmp.unlink()

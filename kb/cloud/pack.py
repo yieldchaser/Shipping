@@ -39,6 +39,26 @@ DEFAULT_ITEMS = [
     "kb/state/_library",  # per-doc library summaries: library_index + merge would drop them otherwise
 ]
 VEC_REQUIRED = ("vec_fp16.npy", "vec_rows.parquet", "meta.json")
+# Dirs with many small files ship as ONE tar: HF allows at most 10,000 files per directory.
+BUNDLE_DIRS = ("kb/state/_library/summaries",)
+BUNDLE_SUFFIX = ".bundle.tar"
+
+
+def make_bundle(root: Path, rel_dir: str, tmp_dir: Path) -> tuple[Path, int]:
+    """Deterministic tar of the files directly inside root/rel_dir (sorted, mtime 0). Returns (tar, count)."""
+    import tarfile
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tar_path = tmp_dir / (rel_dir.replace("/", "__") + BUNDLE_SUFFIX)
+    n = 0
+    with tarfile.open(tar_path, "w", format=tarfile.PAX_FORMAT) as tf:
+        for f in sorted((root / rel_dir).iterdir()):
+            if f.is_file() and not f.name.endswith(".tmp"):
+                ti = tf.gettarinfo(str(f), arcname=f.name)
+                ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname, ti.mode = 0, 0, 0, "", "", 0o644
+                with f.open("rb") as fh:
+                    tf.addfile(ti, fh)
+                n += 1
+    return tar_path, n
 
 
 def _sha256_file(path: Path) -> str:
@@ -70,9 +90,13 @@ def _vec_complete(d: Path) -> bool:
     return meta.get("complete", True) is not False
 
 
-def collect_files(root: Path, items: list[str]) -> list[tuple[str, Path]]:
-    """Expand items to (posix rel path, absolute path) pairs, skipping missing/incomplete ones."""
+def collect_files(root: Path, items: list[str], bundle_tmp: Path | None = None) -> list[tuple[str, Path]]:
+    """Expand items to (posix rel path, absolute path) pairs, skipping missing/incomplete ones.
+
+    With bundle_tmp, each BUNDLE_DIRS dir inside an item becomes one tar entry `<dir>.bundle.tar`.
+    """
     out: list[tuple[str, Path]] = []
+    bundles = [d for d in BUNDLE_DIRS if bundle_tmp is not None and (root / d).is_dir()]
     for item in items:
         p = (root / item)
         if p.is_dir():
@@ -81,7 +105,15 @@ def collect_files(root: Path, items: list[str]) -> list[tuple[str, Path]]:
                 continue
             for f in sorted(p.rglob("*")):
                 if f.is_file() and not f.name.endswith((".tmp", "-wal", "-shm")):
-                    out.append((f.relative_to(root).as_posix(), f))
+                    rel = f.relative_to(root).as_posix()
+                    if any(rel.startswith(d + "/") for d in bundles):
+                        continue
+                    out.append((rel, f))
+            for d in bundles:
+                if d == item or d.startswith(item.rstrip("/") + "/"):
+                    tar, n = make_bundle(root, d, bundle_tmp)
+                    print(f"bundled {d}: {n} files", flush=True)
+                    out.append((d + BUNDLE_SUFFIX, tar))
         elif p.is_file():
             out.append((p.relative_to(root).as_posix(), p))
         else:
@@ -143,12 +175,16 @@ def pack(root: Path, out_dir: Path, items: list[str] | None = None, kb_through: 
          part_src_bytes: int = PART_SRC_BYTES) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     files, parts = [], []
-    for rel, src in collect_files(root, items or DEFAULT_ITEMS):
+    bundle_tmp = out_dir / "_bundle_tmp"
+    for rel, src in collect_files(root, items or DEFAULT_ITEMS, bundle_tmp):
         rec = pack_file(rel, src, out_dir, part_src_bytes)
         files.append(rec["file"])
         parts.extend(rec["parts"])
         print(f"packed {rel}: {rec['file']['bytes']} -> {sum(p['bytes'] for p in rec['parts'])} bytes "
               f"in {len(rec['parts'])} part(s)", flush=True)
+    if bundle_tmp.exists():
+        import shutil
+        shutil.rmtree(bundle_tmp, ignore_errors=True)
     now = datetime.now(timezone.utc)
     manifest = {
         "version": 1,

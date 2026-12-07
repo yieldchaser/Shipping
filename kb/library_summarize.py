@@ -155,6 +155,8 @@ def scope_docs(con, scope: str) -> list[dict]:
         return _broker_since(con, "2026-01-01")
     if scope == "all":
         return _broker_since(con, "2024-01-01")
+    if scope == "pre2024":   # every broker doc before 2024 (2026-12-07: owner wants full history)
+        return [d for d in _broker_since(con, "1900-01-01") if (d["published_at"] or "") < "2024-01-01"]
     raise ValueError(f"unknown scope {scope}")
 
 
@@ -276,6 +278,8 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
             todo_docs = [d for d in todo_docs if int(content_hash(d["doc_id"])[:8], 16) % sn == si]
             print(f"shard {si}/{sn}")
         print(f"cached already: {n_done}, new to do: {len(todo_docs)}")
+        if os.environ.get("LIB_REVERSE"):   # oldest-first lane meets newest-first lanes in the middle
+            todo_docs.reverse()
         if dry_run or not todo_docs:
             print("dry-run (or nothing to do); exiting")
             return 0
@@ -283,7 +287,7 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
         # build batch list (metadata only): pack small docs 3-per-call, big single.
         # We decide packable vs single after reading text; instead stream: read a
         # window of up to 12 docs, bucket them, and process — bounded RAM.
-        WINDOW = 12
+        WINDOW = int(os.environ.get("LIB_WINDOW", "12"))
         total = len(todo_docs)
         idx = 0
         batches_done = 0
@@ -291,7 +295,11 @@ def run(scope: str, limit: int | None, dry_run: bool) -> int:
             if not budget_safe():
                 print(f"budget exhausted at doc {idx}/{total}; stopping")
                 break
-            window = todo_docs[idx:idx + WINDOW]
+            # skip docs another lane (or a manual pass) cached since this run started
+            window = [d for d in todo_docs[idx:idx + WINDOW] if not cache_path(d["doc_id"]).exists()]
+            if not window:
+                idx += WINDOW
+                continue
             # load + truncate the window
             for d in window:
                 text = load_doc_text(con, d["doc_id"])
@@ -399,7 +407,7 @@ def merge_into_shards() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--scope", default="2026", choices=["all", "2024", "2025", "2026", "newest8"])
+    ap.add_argument("--scope", default="2026", choices=["all", "2024", "2025", "2026", "newest8", "pre2024"])
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge-only", action="store_true")
