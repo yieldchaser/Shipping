@@ -274,7 +274,8 @@ def build() -> dict:
         "kb_through": now.get("kb_through"),
         "totals": {"reports": counts.get("total_docs"), "publishers": len(pubs),
                    "reference_books_excluded": counts.get("books_excluded"),
-                   "summarised": now.get("counts", {}).get("summarized")},
+                   # counted from the issues themselves: now.json's count is only refreshed by a full KB run
+                   "summarised": sum(p["summarised"] for p in pubs)},
         "digest": {"window_start": cov.get("window_start"), "window_end": cov.get("window_end"),
                    "reports": cov.get("docs_in_window"), "summarised": cov.get("summarized_in_window"),
                    "prev_reports": cov.get("docs_prev_window"), "items": digest[:40],
