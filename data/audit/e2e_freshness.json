@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-07",
-  "red_publishers": 1,
+  "red_publishers": 0,
   "publishers": [
     {
       "publisher": "Advanced Shipping & Trading",
@@ -259,6 +259,38 @@
       "overall": "GREEN"
     },
     {
+      "publisher": "Drewry Maritime AIS Fleet Performance",
+      "category_id": "drewry_ais",
+      "frequency": "Discontinued (moved to Forecaster after W45)",
+      "status": "ARCHIVED (Discontinued (moved to Forecaster after W45))",
+      "days_ago": 25,
+      "latest_raw_date": "2026-11-12",
+      "latest_md_date": "2026-11-12",
+      "stages": {
+        "fetched": {
+          "state": "GREEN",
+          "detail": "discontinued upstream after 2026-11-12 (25d)",
+          "extra": "Discontinued (moved to Forecaster after W45)"
+        },
+        "parsed": {
+          "state": "GREEN",
+          "detail": "newest MD 2026-11-12 (discontinued upstream)",
+          "extra": "Discontinued (moved to Forecaster after W45)"
+        },
+        "tables": {
+          "state": "GREEN",
+          "detail": "text-only source (0% of recent MDs print tables)",
+          "extra": "40 recent MDs, not tables-gated"
+        },
+        "series": {
+          "state": "GREEN",
+          "detail": "no live series owned by this publisher",
+          "extra": "external/commodity joins elsewhere"
+        }
+      },
+      "overall": "GREEN"
+    },
+    {
       "publisher": "Drewry Opinions & World Container Index (WCI)",
       "category_id": "drewry_opinions",
       "frequency": "Weekly",
@@ -422,25 +454,25 @@
       "publisher": "Hellenic: Demolition Market",
       "category_id": "hellenic_demolition",
       "frequency": "Weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
-      "latest_raw_date": "2026-12-01",
-      "latest_md_date": "2026-11-29",
+      "status": "CURRENT (2d)",
+      "days_ago": 2,
+      "latest_raw_date": "2026-12-05",
+      "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-01 (6d)",
+          "detail": "newest raw 2026-12-05 (2d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-01 (6d)",
+          "detail": "newest MD 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-01_athenian-shipbrokers-s-a-demolition-quic_Week_48_Athenian_Demolition_Report_2026.md, 40 recent MDs"
+          "extra": "gms_2026-12-04_week-49_the-widening-gap.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
@@ -934,14 +966,14 @@
       "publisher": "Star Asia Demolition",
       "category_id": "broker_star_asia",
       "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
-      "latest_raw_date": "2026-11-30",
-      "latest_md_date": "2026-11-27",
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
+      "latest_raw_date": "2026-12-04",
+      "latest_md_date": "2026-12-04",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-30 (7d)",
+          "detail": "newest raw 2026-12-04 (3d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
@@ -956,7 +988,7 @@
         },
         "series": {
           "state": "GREEN",
-          "detail": "star_asia_5y_history_series: 2026-11-27; star_asia_bunker_series: 2026-11-27; star_asia_deals_series: 2026-11-27; star_asia_demolition_series: 2026-11-27; +8 more",
+          "detail": "star_asia_5y_history_series: 2026-12-04; star_asia_bunker_series: 2026-12-04; star_asia_deals_series: 2026-12-04; star_asia_demolition_series: 2026-12-04; +8 more",
           "extra": "12 series ok"
         }
       },
@@ -993,38 +1025,6 @@
         }
       },
       "overall": "GREEN"
-    },
-    {
-      "publisher": "Drewry Maritime AIS Fleet Performance",
-      "category_id": "drewry_ais",
-      "frequency": "Weekly",
-      "status": "STALE (25d, cadence weekly)",
-      "days_ago": 25,
-      "latest_raw_date": "2026-11-12",
-      "latest_md_date": "2026-11-12",
-      "stages": {
-        "fetched": {
-          "state": "RED",
-          "detail": "newest raw 2026-11-12 (25d)",
-          "extra": "cadence Weekly, stale"
-        },
-        "parsed": {
-          "state": "RED",
-          "detail": "newest MD 2026-11-12 (25d)",
-          "extra": "cadence Weekly"
-        },
-        "tables": {
-          "state": "GREEN",
-          "detail": "text-only source (0% of recent MDs print tables)",
-          "extra": "40 recent MDs, not tables-gated"
-        },
-        "series": {
-          "state": "GREEN",
-          "detail": "no live series owned by this publisher",
-          "extra": "external/commodity joins elsewhere"
-        }
-      },
-      "overall": "RED"
     }
   ]
 }
