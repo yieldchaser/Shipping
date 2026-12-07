@@ -191,7 +191,7 @@ def fetch_with_retry(sess: requests.Session, url: str, retries: int = 4, timeout
             wait = min(20.0, 1.5 * (2 ** attempt))
             logging.warning("GET %s failed (%s); retry %d/%d in %.1fs", url, exc, attempt + 1, retries, wait)
             time.sleep(wait)
-    raise RuntimeError(f"Failed fetching {url}: {last_exc}")
+    raise RuntimeError(f"Failed fetching {url}: {last_exc}") from last_exc
 
 
 def extract_bootstrap_json(html_text: str) -> dict:
@@ -777,10 +777,12 @@ def main() -> int:
     args = parser.parse_args()
     try:
         process_all_commodities(write_inbox_from=args.write_inbox_from or None, overwrite_inbox=args.overwrite_inbox)
-    except requests.HTTPError as exc:
-        # chinadata.live answers 403 to GitHub-hosted runners (2026-12-07). Nothing is written, the committed
-        # data stays, and check_data_freshness.py (China Customs Monthly Imports) still fails if it goes stale.
-        if exc.response is not None and exc.response.status_code == 403:
+    except (requests.HTTPError, RuntimeError) as err:
+        # chinadata.live answers 403 to GitHub-hosted runners (2026-12-07). fetch_with_retry wraps the HTTPError
+        # in a RuntimeError (cause kept). Nothing is written, the committed data stays, and
+        # check_data_freshness.py (China Customs Monthly Imports) still fails if it goes stale.
+        exc = err if isinstance(err, requests.HTTPError) else err.__cause__
+        if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code == 403:
             msg = f"chinadata.live blocked this runner (403 on {exc.response.url}); kept committed data, refresh from a non-CI host"
             logging.warning(msg)
             print(f"::warning title=China partner origins blocked::{msg}", flush=True)
