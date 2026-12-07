@@ -12,8 +12,8 @@
       "bytes": 5883
     },
     "portwatch_disruptions.csv": {
-      "rows": 132,
-      "bytes": 48762
+      "rows": 137,
+      "bytes": 54234
     },
     "port_calls_daily_expanded.csv": {
       "rows": 643755,
@@ -29,6 +29,6 @@
   "max_date": "2026-11-27",
   "min_date": "2026-01-01",
   "mode": "refresh",
-  "elapsed_s": 15.7,
-  "generated_utc": "2026-12-04 06:19 UTC"
+  "elapsed_s": 15.0,
+  "generated_utc": "2026-12-07 17:40 UTC"
 }

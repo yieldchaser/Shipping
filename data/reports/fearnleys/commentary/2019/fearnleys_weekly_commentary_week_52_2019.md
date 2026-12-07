@@ -6,7 +6,7 @@ week: 52
 date_range: "2019-12-24 to 2019-12-24"
 comments_count: 1
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-06 23:39:50"
+generated_at: "2026-12-07 17:38:57"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 52, 2019

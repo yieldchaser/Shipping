@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "Port Stress Matrix x Baltic Exchange spot indices",
-    "as_of": "2026-12-06 18:38:57 UTC",
+    "as_of": "2026-12-07 17:40:20 UTC",
     "total_signals": 4,
     "methodology": "Port-call z-score anomaly (port stress matrix) paired with the Baltic index of the hub trade; no correlation or lead time is estimated"
   },
@@ -31,7 +31,7 @@
       "bias": "BULLISH",
       "correlated_ticker": "BDTI",
       "ticker_name": "Baltic Dirty Tanker Index",
-      "current_index_value": 5178.0,
+      "current_index_value": 5181.0,
       "projected_impact": "Severe vessel queuing and berthing delays at Sikka / Jamnagar (Z-Score +2.06\u03c3). Concentrated tonnage detention constrains prompt fleet supply across the Tankers basin, creating acute upward spot charter rate pressure on BDTI (Baltic Dirty Tanker Index).",
       "recommendation": "Watch BDTI for spot rate pressure."
     },
@@ -85,7 +85,7 @@
       "bias": "BULLISH",
       "correlated_ticker": "BPI",
       "ticker_name": "Baltic Panamax Index",
-      "current_index_value": 2484.0,
+      "current_index_value": 2513.0,
       "projected_impact": "Severe vessel queuing and berthing delays at Santos (Z-Score +1.42\u03c3). Concentrated tonnage detention constrains prompt fleet supply across the Dry Bulk basin, creating acute upward spot charter rate pressure on BPI (Baltic Panamax Index).",
       "recommendation": "Watch BPI for spot rate pressure."
     }
