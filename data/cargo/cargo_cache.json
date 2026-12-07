@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-07T05:40:05Z",
+    "generated_at": "2026-12-07T15:52:35Z",
     "as_of": "2026-12-07",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-07T05:40:05Z",
+      "generated_at": "2026-12-07T15:52:35Z",
       "as_of": "2026-12-07",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -21,9 +21,9 @@
         "source_url": "https://comexstat.mdic.gov.br/",
         "span": "2017\u20132026",
         "min_date": "2017-01-01",
-        "max_date": "2026-10-01",
-        "as_of": "2026-10",
-        "row_count": 588,
+        "max_date": "2026-11-01",
+        "as_of": "2026-11",
+        "row_count": 592,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -39,7 +39,7 @@
         "dampier_min_date": "2002-07",
         "as_of": "2026-10",
         "row_count": 427,
-        "miners_row_count": 44,
+        "miners_row_count": 40,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -172,9 +172,9 @@
         "source_url": "https://comexstat.mdic.gov.br/",
         "span": "2018\u20132026",
         "min_date": "2018-01",
-        "max_date": "2026-10",
-        "as_of": "2026-10",
-        "row_count": 16252,
+        "max_date": "2026-11",
+        "as_of": "2026-11",
+        "row_count": 16414,
         "status": "LIVE",
         "unit": "Mt per month (exporter-side, FOB)"
       },
@@ -88054,7 +88054,7 @@
         34.3515,
         31.5536,
         33.7823,
-        null,
+        31.3946,
         null
       ],
       "freight_label": "Baltic C3 Freight Rate ($/MT)",
@@ -90447,9 +90447,9 @@
       "source_url": "https://comexstat.mdic.gov.br/",
       "span": "2017\u20132026",
       "min_date": "2017-01-01",
-      "max_date": "2026-10-01",
-      "as_of": "2026-10",
-      "row_count": 588,
+      "max_date": "2026-11-01",
+      "as_of": "2026-11",
+      "row_count": 592,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -90690,7 +90690,8 @@
         "2026-07": 7.675,
         "2026-08": 8.3588,
         "2026-09": 11.7074,
-        "2026-10": 14.4897
+        "2026-10": 14.4637,
+        "2026-11": 11.3501
       },
       "Iron Ore": {
         "2017-01": 26.5982,
@@ -90810,7 +90811,8 @@
         "2026-07": 35.0028,
         "2026-08": 34.3515,
         "2026-09": 31.5536,
-        "2026-10": 33.7823
+        "2026-10": 33.7823,
+        "2026-11": 31.3946
       },
       "Raw Sugar": {
         "2017-01": 1.7771,
@@ -90930,7 +90932,8 @@
         "2026-07": 2.5303,
         "2026-08": 2.2212,
         "2026-09": 2.3027,
-        "2026-10": 2.7649
+        "2026-10": 2.7649,
+        "2026-11": 2.6296
       },
       "Soybeans": {
         "2017-01": 0.9118,
@@ -91050,7 +91053,8 @@
         "2026-07": 13.4059,
         "2026-08": 9.8119,
         "2026-09": 7.3586,
-        "2026-10": 6.344
+        "2026-10": 6.3439,
+        "2026-11": 3.8671
       }
     },
     "envelopes": {
@@ -91463,8 +91467,8 @@
             7.67,
             8.36,
             11.71,
-            14.49,
-            null,
+            14.46,
+            11.35,
             null
           ]
         },
@@ -91672,7 +91676,7 @@
             34.35,
             31.55,
             33.78,
-            null,
+            31.39,
             null
           ]
         },
@@ -91880,7 +91884,7 @@
             2.22,
             2.3,
             2.76,
-            null,
+            2.63,
             null
           ]
         },
@@ -92088,7 +92092,7 @@
             9.81,
             7.36,
             6.34,
-            null,
+            3.87,
             null
           ]
         },
@@ -92109,7 +92113,7 @@
       "dampier_min_date": "2002-07",
       "as_of": "2026-10",
       "row_count": 427,
-      "miners_row_count": 44,
+      "miners_row_count": 40,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -93951,41 +93955,6 @@
             "mt": 79.75,
             "basis": "100% basis",
             "prov": "EDGAR:0001292814-26-003838"
-          }
-        }
-      },
-      {
-        "quarter": "2026 Q3",
-        "vale_mt": 86.3,
-        "rio_tinto_mt": 85.68,
-        "bhp_mt": 66.31,
-        "fmg_mt": 46.8,
-        "total_mt": 285.09,
-        "bhp_is_equity": true,
-        "has_illustrative": false,
-        "details": {
-          "bhp": {
-            "mt": 66.31,
-            "basis": "Equity Share",
-            "prov": "EDGAR:0001193125-26-426886"
-          },
-          "fmg": {
-            "mt": 46.8,
-            "basis": "100% shipped",
-            "mined_mt": 62.7,
-            "prov": "ASX:03151489"
-          },
-          "rio": {
-            "mt": 85.68,
-            "basis": "Pilbara 100%",
-            "pilbara_mt": 85.68,
-            "global_mt": 90.77,
-            "prov": "EDGAR:0000863064-26-000041"
-          },
-          "vale": {
-            "mt": 86.3,
-            "basis": "100% basis",
-            "prov": "EDGAR:0001292814-26-005058"
           }
         }
       }
@@ -120002,9 +119971,9 @@
       "source_url": "https://comexstat.mdic.gov.br/",
       "span": "2018\u20132026",
       "min_date": "2018-01",
-      "max_date": "2026-10",
-      "as_of": "2026-10",
-      "row_count": 16252,
+      "max_date": "2026-11",
+      "as_of": "2026-11",
+      "row_count": 16414,
       "status": "LIVE",
       "unit": "Mt per month (exporter-side, FOB)"
     },
@@ -120117,7 +120086,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "total_mt": [
           5.497,
@@ -120224,8 +120194,9 @@
           8.453,
           7.672,
           8.355,
-          11.707,
-          14.49
+          11.735,
+          14.464,
+          11.35
         ],
         "china_mt": [
           1.942,
@@ -120333,7 +120304,8 @@
           4.463,
           3.315,
           4.083,
-          4.524
+          4.184,
+          5.363
         ],
         "china_share_pct": [
           35.3,
@@ -120440,91 +120412,92 @@
           47.3,
           58.2,
           39.7,
-          34.9,
-          31.2
+          34.8,
+          28.9,
+          47.3
         ],
-        "latest_month": "2026-10",
+        "latest_month": "2026-11",
         "top_latest": [
           {
             "country": "China",
-            "mt": 4.524,
-            "share_pct": 31.2
+            "mt": 5.363,
+            "share_pct": 47.2
           },
           {
             "country": "United States",
-            "mt": 2.296,
-            "share_pct": 15.8
-          },
-          {
-            "country": "Netherlands",
-            "mt": 1.686,
-            "share_pct": 11.6
-          },
-          {
-            "country": "India",
-            "mt": 0.881,
-            "share_pct": 6.1
+            "mt": 0.871,
+            "share_pct": 7.7
           },
           {
             "country": "Spain",
-            "mt": 0.832,
-            "share_pct": 5.7
+            "mt": 0.758,
+            "share_pct": 6.7
           },
           {
-            "country": "Indonesia",
-            "mt": 0.804,
-            "share_pct": 5.5
+            "country": "Netherlands",
+            "mt": 0.719,
+            "share_pct": 6.3
           },
           {
-            "country": "Chile",
-            "mt": 0.408,
-            "share_pct": 2.8
+            "country": "South Korea",
+            "mt": 0.671,
+            "share_pct": 5.9
           },
           {
-            "country": "Thailand",
-            "mt": 0.396,
-            "share_pct": 2.7
+            "country": "Italy",
+            "mt": 0.557,
+            "share_pct": 4.9
+          },
+          {
+            "country": "Portugal",
+            "mt": 0.531,
+            "share_pct": 4.7
+          },
+          {
+            "country": "Malaysia",
+            "mt": 0.434,
+            "share_pct": 3.8
           }
         ],
         "top_12m": [
           {
             "country": "China",
-            "mt": 52.723,
-            "share_pct": 47.5
+            "mt": 52.637,
+            "share_pct": 46.2
           },
           {
             "country": "United States",
-            "mt": 8.816,
-            "share_pct": 7.9
-          },
-          {
-            "country": "India",
-            "mt": 7.663,
-            "share_pct": 6.9
+            "mt": 9.169,
+            "share_pct": 8.0
           },
           {
             "country": "Netherlands",
-            "mt": 7.614,
+            "mt": 8.003,
+            "share_pct": 7.0
+          },
+          {
+            "country": "India",
+            "mt": 7.834,
             "share_pct": 6.9
           },
           {
             "country": "Spain",
-            "mt": 6.311,
+            "mt": 6.51,
             "share_pct": 5.7
           },
           {
             "country": "Portugal",
-            "mt": 4.294,
-            "share_pct": 3.9
+            "mt": 4.825,
+            "share_pct": 4.2
           },
           {
             "country": "Chile",
-            "mt": 3.635,
+            "mt": 3.755,
             "share_pct": 3.3
           },
           {
-            "country": "Indonesia",
-            "mt": 2.968,
+            "country": "South Korea",
+            "mt": 3.106,
             "share_pct": 2.7
           }
         ]
@@ -120637,7 +120610,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "total_mt": [
           30.44,
@@ -120745,7 +120719,8 @@
           37.59,
           37.07,
           33.828,
-          36.537
+          36.607,
+          33.257
         ],
         "china_mt": [
           18.169,
@@ -120853,7 +120828,8 @@
           25.454,
           27.676,
           24.898,
-          24.973
+          24.973,
+          23.544
         ],
         "china_share_pct": [
           59.7,
@@ -120961,91 +120937,92 @@
           67.7,
           74.7,
           73.6,
-          68.3
+          68.2,
+          70.8
         ],
-        "latest_month": "2026-10",
+        "latest_month": "2026-11",
         "top_latest": [
           {
             "country": "China",
-            "mt": 24.973,
-            "share_pct": 68.3
+            "mt": 23.544,
+            "share_pct": 70.8
           },
           {
             "country": "Malaysia",
-            "mt": 2.148,
-            "share_pct": 5.9
+            "mt": 2.116,
+            "share_pct": 6.4
           },
           {
             "country": "Japan",
-            "mt": 1.529,
-            "share_pct": 4.2
-          },
-          {
-            "country": "India",
-            "mt": 1.247,
-            "share_pct": 3.4
-          },
-          {
-            "country": "Oman",
-            "mt": 0.975,
-            "share_pct": 2.7
-          },
-          {
-            "country": "Uruguay",
-            "mt": 0.811,
-            "share_pct": 2.2
-          },
-          {
-            "country": "South Korea",
-            "mt": 0.811,
-            "share_pct": 2.2
+            "mt": 1.376,
+            "share_pct": 4.1
           },
           {
             "country": "Netherlands",
-            "mt": 0.572,
+            "mt": 0.991,
+            "share_pct": 3.0
+          },
+          {
+            "country": "Turkey",
+            "mt": 0.83,
+            "share_pct": 2.5
+          },
+          {
+            "country": "India",
+            "mt": 0.695,
+            "share_pct": 2.1
+          },
+          {
+            "country": "Uruguay",
+            "mt": 0.534,
             "share_pct": 1.6
+          },
+          {
+            "country": "Philippines",
+            "mt": 0.498,
+            "share_pct": 1.5
           }
         ],
         "top_12m": [
           {
             "country": "China",
-            "mt": 291.228,
+            "mt": 290.528,
             "share_pct": 71.3
           },
           {
             "country": "Malaysia",
-            "mt": 16.701,
-            "share_pct": 4.1
+            "mt": 16.491,
+            "share_pct": 4.0
           },
           {
             "country": "Japan",
-            "mt": 13.234,
-            "share_pct": 3.2
-          },
-          {
-            "country": "India",
-            "mt": 9.109,
-            "share_pct": 2.2
+            "mt": 13.661,
+            "share_pct": 3.4
           },
           {
             "country": "South Korea",
-            "mt": 8.067,
-            "share_pct": 2.0
+            "mt": 8.466,
+            "share_pct": 2.1
+          },
+          {
+            "country": "India",
+            "mt": 8.371,
+            "share_pct": 2.1
           },
           {
             "country": "Oman",
-            "mt": 7.794,
-            "share_pct": 1.9
+            "mt": 7.198,
+            "share_pct": 1.8
           },
           {
             "country": "Netherlands",
-            "mt": 7.061,
+            "mt": 6.957,
             "share_pct": 1.7
           },
           {
-            "country": "Egypt",
-            "mt": 6.388,
-            "share_pct": 1.6
+            "country": "Turkey",
+            "mt": 6.772,
+            "share_pct": 1.7
           }
         ]
       },
@@ -121157,7 +121134,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "total_mt": [
           1.564,
@@ -121265,7 +121243,8 @@
           13.406,
           9.812,
           7.359,
-          6.344
+          6.344,
+          3.867
         ],
         "china_mt": [
           1.342,
@@ -121373,7 +121352,8 @@
           9.425,
           6.935,
           5.326,
-          4.449
+          4.474,
+          2.794
         ],
         "china_share_pct": [
           85.8,
@@ -121481,80 +121461,81 @@
           70.3,
           70.7,
           72.4,
-          70.1
+          70.5,
+          72.3
         ],
-        "latest_month": "2026-10",
+        "latest_month": "2026-11",
         "top_latest": [
           {
             "country": "China",
-            "mt": 4.449,
-            "share_pct": 70.1
-          },
-          {
-            "country": "Pakistan",
-            "mt": 0.297,
-            "share_pct": 4.7
-          },
-          {
-            "country": "Thailand",
-            "mt": 0.28,
-            "share_pct": 4.4
+            "mt": 2.794,
+            "share_pct": 72.2
           },
           {
             "country": "Spain",
-            "mt": 0.226,
-            "share_pct": 3.6
+            "mt": 0.235,
+            "share_pct": 6.1
           },
           {
-            "country": "Vietnam",
-            "mt": 0.202,
-            "share_pct": 3.2
+            "country": "Thailand",
+            "mt": 0.216,
+            "share_pct": 5.6
+          },
+          {
+            "country": "Pakistan",
+            "mt": 0.112,
+            "share_pct": 2.9
           },
           {
             "country": "Iran",
-            "mt": 0.196,
-            "share_pct": 3.1
-          },
-          {
-            "country": "Turkey",
-            "mt": 0.131,
+            "mt": 0.081,
             "share_pct": 2.1
           },
           {
-            "country": "Italy",
-            "mt": 0.128,
-            "share_pct": 2.0
+            "country": "Turkey",
+            "mt": 0.072,
+            "share_pct": 1.9
+          },
+          {
+            "country": "South Korea",
+            "mt": 0.07,
+            "share_pct": 1.8
+          },
+          {
+            "country": "Netherlands",
+            "mt": 0.061,
+            "share_pct": 1.6
           }
         ],
         "top_12m": [
           {
             "country": "China",
-            "mt": 81.068,
-            "share_pct": 71.1
+            "mt": 79.88,
+            "share_pct": 70.2
           },
           {
             "country": "Spain",
-            "mt": 4.77,
-            "share_pct": 4.2
+            "mt": 4.963,
+            "share_pct": 4.4
           },
           {
             "country": "Thailand",
-            "mt": 3.933,
-            "share_pct": 3.4
+            "mt": 4.029,
+            "share_pct": 3.5
           },
           {
             "country": "Turkey",
-            "mt": 3.218,
-            "share_pct": 2.8
+            "mt": 3.29,
+            "share_pct": 2.9
           },
           {
             "country": "Pakistan",
-            "mt": 2.917,
+            "mt": 3.004,
             "share_pct": 2.6
           },
           {
             "country": "Netherlands",
-            "mt": 2.266,
+            "mt": 2.327,
             "share_pct": 2.0
           },
           {
@@ -121563,9 +121544,9 @@
             "share_pct": 1.9
           },
           {
-            "country": "Mexico",
-            "mt": 1.955,
-            "share_pct": 1.7
+            "country": "Iran",
+            "mt": 2.018,
+            "share_pct": 1.8
           }
         ]
       },
@@ -121677,7 +121658,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "total_mt": [
           1.566,
@@ -121783,9 +121765,10 @@
           1.966,
           3.106,
           2.96,
-          2.694,
-          2.689,
-          3.244
+          2.693,
+          2.688,
+          3.227,
+          3.001
         ],
         "china_mt": [
           0.002,
@@ -121892,8 +121875,9 @@
           0.549,
           0.574,
           0.242,
-          0.328,
-          0.036
+          0.343,
+          0.036,
+          0.007
         ],
         "china_share_pct": [
           0.1,
@@ -122000,92 +121984,93 @@
           17.7,
           19.4,
           9.0,
-          12.2,
-          1.1
+          12.8,
+          1.1,
+          0.2
         ],
-        "latest_month": "2026-10",
+        "latest_month": "2026-11",
         "top_latest": [
           {
-            "country": "Nigeria",
-            "mt": 0.26,
-            "share_pct": 8.0
-          },
-          {
-            "country": "Bangladesh",
-            "mt": 0.24,
-            "share_pct": 7.4
-          },
-          {
-            "country": "Saudi Arabia",
-            "mt": 0.24,
-            "share_pct": 7.4
+            "country": "Algeria",
+            "mt": 0.283,
+            "share_pct": 9.4
           },
           {
             "country": "India",
-            "mt": 0.24,
-            "share_pct": 7.4
+            "mt": 0.279,
+            "share_pct": 9.3
           },
           {
-            "country": "Morocco",
-            "mt": 0.219,
-            "share_pct": 6.8
+            "country": "Malaysia",
+            "mt": 0.267,
+            "share_pct": 8.9
           },
           {
-            "country": "Algeria",
-            "mt": 0.157,
-            "share_pct": 4.8
+            "country": "Bangladesh",
+            "mt": 0.256,
+            "share_pct": 8.5
+          },
+          {
+            "country": "Saudi Arabia",
+            "mt": 0.238,
+            "share_pct": 7.9
+          },
+          {
+            "country": "Nigeria",
+            "mt": 0.195,
+            "share_pct": 6.5
           },
           {
             "country": "Canada",
-            "mt": 0.154,
-            "share_pct": 4.8
+            "mt": 0.164,
+            "share_pct": 5.5
           },
           {
-            "country": "Oman",
-            "mt": 0.151,
-            "share_pct": 4.7
+            "country": "Morocco",
+            "mt": 0.158,
+            "share_pct": 5.3
           }
         ],
         "top_12m": [
           {
-            "country": "China",
-            "mt": 2.84,
-            "share_pct": 9.5
-          },
-          {
             "country": "India",
-            "mt": 2.513,
-            "share_pct": 8.4
+            "mt": 2.465,
+            "share_pct": 8.3
           },
           {
             "country": "Saudi Arabia",
-            "mt": 2.379,
-            "share_pct": 7.9
+            "mt": 2.443,
+            "share_pct": 8.2
+          },
+          {
+            "country": "China",
+            "mt": 2.415,
+            "share_pct": 8.1
           },
           {
             "country": "Bangladesh",
-            "mt": 2.267,
-            "share_pct": 7.5
+            "mt": 2.161,
+            "share_pct": 7.3
           },
           {
             "country": "Algeria",
-            "mt": 1.928,
-            "share_pct": 6.4
+            "mt": 2.018,
+            "share_pct": 6.8
           },
           {
             "country": "Nigeria",
-            "mt": 1.809,
-            "share_pct": 6.0
+            "mt": 1.835,
+            "share_pct": 6.2
           },
           {
             "country": "Morocco",
-            "mt": 1.553,
-            "share_pct": 5.2
+            "mt": 1.489,
+            "share_pct": 5.0
           },
           {
-            "country": "Egypt",
-            "mt": 1.049,
-            "share_pct": 3.5
+            "country": "Canada",
+            "mt": 1.121,
+            "share_pct": 3.8
           }
         ]
       }

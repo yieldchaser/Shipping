@@ -1228,17 +1228,17 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Crude Oil,2709,Bahamas,73897.436,43757886.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Crude Oil,2709,Uruguay,71799.279,40648338.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Crude Oil,2709,Colômbia,26.1,87435.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Crude Oil,2709,China,4082950.378,2333539495.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Crude Oil,2709,Netherlands,1239895.22,736348470.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Crude Oil,2709,China,4082850.291,2342066201.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Crude Oil,2709,Netherlands,1262385.16,755813420.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Portugal,915417.474,540885279.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Italy,819371.106,450368971.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Crude Oil,2709,Spain,657096.808,322317372.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Crude Oil,2709,Spain,656482.295,324672347.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,South Korea,542968.756,296543946.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Mianmar,541388.738,280950581.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Chile,528263.489,313017540.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Malaysia,513225.615,258013755.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Indonesia,408362.897,228474773.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Crude Oil,2709,United States,272394.003,151569709.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Crude Oil,2709,United States,303158.883,168885044.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,France,267444.115,144007786.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,India,222458.63,125174090.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Singapore,147236.276,74136698.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -1247,22 +1247,22 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-09-01,Crude Oil,2709,United Arab Emirates,135081.079,57371866.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Turkey,66111.035,34432707.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Suécia,48358.821,22589183.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Crude Oil,2709,Suíça,24917.641,13288000.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Crude Oil,2709,Colômbia,26.1,87435.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,China,4523769.341,2642366419.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,United States,2296314.028,1348772021.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,Netherlands,1685930.788,967041456.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,China,4184294.463,2478815205.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,United States,2275360.368,1415355475.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,Netherlands,1886387.611,1094326603.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,India,880717.754,534564620.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,Spain,832325.154,497739203.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,Indonesia,803789.39,478924285.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,Chile,408083.415,252421740.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,Spain,830864.3,496162491.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,Indonesia,803125.935,497758184.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,Portugal,488805.549,318357649.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Thailand,396348.804,231430585.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,Portugal,351759.684,232893495.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,Chile,395384.592,262511118.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Poland,309573.291,168489724.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Uruguay,278088.513,181147705.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,France,254414.257,126960167.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Malaysia,194909.372,113476340.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,United Arab Emirates,139956.295,102466025.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Crude Oil,2709,Santa Lúcia,138307.402,101685404.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Mianmar,137249.451,73515751.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Philippines,136974.019,93412345.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Norway,136344.198,85432292.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -1270,9 +1270,25 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-10-01,Crude Oil,2709,South Korea,134093.967,70145258.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Italy,130994.998,76663756.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,África do Sul,129181.186,69302107.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Crude Oil,2709,Jamaica,126543.663,75372597.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Turkey,67602.495,35450049.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Crude Oil,2709,Chipre,0.025,123.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,China,5362609.937,3739900334.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,United States,870652.778,600879579.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Spain,758088.843,540144269.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Netherlands,718935.839,469422372.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,South Korea,671148.989,456499434.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Italy,556818.729,400683970.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Portugal,531205.295,412307792.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Malaysia,434432.971,274164947.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,India,266471.996,151490352.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Chile,265537.235,197540006.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Oman,262109.744,191984128.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Indonesia,135056.781,91972487.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,África do Sul,132339.05,99462362.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,France,129430.618,90519936.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Peru,129102.344,99074163.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Poland,120909.257,65757883.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Crude Oil,2709,Singapore,5207.796,2521491.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Iron Ore,2601,China,18169336.0,873290947.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Iron Ore,2601,Netherlands,1501352.0,85258379.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Iron Ore,2601,Oman,1329194.0,62073360.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -3908,11 +3924,11 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-07-01,Iron Ore,2601,Peru,0.22,22.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-07-01,Iron Ore,2601,Spain,0.05,50.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-07-01,Iron Ore,2601,Chile,0.032,2445.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Iron Ore,2601,China,27675719.734,1647482531.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Iron Ore,2601,China,27675719.734,1642838996.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,India,1590708.0,100628188.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,Malaysia,1100350.0,70205033.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,Japan,778797.0,50919801.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Iron Ore,2601,South Korea,743044.3,74246883.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Iron Ore,2601,South Korea,743044.3,69692922.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,Netherlands,643258.0,52193906.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,Turkey,496741.0,31423835.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,Argentina,480753.865,46662635.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -3936,10 +3952,10 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Iron Ore,2601,Germany,0.96,124.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,France,0.255,306.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Iron Ore,2601,Peru,0.001,5400.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Iron Ore,2601,China,24898246.47,1399804904.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Iron Ore,2601,China,24898246.47,1396873428.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Malaysia,1382583.0,81254406.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,India,881244.98,51791883.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Iron Ore,2601,South Korea,738496.0,57146486.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Iron Ore,2601,South Korea,738496.0,57144786.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Netherlands,595497.0,36563884.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Egypt,533966.0,45693343.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Turkey,520857.0,32740740.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -3954,7 +3970,7 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-09-01,Iron Ore,2601,Mexico,258678.0,18668117.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Argentina,258090.353,17361885.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Singapore,190014.38,7613491.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Iron Ore,2601,United Arab Emirates,182631.0,24115057.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Iron Ore,2601,United Arab Emirates,182631.0,22853015.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Vietnam,174297.13,11026184.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,Trinidad and Tobago,171083.0,19915915.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Iron Ore,2601,France,80226.0,7707312.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -3974,8 +3990,8 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-10-01,Iron Ore,2601,Algeria,409802.0,26706251.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Turkey,337467.0,25727206.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Mexico,324383.0,25637309.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Iron Ore,2601,United States,298811.032,32695165.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Belgium,235801.2,20631892.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Iron Ore,2601,United States,228422.032,32695165.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Trinidad and Tobago,176000.0,19943469.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Argentina,171365.537,8116164.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Singapore,155302.18,19977332.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -3987,6 +4003,31 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-10-01,Iron Ore,2601,Canada,1.223,236.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Áustria,0.151,29.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Iron Ore,2601,Chile,0.004,1.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,China,23543740.423,1162863691.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Malaysia,2116302.0,111452470.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Japan,1375825.0,77860262.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Netherlands,991066.0,55349658.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Turkey,830312.0,42407427.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,India,694945.1,35337964.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Uruguay,533660.518,19832436.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Philippines,497836.0,26904788.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,South Korea,398107.06,32541449.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,United Kingdom,386242.0,22000000.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Taiwan,345175.0,40615123.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Egypt,326914.1,28575672.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Argentina,271030.136,25403360.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Oman,203712.0,10358755.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Spain,195526.0,12220039.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Algeria,178940.0,11227491.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Trinidad and Tobago,162979.0,17126549.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,United States,79042.0,10042401.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Belgium,73861.0,6563220.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,France,52282.0,4569970.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Canada,0.767,68.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Saudi Arabia,0.15,180.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Suécia,0.107,128.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,United Arab Emirates,0.05,60.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Iron Ore,2601,Germany,0.001,11.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Soybeans,1201,China,1341873.298,509197320.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Soybeans,1201,Netherlands,65342.16,24682203.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Soybeans,1201,Russia,59896.88,23616563.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -6637,7 +6678,7 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-07-01,Soybeans,1201,Antígua e Barbuda,0.003,61.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-07-01,Soybeans,1201,Singapore,0.003,56.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-07-01,Soybeans,1201,Suíça,0.002,4.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Soybeans,1201,China,6935187.94,3112617012.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Soybeans,1201,China,6935187.94,3112617011.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Soybeans,1201,Spain,488301.981,218877679.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Soybeans,1201,Thailand,452290.06,204945526.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Soybeans,1201,Pakistan,315928.411,147167538.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -6670,8 +6711,8 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Soybeans,1201,Singapore,0.002,16.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Soybeans,1201,Hong Kong,0.002,13.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Soybeans,1201,United States,0.001,1.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Soybeans,1201,China,5326357.893,2509491821.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Soybeans,1201,Spain,378821.26,176492768.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Soybeans,1201,China,5326357.893,2510739476.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Soybeans,1201,Spain,378821.26,176206193.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Thailand,267379.591,121259517.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Pakistan,259815.993,124161994.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Iran,203807.451,103242583.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -6681,7 +6722,7 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-09-01,Soybeans,1201,Mexico,113579.442,52088966.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Algeria,92045.078,45309999.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,United Kingdom,73628.995,34656806.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Soybeans,1201,Tunísia,60329.69,26688236.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Soybeans,1201,Tunísia,60329.69,28571155.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Greece,42354.16,21065550.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Israel,39992.861,16397073.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Líbano,17500.0,9124499.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -6702,20 +6743,20 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-09-01,Soybeans,1201,Singapore,0.003,54.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Egypt,0.002,36.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Soybeans,1201,Bahamas,0.0,1.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,China,4448954.628,2205502449.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,Pakistan,296780.972,140990988.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,Thailand,280408.112,136970848.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,Spain,226351.484,108296629.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,Vietnam,202267.478,93985847.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,China,4473827.382,2221421999.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,Thailand,280408.112,136970847.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,Pakistan,271780.972,129011488.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,Spain,226351.484,108978203.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,Vietnam,202267.478,96644371.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Iran,195966.238,104321369.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Turkey,131090.412,61124417.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Italy,128331.553,65422814.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,South Korea,116004.584,58568062.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,South Korea,116004.584,58592534.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,United Kingdom,101603.484,51163666.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Taiwan,70507.73,33803768.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Bangladesh,52784.172,24235639.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,Norway,52055.443,33646946.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Soybeans,1201,Tunísia,30836.159,12895687.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,Norway,52055.443,33646947.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Soybeans,1201,Tunísia,30836.159,15410233.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Netherlands,10000.0,4896800.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Paraguai,18.511,17662.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Argentina,17.84,17840.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -6725,6 +6766,29 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-10-01,Soybeans,1201,Bahamas,0.021,63.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Dinamarca,0.002,42.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Soybeans,1201,Chipre,0.001,12.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,China,2793640.39,1378272044.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Spain,235047.349,108001644.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Thailand,216290.91,107544167.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Pakistan,111954.884,55493527.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Iran,81463.751,41938593.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Turkey,71621.454,32137339.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,South Korea,69800.0,35168876.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Netherlands,61077.506,28346801.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Taiwan,56987.364,27678245.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Portugal,55662.578,29072565.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Norway,32250.241,17175511.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Israel,30110.057,14388694.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Greece,28988.382,12130237.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Italy,22103.789,10829373.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Angola,94.75,295361.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Paraguai,44.101,28382.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Argentina,2.75,13244.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,United Kingdom,0.194,17710.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,África do Sul,0.1,1471.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Singapore,0.025,451.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,France,0.015,150.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,"Marshall, Ilhas",0.01,130.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Soybeans,1201,Barbados,0.01,22.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Sugar,1701,Nigeria,204170.139,72564123.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Sugar,1701,Algeria,188182.256,65362902.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2018-01-01,Sugar,1701,Saudi Arabia,142001.719,49097051.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -15966,7 +16030,7 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-07-01,Sugar,1701,Bermudas,0.0,32.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Saudi Arabia,266028.504,88205896.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,China,242143.035,83686212.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Nigeria,181382.854,65482925.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Nigeria,180164.431,64930649.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Bangladesh,176970.892,54657532.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Algeria,167622.27,58239017.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,India,164307.846,54879894.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -15978,24 +16042,24 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Sugar,1701,United Arab Emirates,72616.04,25676212.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Oman,69531.0,25335034.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Jordan,65540.242,25217261.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Somália,64244.954,22045505.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Somália,64244.954,22053702.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,United Kingdom,53711.078,17382044.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Mauritânia,53480.0,19557353.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Guiné,53477.0,22563943.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Yemen,50698.321,17275726.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Guiné,53477.0,22578961.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Yemen,50698.321,17280855.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Benin,35909.0,13525764.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Gana,34455.0,12772774.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Suíça,28871.586,9680513.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Camarões,28372.0,10208034.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Camarões,28372.0,10216652.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Geórgia,23540.0,8142562.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Sri Lanka,23409.0,9131060.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Sri Lanka,23409.0,9141307.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Venezuela,22034.4,10848131.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Costa do Marfim,19440.0,7333888.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Angola,18531.6,7345434.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Iraq,18524.313,6146624.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Togo,16794.0,6834164.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,África do Sul,13023.123,5439782.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Tanzânia,11730.0,4395084.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Tanzânia,11730.0,4649392.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,France,10613.529,3820507.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Madagascar,8640.0,3174662.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Djibuti,8100.0,3181379.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16005,7 +16069,7 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Sugar,1701,Congo,3400.0,1378856.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Singapore,3240.861,1314715.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Malta,2727.565,1289877.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Cabo Verde,2420.089,1034181.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Cabo Verde,2420.089,1040931.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Peru,1850.0,780000.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Libéria,1472.387,576340.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Turkey,1356.0,606245.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16015,11 +16079,12 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Sugar,1701,Austrália,944.0,416103.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Guiné Equatorial,827.0,349761.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Spain,767.912,363274.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Cuba,756.304,406561.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Cuba,621.304,331778.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Israel,616.0,256571.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Moçambique,520.0,204951.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,South Korea,413.197,308457.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Netherlands,365.417,236436.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-08-01,Sugar,1701,Panama,308.428,212672.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Greece,270.113,105456.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Albânia,270.0,118444.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Colômbia,270.0,115889.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16028,7 +16093,6 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Sugar,1701,Namíbia,260.0,100641.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Italy,176.047,116240.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,República Centro-Africana,176.0,72406.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-08-01,Sugar,1701,Panama,173.428,137889.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Mexico,149.925,106447.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Quênia,135.0,69255.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Burkina Faso,135.0,61560.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16069,50 +16133,50 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-08-01,Sugar,1701,"Faroe, Ilhas",0.008,11.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,San Marino,0.006,17.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-08-01,Sugar,1701,Barein,0.0,79.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,China,327948.868,108518056.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,India,323109.597,109683202.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Saudi Arabia,225082.682,78811853.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Morocco,194457.8,67188770.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Bangladesh,178680.127,62454338.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,China,342805.868,113006590.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,India,308609.775,105536447.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Saudi Arabia,224267.167,78754100.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Morocco,191867.232,67265094.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Bangladesh,178288.539,61589665.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Canada,151314.376,53131029.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Egypt,128576.285,44300107.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Indonesia,106270.0,34087021.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,United Arab Emirates,97902.015,34048798.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Algeria,94230.601,36802996.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Algeria,81871.358,30592346.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Iran,72000.0,28819796.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Geórgia,64690.0,21833268.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Malaysia,61950.0,21514030.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Malaysia,61950.0,21628311.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Síria,58027.0,18903458.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Somália,56605.0,20790312.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Somália,56605.0,20802608.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Venezuela,52813.0,21602804.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Chile,50331.885,16644506.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Togo,40315.0,15890717.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Benin,36919.0,14798829.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Benin,36919.0,14812360.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Nigeria,36500.0,12537150.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Chile,33350.486,10964920.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Gana,33158.0,12198350.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Djibuti,32830.0,13830651.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Senegal,31350.0,11854196.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Sri Lanka,29789.0,10537185.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Yemen,26457.629,10178900.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Yemen,26457.629,8764672.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Tunísia,25200.0,8386549.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Costa do Marfim,25080.0,9597563.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Camarões,23490.0,10027190.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Suíça,21778.181,7640956.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Guiné,19440.0,7802341.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Tanzânia,13820.0,5477224.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Camarões,23490.0,10091989.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Suíça,20138.181,7148956.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Guiné,19440.0,7822850.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Tanzânia,13820.0,5477627.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Angola,12944.38,5116165.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,África do Sul,10419.01,3462029.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Mauritânia,6750.0,2625596.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,United States,6588.827,3958055.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,France,4071.13,1500400.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Singapore,3510.361,1266393.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Cuba,3399.06,2036967.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Cuba,3373.06,2023870.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Madagascar,2970.0,1148307.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,United Kingdom,2339.67,766024.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Uruguay,2043.8,759408.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Malta,1890.426,908510.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Austrália,1186.0,573635.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-09-01,Sugar,1701,Gâmbia,1080.0,371314.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,Gâmbia,1080.0,417012.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Quênia,1076.0,424908.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Libéria,946.41,371784.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Netherlands,711.531,461934.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16132,6 +16196,7 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-09-01,Sugar,1701,Japan,40.03,34026.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Barbados,26.083,15384.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Seicheles,26.0,13296.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-09-01,Sugar,1701,"Tcheca, República",26.0,13097.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Croácia,25.08,16252.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Nova Zelândia,24.0,15480.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Israel,22.5,18529.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16159,53 +16224,53 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-09-01,Sugar,1701,Belize,0.0,45.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Russia,0.0,16.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-09-01,Sugar,1701,Barein,0.0,10.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Nigeria,259875.855,93690333.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Bangladesh,239874.655,86316662.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Saudi Arabia,239607.157,82210865.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,India,239580.326,81104613.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Morocco,219327.174,75269676.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Algeria,156978.895,57629725.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Canada,154410.767,59038779.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Oman,151198.17,53100354.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Indonesia,136257.885,46156328.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Malaysia,135515.841,53454064.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Jordan,95574.143,32635113.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Nigeria,261692.901,94257563.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Saudi Arabia,243247.819,83054631.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Bangladesh,241326.854,86888404.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,India,231430.326,77052474.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Morocco,216547.267,75664243.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Algeria,156978.895,57665083.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Canada,154410.767,58286106.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Oman,148786.34,52376805.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Malaysia,143665.841,51614261.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Indonesia,136257.885,46245092.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Jordan,95574.143,32937087.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Venezuela,90463.382,31783508.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,United Kingdom,83586.362,30994619.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Yemen,74332.975,25351601.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Benin,73038.0,30786303.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,United Kingdom,83586.362,30373033.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Somália,83384.0,30464234.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Benin,73038.0,30963236.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Iran,71335.1,27734944.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Somália,69384.0,25128795.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Suíça,66952.724,26431194.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,África do Sul,63100.028,21706860.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Yemen,67702.975,23795457.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Suíça,66952.725,25094798.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Egypt,61815.345,23854668.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Iraq,58925.58,21134214.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Gana,58258.75,22446497.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Iraq,58925.58,21238001.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Chile,55000.0,19432426.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,United Arab Emirates,46483.171,16313693.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Togo,40991.0,17253316.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Camarões,38764.0,15169583.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Gana,42258.75,16518533.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Togo,40991.0,17304039.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Camarões,38764.0,15286007.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Gâmbia,37500.0,15488424.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,China,35787.01,13383113.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Croácia,29559.17,11520461.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Gâmbia,27500.0,10859726.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Sri Lanka,22301.0,8817335.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Croácia,31971.0,12263869.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Mauritânia,31400.0,11257266.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Sri Lanka,22301.0,8895071.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Senegal,22210.0,8567983.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Angola,18702.8,8169971.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Tanzânia,17906.0,7818370.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,África do Sul,18100.028,5710148.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Tanzânia,17906.0,7824558.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Portugal,15000.235,5948012.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Costa do Marfim,14800.0,6244524.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Costa do Marfim,14800.0,6255186.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Cuba,11242.875,5968641.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Mauritânia,8400.0,3259065.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Madagascar,7020.0,2905967.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,United States,6409.452,3961547.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Guiné,4590.0,1734253.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,France,3120.966,1350518.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Uruguay,2715.726,1127209.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,France,3120.966,1154984.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Uruguay,2715.726,1127009.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Malta,2187.639,1119512.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Djibuti,1350.0,511928.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Spain,1157.504,716568.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Turkey,1122.0,507144.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Austrália,1107.272,525226.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Austrália,1107.272,551016.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Singapore,1080.57,441886.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Quênia,700.0,308594.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Moçambique,675.0,289575.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16215,8 +16280,8 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-10-01,Sugar,1701,Peru,414.01,281195.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,South Korea,408.824,315691.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Libéria,406.606,169322.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,Tunísia,395.0,221519.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
-2026-10-01,Sugar,1701,República Dominicana,390.05,171663.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,Tunísia,395.0,249820.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-10-01,Sugar,1701,República Dominicana,390.05,172049.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Cabo Verde,390.0,171683.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Nova Zelândia,349.895,246912.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Albânia,322.0,126141.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
@@ -16251,3 +16316,100 @@ date,commodity,hs_heading,country,metric_tonnes,fob_usd,source,source_url
 2026-10-01,Sugar,1701,Argentina,0.02,10.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Bulgária,0.01,8.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
 2026-10-01,Sugar,1701,Bermudas,0.0,19.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Algeria,283179.002,107796048.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,India,278886.983,100106579.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Malaysia,267301.913,102636412.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Bangladesh,255978.347,93473268.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Saudi Arabia,238207.15,86859471.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Nigeria,195180.523,72541715.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Canada,163874.882,65712532.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Morocco,157598.596,53703225.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Jordan,145045.838,55721214.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Venezuela,104187.671,39739818.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Egypt,95957.442,33622059.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Oman,79860.2,33257550.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Suíça,77661.612,26546294.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Iran,76758.785,44008371.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,United States,56758.05,33261699.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Senegal,53485.0,24999860.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,United Kingdom,45363.121,17431400.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Maurício,44000.0,15700361.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Somália,42658.0,16536899.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,"Congo, República Democrática",34000.0,15771286.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Mauritânia,33100.0,15115100.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Síria,32000.0,12480040.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Sri Lanka,29295.0,11442905.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Benin,23868.0,9475418.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Togo,20925.0,8220694.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Angola,20854.83,9578457.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Portugal,20000.256,8137716.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Costa do Marfim,16815.0,7619351.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,África do Sul,16309.61,7494393.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Tanzânia,13340.0,5691127.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Colômbia,11080.0,4926850.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Cuba,10605.12,5978008.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Gana,8097.0,3478143.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,China,7054.0,2411199.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Yemen,6607.668,2340596.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Indonesia,4730.0,1827296.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Camarões,4247.85,2049658.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Peru,3718.05,1663232.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Guiné,3699.0,1502509.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Malta,2673.284,1389563.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Gâmbia,2430.0,871778.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Uruguay,1796.705,888093.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Libéria,1351.101,629337.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Guiné Equatorial,1323.0,603909.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Israel,835.0,323674.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Cabo Verde,810.008,483026.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Panama,621.784,354224.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,France,563.99,433310.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Namíbia,550.0,226270.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Albânia,540.0,243668.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Geórgia,540.0,208556.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,South Korea,525.832,380004.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Jamaica,510.328,292177.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Netherlands,351.948,305188.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Quênia,282.0,113411.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Singapore,270.545,81925.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Comores,270.0,143430.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,São Tomé e Príncipe,270.0,117759.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Tunísia,270.0,81000.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Belgium,250.17,186244.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Spain,225.0,148500.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Italy,176.041,116198.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Bolívia,145.8,73329.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,República Dominicana,135.0,99927.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Gabão,130.0,53482.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Níger,120.289,40558.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Costa Rica,81.065,30490.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Nova Zelândia,80.11,63823.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Japan,80.016,68019.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Antígua e Barbuda,78.131,48306.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,United Arab Emirates,78.0,53534.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Porto Rico,71.834,43460.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Austrália,40.0,30800.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Barbados,26.298,16758.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Haiti,26.0,17160.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Curaçao,26.0,15704.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Norway,25.587,20033.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Guiana,6.6,3492.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,"Marshall, Ilhas",1.774,2988.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Guiana Francesa,1.5,272.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Bahamas,0.409,763.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Chipre,0.317,584.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Greece,0.236,362.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Hong Kong,0.139,199.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Russia,0.1,82.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Brasil,0.068,67.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Suriname,0.06,70.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Philippines,0.054,48.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Dinamarca,0.036,91.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Thailand,0.035,75.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Palau,0.03,22.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Serra Leoa,0.021,43.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Luxemburgo,0.005,7.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Germany,0.003,72.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Turkey,0.0,93.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,Barein,0.0,34.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
+2026-11-01,Sugar,1701,San Marino,0.0,30.0,Brazil MDIC SECEX ComexStat API (exports by destination),https://api-comexstat.mdic.gov.br/general
