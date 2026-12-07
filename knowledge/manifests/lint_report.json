@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T18:51:53Z",
-  "current_date": "2026-12-04",
+  "generated_at": "2026-12-07T05:21:49Z",
+  "current_date": "2026-12-07",
   "warning_count": 8,
   "high_severity_count": 4,
   "status_counts": {
@@ -80,18 +80,18 @@
             "latest_date": "2026-12-04"
           },
           {
-            "source": "hellenic",
-            "avg_tone_score": 0.17,
-            "dominant_tone": "neutral",
-            "doc_count": 6,
-            "latest_date": "2026-12-04"
-          },
-          {
             "source": "breakwave",
             "avg_tone_score": 0.33,
             "dominant_tone": "constructive",
             "doc_count": 3,
             "latest_date": "2026-12-01"
+          },
+          {
+            "source": "hellenic",
+            "avg_tone_score": 0.38,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-05"
           },
           {
             "source": "breakwave_insights",
@@ -151,7 +151,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 66 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 69 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -159,7 +159,7 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 66,
+        "age_days": 69,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,

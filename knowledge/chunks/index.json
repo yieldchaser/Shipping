@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T18:56:18Z",
+ "generated_at": "2026-12-07T05:24:38Z",
  "compiler_version": 2,
  "count": 106,
  "files": [
@@ -260,7 +260,7 @@
    "path": "knowledge/chunks/hellenic_demolition_2026.jsonl",
    "stem": "hellenic_demolition_2026",
    "year": 2026,
-   "bytes": 3708437
+   "bytes": 3762314
   },
   {
    "file": "hellenic_dry_charter.jsonl",
