@@ -302,12 +302,27 @@ def fetch_etf_prices(target_dir: str):
     for fund in ['BDRY', 'BWET']:
         try:
             print(f"Fetching {fund} history...")
-            hist = yf.Ticker(fund).history(period='10y')
+            # Regular session only (prepost=False). Since 2026-12-06 US venues
+            # trade 23/5 and a Sunday-night overnight trade is dated Monday, so
+            # also drop a bar for today's US date until the 16:00 ET close has
+            # passed: a partial or overnight-only bar must not become a "close".
+            hist = yf.Ticker(fund).history(period='10y', prepost=False)
             if not hist.empty:
                 hist.reset_index(inplace=True)
                 csv_df = hist[['Date', 'Close', 'Volume']].copy()
                 csv_df.rename(columns={'Date': 'date', 'Close': 'close', 'Volume': 'volume'}, inplace=True)
                 csv_df['date'] = csv_df['date'].dt.strftime('%Y-%m-%d')
+                try:
+                    from zoneinfo import ZoneInfo
+                    now_et = datetime.now(ZoneInfo('America/New_York'))
+                    if now_et.hour * 60 + now_et.minute < 16 * 60 + 15:
+                        today_et = now_et.strftime('%Y-%m-%d')
+                        partial = csv_df['date'] >= today_et
+                        if partial.any():
+                            print(f"  {fund}: dropping {int(partial.sum())} bar(s) for {today_et} (session not closed)")
+                            csv_df = csv_df[~partial]
+                except Exception as e:
+                    print(f"  {fund}: session-close guard skipped ({e})")
                 out_p = os.path.join(target_dir, f'{fund.lower()}_liquidity.csv')
                 csv_df.to_csv(out_p, index=False, lineterminator='\n')
                 print(f"[OK] Saved {out_p}")

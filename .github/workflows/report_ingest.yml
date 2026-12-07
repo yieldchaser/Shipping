@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 8,12,16 * * 1-5'
     - cron: '30 9 * * 1-5'
+    # Hellenic and most brokers publish on Friday; a Saturday pass ingests them
+    # before the weekend instead of waiting for Monday (GitHub also drops some
+    # weekday scheduled runs under load: none of 2026-12-05's four fired).
+    - cron: '0 8 * * 6'
   workflow_dispatch:
     inputs:
       source:
