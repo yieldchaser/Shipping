@@ -1,0 +1,1725 @@
+{
+  "stem": "xclusiv_2026_xclusiv-2026_12_07",
+  "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+  "issue_date": "2026-12-07",
+  "report_week": 49,
+  "pages": 9,
+  "useful_pages": 7,
+  "editorial_title": "Dry Bulk Fleet Expansion: Can Recycling Offset the Up- coming Delivery Wave?",
+  "nutshell": [
+    "- Dry bulk orderbook capacity surged 52.3% annually, lifting",
+    "- the orderbook-to-fleet ratio to 16.1%. (Page 1)",
+    "- Capesize and larger vessels face mounting supply pressures",
+    "- as their orderbook capacity doubles. (Page 1)",
+    "- Scheduled deliveries during 2027–2028 total 105.8 million",
+    "- DWT, equivalent to 9.6% of existing capacity.  (Page 1)",
+    "- Despite potential recycling recovery, net fleet growth could",
+    "- reach 4.1% and 3.7%, respectively. (Page 1)",
+    "- Crude oil rose toward $84 per barrel but remained on track",
+    "- for a nearly 20% November decline. (Page 8)"
+  ],
+  "market_commentary": [
+    "As 2026 draws to a close, the dry bulk market is ap- proaching a period of accelerating fleet expansion, with newbuilding commitments growing substantially faster than the existing fleet. As of November 30, the global dry bulk fleet of vessels above 10,000 DWT comprised 15,219 ships totalling 1.106 billion DWT, representing annual growth of 4.4% in vessel numbers and 3.9% in carrying capacity. Over the same period, the outstanding order- book expanded by 33.5% in vessel numbers and 52.3% in DWT, reaching 1,859 vessels of 177.6 million DWT. Conse- quently, the orderbook-to-fleet ratio increased from 11.0% in November 2025 to 16.1% today, signalling mounting supply-side pressure over the coming years.",
+    "The expansion of the orderbook is particularly pro- nounced among larger vessels. The Capesize/Newcastlemax/VLOC orderbook has more than doubled over the past twelve months, increasing from 38.9 million to 82.4 million DWT and now representing 20.7% of the segment’s ex- isting capacity. Meanwhile, the combined Handymax/Supramax/Ultramax orderbook increased by 50.2% in DWT, reaching an orderbook-to-fleet ratio of 15.7%. By contrast, the Handysize orderbook recorded growth of just 1.7%, maintaining a considerably more moderate ratio of 10.0%. These divergent contracting patterns suggest that future supply pressures will be unevenly distributed across the dry bulk market.",
+    "The delivery schedule points towards a particularly demanding 2027–2028 period. Following the delivery of 551 bulk carriers totalling 41.4 million DWT during the first eleven months of 2026, a further 4.4 million DWT is scheduled be- fore year-end. Scheduled deliveries rise to 53.5 million DWT in 2027 and 52.3 million DWT in 2028, collectively equiva- lent to approximately 9.6% of today’s fleet capacity. Notably, Capesize and larger vessels account for 41.4% of sched- uled capacity additions over these two years, compared with approximately 36% of the existing fleet.",
+    "However, the extent to which newbuilding deliveries translate into net fleet expansion will depend increasingly on re- cycling activity. The global fleet currently includes 2,005 vessels aged 21 years and above, representing 112.5 million DWT, or 10.2% of existing capacity. Of these, 813 vessels totalling 33.7 million DWT are already over 25 years old. The Handysize segment presents a particularly interesting balance, with capacity aged over 20 years exceeding its out- standing orderbook by approximately 27%. Conversely, the Capesize and larger vessel orderbook is equivalent to near- ly 3.5 times the capacity of its corresponding ageing fleet, limiting the potential for recycling to offset incoming ton- nage.",
+    "Despite this ageing profile, reported demolition remains subdued. During the first eleven months of 2026, 75 bulk carriers totalling 3.2 million DWT were recycled, against 5.3 million DWT throughout 2025. Annual reported recy- cling averaged approximately 25.1 million DWT during 2015–2017, compared with just 4.8 million DWT during 2021–2025. Supportive freight earnings and elevated residual asset values have prolonged the commercial lives of older vessels. Nevertheless, increasing operating, survey and environmental compliance costs, combined with accelerating deliveries, could gradually alter own- ers’ incentives from 2027 onwards.",
+    "Assuming a 95% delivery realization rate and recycling volumes recovering to approximately 5.5 million DWT in 2027 and 9.2 million DWT in 2028, annual net fleet growth could reach around 4.1% and 3.7%, respectively, allowing for de- ferred deliveries. Even under a recovering demolition environment, fleet expansion is therefore likely to remain sub- stantial. Ultimately, the ability of global commodity demand and tonne-mile growth to absorb additional capacity will become increasingly important, while diverging fleet renewal requirements could shape both freight performance and secondhand asset values across individual segments."
+  ],
+  "baltic_indices": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "index_name": "BDI",
+      "index_value": 3298.0,
+      "prev_value": 3137.0,
+      "change_pct": "5.1%",
+      "avg_year_1": 2642.0,
+      "avg_year_2": 1676.0,
+      "avg_year_3": 1756.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "index_name": "BCI",
+      "index_value": 5300.0,
+      "prev_value": 5023.0,
+      "change_pct": "5.5%",
+      "avg_year_1": 4145.0,
+      "avg_year_2": 2557.0,
+      "avg_year_3": 2724.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "index_name": "BPI",
+      "index_value": 2484.0,
+      "prev_value": 2315.0,
+      "change_pct": "7.3%",
+      "avg_year_1": 2066.0,
+      "avg_year_2": 1483.0,
+      "avg_year_3": 1570.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "index_name": "BSI",
+      "index_value": 1858.0,
+      "prev_value": 1818.0,
+      "change_pct": "2.2%",
+      "avg_year_1": 1532.0,
+      "avg_year_2": 1128.0,
+      "avg_year_3": 1243.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "index_name": "BHSI",
+      "index_value": 1121.0,
+      "prev_value": 1087.0,
+      "change_pct": "3.1%",
+      "avg_year_1": 856.0,
+      "avg_year_2": 661.0,
+      "avg_year_3": 704.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Wet",
+      "index_name": "BDTI",
+      "index_value": 5178.0,
+      "prev_value": 5109.0,
+      "change_pct": "1.4%",
+      "avg_year_1": 3284.0,
+      "avg_year_2": 1068.0,
+      "avg_year_3": 1094.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Wet",
+      "index_name": "BCTI",
+      "index_value": 2617.0,
+      "prev_value": 2478.0,
+      "change_pct": "5.6%",
+      "avg_year_1": 1670.0,
+      "avg_year_2": 667.0,
+      "avg_year_3": 821.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    }
+  ],
+  "freight_commentary": {
+    "Dry Bulk Freight": "Capesize: The Capesize C5TC average improved by USD 2.5k/day closing the week at USD 44,561/ day. Trip from Continent to F.East is up by 6k/day at USD 81,222/day, Transatlantic R/V is higher by 9.4k/day at USD 54,938/day, and Bolivar to Rotterdam is higher by 11.6k/day at USD 64,403/ day, while Transpacific R/V is reduced by 0.8k/day at USD 49,577/day. Trip from Tubarao to Rotter- dam is increased by 5.4k/day at USD 45,877/day, China-Brazil R/V is higher by 0.2k/day at USD 39,377/day, and trip from Saldanha Bay to Qinqdao is increased by 5.4k/day at USD 45,877/ day.\n\nKamsarmax/Panamax: The Kamsarmax P5TC Timecharter average started the week at USD 20,834/day closing with an increase at USD 22,355/day.Trip from Skaw-Gib to F.East is im- proved by 2.8k/day at USD 30,467/day, Pacific R/ Vis up by 2.1k/day at USD 22,750/day, while Transatlantic R/V is increased by 3.4k/day at USD 24,934/day, and Singapore R/V via Atlantic is de- creased by 0.8k/day at USD 19,656/day.\n\nUltramax/Supramax: The Ultramax S11TC average closed the week about USD 0.5k/day higher than its opening at USD 23,486/day. The Supramax S10TC average closed the week about 0.5k/day higher than its opening at USD 21,452/day. The Baltic Su- pramax Asia S3TC average closed the week about 0.8k/day higher than previous week at USD 22,358/ day. N.China one Australian or Pacific R/V is im- proved by 0.6k/day at USD 22,981/day, USG to Skaw Passero is softer by 0.1k/day at USD 38,136/ day. S. China trip via Indonesia to EC India is up by 0.6k/day at USD 26,371/day, trip from S.China via Indonesia to S.China pays USD 17,443/day, while Med/B.Sea to China/S.Korea is increased by .5k/day at USD 23,514/day .\n\nHandysize: The Handysize HS7TC average closed the week improved by .6k/day at USD 20,171/day. Skaw-Passero trip to Boston-Galveston pays USD 15,793/day, Brazil to Cont. pays 0.1k/day less at USD 30,567/day, S.E. Asia trip to Spore/Japan is firmer at USD 18,381/day, China/S.Korea/Japan round trip is increased by 0.6k/day at USD 18,613/ day, and trip from U.S. Gulf to Cont. is increased by 2.3k/day at USD 27,071/day, while N.China-S.Korea -Japan trip to S.E.Asia is increased by 1.3k/day at USD 21,563/day.",
+    "Tanker Freight": "VLCC: average T/CE ended the week down by 43.6k/day at USD 506,432/day. Middle East Gulf to China trip is down by 59.5k/day at USD 1,041,916/day. W. Africa to China trip is down by 28.4k/day at USD 250,615/day and US Gulf to Chi- na trip is down by 42.9k/day at USD 226,764/day.\n\nSuezmax: average T/CE closed the week firmer by 3.6k/day at USD 268,898/day. West Africa to Con- tinent trip is up by 8.7k/day at USD 204,479/day, Black Sea to Mediterranean is down by 1.5k/day at USD 333,317/day, and Middle East Gulf to Med trip is improved by 18.5k/day at USD 632,429/day, while trip from Guyana to ARA is improved by 3k/ day at USD 209,424/day.\n\nAframax: average T/CE closed the week higher by 22.4k/day at USD 239,825/day. North Sea to Con- tinent trip is up by 6.3k/day at USD 245,963/day, Kuwait to Singapore is up by 0.1k/day at USD 327,647/day, while route from Caribbean to US Gulf trip is down by 5.6k/day at USD 258,194/day. Trip from South East Asia to East Coast Australia is down by 2.2k/day at USD 103,014/day & Cross Mediterranean trip is up by 98.4k/day at USD 264,153/day. US Gulf to UK-Continent is improved by 55.9k/day at USD 203,425/day and the East Coast Mexico to US Gulf trip is down by USD 24.k/ day at USD 294,750/day.\n\nProducts: The LR2 route (TC1) Middle East to Ja- pan is this week higher by 2.4k/day at USD 312,956/day. Trip from (TC15) Med to Far East has increased by 8.3k/day at USD 69,600/day and (TC20) AG to UK Continent is up by 5k/day at USD 294,738/day. The LR1 route (TC5) from Middle East Gulf to Japan is up by 2.8k/day at USD 209,963/day, while the (TC8) Middle East Gulf to UK-Continent is up by 5k/day at USD 294,738/day. The MR Atlantic Basket is increased by 19.7k/day at USD 72,002/day & the MR Pacific Basket earn- ings are improved by 1.4k/day at USD 48,780/day. The MR route from Rotterdam to New York (TC2) is firmer by 2.4k/day at USD 312,956/day, (TC6) Intermed (Algeria to Euro Med) earnings are firm- er by 2.8k/day at USD 209,963/day, (TC14) US Gulf to Continent is up by 3.4k/day at USD 39,934/day, (TC18) US Gulf to Brazil earnings are lower by 2.4k/day at USD 116,414/day, (TC23) Amsterdam to Le Havre is lower at USD 31,167/day while Yeo- su to Botany Bay (TC22) is firmer by 13.5k/day at USD 68,074/day and ARA to West Africa (TC19) is up by 14.8k/day at USD 65,728/day ."
+  },
+  "dry_snp_activity": "In dry bulk, activity was spread across the larger and medium sizes this week, with 8 sales recorded. On the Capesize sector, the “Athens” - 180K/2012 Daehan and the “Villars” - 180K/2011 Daehan were sold enbloc for USD 81 mills. On the Post-Panamax sector, the “LC Porthos” - 93K/2010 Jiangsu Jinling changed hands for USD 15 mills. Moving down the sizes, the Kamsarmax “BBG Yulin” - 82K/2015 Oshima was sold for USD 28.55 mills through online bidding, while the “Densa Pelican” - 83K/2012 STX found new owners for low USD 19 mills. The Panamax “Karunia Gemilang II” - 77K/2004 Sasebo was sold for USD 8.5 mills, with trading restricted to Indonesian waters. Finally, on the Supramax sector, Chi- nese buyers acquired the electronic M/E fitted “Royal Chiba” - 56K/2014 Mitsui for USD 24.3 mills, while the “Sakura Glory” - 58K/2012 Shin Kurushima changed hands for region USD 22 mills.",
+  "wet_snp_activity": "Tanker S&P activity was relatively subdued this week, with only 4 sales to report. On the Suezmax sector, the “Zenith Spirit” - 160K/2009 Samsung, fitted with an electronic M/E, changed hands for USD 96 mills. Mov- ing down the sizes, on the MR2 sector, the “Great Epsi- lon” - 49K/2020 New Times was sold for USD 45.1 mills via online bidding, while the 14-year older “Chase Ocean” - 47K/2006 HMD found new owners for USD 23 mills. Finally, the StSt J19 small tanker “Southern Ceta- cea” - 19K/2011 Kitanihon was sold for excess USD 20 mills.",
+  "newbuilding_activity": "",
+  "reported_sales": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "ATHENS",
+      "TYPE": "Capesize",
+      "DWT": "180,012",
+      "YEAR": "2012",
+      "COUNTRY": "S. KOREA",
+      "YARD": "DAEHAN",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "81 ENBLOC",
+      "PRICE_USD_MILL": 81.0,
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "VILLARS",
+      "TYPE": "Capesize",
+      "DWT": "179,905",
+      "YEAR": "2011",
+      "COUNTRY": "S. KOREA",
+      "YARD": "DAEHAN",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "81 ENBLOC",
+      "PRICE_USD_MILL": 81.0,
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "LC PORTHOS",
+      "TYPE": "Kamsarmax",
+      "DWT": "93,252",
+      "YEAR": "2010",
+      "COUNTRY": "CHINA",
+      "YARD": "JIANGSU JINLING",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "15",
+      "PRICE_USD_MILL": 15.0,
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "BBG YULIN",
+      "TYPE": "Kamsarmax",
+      "DWT": "82,293",
+      "YEAR": "2015",
+      "COUNTRY": "JAPAN",
+      "YARD": "OSHIMA",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "28.55",
+      "PRICE_USD_MILL": 28.55,
+      "COMMENTS": "ONLINE BIDDING",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "DENSA PELICAN",
+      "TYPE": "Kamsarmax",
+      "DWT": "82,744",
+      "YEAR": "2012",
+      "COUNTRY": "S. KOREA",
+      "YARD": "STX",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "LOW 19",
+      "PRICE_USD_MILL": 19.0,
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "KARUNIA GEMILANG II",
+      "TYPE": "Panamax",
+      "DWT": "76,737",
+      "YEAR": "2004",
+      "COUNTRY": "JAPAN",
+      "YARD": "SASEBO",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "8.5",
+      "PRICE_USD_MILL": 8.5,
+      "COMMENTS": "RESTRICTED TO TRADE ONLY INDONESIAN WATERS",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "ROYAL CHIBA",
+      "TYPE": "Supramax",
+      "DWT": "55,899",
+      "YEAR": "2014",
+      "COUNTRY": "JAPAN",
+      "YARD": "MITSUI",
+      "BUYERS": "CHINESE",
+      "PRICE": "24.3",
+      "PRICE_USD_MILL": 24.3,
+      "COMMENTS": "ELECTRONIC M/E",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Bulk Carriers",
+      "page": 5,
+      "NAME": "SAKURA GLORY",
+      "TYPE": "Supramax",
+      "DWT": "58,163",
+      "YEAR": "2012",
+      "COUNTRY": "JAPAN",
+      "YARD": "SHIN KURUSHIMA",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "REGION 22",
+      "PRICE_USD_MILL": 22.0,
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Tankers",
+      "page": 6,
+      "NAME": "ZENITH SPIRIT",
+      "TYPE": "Suezmax",
+      "DWT": "159,952",
+      "YEAR": "2009",
+      "COUNTRY": "S. KOREA",
+      "YARD": "SAMSUNG",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "96",
+      "PRICE_USD_MILL": 96.0,
+      "COMMENTS": "ELECTRONIC M/E",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Tankers",
+      "page": 6,
+      "NAME": "GREAT EPSILON",
+      "TYPE": "MR2",
+      "DWT": "49,298",
+      "YEAR": "2020",
+      "COUNTRY": "CHINA",
+      "YARD": "NEW TIMES",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "45.1",
+      "PRICE_USD_MILL": 45.1,
+      "COMMENTS": "VIA ONLINE BIDDING",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Tankers",
+      "page": 6,
+      "NAME": "CHASE OCEAN",
+      "TYPE": "MR2",
+      "DWT": "46,959",
+      "YEAR": "2006",
+      "COUNTRY": "S. KOREA",
+      "YARD": "HMD",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "23",
+      "PRICE_USD_MILL": 23.0,
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "section": "Tankers",
+      "page": 6,
+      "NAME": "SOUTHERN CETACEA",
+      "TYPE": "Small Tanker",
+      "DWT": "19,801",
+      "YEAR": "2011",
+      "COUNTRY": "JAPAN",
+      "YARD": "KITANIHON",
+      "BUYERS": "UNDISCLOSED",
+      "PRICE": "EXCESS 20",
+      "PRICE_USD_MILL": 20.0,
+      "COMMENTS": "StSt",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    }
+  ],
+  "demo_sales": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "NAME": "MINERVA VIRGO",
+      "TYPE": "TANKER",
+      "YEAR": "2006",
+      "DWT": "49,990",
+      "LDT": "11,010",
+      "COUNTRY": "S. KOEA",
+      "PRICE_RAW": "N/A",
+      "PRICE_USD_PER_LDT": "",
+      "BUYERS": "TURKISH BUYERS",
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "NAME": "OCEAN",
+      "TYPE": "BC",
+      "YEAR": "1997",
+      "DWT": "27,865",
+      "LDT": "6,070",
+      "COUNTRY": "JAPAN",
+      "PRICE_RAW": "N/A",
+      "PRICE_USD_PER_LDT": "",
+      "BUYERS": "MALAYSIAN BUYERS",
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "NAME": "TULIP",
+      "TYPE": "GAS TANKER",
+      "YEAR": "1990",
+      "DWT": "49,618",
+      "LDT": "16,513",
+      "COUNTRY": "JAPAN",
+      "PRICE_RAW": "N/A",
+      "PRICE_USD_PER_LDT": "",
+      "BUYERS": "INDIAN BUYERS",
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "NAME": "VIKAN",
+      "TYPE": "BC",
+      "YEAR": "1995",
+      "DWT": "49,052",
+      "LDT": "7,948",
+      "COUNTRY": "JAPAN",
+      "PRICE_RAW": "505",
+      "PRICE_USD_PER_LDT": 505.0,
+      "BUYERS": "PAKISTANI BUYERS",
+      "COMMENTS": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    }
+  ],
+  "newbuilding_orders": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "TANKER",
+      "units": "2",
+      "size": "157,000 DWT",
+      "yard": "DAEHAN",
+      "buyer": "ATLAS MARITIME",
+      "price": "93 EACH",
+      "delivery": "2030",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "TANKER",
+      "units": "2",
+      "size": "50,000 DWT",
+      "yard": "NANTONG CIMC",
+      "buyer": "",
+      "price": "48 EACH",
+      "delivery": "2028-29",
+      "comments": "SCRUBBERS",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "TANKER",
+      "units": "3",
+      "size": "50,000 DWT",
+      "yard": "CMHI YANGZHOU",
+      "buyer": "PREMUDA",
+      "price": "45 EACH",
+      "delivery": "2029",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "TANKER",
+      "units": "1",
+      "size": "37,000 DWT",
+      "yard": "HD HYUNDAI",
+      "buyer": "NYK",
+      "price": "N/A",
+      "delivery": "2030",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "TANKER",
+      "units": "1+3",
+      "size": "13,900 DWT",
+      "yard": "NEW XIANGSHENG",
+      "buyer": "DONGZHAN",
+      "price": "N/A",
+      "delivery": "2028",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "CONTAINER",
+      "units": "12",
+      "size": "24,000 TEU",
+      "yard": "HENGLI",
+      "buyer": "AP MOLLER MAERSK",
+      "price": "230 EACH",
+      "delivery": "2030-31",
+      "comments": "LNG DF",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "CONTAINER",
+      "units": "1",
+      "size": "14,000 TEU",
+      "yard": "HUDONG ZHONGHUA",
+      "buyer": "PETER DOHLE",
+      "price": "N/A",
+      "delivery": "2029",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "CONTAINER",
+      "units": "2",
+      "size": "1,900 TEU",
+      "yard": "WUCHANG",
+      "buyer": "NINGBO OCEAN",
+      "price": "31.2 EACH",
+      "delivery": "2028-29",
+      "comments": "OPTIONS",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "VLGC",
+      "units": "1",
+      "size": "86,700 CBM",
+      "yard": "KAWASAKI",
+      "buyer": "KUMIAI NAVIGATION",
+      "price": "116",
+      "delivery": "2029",
+      "comments": "10Y TC TO ALTAGAS",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "LPG",
+      "units": "2",
+      "size": "45,000 CBM",
+      "yard": "HD HYUNDAI",
+      "buyer": "TURKISH OWNER",
+      "price": "N/A",
+      "delivery": "2029",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "LPG",
+      "units": "2",
+      "size": "45,000 CBM",
+      "yard": "HANWHA OCEAN",
+      "buyer": "EPS",
+      "price": "78 EACH",
+      "delivery": "2029",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "LNG",
+      "units": "3",
+      "size": "174,000 CBM",
+      "yard": "HYUNDAI SAMHO",
+      "buyer": "ASYAD SHIPPING",
+      "price": "N/A",
+      "delivery": "2029-30",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "page": 4,
+      "type": "LNG",
+      "units": "1",
+      "size": "174,000 CBM",
+      "yard": "SAMSUNG",
+      "buyer": "PURUS",
+      "price": "N/A",
+      "delivery": "2029",
+      "comments": "",
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf"
+    }
+  ],
+  "indicative_demolition_prices": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Bulkers",
+      "country": "India",
+      "price_usd_per_ldt": 460.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 460.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Bulkers",
+      "country": "Bangladesh",
+      "price_usd_per_ldt": 505.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 505.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Bulkers",
+      "country": "Pakistan",
+      "price_usd_per_ldt": 505.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 505.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Bulkers",
+      "country": "Turkey",
+      "price_usd_per_ldt": 290.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 290.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Tankers",
+      "country": "India",
+      "price_usd_per_ldt": 480.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 480.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Tankers",
+      "country": "Bangladesh",
+      "price_usd_per_ldt": 525.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 525.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Tankers",
+      "country": "Pakistan",
+      "price_usd_per_ldt": 525.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 525.0
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "segment": "Tankers",
+      "country": "Turkey",
+      "price_usd_per_ldt": 300.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "prev_week": "Week 48",
+      "prev_price_usd_per_ldt": 300.0
+    }
+  ],
+  "indicative_secondhand_prices": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Capesize",
+      "tenor": "Resale",
+      "price_usd_mill": 87.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "87.0",
+        "77.0",
+        "13%",
+        "82.0",
+        "75.7",
+        "75.7"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Capesize",
+      "tenor": "5 Year",
+      "price_usd_mill": 78.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "78.0",
+        "65.0",
+        "20%",
+        "72.3",
+        "62.6",
+        "62.6"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Capesize",
+      "tenor": "10 Year",
+      "price_usd_mill": 61.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "61.0",
+        "50.0",
+        "22%",
+        "56.0",
+        "45.6",
+        "43.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Capesize",
+      "tenor": "15 Year",
+      "price_usd_mill": 44.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "44.0",
+        "30.0",
+        "47%",
+        "37.2",
+        "27.4",
+        "27.9"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Kamsarmax",
+      "tenor": "Resale",
+      "price_usd_mill": 47.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "47.0",
+        "40.0",
+        "18%",
+        "44.5",
+        "38.7",
+        "41.8"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Kamsarmax",
+      "tenor": "5 Year",
+      "price_usd_mill": 42.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "42.0",
+        "34.0",
+        "24%",
+        "38.6",
+        "32.3",
+        "32.3"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Kamsarmax",
+      "tenor": "10 Year",
+      "price_usd_mill": 34.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "34.0",
+        "26.5",
+        "28%",
+        "30.0",
+        "24.8",
+        "27.3"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Kamsarmax",
+      "tenor": "15 Year",
+      "price_usd_mill": 22.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "22.0",
+        "17.0",
+        "29%",
+        "20.6",
+        "15.6",
+        "18.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Ultramax",
+      "tenor": "Resale",
+      "price_usd_mill": 45.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "45.0",
+        "38.0",
+        "18%",
+        "42.8",
+        "37.8",
+        "40.6"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Ultramax",
+      "tenor": "5 Year",
+      "price_usd_mill": 39.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "39.0",
+        "33.0",
+        "18%",
+        "37.2",
+        "31.1",
+        "31.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Ultramax",
+      "tenor": "10 Year",
+      "price_usd_mill": 30.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "30.5",
+        "24.6",
+        "24%",
+        "28.6",
+        "22.9",
+        "26.0"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Supramax",
+      "tenor": "15 Year",
+      "price_usd_mill": 21.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "21.0",
+        "15.8",
+        "33%",
+        "18.1",
+        "15.0",
+        "15.9"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Handysize",
+      "tenor": "Resale",
+      "price_usd_mill": 38.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "38.0",
+        "33.5",
+        "13%",
+        "36.0",
+        "33.0",
+        "34.0"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Handysize",
+      "tenor": "5 Year",
+      "price_usd_mill": 31.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "31.5",
+        "26.8",
+        "18%",
+        "29.9",
+        "25.9",
+        "25.9"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Handysize",
+      "tenor": "10 Year",
+      "price_usd_mill": 25.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "25.0",
+        "21.0",
+        "19%",
+        "23.0",
+        "19.0",
+        "19.8"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Handysize",
+      "tenor": "15 Year",
+      "price_usd_mill": 14.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "14.5",
+        "12.0",
+        "21%",
+        "13.8",
+        "11.7",
+        "12.3"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "VLCC",
+      "tenor": "Resale",
+      "price_usd_mill": 240.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "240.0",
+        "149.0",
+        "61%",
+        "187.0",
+        "146.6",
+        "144.2"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "VLCC",
+      "tenor": "5 Year",
+      "price_usd_mill": 215.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "215.0",
+        "119.0",
+        "81%",
+        "159.1",
+        "115.4",
+        "115.4"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "VLCC",
+      "tenor": "10 Year",
+      "price_usd_mill": 190.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "190.0",
+        "89.0",
+        "113%",
+        "132.8",
+        "85.3",
+        "84.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "VLCC",
+      "tenor": "15 Year",
+      "price_usd_mill": 162.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "162.0",
+        "60.5",
+        "168%",
+        "103.0",
+        "56.2",
+        "57.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Suezmax",
+      "tenor": "Resale",
+      "price_usd_mill": 168.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "168.0",
+        "97.5",
+        "72%",
+        "121.7",
+        "94.3",
+        "98.4"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Suezmax",
+      "tenor": "5 Year",
+      "price_usd_mill": 145.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "145.0",
+        "80.0",
+        "81%",
+        "104.5",
+        "76.5",
+        "76.5"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Suezmax",
+      "tenor": "10 Year",
+      "price_usd_mill": 125.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "125.0",
+        "64.0",
+        "95%",
+        "87.5",
+        "61.0",
+        "66.3"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Suezmax",
+      "tenor": "15 Year",
+      "price_usd_mill": 100.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "100.0",
+        "45.0",
+        "122%",
+        "67.3",
+        "40.8",
+        "47.4"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Aframax",
+      "tenor": "Resale",
+      "price_usd_mill": 110.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "110.0",
+        "78.0",
+        "41%",
+        "92.8",
+        "75.6",
+        "84.3"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Aframax",
+      "tenor": "5 Year",
+      "price_usd_mill": 92.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "92.0",
+        "65.0",
+        "42%",
+        "80.1",
+        "62.8",
+        "62.8"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Aframax",
+      "tenor": "10 Year",
+      "price_usd_mill": 77.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "77.0",
+        "55.0",
+        "40%",
+        "68.4",
+        "50.9",
+        "58.2"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Aframax",
+      "tenor": "15 Year",
+      "price_usd_mill": 63.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "63.0",
+        "35.0",
+        "80%",
+        "50.3",
+        "35.1",
+        "41.6"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "MR2",
+      "tenor": "Resale",
+      "price_usd_mill": 63.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "63.0",
+        "53.0",
+        "19%",
+        "56.2",
+        "51.3",
+        "54.3"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "MR2",
+      "tenor": "5 Year",
+      "price_usd_mill": 54.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "54.0",
+        "43.0",
+        "26%",
+        "49.0",
+        "41.5",
+        "41.5"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "MR2",
+      "tenor": "10 Year",
+      "price_usd_mill": 44.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "44.0",
+        "33.0",
+        "33%",
+        "39.1",
+        "31.4",
+        "37.5"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "MR2",
+      "tenor": "15 Year",
+      "price_usd_mill": 32.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "32.0",
+        "21.0",
+        "52%",
+        "27.5",
+        "20.5",
+        "26.5"
+      ]
+    }
+  ],
+  "indicative_newbuilding_prices": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Capesize",
+      "price_usd_mill": 76.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "76.5",
+        "73.5",
+        "4%",
+        "75.3",
+        "74.2",
+        "73.2"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Kamsarmax",
+      "price_usd_mill": 40.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "40.5",
+        "36.3",
+        "12%",
+        "37.7",
+        "36.6",
+        "37.5"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Ultramax",
+      "price_usd_mill": 36.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "36.0",
+        "35.0",
+        "3%",
+        "35.1",
+        "35.9",
+        "35.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Dry",
+      "vessel_type": "Handysize",
+      "price_usd_mill": 31.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "31.0",
+        "31.5",
+        "-2%",
+        "31.0",
+        "31.5",
+        "31.1"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "VLCC",
+      "price_usd_mill": 132.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "132.0",
+        "126.0",
+        "5%",
+        "130.6",
+        "126.6",
+        "129.4"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Suezmax",
+      "price_usd_mill": 91.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "91.0",
+        "86.0",
+        "6%",
+        "89.9",
+        "87.5",
+        "87.6"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Aframax",
+      "price_usd_mill": 78.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "78.0",
+        "71.0",
+        "10%",
+        "76.2",
+        "73.0",
+        "72.7"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "Panamax",
+      "price_usd_mill": 63.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "63.0",
+        "58.0",
+        "9%",
+        "60.2",
+        "59.5",
+        "60.2"
+      ]
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": 49,
+      "sector": "Tanker",
+      "vessel_type": "MR2",
+      "price_usd_mill": 53.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07.pdf",
+      "printed_cols": [
+        "Dec 2026",
+        "Dec 2025",
+        "±%",
+        "Avg 2026",
+        "Avg 2025",
+        "Avg 2024"
+      ],
+      "printed_vals": [
+        "53.0",
+        "48.9",
+        "8%",
+        "51.5",
+        "49.3",
+        "50.2"
+      ]
+    }
+  ],
+  "bunker_prices": [
+    {
+      "issue_date": "2026-12-07",
+      "report_week": "49",
+      "port": "Singapore",
+      "vlsfo_usd_mt": 838.0,
+      "ifo380_usd_mt": 591.5,
+      "mgo_usd_mt": 1069.0,
+      "spread_vlsfo_ifo380": 246.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": "49",
+      "port": "Rotterdam",
+      "vlsfo_usd_mt": 655.0,
+      "ifo380_usd_mt": 565.0,
+      "mgo_usd_mt": 1057.5,
+      "spread_vlsfo_ifo380": 90.0,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": "49",
+      "port": "Fujairah",
+      "vlsfo_usd_mt": 799.5,
+      "ifo380_usd_mt": 559.0,
+      "mgo_usd_mt": 1392.5,
+      "spread_vlsfo_ifo380": 240.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07"
+    },
+    {
+      "issue_date": "2026-12-07",
+      "report_week": "49",
+      "port": "Houston",
+      "vlsfo_usd_mt": 733.5,
+      "ifo380_usd_mt": 507.0,
+      "mgo_usd_mt": 1081.0,
+      "spread_vlsfo_ifo380": 226.5,
+      "source_file": "xclusiv_2026_xclusiv-2026_12_07"
+    }
+  ]
+}

@@ -8827,3 +8827,35 @@ issue_date,report_week,sector,vessel_type,tenor,price_usd_mill,source_file
 2026-11-30,48,Tanker,MR2,5 Year,53.8,xclusiv_2026_xclusiv-2026_11_30.pdf
 2026-11-30,48,Tanker,MR2,10 Year,43.8,xclusiv_2026_xclusiv-2026_11_30.pdf
 2026-11-30,48,Tanker,MR2,15 Year,31.8,xclusiv_2026_xclusiv-2026_11_30.pdf
+2026-12-07,49,Dry,Capesize,Resale,87.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Capesize,5 Year,78.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Capesize,10 Year,61.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Capesize,15 Year,44.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Kamsarmax,Resale,47.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Kamsarmax,5 Year,42.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Kamsarmax,10 Year,34.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Kamsarmax,15 Year,22.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Ultramax,Resale,45.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Ultramax,5 Year,39.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Ultramax,10 Year,30.5,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Supramax,15 Year,21.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Handysize,Resale,38.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Handysize,5 Year,31.5,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Handysize,10 Year,25.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Dry,Handysize,15 Year,14.5,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,VLCC,Resale,240.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,VLCC,5 Year,215.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,VLCC,10 Year,190.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,VLCC,15 Year,162.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Suezmax,Resale,168.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Suezmax,5 Year,145.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Suezmax,10 Year,125.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Suezmax,15 Year,100.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Aframax,Resale,110.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Aframax,5 Year,92.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Aframax,10 Year,77.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,Aframax,15 Year,63.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,MR2,Resale,63.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,MR2,5 Year,54.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,MR2,10 Year,44.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-07,49,Tanker,MR2,15 Year,32.0,xclusiv_2026_xclusiv-2026_12_07.pdf

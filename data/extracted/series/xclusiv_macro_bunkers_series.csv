@@ -1087,3 +1087,7 @@ issue_date,report_week,port,vlsfo_usd_mt,ifo380_usd_mt,mgo_usd_mt,spread_vlsfo_i
 2026-11-30,48,Rotterdam,687.0,564.0,1079.0,123.0,xclusiv_2026_xclusiv-2026_11_30
 2026-11-30,48,Fujairah,804.0,576.5,1422.0,227.5,xclusiv_2026_xclusiv-2026_11_30
 2026-11-30,48,Houston,734.5,482.5,1159.5,252.0,xclusiv_2026_xclusiv-2026_11_30
+2026-12-07,49,Singapore,838.0,591.5,1069.0,246.5,xclusiv_2026_xclusiv-2026_12_07
+2026-12-07,49,Rotterdam,655.0,565.0,1057.5,90.0,xclusiv_2026_xclusiv-2026_12_07
+2026-12-07,49,Fujairah,799.5,559.0,1392.5,240.5,xclusiv_2026_xclusiv-2026_12_07
+2026-12-07,49,Houston,733.5,507.0,1081.0,226.5,xclusiv_2026_xclusiv-2026_12_07
