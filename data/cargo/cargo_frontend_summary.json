@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-07T15:52:35Z",
+    "generated_at": "2026-12-07T18:24:13Z",
     "as_of": "2026-12-07",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-07T15:52:35Z",
+      "generated_at": "2026-12-07T18:24:13Z",
       "as_of": "2026-12-07",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -88179,7 +88179,7 @@
         41.65,
         34.02,
         35.68,
-        34.95
+        35.07
       ],
       "freight_note": null,
       "provenance": {
@@ -88616,7 +88616,7 @@
         16.61,
         13.72,
         14.51,
-        15.32
+        15.37
       ],
       "freight_note": null,
       "provenance": {
@@ -89524,7 +89524,7 @@
         16.61,
         13.72,
         14.51,
-        15.32
+        15.37
       ],
       "freight_note": null,
       "provenance": {
@@ -89874,7 +89874,7 @@
         23.49,
         18.8,
         19.65,
-        21.85
+        22.13
       ],
       "freight_note": null,
       "provenance": {
@@ -90044,7 +90044,7 @@
         32.9,
         31.02,
         31.33,
-        32.47
+        32.62
       ],
       "freight_note": null,
       "provenance": {
