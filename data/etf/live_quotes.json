@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-07T03:04:48.478455+00:00",
+  "updated_at_utc": "2026-12-07T04:30:07.898748+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -17,7 +17,27 @@
       "source": "yahoo_finance",
       "navPrice": 14.1212,
       "netAssets": 28949058.86,
-      "sharesOutstanding": 2050040
+      "sharesOutstanding": 2050040,
+      "extended": {
+        "session": "overnight",
+        "session_label": "Global Trading Session",
+        "price": 11.85,
+        "trade_time_et": "Dec 6, 2026 9:40 PM ET",
+        "trade_time_utc": "2026-12-07T02:40:00+00:00",
+        "volume": 16,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
+        "vs_regular_close_pct": -14.93,
+        "vs_nav_pct": -16.08,
+        "quality": "thin",
+        "quality_reasons": [
+          "16 shares traded",
+          "no two-sided quote",
+          "-16.1% vs NAV"
+        ],
+        "source": "nasdaq"
+      }
     },
     "BWET": {
       "symbol": "BWET",
@@ -34,7 +54,26 @@
       "source": "yahoo_finance",
       "navPrice": 835.1388,
       "netAssets": 117002940.72,
-      "sharesOutstanding": 140100
+      "sharesOutstanding": 140100,
+      "extended": {
+        "session": "after_hours",
+        "session_label": "Global Trading Session",
+        "price": 826.0,
+        "trade_time_et": "Dec 4, 2026 7:30 PM ET",
+        "trade_time_utc": "2026-12-05T00:30:00+00:00",
+        "volume": 20,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
+        "vs_regular_close_pct": 0.0,
+        "vs_nav_pct": -1.09,
+        "quality": "thin",
+        "quality_reasons": [
+          "20 shares traded",
+          "no two-sided quote"
+        ],
+        "source": "nasdaq"
+      }
     }
   }
 }
