@@ -316,3 +316,6 @@ issue_date,report_week,type,units,size,yard,delivery,price_raw,price_usd_mill,ow
 2026-11-23,47,LNG,1,"180,000 CBM",SAMSUNG,2029,257,257.0,CELSIUS SHIPPING,,1,carriers_2026_W47_WK-47-26-CARRIERS_SP-MARKET-REPORT.pdf
 2026-11-30,48,TANKER,2,"303,000 DWT",NEW TIMES,2030,130 EACH,130.0,THENAMARIS,,1,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
 2026-11-30,48,BC,1,"82,000 DWT",HUANGPU WENCHONG,2029,44.4,44.4,SHENZHEN ENERGY TRANSP.,,1,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
+2026-12-07,49,TANKER,2,"157,000 DWT",DAEHAN,2030,93.50 EACH,93.5,SWISS MARITIME CAPITAL,,1,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,BC,1,"210,000 DWT",HENGLI,2030,80 EACH,80.0,EVALEND,,1,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,BC,2,"82,000 DWT",TSUNEISHI CEBU,2028,42 EACH,42.0,WISDOM MARINE LINES,,1,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf

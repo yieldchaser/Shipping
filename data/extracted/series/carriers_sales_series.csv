@@ -3306,3 +3306,25 @@ issue_date,report_week,section,page,vessel_name,type,dwt,built,yard,price_raw,pr
 2026-11-30,48,tankers,1,SLOMAN THEMIS,TANKER,34628.0,2006,Dalian Shipbuilding Ind,"13,500,000",13.5,UNDISCLOSED,SS/DD PASSED,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
 2026-11-30,48,containers,1,AS FREYA,CV,17266.0,2004,Peene-Werft GmbH,"12,000,000",12.0,UNDISCLOSED,"1,200 TEU",carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
 2026-11-30,48,containers,1,BELLE ARIES,CV,15952.0,2005,Meyer JL GmbH,"18,500,000",18.5,MSC,"1,600 TEU",carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
+2026-12-07,49,bulk_carriers,1,ATHENS,BC,180012.0,2012,Daehan Shipbuilding,"82,000,000 EN BLOC",82.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,VILLARS,BC,179905.0,2011,Daehan Shipbuilding,"82,000,000 EN BLOC",82.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,LC PORTHOS,BC,93252.0,2010,Jiangsu Jinling Ships Co Ltd,"15,000,000",15.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,WOOYANG VENUS,BC,87052.0,2005,IHI Marine United,"12,200,000",12.2,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,DENSA PELICAN,BC,82744.0,2012,STX OFFSHORE & SHBLDG,"19,200,000",19.2,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,BBG YULIN,BC,82293.0,2015,Oshima Shipbuilding Co Ltd,"28,550,000",28.55,UNDISCLOSED,AUCTION SALE,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,MARIETTA C,BC,73641.0,2004,Daewoo Shipbuilding,"11,000,000",11.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,SAKURA GLORY,BC,58163.0,2012,Shin Kurushima Onishi,"21,500,000",21.5,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,FEI RUN,BC,56928.0,2011,Jiangsu Eastern HI,"14,700,000",14.7,UNDISCLOSED,AUCTION SALE,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,V BRAVO,BC,56659.0,2012,Zhejiang Zhenghe,"14,500,000",14.5,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,ROYAL CHIBA,BC,55899.0,2014,Mitsui Chiba Ichihara,"23,750,000",23.75,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,ANNI SELMER,BC,55639.0,2009,Mitsui Tamano,"17,800,000",17.8,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,BLUE WHALE,BC,29516.0,1997,Dalian Shipyard Co Ltd,"6,000,000",6.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,bulk_carriers,1,EQUATOR,BC,18965.0,2008,Yamanishi Corp,"4,900,000",4.9,TURKISH,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,TWIN CASTOR,TANKER,321039.0,2013,Bohai Shipbuilding Heavy Ind,-,,CHINESE,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,SANMAR HERALD,TANKER,320475.0,2007,Daewoo Shipbuilding,"137,000,000",137.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,TORM LENE,TANKER,53143.0,2008,Guangzhou Shipyard Intl Co,"24,000,000",24.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,LAVRAKI,TANKER,20811.0,2007,Usuki Shipyard Co Ltd,"32,000,000 EN BLOC",32.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,CITY ISLAND,TANKER,19996.0,2007,Fukuoka Shipbuilding,"32,000,000 EN BLOC",32.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,SOUTHERN CETACEA,TANKER,19801.0,2011,Kitanihon,"20,000,000",20.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,SEA FORTUNE,TANKER,19766.0,2005,Fukuoka Shipbuilding,"12,000,000",12.0,UNDISCLOSED,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,tankers,1,ASL ORCHID,TANKER,12571.0,2011,Kitanihon,"16,800,000",16.8,GERMAN,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf

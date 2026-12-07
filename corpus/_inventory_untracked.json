@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2997,
-      "untracked_bytes": 2297516927
+      "untracked_files": 3004,
+      "untracked_bytes": 2298286415
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,26 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/carriers/2026/carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.md",
+      "bytes": 8572,
+      "sha256": "a59067b61c3b4d5041b4823b7b68ee1cdbec64bf75fbd60cb66ff1d41a8a82ac"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ssy/2026/ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.md",
+      "bytes": 3146,
+      "sha256": "e02e9caee57bcc2b5d9e963f82404990cc48aa6939e8dd1ffd6b600345f1005b"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ssy/2026/ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026.md",
+      "bytes": 3127,
+      "sha256": "fc4005402eaa4725e1a2885d93c661dd52d7feeaae04da667eebbccdb005492b"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/star_asia/2026/star_asia_07_12_2026_star_asia_shipbroking_weekly_market_report_week_49.md",
+      "bytes": 32245,
+      "sha256": "b9651ef7892def46104b342ecdb5dcc996d450cb86a3a1e7678b5cc435d40ad1"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -5426,6 +5446,11 @@
       "path": "corpus/01-brokers/carriers/2026/15_09_2026_carriers_sales_purchase_market_report_week_37 (2).pdf",
       "bytes": 319400,
       "sha256": "d614475e31d15e54029376f4c1d53053d6ff96ffd108a6eb646d2e88fc5149f9"
+    },
+    {
+      "path": "corpus/01-brokers/carriers/2026/carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf",
+      "bytes": 335190,
+      "sha256": "000e191a44c73b4c56e9792d3320c7014b3a20f956770f32c60b9d8c5d783c94"
     },
     {
       "path": "corpus/01-brokers/carriers/2026/carriers_2026_W01_WK-1-26-CARRIERS_SP-MARKET-REPORT.pdf",
@@ -12251,6 +12276,16 @@
       "path": "corpus/01-brokers/ssy/2025/ssy_2025_SSY_Pacific_2025-12-19.pdf",
       "bytes": 167631,
       "sha256": "4f307388f563639b482b4c101ae054050a5575a0ca13e7dd1d8e12312277e8b8"
+    },
+    {
+      "path": "corpus/01-brokers/ssy/2026/ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.pdf",
+      "bytes": 193731,
+      "sha256": "82907fb55d63692667f529939352b0e52595b91aceb2d334b9e3c4aa8602080b"
+    },
+    {
+      "path": "corpus/01-brokers/ssy/2026/ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026.pdf",
+      "bytes": 193477,
+      "sha256": "8d11bcc86f8ae049e8eb4d371db17f36a1f459ce4d4be26d315a5838634136de"
     },
     {
       "path": "corpus/01-brokers/ssy/2026/ssy_14_09_2026_ssy_atlantic_capesize_index_14_september_2026.pdf",

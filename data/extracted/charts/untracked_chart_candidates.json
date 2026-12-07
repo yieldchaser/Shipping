@@ -3718,5 +3718,45 @@
     "drawings": 268,
     "image_rel": "../../../charts/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49_figure_p16.png",
     "text_snippet": "STAR ASIA | WEEKLY MARKET REPORT    Week 49 | December 4th, 2026  snp@starasiasg.com | +65 6227 7264 |  www.star-asia.com.sg      Page 16  Member of BIMCO, The Baltic Exchange & Singapore Shipping Ass"
+  },
+  {
+    "pub": "carriers",
+    "file": "carriers_07_12_2026_carriers_sales_purchase_market_report_week_49",
+    "page": 1,
+    "drawings": 577,
+    "image_rel": "../../../charts/carriers/2026/carriers_07_12_2026_carriers_sales_purchase_market_report_week_49_figure_p1.png",
+    "text_snippet": "             Week 49, 7th December 2026    SALES & PURCHASE MARKET REPORT   Carriers Chartering Corp. S.A.  Kaplanon 7 & Massalias Street, 106 80 Athens, Greece. Tel: +30-210 3668700 / Fax: +30-210 36"
+  },
+  {
+    "pub": "carriers",
+    "file": "carriers_07_12_2026_carriers_sales_purchase_market_report_week_49",
+    "page": 2,
+    "drawings": 572,
+    "image_rel": "../../../charts/carriers/2026/carriers_07_12_2026_carriers_sales_purchase_market_report_week_49_figure_p2.png",
+    "text_snippet": "  BALTIC INDICES & STOCK EXCHANGE    Carriers Chartering Corp. S.A.  Kaplanon 7 & Massalias Street, 106 80 Athens, Greece. Tel: +30-210 3668700 / Fax: +30-210 3631493 / www.carriers.gr  Email Address:"
+  },
+  {
+    "pub": "carriers",
+    "file": "carriers_07_12_2026_carriers_sales_purchase_market_report_week_49",
+    "page": 3,
+    "drawings": 307,
+    "image_rel": "../../../charts/carriers/2026/carriers_07_12_2026_carriers_sales_purchase_market_report_week_49_figure_p3.png",
+    "text_snippet": "  BALTIC INDICES & STOCK EXCHANGE    Carriers Chartering Corp. S.A.  Kaplanon 7 & Massalias Street, 106 80 Athens, Greece. Tel: +30-210 3668700 / Fax: +30-210 3631493 / www.carriers.gr  Email Address:"
+  },
+  {
+    "pub": "ssy",
+    "file": "ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026",
+    "page": 1,
+    "drawings": 299,
+    "image_rel": "../../../charts/ssy/2026/ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026_figure_p1.png",
+    "text_snippet": "7th December 2026 27/11/2026 04/12/2026 Trade Cargo Size Weight $/t $/t RICHARDS BAY/MUNDRA 150,000/10% 10% 17.70 17.35 DAMPIER/QINGDAO 170,000/10% 10% 16.00 16.00 SALDAHNA BAY/QINGDAO 170,000/10% 10%"
+  },
+  {
+    "pub": "ssy",
+    "file": "ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026",
+    "page": 1,
+    "drawings": 299,
+    "image_rel": "../../../charts/ssy/2026/ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026_figure_p1.png",
+    "text_snippet": "7th December 2026 27/11/2026 04/12/2026 Trade Cargo Size Weight $/t $/t NARVIK/ROTTERDAM 150,000/10% 10% 9.90 10.80 TUBARAO/ROTTERDAM 170,000/10% 10% 18.10 19.45 RICHARDS BAY/ROTTERDAM 150,000/10% 10%"
   }
 ]
