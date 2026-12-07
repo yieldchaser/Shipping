@@ -160,6 +160,10 @@ jobs:
         run: |
           # Broker Library: index the new issues, re-attach cached per-doc summaries, rebuild the digest
           python -X utf8 kb/library_index.py
+          # New issues get a keyless summary (verbatim key sentences, no AI model, no key) so the
+          # Library never shows a blank card. A later LLM pass (--scope missing, run locally with a
+          # Token Lab key) replaces these with written summaries.
+          python -X utf8 kb/library_summarize.py --scope missing --extractive
           python -X utf8 kb/library_summarize.py --merge-only
           python -X utf8 kb/library_now.py
           python -m kb.site_export --all
