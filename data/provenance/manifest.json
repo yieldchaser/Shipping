@@ -126,7 +126,7 @@
         "2002-07-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-12-07T16:26:42Z",
+      "last_fetched_utc": "2026-12-07T18:58:53.967947+00:00",
       "unit": "Throughput MT",
       "is_derived": false,
       "derivation": null,
@@ -2157,12 +2157,12 @@
       "fetch_method": "Multi-Source National Statistics Harvesters",
       "fetch_script": "scripts/scrapers/fetch_minor_bulks.py",
       "output_file": "data/commodities/minor_bulks_monthly.csv",
-      "row_count": 680,
+      "row_count": 681,
       "date_span": [
         "2013-01-01",
-        "2026-10-01"
+        "2026-11-01"
       ],
-      "last_fetched_utc": "2026-12-07T15:45:22.812952+00:00",
+      "last_fetched_utc": "2026-12-07T19:23:12.474092+00:00",
       "unit": "Tonnes / USD FOB/CIF",
       "is_derived": false,
       "derivation": null
@@ -2181,7 +2181,7 @@
         "2024-01-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-12-07T15:45:30.878506+00:00",
+      "last_fetched_utc": "2026-12-07T19:23:23.139776+00:00",
       "unit": "Mt / month",
       "is_derived": false,
       "derivation": null,
@@ -2201,7 +2201,7 @@
         "2022-01-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-12-07T15:46:37.347338+00:00",
+      "last_fetched_utc": "2026-12-07T19:24:30.286571+00:00",
       "unit": "Mt / month",
       "is_derived": false,
       "derivation": null,

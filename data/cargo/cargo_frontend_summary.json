@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-07T18:24:13Z",
+    "generated_at": "2026-12-07T19:30:34Z",
     "as_of": "2026-12-07",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-07T18:24:13Z",
+      "generated_at": "2026-12-07T19:30:34Z",
       "as_of": "2026-12-07",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -225,9 +225,9 @@
         "span": "2022\u20132026",
         "archive_span": "2013\u20132026",
         "min_date": "2013-01-01",
-        "max_date": "2026-10-01",
-        "as_of": "2026-10",
-        "row_count": 680,
+        "max_date": "2026-11-01",
+        "as_of": "2026-11",
+        "row_count": 681,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -134442,9 +134442,9 @@
       "span": "2022\u20132026",
       "archive_span": "2013\u20132026",
       "min_date": "2013-01-01",
-      "max_date": "2026-10-01",
-      "as_of": "2026-10",
-      "row_count": 680,
+      "max_date": "2026-11-01",
+      "as_of": "2026-11",
+      "row_count": 681,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -136139,7 +136139,7 @@
               2.22,
               2.3,
               2.76,
-              null,
+              2.63,
               null
             ]
           },
@@ -136263,9 +136263,10 @@
           "2026-07": 2.5303,
           "2026-08": 2.2212,
           "2026-09": 2.3027,
-          "2026-10": 2.7649
+          "2026-10": 2.7649,
+          "2026-11": 2.6296
         },
-        "latest_mt": 2.7649
+        "latest_mt": 2.6296
       },
       "Urea / Fertiliser": {
         "vessel_class": "Handysize / Supramax",

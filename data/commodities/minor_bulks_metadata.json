@@ -1,8 +1,8 @@
 {
   "dataset_name": "Seaborne Minor Bulks Monthly Trade Flows",
-  "generated_utc": "2026-12-07T15:45:22.811305+00:00",
-  "total_rows": 680,
-  "date_span": "2013-01-01 to 2026-10-01",
+  "generated_utc": "2026-12-07T19:23:12.472958+00:00",
+  "total_rows": 681,
+  "date_span": "2013-01-01 to 2026-11-01",
   "commodities_covered": [
     "Alumina",
     "Cement / Clinker",
@@ -74,13 +74,13 @@
       "flow": "Imports"
     },
     "Sugar": {
-      "total_records": 118,
+      "total_records": 119,
       "min_date": "2017-01-01",
-      "max_date": "2026-10-01",
-      "mean_monthly_tonnes": 2057926.7,
+      "max_date": "2026-11-01",
+      "mean_monthly_tonnes": 2062731.1,
       "max_monthly_tonnes": 3604459.4,
-      "total_volume_tonnes": 242835353.1,
-      "total_fob_usd": 58049647720.0,
+      "total_volume_tonnes": 245465002.7,
+      "total_fob_usd": 59047896183.0,
       "vessel_class": "Supramax / Handysize",
       "reporter": "Brazil",
       "flow": "Export"
