@@ -178,7 +178,18 @@ def run_weekly(lookback_weeks: int = 1, spread: int = 2, dry_run: bool = False):
             checkpoint["last_year"] = iso_year
             save_checkpoint(checkpoint)
         else:
-            print("No new AIS reports published this cycle. Catalog is up to date.", flush=True)
+            # poten_drewry_weekly runs this with `|| true`, so a silent "up to date" is the only trace of a stalled
+            # source. Say how far behind the catalogue is; the e2e freshness gate stays the judge (no threshold change).
+            weeks = [int(m.group(1)) for f in known_files
+                     if (m := re.search(r"_Week(\d+)_(\d{4})", f)) and m.group(2) == str(iso_year)]
+            newest = max(weeks) if weeks else None
+            msg = (f"No new AIS reports published this cycle. Catalog is up to date."
+                   if newest is None or current_iso_week - newest < 3 else
+                   f"No new AIS reports published this cycle (newest catalogued week {newest}, "
+                   f"{current_iso_week - newest} weeks behind week {current_iso_week}).")
+            print(msg, flush=True)
+            if newest is not None and current_iso_week - newest >= 3:
+                print(f"::warning title=Drewry AIS stalled::{msg} Check the DAM endpoint and source page.", flush=True)
     else:
         print(f"[DRY RUN] Finished probe. Detected {len(new_downloads)} new files.", flush=True)
 
