@@ -142,6 +142,10 @@ def _fetch_state(e: dict, f: dict) -> dict:
         return _state(True, f"superseded by {e['superseded_by']}", "exempt")
     if freq.startswith("Static"):
         return _state(True, "reference material", "exempt")
+    if freq.startswith("Discontinued"):
+        newest = f.get("latest_raw_date", "") or f.get("latest_md_date", "")
+        lag = (TODAY - dt.date.fromisoformat(newest)).days if newest else 0
+        return _state(True, f"discontinued upstream after {newest or 'n/a'} ({lag}d)", freq)
     if e["category_id"] in NO_LAG_GATE:
         return _state(True, "no fixed-cadence gate", freq)
     # series-only feeds: the scraper writes a data CSV and no MDs, so its freshness is the series date
@@ -173,19 +177,24 @@ def _parsed_state(e: dict, f: dict, md_newest: str | None) -> dict:
     if not (ROOT / (e.get("md_dir") or "")).is_dir():
         # native-MD sources keep MDs in the corpus folder; fall back to the registry date
         md_newest = md_newest or f.get("latest_md_date") or ""
+    freq = e.get("frequency", "Weekly")
     md = md_newest or ""
     if not md:
         return _state(False, "no parsed MDs", "parsed")
     lag = (TODAY - dt.date.fromisoformat(md)).days
-    gap = registry_facts.ALLOWED_GAP.get(e.get("frequency", "Weekly"), 10)
+    gap = registry_facts.ALLOWED_GAP.get(freq, 10)
     raw = f.get("latest_raw_date", "")
+    if freq.startswith("Discontinued"):
+        if raw and dt.date.fromisoformat(md) < dt.date.fromisoformat(raw) - dt.timedelta(days=3):
+            return _state(False, f"newest MD {md} lags raw {raw}", freq)
+        return _state(True, f"newest MD {md} (discontinued upstream)", freq)
     # registry flags a gap (e.g. MDs attributed to a superseded sibling); the on-disk MD settles it
     if f.get("status", "").startswith("PARSE BEHIND") and raw:
         if dt.date.fromisoformat(md) >= dt.date.fromisoformat(raw) - dt.timedelta(days=3):
             return _state(True, f"newest MD {md} tracks raw {raw}", "registry attribution split")
     if lag > 2 * gap:
-        return _state(False, f"newest MD {md} ({lag}d)", f"cadence {e.get('frequency', 'Weekly')}")
-    return _state(True, f"newest MD {md} ({lag}d)", f"cadence {e.get('frequency', 'Weekly')}")
+        return _state(False, f"newest MD {md} ({lag}d)", f"cadence {freq}")
+    return _state(True, f"newest MD {md} ({lag}d)", f"cadence {freq}")
 
 
 def _tables_state(e: dict, mdd: Path) -> dict:

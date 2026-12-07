@@ -207,6 +207,10 @@ def status_for(entry: dict, f: dict, today: date) -> Tuple[str, int]:
     latest = max(f["latest_raw_date"], f["latest_md_date"], f.get("latest_series_date", ""))
     if freq.startswith("Static"):
         return "REFERENCE", 0
+    if freq.startswith("Discontinued"):
+        anchor = f["latest_raw_date"] or f["latest_md_date"] or f.get("latest_series_date", "")
+        days = max(0, (today - date.fromisoformat(anchor)).days) if anchor else 0
+        return f"ARCHIVED ({freq})", days
     if entry.get("superseded_by"):
         return f"SUPERSEDED (new issues arrive via {entry['superseded_by']})", 0
     if not latest:

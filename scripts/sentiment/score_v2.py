@@ -212,6 +212,10 @@ def get_provider(prefer: str | None = None) -> Provider:
         cands.append(Provider("openrouter", "https://openrouter.ai/api/v1/chat/completions",
                               os.environ.get("SENT_V2_OR_MODEL", "deepseek/deepseek-chat-v3.1"),
                               [os.environ["OPENROUTER_API_KEY"]], 30))
+    if os.environ.get("GEMINI_API_KEY"):
+        cands.append(Provider("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                              os.environ.get("SENT_V2_GEMINI_MODEL", "gemini-3.5-flash-lite"),
+                              [os.environ["GEMINI_API_KEY"]], 15))
     if prefer:
         cands = [c for c in cands if c.name == prefer] or cands
     if not cands:

@@ -6,9 +6,9 @@
  "kb_through": "2026-12-05",
  "files": {
   "ask_playbook.json": {
-   "bytes": 89937,
-   "sha256": "b022760c413a2785660efb940e42784e4e6d8803dad4bcd2ff1ec77e096b74eb",
-   "records": 29
+   "bytes": 119344,
+   "sha256": "ec94356bd4be5ff4c5d2451738409ab993698665b58217f601d806f07e50e97b",
+   "records": 40
   },
   "broker_pulse.json": {
    "bytes": 152893,

@@ -27,7 +27,7 @@ KEYS = {
     "s2-orderbook-tanker-gas": (["orderbook", "order book", "newbuilding", "deliveries", "fleet growth", "contracting"], ["vlcc", "suezmax", "aframax", "mr_clean", "lng", "vlgc", "sp"]),
     "s3-demolition": (["demolition", "recycling", "scrap", "ldt", "alang", "chittagong", "gadani"], ["demolition"]),
     "s4-sp-prices": (["second-hand", "secondhand", "resale", "sold", "en bloc", "prices", "values", "s&p"], ["sp"]),
-    "s5-newbuild": (["newbuilding", "contract", "shipyard", "yard", "ordered", "order"], ["sp"]),
+    "s5-newbuild": (["newbuilding", "newbuild", "shipyard", "contracted", "newbuild price", "newbuilding price"], ["sp", "capesize", "panamax", "vlcc", "suezmax", "lng", "vlgc"]),
     "c1-iron-ore": (["iron ore", "ore", "brazil", "australia", "vale", "pilbara", "steel"], ["capesize"]),
     "c2-coal": (["coal", "indonesia", "newcastle", "thermal", "power"], ["supramax", "panamax", "capesize"]),
     "c3-grain": (["grain", "soy", "soybean", "corn", "wheat", "harvest", "ecsa", "us gulf"], ["panamax", "supramax"]),
@@ -81,7 +81,15 @@ def run():
     prov = get_provider()
     units = load_units()
     cutoff = units.published.max() - pd.Timedelta(days=90)
-    out = {}
+    p = SITE / "ask_narratives.json"
+    prev = {}
+    if p.exists():
+        try:
+            prev = json.loads(p.read_text(encoding="utf-8")).get("items", {})
+        except Exception:
+            prev = {}
+    out = dict(prev)
+    fresh = 0
     for qid, cat, seg, question in NARRATIVE_Q:
         ev = evidence(qid, units, cutoff)
         if len(ev) < 3:
@@ -94,7 +102,7 @@ def run():
             txt = prov.chat(msgs, max_tokens=900)
             obj = json.loads(re.search(r"\{[\s\S]*\}", txt).group(0))
         except Exception as e:
-            print(f"[ask_llm] {qid}: failed {e}")
+            print(f"[ask_llm] {qid}: failed {e} (keeping previous if present)")
             continue
 
         def keep(s):
@@ -106,15 +114,15 @@ def run():
             return (clean, sorted(set(refs))) if ground(clean, cited) else None
 
         pts, used = [], set()
-        for p in obj.get("points") or []:
-            k = keep(p)
+        for p_txt in obj.get("points") or []:
+            k = keep(p_txt)
             if k:
                 pts.append(k[0])
                 used |= set(k[1])
         v = keep(obj.get("verdict"))
         rk = keep(obj.get("risk"))
         if not v or len(pts) < 2:
-            print(f"[ask_llm] {qid}: failed grounding check, not published")
+            print(f"[ask_llm] {qid}: failed grounding check, keeping previous if present")
             continue
         used |= set(v[1])
         cites = [{"desk": ev[i - 1]["desk"], "segment": ev[i - 1]["segment"], "date": ev[i - 1]["date"],
@@ -123,10 +131,10 @@ def run():
         out[qid] = {"stance": obj.get("stance") if obj.get("stance") in ("Constructive", "Neutral", "Cautious", "Mixed") else "Neutral",
                     "verdict": v[0], "points": pts[:3], "risk": rk[0] if rk else None,
                     "citations": cites[:6], "as_of": ev[0]["date"], "n_evidence": len(ev)}
+        fresh += 1
         print(f"[ask_llm] {qid}: ok ({len(ev)} excerpts, {len(cites)} cited)")
-    p = SITE / "ask_narratives.json"
     p.write_text(json.dumps({"built_utc": utc_now(), "items": out}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[ask_llm] wrote {len(out)} narratives, cost~{prov.cost:.4f}")
+    print(f"[ask_llm] wrote {len(out)} narratives ({fresh} refreshed), cost~{prov.cost:.4f}")
     return 0
 
 
