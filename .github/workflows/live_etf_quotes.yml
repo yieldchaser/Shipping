@@ -4,6 +4,10 @@ on:
   schedule:
     # Run every 15 minutes at off-peak minutes between 13:00 and 21:00 UTC (US market hours) Monday-Friday
     - cron: '7,22,37,52 13-21 * * 1-5'
+    # US 23/5 trading (from 2026-12-06): after-hours to 01:00 UTC, overnight
+    # 02:00-09:00 UTC (Sun-Thu nights ET), pre-market 09:00-14:30 UTC. Hourly is
+    # enough for those thin sessions; the script skips the write when nothing changed.
+    - cron: '17 0-12,22,23 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +34,9 @@ jobs:
 
     - name: Pull latest before run
       run: git pull --rebase --autostash origin main
+
+    - name: Install dependencies
+      run: pip install requests
 
     - name: Fetch real-time ETF quotes
       run: python scripts/fetch_live_etf_quotes.py

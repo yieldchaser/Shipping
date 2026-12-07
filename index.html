@@ -24097,6 +24097,28 @@ function buildMaster() {
     var _etfAutoRefreshTimer = null;
     var _lastEtfFetchTime = 0;
 
+    // US exchanges trade 23/5 since 2026-12-06 (overnight 21:00-04:00 ET plus
+    // pre/after-hours). Freight ETFs barely trade outside 09:30-16:00 ET and the
+    // spread is wide, so the headline price, change, 52w range and NAV premium
+    // stay on the regular session. An extended-session print is shown only as a
+    // muted context line, tagged "thin" when volume, quotes or NAV gap fail.
+    function etfExtendedLineHTML(ext) {
+      if (!ext || ext.price == null) return '';
+      var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+      var names = { overnight: 'Overnight', pre_market: 'Pre-market', after_hours: 'After-hours' };
+      var name = names[ext.session] || 'Extended';
+      var t = ext.trade_time_et ? String(ext.trade_time_et).replace(/^[A-Za-z]{3} \d{1,2}, \d{4} /, '') : '';
+      var chg = (ext.vs_regular_close_pct != null) ? ' (' + (ext.vs_regular_close_pct >= 0 ? '+' : '') + Number(ext.vs_regular_close_pct).toFixed(1) + '%)' : '';
+      var thin = ext.quality !== 'indicative';
+      var why = (ext.quality_reasons || []).join(', ');
+      var tip = name + ' trade ' + (ext.trade_time_et || '') + '. US exchanges trade 23/5 since 6 Dec 2026, but freight ETFs are illiquid outside 09:30-16:00 ET and the bid/ask spread is wide. '
+        + (thin ? 'This print fails the quality check (' + why + ') and is not used for any number on this page.'
+                : 'Indicative only; the headline price, change, NAV premium and charts use the regular session.');
+      var label = thin ? 'thin print, not used' : 'indicative';
+      return '<div class="etf-ext-line" title="' + esc(tip) + '" style="flex-basis:100%;font-size:11px;line-height:1.4;margin-top:2px;color:' + (thin ? 'var(--text-muted,#8b949e)' : '#d29922') + ';">'
+        + esc(name + (t ? ' ' + t : '') + ': $' + Number(ext.price).toFixed(2) + chg + ' · ' + label) + '</div>';
+    }
+
     async function fetchLiveETFQuote(ticker, etfKey) {
       var qVer = _nextQuoteVer(ticker);
 
@@ -24122,7 +24144,9 @@ function buildMaster() {
               regularMarketChangePercent: q.change_percent,
               previousClose: q.previous_close,
               symbol: ticker,
-              marketTimeUtc: q.market_time_utc
+              marketTimeUtc: q.market_time_utc,
+              navPrice: q.navPrice,
+              extended: q.extended || null
             },
             source: 'cached',
             timeVal: isNaN(timeVal) ? 0 : timeVal,
@@ -24197,7 +24221,7 @@ function buildMaster() {
         if (priceRow) {
           priceRow.innerHTML = `
             <span class="etf-price">$${price.toFixed(2)}</span>
-            ${chgHTML}`;
+            ${chgHTML}${etfExtendedLineHTML(meta.extended)}`;
         }
 
         if (badge) {
@@ -24208,12 +24232,16 @@ function buildMaster() {
             badge.style.background = 'rgba(63,185,80,0.15)';
             badge.setAttribute('data-tooltip', `Real-time quote auto-updated at ${nowStr}. Refreshes every 5 minutes.`);
           } else {
-            var timeTag = meta.marketTimeUtc ? (new Date(meta.marketTimeUtc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) : 'synced';
+            var _mt = meta.marketTimeUtc ? new Date(meta.marketTimeUtc) : null;
+            var timeTag = (_mt && !isNaN(_mt.getTime()))
+              ? ((_mt.toDateString() === new Date().toDateString() ? '' : _mt.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ')
+                 + _mt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
+              : 'synced';
             badge.textContent = `● SYNCED ${timeTag}`;
             badge.style.display = 'inline-block';
             badge.style.color = '#58a6ff';
             badge.style.background = 'rgba(88,166,255,0.15)';
-            badge.setAttribute('data-tooltip', `Repository-synced quote (${timeTag}). Refreshes every 5 minutes.`);
+            badge.setAttribute('data-tooltip', `Last regular-session (09:30-16:00 ET) quote, struck ${timeTag} your time. Refreshes every 5 minutes.`);
           }
         }
 
