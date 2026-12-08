@@ -96,7 +96,8 @@ def _summary(x) -> dict:
             nums.append(k.strip())
     flag = s.get("flag")
     return {"text": (s.get("summary") or None), "points": pts[:5], "numbers": nums[:4],
-            "flag": flag if isinstance(flag, str) and flag.strip() else None}
+            "flag": flag if isinstance(flag, str) and flag.strip() else None,
+            "auto": s.get("method") == "extractive"}
 
 
 GH = "https://github.com/yieldchaser/Shipping/blob/main/"
@@ -214,15 +215,15 @@ def build() -> dict:
                 issues.append({
                     "date": date, "title": clean_title(None if _foreign(x.get("title")) else x.get("title"), x.get("series"), name, date),
                     "series": x.get("series"), "summary": sm["text"], "points": sm["points"],
-                    "numbers": sm["numbers"], "flag": sm["flag"],
+                    "numbers": sm["numbers"], "flag": sm["flag"], "auto": sm.get("auto") or None,
                     "segments": [s for s in (x.get("segments") or []) if isinstance(s, str)][:6],
                     "md": md_rel,
                     "pdf": _rel(x.get("src_link")),
                     "lead": None if (sm["text"] or sm["points"]) else _lead(md_rel),
                 })
-        # de-duplicate identical (date, title)
+        # de-duplicate identical (date, title); keep the copy that carries a summary
         seen, uniq = set(), []
-        for it in sorted(issues, key=lambda i: i["date"], reverse=True):
+        for it in sorted(issues, key=lambda i: (i["date"], bool(i["summary"] or i["points"])), reverse=True):
             k = (it["date"], it["title"].lower())
             if k in seen:
                 continue
@@ -248,7 +249,7 @@ def build() -> dict:
         out_slug = slug
         write_json(f"{OUT_DIR}/{out_slug}.json", {"publisher": name, "issues": uniq})
         pubs.append({"slug": out_slug, "name": name, "tier": tier, "tier_label": tier_label,
-                     "issues": len(uniq), "summarised": sum(1 for i in uniq if i["summary"]),
+                     "issues": len(uniq), "summarised": sum(1 for i in uniq if i["summary"] or i["points"]),
                      "first": uniq[-1]["date"] if uniq else meta.get("first"), "latest": latest,
                      "cadence": cad, "freshness": stale, "ended_note": ENDED.get(slug),
                      "series": sorted((meta.get("series") or {}).keys())[:8]})

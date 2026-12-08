@@ -83,26 +83,38 @@
   var MO_WORD = { 'with': 'confirms call', 'against': 'against call', 'held': 'call held back', 'neutral': 'no call change' };
   function spark(vals, color, label) {
     var v = (vals || []).filter(function (x) { return x != null && isFinite(x); });
-    if (v.length < 3) return '';
-    var w = 72, h = 18, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), sp = (hi - lo) || 1;
-    var pts = v.map(function (x, i) { return (i * w / (v.length - 1)).toFixed(1) + ',' + (h - 1 - (x - lo) / sp * (h - 2)).toFixed(1); }).join(' ');
-    return '<svg class="ix-spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + f.esc(label) + '"><polyline fill="none" stroke="' + color + '" stroke-width="1.5" points="' + pts + '"/></svg>';
+    if (v.length < 3) return '<span></span>';
+    var w = 100, h = 20, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), sp = (hi - lo) || 1;
+    var pts = v.map(function (x, i) { return (i * w / (v.length - 1)).toFixed(1) + ',' + (h - 2 - (x - lo) / sp * (h - 4)).toFixed(1); }).join(' ');
+    return '<svg class="ix-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="' + f.esc(label) + '"><polyline fill="none" stroke="' + color + '" stroke-width="1.5" vector-effect="non-scaling-stroke" points="' + pts + '"/></svg>';
   }
+  function arrow(m) { return m.rate_dir === 'rising' ? '▲' : m.rate_dir === 'falling' ? '▼' : '▶'; }
+  // first sentence of the explanation, without the "(+6.5% in 8 weeks)" figure the panel already shows
+  function moNote(m) {
+    var t = String(m.text || '').split(/\.\s+(?=Broker tone)/)[0];
+    return t.replace(/\s*\([^)]*in \d+ weeks\)/, '').replace(/\.?$/, '.');
+  }
+  // compact chip for tables: "▲ +6.5% · against call"
   Intel.momentumBadge = function (m) {
     if (!m || m.rate_8w_pct == null) return '';
-    var arrow = m.rate_dir === 'rising' ? '▲' : m.rate_dir === 'falling' ? '▼' : '►';
-    var c = MO_CLS[m.align] || 'slate';
-    return '<span class="ix-badge ix-mo ix-c-' + c + '" title="' + f.esc(m.text || '') + '">Rates ' + arrow + ' ' + f.signed(m.rate_8w_pct, 1) + '% ' + (m.weeks || 8) + 'w · ' + (MO_WORD[m.align] || '') + '</span>';
+    return '<span class="ix-badge ix-mo ix-c-' + (MO_CLS[m.align] || 'slate') + '" title="' + f.esc(m.text || '') + '">' +
+      arrow(m) + ' ' + f.signed(m.rate_8w_pct, 1) + '% · ' + (MO_WORD[m.align] || '') + '</span>';
   };
+  // panel for cards: header + chip, two aligned rows (rates, broker tone) with 26-week sparklines, one-line note
   Intel.momentumLine = function (m) {
-    if (!m) return '';
-    var c = COLOR_HEX[MO_CLS[m.align] || 'slate'] || 'currentColor';
-    var tone = m.tone_8w_chg == null ? '' :
-      '<span class="ix-mo-part" title="Broker tone, 8-week average, last 26 weeks (−5..+5)">Broker tone ' + spark(m.tone_spark, f.toneColor(m.tone_ma8), 'broker tone, last 26 weeks') +
-      ' <b style="color:' + f.toneColor(m.tone_ma8) + '">' + f.tone(m.tone_ma8) + '</b> (' + f.signed(m.tone_8w_chg, 2) + ' in ' + (m.weeks || 8) + 'w, ' + f.esc(m.tone_dir || '') + ')</span>';
-    var rate = m.rate_8w_pct == null ? '' :
-      '<span class="ix-mo-part" title="8-week average rate, last 26 weeks, indexed to 100">' + spark(m.rate_spark, c, 'rates, last 26 weeks') + ' ' + Intel.momentumBadge(m) + '</span>';
-    return '<div class="ix-mo-line">' + rate + tone + '<div class="ix-small ix-muted" style="flex-basis:100%">' + f.esc(m.text || '') + '</div></div>';
+    if (!m || (m.rate_8w_pct == null && m.tone_8w_chg == null)) return '';
+    var cls = MO_CLS[m.align] || 'slate', wk = m.weeks || 8;
+    var rows = '';
+    if (m.rate_8w_pct != null)
+      rows += '<span class="ix-mo-k">Rates</span>' + spark(m.rate_spark, COLOR_HEX[cls], 'rates, last 26 weeks') +
+        '<b class="ix-mo-v ix-c-' + cls + '" title="8-week average rate vs ' + wk + ' weeks earlier">' + arrow(m) + ' ' + f.signed(m.rate_8w_pct, 1) + '%</b>';
+    if (m.tone_8w_chg != null)
+      rows += '<span class="ix-mo-k">Broker tone</span>' + spark(m.tone_spark, f.toneColor(m.tone_ma8), 'broker tone, last 26 weeks') +
+        '<b class="ix-mo-v" style="color:' + f.toneColor(m.tone_ma8) + '" title="8-week average tone ' + f.tone(m.tone_ma8) + ' on the −5..+5 scale; change over ' + wk + ' weeks">' + f.signed(m.tone_8w_chg, 1) + '</b>';
+    return '<div class="ix-mo-box" title="' + f.esc(m.text || '') + '">' +
+      '<div class="ix-mo-hd"><span>Momentum, ' + wk + ' weeks</span><span class="ix-mo-chip ix-c-' + cls + '">' + (MO_WORD[m.align] || '') + '</span></div>' +
+      '<div class="ix-mo-grid">' + rows + '</div>' +
+      '<div class="ix-mo-note">' + f.esc(moNote(m)) + '</div></div>';
   };
 
   /* ---------- data ---------- */

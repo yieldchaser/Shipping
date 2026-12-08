@@ -60,7 +60,7 @@
           return '<div class="ix-hit"><div class="meta">' + f.dmy(it.date) + (links.length ? ' · ' + links.join(' · ') : '') + '</div>' +
             '<div style="color:var(--text-bright);font-weight:600">' + f.esc(it.title) + '</div>' +
             (it.flag ? '<div class="ix-small ix-c-amber">' + f.esc(it.flag) + '</div>' : '') +
-            (it.summary ? '<div class="ix-small" style="line-height:1.5;margin-top:2px">' + f.esc(it.summary) + '</div>' : '') +
+            (it.summary ? '<div class="ix-small" style="line-height:1.5;margin-top:2px">' + (it.auto ? '<span class="ix-muted" style="text-transform:uppercase;letter-spacing:.04em;font-size:10px" title="Picked automatically from the report text (no AI model): every sentence is quoted verbatim.">Key sentences, auto </span>' : '') + f.esc(it.summary) + '</div>' : '') +
             ((it.points || []).length ? '<ul class="ix-small" style="margin:4px 0 0;padding-left:16px;line-height:1.5">' + it.points.map(function (x) { return '<li>' + f.esc(x) + '</li>'; }).join('') + '</ul>' : '') +
             (!it.summary && !(it.points || []).length && it.lead ? '<div class="ix-small ix-muted" style="line-height:1.5;margin-top:2px" title="No summary yet for this issue: these are its opening lines, quoted from the report.">' + '<span style="text-transform:uppercase;letter-spacing:.04em;font-size:10px">Opening lines</span> ' + f.esc(it.lead) + '</div>' : '') +
             (!it.summary && !(it.points || []).length && !it.lead ? '<div class="ix-small ix-muted" style="margin-top:2px">No summary for this issue' + (it.md ? ': open the text.' : '.') + '</div>' : '') +

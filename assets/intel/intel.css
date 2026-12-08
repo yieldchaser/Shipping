@@ -249,8 +249,13 @@
 .ix-call{display:block;width:100%;text-align:left;margin-top:8px;padding:6px 8px;border:1px solid var(--ix-border);border-radius:6px;background:rgba(255,255,255,.02);color:var(--text-muted);font:inherit;font-size:13px;cursor:pointer}
 .ix-call:hover,.ix-call:focus-visible{border-color:#2a4f86;outline:none}
 @media (max-width: 520px) { .ix-grid4 { grid-template-columns: 1fr; } }
-/* momentum badge + sparklines (Intel.momentumLine) */
+/* momentum panel + chip (Intel.momentumLine / momentumBadge) */
 .ix-mo { font-weight: 600; letter-spacing: 0; }
-.ix-mo-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--text); }
-.ix-mo-part { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ix-spark { vertical-align: middle; overflow: visible; }
+.ix-mo-box { max-width: 460px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--ix-border); border-radius: 6px; font-size: 12px; min-width: 0; }
+.ix-mo-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.ix-mo-chip { font-weight: 700; font-size: 10px; letter-spacing: .04em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.ix-mo-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; }
+.ix-mo-k { color: var(--text-muted); white-space: nowrap; }
+.ix-mo-v { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ix-spark { display: block; width: 100%; height: 20px; }
+.ix-mo-note { margin-top: 6px; color: var(--text-muted); line-height: 1.45; }
