@@ -262,14 +262,14 @@
       "publisher": "Drewry Maritime AIS Fleet Performance",
       "category_id": "drewry_ais",
       "frequency": "Weekly (irregular)",
-      "status": "CURRENT (0d)",
-      "days_ago": 0,
-      "latest_raw_date": "2026-12-10",
+      "status": "DUE (26d, cadence weekly (irregular))",
+      "days_ago": 26,
+      "latest_raw_date": "2026-11-12",
       "latest_md_date": "2026-12-10",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-10 (-2d)",
+          "detail": "newest raw 2026-11-12 (26d, due)",
           "extra": "cadence Weekly (irregular)"
         },
         "parsed": {
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026.md, 40 recent MDs"
+          "extra": "ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",

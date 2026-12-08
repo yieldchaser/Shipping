@@ -611908,3 +611908,8 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 909840,2026-12-08,,,,,,,,Panamax,BULK,Manganese Ore,,,,
 909841,2026-12-08,,,,,,,,Panamax,BULK,Manganese Ore,,,,
 909842,2026-12-08,,,,,,,,Panamax,BULK,Project Cargo,,,,"ttl abt 5,122 FRT/ max uw 42 ton; non stackable, except SOC; under deck, except SOC"
+909843,2026-12-08,Cargill,,,,,,,Panamax,BULK,Grain,,,,Eco
+909844,2026-12-08,,,,,,,,Panamax,BULK,Grain,,,,
+909845,2026-12-08,Cnr,,,,,,,Panamax,BULK,Grain,,,,Via ECSA
+909846,2026-12-08,Cnr,,,,,,,Panamax,BULK,Grain,,,,17 12 on 22 + 0.1 Mdo
+909847,2026-12-08,,,,,,,,Panamax,BULK,Grain,,,,Via ECSA
