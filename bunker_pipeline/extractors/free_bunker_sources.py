@@ -8,10 +8,14 @@ schema without fabricating or interpolating missing observations:
 
 1. Ship & Bunker public PORT_CHART pages (18 series: 12 physical ports incl.
    Antwerp, Gibraltar, Istanbul, Piraeus + 6 regional/global composites; 5y daily)
-2. BunkerFuelPrices.com port pages (65 physical ports: dated current spot
-   tables + 12-13 week historical `Week of` tables)
-3. Bulugo.com port pages (62 verified physical ports with explicit CET date)
-4. MABUX public daily sample across `/price-indications/1..7` (unlocks Cape
+2. CPC Corporation, Taiwan Official Open Data XML (dataset 25578: Kaohsiung,
+   Keelung, Taichung, Hualien, Suao)
+3. BunkerFuelPrices.com port pages & daily market digests (53 non-S&B ports:
+   dated spot tables + daily digests + 12-13w historical `Week of` tables)
+4. Bulugo.com public `/prices.json` (verified non-S&B ports with ISO UTC date)
+5. OilMonster.com regional tables (unlocks Vostochny Port, Lisbon, St Eustatius
+   plus additional grades where dated >= 2026-10-24)
+6. MABUX public daily sample across `/price-indications/1..7` (unlocks Cape
    Town, Guangzhou, Hambantota, Novorossiysk, St Petersburg, etc. where free)
 """
 
@@ -22,6 +26,7 @@ import os
 import random
 import re
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
@@ -36,6 +41,11 @@ SITE_SB = "https://shipandbunker.com"
 SITE_BFP = "https://bunkerfuelprices.com"
 SITE_BULUGO = "https://bulugo.com"
 SITE_MABUX = "https://mabux.com"
+SITE_OILMONSTER = "https://www.oilmonster.com"
+CPC_TAIWAN_XML_URL = (
+    "https://vipmbr.cpc.com.tw/CPCSTN/ListPriceWebService.asmx/"
+    "getCPCMarineFuelListPrice_International_XML"
+)
 
 VALID_MARKETS_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -207,6 +217,143 @@ MABUX_GRADE_HEADERS = {
     "MGO LS": "LSMGO",
     "MGOLS": "LSMGO",
     "LSMGO": "LSMGO",
+}
+
+CPC_PORT_MAP: Dict[str, List[str]] = {
+    "kaohsiung": ["TW KHH"],
+    "taichung": ["TW TXG"],
+    "keelung": ["TW KEL"],
+    "hualien, suao": ["TW HUN", "TW SUO"],
+}
+
+CPC_GRADE_MAP: Dict[str, str] = {
+    "Marine Gas Oil": "MGO",
+    "Low Sulfur Marine Residual Fuels MF-180(0.5%)": "VLSFO",
+    "Marine Residual Fuels MF-380": "IFO380",
+}
+
+OILMONSTER_REGION_PATHS: List[str] = [
+    "/bunker-fuel-prices/black-sea/39",
+    "/bunker-fuel-prices/east-asia/246",
+    "/bunker-fuel-prices/far-east-and-south-pacific/40",
+    "/bunker-fuel-prices/mediterranean/41",
+    "/bunker-fuel-prices/middle-east-and-africa/42",
+    "/bunker-fuel-prices/north-america/43",
+    "/bunker-fuel-prices/oceania/284",
+    "/bunker-fuel-prices/south-america/45",
+    "/bunker-fuel-prices/south-asia/46",
+    "/bunker-fuel-prices/west-northern-europe/44",
+]
+
+OILMONSTER_PORT_CODES: Dict[str, str] = {
+    "algeciras": "ES ALG",
+    "balboa": "PA BLB",
+    "barranquilla": "CO BAQ",
+    "busan": "KR PUS",
+    "capetown": "ZA CPT",
+    "cape town": "ZA CPT",
+    "charleston": "US CHS",
+    "chittagong": "BD CGP",
+    "durban": "ZA DUR",
+    "incheon": "KR INC",
+    "inchon": "KR INC",
+    "lisbon": "PT LIS",
+    "malta": "MT MLA",
+    "muuga": "EE MUU",
+    "novorossiysk": "RU NVS",
+    "riga": "LV RIX",
+    "st.eustatius": "AN EUX",
+    "st eustatius": "AN EUX",
+    "steustatius": "AN EUX",
+    "tallinn": "EE TLL",
+    "vostochniy": "RU VYP",
+    "vostochny": "RU VYP",
+}
+
+BULUGO_JSON_NAME_TO_CODE: Dict[str, str] = {
+    "Algeciras": "ES ALG",
+    "Augusta": "IT AUG",
+    "Bahia Blanca": "AR BHI",
+    "Balboa": "PA BLB",
+    "Bremerhaven": "DE BRV",
+    "Busan": "KR PUS",
+    "Callao": "PE CLL",
+    "Charleston": "US CHS",
+    "Chennai": "IN MAA",
+    "Cochin": "IN COK",
+    "Colombo": "LK CMB",
+    "Durban": "ZA DUR",
+    "Emden": "DE EME",
+    "Gothenburg": "SE GOT",
+    "Guayaquil": "EC GYE",
+    "Haldia": "IN HAL",
+    "Hamburg": "DE HAM",
+    "Huelva": "ES HUV",
+    "Inchon": "KR INC",
+    "Kandla": "IN IXY",
+    "Kaohsiung": "TW KHH",
+    "Kingston": "JM KIN",
+    "Las Palmas": "ES LPA",
+    "Malta": "MT MLA",
+    "Manila": "PH MNL",
+    "Montreal": "CA MTR",
+    "Muuga": "EE MUU",
+    "New Orleans": "US MSY",
+    "Norfolk": "US ORF",
+    "Novorossiysk": "RU NVS",
+    "Off Gothenberg/Skaw": "DK SKW",
+    "Philadelphia": "US PHL",
+    "Port Louis": "MU PLU",
+    "Port Said": "EG PSD",
+    "Qingdao": "CN TAO",
+    "Riga": "LV RIX",
+    "Rio de Janeiro": "BR RIO",
+    "San Francisco": "US SFO",
+    "Seattle": "US SEA",
+    "Shanghai": "CN SHA",
+    "Sikka": "IN SIK",
+    "Tallinn": "EE TLL",
+    "Tokyo": "JP TYO",
+    "Trinidad": "TT POS",
+    "Ust-Luga": "RU UST",
+    "Valencia": "ES VLC",
+    "Valparaiso": "CL VAP",
+    "Vancouver": "CA VAN",
+    "Zhoushan": "CN ZOS",
+    "Zona Comun": "AR ZCM",
+}
+
+BFP_DIGEST_PORT_CODES: Dict[str, str] = {
+    "Algeciras": "ES ALG",
+    "Augusta": "IT AUG",
+    "Buenos Aires": "AR BUE",
+    "Busan": "KR PUS",
+    "Callao": "PE CLL",
+    "Charleston": "US CHS",
+    "Chennai": "IN MAA",
+    "Durban": "ZA DUR",
+    "Haldia": "IN HAL",
+    "Hamburg": "DE HAM",
+    "Inchon": "KR INC",
+    "Kandla": "IN IXY",
+    "Kaohsiung": "TW KHH",
+    "Kingston": "JM KIN",
+    "Las Palmas": "ES LPA",
+    "Malta": "MT MLA",
+    "Muuga": "EE MUU",
+    "Norfolk": "US ORF",
+    "Panama (Balboa)": "PA BLB",
+    "Port Said": "EG PSD",
+    "Riga": "LV RIX",
+    "Rio de Janeiro": "BR RIO",
+    "Shanghai": "CN SHA",
+    "Sikka": "IN SIK",
+    "St. Petersburg": "RU LED",
+    "Tallinn": "EE TLL",
+    "Valencia": "ES VLC",
+    "Valparaiso": "CL VAP",
+    "Vancouver": "CA VAN",
+    "Zhoushan": "CN ZOS",
 }
 
 
@@ -557,6 +704,223 @@ def parse_mabux_region_html(
     return records
 
 
+def parse_bulugo_prices_json(
+    payload_text: str,
+    code_to_name: Optional[Dict[str, str]] = None,
+) -> List[dict]:
+    """Parses Bulugo's public `/prices.json` payload across verified non-S&B ports."""
+    try:
+        data = json.loads(payload_text)
+    except ValueError:
+        return []
+    raw_updated = str(data.get("lastUpdated") or "")
+    m_dt = re.match(r"^(\d{4}-\d{2}-\d{2})", raw_updated)
+    if not m_dt:
+        return []
+    obs_date = m_dt.group(1)
+    names = code_to_name or {}
+    records: List[dict] = []
+
+    for entry in data.get("ports") or []:
+        if not isinstance(entry, dict):
+            continue
+        b_name = str(entry.get("name") or "").strip()
+        port_code = BULUGO_JSON_NAME_TO_CODE.get(b_name)
+        if not port_code or port_code in SB_PORT_CHART_CODES:
+            continue
+        port_name = names.get(port_code, b_name)
+        fuels = entry.get("fuels") or {}
+        has_hsfo = "HSFO" in fuels and isinstance(fuels.get("HSFO"), dict)
+        by_grade: Dict[str, dict] = {}
+        for raw_grade, info in fuels.items():
+            if not isinstance(info, dict):
+                continue
+            rg = str(raw_grade).strip().upper()
+            if rg == "IFO380" and has_hsfo:
+                continue
+            std_grade = normalize_grade(rg)
+            px = info.get("price")
+            try:
+                px_val = float(px) if px is not None else None
+            except (TypeError, ValueError):
+                px_val = None
+            if not _is_valid_grade_price(std_grade, px_val):
+                continue
+            low_raw, high_raw = info.get("price_min"), info.get("price_max")
+            try:
+                low_val = float(low_raw) if low_raw is not None else None
+            except (TypeError, ValueError):
+                low_val = None
+            try:
+                high_val = float(high_raw) if high_raw is not None else None
+            except (TypeError, ValueError):
+                high_val = None
+            if low_val is not None and not _is_valid_grade_price(std_grade, low_val):
+                low_val = None
+            if high_val is not None and not _is_valid_grade_price(std_grade, high_val):
+                high_val = None
+            by_grade[std_grade] = _make_record(
+                obs_date=obs_date,
+                port_code=port_code,
+                port_name=port_name,
+                grade=std_grade,
+                price_usd=px_val,
+                source="Bulugo",
+                low_usd=low_val,
+                high_usd=high_val,
+            )
+        records.extend(by_grade.values())
+    return records
+
+
+def parse_cpc_taiwan_xml(
+    xml_text: str,
+    code_to_name: Optional[Dict[str, str]] = None,
+) -> List[dict]:
+    """
+    Parses CPC Corporation, Taiwan's official Open Data XML (`dataset 25578`)
+    for Kaohsiung, Taichung, Keelung, Hualien, and Suao USD/MT list prices.
+    """
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return []
+    names = code_to_name or {}
+    records: List[dict] = []
+    for tbl in root.findall(".//Table"):
+        fields = {child.tag: (child.text or "").strip() for child in tbl}
+        if fields.get("Unit") != "USD/MT":
+            continue
+        raw_port = fields.get("Port", "").lower().strip()
+        port_codes = CPC_PORT_MAP.get(raw_port)
+        if not port_codes:
+            continue
+        std_grade = CPC_GRADE_MAP.get(fields.get("GradeOfFuel", ""))
+        if not std_grade:
+            continue
+        raw_date = fields.get("牌價生效日期", "")
+        if not re.match(r"^\d{8}$", raw_date):
+            continue
+        obs_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:]}"
+        px = _parse_float(fields.get("Spot", ""))
+        if not _is_valid_grade_price(std_grade, px):
+            continue
+        for code in port_codes:
+            if code in SB_PORT_CHART_CODES:
+                continue
+            records.append(
+                _make_record(
+                    obs_date=obs_date,
+                    port_code=code,
+                    port_name=names.get(code, raw_port.title()),
+                    grade=std_grade,
+                    price_usd=px,
+                    source="CPC_Taiwan_XML",
+                )
+            )
+    return records
+
+
+def parse_oilmonster_region_html(
+    html: str,
+    code_to_name: Optional[Dict[str, str]] = None,
+    min_date: str = "2026-10-24",
+) -> List[dict]:
+    """Parses OilMonster regional price tables for recent real dated observations."""
+    soup = BeautifulSoup(html, "lxml")
+    names = code_to_name or {}
+    records: List[dict] = []
+    grade_tail_re = re.compile(
+        r"\s+(LSMGO\s*0\.1%|MGO\s*0\.1%|ULSFO\s*0\.1%|IFO\s*380|IFO\s*180|VLSFO|HSFO|MGO)$",
+        re.IGNORECASE,
+    )
+
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
+        if len(rows) < 2:
+            continue
+        header = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])]
+        if len(header) < 6 or header[1] != "Price":
+            continue
+        for tr in rows[1:]:
+            cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+            if len(cells) < 6:
+                continue
+            label = cells[0]
+            m_grade = grade_tail_re.search(label)
+            if not m_grade:
+                continue
+            raw_grade = m_grade.group(1).upper().replace("0.1%", "").strip()
+            std_grade = normalize_grade(raw_grade)
+            port_key = label[:m_grade.start()].strip().lower()
+            port_code = OILMONSTER_PORT_CODES.get(port_key)
+            if not port_code or port_code in SB_PORT_CHART_CODES:
+                continue
+            m_dt = re.search(r"(\d{1,2}\s+[A-Za-z]{3}\s+\d{4})", cells[5])
+            if not m_dt:
+                continue
+            try:
+                obs_date = datetime.strptime(m_dt.group(1), "%d %b %Y").strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+            if obs_date < min_date:
+                continue
+            px = _parse_float(cells[1])
+            if not _is_valid_grade_price(std_grade, px):
+                continue
+            records.append(
+                _make_record(
+                    obs_date=obs_date,
+                    port_code=port_code,
+                    port_name=names.get(port_code, port_key.title()),
+                    grade=std_grade,
+                    price_usd=px,
+                    source="OilMonster",
+                )
+            )
+    return records
+
+
+def parse_bfp_market_digest_html(
+    html: str,
+    code_to_name: Optional[Dict[str, str]] = None,
+) -> List[dict]:
+    """Parses a BunkerFuelPrices `/bunker-market/...` daily digest table."""
+    soup = BeautifulSoup(html, "lxml")
+    names = code_to_name or {}
+    records: List[dict] = []
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
+        if len(rows) < 2:
+            continue
+        header = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])]
+        if header[:4] != ["Port", "Grade", "USD / MT", "Updated"]:
+            continue
+        for tr in rows[1:]:
+            cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+            if len(cells) < 4:
+                continue
+            port_code = BFP_DIGEST_PORT_CODES.get(cells[0])
+            if not port_code or port_code in SB_PORT_CHART_CODES:
+                continue
+            std_grade = normalize_grade(cells[1])
+            px = _parse_float(cells[2])
+            m_dt = re.search(r"(\d{4}-\d{2}-\d{2})", cells[3])
+            if not m_dt or not _is_valid_grade_price(std_grade, px):
+                continue
+            records.append(
+                _make_record(
+                    obs_date=m_dt.group(1),
+                    port_code=port_code,
+                    port_name=names.get(port_code, cells[0]),
+                    grade=std_grade,
+                    price_usd=px,
+                    source="BunkerFuelPrices_Digest",
+                )
+            )
+    return records
+
+
 def fetch_shipandbunker_port_charts(
     since: str = "2021-12-01",
     code_to_name: Optional[Dict[str, str]] = None,
@@ -607,9 +971,15 @@ def fetch_bulugo(
     code_to_name: Optional[Dict[str, str]] = None,
     max_workers: int = 6,
 ) -> List[dict]:
-    """Fetches dated current bunker indications across all 62 verified Bulugo ports."""
+    """Fetches Bulugo `/prices.json` (with HTML port fallback if JSON is unavailable)."""
     names = code_to_name or load_port_names()
     session = requests.Session()
+    json_text = _http_get(f"{SITE_BULUGO}/prices.json", session=session)
+    if json_text:
+        recs = parse_bulugo_prices_json(json_text, code_to_name=names)
+        if recs:
+            logger.info("Bulugo /prices.json total records parsed: %d", len(recs))
+            return recs
 
     def _one(item: Tuple[str, str]) -> List[dict]:
         code, slug = item
@@ -622,7 +992,66 @@ def fetch_bulugo(
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
         for recs in pool.map(_one, BULUGO_PORT_SLUGS.items()):
             all_records.extend(recs)
-    logger.info("Bulugo total records parsed: %d", len(all_records))
+    logger.info("Bulugo HTML fallback total records parsed: %d", len(all_records))
+    return all_records
+
+
+def fetch_cpc_taiwan(code_to_name: Optional[Dict[str, str]] = None) -> List[dict]:
+    """Fetches Taiwan official marine fuel list prices via CPC Open Data XML API."""
+    names = code_to_name or load_port_names()
+    xml_text = _http_get(CPC_TAIWAN_XML_URL, timeout=25)
+    if not xml_text:
+        return []
+    recs = parse_cpc_taiwan_xml(xml_text, code_to_name=names)
+    logger.info("CPC Taiwan XML total records parsed: %d", len(recs))
+    return recs
+
+
+def fetch_oilmonster(
+    code_to_name: Optional[Dict[str, str]] = None,
+    min_date: str = "2026-10-24",
+) -> List[dict]:
+    """Fetches OilMonster regional bunker price tables."""
+    names = code_to_name or load_port_names()
+    session = requests.Session()
+    all_records: List[dict] = []
+    for path in OILMONSTER_REGION_PATHS:
+        html = _http_get(SITE_OILMONSTER + path, session=session, timeout=25)
+        if not html:
+            continue
+        all_records.extend(parse_oilmonster_region_html(html, code_to_name=names, min_date=min_date))
+        time.sleep(0.25)
+    logger.info("OilMonster total records parsed (>= %s): %d", min_date, len(all_records))
+    return all_records
+
+
+def fetch_bfp_market_digests(
+    code_to_name: Optional[Dict[str, str]] = None,
+    limit: Optional[int] = None,
+    max_workers: int = 6,
+) -> List[dict]:
+    """Fetches daily spot tables from BunkerFuelPrices `/bunker-market/` digests."""
+    names = code_to_name or load_port_names()
+    session = requests.Session()
+    sm_xml = _http_get(f"{SITE_BFP}/sitemaps/market.xml", session=session)
+    if not sm_xml:
+        return []
+    urls = [
+        u for u in re.findall(r"<loc>([^<]+)</loc>", sm_xml)
+        if u.startswith(f"{SITE_BFP}/bunker-market/")
+    ]
+    if limit is not None and limit > 0:
+        urls = urls[:limit]
+
+    def _one(url: str) -> List[dict]:
+        html = _http_get(url, session=session)
+        return parse_bfp_market_digest_html(html, code_to_name=names) if html else []
+
+    all_records: List[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        for recs in pool.map(_one, urls):
+            all_records.extend(recs)
+    logger.info("BunkerFuelPrices daily digests parsed (%d pages): %d records", len(urls), len(all_records))
     return all_records
 
 
@@ -645,16 +1074,22 @@ def fetch_mabux_free(code_to_name: Optional[Dict[str, str]] = None) -> List[dict
 def fetch_all_free_bunker_sources(
     sb_since: str = "2026-10-01",
     include_bfp_weekly: bool = True,
+    bfp_digest_limit: Optional[int] = 5,
 ) -> List[dict]:
     """
-    Runs all 4 verified public sources and returns combined normalized records.
+    Runs all verified public sources and returns combined normalized records.
     Precedence is enforced by `IncrementalBunkerStore.ingest_records`:
-      Ship & Bunker PORT_CHART > BFP Spot > Bulugo > MABUX Free > BFP Weekly.
+      Ship & Bunker PORT_CHART > CPC_Taiwan_XML > BunkerFuelPrices_Spot >
+      BunkerFuelPrices_Digest > Bulugo > OilMonster > MABUX_Free >
+      BunkerFuelPrices_Weekly.
     """
     code_to_name = load_port_names()
     records: List[dict] = []
     records.extend(fetch_mabux_free(code_to_name=code_to_name))
+    records.extend(fetch_oilmonster(code_to_name=code_to_name))
     records.extend(fetch_bulugo(code_to_name=code_to_name))
     records.extend(fetch_bunkerfuelprices(include_weekly=include_bfp_weekly, code_to_name=code_to_name))
+    records.extend(fetch_bfp_market_digests(code_to_name=code_to_name, limit=bfp_digest_limit))
+    records.extend(fetch_cpc_taiwan(code_to_name=code_to_name))
     records.extend(fetch_shipandbunker_port_charts(since=sb_since, code_to_name=code_to_name))
     return records

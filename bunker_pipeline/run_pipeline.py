@@ -70,15 +70,22 @@ def run_spot_extraction(markets: list, limit: int = None, batch_size: int = 5):
 def run_free_sources_extraction(since_days: int = 35, full_backfill: bool = False):
     """
     Harvests all public unauthenticated bunker sources (Ship & Bunker PORT_CHART
-    18 series, BunkerFuelPrices 65 ports spot + 13w weekly history, Bulugo 62
-    ports, MABUX free daily sample) and commits into the incremental master store.
+    18 series, CPC Taiwan open-data XML, BunkerFuelPrices spot + digests +
+    13w weekly history, Bulugo JSON, OilMonster, MABUX free daily sample)
+    and commits into the incremental master store.
     """
     if full_backfill:
         sb_since = "2021-12-01"
+        digest_limit = None
     else:
         sb_since = (datetime.now(timezone.utc) - timedelta(days=since_days)).strftime("%Y-%m-%d")
+        digest_limit = 5
     logger.info("Starting multi-source free bunker extraction (sb_since=%s)...", sb_since)
-    records = fetch_all_free_bunker_sources(sb_since=sb_since, include_bfp_weekly=True)
+    records = fetch_all_free_bunker_sources(
+        sb_since=sb_since,
+        include_bfp_weekly=True,
+        bfp_digest_limit=digest_limit,
+    )
     if records:
         stats = STORE.ingest_records(records)
         logger.info("Free-sources ingestion stats: %s", stats)

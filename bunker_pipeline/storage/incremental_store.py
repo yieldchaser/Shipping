@@ -139,9 +139,12 @@ class IncrementalBunkerStore:
             source_rank = {
                 "ShipAndBunker_RPC": 55,
                 "ShipAndBunker_PORT_CHART": 50,
+                "CPC_Taiwan_XML": 48,
                 "ShipAndBunker_HTML": 45,
                 "BunkerFuelPrices_Spot": 30,
+                "BunkerFuelPrices_Digest": 28,
                 "Bulugo": 20,
+                "OilMonster": 18,
                 "MABUX_Free": 15,
                 "BunkerFuelPrices_Weekly": 10,
             }
