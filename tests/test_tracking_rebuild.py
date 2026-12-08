@@ -252,15 +252,16 @@ def test_tracking_kpi_grid_symmetry_and_macro_telemetry():
     # Global strategic passage disruption matrix container and cards
     assert 'id="cpMacroMatrixWrap"' in HTML
     assert "Global Strategic Passage Disruption Matrix" in HTML
-    assert "Cape of Good Hope Rerouting Supply Absorption" in HTML
-    assert "+10.0–14.5 days" in HTML
-    assert "+28.4%" in HTML
-    assert "~3,200 MT VLSFO" in HTML
+    assert "Cape vs Suez, Fujairah" in HTML   # measured on the sea-lane router
+    # No invented fallbacks when the rerouting feed is missing (were "+10.0–14.5 days" / "+28.4%")
+    assert "+10.0–14.5 days" not in HTML
+    assert "'+28.4%'" not in HTML
+    assert "~3,200 MT VLSFO" not in HTML   # was a fixed figure
 
     # Vessel drill-down cadence disclosure and unlisted particulars fallbacks
     assert "Live Telemetry:</strong> Real-Time Stream &amp; Daily AIS Feeds" in HTML
     assert "Commercial Registry:</strong> Signal Ocean (Monthly Reconciled)" in HTML
-    assert "Builder Unlisted in Signal Commercial Tier" in HTML
-    assert "International Commercial Registry" in HTML
+    assert "Not in the Signal registry" in HTML   # flag / yard are not in the registry: say so
+    assert "International Commercial Registry" not in HTML
 
 

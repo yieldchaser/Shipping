@@ -455,8 +455,8 @@ def main():
             'bab_el_mandeb_diverted_pct': red_sea_bab['baseline_change_pct'] if red_sea_bab else None,
             'suez_canal_diverted_pct': suez['baseline_change_pct'] if suez else None,
             'cape_of_good_hope_surge_pct': round(((cape['avg_2026'] - cape['normal_baseline_daily']) / cape['normal_baseline_daily']) * 100, 1) if (cape and cape.get('normal_baseline_daily')) else None,
-            'implied_additional_voyage_days': 14.5,
-            'implied_tonne_mile_expansion_pct': 28.4
+            'implied_additional_voyage_days': None,   # not measured here (was a fixed 14.5 shown as data)
+            'implied_tonne_mile_expansion_pct': None   # not measured here (was a fixed 28.4)
         },
         'panama_recovery': {
             'current_daily_avg': panama['avg_2026'] if panama else None,
