@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08 13:27:31.092185",
+ "generated_utc": "2026-12-08 16:31:04.151161",
  "method": "score vs forward rate returns since 2010; spearman rank corr; regime-bucket hit rates; score-quantile cut calibration; tilt read off sign of fwd13 rho",
  "horizons_weeks": [
   4,
@@ -500,7 +500,7 @@
       "decile": 8,
       "score_min": 66.6,
       "score_max": 75.5,
-      "mean_fwd13": 0.35,
+      "mean_fwd13": 0.36,
       "n": 77
      },
      {

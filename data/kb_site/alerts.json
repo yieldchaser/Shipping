@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08 13:27:36.395284",
+ "generated_utc": "2026-12-08 16:31:11.856011",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
@@ -900,10 +900,10 @@
    "segment": "all_shipping",
    "as_of": "2026-12-11",
    "title": "All Shipping Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.379 P(peak)=0.621.",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.378 P(peak)=0.622.",
    "evidence": [
-    "P(trough) crossed to 0.379",
-    "P(peak) crossed to 0.621"
+    "P(trough) crossed to 0.378",
+    "P(peak) crossed to 0.622"
    ],
    "links": []
   },

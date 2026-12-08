@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08 13:27:35.801478",
+ "generated_utc": "2026-12-08 16:31:11.111025",
  "schema": "cycle_compass_v1",
  "method": "turning points: rolling 52w min/max + >=30% fwd 13w move, same-type >=52w apart; features point-in-time; primary signal is a rule-based z-score blend (expanding mean/std, direction-coded feature priors, sigmoid-calibrated); walk-forward logistic regression (annual retrain, train on past only) is blended 50/50 ONLY when the training sample has >=15 labelled troughs AND peaks (none do today), else pure z-blend; P(trough/peak within +/- 8 weeks); zone: Accumulate >=0.60, Distribute >=0.60, else Hold; zone_prob is the probability behind the call and borderline flags |P-0.60|<=0.05; lead_lag_weeks >0 means the signal led the turn",
  "turn_window_weeks": 8,
@@ -1295,12 +1295,12 @@
    "label": "All Shipping",
    "model_used": "z-blend",
    "zone": "Distribute",
-   "zone_prob": 0.621,
+   "zone_prob": 0.622,
    "zone_signal": "peak",
-   "distance_to_cut": 0.021,
+   "distance_to_cut": 0.022,
    "borderline": true,
-   "P_trough": 0.379,
-   "P_peak": 0.621,
+   "P_trough": 0.378,
+   "P_peak": 0.622,
    "drivers": [
     "rate_level high",
     "score high",
@@ -2165,7 +2165,7 @@
      0.418,
      0.388,
      0.425,
-     0.379
+     0.378
     ],
     "P_peak": [
      0.623,
@@ -2428,7 +2428,7 @@
      0.582,
      0.612,
      0.575,
-     0.621
+     0.622
     ],
     "zone": [
      "Distribute",
@@ -4813,12 +4813,12 @@
    "label": "Dry Bulk",
    "model_used": "z-blend",
    "zone": "Distribute",
-   "zone_prob": 0.618,
+   "zone_prob": 0.62,
    "zone_signal": "peak",
-   "distance_to_cut": 0.018,
+   "distance_to_cut": 0.02,
    "borderline": true,
-   "P_trough": 0.382,
-   "P_peak": 0.618,
+   "P_trough": 0.38,
+   "P_peak": 0.62,
    "drivers": [
     "score high",
     "rate_level high",
@@ -5855,7 +5855,7 @@
      0.456,
      0.398,
      0.4,
-     0.382
+     0.38
     ],
     "P_peak": [
      0.64,
@@ -6118,7 +6118,7 @@
      0.544,
      0.602,
      0.6,
-     0.618
+     0.62
     ],
     "zone": [
      "Distribute",
@@ -7767,12 +7767,12 @@
    "label": "Handysize",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.552,
+   "zone_prob": 0.551,
    "zone_signal": "peak",
-   "distance_to_cut": -0.048,
+   "distance_to_cut": -0.049,
    "borderline": true,
-   "P_trough": 0.448,
-   "P_peak": 0.552,
+   "P_trough": 0.449,
+   "P_peak": 0.551,
    "drivers": [
     "rate_level high",
     "score high",
@@ -8577,7 +8577,7 @@
      0.479,
      0.426,
      0.46,
-     0.448
+     0.449
     ],
     "P_peak": [
      0.607,
@@ -8837,7 +8837,7 @@
      0.521,
      0.574,
      0.54,
-     0.552
+     0.551
     ],
     "zone": [
      "Distribute",

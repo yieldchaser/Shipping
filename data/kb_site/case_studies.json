@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08 13:27:51.397950",
+ "generated_utc": "2026-12-08 16:31:38.346488",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 107,

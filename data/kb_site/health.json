@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08 13:27:28.028367",
+ "generated_utc": "2026-12-08 16:30:59.469815",
  "schema": "market_health_v2",
  "as_of": {
   "segments": {
@@ -94,7 +94,7 @@
     "capesize": "2026-12-02",
     "panamax": "2026-12-02",
     "supramax": "2026-12-02",
-    "handysize": "2026-12-07",
+    "handysize": "2026-12-08",
     "vlcc": "2026-12-04",
     "suezmax": "2026-12-04",
     "aframax": "2026-12-04",
@@ -107,7 +107,7 @@
     "capesize": "2026-12-02",
     "panamax": "2026-12-02",
     "supramax": "2026-12-02",
-    "handysize": "2026-12-07",
+    "handysize": "2026-12-08",
     "vlcc": "2026-12-04",
     "suezmax": "2026-12-04",
     "aframax": "2026-12-04",
@@ -8117,12 +8117,12 @@
   },
   "handysize": {
    "label": "Handysize",
-   "score": 72.3,
+   "score": 73.3,
    "regime": "Firm",
-   "score_4w_chg": 2.8,
+   "score_4w_chg": 3.7,
    "pillars": {
-    "spot_momentum": 67.2,
-    "rate_level": 87.1,
+    "spot_momentum": 69.2,
+    "rate_level": 87.3,
     "term_structure": null,
     "asset_values": null,
     "supply": null,
@@ -8155,9 +8155,9 @@
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 67.2,
+     "value": 69.2,
      "week": "2026-12-11",
-     "as_of": "2026-12-07",
+     "as_of": "2026-12-08",
      "source_path": "data/indices/handysize_historical.csv",
      "series": "BHSI index (col Index)",
      "method": "mean of two percentiles: 4-week and 13-week % rate change, each ranked vs the preceding 520 weekly values (current excluded)",
@@ -8169,9 +8169,9 @@
      }
     },
     "rate_level": {
-     "value": 87.1,
+     "value": 87.3,
      "week": "2026-12-11",
-     "as_of": "2026-12-07",
+     "as_of": "2026-12-08",
      "source_path": "data/indices/handysize_historical.csv",
      "series": "BHSI index (col Index)",
      "method": "percentile of the latest weekly (Friday, last obs) value vs the preceding 520 weekly values (current excluded; strict less-than rank; min min(156, max(52, n/2)) obs); weekly = last obs of each Friday-ending week",
@@ -8737,7 +8737,7 @@
      71.4,
      76.3,
      76.2,
-     72.3
+     73.3
     ],
     "pillars": {
      "spot_momentum": [
@@ -8998,7 +8998,7 @@
       66.7,
       69.1,
       72.4,
-      67.2
+      69.2
      ],
      "rate_level": [
       95.6,
@@ -9258,7 +9258,7 @@
       86.7,
       86.7,
       87.1,
-      87.1
+      87.3
      ],
      "term_structure": [
       null,
@@ -28453,12 +28453,12 @@
   },
   "dry_bulk": {
    "label": "Dry Bulk",
-   "score": 72.3,
+   "score": 73.3,
    "regime": "Firm",
-   "score_4w_chg": 8.1,
+   "score_4w_chg": 9.0,
    "pillars": {
-    "spot_momentum": 67.2,
-    "rate_level": 87.1,
+    "spot_momentum": 69.2,
+    "rate_level": 87.3,
     "term_structure": null,
     "asset_values": null,
     "supply": null,
@@ -28488,33 +28488,33 @@
       "segment": "handysize",
       "weight": 0.1,
       "effective_weight": 1.0,
-      "score": 72.3,
+      "score": 73.3,
       "n_pillars": 3
      }
     ],
-    "recomputed_score": 72.3,
+    "recomputed_score": 73.3,
     "member_pillars_weighted_mean": 3.0
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 67.2,
+     "value": 69.2,
      "week": "2026-12-11",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
      "members": [
       "handysize"
      ],
-     "as_of": "2026-12-07"
+     "as_of": "2026-12-08"
     },
     "rate_level": {
-     "value": 87.1,
+     "value": 87.3,
      "week": "2026-12-11",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
      "members": [
       "handysize"
      ],
-     "as_of": "2026-12-07"
+     "as_of": "2026-12-08"
     },
     "term_structure": {
      "value": null,
@@ -29079,7 +29079,7 @@
      62.1,
      63.7,
      65.8,
-     72.3
+     73.3
     ],
     "pillars": {
      "spot_momentum": [
@@ -29343,7 +29343,7 @@
       35.9,
       32.6,
       34.4,
-      67.2
+      69.2
      ],
      "rate_level": [
       91.8,
@@ -29606,7 +29606,7 @@
       87.4,
       84.8,
       87.7,
-      87.1
+      87.3
      ],
      "term_structure": [
       null,
@@ -34841,12 +34841,12 @@
   },
   "all_shipping": {
    "label": "All Shipping",
-   "score": 73.5,
+   "score": 74.0,
    "regime": "Firm",
-   "score_4w_chg": 10.6,
+   "score_4w_chg": 11.1,
    "pillars": {
-    "spot_momentum": 67.7,
-    "rate_level": 93.3,
+    "spot_momentum": 68.7,
+    "rate_level": 93.4,
     "term_structure": null,
     "asset_values": null,
     "supply": null,
@@ -34876,7 +34876,7 @@
       "segment": "dry_bulk",
       "weight": 4,
       "effective_weight": 0.5,
-      "score": 72.3,
+      "score": 73.3,
       "n_pillars": 3
      },
      {
@@ -34887,12 +34887,12 @@
       "n_pillars": 3
      }
     ],
-    "recomputed_score": 73.5,
+    "recomputed_score": 74.0,
     "member_pillars_weighted_mean": 3.0
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 67.7,
+     "value": 68.7,
      "week": "2026-12-11",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
@@ -34903,7 +34903,7 @@
      "as_of": "2026-12-07"
     },
     "rate_level": {
-     "value": 93.3,
+     "value": 93.4,
      "week": "2026-12-11",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
@@ -35477,7 +35477,7 @@
      62.2,
      64.6,
      64.6,
-     73.5
+     74.0
     ],
     "pillars": {
      "spot_momentum": [
@@ -35741,7 +35741,7 @@
       42.3,
       46.0,
       47.1,
-      67.7
+      68.7
      ],
      "rate_level": [
       78.6,
@@ -36004,7 +36004,7 @@
       82.7,
       81.6,
       83.1,
-      93.3
+      93.4
      ],
      "term_structure": [
       null,
