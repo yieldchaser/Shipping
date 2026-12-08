@@ -347,6 +347,9 @@ def build_bunker_summary():
             'lat': geo['lat'],
             'lon': geo['lon'],
             'latest_date': obs_date,
+            'latest_source': '',
+            'is_estimate': False,
+            'estimate_range': None,
             'vlsfo': None,
             'mgo': None,
             'ifo380': None,
@@ -382,12 +385,24 @@ def build_bunker_summary():
             target[pname] = _init_entry(pname, r['port_code'], obs_date, is_comp)
 
         p = target[pname]
-        if obs_date > p['latest_date']:
+        src = str(r.get('source', '') or '')
+        if obs_date > p['latest_date'] or (
+            obs_date == p['latest_date'] and p.get('latest_source') in ('', 'BunkerFuelPrices_Estimate') and src != 'BunkerFuelPrices_Estimate'
+        ):
             p['latest_date'] = obs_date
+            p['latest_source'] = src
+        elif not p.get('latest_source'):
+            p['latest_source'] = src
 
         p.setdefault('_gdate', {})[grade] = obs_date
-        p.setdefault('_gsrc', {})[grade] = str(r.get('source') or '')
-        if grade == 'VLSFO': p['vlsfo'] = price
+        p.setdefault('_gsrc', {})[grade] = src
+        if grade == 'VLSFO':
+            p['vlsfo'] = price
+            if src == 'BunkerFuelPrices_Estimate':
+                lo_e = sanitize_float(r.get('low_usd'), None)
+                hi_e = sanitize_float(r.get('high_usd'), None)
+                if lo_e is not None and hi_e is not None:
+                    p['_est_range'] = [lo_e, hi_e]
         elif grade in ['MGO', 'LSMGO']: 
             if p['mgo'] is None or grade == 'MGO': p['mgo'] = price
         elif grade in ['IFO380', 'HSFO']: p['ifo380'] = price
@@ -422,8 +437,11 @@ def build_bunker_summary():
                 continue   # an older daily row never overwrites a newer quote
             gd[grade] = d_obs
             matched_target.setdefault('_gsrc', {})[grade] = 'ShipAndBunker'   # daily feed = Ship & Bunker /prices
-            if d_obs > (matched_target['latest_date'] or ''):
+            if d_obs > (matched_target['latest_date'] or '') or (
+                d_obs == matched_target.get('latest_date') and matched_target.get('latest_source') == 'BunkerFuelPrices_Estimate'
+            ):
                 matched_target['latest_date'] = d_obs
+                matched_target['latest_source'] = 'ShipAndBunker_Daily'
             if grade == 'VLSFO': matched_target['vlsfo'] = price
             elif grade == 'MGO': matched_target['mgo'] = price
             elif grade == 'IFO380': matched_target['ifo380'] = price
@@ -446,6 +464,9 @@ def build_bunker_summary():
         ss, dv, dh = gd.get('SS'), gd.get('VLSFO'), gd.get('IFO380') or gd.get('HSFO')
         return bool(ss and dv and dh and ss < min(dv, dh))
     for p in list(ports_dict.values()) + list(composites_dict.values()):
+        p['is_estimate'] = (p.get('latest_source') == 'BunkerFuelPrices_Estimate')
+        est_rng = p.pop('_est_range', None)
+        p['estimate_range'] = est_rng if p['is_estimate'] else None
         if p['vlsfo'] and p['ifo380'] and (p['hi5_spread'] is None or p['hi5_spread'] == 0 or _ss_older(p)):
             p['hi5_spread'] = round(p['vlsfo'] - p['ifo380'], 2) if _same_week(p) else None
         if p['is_composite']:
@@ -938,7 +959,7 @@ def build_bunker_summary():
             'grades': ['VLSFO', 'MGO', 'LSMGO', 'IFO380', 'SS_Hi5', 'BIO', 'LNG', 'MEOH', 'EUA_Carbon'],
             'sources': ['Ship & Bunker RPC Archive + PORT_CHART (18 series daily)',
                         'CPC Corporation Taiwan Open Data XML (dataset 25578)',
-                        'BunkerFuelPrices (53 non-S&B ports spot + daily digests + 13w weekly history)',
+                        'BunkerFuelPrices (53 non-S&B ports spot + daily digests + 13w weekly history + 38 distance-weighted VLSFO estimates)',
                         'Bulugo JSON (50 non-S&B ports)', 'OilMonster regional tables',
                         'MABUX free daily sample',
                         'Bunker Index BIX Suites', 'MPA Singapore', 'Port of Rotterdam Authority', 'USDA AMS'],
