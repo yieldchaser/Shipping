@@ -366,7 +366,17 @@ def cmd_deploy(a) -> int:
     if branch in ("main", "HEAD"):
         print("refused: work on a branch (git checkout -B summaries/<date> origin/main), not on main")
         return 1
-    changed = [l[3:] for l in sh("git", "status", "--porcelain").splitlines() if l.strip()]
+    # -z: NUL-separated, unquoted paths; sh() strips the output, so never slice a fixed width
+    raw = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=REPO,
+                         check=True, capture_output=True, text=True).stdout
+    changed, recs = [], raw.split("\0")
+    while recs:
+        r = recs.pop(0)
+        if len(r) > 3:
+            changed.append(r[3:])
+            if r[0] in "RC" and recs:
+                changed.append(recs.pop(0))   # rename/copy: the source path follows
+    changed = [p.replace("\\", "/") for p in changed]
     bad = [p for p in changed if not p.startswith(ALLOWED_PATHS) and not p.startswith(".work/")]
     if bad:
         print("refused: files outside the Library are modified; revert or commit them separately:\n  " + "\n  ".join(bad))
