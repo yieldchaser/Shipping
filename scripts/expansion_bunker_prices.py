@@ -61,12 +61,16 @@ HEAL_DAYS = 30
 PAGE_PAUSE_S = 1.5   # be polite: 14 small page loads, one after another
 
 # CSV slug -> page carrying that series' PORT_CHART (paths from the site's own
-# PORTS_DATA list). Paywalled ports have no PORT_CHART; these 14 are free.
+# PORTS_DATA list). Paywalled ports have no PORT_CHART; these 18 are free.
 CHART_PAGES = {
     'singapore': '/prices/apac/sea/sg-sin-singapore',
     'hong_kong': '/prices/apac/ea/cn-hok-hong-kong',
     'rotterdam': '/prices/emea/nwe/nl-rtm-rotterdam',
+    'antwerp': '/prices/emea/nwe/be-anr-antwerp',
     'fujairah': '/prices/emea/me/ae-fjr-fujairah',
+    'gibraltar': '/prices/emea/med/gi-gib-gibraltar',
+    'istanbul': '/prices/emea/med/tr-ist-istanbul',
+    'piraeus': '/prices/emea/med/gr-pir-piraeus',
     'houston': '/prices/am/usgac/us-hou-houston',
     'new_york': '/prices/am/namatl/us-nyc-new-york',
     'la_/_long_beach': '/prices/am/nampac/us-lax-la-long-beach',
@@ -92,7 +96,11 @@ PORT_NAME_MAP = {
     'singapore': 'singapore',
     'hong_kong': 'hong_kong',
     'rotterdam': 'rotterdam',
+    'antwerp': 'antwerp',
     'fujairah': 'fujairah',
+    'gibraltar': 'gibraltar',
+    'istanbul': 'istanbul',
+    'piraeus': 'piraeus',
     'houston': 'houston',
     'new_york': 'new_york',
     'la_/_long_beach': 'la_/_long_beach',

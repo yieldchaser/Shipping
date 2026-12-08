@@ -30,7 +30,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        pip install requests beautifulsoup4 pandas lxml holidays numpy playwright pyarrow fastparquet
+        pip install requests beautifulsoup4 pandas lxml holidays numpy playwright pyarrow fastparquet openpyxl
         playwright install --with-deps chromium
 
     - name: Pull latest before run
@@ -54,6 +54,10 @@ jobs:
     - name: Run SGX Iron Ore forward curve & restocking sync
       continue-on-error: true
       run: python scripts/scrapers/fetch_sgx_iron_ore.py
+
+    - name: Fetch 3-month T-bill rate (ETF cash collateral yield)
+      continue-on-error: true
+      run: python scripts/scrapers/fetch_tbill_rate.py
 
     - name: Fetch live ETF quotes
       continue-on-error: true
@@ -88,8 +92,13 @@ jobs:
       run: python scripts/expansion_bunker_prices.py || true
 
     - name: Run Bunker spot pipeline refresh
+      # The RPC endpoint (shipandbunker.com/a/.json) answers 403 to server-side
+      # clients; `--mode spot` now collects all 4 verified public sources into
+      # bunker_master_historical.csv (Ship & Bunker 18 PORT_CHART series,
+      # BunkerFuelPrices 65 ports spot + weekly history, Bulugo 62 ports, and
+      # MABUX free daily sample) before attempting best-effort RPC.
       continue-on-error: true
-      run: python -m bunker_pipeline.run_pipeline --mode spot || true
+      run: python -m bunker_pipeline.run_pipeline --mode free-sources || true
 
     - name: Run Bunker BIX benchmarks collector
       continue-on-error: true
@@ -115,6 +124,32 @@ jobs:
     - name: Build bunker frontend summary cache
       continue-on-error: true
       run: python scripts/bunkers/build_bunker_cache.py || true
+
+    - name: Check bunker spot feed freshness
+      # The spot scraper runs with `|| true` so one blocked fetch never fails
+      # the whole daily run — but that also let the feed sit at 2026-10-26 for
+      # six weeks without anyone noticing. Warn loudly when the latest quote in
+      # bunker_prices_daily.csv is older than 3 days; do not fail the job.
+      continue-on-error: true
+      run: |
+        python - <<'PY'
+        import csv, datetime, sys
+        path = 'data/bunkers/bunker_prices_daily.csv'
+        try:
+            with open(path, encoding='utf-8') as f:
+                dates = [r['date'] for r in csv.DictReader(f) if r.get('date')]
+        except FileNotFoundError:
+            print(f"::warning title=Bunker spot feed missing::{path} not found")
+            sys.exit(0)
+        if not dates:
+            print(f"::warning title=Bunker spot feed empty::no dated rows in {path}")
+            sys.exit(0)
+        latest = max(dates)
+        age = (datetime.date.today() - datetime.date.fromisoformat(latest)).days
+        if age > 3:
+            print(f"::warning title=Bunker spot feed stale::Latest Ship & Bunker port quote is {latest} ({age} days old). Check scripts/expansion_bunker_prices.py for changed markup or a block.")
+        else:
+            print(f"Bunker spot feed fresh: {latest} ({age}d)")
 
     - name: Flag a stalled bunker port feed
       # The spot step is allowed to fail so the rest of the daily run still
@@ -150,12 +185,33 @@ jobs:
       continue-on-error: true
       run: python scripts/verify/build_provenance_manifest.py
 
+    - name: End-to-end ingest freshness audit
+      # Per-publisher red/green panel: for every corpus publisher, is a fresh issue flowing
+      # fetched -> parsed -> tables -> series? Writes data/audit/e2e_freshness.json (the Research
+      # tab's "Pipeline health" footer). Runs --json-only so a red row annotates the run instead
+      # of blocking the daily indices/flows/bunker data; each red publisher is a separate fix lane.
+      if: "!cancelled()"
+      continue-on-error: true
+      run: |
+        python scripts/verify/e2e_freshness.py --json-only
+        python - <<'PY'
+        import json
+        d = json.load(open('data/audit/e2e_freshness.json'))
+        red = [p for p in d['publishers'] if p['overall'] == 'RED']
+        if red:
+            names = ", ".join(p['publisher'] for p in red)
+            print(f"::warning title=Pipeline health::e2e_freshness: {len(red)} publisher(s) RED - {names}")
+        else:
+            print(f"Pipeline health: all {len(d['publishers'])} publishers green end to end")
+        PY
+
     - name: Commit and push changes
       if: "!cancelled()"
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add data/indices/bdiy_historical.csv data/indices/cape_historical.csv data/indices/panama_historical.csv data/indices/suprama_historical.csv data/indices/handysize_historical.csv data/indices/cleantanker_historical.csv data/indices/dirtytanker_historical.csv data/indices/capital_link_*.csv data/futures/bdryff_history.csv data/futures/bwetff_history.csv data/etf/BDRY_Daily.csv data/etf/BWET_Daily.csv data/etf/live_quotes.json data/futures/sgx_cape_futures.csv data/futures/sgx_panamax_futures.csv data/futures/sgx_supramax_futures.csv data/futures/sgx_handysize_futures.csv data/futures/sgx_iron_ore_*.csv data/commodities/sgx_iron_ore_*.csv data/derived/iron_ore_restocking.csv data/etf/BDRY_flows.csv data/etf/BWET_flows.csv data/flows/BDRY_flows.json data/flows/BWET_flows.json data/flows/all_flows_summary.json docs/data/flows/all_flows_summary.json data/derived/time_charter_rates.csv data/derived/tanker_forward_curves.csv data/derived/tanker_forward_curves_history.csv docs/alibra_data/ data/derived/fearnpulse_dry_routes_full.csv data/derived/fearnleys_dry_routes_daily.json data/derived/fearnpulse_rates_full.csv data/derived/fearnleys_tanker_routes_daily.json data/derived/fearnleys_*.json data/derived/fearnleys_*.csv data/derived/time_charter_rates_fearnleys.csv data/derived/intermodal_tc_rates.csv data/derived/lng_charter_rates.csv data/derived/lpg_*.csv data/reports/fearnleys_reports_catalog.json data/clarksons/ data/views/ data/bunkers/ bunker_master_historical.csv data/provenance/manifest.json
+        git add data/indices/bdiy_historical.csv data/indices/cape_historical.csv data/indices/panama_historical.csv data/indices/suprama_historical.csv data/indices/handysize_historical.csv data/indices/cleantanker_historical.csv data/indices/dirtytanker_historical.csv data/indices/capital_link_*.csv data/futures/bdryff_history.csv data/futures/bwetff_history.csv data/etf/BDRY_Daily.csv data/etf/BWET_Daily.csv data/etf/live_quotes.json data/futures/sgx_cape_futures.csv data/futures/sgx_panamax_futures.csv data/futures/sgx_supramax_futures.csv data/futures/sgx_handysize_futures.csv data/futures/sgx_iron_ore_*.csv data/commodities/sgx_iron_ore_*.csv data/derived/iron_ore_restocking.csv data/etf/BDRY_flows.csv data/etf/BWET_flows.csv data/flows/BDRY_flows.json data/flows/BWET_flows.json data/flows/all_flows_summary.json docs/data/flows/all_flows_summary.json data/derived/time_charter_rates.csv data/derived/tanker_forward_curves.csv data/derived/tanker_forward_curves_history.csv docs/alibra_data/ data/derived/fearnpulse_dry_routes_full.csv data/derived/fearnleys_dry_routes_daily.json data/derived/fearnpulse_rates_full.csv data/derived/fearnleys_tanker_routes_daily.json data/derived/fearnleys_*.json data/derived/fearnleys_*.csv data/derived/time_charter_rates_fearnleys.csv data/derived/intermodal_tc_rates.csv data/derived/lng_charter_rates.csv data/derived/lpg_*.csv data/reports/fearnleys_reports_catalog.json data/clarksons/ data/views/ data/bunkers/ bunker_master_historical.csv data/provenance/manifest.json data/audit/e2e_freshness.json
+        if [ -f data/macro/tbill_3m.csv ]; then git add data/macro/tbill_3m.csv; fi
         if git diff --staged --quiet; then
           echo "No index/flow/alibra changes to commit."
           exit 0
@@ -189,3 +245,27 @@ jobs:
 
         echo "Failed to push after 3 attempts."
         exit 1
+
+    - name: End-to-end pipeline freshness gate
+      # Hard-fails the run when any publisher's fetched -> parsed -> tables -> series chain is RED,
+      # so a silent gap (a source fetched but never parsed, or parsed but never joined into its
+      # series) fails the run instead of vanishing into a commit. Runs AFTER the commit so the day's
+      # data still lands; a RED here needs a fix lane, surfaced in data/audit/e2e_freshness.json
+      # (written by the audit step above, committed above).
+      if: always()
+      run: |
+        python - <<'PY'
+        import json, os, sys
+        f = 'data/audit/e2e_freshness.json'
+        if not os.path.exists(f):
+            print(f"::warning title=Pipeline health::e2e_freshness.json missing - audit step did not run")
+            sys.exit(0)
+        d = json.load(open(f))
+        red = [p for p in d['publishers'] if p['overall'] == 'RED']
+        if red:
+            for p in red:
+                stages = ", ".join(k for k, v in p['stages'].items() if v['state'] == 'RED')
+                print(f"::error title=Pipeline health::{p['publisher']} RED at: {stages}")
+            sys.exit(f"e2e_freshness: {len(red)} publisher(s) RED - fix lane required")
+        print(f"Pipeline health: all {len(d['publishers'])} publishers green end to end")
+        PY
