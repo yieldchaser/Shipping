@@ -1,28 +1,28 @@
 {
  "schema": "intel_v1",
- "built_utc": "2026-12-08T19:54:48Z",
+ "built_utc": "2026-12-08T20:13:02Z",
  "market_as_of": "2026-12-11",
  "broker_week": "2026-12-04",
  "kb_through": "2026-12-05",
  "files": {
   "ask_playbook.json": {
-   "bytes": 92437,
-   "sha256": "533e08971e9c10d55dc45c397307b2f6c0d3f6f54d3383173344aeca2c691b4f",
+   "bytes": 92429,
+   "sha256": "d31804efdb879d9875c3145f02767c8b1e55545b4b67f419d4be70db390a09a2",
    "records": 29
   },
   "broker_pulse.json": {
-   "bytes": 150564,
-   "sha256": "53ef65e08261d63809059e60169db5e00880e0338703e90920ffd93f4a35d351",
+   "bytes": 153532,
+   "sha256": "592b25c864020a6a1f9a2d492ded9b623df6875b535b3268be6d1834819a0362",
    "records": 13
   },
   "cycle_score.json": {
-   "bytes": 510005,
-   "sha256": "f2e8972b1c40f1145d0af4d25c2fd6de7bef37fed01d199b70787a542badec27",
+   "bytes": 509824,
+   "sha256": "cd21ce66c36ab37058fcfdab73749e624749e2389bde25facf508ddd33e3cfa9",
    "records": 14
   },
   "library_digest.json": {
    "bytes": 39867,
-   "sha256": "07ecf802deacc219207dedc242efe331476e85c4bdf0305ab4c216bae0eba5e7",
+   "sha256": "f094dda82bb47b99c6b40f6c746eee90da3fb0b3518a3a51ef8941a16634638a",
    "records": 0
   },
   "library_pub/advanced_shipping.json": {
@@ -286,13 +286,13 @@
    "records": 272
   },
   "pulse_waves/aframax.json": {
-   "bytes": 182465,
-   "sha256": "30f26713460e5c3f21af4988e51d19af3d0939efecf949b715ecb9528bc7e627",
+   "bytes": 182464,
+   "sha256": "624e0c0e20cd943f9af8161ee5893463dddebc7d9dd7b732d6859347fc76e0f5",
    "records": 0
   },
   "pulse_waves/capesize.json": {
-   "bytes": 99299,
-   "sha256": "58cfedf3e0a5e093db60640a1eccc2192598f26279a45c873fcef319bae831ee",
+   "bytes": 99298,
+   "sha256": "ee36634614db1874a8db139b0313816db8d501ce4b63a78d0ba954c5d6b0fee6",
    "records": 0
   },
   "pulse_waves/container.json": {
@@ -306,8 +306,8 @@
    "records": 0
   },
   "pulse_waves/handysize.json": {
-   "bytes": 83955,
-   "sha256": "1acc92e1a623f4035503fd90241c275f5fc3ca6039a7328672980ea0f0dc0303",
+   "bytes": 83953,
+   "sha256": "bca3bdd96100d0d9d6c8f3e2f76acac71aa4047097b6f9dc472a0cd818456c50",
    "records": 0
   },
   "pulse_waves/lng.json": {
@@ -316,13 +316,13 @@
    "records": 0
   },
   "pulse_waves/mr_clean.json": {
-   "bytes": 165924,
-   "sha256": "fba2c269ffea7f6d63921fcd481b606365e4ed52640ffafb92fd37cbae8eac50",
+   "bytes": 165925,
+   "sha256": "6a2cdee3f5f81db59e01a09755e0743a6c46a595e38d67d09b195f86683f293b",
    "records": 0
   },
   "pulse_waves/panamax.json": {
-   "bytes": 96304,
-   "sha256": "e4bfffbb78c83b354f48b81d329adbcbb3df46152c3c6412281a771cebd328c0",
+   "bytes": 96302,
+   "sha256": "f11f54126dcf1c03a524695eb5bc61f224218f7e18e6d7b3ed67397f895a2ab5",
    "records": 0
   },
   "pulse_waves/sp.json": {
@@ -331,18 +331,18 @@
    "records": 0
   },
   "pulse_waves/suezmax.json": {
-   "bytes": 175378,
-   "sha256": "12d4182fa33ff3468ff94c469f10d09529dfd1e6cb98924017230351635d5779",
+   "bytes": 175380,
+   "sha256": "7dea0a46a97eed7acb6533ef82539d67e920e889b182f56e47740aba74dfa43b",
    "records": 0
   },
   "pulse_waves/supramax.json": {
-   "bytes": 96347,
-   "sha256": "29983b734db2439df6a4e107c0018e964a133378799dae5c71cdce917fb7c3cb",
+   "bytes": 96345,
+   "sha256": "0e131751106d34587fa309c7e8bbf64a0900d4322ffc9865ba9e94ddf7734637",
    "records": 0
   },
   "pulse_waves/vlcc.json": {
-   "bytes": 182502,
-   "sha256": "27a7c543e667ce9c1ac064974b03fab07c7687c86efd9c263b36bc099a91c50a",
+   "bytes": 182500,
+   "sha256": "98549dff01660f15fd5d800207df7906dffb72ffdf82fcf44eb53bd646f7c0cc",
    "records": 0
   },
   "pulse_waves/vlgc.json": {
@@ -417,12 +417,12 @@
   },
   "replay.json": {
    "bytes": 79668,
-   "sha256": "ee87ba0ed6b3add53983b074f2577f134439cdbd1eee986d312cbeb4638c1ea0",
+   "sha256": "30a7011c33d581ecf224f00533a0352fb84cd6c5f30abe66992c62e5caed6038",
    "records": 13
   },
   "rulebook.json": {
    "bytes": 195895,
-   "sha256": "7d54ca6b97a77df33f257f3804d32224666b75b7b311ba4e46cac9295ed40214",
+   "sha256": "228bda899226f6a49b55055a24abb1aefcb041d67a9afe7ca52708f887319bc6",
    "records": 65
   },
   "search/library.json": {
@@ -431,128 +431,128 @@
    "records": 19695
   },
   "search/voice_2004.json": {
-   "bytes": 122894,
-   "sha256": "a69fb06b266acb32364360d2f0116f68179acc41aca96921694527409e552a0b",
+   "bytes": 122882,
+   "sha256": "a3f207efd09c2fffb4117b74be189275952a3fadcc86c01a61fb1d7bc709bf09",
    "records": 270
   },
   "search/voice_2005.json": {
-   "bytes": 87770,
-   "sha256": "80a2d10406c22c74fe7a9e14eb0380bdaf7ab2bb8547cb5306284c84df8c5c67",
-   "records": 206
+   "bytes": 91805,
+   "sha256": "6016390fd66bb305cc5df05b6850e711ac74f31a2ca7dd8e295cf6695016be2d",
+   "records": 218
   },
   "search/voice_2006.json": {
-   "bytes": 87884,
-   "sha256": "6cbc65ab08b3d869e90b6ba9af12ae61f7945843f2c1048b8f59106a9bea4600",
-   "records": 188
+   "bytes": 89530,
+   "sha256": "178c582252e76c704a8b5ab048d2bd843ea7aca4c381eec763b79e07ac0521a3",
+   "records": 192
   },
   "search/voice_2007.json": {
    "bytes": 64338,
-   "sha256": "2f7f236bf2aa0537489482622480233c5b9afca378d079b8520e443ba01b3b86",
+   "sha256": "41015a734ea34e1a31587eba91d72e147236d9d64fba509b8261da7b3530d9fe",
    "records": 139
   },
   "search/voice_2008.json": {
    "bytes": 75661,
-   "sha256": "2069030c9477f28f1091f19c2931ef89c61e927965a3bf2c55ec4af5a0e42e5c",
+   "sha256": "d6496596b0588deb2cd319e1052da363fd78afbbba6d9a60667919f964bf6df5",
    "records": 169
   },
   "search/voice_2009.json": {
    "bytes": 92340,
-   "sha256": "4539111337191bfcddce664f987ed83030fb92ae47f0deed620a66ad263a95c5",
+   "sha256": "4269c2d3c8b8f209a5b650e1c6256137aa9d2e7cebc563499938ea33c36bba96",
    "records": 197
   },
   "search/voice_2010.json": {
-   "bytes": 108825,
-   "sha256": "1cb2e090f5165908ae9c156dbab2a25ead2b2a4cabdd1da3594925afbe31616f",
+   "bytes": 108813,
+   "sha256": "eb7d85ecb540591f886d2b1835e0b248b97cb851b3c26f077b460e4d1bb6ad26",
    "records": 204
   },
   "search/voice_2011.json": {
-   "bytes": 123364,
-   "sha256": "7c5ac1669d4aede306e4e419665f7dfda12d21646639487e23dd9ed4dc3c261f",
-   "records": 222
+   "bytes": 126034,
+   "sha256": "b2d6ed29be542b4116e64e6ee203aa17fc64c2bacf46af0e8945ea75c0b19483",
+   "records": 226
   },
   "search/voice_2012.json": {
-   "bytes": 110228,
-   "sha256": "49c52f1f250c402af2ca391b223c63f9d637c150cd87cc094da68812db4cf2b2",
-   "records": 205
+   "bytes": 111170,
+   "sha256": "40dad58cb63579add862a2a83cf4fb3572a9fc7bcdacaf7669bf38cc9ae66e03",
+   "records": 207
   },
   "search/voice_2013.json": {
-   "bytes": 107951,
-   "sha256": "e239d45f1f2bd5ffafaaad731a8896e8d1e7a5cf13ff599818f5bd070cf491ab",
-   "records": 212
+   "bytes": 109313,
+   "sha256": "4d769583aa8fd6a7522d6e5fa509df3091122d6ce22a91e4b9d838e0499dfdd6",
+   "records": 214
   },
   "search/voice_2014.json": {
-   "bytes": 107552,
-   "sha256": "bb0a9919655bfbfabf1b22bcd6e757c9aefebc69609b33a245996a00d20440af",
-   "records": 206
+   "bytes": 108323,
+   "sha256": "3418cdd22aeaf4d6339822f09a0514913f7e856f9f53fa64f02babe54080fe63",
+   "records": 207
   },
   "search/voice_2015.json": {
    "bytes": 381438,
-   "sha256": "cf4e79d81a46c4cd1066b19229b41d8ec90feb6d5bf02ea43489064bcccf1b32",
+   "sha256": "a45fb12177e0ba2409c1fca3d5cbade9f5499a00e6f526c8be65fb9ee1103088",
    "records": 609
   },
   "search/voice_2016.json": {
-   "bytes": 398897,
-   "sha256": "a4942588a45c73bf5d6e447ecc453a482c3007b1a569d925bfe5aea526d6a3b7",
-   "records": 612
+   "bytes": 400422,
+   "sha256": "61bf25b03412567fc0b2531b566761b46d8ed3edcae46ff67bde0bf8b6b078cb",
+   "records": 614
   },
   "search/voice_2017.json": {
-   "bytes": 398936,
-   "sha256": "410aa22e59ff7a1588887eb486fb94fa01c5015f2eef5f3235b6c52791aca2ac",
-   "records": 610
+   "bytes": 401601,
+   "sha256": "33270ea57866cfc3c6d059c40dca676ac22f50f5944fadb4442152c838fe8d57",
+   "records": 614
   },
   "search/voice_2018.json": {
    "bytes": 388465,
-   "sha256": "2515c4ff2659522b4a1e8fef7a5b375264d77a8d02f262e5b2ee14a6053955db",
+   "sha256": "4a33957ef52fcc9d2de3015649adfe8160dbc2b0f405a5cee3fe686189ee9b99",
    "records": 622
   },
   "search/voice_2019.json": {
    "bytes": 715928,
-   "sha256": "1fdb4f575cdd84b3d16b3a20af3a3d10d814206f4577d347b5d07a531598a9aa",
+   "sha256": "4199f3faef98db381e57d443e48c17d548849d6cf9e77806552da0e3c30a4831",
    "records": 1091
   },
   "search/voice_2020.json": {
-   "bytes": 907742,
-   "sha256": "a6a1dc5090cdb3a30b3489cd77489ce76f463b94db78f6fa6a6a77bc6438a667",
+   "bytes": 907738,
+   "sha256": "4e8096af8540d4d4a092ccca5564a42f898061f0313fb05caf45ac638e960727",
    "records": 1395
   },
   "search/voice_2021.json": {
    "bytes": 1954654,
-   "sha256": "c0a226b8615f8f899a6f0c55b215448eb6f24c52fcd977d7ed0cd95c5bdb055e",
+   "sha256": "499d6798029e8f3b1ce814dc493a8b7792ced72c333f11820e6832b12ab73993",
    "records": 3145
   },
   "search/voice_2022.json": {
-   "bytes": 3086177,
-   "sha256": "331e1669f0fce29f11423564263596d391c3d50a2673a8e78142a13163a352fe",
-   "records": 5276
+   "bytes": 3086906,
+   "sha256": "8756a5dce47d954ca09a222d6c77e58549f2628495980864ebf4981e5ba8b49d",
+   "records": 5277
   },
   "search/voice_2023.json": {
-   "bytes": 3680468,
-   "sha256": "422c24ceb503fdba96eba81eb91c714c98f858075c9016e0759a7caf6bca6b2f",
-   "records": 6377
+   "bytes": 3686320,
+   "sha256": "6810e3b8ccb6869744f575cb6b68c1cdce4f57223ff9cc61f4be14f73cadf5ed",
+   "records": 6385
   },
   "search/voice_2024.json": {
    "bytes": 4309878,
-   "sha256": "fdbf3c8026519165820282d2529f5efa71b4623a92ec53614517f177fccef1c0",
+   "sha256": "17e51e622a7b5587da9aca33c6dc942213685100761f9239a31379a9093f2956",
    "records": 7516
   },
   "search/voice_2025.json": {
-   "bytes": 4386689,
-   "sha256": "a9b09cff9d84f7fc3ac6fcd0ef6c343d74224dad9064bc74944fd94da3c29f93",
-   "records": 7576
+   "bytes": 4388180,
+   "sha256": "099e8c7eafb9378fce3ee38488a5c24c3884702e821697221eec10824b8cd7ea",
+   "records": 7578
   },
   "search/voice_2026.json": {
-   "bytes": 4790004,
-   "sha256": "f7040f1e99738c515774f514410ccf981752daa9bcad8085ba8b3531d2511e88",
-   "records": 8367
+   "bytes": 4791283,
+   "sha256": "498316d0fd4e5412a799a5693f16c4d83fcd253cd8887f79fee8b179880d3229",
+   "records": 8369
   },
   "today_call.json": {
-   "bytes": 24112,
-   "sha256": "10910fa88ad8d6a68db0317c21f26ba42c0d3fd50dce549594f25d6b369e9182",
+   "bytes": 24113,
+   "sha256": "44eaa39b135dea387e9d15b1ec2a99201a97f58b27b9eeabeb2f87d5ca06bb51",
    "records": 0
   },
   "track_record.json": {
-   "bytes": 104732,
-   "sha256": "fb7a9f760d13e48abaaa78cd58467959f6732fd0064ca6985fee71ef3636125d",
+   "bytes": 105200,
+   "sha256": "92ce9bd51c6dd97d3371fa97e702048cfea74473e9f5d64f11fd9323085db714",
    "records": 0
   }
  }
