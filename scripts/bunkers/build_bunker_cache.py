@@ -469,6 +469,14 @@ def build_bunker_summary():
         p['estimate_range'] = est_rng if p['is_estimate'] else None
         if p['vlsfo'] and p['ifo380'] and (p['hi5_spread'] is None or p['hi5_spread'] == 0 or _ss_older(p)):
             p['hi5_spread'] = round(p['vlsfo'] - p['ifo380'], 2) if _same_week(p) else None
+        # A quoted Hi-5 more than a week older than the VLSFO beside it is not
+        # today's spread: Amsterdam paired a 12-08 VLSFO estimate with an
+        # October Hi-5 of $76. An estimated VLSFO never makes a Hi-5 either.
+        _gd = p.get('_gdate') or {}
+        if p['hi5_spread'] is not None and (p['is_estimate'] or (
+                _gd.get('SS') and _gd.get('VLSFO') and p['hi5_spread'] != round((p['vlsfo'] or 0) - (p['ifo380'] or 0), 2)
+                and (pd.to_datetime(_gd['VLSFO']) - pd.to_datetime(_gd['SS'])).days > 7)):
+            p['hi5_spread'] = None
         if p['is_composite']:
             continue
         p['spread_vs_singapore'] = round(p['vlsfo'] - singapore_vlsfo, 2) if (p['vlsfo'] and singapore_vlsfo) else None
@@ -500,15 +508,19 @@ def build_bunker_summary():
     # nearest VLSFO obs on/before (latest - 7 days). 0.0 when history is
     # insufficient. Never fabricated: both endpoints are real master rows.
     try:
-        _v = df_master[df_master['grade'] == 'VLSFO'][['port_name', 'observation_date', 'price_usd']].copy()
+        _v = df_master[df_master['grade'] == 'VLSFO'][['port_name', 'observation_date', 'price_usd', 'source']].copy()
+        # Estimate rows and observed quotes are separate series: Montevideo's
+        # 12-08 estimate against its 10-23 Ship & Bunker quote showed -$357.
+        _v['_est'] = _v['source'].astype(str).eq('BunkerFuelPrices_Estimate')
         _v['observation_date'] = pd.to_datetime(_v['observation_date'], errors='coerce')
         _v['price_usd'] = pd.to_numeric(_v['price_usd'], errors='coerce')
         _v = _v.dropna(subset=['observation_date', 'price_usd']).sort_values(['port_name', 'observation_date'])
         for pname, p in {**ports_dict, **composites_dict}.items():
-            _g = _v[_v['port_name'] == pname][['observation_date', 'price_usd']]
+            _pv = _v[_v['port_name'] == pname]
+            _g = _pv[_pv['_est'] == bool(p.get('is_estimate'))][['observation_date', 'price_usd']]
             # The daily feed carries the newest quotes for the ports it covers;
             # without it the 8 live ports showed an October change as "7D".
-            _dv = daily_vlsfo.get(p['name'])
+            _dv = None if p.get('is_estimate') else daily_vlsfo.get(p['name'])
             if _dv:
                 _g = pd.concat([_g, pd.DataFrame({'observation_date': pd.to_datetime([d for d, _ in _dv]),
                                                    'price_usd': [x for _, x in _dv]})])
