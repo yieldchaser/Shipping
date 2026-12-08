@@ -5926,6 +5926,7 @@
       padding: 1px 5px;
       cursor: help;
     }
+    .leaflet-top.leaflet-left .tm-home-ctl, .leaflet-top.leaflet-left .tm-clear-overlay { margin-top: 4px; }
     .tm-clear-overlay a { font-size: 14px; font-weight: 700; color: #f85149 !important; }
     .bunker-est-pill {
       font-family: 'IBM Plex Mono', monospace;
@@ -17290,7 +17291,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <button class="cp-toggle-btn" data-grade="bio" onclick="setBunkerChartGrade('bio')" data-tooltip="B24 biofuel blend spot price ($/MT).">Biofuel (B24)</button>
               </div>
               <div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:IBM Plex Mono, monospace;">
-                Source: Ship &amp; Bunker port archive (510k quotes, to 2026-10-26) + its daily prices page (8 ports and the regional averages since)
+                Source: Ship &amp; Bunker port archive (to 2026-10-26) and its daily prices page (8 ports + regional averages); since late Oct also Bulugo, BunkerFuelPrices, OilMonster, MABUX and CPC Taiwan quotes
               </div>
             </div>
 
@@ -24900,7 +24901,8 @@ function buildMaster() {
       <th>5D Chg%</th>
     </tr></thead><tbody>`;
 
-      for (let i = 0; i < displayRows.length; i++) {
+      // Newest session first: the table read oldest-to-newest, so the latest move sat at the bottom.
+      for (let i = displayRows.length - 1; i >= 0; i--) {
         const row = displayRows[i];
         const allIdx = startIdx + i;
         const prevRow = allIdx > 0 ? allRows[allIdx - 1] : null;
@@ -44976,6 +44978,8 @@ function initTrackingMap() {
     disruptionMarkersLayer = L.layerGroup().addTo(trackingMap);
     activeVesselTrackLayer = L.layerGroup().addTo(trackingMap);
 
+    addMapHomeControl(trackingMap, [20, 25], 3);
+
     // A plotted ship track or route used to stay until the page was reloaded.
     // This button appears under the zoom buttons while one is drawn; Esc does the same.
     var ClearCtl = L.Control.extend({
@@ -46031,6 +46035,7 @@ function clearPortHighlightOnMap() {
   }
   var banner = document.getElementById('mapPortRadarHud');
   if (banner) banner.style.display = 'none';
+  if (typeof updateTrackingClearControl === 'function') updateTrackingClearControl();
 }
 window.clearPortHighlightOnMap = clearPortHighlightOnMap;
 
@@ -46244,6 +46249,7 @@ function highlightPortOnMap(meta) {
   });
 
   activePortHighlightLayer = group;
+  if (typeof updateTrackingClearControl === 'function') updateTrackingClearControl();
   activePortHighlightLayer.addTo(window.trackingMap);
 
   // Render on-map Port Radar HUD banner
@@ -47038,17 +47044,40 @@ function centerVesselOnMap() {
 }
 window.centerVesselOnMap = centerVesselOnMap;
 
+// Home button under a map's zoom buttons: back to the opening world view after
+// zooming into a port or a ship (both maps had no way back but zooming out by hand).
+window.addMapHomeControl = function (map, center, zoom) {
+  var Home = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd: function () {
+      var wrap = L.DomUtil.create('div', 'leaflet-bar tm-home-ctl');
+      var a = L.DomUtil.create('a', '', wrap);
+      a.href = '#';
+      a.title = 'Back to world view';
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-label', 'Back to world view');
+      a.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-2px"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>';
+      L.DomEvent.disableClickPropagation(wrap);
+      L.DomEvent.on(a, 'click', function (e) { L.DomEvent.preventDefault(e); map.closePopup(); map.flyTo(center, zoom, { duration: 0.8 }); });
+      return wrap;
+    }
+  });
+  return new Home().addTo(map);
+};
+
 // Show the map's clear button only while a ship track or a route is drawn.
 function updateTrackingClearControl() {
   var ctl = window.__tmClearCtl;
   if (!ctl || !ctl.getContainer()) return;
-  var on = (activeVesselTrackLayer && activeVesselTrackLayer.getLayers().length > 0) ||
+  var on = (typeof activePortHighlightLayer !== 'undefined' && activePortHighlightLayer) ||
+           (activeVesselTrackLayer && activeVesselTrackLayer.getLayers().length > 0) ||
            (typeof activeRoutePolyline !== 'undefined' && activeRoutePolyline && window.trackingMap && trackingMap.hasLayer(activeRoutePolyline));
   ctl.getContainer().style.display = on ? '' : 'none';
 }
 function clearTrackingMapOverlays() {
   if (!window.trackingMap) return;
   if (activeVesselTrackLayer) activeVesselTrackLayer.clearLayers();
+  if (typeof clearPortHighlightOnMap === 'function') clearPortHighlightOnMap();
   if (typeof activeRoutePolyline !== 'undefined' && activeRoutePolyline) { trackingMap.removeLayer(activeRoutePolyline); activeRoutePolyline = null; }
   if (typeof activeCapePolyline !== 'undefined' && activeCapePolyline) { trackingMap.removeLayer(activeCapePolyline); activeCapePolyline = null; }
   trackingMap.closePopup();
@@ -47063,10 +47092,13 @@ document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
   var tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  var bm = document.getElementById('bunkerPortDetailModal');
-  if (bm && bm.style.display !== 'none' && typeof closeBunkerPortDetail === 'function') { closeBunkerPortDetail(); return; }
-  var vm = document.getElementById('vesselModalBackdrop');
-  if (vm && vm.style.display !== 'none' && typeof closeVesselModal === 'function') { closeVesselModal(); return; }
+  var dialogs = [['bunkerPortDetailModal', 'closeBunkerPortDetail'], ['vesselModalBackdrop', 'closeVesselModal'],
+                 ['etfContractDetailModal', 'closeContractDetailModal'], ['decisionTicketModal', 'closeDecisionTicketModal'],
+                 ['fearnFxModal', 'closeFearnFxModal'], ['fearnMusModal', 'closeFearnMusModal']];
+  for (var i = 0; i < dialogs.length; i++) {
+    var el = document.getElementById(dialogs[i][0]), fn = window[dialogs[i][1]];
+    if (el && el.style.display && el.style.display !== 'none' && typeof fn === 'function') { fn(); return; }
+  }
   if (!window.trackingMap) return;
   var c = trackingMap.getContainer();
   if (!c || !c.offsetParent) return;   // Tracking tab not visible
@@ -47984,10 +48016,10 @@ function renderDisruptionFeed() {
     card.style.cssText = 'border:1px solid var(--border); border-radius:6px; padding:8px 10px; background:var(--bg); cursor:pointer;';
     var lvlCls = (d.alertlevel === 'RED') ? 'status-badge-anchor' : 'class-badge';
     var nPorts = parseInt(d.n_affectedports, 10) || (d.affectedPortIds || []).length || 0;
-    var pinBtn = (d.lat != null && d.lon != null) ? '<button class="cp-toggle-btn" style="font-size:var(--fs-micro); padding:2px 7px;" onclick="event.stopPropagation(); flyToDisruption(\'' + d.eventid + '\')" data-tooltip="Fly the map to this event\u2019s recorded location.">Pin</button>' : '';
+    var pinBtn = (d.lat != null && d.lon != null) ? '<button class="cp-toggle-btn" style="font-size:var(--fs-micro); padding:2px 7px;" onclick="event.stopPropagation(); flyToDisruption(\'' + d.eventid + '\')" data-tooltip="Fly the map to this event\u2019s recorded location and label it.">Locate</button>' : '';
     card.innerHTML = '<div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start; flex-wrap:wrap;">' +
       '<div><div style="font-weight:700; color:#fff; font-size:11.5px;">' + escapeHtml(d.eventname || d.eventid) + '</div>' +
-      '<div style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:2px;">' + escapeHtml(disruptionEventTypeLabel(d.eventtype)) + ' \u00b7 ' + escapeHtml(d.country || 'n/a') + ' \u00b7 ' + escapeHtml(d.fromdate || '') + ' \u2192 ' + escapeHtml(d.todate || '') + '</div>' +
+      '<div style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:2px;">' + [disruptionEventTypeLabel(d.eventtype), d.country, (d.fromdate || '') + ' \u2192 ' + (d.todate || 'ongoing')].filter(Boolean).map(escapeHtml).join(' \u00b7 ') + '</div>' +
       (d.severitytext ? '<div style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:3px; line-height:1.45;">' + escapeHtml(d.severitytext) + '</div>' : '') +
       '</div>' +
       '<div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">' +
@@ -48000,6 +48032,8 @@ function renderDisruptionFeed() {
     card.setAttribute('data-tooltip', ' ');
     card.setAttribute('data-tt-type', 'disruption-card');
     card.setAttribute('data-tt-event', d.eventid);
+    card.setAttribute('data-event-id', d.eventid);
+    if (String(d.eventid) === String(window.__activeDisruptionId || '')) card.style.borderColor = 'var(--accent)';
     card.addEventListener('click', function() { flyToDisruption(d.eventid); });
     list.appendChild(card);
   });
@@ -48009,7 +48043,16 @@ function flyToDisruption(eventid) {
   if (!d || !trackingMap) return;
   if (d.lat != null && d.lon != null) {
     trackingMap.flyTo([parseFloat(d.lat), parseFloat(d.lon)], 5, { duration: 1.0 });
+    // Label the event once the map lands: after flying, nothing said which of the
+    // pins was the one clicked.
+    var m = window.__disruptionMarkers && window.__disruptionMarkers[d.eventid];
+    if (m) trackingMap.once('moveend', function () { if (trackingMap.hasLayer(m)) m.openTooltip(); });
   }
+  // Mark the chosen card in the feed
+  window.__activeDisruptionId = d.eventid;
+  document.querySelectorAll('[data-event-id]').forEach(function (c) {
+    c.style.borderColor = String(c.getAttribute('data-event-id')) === String(d.eventid) ? 'var(--accent)' : 'var(--border)';
+  });
   if (trackingActiveSubView !== 'disruptions') setTrackingSubView('disruptions');
 }
 window.flyToDisruption = flyToDisruption;
@@ -48286,6 +48329,7 @@ function setTrackingSubView(subview) {
   if (subview !== 'portpage' && activePortHighlightLayer && window.trackingMap) {
     try { window.trackingMap.removeLayer(activePortHighlightLayer); } catch(e) {}
     activePortHighlightLayer = null;
+    if (typeof updateTrackingClearControl === 'function') updateTrackingClearControl();
   }
 
   if (subview === 'history') {
@@ -48892,9 +48936,9 @@ function plotDisruptionMarkers() {
     var color = d.ongoing ? '#f85149' : '#e3b341';
     var tt = '<strong>' + escapeHtml(d.eventname || d.eventid) + '</strong>' +
       (d.ongoing ? ' <span style="color:#f85149;">(ongoing)</span>' : ' <span style="color:#8b949e;">(ended)</span>') +
-      '<br>' + escapeHtml(disruptionEventTypeLabel(d.eventtype)) + ' \u00b7 ' + escapeHtml(d.country || '') +
-      '<br>' + escapeHtml(d.fromdate || '') + ' \u2192 ' + escapeHtml(d.todate || '') +
-      '<br>' + ((d.affectedPortIds || []).length) + ' affected ports';
+      '<br>' + [disruptionEventTypeLabel(d.eventtype), d.country].filter(Boolean).map(escapeHtml).join(' \u00b7 ') +
+      '<br>' + escapeHtml(d.fromdate || '') + ' \u2192 ' + escapeHtml(d.todate || 'ongoing') +
+      '<br>' + ((d.affectedPortIds || []).length) + ' affected port' + ((d.affectedPortIds || []).length === 1 ? '' : 's');
     var openEvent = function() {
       if (typeof setTrackingSubView === 'function') setTrackingSubView('disruptions');
       if (typeof flyToDisruption === 'function') flyToDisruption(d.eventid);
@@ -48909,6 +48953,7 @@ function plotDisruptionMarkers() {
       });
       ring.bindTooltip(tt, { sticky: true, opacity: 0.95 });
       ring.on('click', openEvent);
+      (window.__disruptionMarkers = window.__disruptionMarkers || {})[d.eventid] = ring;
       disruptionMarkersLayer.addLayer(ring);
       return;
     }
@@ -48923,6 +48968,7 @@ function plotDisruptionMarkers() {
     var marker = L.marker([lat, lon], { icon: customIcon });
     marker.bindTooltip(tt, { sticky: true, opacity: 0.95 });
     marker.on('click', openEvent);
+    (window.__disruptionMarkers = window.__disruptionMarkers || {})[d.eventid] = marker;
     disruptionMarkersLayer.addLayer(marker);
   });
 }
@@ -53603,6 +53649,7 @@ function initBunkerGeoMap() {
     });
 
     window.bunkerGeoMap = bunkerGeoMap;
+    if (typeof addMapHomeControl === 'function') addMapHomeControl(bunkerGeoMap, [20, 20], 3);
 
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 16,
@@ -53756,7 +53803,11 @@ function plotBunkerPortMarkers() {
   var hud = document.getElementById('bunkerMapHudDetail');
   if (hud) {
     if (ports.length === totalMaster) {
-      hud.textContent = totalMaster + ' Global Bunker Supply Ports Active';
+      // "212 ports active" read as 212 live prices; most are at an October quote.
+      var _cut = bunkerActiveCutoff();
+      var _nLive = allPorts.filter(function (p) { return !p.is_estimate && p.latest_date && p.latest_date >= _cut; }).length;
+      var _nEst = allPorts.filter(function (p) { return p.is_estimate; }).length;
+      hud.textContent = totalMaster + ' bunker ports · ' + _nLive + ' live' + (_nEst ? ' · ' + _nEst + ' estimated' : '');
     } else {
       var filterDesc = bunkersSelectedGrade !== 'all' ? (bunkersSelectedGrade === 'BIO' ? 'Biofuel (B24) Supply Hubs' : bunkersSelectedGrade + ' Grade') : (bunkersSelectedFreshness === 'active' ? 'Recently quoted' : (bunkersSelectedRegion !== 'all' ? bunkersSelectedRegion + ' Region' : 'Filtered'));
       hud.textContent = ports.length + ' of ' + totalMaster + ' Supply Ports Active (' + filterDesc + ')';
