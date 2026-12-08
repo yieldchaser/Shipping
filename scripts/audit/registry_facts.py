@@ -24,7 +24,7 @@ IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
 
 # days a source may go without a new issue before it is DUE; STALE beyond twice that
 ALLOWED_GAP = {
-    "Daily": 4, "Daily / Bi-weekly": 7, "Weekly": 10, "Bi-weekly": 21, "Monthly": 45,
+    "Daily": 4, "Daily / Bi-weekly": 7, "Weekly": 10, "Weekly (irregular)": 21, "Bi-weekly": 21, "Monthly": 45,
     "Continuous / Periodic": 120,
 }
 BACKLOG_WINDOW_DAYS = 120          # raw issues newer than this must have an MD
