@@ -1071,6 +1071,30 @@ def fetch_mabux_free(code_to_name: Optional[Dict[str, str]] = None) -> List[dict
     return all_records
 
 
+def drop_implausible_vlsfo(records: List[dict]) -> List[dict]:
+    """Drop aggregator VLSFO quotes at or below the same port's same-day IFO380.
+
+    VLSFO is a refined 0.5% S fuel and trades above 3.5% HSFO; BunkerFuelPrices marks such rows UNVERIFIED
+    on its own site (Tallinn VLSFO 493 = IFO380 493 on Bulugo, 2026-12-08). A VLSFO/MGO ratio test was
+    tried and rejected: high-MGO ports (Durban MGO 2,301, Baltic ~1,400) tripped it on real quotes.
+    Ship & Bunker rows are never dropped. Other grades are kept.
+    """
+    day = {}
+    for r in records:
+        day.setdefault((r["port_code"], r["observation_date"]), {}).setdefault(r["grade"], r["price_usd"])
+    kept = []
+    for r in records:
+        if r["grade"] == "VLSFO" and not str(r.get("source", "")).startswith("ShipAndBunker"):
+            g = day[(r["port_code"], r["observation_date"])]
+            hsfo = g.get("IFO380")
+            if hsfo and r["price_usd"] <= hsfo:
+                logger.warning("dropping implausible VLSFO %s %s %s from %s (IFO380 %s)",
+                               r["port_name"], r["observation_date"], r["price_usd"], r["source"], hsfo)
+                continue
+        kept.append(r)
+    return kept
+
+
 def fetch_all_free_bunker_sources(
     sb_since: str = "2026-10-01",
     include_bfp_weekly: bool = True,
@@ -1092,4 +1116,4 @@ def fetch_all_free_bunker_sources(
     records.extend(fetch_bfp_market_digests(code_to_name=code_to_name, limit=bfp_digest_limit))
     records.extend(fetch_cpc_taiwan(code_to_name=code_to_name))
     records.extend(fetch_shipandbunker_port_charts(since=sb_since, code_to_name=code_to_name))
-    return records
+    return drop_implausible_vlsfo(records)

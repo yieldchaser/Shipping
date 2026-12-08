@@ -233,3 +233,24 @@ def test_incremental_store_source_precedence(tmp_path):
     oct_row = df[df["observation_date"] == "2026-10-23"].iloc[0]
     assert float(oct_row["price_usd"]) == 820.0
     assert oct_row["source"] == "ShipAndBunker_RPC"
+
+
+def test_drop_implausible_vlsfo():
+    from bunker_pipeline.extractors.free_bunker_sources import drop_implausible_vlsfo
+
+    def rec(port, grade, px, src="Bulugo", d="2026-12-08"):
+        return {"port_code": port, "port_name": port, "observation_date": d, "grade": grade,
+                "price_usd": px, "source": src}
+
+    recs = [
+        rec("EE TLL", "VLSFO", 493.0), rec("EE TLL", "IFO380", 493.0), rec("EE TLL", "MGO", 1383.25),
+        rec("EE MUU", "VLSFO", 573.0), rec("EE MUU", "MGO", 1381.25),
+        rec("NL RTM", "VLSFO", 663.0), rec("NL RTM", "IFO380", 559.5), rec("NL RTM", "MGO", 1015.0),
+        rec("XX SB", "VLSFO", 400.0, src="ShipAndBunker_PORT_CHART"), rec("XX SB", "MGO", 1400.0),
+    ]
+    kept = {(r["port_code"], r["grade"]) for r in drop_implausible_vlsfo(recs)}
+    assert ("EE TLL", "VLSFO") not in kept          # VLSFO at IFO380
+    assert ("EE MUU", "VLSFO") in kept              # low vs MGO alone is not enough (Baltic MGO is high)
+    assert ("NL RTM", "VLSFO") in kept              # real quote
+    assert ("XX SB", "VLSFO") in kept               # Ship & Bunker rows are never dropped
+    assert ("EE TLL", "MGO") in kept and ("EE TLL", "IFO380") in kept
