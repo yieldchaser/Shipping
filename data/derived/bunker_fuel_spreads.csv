@@ -4,12 +4,13 @@ San Francisco,Americas,876.0,536.0,1208.0,340.0,15300,18700,84.01,6357.05,2026-1
 Chennai,APAC,915.0,615.0,1450.0,300.0,13500,16500,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Guayaquil,Americas,912.0,618.0,1291.0,294.0,13230,16170,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Cochin (Kochi),APAC,865.0,588.0,1692.5,277.0,12465,15235,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+St Eustatius,EMEA,932.0,668.0,1735.0,264.0,11880,14520,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 LA / Long Beach,Americas,1016.0,753.5,1364.5,262.5,11812,14438,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Fujairah,EMEA,818.0,560.0,1397.5,258.0,11610,14190,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Singapore,APAC,848.0,595.0,1089.5,253.0,11385,13915,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Houston,Americas,739.0,509.0,1071.0,230.5,10372,12678,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Valparaiso,Americas,997.0,788.0,1898.0,209.0,9405,11495,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Busan,APAC,813.0,605.0,988.0,208.0,9360,11440,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Busan,APAC,813.0,605.0,987.5,208.0,9360,11440,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Valletta (Malta),EMEA,766.0,559.0,1175.0,207.0,9315,11385,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Guangzhou,APAC,820.0,619.0,1540.0,201.0,9045,11055,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Santos,Americas,712.0,511.0,1406.5,201.0,9045,11055,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
@@ -18,36 +19,40 @@ Durban,EMEA,1002.0,805.0,2301.0,197.0,8865,10835,84.01,6357.05,2026-12-08,Ship &
 Zhoushan,APAC,801.0,609.0,1056.0,192.0,8640,10560,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Kandla,APAC,835.0,645.0,1550.0,190.0,8550,10450,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Norfolk VA,Americas,800.0,626.0,1258.0,174.0,7830,9570,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Ust-Luga,EMEA,759.0,589.0,1326.0,170.0,7650,9350,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Ust-Luga,EMEA,758.75,588.75,1326.25,170.0,7650,9350,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Montreal,Americas,995.0,827.0,1207.0,168.0,7560,9240,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Tokyo,APAC,906.0,739.0,1415.0,167.0,7515,9185,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Hong Kong,APAC,824.0,661.0,1046.5,163.5,7358,8992,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Piraeus,EMEA,785.0,623.0,1235.0,162.5,7312,8938,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Vancouver,Americas,829.0,689.0,1113.0,140.0,6300,7700,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Vancouver,Americas,829.0,689.0,1112.5,140.0,6300,7700,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Seattle,Americas,814.0,680.0,1141.0,134.0,6030,7370,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Qingdao,APAC,879.0,746.0,1411.0,133.0,5985,7315,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Philadelphia,Americas,816.0,685.0,1163.0,131.0,5895,7205,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Vostochny Port,APAC,756.25,629.0,1319.5,127.25,5726,6999,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Antwerp,EMEA,659.5,545.5,1044.0,114.5,5152,6298,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Rio de Janeiro,Americas,864.0,753.0,1199.0,111.0,4995,6105,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 St Petersburg,EMEA,736.0,630.0,1380.0,106.0,4770,5830,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Rotterdam,EMEA,663.0,559.5,1032.0,103.5,4658,5692,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Bremerhaven,EMEA,772.0,671.0,1283.0,101.0,4545,5555,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Bremerhaven,EMEA,772.25,671.0,1283.25,101.25,4556,5569,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Port Said,EMEA,812.0,711.0,1467.0,101.0,4545,5555,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Novorossiysk,EMEA,740.0,640.0,1367.0,100.0,4500,5500,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Algeciras,EMEA,791.0,692.0,1280.0,99.0,4455,5445,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-New Orleans,Americas,786.0,687.0,1107.0,99.0,4455,5445,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Algeciras,EMEA,791.0,692.0,1279.5,99.0,4455,5445,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+New Orleans,Americas,786.0,687.0,1106.5,99.0,4455,5445,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Skagen,EMEA,698.0,604.0,1079.0,94.0,4230,5170,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Hamburg,EMEA,738.0,645.0,1349.0,93.0,4185,5115,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Hamburg,EMEA,737.75,644.5,1349.0,93.25,4196,5129,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Istanbul,EMEA,826.0,734.5,1207.0,91.5,4118,5032,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Shanghai,APAC,837.0,750.0,1041.0,87.0,3915,4785,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Gothenburg,EMEA,774.0,693.0,1242.0,81.0,3645,4455,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Huelva,EMEA,723.0,643.0,1195.0,80.0,3600,4400,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Gothenburg,EMEA,773.5,693.25,1242.25,80.25,3611,4414,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Huelva,EMEA,722.5,642.5,1195.0,80.0,3600,4400,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Muuga,EMEA,573.0,493.0,1381.25,80.0,3600,4400,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Gibraltar,EMEA,740.0,662.5,1188.0,77.5,3488,4262,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Emden,EMEA,832.0,760.0,1365.0,72.0,3240,3960,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Emden,EMEA,831.5,760.25,1364.5,71.25,3206,3919,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Skaw,EMEA,667.0,599.0,1078.0,68.0,3060,3740,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Inchon,APAC,847.0,781.0,1381.0,66.0,2970,3630,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Manila,APAC,1085.0,1025.0,1990.0,60.0,2700,3300,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Kaohsiung,APAC,865.0,825.0,1110.0,40.0,1800,2200,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
-Las Palmas,EMEA,748.0,722.0,1365.0,26.0,1170,1430,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Las Palmas,EMEA,747.5,722.0,1364.75,25.5,1148,1402,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Riga,EMEA,623.0,619.0,1384.25,4.0,180,220,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Tallinn,EMEA,493.0,493.0,1383.25,0.0,0,0,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Augusta,EMEA,781.0,793.0,1418.0,-12.0,-540,-660,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
 Port Louis,EMEA,947.0,962.0,1727.0,-15.0,-675,-825,84.01,6357.05,2026-12-08,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv

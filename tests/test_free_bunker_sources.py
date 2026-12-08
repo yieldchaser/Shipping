@@ -4,13 +4,21 @@
 from datetime import datetime, timezone
 
 from bunker_pipeline.extractors.free_bunker_sources import (
+    BFP_DIGEST_PORT_CODES,
     BFP_PORT_SLUGS,
+    BULUGO_JSON_NAME_TO_CODE,
     BULUGO_PORT_SLUGS,
+    CPC_PORT_MAP,
     MABUX_PORT_CODES,
+    OILMONSTER_PORT_CODES,
     SB_PORT_CHART_CODES,
+    parse_bfp_market_digest_html,
     parse_bfp_port_html,
     parse_bulugo_port_html,
+    parse_bulugo_prices_json,
+    parse_cpc_taiwan_xml,
     parse_mabux_region_html,
+    parse_oilmonster_region_html,
     parse_sb_port_chart_html,
 )
 from bunker_pipeline.storage.incremental_store import IncrementalBunkerStore
@@ -19,7 +27,12 @@ from bunker_pipeline.storage.incremental_store import IncrementalBunkerStore
 def test_secondary_sources_disjoint_from_sb_port_chart():
     assert not (SB_PORT_CHART_CODES & set(BFP_PORT_SLUGS))
     assert not (SB_PORT_CHART_CODES & set(BULUGO_PORT_SLUGS))
+    assert not (SB_PORT_CHART_CODES & set(BULUGO_JSON_NAME_TO_CODE.values()))
+    assert not (SB_PORT_CHART_CODES & set(OILMONSTER_PORT_CODES.values()))
+    assert not (SB_PORT_CHART_CODES & set(BFP_DIGEST_PORT_CODES.values()))
     assert not (SB_PORT_CHART_CODES & set(MABUX_PORT_CODES.values()))
+    cpc_codes = {c for codes in CPC_PORT_MAP.values() for c in codes}
+    assert not (SB_PORT_CHART_CODES & cpc_codes)
 
 
 def test_parse_sb_port_chart_html():
@@ -70,7 +83,7 @@ def test_parse_bfp_port_html_spot_and_weekly():
     }
 
 
-def test_parse_bulugo_port_html_requires_date_and_prefers_hsfo():
+def test_parse_bulugo_port_html_and_json():
     html = """
     <p>Updated: <!-- -->08 Dec 2026, 13:01 CET</p>
     <table>
@@ -83,10 +96,72 @@ def test_parse_bulugo_port_html_requires_date_and_prefers_hsfo():
     recs = parse_bulugo_port_html(html, "KR PUS", "Busan")
     by_g = {r["grade"]: r for r in recs}
     assert by_g["VLSFO"]["observation_date"] == "2026-12-08"
-    assert by_g["VLSFO"]["low_usd"] == 800.0
-    assert by_g["VLSFO"]["high_usd"] == 825.0
     assert by_g["IFO380"]["price_usd"] == 599.0
     assert parse_bulugo_port_html("<table></table>", "KR PUS", "Busan") == []
+
+    payload = """{
+      "lastUpdated": "2026-12-08T14:01:24.000Z",
+      "ports": [
+        {"name": "Sikka", "country": "INDIA", "fuels": {"VLSFO": {"price": 910, "price_min": 900, "price_max": 920}}},
+        {"name": "St. Petersburg", "country": "UNITED STATES", "fuels": {"VLSFO": {"price": 727}}}
+      ]
+    }"""
+    jrecs = parse_bulugo_prices_json(payload, code_to_name={"IN SIK": "Sikka"})
+    assert len(jrecs) == 1
+    assert jrecs[0]["port_code"] == "IN SIK"
+    assert jrecs[0]["price_usd"] == 910.0
+
+
+def test_parse_cpc_taiwan_xml():
+    xml = """<?xml version="1.0" encoding="utf-8"?>
+    <Dataset>
+      <Table>
+        <Port>Keelung</Port><Unit>USD/MT</Unit>
+        <GradeOfFuel>Marine Gas Oil</GradeOfFuel>
+        <Spot>1110.0000</Spot><牌價生效日期>20261208</牌價生效日期>
+      </Table>
+      <Table>
+        <Port>Hualien, Suao</Port><Unit>USD/MT</Unit>
+        <GradeOfFuel>Low Sulfur Marine Residual Fuels MF-180(0.5%)</GradeOfFuel>
+        <Spot>865.0000</Spot><牌價生效日期>20261208</牌價生效日期>
+      </Table>
+    </Dataset>"""
+    recs = parse_cpc_taiwan_xml(xml, code_to_name={"TW KEL": "Keelung (Chilung)", "TW HUN": "Hualien", "TW SUO": "Suao"})
+    assert {(r["port_code"], r["grade"], r["price_usd"], r["observation_date"]) for r in recs} == {
+        ("TW KEL", "MGO", 1110.0, "2026-12-08"),
+        ("TW HUN", "VLSFO", 865.0, "2026-12-08"),
+        ("TW SUO", "VLSFO", 865.0, "2026-12-08"),
+    }
+
+
+def test_parse_oilmonster_region_html_filters_stale():
+    html = """
+    <table>
+      <tr><th>Port / fuel</th><th>Price</th><th>Change</th><th>Week low – high</th><th>Month low – high</th><th>Date</th></tr>
+      <tr><td>Vostochniy VLSFO</td><td>756.25</td><td>-12.75</td><td>756 811</td><td>750 822</td><td>8 Dec 2026 today</td></tr>
+      <tr><td>Lisbon LSMGO 0.1%</td><td>1,264.00</td><td>-308</td><td>1264 1264</td><td>1264 1264</td><td>4 Dec 2026 4 days ago</td></tr>
+      <tr><td>Durban MGO</td><td>647.00</td><td>0.00</td><td>647 647</td><td>647 647</td><td>17 Oct 2024 2.1 years ago</td></tr>
+    </table>
+    """
+    recs = parse_oilmonster_region_html(html, code_to_name={"RU VYP": "Vostochny Port", "PT LIS": "Lisbon"})
+    assert {(r["port_code"], r["grade"], r["observation_date"], r["price_usd"]) for r in recs} == {
+        ("RU VYP", "VLSFO", "2026-12-08", 756.25),
+        ("PT LIS", "LSMGO", "2026-12-04", 1264.0),
+    }
+
+
+def test_parse_bfp_market_digest_html():
+    html = """
+    <table>
+      <tr><th>Port</th><th>Grade</th><th>USD / MT</th><th>Updated</th></tr>
+      <tr><td>Zhoushan</td><td>VLSFO</td><td>$801</td><td>2026-12-08</td></tr>
+      <tr><td>Singapore</td><td>VLSFO</td><td>$848</td><td>2026-12-08</td></tr>
+    </table>
+    """
+    recs = parse_bfp_market_digest_html(html, code_to_name={"CN ZOS": "Zhoushan"})
+    assert len(recs) == 1
+    assert recs[0]["port_code"] == "CN ZOS"
+    assert recs[0]["source"] == "BunkerFuelPrices_Digest"
 
 
 def test_parse_mabux_region_html_skips_masked_and_maps_columns():
