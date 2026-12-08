@@ -15387,7 +15387,7 @@ html.auth-locked body > *:not(#authGateModal) {
                     &#x26F6; Expand Queue
                   </button>
                   <button class="cp-toggle-btn" id="ppPinBtn" onclick="togglePinnedPort()" style="font-size:11px; padding:3px 8px;" data-tooltip="Bookmarks active port to the quick-switch tab strip for rapid multi-terminal surveillance.">
-                    &#128204; Pin Port
+                    Pin Port
                   </button>
                   <button class="pd-close" onclick="setTrackingSubView('universe')" aria-label="Close port page" style="font-size:18px; cursor:pointer; background:none; border:none; color:var(--text-muted); padding:0 4px;" title="Close port page" data-tooltip="Closes port page and returns to Port Universe browser view.">&times;</button>
                 </div>
@@ -16018,17 +16018,17 @@ html.auth-locked body > *:not(#authGateModal) {
             <div class="cp-kpi-tile" data-tooltip="Baseline Disruption: Percentage deviation in daily commercial vessel transits relative to historical baseline throughput.">
               <div class="cp-kpi-tile-label">Baseline Disruption</div>
               <div class="cp-kpi-tile-val alert" id="cpKpiDiverted">—</div>
-              <div class="cp-kpi-tile-sub">Structural Diversion</div>
+              <div class="cp-kpi-tile-sub">7-day average vs normal</div>
             </div>
             <div class="cp-kpi-tile" data-tooltip="Cape Voyage Delay: Estimated additional sailing days incurred per voyage when diverting around the Cape of Good Hope.">
               <div class="cp-kpi-tile-label">Cape Voyage Delay</div>
               <div class="cp-kpi-tile-val warn" id="cpKpiDaysAdded">—</div>
-              <div class="cp-kpi-tile-sub">via Cape of Good Hope</div>
+              <div class="cp-kpi-tile-sub">Fujairah → Rotterdam, 13 kn</div>
             </div>
-            <div class="cp-kpi-tile" data-tooltip="Tonne-Mile Expansion: Estimated fleet capacity absorbed globally by extended sailing distances and round-Africa routing.">
-              <div class="cp-kpi-tile-label">Tonne-Mile Expansion</div>
+            <div class="cp-kpi-tile" data-tooltip="Cape extra distance: how much longer Fujairah to Rotterdam is round the Cape of Good Hope than via Suez, on the sea-lane router.">
+              <div class="cp-kpi-tile-label">Cape Extra Distance</div>
               <div class="cp-kpi-tile-val" id="cpKpiTonneMile" style="color:#a371f7;">—</div>
-              <div class="cp-kpi-tile-sub">Absorbs Excess Fleet Supply</div>
+              <div class="cp-kpi-tile-sub">vs the Suez route</div>
             </div>
           </div>
 
@@ -44869,6 +44869,8 @@ function initTrackingMap() {
   try {
     // Popups open clear of the stats banner across the top of the map (it sits above Leaflet's panes)
     L.Popup.mergeOptions({ autoPanPaddingTopLeft: L.point(20, 80), autoPanPaddingBottomRight: L.point(20, 20) });
+    // Popups pan clear of the HUD banner across the top of the map (it hid the popup's title)
+    L.Popup.mergeOptions({ autoPanPaddingTopLeft: L.point(12, 84), autoPanPaddingBottomRight: L.point(12, 12) });
     trackingMap = L.map('trackingMap', {
       center: [20, 25],
       zoom: 3,
@@ -45084,21 +45086,27 @@ function trackingGlobalKpis() {
 }
 
 function trackingReroutingTelemetry() {
-  // Live Red Sea / Cape figures from DATA. No hardcoded fallbacks: missing feeds -> null.
+  // Red Sea / Cape figures from live data only: PortWatch chokepoint transits (7-day average vs
+  // the normal daily baseline) and the sea-lane router for the extra days round the Cape.
+  // data/derived/chokepoint_transit_metrics.csv is no longer read: it is a hand-made file with
+  // no builder (Bab el-Mandeb 14.2 a day / 73% diverted while PortWatch shows 25.4 / 52%).
   var out = { divertedPct: null, divertedSrc: null, capePct: null, capeSrc: null, daysAdded: null, daysSrc: null, tonneMilePct: null };
-  (DATA.chokepointMetrics || []).forEach(function(m) {
-    var nm = (m.chokepoint || '').toLowerCase();
-    if (nm.includes('bab-el-mandeb') || nm.includes('bab el')) {
-      if (m.diverted_pct != null && m.diverted_pct !== '') { out.divertedPct = parseFloat(m.diverted_pct); out.divertedSrc = 'modeled chokepoint transit metrics (Bab el-Mandeb)'; }
-      if (m.avg_rerouting_voyage_days_added != null && m.avg_rerouting_voyage_days_added !== '') { out.daysAdded = parseFloat(m.avg_rerouting_voyage_days_added); out.daysSrc = 'modeled chokepoint transit metrics'; }
-      if (m.implied_tonne_mile_expansion_pct != null && m.implied_tonne_mile_expansion_pct !== '') out.tonneMilePct = parseFloat(m.implied_tonne_mile_expansion_pct);
+  var cps = (DATA.chokepointSummary && DATA.chokepointSummary.chokepoints) || [];
+  var dev = function(id) {
+    var cp = cps.find(function(c) { return c.id === id; });
+    if (!cp || cp.avg_7d == null || !(cp.normal_baseline_daily > 0)) return null;
+    return (cp.avg_7d - cp.normal_baseline_daily) / cp.normal_baseline_daily * 100;
+  };
+  var bab = dev('bab_el_mandeb'), cape = dev('cape_good_hope');
+  if (bab != null && bab < 0) { out.divertedPct = -bab; out.divertedSrc = 'PortWatch Bab el-Mandeb transits, 7-day average vs normal'; }
+  if (cape != null) { out.capePct = cape; out.capeSrc = 'PortWatch Cape of Good Hope transits, 7-day average vs normal'; }
+  if (window.SeaRoutes && SeaRoutes.isReady()) {
+    var A = { id: 3153, lat: 25.1975, lon: 56.3839 }, B = { id: 3689, lat: 51.9106, lon: 4.2493 };
+    var rs = SeaRoutes.route(A, B, 'suez'), rc = SeaRoutes.route(A, B, 'cape');
+    if (rs && rc) {
+      out.daysAdded = (rc.nm - rs.nm) / ((13 / 1.05) * 24); out.daysSrc = 'sea-lane router, Fujairah to Rotterdam at 13 kn';
+      out.extraNm = rc.nm - rs.nm; out.extraPct = (rc.nm - rs.nm) / rs.nm * 100;
     }
-  });
-  var meta = DATA.chokepointSummary && DATA.chokepointSummary.meta;
-  if (meta && meta.rerouting_crisis) {
-    if (meta.rerouting_crisis.cape_of_good_hope_surge_pct != null) { out.capePct = parseFloat(meta.rerouting_crisis.cape_of_good_hope_surge_pct); out.capeSrc = 'chokepoint summary rerouting telemetry'; }
-    if (out.daysAdded == null && meta.rerouting_crisis.implied_additional_voyage_days != null) { out.daysAdded = parseFloat(meta.rerouting_crisis.implied_additional_voyage_days); out.daysSrc = 'chokepoint summary rerouting note'; }
-    if (out.tonneMilePct == null && meta.rerouting_crisis.implied_tonne_mile_expansion_pct != null) out.tonneMilePct = parseFloat(meta.rerouting_crisis.implied_tonne_mile_expansion_pct);
   }
   return out;
 }
@@ -45184,7 +45192,7 @@ function updateTrackingHUD() {
   var subB = document.getElementById('hudCpBelowBaselineSub');
   if (subB) subB.textContent = cpsWithBase ? ('of ' + cpsWithBase + ' with measured baseline') : 'awaiting chokepoint cache';
   var subR = document.getElementById('hudRedSeaDivertedSub');
-  if (subR) subR.textContent = t.divertedPct != null ? ('Bab el-Mandeb deficit \u00b7 Cape +' + (t.capePct != null ? t.capePct.toFixed(1) : '74.8') + '% surge') : 'feed unavailable';
+  if (subR) subR.textContent = t.divertedPct != null ? ('Bab el-Mandeb deficit, 7-day' + (t.capePct != null ? ' \u00b7 Cape ' + (t.capePct >= 0 ? '+' : '') + t.capePct.toFixed(1) + '%' : '')) : 'feed unavailable';
 
   // Sector pill counts: ports with measured YTD calls in each class, universe total 2,995.
   var stats = window.__trackingSectorPortStats || {};
@@ -45291,6 +45299,16 @@ function updateSectorMapCounts() {
   var elPwH = document.getElementById('trackingPwHubs');
   var elSoH = document.getElementById('trackingSoHubs');
   if (elTotH) elTotH.textContent = totalHubs.toLocaleString('en-US');
+  // The static labels carry the count the page was written with (2,995); keep them on the data
+  var totTxt = totalHubs.toLocaleString('en-US');
+  var subU = document.getElementById('subnavUniverse');
+  if (subU) subU.textContent = 'Port Universe (' + totTxt + ')';
+  var optAll = document.querySelector('#trackingPortSelect option[value="all"]');
+  if (optAll) optAll.textContent = 'All Universe Ports (' + totTxt + ')';
+  var tsi = document.getElementById('trackingSearchInput');
+  if (tsi) tsi.placeholder = 'Search ' + totTxt + ' ports (name, LOCODE)...';
+  var usi = document.getElementById('universeSearchInput');
+  if (usi) usi.placeholder = 'Search ' + totTxt + ' ports: name, country, LOCODE...';
   if (elPwH && stats.all) elPwH.textContent = stats.all.nPorts.toLocaleString('en-US');
   if (elSoH && stats.all) elSoH.textContent = Math.max(0, totalHubs - stats.all.nPorts).toLocaleString('en-US');
 
@@ -46743,10 +46761,10 @@ function openVesselDrillDown(imo, name) {
     vClass: lookup.class || (livePos ? livePos[2] : 'Commercial Vessel'),
     dwt: lookup.dwt || 0,
     built: lookup.built || 0,
-    yard: lookup.yard || 'Builder Unlisted in Signal Commercial Tier',
+    yard: lookup.yard || 'Not in the Signal registry',
     op: lookup.op || (livePos ? livePos[9] : '—'),
     scrubbers: lookup.scrubbers || false,
-    flag: lookup.flag || 'International Commercial Registry',
+    flag: lookup.flag || 'Not in the Signal registry',
     livePos: livePos
   };
 
@@ -46759,10 +46777,10 @@ function openVesselDrillDown(imo, name) {
         activeDrillDownVessel.vClass = refreshed.class || activeDrillDownVessel.vClass;
         activeDrillDownVessel.dwt = refreshed.dwt || activeDrillDownVessel.dwt;
         activeDrillDownVessel.built = refreshed.built || activeDrillDownVessel.built;
-        activeDrillDownVessel.yard = refreshed.yard || 'Builder Unlisted in Signal Commercial Tier';
+        activeDrillDownVessel.yard = refreshed.yard || 'Not in the Signal registry';
         activeDrillDownVessel.op = refreshed.op || activeDrillDownVessel.op;
         activeDrillDownVessel.scrubbers = !!refreshed.scrubbers;
-        activeDrillDownVessel.flag = refreshed.flag || 'International Commercial Registry';
+        activeDrillDownVessel.flag = refreshed.flag || 'Not in the Signal registry';
 
         var nameEl = document.getElementById('vesselModalName');
         var classEl = document.getElementById('vesselModalClass');
@@ -46784,7 +46802,7 @@ function openVesselDrillDown(imo, name) {
         if (vmOp) vmOp.textContent = activeDrillDownVessel.op || '—';
         if (vmCls) vmCls.textContent = activeDrillDownVessel.vClass || '—';
         if (vmFlag) vmFlag.textContent = activeDrillDownVessel.flag;
-        if (vmScrub) vmScrub.textContent = activeDrillDownVessel.scrubbers ? 'Fitted (Exhaust Gas Cleaning System)' : 'Standard / Non-fitted';
+        if (vmScrub) vmScrub.textContent = activeDrillDownVessel.scrubbers ? 'Fitted (exhaust gas cleaning system)' : 'Not fitted';
       }
     });
   }
@@ -46817,7 +46835,7 @@ function openVesselDrillDown(imo, name) {
   if (vmOp) vmOp.textContent = activeDrillDownVessel.op || '—';
   if (vmCls) vmCls.textContent = activeDrillDownVessel.vClass || '—';
   if (vmFlag) vmFlag.textContent = activeDrillDownVessel.flag;
-  if (vmScrub) vmScrub.textContent = activeDrillDownVessel.scrubbers ? 'Fitted (Exhaust Gas Cleaning System)' : 'Standard / Non-fitted';
+  if (vmScrub) vmScrub.textContent = activeDrillDownVessel.scrubbers ? 'Fitted (exhaust gas cleaning system)' : 'Not fitted';
 
   // Populate Tab 2: Voyage History (from vessel_voyages_lookup.json)
   var tbody = document.getElementById('vesselVoyagesTableBody');
@@ -47495,7 +47513,7 @@ function renderPortPageTabStrip(meta) {
   var pinBtn = document.getElementById('ppPinBtn');
   if (pinBtn) {
     var isPinned = pinned.some(function(p) { return p.portid === meta.portid; });
-    pinBtn.textContent = isPinned ? '📌 Unpin Port' : '📌 Pin Port';
+    pinBtn.textContent = isPinned ? 'Unpin Port' : 'Pin Port';
     pinBtn.classList.toggle('active', isPinned);
   }
 }
@@ -48896,19 +48914,35 @@ function renderMacroMatrix() {
   }
 
   if (strip) {
-    var tel = trackingReroutingTelemetry();
-    var daysText = (tel.daysAdded != null) ? ('+' + tel.daysAdded.toFixed(1) + ' days') : '—';   // no invented fallback
-    var tmText = (tel.tonneMilePct != null) ? ('+' + tel.tonneMilePct.toFixed(1) + '%') : '—';
+    // Measured on the sea-lane router: Fujairah -> Rotterdam (TD3C-type) round the Cape vs via
+    // Suez, at the routing calculator's defaults (13 kn, 5% sea margin, 32 MT/day). These were
+    // fixed numbers before (+14.5 days, +28.4%, ~3,200 MT) from a hand-made CSV.
+    var capeTxt = { days: '…', dist: '…', fuel: '…' };
+    if (window.SeaRoutes && SeaRoutes.isReady()) {
+      var A = { id: 3153, lat: 25.1975, lon: 56.3839 }, B = { id: 3689, lat: 51.9106, lon: 4.2493 };
+      var rs = SeaRoutes.route(A, B, 'suez'), rc = SeaRoutes.route(A, B, 'cape');
+      if (rs && rc) {
+        var extraNm = rc.nm - rs.nm, kn = 13 / 1.05;
+        var extraDays = extraNm / (kn * 24);
+        capeTxt = {
+          days: '+' + extraDays.toFixed(1) + ' days',
+          dist: '+' + extraNm.toLocaleString('en-US') + ' NM (+' + Math.round(extraNm / rs.nm * 100) + '%)',
+          fuel: '~' + (Math.round(extraDays * 32 / 10) * 10).toLocaleString('en-US') + ' MT VLSFO'
+        };
+      } else capeTxt = { days: '\u2014', dist: '\u2014', fuel: '\u2014' };
+    } else if (window.SeaRoutes) {
+      SeaRoutes.ready(function() { renderMacroMatrix(); });
+    }
 
     strip.innerHTML =
       '<div style="display:flex; align-items:center; gap:8px;">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>' +
-        '<span style="font-size:11px; font-weight:600; color:#58a6ff;">Cape of Good Hope Rerouting Supply Absorption:</span>' +
+        '<span style="font-size:11px; font-weight:600; color:#58a6ff;" data-tooltip="Fujairah to Rotterdam round the Cape of Good Hope instead of via Suez, on the sea-lane router, at 13 kn with a 5% sea margin and 32 MT/day.">Cape vs Suez, Fujairah \u2192 Rotterdam:</span>' +
       '</div>' +
       '<div style="display:flex; gap:16px; align-items:center; font-family:\'IBM Plex Mono\', monospace; font-size:11px; flex-wrap:wrap;">' +
-        '<div><span style="color:var(--text-muted); font-size:10px;">Voyage Duration:</span> <strong style="color:#fff;">' + daysText + '</strong></div>' +
-        '<div><span style="color:var(--text-muted); font-size:10px;">Tonne-Mile Expansion:</span> <strong style="color:#38bdf8;">' + tmText + '</strong></div>' +
-        '<div><span style="color:var(--text-muted); font-size:10px;">Extra Bunker Burn:</span> <strong style="color:#f0883e;">~3,200 MT VLSFO</strong></div>' +
+        '<div><span style="color:var(--text-muted); font-size:10px;">Voyage:</span> <strong style="color:#fff;">' + capeTxt.days + '</strong></div>' +
+        '<div><span style="color:var(--text-muted); font-size:10px;">Distance:</span> <strong style="color:#38bdf8;">' + capeTxt.dist + '</strong></div>' +
+        '<div><span style="color:var(--text-muted); font-size:10px;">Extra bunkers:</span> <strong style="color:#f0883e;">' + capeTxt.fuel + '</strong></div>' +
       '</div>';
   }
 
@@ -48987,6 +49021,10 @@ function openChokepointAnalytics(chokepointId) {
   var chokepoints = summary && summary.chokepoints ? summary.chokepoints : [];
   var cp = chokepoints.find(function(c) { return c.id === trackingActiveChokepointId; });
   if (!cp) return;
+  // Cape days / distance come from the sea-lane router: fill them in once it has loaded
+  if (window.SeaRoutes && !SeaRoutes.isReady()) {
+    SeaRoutes.ready(function() { if (trackingActiveChokepointId === cp.id) openChokepointAnalytics(cp.id); });
+  }
 
   // Header
   var nameEl = document.getElementById('cpDrawerName');
@@ -49009,7 +49047,7 @@ function openChokepointAnalytics(chokepointId) {
     } else if (cp.id === 'cape_good_hope') {
       narrativeText = '<strong>Cape Rerouting Surge</strong>: Circumnavigating Africa absorbs excess fleet capacity, expanding global ton-mile demand and lifting container and tanker TCE earnings.';
     } else if (cp.id === 'panama_canal') {
-      narrativeText = '<strong>Panama Water Recovery</strong>: Gatun Lake water draft restrictions have progressively normalized from 2023 drought troughs, recovering to ~32 transits/day.';
+      narrativeText = '<strong>Panama Canal</strong>: Gatun Lake draft restrictions eased after the 2023 drought; the last 7 days averaged ' + (cp.avg_7d != null ? cp.avg_7d.toFixed(1) : '—') + ' transits a day against a normal ' + (cp.normal_baseline_daily != null ? cp.normal_baseline_daily : '—') + '.';
     } else {
       narrativeText = '<strong>' + escapeHtml(cp.name || '') + '</strong>: ' + escapeHtml(cp.strategic_importance || 'Key strategic international transit chokepoint.');
     }
@@ -49057,9 +49095,7 @@ function openChokepointAnalytics(chokepointId) {
   }
 
   // Metrics from chokepoint metrics table if present
-  var mRow = (DATA.chokepointMetrics || []).find(function(m) {
-    return (m.chokepoint || '').toLowerCase().includes(cp.name.toLowerCase().split(' ')[0]);
-  });
+  var mRow = null;   // the hand-made chokepoint_transit_metrics.csv is no longer used (see trackingReroutingTelemetry)
 
   if (kpiDays) {
     var tel = trackingReroutingTelemetry();
@@ -49067,28 +49103,24 @@ function openChokepointAnalytics(chokepointId) {
     if (mRow && mRow.avg_rerouting_voyage_days_added !== '' && mRow.avg_rerouting_voyage_days_added != null) {
       kpiDays.textContent = '+' + parseFloat(mRow.avg_rerouting_voyage_days_added).toFixed(1) + ' Days';
       daysTitle = 'Modeled voyage deviation via Cape of Good Hope circumnavigation';
-    } else if (tel.daysAdded != null && (cp.id === 'bab_el_mandeb' || cp.id === 'suez_canal')) {
+    } else if (tel.daysAdded != null && (cp.id === 'bab_el_mandeb' || cp.id === 'suez_canal' || cp.id === 'cape_good_hope')) {
       kpiDays.textContent = '+' + tel.daysAdded.toFixed(1) + ' Days';
-      daysTitle = 'Estimated voyage delay from Cape of Good Hope rerouting';
+      daysTitle = 'Extra days round the Cape vs via Suez, Fujairah to Rotterdam at 13 kn (sea-lane router)';
     } else {
       kpiDays.textContent = '\u2014';
-      daysTitle = 'Direct passage corridor; no regular rerouting applied';
+      daysTitle = 'Only applies to the Red Sea / Cape passages';
     }
     kpiDays.title = daysTitle;
     kpiDays.setAttribute('data-tooltip', daysTitle);
   }
   if (kpiTonMile) {
     var tel2 = trackingReroutingTelemetry();
-    var tmTitle = '';
-    if (mRow && mRow.implied_tonne_mile_expansion_pct !== '' && mRow.implied_tonne_mile_expansion_pct != null) {
-      kpiTonMile.textContent = '+' + parseFloat(mRow.implied_tonne_mile_expansion_pct).toFixed(1) + '%';
-      tmTitle = 'Implied tonne-mile expansion absorbing global fleet capacity';
-    } else if (tel2.tonneMilePct != null && (cp.id === 'bab_el_mandeb' || cp.id === 'suez_canal')) {
-      kpiTonMile.textContent = '+' + tel2.tonneMilePct.toFixed(1) + '%';
-      tmTitle = 'Modeled tonne-mile expansion absorbing global fleet capacity';
+    var tmTitle = 'Measured on the sea-lane router for Fujairah to Rotterdam';
+    if (tel2.extraNm != null && (cp.id === 'bab_el_mandeb' || cp.id === 'suez_canal' || cp.id === 'cape_good_hope')) {
+      kpiTonMile.textContent = '+' + Math.round(tel2.extraNm).toLocaleString('en-US') + ' NM (+' + Math.round(tel2.extraPct) + '%)';
     } else {
-      kpiTonMile.textContent = '\u2014';
-      tmTitle = 'No structural tonne-mile expansion observed for this passage';
+      kpiTonMile.textContent = '—';
+      tmTitle = 'Only applies to the Red Sea / Cape passages';
     }
     kpiTonMile.title = tmTitle;
     kpiTonMile.setAttribute('data-tooltip', tmTitle);
@@ -59516,7 +59548,7 @@ function renderPortStressEnvelopeChart() {
     subEl.textContent = (gasProxy ? 'Weekly tanker calls (PortWatch has no LNG/LPG split)' : 'Weekly calls') +
       ` vs 5Y seasonal band [${Math.round(hubMeta.hist_min)}–${Math.round(hubMeta.hist_max)}/wk]` +
       (hubMeta.latest_date ? ` · latest week to ${hubMeta.latest_date}` : '') +
-      ` · Baltic ${tickerName} overlay`;
+      ` · Correlated Baltic ${tickerName} overlay`;
   }
 
   const range = PORT_STRESS_STATE.range;
