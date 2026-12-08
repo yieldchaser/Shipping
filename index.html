@@ -3804,11 +3804,13 @@
 
     .tracking-subview-nav {
       display: flex;
+      flex-wrap: wrap;   /* 9 views: wrap to a second row on laptop widths instead of spilling sideways */
       border-bottom: 1px solid var(--border);
       background: #0d131a;
     }
     .tracking-subview-btn {
-      flex: 1;
+      flex: 1 1 auto;
+      white-space: nowrap;
       background: none;
       border: none;
       color: var(--text-muted);
@@ -15883,7 +15885,7 @@ html.auth-locked body > *:not(#authGateModal) {
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="live-dot-pulse"></span>
                 <span style="font-size:var(--fs-micro); font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:0.05em;">FLEET AIS</span>
-                <span class="fleet-hud-badge" id="hudTrackedCount" data-tooltip="Live Commercial Fleet: Total commercial hulls currently tracked transmitting active AIS positions across global trade lanes.">— Tracked</span>
+                <span class="fleet-hud-badge" id="hudTrackedCount" data-tooltip="Live Commercial Fleet: Total commercial hulls currently tracked transmitting active AIS positions across global trade lanes.">— live</span>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <label style="display:flex; align-items:center; gap:5px; font-size:var(--fs-micro); color:var(--text-muted); cursor:pointer;">
@@ -43773,6 +43775,7 @@ window.TRACKING_PROVENANCE = { derived_estimate: TRACKING_EST_PROVENANCE };
 
 var trackingActiveSubView = 'universe';
 var trackingActivePortId = null;
+var trackingPortAutoPicked = false;   // true while the port page shows a default port nobody chose
 var universeClassFilter = 'all';
 var disruptionSearchQuery = '';
 var disruptionLevelFilter = 'all';
@@ -44573,7 +44576,7 @@ function renderTrackingTab() {
   try {
     var deepPort = (portHistoryCache && portHistoryCache.ports && portHistoryCache.ports.length) ? portHistoryCache.ports[0] : null;
     var defaultPortId = trackingActivePortId || (deepPort ? deepPort.portid : ((DATA.universePorts && DATA.universePorts.ports && DATA.universePorts.ports[0] && DATA.universePorts.ports[0].portid) || 'port70'));
-    if (!trackingActivePortId) trackingActivePortId = defaultPortId;
+    if (!trackingActivePortId) { trackingActivePortId = defaultPortId; trackingPortAutoPicked = true; }
     var pMeta = (DATA.universePorts && DATA.universePorts.byId && DATA.universePorts.byId[defaultPortId]) || (deepPort ? { portid: deepPort.portid, portname: deepPort.portname } : (DATA.universePorts && DATA.universePorts.ports && DATA.universePorts.ports[0]));
     if (deepPort && defaultPortId === deepPort.portid) portPageWindow = 'full';
     if (typeof renderPortPage === 'function') renderPortPage();
@@ -44863,6 +44866,8 @@ function initTrackingMap() {
   if (!container) return;
 
   try {
+    // Popups open clear of the stats banner across the top of the map (it sits above Leaflet's panes)
+    L.Popup.mergeOptions({ autoPanPaddingTopLeft: L.point(20, 80), autoPanPaddingBottomRight: L.point(20, 20) });
     trackingMap = L.map('trackingMap', {
       center: [20, 25],
       zoom: 3,
@@ -45483,6 +45488,7 @@ function openPortPage(portid) {
   var meta = getPortMeta(portid);
   if (!meta) return;
   trackingActivePortId = meta.portid || portid;
+  trackingPortAutoPicked = false;
   setTrackingSubView('portpage');
   renderPortPage();
 }
@@ -46209,6 +46215,9 @@ function highlightPortOnMap(meta) {
       '<button style="margin-left:8px; padding:2px 8px; font-size:11px; background:var(--accent); color:#fff; border:none; border-radius:3px; cursor:pointer;" onclick="openPortPage(\'' + pid + '\')">Terminal Operations &rarr;</button>' +
       '<button style="background:none; border:none; color:var(--text-muted); font-size:14px; cursor:pointer; padding:0 4px;" onclick="clearPortHighlightOnMap()">&times;</button>';
     hudBanner.style.display = 'flex';
+    // Sit below the map's stats banner, which wraps to two lines on narrower screens
+    var statsHud = container.querySelector('.map-active-hud');
+    hudBanner.style.top = (statsHud && statsHud.offsetParent ? statsHud.offsetTop + statsHud.offsetHeight + 6 : 10) + 'px';
   }
 
   try {
@@ -46220,6 +46229,9 @@ function highlightPortOnMap(meta) {
 window.highlightPortOnMap = highlightPortOnMap;
 
 function renderPortPage() {
+  // A port filled in by default (nobody picked one) fills the port page but does not fly the map there
+  if (!trackingActivePortId) trackingPortAutoPicked = true;
+  var portAutoPicked = trackingPortAutoPicked;
   if (!trackingActivePortId) {
     var deepPort = (portHistoryCache && portHistoryCache.ports && portHistoryCache.ports.length) ? portHistoryCache.ports[0] : null;
     trackingActivePortId = deepPort ? deepPort.portid : ((DATA.universePorts && DATA.universePorts.ports && DATA.universePorts.ports[0] && DATA.universePorts.ports[0].portid) || 'port70');
@@ -46248,7 +46260,7 @@ function renderPortPage() {
   renderPortPageDisruptions(portid);
   renderPortPageTabStrip(meta);
   renderPortPageLiveQueue(meta);
-  highlightPortOnMap(meta);
+  if (!portAutoPicked) highlightPortOnMap(meta);
 }
 window.renderPortPage = renderPortPage;
 
@@ -46514,10 +46526,9 @@ function loadSignalFleetData() {
       DATA.portQueuesActive = results[4] || null;
       DATA.signalFleetLoaded = true;
 
-      // Pre-load full 57,256 commercial vessel registry & search index in background
-      ensureFullVesselLookup();
-      ensureVesselSearchIndex();
-      ensureAisHistory();
+      // The 57k-vessel registry, search index and AIS tracks (~19 MB raw) are NOT preloaded here:
+      // they froze the page for ~1.4 s on opening Tracking. They load when the vessel search box
+      // gets focus (onVesselMasterSearchFocus) or a vessel is opened (showVesselOnMap).
 
       // Initialize UI surfaces if DOM is ready
       renderAssetClassPortPicker();
@@ -46962,8 +46973,9 @@ function showVesselOnMap(imo) {
   var cleanImo = String(imo).replace('IMO', '').trim();
   var imoNum = parseInt(cleanImo, 10);
 
-  // Clear previous track
+  // Clear previous track, and any port focus (its banner and highlight belong to another place)
   if (activeVesselTrackLayer) activeVesselTrackLayer.clearLayers();
+  clearPortHighlightOnMap();
 
   var lat = null, lon = null, vesselName = 'Vessel ' + cleanImo;
 
@@ -47068,6 +47080,9 @@ var _masterSearchDebounceTimer = null;
 
 function onVesselMasterSearchFocus() {
   ensureVesselSearchIndex();
+  // warm the particulars + track files while the user types, off the critical path
+  var warm = function() { ensureFullVesselLookup(); ensureAisHistory(); };
+  if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 300);
   var input = document.getElementById('vesselMasterSearchInput');
   var val = input ? input.value.trim() : '';
   if (val.length >= 2) {
@@ -47210,7 +47225,11 @@ function updateLiveFleetHUD() {
   var lngCount = hud.lng != null ? hud.lng : null;
   var lpgCount = hud.lpg != null ? hud.lpg : null;
 
-  if (elCount) elCount.textContent = total != null ? total.toLocaleString('en-US') + ' Tracked' : '—';
+  if (elCount) {
+    elCount.textContent = total != null ? total.toLocaleString('en-US') + ' live' : '—';
+    elCount.setAttribute('data-tooltip', 'Ships with an AIS position from the last ' + (hud.max_age_days || 7) + ' days (daily 10:00 IST read of our tracked list, plus the monthly full sweep).'
+      + (hud.stale_hidden ? ' ' + hud.stale_hidden.toLocaleString('en-US') + ' older positions are not drawn.' : ''));
+  }
   if (elSpd) elSpd.textContent = avgSpd != null ? avgSpd.toFixed(1) + ' kn' : '—';
   if (elLaden) elLaden.textContent = pctLaden != null ? pctLaden.toFixed(1) + '%' : '—';
   if (elCape) elCape.textContent = capeCount != null ? capeCount.toLocaleString('en-US') : '—';
@@ -47260,7 +47279,7 @@ function plotLiveFleetMarkers() {
   var elCount = document.getElementById('hudTrackedCount');
   var elSpd = document.getElementById('hudAvgSpeed');
   var elLaden = document.getElementById('hudPctLaden');
-  if (elCount) elCount.textContent = filtered.length.toLocaleString('en-US') + ' Tracked';
+  if (elCount) elCount.textContent = filtered.length.toLocaleString('en-US') + ' live';
   if (elSpd) elSpd.textContent = avgSpd + ' kn';
   if (elLaden) elLaden.textContent = pctLaden + '%';
 

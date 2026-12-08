@@ -506,6 +506,12 @@ def build_views_and_provenance(geo_dir: Path, views_dir: Path, manifest_path: Pa
     moving_count = 0
     laden_count = 0
     seen_imos = set()
+    # The position files keep every ship ever read (the monthly full sweep adds thousands that are
+    # not re-read daily), so many positions are weeks or months old. The live map shows only
+    # positions with an AIS fix in the last LIVE_MAX_AGE_DAYS days; older ones are counted, not drawn.
+    LIVE_MAX_AGE_DAYS = 7
+    now_utc = datetime.now(timezone.utc)
+    stale_hidden = 0
 
     sector_key_map = {
         'capesize_vloc': 'dry_bulk',
@@ -528,6 +534,14 @@ def build_views_and_provenance(geo_dir: Path, views_dir: Path, manifest_path: Pa
             lat = v.get('lat') if v.get('lat') is not None else v.get('latitude')
             lon = v.get('lon') if v.get('lon') is not None else v.get('longitude')
             if lat is None or lon is None or (abs(float(lat)) < 0.001 and abs(float(lon)) < 0.001):
+                continue
+            fix = v.get('movementDateTime') or ''
+            try:
+                age_d = (now_utc - datetime.fromisoformat(fix.replace('Z', '+00:00'))).total_seconds() / 86400
+            except ValueError:
+                age_d = 9999
+            if age_d > LIVE_MAX_AGE_DAYS:
+                stale_hidden += 1
                 continue
             spd = round(float(v.get('speed') or 0.0), 1)
             hdg = round(float(v.get('heading') or 0.0), 1)
@@ -557,6 +571,8 @@ def build_views_and_provenance(geo_dir: Path, views_dir: Path, manifest_path: Pa
     hud_counts['avg_speed'] = round(total_speed / max(moving_count, 1), 1)
     hud_counts['pct_laden'] = round((laden_count / max(len(all_rows), 1)) * 100, 1)
     hud_counts['moving'] = moving_count
+    hud_counts['stale_hidden'] = stale_hidden
+    hud_counts['max_age_days'] = LIVE_MAX_AGE_DAYS
 
     live_path = views_dir / 'live_fleet_positions.json'
     with open(live_path, 'w', encoding='utf-8', newline='\n') as f:
