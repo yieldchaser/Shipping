@@ -16,6 +16,8 @@ The production analytical dashboard is served directly from this repository via 
 👉 **[https://yieldchaser.github.io/Shipping/](https://yieldchaser.github.io/Shipping/)**  
 *(Can also be launched locally by opening [`index.html`](index.html) in any modern web browser).*
 
+> **Agents / maintainers:** to summarise new broker reports ("summarise the new reports"), follow [`docs/RUNBOOK_SUMMARIZE_NEW_REPORTS.md`](docs/RUNBOOK_SUMMARIZE_NEW_REPORTS.md).
+
 **No server. No build step. No database cost.** The entire platform operates as a self-sustaining quantitative shipping intelligence terminal with client-side execution, browser-native RAG AI research search, and automated multi-daily scraping pipelines.
 
 ---

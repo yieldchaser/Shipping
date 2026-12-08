@@ -2,6 +2,9 @@
 
 The weekly knowledge-base refresh and the Research-tab data export run in GitHub Actions. The laptop is not involved.
 
+Broker Library summaries: this job gives new reports a keyless "key sentences" summary. Written LLM
+summaries are an owner-triggered job: see [`RUNBOOK_SUMMARIZE_NEW_REPORTS.md`](RUNBOOK_SUMMARIZE_NEW_REPORTS.md).
+
 ## How it works
 
 Workflow: `.github/workflows/kb_weekly_cloud.yml` (Monday 06:00 UTC, or Run workflow manually). One run at a time (`concurrency: kb-weekly-cloud`).
