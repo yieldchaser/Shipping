@@ -8,11 +8,23 @@ shipandbunker.com into data/bunkers/bunker_prices_daily.csv.
 Schema:
     date,port,fuel_grade,price_usd_mt
 
-Forward-accumulating daily snapshots: appends today's snapshot when a new date
-key appears. Idempotent (existing date+port+grade keys never rewritten).
+Each free series (8 ports, 3 regional and 3 global averages) also has its own
+page with a `const PORT_CHART = {...}` blob: the full daily history, dated by
+the site. Every run re-reads the last HEAL_DAYS days of it, so a missed run
+(laptop off, CI outage, a parser break like 10-27..12-03) heals itself, and
+chart values win over table values for the same key.
+
+    python scripts/expansion_bunker_prices.py                       # daily
+    python scripts/expansion_bunker_prices.py --rewrite-since 2026-08-22
+
+--rewrite-since replaces every row of the chart-backed series from that date
+with the chart's. Rows before 2026-10-27 were stamped with the run date (the
+job runs just after midnight), one business day late, plus weekend copies of
+Friday; the chart and the RPC archive agree on the real dates (490/490).
 Graceful failure on layout changes / blocks with a stderr summary.
 """
 
+import argparse
 import csv
 import json
 import os
@@ -45,6 +57,29 @@ PAGES = [
 
 RETRIES = 3
 TIMEOUT = 30
+HEAL_DAYS = 30
+PAGE_PAUSE_S = 1.5   # be polite: 14 small page loads, one after another
+
+# CSV slug -> page carrying that series' PORT_CHART (paths from the site's own
+# PORTS_DATA list). Paywalled ports have no PORT_CHART; these 14 are free.
+CHART_PAGES = {
+    'singapore': '/prices/apac/sea/sg-sin-singapore',
+    'hong_kong': '/prices/apac/ea/cn-hok-hong-kong',
+    'rotterdam': '/prices/emea/nwe/nl-rtm-rotterdam',
+    'fujairah': '/prices/emea/me/ae-fjr-fujairah',
+    'houston': '/prices/am/usgac/us-hou-houston',
+    'new_york': '/prices/am/namatl/us-nyc-new-york',
+    'la_/_long_beach': '/prices/am/nampac/us-lax-la-long-beach',
+    'santos': '/prices/am/samatl/br-ssz-santos',
+    'americas_average': '/prices/port/AV-AM',
+    'apac_average': '/prices/port/AV-APA',
+    'emea_average': '/prices/port/AV-EME',
+    'global_average_bunker_price': '/prices/port/AV-GLB',
+    'global_20_ports_average': '/prices/port/AV-G20',
+    'global_4_ports_average': '/prices/port/AV-G04',
+}
+SITE = 'https://shipandbunker.com'
+
 
 # Column-grade -> CSV grade. The site calls HSFO "HSFO"; the CSV has always
 # used IFO380 for it (IFO380 is the benchmark grade for high-sulphur fuel).
@@ -197,13 +232,41 @@ def parse_chart_composites(html):
     return out
 
 
+def parse_port_chart(html, slug, since):
+    """Daily points on/after `since` from a page's PORT_CHART blob."""
+    m = re.search(r'const\s+PORT_CHART\s*=\s*', html)
+    if not m:
+        return []
+    try:
+        chart, _ = json.JSONDecoder().raw_decode(html[m.end():])
+    except ValueError:
+        return []
+    out = []
+    for site_grade, csv_grade in (('VLSFO', 'VLSFO'), ('IFO380', 'IFO380'), ('MGO', 'MGO')):
+        for pt in chart.get(site_grade) or []:
+            if not (isinstance(pt, list) and len(pt) >= 2 and pt[1] is not None):
+                continue
+            try:
+                obs = datetime.utcfromtimestamp(float(pt[0]) / 1000.0).strftime('%Y-%m-%d')
+                px = float(pt[1])
+            except (TypeError, ValueError):
+                continue
+            if obs >= since and 10 < px < 2500:
+                out.append({'date': obs, 'port': slug, 'fuel_grade': csv_grade, 'price_usd_mt': px})
+    return out
+
+
 def parse_page(html, port):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, 'lxml')
     return parse_tables(soup) + parse_chart_composites(html)
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--rewrite-since', help='YYYY-MM-DD: replace chart-backed series from this date')
+    args = ap.parse_args(argv)
+
     existing = set()
     rows_existing = []
     if os.path.exists(OUT_PATH):
@@ -212,6 +275,32 @@ def main():
                 rows_existing.append(row)
                 existing.add((row['date'], row['port'], row['fuel_grade']))
     before = len(rows_existing)
+
+    # 1. Per-series history charts (authoritative dates and values).
+    since = args.rewrite_since or (datetime.utcnow() - __import__('datetime').timedelta(days=HEAL_DAYS)).strftime('%Y-%m-%d')
+    chart_rows, chart_slugs = {}, set()
+    for slug, path in CHART_PAGES.items():
+        time.sleep(PAGE_PAUSE_S)
+        resp = fetch_with_retry(SITE + path)
+        pts = parse_port_chart(resp.text, slug, since) if resp is not None else []
+        if not pts:
+            print(f"[warn] {slug}: no PORT_CHART points since {since}", file=sys.stderr)
+            continue
+        chart_slugs.add(slug)
+        for r in pts:
+            chart_rows[(r['date'], r['port'], r['fuel_grade'])] = r
+        print(f"[ok] {slug}: {len(pts)} chart points since {since}")
+    healed = 0
+    if args.rewrite_since:
+        rows_existing = [r for r in rows_existing if not (r['port'] in chart_slugs and r['date'] >= since)]
+    by_key = {(r['date'], r['port'], r['fuel_grade']): r for r in rows_existing}
+    for key, r in chart_rows.items():
+        old = by_key.get(key)
+        if old is None or abs(float(old['price_usd_mt']) - r['price_usd_mt']) > 1e-9:
+            healed += 1
+        by_key[key] = r
+    rows_existing = list(by_key.values())
+    existing = set(by_key)
 
     added = 0
     for port, url in PAGES:
@@ -240,7 +329,7 @@ def main():
         writer.writerows(rows_existing)
     import shutil as _sh
     _sh.move(tmp, OUT_PATH)
-    print(f"[ok] bunker_prices_daily.csv: {before} -> {len(rows_existing)} rows (+{added})")
+    print(f"[ok] bunker_prices_daily.csv: {before} -> {len(rows_existing)} rows (+{added} from tables, {healed} written from charts)")
     return 0
 
 

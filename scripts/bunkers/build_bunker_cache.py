@@ -30,8 +30,9 @@ BIX_CSV = os.path.join(ROOT, 'data', 'bunkers', 'bunker_bix_macro_benchmarks.csv
 BIX_HISTORY_CSV = os.path.join(ROOT, 'data', 'bunkers', 'bix_history.csv')
 FWD_CSV = os.path.join(ROOT, 'data', 'bunkers', 'bunker_forward_curves_12m.csv')
 VOL_CSV = os.path.join(ROOT, 'data', 'bunkers', 'bunker_physical_sales_volumes.csv')
-SPREAD_CSV = os.path.join(ROOT, 'data', 'derived', 'bunker_fuel_spreads.csv')
 OUT_JSON = os.path.join(ROOT, 'data', 'bunkers', 'bunker_frontend_summary.json')
+# Written (not read) by this builder: the live scrubber table for the question router.
+SPREAD_CSV = os.path.join(ROOT, 'data', 'derived', 'bunker_fuel_spreads.csv')
 
 # Reference Coordinates for Global Bunkering Hubs & Supply Ports
 PORT_COORDS = {
@@ -131,6 +132,113 @@ PORT_COORDS = {
     'Helsinki': {'lat': 60.17, 'lon': 24.94, 'region': 'EMEA', 'country': 'Finland'}
 }
 
+PORTWATCH_MASTER = os.path.join(ROOT, 'data', 'geospatial', 'portwatch_ports_master.csv')
+SIGNAL_PORTS = os.path.join(ROOT, 'data', 'geospatial', 'signal_distance_ports.json')
+
+# Ship & Bunker names that differ from the port registries. Each value is the
+# exact registry name (Signal Ocean port list) the bunker port sits at.
+GEO_ALIASES = {
+    'Cristobal, Panama': ('Cristobal', 'Panama'),
+    'Flushing': ('Flushing', 'Netherlands'),
+    'Hong Kong': ('Hong Kong', 'Hong Kong'),
+    'Kavkaz OPL': ('Kavkaz', 'Russian Federation'),
+    'Kolkata': ('Kolkata (Calcutta)', 'India'),
+    'Mindelo (Cape Verde)': ('Mindelo Bulk Terminal', 'Cabo Verde'),
+    'St Eustatius': ('St Eustatius', 'Bonaire, Sint Eustatius and Saba'),
+    'Taizhou': ('Taizhou (Zhejiang)', 'China'),
+    'Vostochny Port': ('Vostochny', 'Russian Federation'),
+    'Zona Comun': ('Zona Comun Anchorage', 'Argentina'),
+}
+# ISO2 country codes Ship & Bunker files under EMEA although the registries
+# put them in Asia (Middle East, Caspian).
+_MIDEAST_ISO2 = {'AE', 'SA', 'OM', 'QA', 'KW', 'BH', 'IQ', 'IR', 'YE', 'JO', 'IL', 'LB', 'SY', 'TR', 'CY',
+                 'GE', 'AZ', 'KZ', 'TM'}
+_GEO = None
+
+
+def _norm(s):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFKD', str(s).lower()) if c.isalnum())
+
+
+def _geo_index():
+    """LOCODE and name lookups over PortWatch's port master and Signal's port list."""
+    global _GEO
+    if _GEO is not None:
+        return _GEO
+    by_locode, by_name, iso2_country, iso2_continent, sig_by_name = {}, {}, {}, {}, {}
+    try:
+        pw = pd.read_csv(PORTWATCH_MASTER, usecols=['portname', 'country', 'continent', 'lat', 'lon', 'LOCODE'])
+        for r in pw.itertuples(index=False):
+            loc = str(r.LOCODE).strip().upper() if isinstance(r.LOCODE, str) else ''
+            rec = {'lat': float(r.lat), 'lon': float(r.lon), 'country': r.country, 'continent': r.continent}
+            if loc:
+                by_locode.setdefault(loc, rec)
+                iso2_country.setdefault(loc[:2], r.country)
+                iso2_continent.setdefault(loc[:2], r.continent)
+            by_name.setdefault((_norm(r.portname), r.country), rec)
+    except Exception as e:
+        print(f"WARNING: PortWatch port master unavailable ({e})")
+    try:
+        with open(SIGNAL_PORTS, encoding='utf-8') as f:
+            for s in json.load(f):
+                key = (_norm(s['portName']), s['countryName'])
+                prev = sig_by_name.get(key)
+                if prev is None or (s.get('zoomIndex') or 0) > prev['zoom']:
+                    sig_by_name[key] = {'lat': float(s['latitude']), 'lon': float(s['longitude']),
+                                        'country': s['countryName'], 'zoom': s.get('zoomIndex') or 0}
+    except Exception as e:
+        print(f"WARNING: Signal port list unavailable ({e})")
+    _GEO = (by_locode, by_name, iso2_country, iso2_continent, sig_by_name)
+    return _GEO
+
+
+def _region_for(iso2, continent):
+    if continent in ('North America', 'South America'):
+        return 'Americas'
+    if iso2 in _MIDEAST_ISO2:
+        return 'EMEA'
+    if continent == 'Asia & Pacific':
+        return 'APAC'
+    if continent in ('Europe', 'Africa'):
+        return 'EMEA'
+    return None
+
+
+def resolve_port_geo(port_name, port_code):
+    """Coordinates and region for a Ship & Bunker port, from the port registries.
+
+    Order: the port's UN/LOCODE in PortWatch, then its name within its country
+    (PortWatch, then Signal), then GEO_ALIASES. A port none of these find gets
+    lat/lon None and is left off the map; it used to be dropped on a regional
+    placeholder (40N 10E for all of EMEA), which put Abidjan in Sardinia.
+    """
+    by_locode, by_name, iso2_country, iso2_continent, sig_by_name = _geo_index()
+    code = (port_code or '').strip().upper()
+    iso2 = code[:2] if len(code) >= 2 else ''
+    country = iso2_country.get(iso2)
+    rec = by_locode.get(code)
+    if rec is None and country:
+        rec = by_name.get((_norm(port_name), country)) or sig_by_name.get((_norm(port_name), country))
+    if rec is None and port_name in GEO_ALIASES:
+        an, ac = GEO_ALIASES[port_name]
+        rec = sig_by_name.get((_norm(an), ac))
+    region = _region_for(iso2, (rec or {}).get('continent') or iso2_continent.get(iso2))
+    if iso2 == 'RU' and rec and rec['lon'] > 60:
+        region = 'APAC'   # Russian Far East (Vostochny, Nakhodka, Vanino)
+    hand = PORT_COORDS.get(port_name)
+    if rec is None and hand:
+        return hand
+    if region is None:
+        region = (hand or {}).get('region') or guess_region_and_coords(port_name, port_code)['region']
+    return {
+        'lat': round(rec['lat'], 4) if rec else None,
+        'lon': round(rec['lon'], 4) if rec else None,
+        'region': region,
+        'country': (rec or {}).get('country') or country or iso2,
+    }
+
+
 def guess_region_and_coords(port_name, port_code):
     if port_name in PORT_COORDS:
         return PORT_COORDS[port_name]
@@ -177,7 +285,6 @@ def build_bunker_summary():
     df_bix = pd.read_csv(BIX_CSV)
     df_fwd = pd.read_csv(FWD_CSV)
     df_vol = pd.read_csv(VOL_CSV)
-    df_spread = pd.read_csv(SPREAD_CSV)
 
     # 0. BIX history accumulation — the flat BIX CSV is overwritten by the
     # harvester every run and the source pages only publish ~10 trailing obs
@@ -217,20 +324,21 @@ def build_bunker_summary():
     NON_PORTS = {
         'Americas Average', 'APAC Average', 'EMEA Average', 
         'Global 4 Ports Average', 'Global 20 Ports Average', 'Global Average Bunker Price',
-        'Brent', 'EUA'
+        'Brent', 'EUA', 'WTI'
     }
     COMPOSITE_NAMES = {
         'Americas Average', 'APAC Average', 'EMEA Average', 
         'Global 4 Ports Average', 'Global 20 Ports Average', 'Global Average Bunker Price'
     }
-    MACRO_NAMES = {'Brent', 'EUA'}
+    # WTI is a crude benchmark Ship & Bunker files beside the ports, not a port.
+    MACRO_NAMES = {'Brent', 'EUA', 'WTI'}
 
     ports_dict = {}
     composites_dict = {}
     macro_dict = {}
 
     def _init_entry(pname, pcode, obs_date, is_comp=False):
-        geo = guess_region_and_coords(pname, pcode)
+        geo = guess_region_and_coords(pname, pcode) if is_comp else resolve_port_geo(pname, pcode)
         return {
             'name': pname,
             'code': pcode,
@@ -247,7 +355,7 @@ def build_bunker_summary():
             'lng': None,
             'meoh': None,
             'eua': None,
-            'change_7d': 0.0,
+            'change_7d': None,   # None = not enough history; 0.0 is a real flat week
             'spread_vs_singapore': 0.0,
             'is_composite': is_comp,
             'is_outlier': False,
@@ -290,6 +398,8 @@ def build_bunker_summary():
 
     # Update latest prices from daily_csv (dated 2026-09-07) across ports and composites
     all_targets = {**ports_dict, **composites_dict}
+    daily_vlsfo = {}   # entry name -> [(date, price)] from the daily feed
+    daily_rows = []    # (entry name, date, grade, price): feeds the monthly series
     for _, r in df_daily.iterrows():
         p_key = r['port']
         p_formatted = p_key.replace('_', ' ').title()
@@ -302,13 +412,22 @@ def build_bunker_summary():
         if matched_target:
             grade = str(r['fuel_grade']).upper()
             price = sanitize_float(r['price_usd_mt'])
-            matched_target['latest_date'] = str(r['date'])
+            d_obs = str(r['date'])
+            daily_rows.append((matched_target['name'], d_obs, grade, price))
+            if grade == 'VLSFO':
+                daily_vlsfo.setdefault(matched_target['name'], []).append((d_obs, price))
+            gd = matched_target.setdefault('_gdate', {})
+            if d_obs < gd.get(grade, ''):
+                continue   # an older daily row never overwrites a newer quote
+            gd[grade] = d_obs
+            if d_obs > (matched_target['latest_date'] or ''):
+                matched_target['latest_date'] = d_obs
             if grade == 'VLSFO': matched_target['vlsfo'] = price
             elif grade == 'MGO': matched_target['mgo'] = price
             elif grade == 'IFO380': matched_target['ifo380'] = price
 
     # Ensure Hi-5 spread and spread vs Singapore are calculated
-    singapore_vlsfo = ports_dict.get('Singapore', {}).get('vlsfo') or 848.0
+    singapore_vlsfo = ports_dict.get('Singapore', {}).get('vlsfo')
     def _same_week(p):
         # Only difference two grades quoted within a week of each other: Augusta
         # paired a 09-25 VLSFO with a 10-23 HSFO and showed a -$68 Hi-5.
@@ -317,15 +436,19 @@ def build_bunker_summary():
         if not dv or not dh:
             return True   # dated by the daily feed instead; nothing to compare
         return abs((pd.to_datetime(dv) - pd.to_datetime(dh)).days) <= 7
-    for p in ports_dict.values():
-        if p['vlsfo'] and p['ifo380'] and (p['hi5_spread'] is None or p['hi5_spread'] == 0):
+    def _ss_older(p):
+        # A quoted Hi-5 ('SS') is superseded once both grades carry a newer
+        # quote: Singapore showed the 10-23 SS of $69 beside 12-07 grades that
+        # put the spread at $253.
+        gd = p.get('_gdate') or {}
+        ss, dv, dh = gd.get('SS'), gd.get('VLSFO'), gd.get('IFO380') or gd.get('HSFO')
+        return bool(ss and dv and dh and ss < min(dv, dh))
+    for p in list(ports_dict.values()) + list(composites_dict.values()):
+        if p['vlsfo'] and p['ifo380'] and (p['hi5_spread'] is None or p['hi5_spread'] == 0 or _ss_older(p)):
             p['hi5_spread'] = round(p['vlsfo'] - p['ifo380'], 2) if _same_week(p) else None
-        if p['vlsfo']:
-            p['spread_vs_singapore'] = round(p['vlsfo'] - singapore_vlsfo, 2)
-
-    for p in composites_dict.values():
-        if p['vlsfo'] and p['ifo380'] and (p['hi5_spread'] is None or p['hi5_spread'] == 0):
-            p['hi5_spread'] = round(p['vlsfo'] - p['ifo380'], 2)
+        if p['is_composite']:
+            continue
+        p['spread_vs_singapore'] = round(p['vlsfo'] - singapore_vlsfo, 2) if (p['vlsfo'] and singapore_vlsfo) else None
 
     # Prompt 06 §6.1 Outlier Guard: flag prices > 3 sigma from grade cross-port distribution
     for g_key in ['vlsfo', 'mgo', 'ifo380']:
@@ -359,7 +482,14 @@ def build_bunker_summary():
         _v['price_usd'] = pd.to_numeric(_v['price_usd'], errors='coerce')
         _v = _v.dropna(subset=['observation_date', 'price_usd']).sort_values(['port_name', 'observation_date'])
         for pname, p in {**ports_dict, **composites_dict}.items():
-            _g = _v[_v['port_name'] == pname]
+            _g = _v[_v['port_name'] == pname][['observation_date', 'price_usd']]
+            # The daily feed carries the newest quotes for the ports it covers;
+            # without it the 8 live ports showed an October change as "7D".
+            _dv = daily_vlsfo.get(p['name'])
+            if _dv:
+                _g = pd.concat([_g, pd.DataFrame({'observation_date': pd.to_datetime([d for d, _ in _dv]),
+                                                   'price_usd': [x for _, x in _dv]})])
+                _g = _g.drop_duplicates('observation_date', keep='last').sort_values('observation_date')
             if _g.empty:
                 continue
             _latest_dt = pd.to_datetime(p['latest_date'], errors='coerce')
@@ -373,6 +503,7 @@ def build_bunker_summary():
             if _ref.empty:
                 continue
             p['change_7d'] = round(float(_last['price_usd']) - float(_ref.iloc[-1]['price_usd']), 2)
+            p['change_ref_date'] = _ref.iloc[-1]['observation_date'].strftime('%Y-%m-%d')
     except Exception as e:  # graceful: keep 0.0 defaults
         print(f"WARNING: change_7d computation skipped ({e})")
 
@@ -388,19 +519,17 @@ def build_bunker_summary():
     if daily_dates:
         latest_d = daily_dates[-1]
         prev_d = daily_dates[-2] if len(daily_dates) > 1 else daily_dates[-1]
-        vlsfo_val = _daily_px('VLSFO', latest_d) or 848.0
-        mgo_val = _daily_px('MGO', latest_d) or 1420.0
-        ifo_val = _daily_px('IFO380', latest_d) or 642.0
-        vlsfo_chg = round(vlsfo_val - (_daily_px('VLSFO', prev_d) if _daily_px('VLSFO', prev_d) is not None else vlsfo_val), 2)
-        mgo_chg = round(mgo_val - (_daily_px('MGO', prev_d) if _daily_px('MGO', prev_d) is not None else mgo_val), 2)
-        ifo_chg = round(ifo_val - (_daily_px('IFO380', prev_d) if _daily_px('IFO380', prev_d) is not None else ifo_val), 2)
+        # No literal fallbacks: a missing grade is None and the card says so.
+        def _chg(g):
+            a, b = _daily_px(g, latest_d), _daily_px(g, prev_d)
+            return round(a - b, 2) if (a is not None and b is not None) else None
+        vlsfo_val, mgo_val, ifo_val = _daily_px('VLSFO', latest_d), _daily_px('MGO', latest_d), _daily_px('IFO380', latest_d)
+        vlsfo_chg, mgo_chg, ifo_chg = _chg('VLSFO'), _chg('MGO'), _chg('IFO380')
         glob_obs, glob_prev = latest_d, prev_d
-    else:  # fallback: last verified daily composite (2026-09-07 vs 2026-09-03)
-        vlsfo_val, mgo_val, ifo_val = 875.0, 1504.0, 669.5
-        vlsfo_chg, mgo_chg, ifo_chg = -1.50, 3.00, 2.50
-        glob_obs, glob_prev = '2026-09-07', '2026-09-03'
+    else:
+        vlsfo_val = mgo_val = ifo_val = vlsfo_chg = mgo_chg = ifo_chg = glob_obs = glob_prev = None
 
-    sg_hi5 = ports_dict.get('Singapore', {}).get('hi5_spread') or 206.0
+    sg_hi5 = None
     # Singapore Hi-5 7D delta: prefer daily Singapore spread (VLSFO - IFO380), fallback to master SS
     sg_daily = df_daily[df_daily['port'] == 'singapore'].dropna(subset=['price_usd_mt'])
     sg_hi5_series = []
@@ -423,6 +552,7 @@ def build_bunker_summary():
         last_item = sg_hi5_series[-1]
         last_ss_date = last_item['date']
         last_ss = last_item['spread']
+        sg_hi5 = round(last_ss, 2)   # value and change now come from one series
         week_ago = (pd.to_datetime(last_ss_date) - pd.DateOffset(days=7)).strftime('%Y-%m-%d')
         priors = [x for x in sg_hi5_series if x['date'] <= week_ago]
         if priors:
@@ -436,10 +566,10 @@ def build_bunker_summary():
         else:
             sg_hi5_chg, hi5_obs, hi5_prev = 0.0, last_ss_date, last_ss_date
     else:
-        sg_hi5_chg, hi5_obs, hi5_prev = -5.50, '2026-09-04', '2026-08-28'
+        sg_hi5_chg = hi5_obs = hi5_prev = None
     # Scrubber payback period in months for Capesize (CAPEX ~$2.2M, 45 MT/d burn)
-    cape_daily_benefit = round(sg_hi5 * 45, 1) # e.g. $9,270/d
-    payback_months = round(2200000 / (cape_daily_benefit * 28), 1)
+    cape_daily_benefit = round(sg_hi5 * 45, 1) if sg_hi5 is not None else None
+    payback_months = round(2200000 / (cape_daily_benefit * 28), 1) if cape_daily_benefit and cape_daily_benefit > 0 else None
 
     # Singapore physical volume: latest MPA monthly + YoY vs same month prior year
     sg_vol_m = df_vol[(df_vol['port'] == 'Singapore') & (df_vol['metric'] == 'Sales_Monthly_MT')].sort_values('period')
@@ -448,9 +578,9 @@ def build_bunker_summary():
         latest_vol_per = str(sg_vol_m.iloc[-1]['period'])
         yy, mm = latest_vol_per.split('-')
         yoy_match = sg_vol_m[sg_vol_m['period'] == f"{int(yy) - 1}-{mm}"]['volume_mt']
-        yoy_pct = round((latest_vol - float(yoy_match.values[0])) / float(yoy_match.values[0]) * 100, 1) if len(yoy_match) else 5.8
-    else:  # fallback: last verified MPA monthly (2026-07)
-        latest_vol, yoy_pct, latest_vol_per = 4731910.0, -3.8, '2026-07'
+        yoy_pct = round((latest_vol - float(yoy_match.values[0])) / float(yoy_match.values[0]) * 100, 1) if len(yoy_match) else None
+    else:
+        latest_vol = yoy_pct = latest_vol_per = None
 
     _eua_px = _eua_date = _eua_pen = None
     try:
@@ -465,11 +595,11 @@ def build_bunker_summary():
         print(f"WARNING: EUA KPI unavailable ({e})")
 
     kpis = {
-        'global_vlsfo': sanitize_float(vlsfo_val),
+        'global_vlsfo': sanitize_float(vlsfo_val, None),
         'global_vlsfo_chg': vlsfo_chg,
-        'global_hsfo': sanitize_float(ifo_val),
+        'global_hsfo': sanitize_float(ifo_val, None),
         'global_hsfo_chg': ifo_chg,
-        'global_mgo': sanitize_float(mgo_val),
+        'global_mgo': sanitize_float(mgo_val, None),
         'global_mgo_chg': mgo_chg,
         'global_obs': glob_obs,
         'global_prev_obs': glob_prev,
@@ -492,7 +622,14 @@ def build_bunker_summary():
     # 3. Monthly Historical Time-Series (2023–2026) for All Global Ports & Regional Benchmarks
     print("Computing monthly historical averages across all ports...")
     df_master['month'] = df_master['observation_date'].str.slice(0, 7)
-    g_m = df_master.groupby(['port_name', 'month', 'grade'])['price_usd'].mean().unstack().reset_index()
+    # Months after the port archive stopped (2026-10-26) come from the daily
+    # feed; without it the default 3-year chart ended in October.
+    _msrc = df_master[['port_name', 'observation_date', 'grade', 'price_usd']]
+    if daily_rows:
+        _msrc = pd.concat([_msrc, pd.DataFrame(daily_rows, columns=['port_name', 'observation_date', 'grade', 'price_usd'])])
+        _msrc = _msrc.drop_duplicates(['port_name', 'observation_date', 'grade'], keep='last')
+    _msrc = _msrc.assign(month=_msrc['observation_date'].astype(str).str.slice(0, 7))
+    g_m = _msrc.groupby(['port_name', 'month', 'grade'])['price_usd'].mean().unstack().reset_index()
 
     monthly_series = {}
     for pname, p_group in g_m.groupby('port_name'):
@@ -705,21 +842,48 @@ def build_bunker_summary():
     except Exception as e:
         print(f"WARNING: Singapore envelope calculation skipped ({e})")
 
-    # 6. Scrubber Economics & Fuel Spreads
+    # 6. Scrubber economics from the newest port quotes. This used to copy
+    # data/derived/bunker_fuel_spreads.csv, a hand-made six-row table from
+    # August (VLSFO $592 at Singapore, EUA a constant 72.50) with no builder.
+    # Cape burns ~45 MT/d and a VLCC ~55 MT/d: the daily saving of burning
+    # HSFO instead of VLSFO is Hi-5 x burn.
+    _newest = max((p['latest_date'] for p in ports_dict.values() if p.get('latest_date')), default=None)
+    _fresh_cut = (pd.to_datetime(_newest) - pd.Timedelta(days=7)).strftime('%Y-%m-%d') if _newest else None
     scrubber_table = []
-    for _, r in df_spread.iterrows():
+    for p in ports_dict.values():
+        gd = p.get('_gdate') or {}
+        dv, dh = gd.get('VLSFO'), gd.get('IFO380') or gd.get('HSFO')
+        if p.get('hi5_spread') is None or not dv or not dh or not _fresh_cut or min(dv, dh) < _fresh_cut:
+            continue
         scrubber_table.append({
-            'port': str(r['port']),
-            'region': str(r['region']),
-            'vlsfo': sanitize_float(r['vlsfo_price_usd_mt']),
-            'hsfo': sanitize_float(r['hsfo_price_usd_mt']),
-            'mgo': sanitize_float(r['mgo_price_usd_mt']),
-            'hi5': sanitize_float(r['hi5_spread_usd_mt']),
-            'cape_tce_premium': sanitize_float(r['cape_scrubber_tce_premium_usd_d']),
-            'vlcc_tce_premium': sanitize_float(r['vlcc_scrubber_tce_premium_usd_d']),
-            'eu_ets_co2_eur': sanitize_float(r['eu_ets_co2_price_eur_mt']),
-            'eu_ets_penalty_usd': sanitize_float(r['eu_ets_daily_penalty_usd_d'])
+            'port': p['name'],
+            'region': p['region'],
+            'vlsfo': p['vlsfo'],
+            'hsfo': p['ifo380'],
+            'mgo': p['mgo'],
+            'hi5': p['hi5_spread'],
+            'cape_tce_premium': round(p['hi5_spread'] * 45),
+            'vlcc_tce_premium': round(p['hi5_spread'] * 55),
+            'latest_date': min(dv, dh),
         })
+    scrubber_table.sort(key=lambda x: x['hi5'], reverse=True)
+    # Same table to data/derived/bunker_fuel_spreads.csv, which the question
+    # router grounds answers on; it used to be the hand-made August file.
+    if scrubber_table:
+        try:
+            pd.DataFrame([{
+                'port': r['port'], 'region': r['region'],
+                'vlsfo_price_usd_mt': r['vlsfo'], 'hsfo_price_usd_mt': r['hsfo'], 'mgo_price_usd_mt': r['mgo'],
+                'hi5_spread_usd_mt': r['hi5'],
+                'cape_scrubber_tce_premium_usd_d': r['cape_tce_premium'],
+                'vlcc_scrubber_tce_premium_usd_d': r['vlcc_tce_premium'],
+                'eu_ets_co2_price_eur_mt': _eua_px,
+                'capesize_eu_ets_cost_usd_d': _eua_pen,
+                'quote_date': r['latest_date'],
+                'source': 'Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv',
+            } for r in scrubber_table]).to_csv(SPREAD_CSV, index=False, lineterminator='\n')
+        except Exception as e:
+            print(f"WARNING: bunker_fuel_spreads.csv not written ({e})")
 
     # 7. BIX Macro Benchmarks
     bix_list = []
@@ -739,9 +903,12 @@ def build_bunker_summary():
     _gen_at = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     _latest_obs = str(max(str(df_master['observation_date'].max()), str(df_daily['date'].max())))
     # Promoted Scrubber Spread (Hi-5) ranking table (Prompt 06 §6.3)
+    # Hi-5 ranking: quotes within 90 days of the newest only. A 2021 Hi-5
+    # ranked beside this week's says nothing about scrubber economics today.
+    _rank_cut = (pd.to_datetime(_newest) - pd.Timedelta(days=90)).strftime('%Y-%m-%d') if _newest else ''
     scrubber_ranking = []
     for p in ports_dict.values():
-        if p.get('hi5_spread') is not None:
+        if p.get('hi5_spread') is not None and (p.get('latest_date') or '') >= _rank_cut:
             scrubber_ranking.append({
                 'port': p['name'],
                 'region': p['region'],
@@ -758,15 +925,19 @@ def build_bunker_summary():
         'meta': {
             'generated_at': _gen_at,
             'latest_observation_date': _latest_obs,
-            'records_processed': len(df_master) + len(df_daily) + len(df_bix) + len(df_fwd) + len(df_vol) + len(df_spread),
+            'records_processed': len(df_master) + len(df_daily) + len(df_bix) + len(df_fwd) + len(df_vol),
             'unique_ports_count': len(ports_dict),
             'true_physical_ports_count': len(ports_dict),
             'composites_count': len(composites_dict),
             'grades': ['VLSFO', 'MGO', 'LSMGO', 'IFO380', 'SS_Hi5', 'BIO', 'LNG', 'MEOH', 'EUA_Carbon'],
-            'sources': ['Ship & Bunker RPC API', 'Bunker Index BIX Suites', 'MPA Singapore', 'Port of Rotterdam Authority', 'USDA AMS']
+            'sources': ['Ship & Bunker RPC API (port archive to 2026-10-26)', 'Ship & Bunker prices page (daily composites + 8 ports)',
+                        'Bunker Index BIX Suites', 'MPA Singapore', 'Port of Rotterdam Authority', 'USDA AMS'],
+            'daily_feed_ports': sorted(k for k in daily_vlsfo if k in ports_dict),
         },
         'kpis': kpis,
-        'ports': [{k: v for k, v in p.items() if k != '_gdate'} for p in ports_dict.values()],
+        # grade_dates: the date of each grade's quote. A port's latest_date is its
+        # newest grade; its LNG or methanol quote can be weeks older.
+        'ports': [dict({k: v for k, v in p.items() if k != '_gdate'}, grade_dates=p.get('_gdate') or {}) for p in ports_dict.values()],
         'composites': [{k: v for k, v in p.items() if k != '_gdate'} for p in composites_dict.values()],
         'macro_benchmarks': [{k: v for k, v in p.items() if k != '_gdate'} for p in macro_dict.values()],
         'scrubber_ranking': scrubber_ranking,
