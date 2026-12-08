@@ -386,6 +386,7 @@ def build_bunker_summary():
             p['latest_date'] = obs_date
 
         p.setdefault('_gdate', {})[grade] = obs_date
+        p.setdefault('_gsrc', {})[grade] = str(r.get('source') or '')
         if grade == 'VLSFO': p['vlsfo'] = price
         elif grade in ['MGO', 'LSMGO']: 
             if p['mgo'] is None or grade == 'MGO': p['mgo'] = price
@@ -420,6 +421,7 @@ def build_bunker_summary():
             if d_obs < gd.get(grade, ''):
                 continue   # an older daily row never overwrites a newer quote
             gd[grade] = d_obs
+            matched_target.setdefault('_gsrc', {})[grade] = 'ShipAndBunker'   # daily feed = Ship & Bunker /prices
             if d_obs > (matched_target['latest_date'] or ''):
                 matched_target['latest_date'] = d_obs
             if grade == 'VLSFO': matched_target['vlsfo'] = price
@@ -945,9 +947,11 @@ def build_bunker_summary():
         'kpis': kpis,
         # grade_dates: the date of each grade's quote. A port's latest_date is its
         # newest grade; its LNG or methanol quote can be weeks older.
-        'ports': [dict({k: v for k, v in p.items() if k != '_gdate'}, grade_dates=p.get('_gdate') or {}) for p in ports_dict.values()],
-        'composites': [{k: v for k, v in p.items() if k != '_gdate'} for p in composites_dict.values()],
-        'macro_benchmarks': [{k: v for k, v in p.items() if k != '_gdate'} for p in macro_dict.values()],
+        # grade_sources: who published each grade's quote (Ship & Bunker, Bulugo, BFP, ...).
+        'ports': [dict({k: v for k, v in p.items() if k not in ('_gdate', '_gsrc')},
+                       grade_dates=p.get('_gdate') or {}, grade_sources=p.get('_gsrc') or {}) for p in ports_dict.values()],
+        'composites': [{k: v for k, v in p.items() if k not in ('_gdate', '_gsrc')} for p in composites_dict.values()],
+        'macro_benchmarks': [{k: v for k, v in p.items() if k not in ('_gdate', '_gsrc')} for p in macro_dict.values()],
         'scrubber_ranking': scrubber_ranking,
         'monthly_series': monthly_series,
         'daily_series': daily_series,

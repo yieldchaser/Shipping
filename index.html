@@ -53735,7 +53735,7 @@ function plotBunkerPortMarkers() {
         var popupHtml = '<div class="signal-vessel-popup" style="min-width:230px;">' +
           '<div class="signal-vessel-head">' +
           '<div class="signal-vessel-title"><span>' + escapeHtml(p.name) + '</span><span class="class-badge">' + escapeHtml(p.region) + '</span></div>' +
-          '<div class="signal-vessel-sub">' + escapeHtml(p.country || p.code) + ' · Bunker Supply Port</div>' +
+          '<div class="signal-vessel-sub">' + escapeHtml(p.country || p.code) + ' · Bunker Supply Port' + (bunkerPortSources(p) ? ' · ' + escapeHtml(bunkerPortSources(p)) : '') + '</div>' +
           '</div>' +
           '<div class="signal-vessel-grid">' +
           '<div><div class="signal-field-label">VLSFO (0.5%)</div><div class="signal-field-val" style="color:#3fb950;">' + vlsfoStr + '</div></div>' +
@@ -53929,6 +53929,30 @@ function renderBunkersCompositesStrip() {
   host.innerHTML = html;
 }
 
+// Who published a port's headline prices (VLSFO / MGO / HSFO). Since Ship & Bunker
+// paywalled most ports in late October 2026, many live quotes come from other
+// public aggregators; the row and modal name them instead of implying S&B.
+var BUNKER_SOURCE_NAMES = {
+  ShipAndBunker: 'Ship & Bunker', ShipAndBunker_PORT_CHART: 'Ship & Bunker', ShipAndBunker_RPC: 'Ship & Bunker',
+  Bulugo: 'Bulugo', BunkerFuelPrices_Spot: 'BunkerFuelPrices', BunkerFuelPrices_Digest: 'BunkerFuelPrices',
+  BunkerFuelPrices_Weekly: 'BunkerFuelPrices (weekly)', OilMonster: 'OilMonster', MABUX_Free: 'MABUX',
+  CPC_Taiwan_XML: 'CPC Taiwan'
+};
+function bunkerPortSources(p) {
+  var gs = (p && p.grade_sources) || {}, gd = (p && p.grade_dates) || {};
+  // Only grades quoted within a week of the port's newest quote: an October
+  // Ship & Bunker LSMGO beside today's Bulugo VLSFO is not today's source.
+  var cut = p && p.latest_date ? new Date(new Date(p.latest_date).getTime() - 7 * 864e5).toISOString().slice(0, 10) : '';
+  var seen = [];
+  ['VLSFO', gs.MGO ? 'MGO' : 'LSMGO', 'IFO380', 'HSFO'].forEach(function (g) {
+    var s = gs[g];
+    if (!s || (cut && gd[g] && gd[g] < cut)) return;
+    var name = BUNKER_SOURCE_NAMES[s] || s.replace(/_/g, ' ');
+    if (seen.indexOf(name) < 0) seen.push(name);
+  });
+  return seen.join(' + ');
+}
+
 function renderBunkersSpotTable() {
   var tbody = document.getElementById('bunkersTableBodyAll');
   var pageInfo = document.getElementById('bunkersPageInfo');
@@ -53956,7 +53980,7 @@ function renderBunkersSpotTable() {
       } else if (bunkersSelectedGrade !== 'all') {
         bannerText.innerHTML = '<strong>Filtered by ' + escapeHtml(bunkersSelectedGrade) + '</strong>: ' + total + ' of ' + totalMaster + ' ports provide verified indications.';
       } else if (bunkersSelectedFreshness === 'active') {
-        bannerText.innerHTML = '<strong>Live ports</strong>: ' + total + ' of ' + totalMaster + ' ports quoted since ' + bunkerActiveCutoff() + '. Ship &amp; Bunker moved the other ports behind a login in late October 2026.';
+        bannerText.innerHTML = '<strong>Live ports</strong>: ' + total + ' of ' + totalMaster + ' ports quoted since ' + bunkerActiveCutoff() + ' (Ship &amp; Bunker free pages, Bulugo, BunkerFuelPrices, OilMonster, MABUX, CPC). Ship &amp; Bunker moved its other ports behind a login in late October 2026.';
       } else if (bunkersSelectedRegion !== 'all') {
         bannerText.innerHTML = '<strong>Filtered by ' + escapeHtml(bunkersSelectedRegion) + ' Region</strong>: ' + total + ' of ' + totalMaster + ' ports.';
       } else if (bunkersSearchQuery) {
@@ -54033,7 +54057,7 @@ function renderBunkersSpotTable() {
     // Thresholds relative to today (they were literal 2026-01-01 / 2026-08-01).
     var _bkActiveCut = bunkerActiveCutoff();
     var _bkAncientCut = new Date(Date.parse(_bkActiveCut + 'T00:00:00Z') - 305 * 86400000).toISOString().slice(0, 10);
-    var statusHtml = '<span class="bunker-normal-pill" title="Quoted ' + escapeHtml(p.latest_date || '') + ', within the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days">Live</span>';
+    var statusHtml = '<span class="bunker-normal-pill" title="Quoted ' + escapeHtml(p.latest_date || '') + ', within the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days' + (bunkerPortSources(p) ? ' · source: ' + escapeHtml(bunkerPortSources(p)) : '') + '">Live</span>';
     if (p.is_outlier && p.outlier_flags && p.outlier_flags.length) {
       var outDesc = p.outlier_flags.map(function(f) { return f.grade + ' ' + (f.zscore > 0 ? '+' : '') + f.zscore + 'σ'; }).join(', ');
       statusHtml = '<span class="bunker-outlier-pill" data-tooltip="Statistical 3σ outlier: ' + escapeHtml(outDesc) + '">3σ OUTLIER</span>';
@@ -54042,7 +54066,7 @@ function renderBunkersSpotTable() {
       statusHtml = '<span class="bunker-ancient-pill" title="Historical baseline quote dating to ' + escapeHtml(p.latest_date) + ' (infrequent broker publication)">Hist ' + yr + '</span>';
     } else if (p.latest_date && p.latest_date < _bkActiveCut) {
       var ym = p.latest_date.slice(0, 7);
-      statusHtml = '<span class="bunker-stale-pill" title="Last quote ' + escapeHtml(p.latest_date) + '. Ship & Bunker stopped publishing this port free of charge in late October 2026.">Obs ' + ym + '</span>';
+      statusHtml = '<span class="bunker-stale-pill" title="Last quote ' + escapeHtml(p.latest_date) + '. Ship & Bunker stopped publishing this port free of charge in late October 2026 and no free source quotes it.">Obs ' + ym + '</span>';
     }
 
     tr.setAttribute('data-tooltip', ' ');
@@ -54078,7 +54102,7 @@ function renderBunkersSpotTable() {
       '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>' +
       '</button>' +
       '</div>' +
-      '<div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + escapeHtml(p.code) + ' · ' + escapeHtml(p.country) + ' · ' + escapeHtml(p.region) + (p.latest_date ? (' · <span title="Last quote observation: ' + escapeHtml(p.latest_date) + '" style="color:' + (p.latest_date >= _bkActiveCut ? '#3fb950' : (p.latest_date < _bkAncientCut ? '#e3b341' : 'var(--text-muted)')) + ';">obs ' + escapeHtml(p.latest_date) + '</span>') : '') + '</div>' +
+      '<div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + escapeHtml(p.code) + ' · ' + escapeHtml(p.country) + ' · ' + escapeHtml(p.region) + (p.latest_date ? (' · <span title="Last quote observation: ' + escapeHtml(p.latest_date) + '" style="color:' + (p.latest_date >= _bkActiveCut ? '#3fb950' : (p.latest_date < _bkAncientCut ? '#e3b341' : 'var(--text-muted)')) + ';">obs ' + escapeHtml(p.latest_date) + '</span>') : '') + (bunkerPortSources(p) ? ' · ' + escapeHtml(bunkerPortSources(p)) : '') + '</div>' +
       '</td>' +
       '<td style="font-family:\'IBM Plex Mono\', monospace; font-weight:600; color:' + (p.vlsfo ? '#3fb950' : 'var(--text-muted)') + ';">' + vlsfoDisplay + '</td>' +
       '<td style="font-family:\'IBM Plex Mono\', monospace; color:' + (p.mgo ? '#e3b341' : 'var(--text-muted)') + ';">' + mgoDisplay + '</td>' +
@@ -55022,7 +55046,7 @@ function openBunkerPortDetail(portIdent) {
   }
 
   document.getElementById('bunkerModalPortTitle').textContent = p.name + ' (' + (p.code || p.country || p.region) + ')';
-  document.getElementById('bunkerModalPortSub').textContent = (p.country || '') + ' · ' + (p.region || '') + ' · Lat: ' + (p.lat ? p.lat.toFixed(2) : '—') + ', Lon: ' + (p.lon ? p.lon.toFixed(2) : '—') + ' · Observation ' + (p.latest_date || 'Historical Archive');
+  document.getElementById('bunkerModalPortSub').textContent = (p.country || '') + ' · ' + (p.region || '') + ' · Lat: ' + (p.lat ? p.lat.toFixed(2) : '—') + ', Lon: ' + (p.lon ? p.lon.toFixed(2) : '—') + ' · Observation ' + (p.latest_date || 'Historical Archive') + (bunkerPortSources(p) ? ' · Source: ' + bunkerPortSources(p) : '');
 
   var outlierBox = document.getElementById('bunkerModalOutlierBanner');
   if (outlierBox) {

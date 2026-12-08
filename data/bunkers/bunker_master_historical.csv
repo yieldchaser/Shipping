@@ -557663,7 +557663,6 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-08,EE MUU,Muuga,VLSFO,Prompt,573.0,,573.0,573.0,,USD/MT,Bulugo
 2026-12-08,EE TLL,Tallinn,IFO380,Prompt,493.0,,493.0,493.0,,USD/MT,Bulugo
 2026-12-08,EE TLL,Tallinn,MGO,Prompt,1383.25,,1517.0,1383.0,,USD/MT,Bulugo
-2026-12-08,EE TLL,Tallinn,VLSFO,Prompt,493.0,,573.0,493.0,,USD/MT,Bulugo
 2026-12-08,EG PSD,Port Said,IFO380,Prompt,711.0,,727.0,708.0,,USD/MT,Bulugo
 2026-12-08,EG PSD,Port Said,VLSFO,Prompt,812.0,,831.0,812.0,,USD/MT,Bulugo
 2026-12-08,ES ALG,Algeciras,IFO380,Prompt,692.0,,,,,USD/MT,BunkerFuelPrices_Spot
@@ -557693,7 +557692,6 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-08,IN SIK,Sikka,VLSFO,Prompt,845.0,,845.0,845.0,,USD/MT,Bulugo
 2026-12-08,IT AUG,Augusta,IFO380,Prompt,793.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,IT AUG,Augusta,MGO,Prompt,1418.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-08,IT AUG,Augusta,VLSFO,Prompt,781.0,,825.0,780.0,,USD/MT,Bulugo
 2026-12-08,JM KIN,Kingston,LSMGO,Prompt,1337.0,,1347.0,1337.0,,USD/MT,Bulugo
 2026-12-08,JM KIN,Kingston,VLSFO,Prompt,827.0,,827.0,822.0,,USD/MT,Bulugo
 2026-12-08,JP TYO,Tokyo,IFO380,Prompt,739.0,,,,,USD/MT,BunkerFuelPrices_Spot
@@ -557720,7 +557718,6 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-08,MT MLA,Valletta (Malta),MGO,Prompt,1175.0,,1190.0,1170.0,,USD/MT,Bulugo
 2026-12-08,MT MLA,Valletta (Malta),VLSFO,Prompt,766.0,,774.0,721.0,,USD/MT,Bulugo
 2026-12-08,MU PLU,Port Louis,IFO380,Prompt,962.0,,962.0,962.0,,USD/MT,Bulugo
-2026-12-08,MU PLU,Port Louis,VLSFO,Prompt,947.0,,947.0,932.0,,USD/MT,Bulugo
 2026-12-08,PA BLB,"Balboa, Panama",IFO380,Prompt,669.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,PA BLB,"Balboa, Panama",LSMGO,XW,1222.0,,,,,USD/MT,MABUX_Free
 2026-12-08,PA BLB,"Balboa, Panama",VLSFO,Prompt,1009.0,,,,,USD/MT,BunkerFuelPrices_Spot
