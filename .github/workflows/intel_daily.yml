@@ -74,16 +74,18 @@ jobs:
       - name: Score new units (incremental, cached)
         if: ${{ github.event.inputs.skip_scoring != 'true' }}
         env:
-          AMD_TOKENLAB_API_KEY_1: ${{ secrets.AMD_TOKENLAB_API_KEY_1 }}
-          AMD_TOKENLAB_API_KEY_11: ${{ secrets.AMD_TOKENLAB_API_KEY_11 }}
+          # All AMD Token Lab keys, comma-separated. score_v2 probes each with a
+          # 1-token call and uses only the ones with points left, so dead keys are
+          # skipped and refilled ones come back without touching this file.
+          AMD_TOKENLAB_API_KEYS: ${{ secrets.AMD_TOKENLAB_API_KEYS }}
         run: |
           # Reference scorer: DeepSeek-V4.1-Flash on AMD Token Lab (the -5..+5 scale is
-          # calibrated on it). Keys expire or run out of points, so a failure here must
-          # not stop the build: the keyless local model below fills whatever is unscored.
-          if [ -n "${AMD_TOKENLAB_API_KEY_1}${AMD_TOKENLAB_API_KEY_11}" ]; then
-            python -m scripts.sentiment.score_v2 --provider amd --workers 4               || echo "::warning::LLM scoring failed (key expired or out of points?); local model will cover new statements."
+          # calibrated on it). If every key is dead the build still runs: the keyless
+          # local model below fills the gap, and the next LLM run re-scores those rows.
+          if [ -n "${AMD_TOKENLAB_API_KEYS}" ]; then
+            python -m scripts.sentiment.score_v2 --provider amd --workers 4               || echo "::warning::LLM scoring failed: no AMD key with points left. Local model covers new statements until a key works."
           else
-            echo "::warning::No AMD_TOKENLAB_API_KEY_* secret; local model will cover new statements."
+            echo "::warning::AMD_TOKENLAB_API_KEYS secret not set; local model will cover new statements."
           fi
           python -m scripts.sentiment.score_v2 --parquet-only
 

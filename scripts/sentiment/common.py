@@ -185,6 +185,66 @@ BASE = "https://api.tokenlab.amd.com/v1/chat/completions"
 SCORE_KEYS = ["AMD_TOKENLAB_API_KEY_9", "AMD_TOKENLAB_API_KEY_10", "AMD_TOKENLAB_API_KEY_8"]
 
 
+def amd_keys_all() -> list[str]:
+    """Every distinct AMD Token Lab key we can see, in a stable order.
+
+    Sources: the AMD_TOKENLAB_API_KEYS env var (comma/space/newline separated;
+    the GitHub secret of that name), then AMD_TOKENLAB_API_KEY and
+    AMD_TOKENLAB_API_KEY_1.._40 from env or ~/.dsh/.credentials.yaml.
+    Dead keys are not filtered here; see amd_keys_live().
+    """
+    out = []
+    for k in re.split(r"[\s,]+", _env("AMD_TOKENLAB_API_KEYS") or ""):
+        if k and k not in out:
+            out.append(k)
+    names = ["AMD_TOKENLAB_API_KEY"] + [f"AMD_TOKENLAB_API_KEY_{i}" for i in range(1, 41)]
+    for k in key_pool(names):
+        if k not in out:
+            out.append(k)
+    return out
+
+
+def amd_key_status(key: str, model: str = "DeepSeek-V4.1-Flash", timeout_s: int = 60) -> str:
+    """One 1-token call. 'ok', 'invalid' (401/403), 'no_points' (429 points
+    exhausted), or 'busy' (other 429 / network: keep the key, it may work)."""
+    body = {"model": model, "messages": [{"role": "user", "content": "ok"}],
+            "max_tokens": 1, "temperature": 0.0, "stream": False}
+    req = urllib.request.Request(BASE, data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {key}",
+                                          "Content-Type": "application/json",
+                                          "User-Agent": "shipping-sentiment/2"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as r:
+            r.read()
+        return "ok"
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return "invalid"
+        if e.code == 429:
+            try:
+                msg = e.read().decode("utf-8", "replace").lower()
+            except Exception:
+                msg = ""
+            return "no_points" if "point" in msg else "busy"
+        return "busy"
+    except Exception:
+        return "busy"
+
+
+def amd_keys_live(model: str = "DeepSeek-V4.1-Flash") -> list[str]:
+    """amd_keys_all() minus keys that are revoked or out of points right now.
+    Prints a count per status (never the keys)."""
+    live, tally = [], {}
+    for k in amd_keys_all():
+        st = amd_key_status(k, model)
+        tally[st] = tally.get(st, 0) + 1
+        if st in ("ok", "busy"):
+            live.append(k)
+    print(f"[amd keys] {len(live)} usable of {sum(tally.values())}: "
+          + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())), flush=True)
+    return live
+
+
 def chat(model: str, messages: list[dict], max_tokens: int = 900, temperature: float = 0.0,
          key: str | None = None, timeout_s: int = 180) -> dict:
     """One non-streaming chat completion to AMD Token Lab. Returns the JSON body."""
