@@ -115,6 +115,14 @@ def main():
     if not ok:
         sys.exit(1)
 
+    # Step 3b: Fleet Pulse (per-class laden share, speeds, stopped ships; replaces Drewry weekly AIS).
+    # Not fatal: the positions are already archived; a failure here must not lose the day's data.
+    if not run_step(
+        "Fleet Pulse series (build_fleet_pulse.py)",
+        [sys.executable, str(REPO_ROOT / "scripts/derived/build_fleet_pulse.py")]
+    ):
+        logging.warning("Fleet Pulse build failed; positions and port queues are still committed.")
+
     # Step 4: Verification & Summary
     live_file = VIEWS_DIR / "live_fleet_positions.json"
     queues_file = VIEWS_DIR / "port_queues_active.json"
