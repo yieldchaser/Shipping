@@ -1,7 +1,7 @@
 """
 fetch_fearnpulse_full.py
 Exhaustive historical pull of ALL ~360 rate series from Fearnleys'
-Hasura GraphQL backend (pbrokerapp.hasura.app).
+Hasura GraphQL backend (hasura.fearnpulse.com).
 
 Workflow:
   1. Dynamically queries the rate_meta catalog (ListAllSeries) to get
@@ -20,7 +20,7 @@ from datetime import date
 
 import requests
 
-ENDPOINT = "https://pbrokerapp.hasura.app/v1/graphql"
+ENDPOINT = "https://hasura.fearnpulse.com/v1/graphql"
 
 CATALOG_QUERY = """
 query ListAllSeries {

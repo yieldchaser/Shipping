@@ -25,7 +25,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 CSV_PATH = ROOT / "data" / "derived" / "fearnleys_broker_comments.csv"
-ENDPOINT = "https://pbrokerapp.hasura.app/v1/graphql"
+ENDPOINT = "https://hasura.fearnpulse.com/v1/graphql"
 HEADERS = {"Content-Type": "application/json",
            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FearnpulseHarvester/1.0"}
 QUERY = """

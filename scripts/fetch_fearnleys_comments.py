@@ -11,7 +11,7 @@ import os
 import time
 import requests
 
-ENDPOINT = "https://pbrokerapp.hasura.app/v1/graphql"
+ENDPOINT = "https://hasura.fearnpulse.com/v1/graphql"
 HEADERS = {
     "Content-Type": "application/json",
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FearnpulseHarvester/1.0",

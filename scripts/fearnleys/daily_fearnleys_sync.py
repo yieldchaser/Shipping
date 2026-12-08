@@ -30,7 +30,7 @@ for _p in (SCRIPTS_DIR, os.path.dirname(os.path.abspath(__file__))):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-ENDPOINT = "https://pbrokerapp.hasura.app/v1/graphql"
+ENDPOINT = "https://hasura.fearnpulse.com/v1/graphql"
 HEADERS = {
     "Content-Type": "application/json",
     "Origin": "https://fearnpulse.com",
