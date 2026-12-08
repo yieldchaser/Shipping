@@ -468,9 +468,11 @@ _FLAT = _re.compile(r"\b(steady|stable|unchanged|flat|sideways|range-?bound)\b",
 
 def _sentences(text: str) -> list[str]:
     out = []
-    for line in (text or "").splitlines():
+    text = _re.sub(r"\A\s*---\n.*?\n---\s*\n", "", text or "", flags=_re.S)   # YAML front matter
+    for line in text.splitlines():
         line = line.strip()
-        if not line or line.startswith(("#", "|", "!", "<")) or line.count("|") >= 3:
+        if (not line or line.startswith(("#", "|", "!", "<", "---")) or line.count("|") >= 3
+                or _re.match(r"^[A-Za-z_][\w ]{0,30}:\s", line)):   # metadata "key: value" lines
             continue
         for s in _SENT_SPLIT.split(line):
             s = s.strip(" -*\u2022\t")
