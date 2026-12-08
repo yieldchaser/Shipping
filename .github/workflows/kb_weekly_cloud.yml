@@ -162,7 +162,7 @@ jobs:
           python -X utf8 kb/library_index.py
           # New issues get a keyless summary (verbatim key sentences, no AI model, no key) so the
           # Library never shows a blank card. A later LLM pass (--scope missing, run locally with a
-          # Token Lab key) replaces these with written summaries.
+          # Token Lab key) replaces these with written summaries: docs/RUNBOOK_SUMMARIZE_NEW_REPORTS.md
           python -X utf8 kb/library_summarize.py --scope missing --extractive
           python -X utf8 kb/library_summarize.py --merge-only
           python -X utf8 kb/library_now.py
