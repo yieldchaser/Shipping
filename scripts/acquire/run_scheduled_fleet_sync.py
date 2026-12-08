@@ -173,9 +173,16 @@ def main():
     # Step 1: Headless session refresh via Playwright
     logger.info("Step 1: Refreshing headless Signal Ocean authentication session...")
     refresh_script = REPO_ROOT / "scripts" / "acquire" / "auto_refresh_signal_session.py"
-    res = subprocess.run([sys.executable, str(refresh_script)], cwd=str(REPO_ROOT), capture_output=True, text=True)
-    if res.returncode != 0:
-        logger.error("Session refresh failed:\n%s\n%s", res.stdout, res.stderr)
+    # The login page sometimes takes >45 s to answer (2026-12-02, 2026-12-08: a rerun minutes later
+    # worked), so retry before giving up on the whole day.
+    for attempt in range(1, 4):
+        res = subprocess.run([sys.executable, str(refresh_script)], cwd=str(REPO_ROOT), capture_output=True, text=True)
+        if res.returncode == 0:
+            break
+        logger.error("Session refresh failed (attempt %d/3):\n%s\n%s", attempt, res.stdout, res.stderr)
+        if attempt < 3:
+            time.sleep(120)
+    else:
         return 1
     logger.info("Session successfully refreshed.")
 
