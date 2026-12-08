@@ -92,12 +92,13 @@ jobs:
       run: python scripts/expansion_bunker_prices.py || true
 
     - name: Run Bunker spot pipeline refresh
-      # The RPC endpoint (shipandbunker.com/a/.json) now answers 403 to
-      # server-side clients; the HTML overview table is the live source, so
-      # expansion_bunker_prices.py above is the one that actually lands rows.
-      # Kept as a best-effort backfill, but its staleness is checked below.
+      # The RPC endpoint (shipandbunker.com/a/.json) answers 403 to server-side
+      # clients; `--mode spot` now collects all 4 verified public sources into
+      # bunker_master_historical.csv (Ship & Bunker 18 PORT_CHART series,
+      # BunkerFuelPrices 65 ports spot + weekly history, Bulugo 62 ports, and
+      # MABUX free daily sample) before attempting best-effort RPC.
       continue-on-error: true
-      run: python -m bunker_pipeline.run_pipeline --mode spot || true
+      run: python -m bunker_pipeline.run_pipeline --mode free-sources || true
 
     - name: Run Bunker BIX benchmarks collector
       continue-on-error: true

@@ -73,9 +73,9 @@ class IncrementalBunkerStore:
             ascending=[True, True, True]
         ).reset_index(drop=True)
 
-        # 1. Save to primary csv and json paths
+        # 1. Save to primary csv and json paths (always LF line endings)
         temp_csv = f"{self.csv_path}.tmp"
-        out_df.to_csv(temp_csv, index=False)
+        out_df.to_csv(temp_csv, index=False, lineterminator="\n")
         if os.path.exists(self.csv_path):
             os.remove(self.csv_path)
         os.rename(temp_csv, self.csv_path)
@@ -89,7 +89,7 @@ class IncrementalBunkerStore:
         # 2. Mirror to root directory only when using default store
         if self.csv_path == DEFAULT_CSV_PATH:
             try:
-                out_df.to_csv(ROOT_CSV_PATH, index=False)
+                out_df.to_csv(ROOT_CSV_PATH, index=False, lineterminator="\n")
                 out_df.to_json(ROOT_JSON_PATH, orient="records", indent=2)
             except Exception as e:
                 logger.warning(f"Could not mirror to root directory: {e}")
@@ -134,10 +134,25 @@ class IncrementalBunkerStore:
             existing_df["port_code"] = existing_df["port_code"].astype(str).str.strip()
             existing_df["grade"] = existing_df["grade"].astype(str).str.strip()
 
-            # Merge: new records update existing or append
+            # Precedence: higher-rank authoritative sources (Ship & Bunker) are never
+            # overwritten by lower-tier secondary sources on the same composite key.
+            source_rank = {
+                "ShipAndBunker_RPC": 55,
+                "ShipAndBunker_PORT_CHART": 50,
+                "ShipAndBunker_HTML": 45,
+                "BunkerFuelPrices_Spot": 30,
+                "Bulugo": 20,
+                "MABUX_Free": 15,
+                "BunkerFuelPrices_Weekly": 10,
+            }
             combined = pd.concat([existing_df, new_df], ignore_index=True)
-            # Keep the one with non-null change/high/low if available, else keep last
-            merged_df = combined.drop_duplicates(subset=["port_code", "grade", "observation_date"], keep="last")
+            combined["_src_rank"] = combined["source"].map(lambda s: source_rank.get(str(s), 25))
+            combined["_order"] = range(len(combined))
+            combined = combined.sort_values(["_src_rank", "_order"], ascending=[True, True])
+            merged_df = (
+                combined.drop_duplicates(subset=["port_code", "grade", "observation_date"], keep="last")
+                .drop(columns=["_src_rank", "_order"])
+            )
             added_count = len(merged_df) - initial_count
 
         self.save_master(merged_df)

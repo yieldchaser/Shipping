@@ -16,10 +16,11 @@ import json
 import time
 import argparse
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from bunker_pipeline.extractors.shipandbunker_spot import fetch_market, fetch_markets_batch
 from bunker_pipeline.extractors.bunker_scraper import scrape_all_popular_ports, scrape_port_page, POPULAR_PORT_URLS
+from bunker_pipeline.extractors.free_bunker_sources import fetch_all_free_bunker_sources
 from bunker_pipeline.extractors.bunkerindex_forward import fetch_all_forward_curves
 from bunker_pipeline.extractors.bunkerindex_volumes import fetch_all_volume_indicators
 from bunker_pipeline.extractors.bunkerindex_bix import fetch_all_bix_benchmarks
@@ -65,6 +66,24 @@ def run_spot_extraction(markets: list, limit: int = None, batch_size: int = 5):
         STORE.ingest_records(all_records)
 
     logger.info(f"Finished spot extraction. Harvested {total_extracted} total price points.")
+
+def run_free_sources_extraction(since_days: int = 35, full_backfill: bool = False):
+    """
+    Harvests all public unauthenticated bunker sources (Ship & Bunker PORT_CHART
+    18 series, BunkerFuelPrices 65 ports spot + 13w weekly history, Bulugo 62
+    ports, MABUX free daily sample) and commits into the incremental master store.
+    """
+    if full_backfill:
+        sb_since = "2021-12-01"
+    else:
+        sb_since = (datetime.now(timezone.utc) - timedelta(days=since_days)).strftime("%Y-%m-%d")
+    logger.info("Starting multi-source free bunker extraction (sb_since=%s)...", sb_since)
+    records = fetch_all_free_bunker_sources(sb_since=sb_since, include_bfp_weekly=True)
+    if records:
+        stats = STORE.ingest_records(records)
+        logger.info("Free-sources ingestion stats: %s", stats)
+    return records
+
 
 def run_html_matrix_extraction():
     """Extracts rolling sliding-window matrices from popular port pages."""
@@ -155,7 +174,11 @@ def run_autonomous_validation():
 
 def main():
     parser = argparse.ArgumentParser(description="Global Marine Fuel & Bunker Ingestion Pipeline")
-    parser.add_argument("--mode", choices=["full", "incremental", "spot", "forward", "volumes", "bix", "test"], default="incremental")
+    parser.add_argument(
+        "--mode",
+        choices=["full", "incremental", "spot", "free-sources", "backfill", "forward", "volumes", "bix", "test"],
+        default="incremental",
+    )
     parser.add_argument("--limit", type=int, default=None, help="Limit number of markets for spot extraction")
     args = parser.parse_args()
 
@@ -166,7 +189,14 @@ def main():
 
     if args.mode == "test":
         run_autonomous_validation()
+    elif args.mode == "free-sources":
+        run_free_sources_extraction(since_days=35, full_backfill=False)
+    elif args.mode == "backfill":
+        run_free_sources_extraction(full_backfill=True)
     elif args.mode == "spot":
+        # Always collect all verified free sources into bunker_master_historical.csv,
+        # then attempt best-effort RPC refresh (if not blocked).
+        run_free_sources_extraction(since_days=35, full_backfill=False)
         run_spot_extraction(markets, limit=args.limit)
     elif args.mode == "forward":
         run_forward_curves_extraction()
@@ -176,6 +206,7 @@ def main():
         run_bix_benchmarks_extraction()
     elif args.mode == "incremental":
         logger.info("Running daily incremental sync...")
+        run_free_sources_extraction(since_days=35, full_backfill=False)
         run_html_matrix_extraction()
         run_forward_curves_extraction()
         run_volume_indicators_extraction()
@@ -187,6 +218,7 @@ def main():
         run_spot_extraction(top_hubs)
     elif args.mode == "full":
         logger.info("Running full master corpus ingestion...")
+        run_free_sources_extraction(full_backfill=True)
         run_html_matrix_extraction()
         run_forward_curves_extraction()
         run_volume_indicators_extraction()
