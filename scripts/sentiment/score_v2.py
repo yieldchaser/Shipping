@@ -46,7 +46,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.sentiment.common import OUT, key_pool
+from scripts.sentiment.common import OUT, amd_keys_live
 
 PROMPT_VERSION = "v2.1"
 BATCH = 6
@@ -189,8 +189,24 @@ class Provider:
                 return d["choices"][0]["message"]["content"] or ""
             except urllib.error.HTTPError as e:
                 last = f"http_{e.code}"
-                if e.code in (401, 403):
-                    raise RuntimeError(f"{self.name}: auth failed ({e.code})")
+                dead = e.code in (401, 403)
+                if e.code == 429:
+                    try:
+                        dead = "point" in e.read().decode("utf-8", "replace").lower()
+                    except Exception:
+                        pass
+                if dead:
+                    # Key revoked or out of points mid-run: drop it, keep going on the rest.
+                    with self._lock:
+                        if key in self.keys:
+                            j = self.keys.index(key)
+                            self.keys.pop(j)
+                            self._last.pop(j)
+                        left = len(self.keys)
+                    print(f"[score_v2] {self.name}: dropped a key ({last}), {left} left", flush=True)
+                    if not left:
+                        raise RuntimeError(f"{self.name}: no usable keys left ({last})")
+                    continue
                 time.sleep(min(60, 3 * 2 ** attempt))
             except Exception as e:  # network
                 last = type(e).__name__
@@ -200,10 +216,13 @@ class Provider:
 
 def get_provider(prefer: str | None = None) -> Provider:
     cands = []
-    amd = key_pool(["AMD_TOKENLAB_API_KEY_1", "AMD_TOKENLAB_API_KEY_11"])  # _2 (and its copies _4.._10) has no points left this period
+    # Every AMD key we can see, minus the ones revoked or out of points today
+    # (probed with a 1-token call). Keys come back by themselves when points reset.
+    amd_model = os.environ.get("SENT_V2_MODEL", "DeepSeek-V4.1-Flash")
+    amd = amd_keys_live(amd_model) if prefer in (None, "amd") else []
     if amd:
         cands.append(Provider("amd", "https://api.tokenlab.amd.com/v1/chat/completions",
-                              os.environ.get("SENT_V2_MODEL", "DeepSeek-V4.1-Flash"), amd, 18))
+                              amd_model, amd, 18))
     if os.environ.get("GROQ_API_KEY"):
         cands.append(Provider("groq", "https://api.groq.com/openai/v1/chat/completions",
                               os.environ.get("SENT_V2_GROQ_MODEL", "openai/gpt-oss-120b"),
