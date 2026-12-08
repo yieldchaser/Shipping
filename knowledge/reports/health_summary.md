@@ -1,5 +1,5 @@
 ---
-generated_at: '2026-12-08T04:50:23Z'
+generated_at: '2026-12-08T15:50:08Z'
 high_severity_count: 3
 page_type: knowledge_health_summary
 warning_count: 8
