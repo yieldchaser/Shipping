@@ -118,3 +118,6 @@ data/.cache_citations/
 tools/agent_gateway/*.jsonl
 kb/state/
 kb/.venv/
+
+# summarize_new.py work folder (packets, answers)
+.work/

@@ -2,8 +2,9 @@
 
 The weekly knowledge-base refresh and the Research-tab data export run in GitHub Actions. The laptop is not involved.
 
-Broker Library summaries: this job gives new reports a keyless "key sentences" summary. Written LLM
-summaries are an owner-triggered job: see [`RUNBOOK_SUMMARIZE_NEW_REPORTS.md`](RUNBOOK_SUMMARIZE_NEW_REPORTS.md).
+Broker Library summaries: this job gives new reports a keyless "key sentences" summary, after first harvesting
+the written summaries already on main into the cache (so they survive the rebuild). Written summaries are an
+owner-triggered agent job, no API key needed: see [`RUNBOOK_SUMMARIZE_NEW_REPORTS.md`](RUNBOOK_SUMMARIZE_NEW_REPORTS.md).
 
 ## How it works
 

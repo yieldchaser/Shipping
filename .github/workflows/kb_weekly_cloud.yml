@@ -158,11 +158,15 @@ jobs:
 
       - name: Export site data
         run: |
-          # Broker Library: index the new issues, re-attach cached per-doc summaries, rebuild the digest
+          # Broker Library. First keep summaries an agent committed to main (runbook below): copy every
+          # written summary in data/kb_site/library/ into the cache BEFORE library_index rewrites the
+          # shards without summaries. Do not reorder.
+          python -X utf8 kb/library_summarize.py --harvest
+          # Index the new issues, re-attach cached per-doc summaries, rebuild the digest
           python -X utf8 kb/library_index.py
           # New issues get a keyless summary (verbatim key sentences, no AI model, no key) so the
-          # Library never shows a blank card. A later LLM pass (--scope missing, run locally with a
-          # Token Lab key) replaces these with written summaries: docs/RUNBOOK_SUMMARIZE_NEW_REPORTS.md
+          # Library never shows a blank card. An agent later replaces these with written summaries:
+          # docs/RUNBOOK_SUMMARIZE_NEW_REPORTS.md
           python -X utf8 kb/library_summarize.py --scope missing --extractive
           python -X utf8 kb/library_summarize.py --merge-only
           python -X utf8 kb/library_now.py
