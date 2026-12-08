@@ -564,12 +564,52 @@ def merge_into_shards() -> int:
             cp = cache_path(it["doc_id"])
             if cp.exists():
                 d = json.loads(cp.read_text(encoding="utf-8"))
-                it["summary"] = d.get("summary")
+                new = d.get("summary")
+                if _written(it.get("summary")) and not _written(new):
+                    continue   # never replace a written summary with a keyless one
+                it["summary"] = new
                 merged += 1
         shard.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")),
                          encoding="utf-8")
     print(f"merged summaries into shards: {merged}")
     return merged
+
+
+def _written(s) -> bool:
+    """A written (LLM or agent) summary in English, not the keyless extractive fallback."""
+    return (isinstance(s, dict) and s.get("method", "llm") != "extractive" and bool(s.get("summary"))
+            and _cjk_share(s["summary"]) <= 0.2)
+
+
+def harvest_from_shards(shard_dir: Path | None = None) -> int:
+    """Copy written summaries that live only in the committed Library shards (e.g. written by an
+    agent following docs/RUNBOOK_SUMMARIZE_NEW_REPORTS.md on main) into the cache, so the
+    library_index rebuild + merge that follows keeps them and the pack pushes them to HF.
+    Must run BEFORE kb/library_index.py, which rewrites the shards without summaries."""
+    shard_dir = shard_dir or LIB_DIR
+    got = 0
+    for shard in shard_dir.glob("*.json"):
+        if shard.name in ("index.json", "now.json"):
+            continue
+        try:
+            obj = json.loads(shard.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for it in obj.get("issues", []):
+            s, did = it.get("summary"), it.get("doc_id")
+            if not did or not _written(s):
+                continue
+            cp = cache_path(did)
+            if cp.exists():
+                try:
+                    if _written(json.loads(cp.read_text(encoding="utf-8")).get("summary")):
+                        continue   # cache already holds a written one
+                except Exception:
+                    pass
+            save_cache(did, "from-shard", s, method="llm")
+            got += 1
+    print(f"harvested {got} written summaries from the Library shards into the cache")
+    return got
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -580,8 +620,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--merge-only", action="store_true")
     ap.add_argument("--extractive", action="store_true",
                     help="keyless pass: verbatim key sentences for docs with no cached summary (no LLM, no key)")
+    ap.add_argument("--harvest", action="store_true",
+                    help="copy written summaries from the committed shards into the cache (run before library_index)")
     ap.add_argument("--shard", default=None, help="i/N: process only shard i of N (parallel runs)")
     args = ap.parse_args(argv)
+    if args.harvest:
+        return harvest_from_shards()
     if args.shard:
         global SHARD, CHECKPOINT
         i, n = (int(x) for x in args.shard.split("/"))
