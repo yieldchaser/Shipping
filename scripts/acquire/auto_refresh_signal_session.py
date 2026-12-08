@@ -75,7 +75,7 @@ def refresh_session_headless(email: str, password: str, headless: bool = True) -
 
         # Step 1: Login Landing
         logging.info("Navigating to Signal Ocean Login...")
-        page.goto("https://app.signalocean.com/Account/Login", wait_until="domcontentloaded", timeout=45000)
+        page.goto("https://app.signalocean.com/Account/Login", wait_until="domcontentloaded", timeout=90000)
         page.wait_for_timeout(2000)
 
         # Accept cookie banner if present
