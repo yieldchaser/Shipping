@@ -1945,3 +1945,17 @@ issue_date,report_week,index_category,index_name,current_value,change_val,prev_v
 2026-11-30,48,Baltic Dry Indices,BPI,2345.0,196.0,2149.0,,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
 2026-11-30,48,Baltic Dry Indices,BSI,1814.0,5.0,1809.0,,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
 2026-11-30,48,Baltic Dry Indices,BHSI,1093.0,19.0,1074.0,,carriers_30_11_2026_carriers_sales_purchase_market_report_week_48.pdf
+2026-12-07,49,Sale and Purchase Index,DSPA,4.748,,,UP,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Sale and Purchase Index,BSPA,,,,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Sale and Purchase Index,TSPA,12.828,,,UP,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Recycling Index,DSRA,7.195,,,STEADY,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Recycling Index,TSRA,12.896,,,DOWN,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Recycling Index,BSRA,,,,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Newbuilding Index,BNBI,,,,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Newbuilding Index,DNBI,5.203,,,UP,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Newbuilding Index,TNBI,8.219,,,DOWN,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Baltic Dry Indices,BDI,3295.0,216.0,3079.0,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Baltic Dry Indices,BCI,5256.0,410.0,4846.0,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Baltic Dry Indices,BPI,2513.0,168.0,2345.0,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Baltic Dry Indices,BSI,1872.0,58.0,1814.0,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-07,49,Baltic Dry Indices,BHSI,1128.0,35.0,1093.0,,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf

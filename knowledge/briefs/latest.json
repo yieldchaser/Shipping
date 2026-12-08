@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T05:32:56.074839+00:00",
-  "brief_date": "2026-12-07",
+  "generated_at": "2026-12-08T01:07:24.285172+00:00",
+  "brief_date": "2026-12-08",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
@@ -70,72 +70,72 @@
   },
   "executive_tldr": [
     "Where we are (short-term rates): dry bulk reads neutral; tankers read bullish (prices and broker reports agree). Dry bulk and tankers are about equally strong against their own history, so pick vessel classes rather than sectors.",
-    "What to do: Cycle call on the Intelligence tab: Dry bulk SELL / AVOID (since Jun 2026); Tankers SELL / AVOID (since Oct 2025); Gas HOLD (since Aug 2026). This note reads short-term rates only and does not change that call.",
+    "What to do: Cycle call on the Intelligence tab: Dry bulk SELL / AVOID (since Sep 2026); Tankers SELL / AVOID (since May 2026); Gas HOLD (since Aug 2026). This note reads short-term rates only and does not change that call.",
     "What to watch: Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment. What would change the view: A sharp move out of the current range, up or down, would end the sideways market."
   ],
   "market_snapshot": {
     "bdi": {
-      "value": 3298.0,
-      "z_score_252d": 1.36,
-      "pctl_5y": 0.981,
+      "value": 3295.0,
+      "z_score_252d": 1.346,
+      "pctl_5y": 0.98,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 2781.2,
-      "roc60": -5.96
+      "ma200": 2787.1,
+      "roc60": -4.35
     },
     "capesize": {
-      "value": 5300.0,
-      "z_score_252d": 1.203,
-      "pctl_5y": 0.976,
+      "value": 5256.0,
+      "z_score_252d": 1.159,
+      "pctl_5y": 0.974,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 4371.3,
-      "roc60": -12.83
+      "ma200": 4381.5,
+      "roc60": -11.1
     },
     "panamax": {
-      "value": 2484.0,
-      "z_score_252d": 1.487,
-      "pctl_5y": 0.998,
+      "value": 2513.0,
+      "z_score_252d": 1.569,
+      "pctl_5y": 0.999,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 2153.5,
-      "roc60": 3.2
+      "ma200": 2156.8,
+      "roc60": 5.01
     },
     "supramax": {
-      "value": 1858.0,
-      "z_score_252d": 1.265,
-      "pctl_5y": 0.991,
+      "value": 1872.0,
+      "z_score_252d": 1.306,
+      "pctl_5y": 0.996,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1618.8,
-      "roc60": 8.09
+      "ma200": 1622.3,
+      "roc60": 8.52
     },
     "handysize": {
-      "value": 1121.0,
-      "z_score_252d": 1.992,
-      "pctl_5y": 0.872,
+      "value": 1128.0,
+      "z_score_252d": 2.019,
+      "pctl_5y": 0.874,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 898.3,
-      "roc60": 19.26
+      "ma200": 900.4,
+      "roc60": 19.75
     },
     "clean_tanker": {
-      "value": 2617.0,
-      "z_score_252d": 1.591,
-      "pctl_5y": 0.987,
+      "value": 2630.0,
+      "z_score_252d": 1.597,
+      "pctl_5y": 0.988,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1817.2,
-      "roc60": 44.75
+      "ma200": 1826.3,
+      "roc60": 43.17
     },
     "dirty_tanker": {
-      "value": 5178.0,
-      "z_score_252d": 1.148,
+      "value": 5181.0,
+      "z_score_252d": 1.14,
       "pctl_5y": 0.972,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 3601.1,
-      "roc60": 28.97
+      "ma200": 3618.0,
+      "roc60": 19.79
     }
   },
   "vessel_classes": {
@@ -145,11 +145,11 @@
       "positioning_bias": "NEUTRAL",
       "confidence_score": 0.45,
       "confluence_note": "No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
-      "summary": "Dry Bulk rates are high but stalling at 3,298, above their usual range, down 6% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
+      "summary": "Dry Bulk rates are high but stalling at 3,295, above their usual range, down 4% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
       "key_signals": [
-        "Quant: BDI value=3298.0, z=+1.36sigma, 5Y percentile=98.1%.",
+        "Quant: BDI value=3295.0, z=+1.35sigma, 5Y percentile=98.0%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
-        "Cross-check: CAPESIZE value=5300.0, z=+1.20sigma.",
+        "Cross-check: CAPESIZE value=5256.0, z=+1.16sigma.",
         "Latest report 2026-11-24: momentum=neutral, fundamentals=neutral."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
@@ -172,11 +172,11 @@
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
       "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
-      "summary": "Tanker rates are rising at 2,617, above their usual range, up 45% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
+      "summary": "Tanker rates are rising at 2,630, above their usual range, up 43% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
       "key_signals": [
-        "Quant: CLEAN_TANKER value=2617.0, z=+1.37sigma, 5Y percentile=98.7%.",
+        "Quant: CLEAN_TANKER value=2630.0, z=+1.37sigma, 5Y percentile=98.8%.",
         "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
-        "Cross-check: DIRTY_TANKER value=5178.0, z=+1.15sigma.",
+        "Cross-check: DIRTY_TANKER value=5181.0, z=+1.14sigma.",
         "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
@@ -198,7 +198,7 @@
   "cross_sector_analysis": {
     "relative_value": "Dry bulk and tankers are about equally strong against their own history, so pick vessel classes rather than sectors.",
     "dominant_driver": "Global industrial commodity restocking cycles and regional geopolitical rerouting across key maritime choke points.",
-    "positioning_recommendation": "Cycle call on the Intelligence tab: Dry bulk SELL / AVOID (since Jun 2026); Tankers SELL / AVOID (since Oct 2025); Gas HOLD (since Aug 2026). This note reads short-term rates only and does not change that call.",
+    "positioning_recommendation": "Cycle call on the Intelligence tab: Dry bulk SELL / AVOID (since Sep 2026); Tankers SELL / AVOID (since May 2026); Gas HOLD (since Aug 2026). This note reads short-term rates only and does not change that call.",
     "tactical_note": "Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades."
   },
   "sources": [
