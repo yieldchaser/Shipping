@@ -53609,8 +53609,11 @@ function updateBunkersHUD() {
   var hdr = document.getElementById('bunkersHeaderSub');
   var allP = summary.ports || [];
   if (hdr && allP.length) {
-    var nLive = allP.filter(function (p) { return p.latest_date && p.latest_date >= bunkerActiveCutoff(); }).length;
-    hdr.textContent = 'Spot quotes for ' + allP.length + ' ports (' + nLive + ' quoted in the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days, the rest at their last quote) \u00b7 BunkerIndex regional benchmarks daily \u00b7 12M forward curves \u00b7 scrubber economics \u00b7 EU ETS carbon';
+    // Estimated ports (BunkerFuelPrices distance-weighted VLSFO) carry a fresh
+    // date but no quote of their own: counted apart from quoted ports.
+    var nLive = allP.filter(function (p) { return !p.is_estimate && p.latest_date && p.latest_date >= bunkerActiveCutoff(); }).length;
+    var nEst = allP.filter(function (p) { return p.is_estimate; }).length;
+    hdr.textContent = 'Spot quotes for ' + allP.length + ' ports (' + nLive + ' quoted in the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days' + (nEst ? ', ' + nEst + ' VLSFO estimated from nearby ports' : '') + ', the rest at their last quote) \u00b7 BunkerIndex regional benchmarks daily \u00b7 12M forward curves \u00b7 scrubber economics \u00b7 EU ETS carbon';
   }
 
   var gObs = (k.global_obs || '').slice(5), gPrev = (k.global_prev_obs || '').slice(5);
@@ -53813,7 +53816,7 @@ function updateBunkerStatusPills() {
   var ports = (DATA.bunkerSummary && DATA.bunkerSummary.ports) || [];
   if (!ports.length) return;
   var cut = bunkerActiveCutoff();
-  var nActive = ports.filter(function (p) { return p.latest_date && p.latest_date >= cut; }).length;
+  var nActive = ports.filter(function (p) { return !p.is_estimate && p.latest_date && p.latest_date >= cut; }).length;
   var newest = bunkerLatestQuoteDate();
   var ageTxt = '';
   if (newest) {
@@ -53842,7 +53845,7 @@ function filterBunkersData() {
   // alphabetically among 200 ports last quoted weeks or years ago.
   return ports.filter(function(p) {
     if (bunkersSelectedFreshness === 'active') {
-      if (!p.latest_date || p.latest_date < bunkerActiveCutoff()) return false;
+      if (p.is_estimate || !p.latest_date || p.latest_date < bunkerActiveCutoff()) return false;
     }
 
     if (bunkersSelectedRegion !== 'all') {
@@ -53876,6 +53879,8 @@ function bunkerPortDelta(portName) {
   var ports = summary && summary.ports ? summary.ports : [];
   var p = null;
   for (var i = 0; i < ports.length; i++) { if (ports[i].name === portName) { p = ports[i]; break; } }
+  // Estimated ports: the monthly series mixes estimates with old quotes, so no MoM.
+  if (p && p.is_estimate && typeof p.change_7d !== 'number') return null;
   if (p && typeof p.change_7d === 'number') {
     // Base = the newest quote at least 7 days before the latest one. After a
     // feed gap that can be weeks back, so the tag names the base date.
@@ -54051,7 +54056,15 @@ function renderBunkersSpotTable() {
       ('<span class="price-outlier-guard" title="OUTLIER GUARD: 3σ anomaly (' + (vlsfoFlags[0].zscore > 0 ? '+' : '') + vlsfoFlags[0].zscore + 'σ vs mean $' + vlsfoFlags[0].mean.toFixed(1) + ')" style="display:inline-flex;align-items:center;gap:3px;background:rgba(227,179,65,0.18);color:#e3b341;border:1px solid rgba(227,179,65,0.45);border-radius:3px;padding:0 4px;font-weight:700;">' + vlsfoText + '</span>') :
       vlsfoText;
 
-    var mgoText = p.mgo ? '$' + p.mgo.toFixed(2) : '—';
+    // A grade quoted over a week before the port's newest quote carries its own
+    // date: estimated ports show today's VLSFO beside October MGO / HSFO.
+    var _gdRow = p.grade_dates || {};
+    var _bkCellCut = p.latest_date ? new Date(Date.parse(p.latest_date) - 7 * 864e5).toISOString().slice(0, 10) : '';
+    var gAge = function (g) {
+      var d = _gdRow[g];
+      return (d && _bkCellCut && d < _bkCellCut) ? ' <span style="font-size:var(--fs-micro); color:var(--text-muted);" title="Quoted ' + d + '">' + d.slice(5) + '</span>' : '';
+    };
+    var mgoText = p.mgo ? '$' + p.mgo.toFixed(2) + gAge(_gdRow.MGO ? 'MGO' : 'LSMGO') : '—';
     var mgoDisplay = mgoFlags.length ?
       ('<span class="price-outlier-guard" title="OUTLIER GUARD: 3σ anomaly (' + (mgoFlags[0].zscore > 0 ? '+' : '') + mgoFlags[0].zscore + 'σ vs mean $' + mgoFlags[0].mean.toFixed(1) + ')" style="display:inline-flex;align-items:center;gap:3px;background:rgba(227,179,65,0.18);color:#e3b341;border:1px solid rgba(227,179,65,0.45);border-radius:3px;padding:0 4px;font-weight:700;">' + mgoText + '</span>') :
       mgoText;
@@ -54060,7 +54073,7 @@ function renderBunkersSpotTable() {
     if (bunkersSelectedGrade === 'BIO') {
       col5Text = p.bio ? '$' + p.bio.toFixed(2) : '—';
     } else {
-      var hsfoText = p.ifo380 ? '$' + p.ifo380.toFixed(2) : '—';
+      var hsfoText = p.ifo380 ? '$' + p.ifo380.toFixed(2) + gAge(_gdRow.IFO380 ? 'IFO380' : 'HSFO') : '—';
       col5Text = hsfoFlags.length ?
         ('<span class="price-outlier-guard" title="OUTLIER GUARD: 3σ anomaly (' + (hsfoFlags[0].zscore > 0 ? '+' : '') + hsfoFlags[0].zscore + 'σ vs mean $' + hsfoFlags[0].mean.toFixed(1) + ')" style="display:inline-flex;align-items:center;gap:3px;background:rgba(227,179,65,0.18);color:#e3b341;border:1px solid rgba(227,179,65,0.45);border-radius:3px;padding:0 4px;font-weight:700;">' + hsfoText + '</span>') :
         hsfoText;
