@@ -611913,3 +611913,5 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 909845,2026-12-08,Cnr,,,,,,,Panamax,BULK,Grain,,,,Via ECSA
 909846,2026-12-08,Cnr,,,,,,,Panamax,BULK,Grain,,,,17 12 on 22 + 0.1 Mdo
 909847,2026-12-08,,,,,,,,Panamax,BULK,Grain,,,,Via ECSA
+909848,2026-12-08,,EDOLENA SHIPPING,K INSET,,,,,Panamax,BULK,CPP,,,,"CAP1 rated CPP trading IMO II chemical/oil tanker. Trading in the Med/Europe where they can be inspectable and give delivery by arrangement. She is on route to Villagarcia, Spain 10/12. Next port is Purfleet, UK 13/12"
+909849,2026-12-08,,EDOLENA SHIPPING,K INSET,,,,,Panamax,BULK,,,,,"Trading in the Med/Europe where they can be inspectable and give delivery by arrangement. She is on route to Villagarcia, Spain. Next port is Purfleet, UK 13/12"

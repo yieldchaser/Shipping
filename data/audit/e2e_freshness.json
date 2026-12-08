@@ -166,10 +166,10 @@
       "publisher": "Breakwave Advisors",
       "category_id": "breakwave",
       "frequency": "Daily / Bi-weekly",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-07",
-      "latest_md_date": "2026-12-07",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-08",
+      "latest_md_date": "2026-12-08",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -178,7 +178,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-07 (1d)",
+          "detail": "newest MD 2026-12-08 (0d)",
           "extra": "cadence Daily / Bi-weekly"
         },
         "tables": {
@@ -188,7 +188,7 @@
         },
         "series": {
           "state": "GREEN",
-          "detail": "breakwave_fundamentals_series: 2026-12-01",
+          "detail": "breakwave_fundamentals_series: 2026-12-08",
           "extra": "1 series ok"
         }
       },
@@ -454,25 +454,25 @@
       "publisher": "Hellenic: Demolition Market",
       "category_id": "hellenic_demolition",
       "frequency": "Weekly",
-      "status": "CURRENT (3d)",
-      "days_ago": 3,
-      "latest_raw_date": "2026-12-05",
-      "latest_md_date": "2026-12-04",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-08",
+      "latest_md_date": "2026-12-06",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-05 (3d)",
+          "detail": "newest raw 2026-12-08 (0d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-04 (4d)",
+          "detail": "newest MD 2026-12-08 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "gms_2026-12-04_week-49_the-widening-gap.md, 40 recent MDs"
+          "extra": "2026-12-08_athenian-shipbrokers-s-a-demolition-quic_Week_49_Athenian_Demolition_Report_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
@@ -518,29 +518,29 @@
       "publisher": "Hellenic: Iron Ore (MMI & SMM Daily)",
       "category_id": "hellenic_iron_ore",
       "frequency": "Daily",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-07",
-      "latest_md_date": "2026-12-07",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-08",
+      "latest_md_date": "2026-12-08",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-07 (1d)",
+          "detail": "newest raw 2026-12-08 (0d)",
           "extra": "cadence Daily"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-07 (1d)",
+          "detail": "newest MD 2026-12-08 (0d)",
           "extra": "cadence Daily"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.md, 40 recent MDs"
+          "extra": "2026-12-08_mmi-daily-iron-ore-index-report-december_io20261208-en.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-07; hellenic_iron_ore_daily_series: 2026-12-07; hellenic_iron_ore_pdf_averages_series: 2026-12-07; +17 more",
+          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-08; hellenic_iron_ore_daily_series: 2026-12-08; hellenic_iron_ore_pdf_averages_series: 2026-12-08; +17 more",
           "extra": "21 series ok"
         }
       },
