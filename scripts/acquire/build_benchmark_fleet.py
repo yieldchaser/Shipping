@@ -2,7 +2,7 @@
 """Rebuild data/reference/benchmark_core_fleet.json: the ships the daily Signal Ocean sync tracks.
 
 Pareto sample: as few ships as possible that still read each market well.
-- Same request budget as before (one call per sector, <= 2,000 ships per call): no extra traffic.
+- One request per sector per day (owner rule), <= 2,000 ships each: 4 requests in the 10:00 run.
 - In-service ships only (Signal orderBookStatusID 7). The old list carried ~550 scrapped hulls
   (status 8) and ~250 LNG/LPG ships still on order, which return no position.
 - Per class, a fixed panel (same ships every day, so day-to-day changes are real moves, not
@@ -30,7 +30,8 @@ REPO = Path(__file__).resolve().parents[2]
 GEO = REPO / "data" / "geospatial"
 OUT = REPO / "data" / "reference" / "benchmark_core_fleet.json"
 IN_SERVICE = 7
-CALL_CAP = 2000
+CALL_CAP = 2000     # ships per request
+MAX_CALLS = 1       # owner rule 2026-12-08: ONE request per sector, all in the 10:00 IST run (4 a day)
 
 # sector -> (registry file, type header, [(label, signal class, subtype or None, quota or None=all)])
 PLAN = {
@@ -43,18 +44,20 @@ PLAN = {
         ("Handysize", "Handysize", None, 350),
     ]),
     "tankers": ("signal_vessels_tankers.json", "1", [
-        ("VLCC", "VLCC", None, 600),
-        ("Suezmax", "Suezmax", None, 450),
-        ("Aframax", "Aframax", 1, 400),     # crude / dirty Aframax
-        ("LR2", "Aframax", 2, None),        # Aframax-size trading clean
-        ("LR1", "Panamax", 2, None),        # Panamax-size trading clean
+        ("VLCC", "VLCC", None, 550),
+        ("Suezmax", "Suezmax", None, 400),
+        ("Aframax", "Aframax", 1, 350),     # crude / dirty Aframax
+        ("LR2", "Aframax", 2, None),        # Aframax-size trading clean: all
+        ("LR1", "Panamax", 2, None),        # Panamax-size trading clean: all
+        ("MR2", "MR2", 2, 270),             # clean MR2
     ]),
     "lng": ("signal_vessels_lng.json", "5", [
-        ("LNG", None, None, 500),
+        ("LNG", None, None, None),          # whole in-service fleet fits one request
     ]),
     "lpg": ("signal_vessels_lpg.json", "6", [
-        ("VLGC", "VLGC", None, 400),
-        ("Midsize/LGC", "Midsize/LGC", None, 100),
+        ("VLGC", "VLGC", None, None),
+        ("Midsize/LGC", "Midsize/LGC", None, None),
+        ("Handy", "Handy", None, None),
     ]),
 }
 
@@ -106,7 +109,7 @@ def build() -> dict:
             picked += [{"imo": v["imo"], "name": v.get("vesselName"), "class": label,
                         "dwt": v.get("deadweight"), "built": v.get("yearBuilt"),
                         "operator": v.get("companyName")} for v in got]
-        assert len(picked) <= CALL_CAP, f"{sector}: {len(picked)} > {CALL_CAP} (one request per sector)"
+        assert len(picked) <= CALL_CAP * MAX_CALLS, f"{sector}: {len(picked)} ships > {MAX_CALLS} requests"
         sectors[sector] = picked
         meta_sectors[sector] = {"count": len(picked), "type_header": hdr, "classes": sub}
     total = sum(len(v) for v in sectors.values())

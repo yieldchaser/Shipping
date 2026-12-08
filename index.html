@@ -15265,6 +15265,9 @@ html.auth-locked body > *:not(#authGateModal) {
             <button id="subnavStress" class="tracking-subview-btn" data-tooltip="Port squeeze and stress sub-view: 50 port-asset series across 41 physical hubs scored vs their 5-year envelope, from the port-stress cache." onclick="setTrackingSubView('stress')">
               Port Squeeze &amp; Stress (50 Hubs · 41 Ports)
             </button>
+            <button id="subnavPulse" class="tracking-subview-btn" data-tooltip="Fleet Pulse: laden share, laden and ballast speed, and stopped ships per vessel class, from our own daily AIS read (replaces the Drewry weekly AIS reports)." onclick="setTrackingSubView('pulse')">
+              Fleet Pulse
+            </button>
           </div>
 
           <!-- Subview 0: Port Call History (IMF PortWatch calls, dry-bulk tonnage & 5Y seasonal baselines) -->
@@ -15790,6 +15793,9 @@ html.auth-locked body > *:not(#authGateModal) {
           </div>
 
           <!-- Subview 5: Port Stress Matrix & 5Y Arrival Envelopes -->
+          <!-- Subview: Fleet Pulse (our daily AIS read per vessel class; assets/tracking/fleet_pulse.js) -->
+          <div id="subviewPulse" class="tracking-subview-content" style="display:none; flex-direction:column; gap:12px; height:100%; overflow-y:auto; padding:12px;"></div>
+
           <div id="trackingSubviewStress" class="tracking-subview-content" style="display:none; flex-direction:column; gap:12px; height:100%; overflow-y:auto; padding:12px;">
             <div class="port-stress-hud">
               <div class="port-stress-card" data-tooltip="Continuous daily arrival volume tracking and empirical capacity surveillance across 41 primary loading and discharge hubs." data-tt-type="port-stress-summary-hud" data-tt-title="Monitored Strategic Hubs" data-tt-val="41 Global Ports" data-tt-desc="Continuous daily arrival volume tracking across 41 primary loading and discharge hubs.">
@@ -48115,7 +48121,7 @@ window.renderVesselTimeline = renderVesselTimeline;
 
 function setTrackingSubView(subview) {
   trackingActiveSubView = subview;
-  var views = ['history', 'portpage', 'universe', 'chokepoints', 'disruptions', 'vessel', 'distance', 'stress'];
+  var views = ['history', 'portpage', 'universe', 'chokepoints', 'disruptions', 'vessel', 'distance', 'stress', 'pulse'];
   views.forEach(function(v) {
     var btnName = v.charAt(0).toUpperCase() + v.slice(1);
     var btn = document.getElementById('subnav' + btnName);
@@ -48145,6 +48151,8 @@ function setTrackingSubView(subview) {
   } else if (subview === 'chokepoints') {
     if (typeof renderMacroMatrix === 'function') renderMacroMatrix();
     renderChokepointsDirectory();
+  } else if (subview === 'pulse') {
+    if (typeof window.renderFleetPulse === 'function') window.renderFleetPulse();
   } else if (subview === 'stress') {
     renderPortStressSubView();
   } else if (subview === 'disruptions') {
@@ -59633,6 +59641,7 @@ function renderPortStressEnvelopeChart() {
   <script src="assets/intel/intel_library.js?v=18"></script>
   <script src="assets/brokerdesk/desk_extras.js?v=2"></script>
   <script src="assets/brokerdesk/pipeline_status.js?v=4"></script>
+  <script src="assets/tracking/fleet_pulse.js?v=5"></script>
 </body>
 
 </html>
