@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T16:08:05Z",
+  "generated_at": "2026-12-08T21:13:04Z",
   "current_date": "2026-12-08",
   "warning_count": 8,
-  "high_severity_count": 3,
+  "high_severity_count": 4,
   "status_counts": {
     "sources": {
       "healthy": 13,
@@ -13,8 +13,8 @@
       "healthy": 10
     },
     "divergences": {
-      "high": 2,
-      "watch": 5
+      "high": 3,
+      "watch": 4
     }
   },
   "warnings": [
@@ -45,9 +45,9 @@
           },
           {
             "source": "breakwave",
-            "avg_tone_score": 0.42,
+            "avg_tone_score": 0.35,
             "dominant_tone": "constructive",
-            "doc_count": 6,
+            "doc_count": 5,
             "latest_date": "2026-12-01"
           },
           {
@@ -55,10 +55,53 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-07"
+            "latest_date": "2026-12-08"
           }
         ],
         "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
+      }
+    },
+    {
+      "severity": "high",
+      "kind": "topic_divergence",
+      "key": "tanker_market",
+      "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish.",
+      "details": {
+        "topic_id": "tanker_market",
+        "title": "Tanker Market",
+        "severity": "high",
+        "score_diff": 1.12,
+        "source_scores": [
+          {
+            "source": "baltic",
+            "avg_tone_score": -0.5,
+            "dominant_tone": "cautiously_bearish",
+            "doc_count": 5,
+            "latest_date": "2026-12-04"
+          },
+          {
+            "source": "breakwave",
+            "avg_tone_score": 0.33,
+            "dominant_tone": "constructive",
+            "doc_count": 3,
+            "latest_date": "2026-12-01"
+          },
+          {
+            "source": "hellenic",
+            "avg_tone_score": 0.38,
+            "dominant_tone": "neutral",
+            "doc_count": 6,
+            "latest_date": "2026-12-08"
+          },
+          {
+            "source": "breakwave_insights",
+            "avg_tone_score": 0.62,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-08"
+          }
+        ],
+        "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
       }
     },
     {
@@ -98,7 +141,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-07"
+            "latest_date": "2026-12-08"
           }
         ],
         "message": "VLCC and Suezmax shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
@@ -146,14 +189,14 @@
             "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-07"
+            "latest_date": "2026-12-08"
           },
           {
             "source": "breakwave",
-            "avg_tone_score": 0.6,
+            "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
-            "doc_count": 5,
-            "latest_date": "2026-11-24"
+            "doc_count": 6,
+            "latest_date": "2026-12-08"
           },
           {
             "source": "baltic",
@@ -244,17 +287,17 @@
           },
           {
             "source": "breakwave_insights",
-            "avg_tone_score": 0.42,
+            "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-08"
           },
           {
             "source": "breakwave",
             "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-11-24"
+            "latest_date": "2026-12-08"
           },
           {
             "source": "baltic",
@@ -265,49 +308,6 @@
           }
         ],
         "message": "Panamax and Supramax shows recent tone divergence: baltic reads constructive while hellenic reads neutral."
-      }
-    },
-    {
-      "severity": "watch",
-      "kind": "topic_divergence",
-      "key": "tanker_market",
-      "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish.",
-      "details": {
-        "topic_id": "tanker_market",
-        "title": "Tanker Market",
-        "severity": "watch",
-        "score_diff": 0.92,
-        "source_scores": [
-          {
-            "source": "baltic",
-            "avg_tone_score": -0.5,
-            "dominant_tone": "cautiously_bearish",
-            "doc_count": 5,
-            "latest_date": "2026-12-04"
-          },
-          {
-            "source": "breakwave",
-            "avg_tone_score": 0.33,
-            "dominant_tone": "constructive",
-            "doc_count": 3,
-            "latest_date": "2026-12-01"
-          },
-          {
-            "source": "hellenic",
-            "avg_tone_score": 0.38,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-05"
-          },
-          {
-            "source": "breakwave_insights",
-            "avg_tone_score": 0.42,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-07"
-          }
-        ],
-        "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
       }
     }
   ]

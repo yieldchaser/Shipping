@@ -1,0 +1,62 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-08_2026_12_08_thinner_buffers__root",
+  "doc_id": "breakwave_insights_insights_2026-12-08_2026_12_08_thinner_buffers",
+  "parent_id": null,
+  "title": "\"Thinner Buffers\"",
+  "section_path": [
+    "\"Thinner Buffers\""
+  ],
+  "section_path_text": "\"Thinner Buffers\"",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nBy Michalis Voutsinas\nIn October 1973, the Arab oil embargo quadrupled the price of crude within months and tipped the industrialised world into its deepest post-war recession. Six years later, the Iranian revolution delivered a second blow, and stagflation came to define a decade. Measured against that history, 2026 should have been a year of contrac‐ tion.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "lng",
+    "china",
+    "brazil",
+    "australia",
+    "meg",
+    "europe",
+    "india",
+    "japan",
+    "iron_ore",
+    "coal"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1809,
+  "source_path": "reports/breakwave/2026/2026-12-08_thinner-buffers.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/8/thinner-buffers",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-08_2026_12_08_thinner_buffers__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-08_2026_12_08_thinner_buffers",
+      "parent_id": "breakwave_insights_insights_2026-12-08_2026_12_08_thinner_buffers__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "By Michalis Voutsinas\nIn October 1973, the Arab oil embargo quadrupled the price of crude within months and tipped the industrialised world into its deepest post-war recession. Six years later, the Iranian revolution delivered a second blow, and stagflation came to define a decade.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "lng",
+        "china",
+        "brazil",
+        "australia",
+        "meg",
+        "europe"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 1807,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}
