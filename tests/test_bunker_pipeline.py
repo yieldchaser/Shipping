@@ -30,6 +30,14 @@ def test_normalizer_grades():
     assert normalize_grade("MGO (0.1%)") == "MGO"
     assert normalize_grade("LSMGO") == "LSMGO"
     assert normalize_grade("B24") == "BIO"
+    # Ship & Bunker alt-fuel equivalents must stay distinct; folding them into
+    # IFO380/MGO/MEOH overwrote the real Rotterdam IFO380 and four ports' MEOH.
+    assert normalize_grade("LNG-380e") == "LNG380E"
+    assert normalize_grade("LNG-MGOe") == "LNGMGOE"
+    assert normalize_grade("MEOHVLSF") == "MEOHVLSF"
+    assert normalize_grade("MEOHMGOe") == "MEOHMGOE"
+    assert normalize_grade("MEOH") == "MEOH"
+    assert normalize_grade("LNG") == "LNG"
 
 def test_normalizer_dates():
     assert normalize_date_str("2026-09-04") == "2026-09-04"
