@@ -273,7 +273,8 @@ def build() -> dict:
     counts = idx.get("counts", {})
     return {
         "kb_through": now.get("kb_through"),
-        "totals": {"reports": counts.get("total_docs"), "publishers": len(pubs),
+        "totals": {"reports": sum(p["issues"] for p in pubs), "files": counts.get("total_docs"),
+                   "publishers": len(pubs),
                    "reference_books_excluded": counts.get("books_excluded"),
                    # counted from the issues themselves: now.json's count is only refreshed by a full KB run
                    "summarised": sum(p["summarised"] for p in pubs)},
