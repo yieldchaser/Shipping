@@ -5927,6 +5927,12 @@
       cursor: help;
     }
     .leaflet-top.leaflet-left .tm-home-ctl, .leaflet-top.leaflet-left .tm-clear-overlay { margin-top: 4px; }
+    /* Search boxes are type=search: the browser's clear (x) and Esc empty them. */
+    input[type="search"]::-webkit-search-cancel-button { cursor: pointer; filter: invert(0.7); }
+    .bunkers-table th.bk-sortable { cursor: pointer; user-select: none; }
+    .bunkers-table th.bk-sortable:hover { color: var(--accent); }
+    .bunkers-table th.bk-sorted-asc::after { content: ' B2'; font-size: 8px; color: var(--accent); }
+    .bunkers-table th.bk-sorted-desc::after { content: ' BC'; font-size: 8px; color: var(--accent); }
     .tm-clear-overlay a { font-size: 14px; font-weight: 700; color: #f85149 !important; }
     .bunker-est-pill {
       font-family: 'IBM Plex Mono', monospace;
@@ -14827,7 +14833,7 @@ html.auth-locked body > *:not(#authGateModal) {
   </div>
 
   <div class="fearn-search-box" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-    <input type="text" class="fearn-input" id="fearnSnpSearchInput" placeholder="Search by vessel, shipyard, buyer, or comment..." oninput="filterSnpDeals(this.value)" style="max-width:280px;" data-tooltip="Search verified S&amp;P records by vessel name, shipyard (e.g. 'Jiangnan', 'Hyundai'), buyer entity, or comments.">
+    <input type="search" class="fearn-input" id="fearnSnpSearchInput" placeholder="Search by vessel, shipyard, buyer, or comment..." oninput="filterSnpDeals(this.value)" style="max-width:280px;" data-tooltip="Search verified S&amp;P records by vessel name, shipyard (e.g. 'Jiangnan', 'Hyundai'), buyer entity, or comments.">
     <div style="display:inline-flex;align-items:center;gap:4px;">
       <span style="font-size:11px;color:var(--text-muted);">Rows:</span>
       <select id="fearnSnpPageSizeSelect" onchange="changeFearnSnpPageSize(this.value)" style="padding:2px 4px;font-size:11px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:3px;cursor:pointer;" data-tooltip="Number of S&amp;P deals displayed per page.">
@@ -14961,7 +14967,7 @@ html.auth-locked body > *:not(#authGateModal) {
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
             <div style="display:flex;gap:4px;flex-wrap:wrap;" id="fearnFxDeps"></div>
-            <input type="text" id="fearnFxSearch" class="tracking-input" placeholder="Search vessel / owner / charterer / port / comment..." style="min-width:280px;flex:1;max-width:420px;" oninput="onFearnFxSearch()">
+            <input type="search" id="fearnFxSearch" class="tracking-input" placeholder="Search vessel / owner / charterer / port / comment..." style="min-width:280px;flex:1;max-width:420px;" oninput="onFearnFxSearch()">
             <button id="fearnFxWrapBtn" class="tracking-status-btn" onclick="toggleFearnFxWrap()" style="padding:4px 9px;font-size:11px;display:flex;align-items:center;gap:4px;" title="Toggle comment text wrapping to read full notes inline">Wrap Comments</button>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start;">
@@ -15033,7 +15039,7 @@ html.auth-locked body > *:not(#authGateModal) {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
             <div style="display:flex;gap:4px;flex-wrap:wrap;" id="fearnMusTypes"></div>
-            <input type="text" id="fearnMusSearch" class="tracking-input" placeholder="Search by series name, ID, source, pipeline, or output file..." style="min-width:260px;flex:1;max-width:480px;font-size:11px;" oninput="onFearnMusSearch()">
+            <input type="search" id="fearnMusSearch" class="tracking-input" placeholder="Search by series name, ID, source, pipeline, or output file..." style="min-width:260px;flex:1;max-width:480px;font-size:11px;" oninput="onFearnMusSearch()">
           </div>
           <div id="fearnMusWall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;"></div>
         </div>
@@ -15071,7 +15077,7 @@ html.auth-locked body > *:not(#authGateModal) {
               <option value="11">11 · Nov</option>
               <option value="12">12 · Dec</option>
             </select>
-            <input type="text" id="fearnVoiceSearch" class="tracking-input" placeholder="Search commentary, titles, keywords..." style="min-width:200px;flex:1;font-size:11px;" oninput="onFearnVoiceChange()" data-tooltip="Search commentary by keyword, vessel name, charterer, or route.">
+            <input type="search" id="fearnVoiceSearch" class="tracking-input" placeholder="Search commentary, titles, keywords..." style="min-width:200px;flex:1;font-size:11px;" oninput="onFearnVoiceChange()" data-tooltip="Search commentary by keyword, vessel name, charterer, or route.">
             <button id="fearnArchiveBtn" class="tracking-status-btn" onclick="loadFearnArchive()" data-tooltip="Lazy-load the full per-desk comment archive (11k+ rows in 4 chunks, refreshed twice daily) for deeper search.">Load full archive</button>
           </div>
           <div id="fearnVoiceStream" style="display:flex;flex-direction:column;gap:8px;max-height:min(1100px, 80vh);overflow-y:auto;"></div>
@@ -15236,13 +15242,13 @@ html.auth-locked body > *:not(#authGateModal) {
               <span id="btnToggleMapExpandLabel">Expand Map</span>
             </button>
             <div style="position:relative; display:inline-block;">
-              <input type="text" id="vesselMasterSearchInput" class="tracking-input" style="width:200px;" placeholder="Search 57k vessels (Name, IMO)..." data-tooltip="Search the comprehensive 57,256 commercial vessel registry (Signal Ocean). Type vessel name or IMO to inspect DWT, class, built year, and operator particulars." oninput="onVesselMasterSearchInput(this.value)" onfocus="onVesselMasterSearchFocus()">
+              <input type="search" id="vesselMasterSearchInput" class="tracking-input" style="width:200px;" placeholder="Search 57k vessels (Name, IMO)..." data-tooltip="Search the comprehensive 57,256 commercial vessel registry (Signal Ocean). Type vessel name or IMO to inspect DWT, class, built year, and operator particulars." oninput="onVesselMasterSearchInput(this.value)" onfocus="onVesselMasterSearchFocus()">
               <div id="vesselMasterDropdown" class="vessel-search-dropdown" style="display:none; position:absolute; top:100%; left:0; width:340px; max-width:90vw; max-height:360px; overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.7); z-index:1000; margin-top:4px;"></div>
             </div>
             <select id="trackingPortSelect" class="tracking-select" onchange="onTrackingPortChange()" data-tooltip="Direct selection jump across 2,995 tracked commercial maritime ports and marine cargo terminals.">
               <option value="all">All Universe Ports (2,995)</option>
             </select>
-            <input type="text" id="trackingSearchInput" class="tracking-input" placeholder="Search 2,995 ports (name, LOCODE)..." data-tooltip="Global port search filter by port name, country, or UN/LOCODE identifier across 2,995 terminals." oninput="onTrackingSearchInput()">
+            <input type="search" id="trackingSearchInput" class="tracking-input" placeholder="Search 2,995 ports (name, LOCODE)..." data-tooltip="Global port search filter by port name, country, or UN/LOCODE identifier across 2,995 terminals." oninput="onTrackingSearchInput()">
           </div>
         </div>
       </div>
@@ -15342,7 +15348,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <!-- Subview 1: Port Universe Browser -->
           <div id="subviewUniverse" class="tracking-subview-content" style="display:flex; flex-direction:column;">
             <div style="display:flex; gap:8px; align-items:center; padding:8px 10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-              <input type="text" id="universeSearchInput" class="tracking-input" style="flex:1; min-width:170px;" placeholder="Search 2,995 ports: name, country, LOCODE..." data-tooltip="Filters the combined universe of 2,995 measured PortWatch and Signal Ocean terminals by name, country or UN/LOCODE. Matching happens on the loaded universe cache." oninput="onUniverseSearchInput()">
+              <input type="search" id="universeSearchInput" class="tracking-input" style="flex:1; min-width:170px;" placeholder="Search 2,995 ports: name, country, LOCODE..." data-tooltip="Filters the combined universe of 2,995 measured PortWatch and Signal Ocean terminals by name, country or UN/LOCODE. Matching happens on the loaded universe cache." oninput="onUniverseSearchInput()">
               <select id="universeClassFilter" class="tracking-select" onchange="onUniverseClassChange()" data-tooltip="Filters port directory by recorded vessel class arrivals from the IMF PortWatch expanded feed.">
                 <option value="all">Any Calls</option>
                 <option value="tanker">Tanker Calls</option>
@@ -15637,7 +15643,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <!-- Subview 2b: Disruptions Feed -->
           <div id="subviewDisruptions" class="tracking-subview-content" style="display:none; flex-direction:column;">
             <div style="display:flex; gap:8px; align-items:center; padding:8px 10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-              <input type="text" id="disruptionSearchInput" class="tracking-input" style="flex:1; min-width:150px;" placeholder="Search events: name, country, type..." data-tooltip="Filters PortWatch disruption events by event name, country or event type." oninput="onDisruptionSearchInput()">
+              <input type="search" id="disruptionSearchInput" class="tracking-input" style="flex:1; min-width:150px;" placeholder="Search events: name, country, type..." data-tooltip="Filters PortWatch disruption events by event name, country or event type." oninput="onDisruptionSearchInput()">
               <select id="disruptionLevelFilter" class="tracking-select" onchange="onDisruptionSearchInput()" data-tooltip="Disruption feed filter by official IMF PortWatch alert severity level (Red or Amber).">
                 <option value="all">All Alert Levels</option>
                 <option value="RED">Red (Severe)</option>
@@ -15663,7 +15669,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <!-- Subview 2c: Per-Vessel Fixture Voyages (Source: data/geospatial/voyage_history_fixturegrounded.csv) -->
           <div id="subviewVessel" class="tracking-subview-content" style="display:none; flex-direction:column;">
             <div style="display:flex; gap:8px; align-items:center; padding:8px 10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-              <input type="text" id="vesselSearchInput" class="tracking-input" style="flex:1; min-width:150px;" placeholder="Search vessel name (broker fixtures)..." data-tooltip="Historical broker-reported fixtures and commercial voyage itineraries, distinct from raw AIS positions." oninput="onVesselSearchInput()">
+              <input type="search" id="vesselSearchInput" class="tracking-input" style="flex:1; min-width:150px;" placeholder="Search vessel name (broker fixtures)..." data-tooltip="Historical broker-reported fixtures and commercial voyage itineraries, distinct from raw AIS positions." oninput="onVesselSearchInput()">
               <span class="tracking-live-tag" style="font-size:var(--fs-micro); padding:2px 6px;">Reported Fixtures</span>
             </div>
             <div id="vesselResultsList" style="max-height:200px; overflow-y:auto; border-bottom:1px solid var(--border); padding:6px 10px;"></div>
@@ -15841,7 +15847,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <button class="cp-toggle-btn" id="btnStressSectorLPG" onclick="setPortStressSector('LPG')" data-tooltip="Filter for VLGC and LPG export/import refrigeration complexes.">LPG</button>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
-                <input type="text" id="portStressSearchInput" class="tracking-input" placeholder="Search port, country..." oninput="onPortStressSearchInput()" style="width:180px;" data-tooltip="Search by port name (e.g. Singapore, Port Hedland, Ras Tanura), UN/LOCODE, country, or commodity segment.">
+                <input type="search" id="portStressSearchInput" class="tracking-input" placeholder="Search port, country..." oninput="onPortStressSearchInput()" style="width:180px;" data-tooltip="Search by port name (e.g. Singapore, Port Hedland, Ras Tanura), UN/LOCODE, country, or commodity segment.">
               </div>
             </div>
 
@@ -16960,7 +16966,7 @@ html.auth-locked body > *:not(#authGateModal) {
           </div>
         </div>
         <div class="bunkers-tool-right">
-          <input type="text" id="bunkersSearchInput" class="bunkers-input" placeholder="Search port, country, code..." oninput="onBunkersSearchInput()" data-tt-type="bunker-search">
+          <input type="search" id="bunkersSearchInput" class="bunkers-input" placeholder="Search port, country, code..." oninput="onBunkersSearchInput()" data-tt-type="bunker-search">
         </div>
       </div>
 
@@ -17001,11 +17007,11 @@ html.auth-locked body > *:not(#authGateModal) {
               <table class="bunkers-table">
                 <thead>
                   <tr>
-                    <th data-tooltip="Bunkering port or marine fuel supply terminal. Click to open Port Detail.">Port / Hub</th>
-                    <th data-tooltip="Very Low Sulphur Fuel Oil (0.5% max sulphur) price in $/MT.">VLSFO</th>
-                    <th data-tooltip="Marine Gas Oil (0.1% max sulphur) distillate price in $/MT.">MGO</th>
-                    <th id="bunkersThCol5" data-tooltip="High Sulphur Fuel Oil (3.5% max sulphur) price in $/MT.">HSFO</th>
-                    <th data-tooltip="VLSFO minus HSFO price spread ($/MT).">Hi-5 Spread</th>
+                    <th data-tooltip="Bunkering port or marine fuel supply terminal. Click the row to open Port Detail; click here to sort by name." class="bk-sortable" data-sort="name" onclick="sortBunkersBy('name')">Port / Hub</th>
+                    <th data-tooltip="Very Low Sulphur Fuel Oil (0.5% max sulphur) price in $/MT." class="bk-sortable" data-sort="vlsfo" onclick="sortBunkersBy('vlsfo')">VLSFO</th>
+                    <th data-tooltip="Marine Gas Oil (0.1% max sulphur) distillate price in $/MT." class="bk-sortable" data-sort="mgo" onclick="sortBunkersBy('mgo')">MGO</th>
+                    <th id="bunkersThCol5" data-tooltip="High Sulphur Fuel Oil (3.5% max sulphur) price in $/MT." class="bk-sortable" data-sort="ifo380" onclick="sortBunkersBy('ifo380')">HSFO</th>
+                    <th data-tooltip="VLSFO minus HSFO price spread ($/MT). Click to sort." class="bk-sortable" data-sort="hi5_spread" onclick="sortBunkersBy('hi5_spread')">Hi-5 Spread</th>
                     <th data-tooltip="Live = quoted in the last 7 days. Obs = month of the last quote. Hist = last quote over a year old. 3σ = price more than 3 standard deviations from the other ports.">Status</th>
                     <th data-tooltip="VLSFO change: 7 days, or since the named date when the feed had a gap; MoM* = month-on-month from the monthly series. Sparkline = last 12 months of VLSFO.">Δ + 12M Spark</th>
                   </tr>
@@ -54082,6 +54088,18 @@ function bunkerPortSources(p) {
   return seen.join(' + ');
 }
 
+// Header click: first click sorts high-to-low (A-Z for names), second reverses, third resets.
+var bunkersSort = { key: null, dir: -1 };
+function sortBunkersBy(key) {
+  var first = key === 'name' ? 1 : -1;
+  if (bunkersSort.key !== key) bunkersSort = { key: key, dir: first };
+  else if (bunkersSort.dir === first) bunkersSort.dir = -first;
+  else bunkersSort = { key: null, dir: -1 };
+  if (typeof bunkersCurrentPage !== 'undefined') bunkersCurrentPage = 1;
+  renderBunkersSpotTable();
+}
+window.sortBunkersBy = sortBunkersBy;
+
 function renderBunkersSpotTable() {
   var tbody = document.getElementById('bunkersTableBodyAll');
   var pageInfo = document.getElementById('bunkersPageInfo');
@@ -54137,6 +54155,21 @@ function renderBunkersSpotTable() {
 
   var start = (bunkersCurrentPage - 1) * BUNKERS_PAGE_SIZE;
   var end = Math.min(start + BUNKERS_PAGE_SIZE, total);
+  // Column sort chosen by clicking a header (null = live ports first, then name)
+  if (bunkersSort.key) {
+    var k = bunkersSort.key, dir = bunkersSort.dir;
+    filtered = filtered.slice().sort(function (a, b) {
+      var x = a[k], y = b[k];
+      if (x == null && y == null) return 0;
+      if (x == null) return 1;            // blanks always last
+      if (y == null) return -1;
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
+    });
+  }
+  document.querySelectorAll('.bunkers-table th.bk-sortable').forEach(function (th) {
+    th.classList.toggle('bk-sorted-asc', bunkersSort.key === th.getAttribute('data-sort') && bunkersSort.dir === 1);
+    th.classList.toggle('bk-sorted-desc', bunkersSort.key === th.getAttribute('data-sort') && bunkersSort.dir === -1);
+  });
   var paged = filtered.slice(start, end);
 
   if (pageInfo) pageInfo.textContent = 'Showing ' + (total ? start + 1 : 0) + '–' + end + ' of ' + total + ' ports';
