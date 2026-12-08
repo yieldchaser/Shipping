@@ -632,14 +632,14 @@ REGISTRY_DATA = [
         "publisher": "Drewry Maritime AIS Fleet Performance",
         "folder": "corpus/06-drewry/ais",
         "md_dir": "data/extracted/md/drewry/ais",
-        "cadence": "Weekly (Tuesday)",
+        "cadence": "Weekly, irregular (3 of 10 classes per issue; W44 and W46-W48 2026 were not published, W49 came out 2026-12-08)",
         "pub_day": "Tuesday",
-        "frequency": "Weekly",
+        "frequency": "Weekly (irregular)",
         "earliest_date": "2024-01-02",
-        "latest_date": "2026-09-24",
-        "latest_report": "Drewry_AIS_Product_LR2_Week39_2026.pdf",
+        "latest_date": "2026-12-08",
+        "latest_report": "Drewry_AIS_Product_LR1_Week49_2026.pdf",
         "days_ago": 7,
-        "status": "CURRENT (Ingested up to Week 39 across DAM 034)",
+        "status": "CURRENT (Ingested up to Week 49, DAM 035)",
         "pdf_count": 288,
         "html_count": 0,
         "image_count": 0,
@@ -816,6 +816,8 @@ _NOTE_FIX = {
     "maritime_books": "12 reference books; the normalized MDs live in corpus/books/ and are the GraphRAG input. "
                       "knowledge/docs/books/ is the legacy RAG layer (built by process_knowledge.py from reports/*.pdf, "
                       "older headings) and must not be ingested.",
+    "drewry_ais": "Free public weekly AIS Analytics PDFs ended after Week 45 (2026-11-12); Drewry incorporated AIS "
+                  "analysis into its paid Forecaster subscription service. Weekly scraper keeps polling for new public issues.",
 }
 for _e in REGISTRY_DATA:
     _e["md_dir"] = _MD_DIR_FIX.get(_e["category_id"], _e["md_dir"])

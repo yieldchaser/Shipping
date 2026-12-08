@@ -24,7 +24,7 @@ IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
 
 # days a source may go without a new issue before it is DUE; STALE beyond twice that
 ALLOWED_GAP = {
-    "Daily": 4, "Daily / Bi-weekly": 7, "Weekly": 10, "Bi-weekly": 21, "Monthly": 45,
+    "Daily": 4, "Daily / Bi-weekly": 7, "Weekly": 10, "Weekly (irregular)": 21, "Bi-weekly": 21, "Monthly": 45,
     "Continuous / Periodic": 120,
 }
 BACKLOG_WINDOW_DAYS = 120          # raw issues newer than this must have an MD
@@ -73,6 +73,10 @@ def collect(root: Path, registry: List[dict], untracked: List[str], parse_date, 
         others_m = [d for c, d in mddirs.items() if c != cid and d.resolve() != mdd.resolve()
                     and mdd.resolve() in d.resolve().parents]
         prefix = e["folder"].rstrip("/") + "/"
+        # channels marked "superseded by <this folder>" still deliver issues of this publisher (Clarksons Hellas
+        # weekly PDFs came back through corpus/02-hellenic/shipbuilding from 2026-11-20); their MDs count here too
+        alias = tuple(x["folder"].rstrip("/") + "/" for x in registry if x is not e and x.get("folder")
+                      and str(x.get("superseded_by") or "").startswith(e["folder"].rstrip("/")))
 
         # ---- raw corpus
         raw: Dict[str, Optional[date]] = {}
@@ -108,7 +112,7 @@ def collect(root: Path, registry: List[dict], untracked: List[str], parse_date, 
                 h = _head(p, 4000)
                 m = FM_SRC.search(h[:1500])
                 src = m.group(1).strip() if m else ""
-                if split_by_source and not src.replace("\\", "/").startswith(prefix):
+                if split_by_source and not src.replace("\\", "/").startswith((prefix,) + alias):
                     continue
                 m = FM_DATE.search(h[:1500])
                 d = parse_date(m.group(1)) if m else None
@@ -122,6 +126,13 @@ def collect(root: Path, registry: List[dict], untracked: List[str], parse_date, 
         md_by_src = {m[2].replace("\\", "/").lstrip("./"): m[1] for m in mds if m[2] and m[1]}
         for rp in [k for k, d in raw.items() if d is None]:
             raw[rp] = md_by_src.get(rp)
+        # an MD proves its raw file was fetched, even when that file arrived through another channel's folder
+        # (Clarksons Hellas weekly PDFs land in corpus/02-hellenic/shipbuilding/pdfs since 2026-11-20 while this
+        # entry's folder stopped at 11-13, so "fetched" went RED with MDs current to 12-04)
+        if not same_tree:
+            for src, d in md_by_src.items():
+                if src not in raw and src.lower().endswith(RAW_EXT) and (root / src).exists():
+                    raw[src] = d
 
         n_md = len(mds)
         sidecars = sum(1 for m in mds if m[0].with_name(m[0].name[:-3] + ".tables.json").exists())
@@ -196,11 +207,21 @@ def status_for(entry: dict, f: dict, today: date) -> Tuple[str, int]:
     latest = max(f["latest_raw_date"], f["latest_md_date"], f.get("latest_series_date", ""))
     if freq.startswith("Static"):
         return "REFERENCE", 0
+    if freq.startswith("Discontinued"):
+        anchor = f["latest_raw_date"] or f["latest_md_date"] or f.get("latest_series_date", "")
+        days = max(0, (today - date.fromisoformat(anchor)).days) if anchor else 0
+        return f"ARCHIVED ({freq})", days
     if entry.get("superseded_by"):
         return f"SUPERSEDED (new issues arrive via {entry['superseded_by']})", 0
     if not latest:
         return "NO DATED ISSUES", -1
-    due_from = date.fromisoformat(latest)
+    # age is measured from the newest fetched raw issue, never from a derived series: a feed
+    # whose downloader stopped must not read CURRENT because a joined series is still fresh.
+    # (PPA's raw corpus sat at 2026-07-28 while its commodity CSV ran on; the max() above hid
+    # that and the pill reported "CURRENT (34d)" for a raw feed 4+ months dead.) Fall back to
+    # the parsed MD / series date only when the channel has no raw issues at all.
+    anchor = f["latest_raw_date"] or f["latest_md_date"] or f.get("latest_series_date", "")
+    due_from = date.fromisoformat(anchor)
     if entry.get("issue_dated_covered_month"):
         # issues are dated the 1st of the month they cover and published at the start of the NEXT month
         # (Seabrokers: the 2026-09-01 issue appears ~2026-10-01), so the clock starts at that publication date
