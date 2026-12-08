@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2997,
-      "untracked_bytes": 2297516927
+      "untracked_files": 2998,
+      "untracked_bytes": 2297540161
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,11 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/xclusiv/2026/xclusiv_08_12_2026_xclusiv_shipbrokers_weekly7th_december_2026.md",
+      "bytes": 23234,
+      "sha256": "0c9daaab1dc01431410015978810c4046a5a4380daaf52dcc4e7a202d7f4c986"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,

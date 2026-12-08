@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 06:09:47Z",
+  "updated_at": "2026-12-08 19:22:51Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1562,7 +1562,7 @@
     {
       "file": "drewry_ais_chart_series.csv",
       "target_metric": "Drewry AIS chart lines read from the PDF vector paths, all 10 vessel classes (utilisation, tonne-miles, speeds, tonnage at anchor/underway/in port, % laden)",
-      "rows": 84005,
+      "rows": 84586,
       "columns": [
         "vessel_class",
         "sector",
@@ -1645,7 +1645,7 @@
     {
       "file": "drewry_ais_crude_vlcc_series.csv",
       "target_metric": "VLCC fleet intelligence, utilisation, speed & earnings",
-      "rows": 34,
+      "rows": 35,
       "columns": [
         "published_date",
         "report_year",
@@ -1773,7 +1773,7 @@
     {
       "file": "drewry_ais_drybulk_supramax_series.csv",
       "target_metric": "Supramax fleet intelligence, utilisation, speed & earnings",
-      "rows": 24,
+      "rows": 25,
       "columns": [
         "published_date",
         "report_year",
@@ -1837,7 +1837,7 @@
     {
       "file": "drewry_ais_product_lr1_series.csv",
       "target_metric": "LR1 Product tanker fleet intelligence & earnings",
-      "rows": 36,
+      "rows": 37,
       "columns": [
         "published_date",
         "report_year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 715820,
+  "total_master_stacked_rows": 716404,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 715820,
+  "total_stacked_rows": 716404,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 716125,
+  "total_rows_extracted": 716709,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 612,
     "advanced_shipping_demolition_series.csv": 2080,
@@ -4001,16 +4001,16 @@
     "clarksons_snp_sales_series.csv": 1316,
     "compare_vs_clarksons_sales_series.csv": 0,
     "compare_vs_clarksons_snp_sales_series.csv": 416,
-    "drewry_ais_chart_series.csv": 84005,
+    "drewry_ais_chart_series.csv": 84586,
     "drewry_ais_crude_aframax_series.csv": 33,
     "drewry_ais_crude_suezmax_series.csv": 31,
-    "drewry_ais_crude_vlcc_series.csv": 34,
+    "drewry_ais_crude_vlcc_series.csv": 35,
     "drewry_ais_drybulk_capesize_series.csv": 29,
     "drewry_ais_drybulk_handysize_series.csv": 26,
     "drewry_ais_drybulk_panamax_series.csv": 24,
-    "drewry_ais_drybulk_supramax_series.csv": 24,
+    "drewry_ais_drybulk_supramax_series.csv": 25,
     "drewry_ais_lpg_fr_series.csv": 33,
-    "drewry_ais_product_lr1_series.csv": 36,
+    "drewry_ais_product_lr1_series.csv": 37,
     "drewry_ais_product_lr2_series.csv": 33,
     "drewry_opinions_metadata.csv": 576,
     "drewry_wci_series.csv": 15,
