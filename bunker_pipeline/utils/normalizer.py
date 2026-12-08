@@ -36,6 +36,13 @@ def normalize_grade(raw_grade: str) -> str:
     for alias, standardized in GRADE_ALIASES.items():
         if alias.upper() == clean:
             return standardized
+    # Ship & Bunker alternative-fuel equivalents (LNG-380e, LNG-MGOe, MEOHVLSF,
+    # MEOHMGOe) are separate series priced in fuel-oil terms. The substring
+    # rules below folded them into IFO380 / MGO / MEOH, and the store's
+    # (port, grade, date) dedupe then overwrote the real grade with them.
+    # Keep them distinct before any substring matching runs.
+    if clean.startswith(("LNG", "MEOH")):
+        return clean
     if "VLSFO" in clean or "0.5" in clean:
         return "VLSFO"
     if "380" in clean:
