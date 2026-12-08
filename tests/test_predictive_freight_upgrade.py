@@ -41,7 +41,7 @@ def test_wp1_sentinel_script_and_geofences():
 
 
 def test_wp2_gas_sector_interceptor_and_summary_sync():
-    """Verify compute_gas_metrics.py processes gas hulls and syncs into port_stress_summary.json."""
+    """Verify compute_gas_metrics.py processes gas hulls; port_stress_summary.json keeps its gas hubs (PortWatch weekly)."""
     gas_script = ROOT / "scripts" / "derived" / "compute_gas_metrics.py"
     assert gas_script.exists(), "compute_gas_metrics.py missing"
 
