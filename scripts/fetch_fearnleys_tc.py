@@ -4,7 +4,7 @@ import pandas as pd
 import os
 import sys
 
-URL = "https://pbrokerapp.hasura.app/v1/graphql"
+URL = "https://hasura.fearnpulse.com/v1/graphql"
 HEADERS = {
     "Content-Type": "application/json",
     "Origin": "https://fearnpulse.com",

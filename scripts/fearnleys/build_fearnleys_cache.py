@@ -429,7 +429,7 @@ def main():
     summary_payload = {
         "generated_at": datetime.utcnow().isoformat() + "Z",
         "provenance": {
-            "source": "Fearnleys Hasura GraphQL Backend (pbrokerapp.hasura.app)",
+            "source": "Fearnleys Hasura GraphQL Backend (hasura.fearnpulse.com)",
             "rate_records": len(df_rates),
             "fixture_records": fixtures_data.get("total_fixtures", 0),
             "snp_records": snp_data.get("total_deals", 0),

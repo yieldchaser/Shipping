@@ -47,7 +47,7 @@ jobs:
         # and fail the job only after whatever did succeed has been committed.
         run: |
           failed=""
-          # Hasura (pbrokerapp.hasura.app) read-timeouts failed all 5 feeds in 4 straight runs; the sync is
+          # Hasura read-timeouts (old host pbrokerapp.hasura.app, retired ~2026-12-05) failed all 5 feeds; the sync is
           # cursor-based and idempotent, so one retry after a pause is safe. Still fails if the retry fails.
           python scripts/fearnleys/daily_fearnleys_sync.py || { sleep 300; python scripts/fearnleys/daily_fearnleys_sync.py; } || failed="$failed daily_fearnleys_sync"
           python scripts/fearnleys/build_comment_chunks.py || failed="$failed build_comment_chunks"
