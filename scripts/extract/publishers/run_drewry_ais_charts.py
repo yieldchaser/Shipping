@@ -68,6 +68,7 @@ MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
 SKIP_CHARTS = ("change in trading status",)
 WEEK_TOL = 0.2       # weeks: a seasonal point must sit this close to a whole week
 WEEK_FROM_DAY = 3    # weekday (Thursday): a dated point must sit from here to the end of its ISO week
+LINE_SHIFT_WINDOW_DAYS = 0.5  # a line drawn wholly this close before Thursday 00:00 is shifted to Thursday
 TICK_TOL = 0.01      # share of the tick step: largest misfit allowed between the ticks and the y fit
 DIGIT_MID = 0.358   # em: half the height of Arial figures above the baseline
 LINE_W = 2.25        # stroke width of Power BI data lines in these exports
@@ -230,9 +231,15 @@ def read_chart(page, spans, drawings, title, box, log, k=1.0):
             # The year labels fix the date axis only to about two days (0.13 pt per day), so a point's exact
             # day is not readable; its ISO week is: every weekly point falls Thursday to Sunday.
             seen = {}
-            for p in pts:
-                f = xa + xb * p.x
-                day = date.fromordinal(int(f))
+            # Week 49 2026 reports draw one line ("Tonnage underway, East") a fraction of a day before
+            # Thursday on every point (0.02 d in LR1, 0.10 d in VLCC) while the chart's other lines sit
+            # inside Thursday-Sunday. A uniform offset smaller than the axis precision is a drawing offset,
+            # so when every point of a line sits in the last half-day before Thursday, the line moves a day.
+            fs = [xa + xb * p.x for p in pts]
+            shift = 1 if fs and all(date.fromordinal(int(f)).weekday() == WEEK_FROM_DAY - 1
+                                    and f % 1 >= 1 - LINE_SHIFT_WINDOW_DAYS for f in fs) else 0
+            for p, f in zip(pts, fs):
+                day = date.fromordinal(int(f) + shift)
                 if day.weekday() < WEEK_FROM_DAY:
                     log.append(f"{title} {name}: point at {day} +{f % 1:.2f}d not Thursday-Sunday, dropped")
                     continue

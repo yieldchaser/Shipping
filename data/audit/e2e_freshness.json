@@ -261,21 +261,21 @@
     {
       "publisher": "Drewry Maritime AIS Fleet Performance",
       "category_id": "drewry_ais",
-      "frequency": "Discontinued (moved to Forecaster after W45)",
-      "status": "ARCHIVED (Discontinued (moved to Forecaster after W45))",
-      "days_ago": 26,
-      "latest_raw_date": "2026-11-12",
-      "latest_md_date": "2026-11-12",
+      "frequency": "Weekly (irregular)",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-10",
+      "latest_md_date": "2026-12-10",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "discontinued upstream after 2026-11-12 (26d)",
-          "extra": "Discontinued (moved to Forecaster after W45)"
+          "detail": "newest raw 2026-12-10 (-2d)",
+          "extra": "cadence Weekly (irregular)"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-11-12 (discontinued upstream)",
-          "extra": "Discontinued (moved to Forecaster after W45)"
+          "detail": "newest MD 2026-12-10 (-2d)",
+          "extra": "cadence Weekly (irregular)"
         },
         "tables": {
           "state": "GREEN",
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.md, 40 recent MDs"
+          "extra": "ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
