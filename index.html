@@ -3664,6 +3664,8 @@
       padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .stale-toast-btn:hover { filter: brightness(1.08); }
+    .stale-toast-x { background: none; border: 0; color: var(--text-muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+    .stale-toast-x:hover { color: var(--text); }
     .pd-vessel-row { cursor: pointer; }
     .pd-vessel-row:hover td { background: rgba(77, 154, 255, 0.09); }
     .pd-vessel-row.selected td { background: rgba(77, 154, 255, 0.18); }
@@ -7632,6 +7634,7 @@ html.auth-locked body > *:not(#authGateModal) {
     <div id="staleBuildToast" class="stale-toast" role="status" aria-live="polite" style="display:none;">
     <span class="stale-toast-msg">Site updated: reload for the latest build</span>
     <button id="staleBuildReloadBtn" class="stale-toast-btn" type="button">Reload</button>
+    <button id="staleBuildCloseBtn" class="stale-toast-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
   </div>
   <div class="updated-at" id="updatedAt"><span class="live-dot" id="liveDot">●</span><span id="updatedAtText"></span></div>
   <button id="authLogoutBtn" class="auth-logout-btn" title="Sign out" type="button" onclick="handlePlatformLogout()" style="display:none;">
@@ -44789,8 +44792,15 @@ function initStaleGuard() {
   // --- 1. Build ETag watch (HEAD, 10-minute poll, toast on change) ---
   var POLL_MS = 600000;
   var bootEtag = null;
+  // GitHub Pages' ETag is "<mtime>-<size>": every deploy (the FFA tick commits land every few
+  // minutes) changes the mtime even when index.html is byte-identical. Watch the size only, so
+  // the toast appears when the page code really changed.
   function etagOf(resp) {
-    return resp.headers.get('ETag') || resp.headers.get('etag') || null;
+    var len = resp.headers.get('Content-Length');
+    if (len) return 'len:' + len;
+    var e = resp.headers.get('ETag') || resp.headers.get('etag') || null;
+    var m = e && /-([0-9a-f]+)"?$/i.exec(e);
+    return m ? 'len:' + parseInt(m[1], 16) : e;
   }
   fetch(location.href, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
     bootEtag = etagOf(r);
@@ -44812,6 +44822,11 @@ function initStaleGuard() {
   window.__staleGuardPollOnce = pollOnce;
   var btn = document.getElementById('staleBuildReloadBtn');
   if (btn) btn.addEventListener('click', function () { location.reload(); });
+  var xbtn = document.getElementById('staleBuildCloseBtn');
+  if (xbtn) xbtn.addEventListener('click', function () {
+    var t = document.getElementById('staleBuildToast');
+    if (t) { t.classList.remove('show'); t.style.display = 'none'; }
+  });
 
   // --- 2. Canvas resilience (visibilitychange + periodic doctor) ---
   document.addEventListener('visibilitychange', function () {
@@ -59615,7 +59630,7 @@ function renderPortStressEnvelopeChart() {
   <script src="assets/intel/intel_cycle.js?v=17"></script>
   <script src="assets/intel/intel_track.js?v=16"></script>
   <script src="assets/intel/intel_ask.js?v=18"></script>
-  <script src="assets/intel/intel_library.js?v=17"></script>
+  <script src="assets/intel/intel_library.js?v=18"></script>
   <script src="assets/brokerdesk/desk_extras.js?v=2"></script>
   <script src="assets/brokerdesk/pipeline_status.js?v=4"></script>
 </body>
