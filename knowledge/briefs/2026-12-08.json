@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T16:37:47.687471+00:00",
+  "generated_at": "2026-12-08T21:25:06.291540+00:00",
   "brief_date": "2026-12-08",
   "constituent_holdings": {
     "bdry": {
@@ -120,22 +120,22 @@
       "roc60": 19.94
     },
     "clean_tanker": {
-      "value": 2630.0,
-      "z_score_252d": 1.597,
-      "pctl_5y": 0.988,
+      "value": 2772.0,
+      "z_score_252d": 1.803,
+      "pctl_5y": 0.993,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1826.3,
-      "roc60": 43.17
+      "ma200": 1836.1,
+      "roc60": 47.92
     },
     "dirty_tanker": {
-      "value": 5181.0,
-      "z_score_252d": 1.14,
-      "pctl_5y": 0.972,
+      "value": 5204.0,
+      "z_score_252d": 1.144,
+      "pctl_5y": 0.973,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 3618.0,
-      "roc60": 19.79
+      "ma200": 3634.8,
+      "roc60": 15.67
     }
   },
   "vessel_classes": {
@@ -150,7 +150,7 @@
         "Quant: BDI value=3336.0, z=+1.42sigma, 5Y percentile=98.3%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
         "Cross-check: CAPESIZE value=5318.0, z=+1.22sigma.",
-        "Latest report 2026-11-24: momentum=neutral, fundamentals=neutral."
+        "Latest report 2026-12-08: momentum=neutral, fundamentals=neutral."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
       "outlook": "Expect dry bulk to move sideways until rates or analyst tone break out.",
@@ -158,12 +158,12 @@
       "watch": "Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment.",
       "risk_note": "A sharp move out of the current range, up or down, would end the sideways market.",
       "report_dates": [
+        "2026-12-08",
         "2026-11-24",
         "2026-11-10",
         "2026-10-27",
         "2026-10-13",
-        "2026-09-29",
-        "2026-09-15"
+        "2026-09-29"
       ]
     },
     "tanker": {
@@ -172,11 +172,11 @@
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
       "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
-      "summary": "Tanker rates are rising at 2,630, above their usual range, up 43% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
+      "summary": "Tanker rates are rising at 2,772, above their usual range, up 48% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
       "key_signals": [
-        "Quant: CLEAN_TANKER value=2630.0, z=+1.37sigma, 5Y percentile=98.8%.",
+        "Quant: CLEAN_TANKER value=2772.0, z=+1.47sigma, 5Y percentile=99.3%.",
         "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
-        "Cross-check: DIRTY_TANKER value=5181.0, z=+1.14sigma.",
+        "Cross-check: DIRTY_TANKER value=5204.0, z=+1.14sigma.",
         "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
@@ -202,12 +202,12 @@
     "tactical_note": "Maintain sector-neutral freight weighting; focus on intra-segment Capesize/Panamax or Clean/Dirty spread trades."
   },
   "sources": [
+    "breakwave_drybulk_2026-12-08",
     "breakwave_drybulk_2026-11-24",
     "breakwave_drybulk_2026-11-10",
     "breakwave_drybulk_2026-10-27",
     "breakwave_drybulk_2026-10-13",
     "breakwave_drybulk_2026-09-29",
-    "breakwave_drybulk_2026-09-15",
     "breakwave_tankers_2026-12-01",
     "breakwave_tankers_2026-11-17",
     "breakwave_tankers_2026-11-03",
