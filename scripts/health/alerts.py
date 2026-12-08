@@ -143,6 +143,16 @@ def _clean(o):
     return o
 
 
+def _spearman(a: pd.Series, b: pd.Series) -> float:
+    """Spearman rho without scipy: Pearson on average ranks of the pairwise
+    non-null rows. Same result as Series.corr(method="spearman"), which
+    imports scipy (not installed in CI)."""
+    d = pd.concat([a, b], axis=1).dropna()
+    if len(d) < 2:
+        return float("nan")
+    return float(d.iloc[:, 0].rank().corr(d.iloc[:, 1].rank()))
+
+
 def _week_end(w) -> pd.Timestamp:
     """Convert a week column value (period-range str '2021-09-26/2021-10-02'
     or a plain date str) to the naive Friday end of week."""
@@ -774,12 +784,12 @@ def main():
         df = pd.DataFrame({"tone": m, "fwd13": fwd13, "cur13": cur13}).dropna()
         if len(df) < MIN_SENT_WEEKS:
             continue
-        rho_fwd = df["tone"].corr(df["fwd13"], method="spearman")
-        rho_cur = df["tone"].corr(df["cur13"], method="spearman")
+        rho_fwd = _spearman(df["tone"], df["fwd13"])
+        rho_cur = _spearman(df["tone"], df["cur13"])
         # lead/lag: shift tone forward/back and see which maximizes rho with fwd13
         best_lag, best_rho = 0, rho_fwd if rho_fwd == rho_fwd else 0
         for lag in (-4, -2, -1, 0, 1, 2, 4):
-            rr = df["tone"].corr(df["fwd13"].shift(lag), method="spearman")
+            rr = _spearman(df["tone"], df["fwd13"].shift(lag))
             if rr == rr and (best_rho != best_rho or abs(rr) > abs(best_rho)):
                 best_rho, best_lag = rr, lag
         # Read the numbers honestly. rho_cur<0 => broker tone is contrarian
