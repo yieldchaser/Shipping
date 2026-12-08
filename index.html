@@ -5987,14 +5987,14 @@
       top: 0;
       background: #141c26;
       color: var(--text-muted);
-      padding: 8px 10px;
+      padding: 8px 7px;
       font-weight: 600;
       border-bottom: 1px solid var(--border);
       z-index: 5;
       letter-spacing: 0.03em;
     }
     .bunkers-table td {
-      padding: 7px 10px;
+      padding: 7px 7px;
       border-bottom: 1px solid #141b24;
       color: var(--text);
       vertical-align: middle;
@@ -16840,7 +16840,7 @@ html.auth-locked body > *:not(#authGateModal) {
             </svg>
             Global Bunker Fuel &amp; Marine Energy Terminal
           </h2>
-          <div class="bunkers-sub">Daily Spot Indications across 213 Ports, 12M Forward Delivery Curves, Scrubber TCE Economics &amp; FuelEU / EU ETS Carbon Compliance · One source of truth: the daily bunker benchmark feed</div>
+          <div class="bunkers-sub" id="bunkersHeaderSub">Port spot quotes, BunkerIndex regional benchmarks, 12M forward curves, scrubber economics and EU ETS carbon</div>
         </div>
         <div class="tracking-live-tag">
           <span class="tracking-live-dot"></span>
@@ -16983,20 +16983,19 @@ html.auth-locked body > *:not(#authGateModal) {
 
             <div id="bunkersFilterBanner" style="display:none; padding:7px 12px; background:rgba(0, 229, 255, 0.08); border-bottom:1px solid rgba(0, 229, 255, 0.25); font-size:11px; color:#c9d1d9; justify-content:space-between; align-items:center;">
               <span id="bunkersFilterBannerText">Filtered by Biofuels (B24): 8 premier global supply ports active.</span>
-              <button id="bunkerShowAllPortsBtn" onclick="setBunkerGrade('all'); setBunkerRegion('all');" style="background:none; border:none; color:#58a6ff; cursor:pointer; font-size:11px; text-decoration:underline; font-family:inherit;" data-tooltip="Reset all filters to show all 221 physical bunker ports across all geographic regions and fuel grades.">Show All Ports</button>
+              <button id="bunkerShowAllPortsBtn" onclick="resetBunkerFilters();" style="background:none; border:none; color:#58a6ff; cursor:pointer; font-size:11px; text-decoration:underline; font-family:inherit;" data-tooltip="Reset the region, grade and status filters.">Show All Ports</button>
             </div>
             <div class="bunkers-table-wrap">
               <table class="bunkers-table">
                 <thead>
                   <tr>
                     <th data-tooltip="Bunkering port or marine fuel supply terminal. Click to open Port Detail.">Port / Hub</th>
-                    <th data-tooltip="Major global marine refueling theater: Asia-Pacific (APAC), Europe/Middle East/Africa (EMEA), or Americas (AME).">Region</th>
                     <th data-tooltip="Very Low Sulphur Fuel Oil (0.5% max sulphur) price in $/MT.">VLSFO</th>
                     <th data-tooltip="Marine Gas Oil (0.1% max sulphur) distillate price in $/MT.">MGO</th>
                     <th id="bunkersThCol5" data-tooltip="High Sulphur Fuel Oil (3.5% max sulphur) price in $/MT.">HSFO</th>
                     <th data-tooltip="VLSFO minus HSFO price spread ($/MT).">Hi-5 Spread</th>
-                    <th data-tooltip="Statistical quality check: 3σ outlier detection per fuel cluster.">Status</th>
-                    <th data-tooltip="VLSFO delta: pipeline change_7d when live, else MoM-from-monthly_series fallback + 12-month VLSFO sparkline and range.">Δ + 12M Spark</th>
+                    <th data-tooltip="Live = quoted in the last 7 days. Obs = month of the last quote. Hist = last quote over a year old. 3σ = price more than 3 standard deviations from the other ports.">Status</th>
+                    <th data-tooltip="VLSFO change: 7 days, or since the named date when the feed had a gap; MoM* = month-on-month from the monthly series. Sparkline = last 12 months of VLSFO.">Δ + 12M Spark</th>
                   </tr>
                 </thead>
                 <tbody id="bunkersTableBodyAll">
@@ -17029,7 +17028,7 @@ html.auth-locked body > *:not(#authGateModal) {
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span id="bunkerFwdStructureBadge" class="bunker-term-badge backwardation" data-tt-type="cargo-generic-card" data-tt-title="Forward Curve Market Structure" data-tt-val="Backwardation / Contango" data-tt-sub="12-Month Tenor Trajectory" data-tt-vessel="Bunker Buyers &amp; Fuel Hedgers" data-tt-source="BunkerIndex Clearing Swaps" data-tt-note="Backwardation indicates near-term prompt spot tightness where prompt prices exceed forward tenors. Contango reflects prompt surplus with forward carrying cost premiums." style="cursor:help;">BACKWARDATION</span>
-                <span class="bunker-museum-badge" data-tooltip="BunkerIndex single-slope term-structure model anchored to spot indication (M0) across 12 forward delivery contracts.">MODELLED · BunkerIndex Single-Slope · As-of 2026-09-05</span>
+                <span class="bunker-museum-badge" id="bunkerFwdAsOfBadge" data-tooltip="BunkerIndex publishes these 12 forward months; its curves apply one slope per hub, so treat them as a model, not traded prices. The M0 row is the Ship &amp; Bunker spot quote, a different source.">BunkerIndex forward table (modelled)</span>
               </div>
             </div>
             <!-- Forward Curve Line Chart -->
@@ -17122,7 +17121,7 @@ html.auth-locked body > *:not(#authGateModal) {
           <!-- Subview 4: Scrubber Economics & EU ETS (Integrated Terminal) -->
           <div id="bunkersSubviewScrubber" class="bunkers-subview-content" style="display:none; overflow-y:auto;">
             <div style="padding:10px 14px; background:#0e141c; border-bottom:1px solid var(--border); font-size:11px; font-weight:600; color:var(--text-muted); flex-shrink:0;">
-              TOP PORTS BY HI-5 SCRUBBER SPREAD (VLSFO − HSFO) &amp; PAYBACK ECONOMICS
+              TOP PORTS BY HI-5 SCRUBBER SPREAD (VLSFO − HSFO), QUOTES FROM THE LAST 90 DAYS
             </div>
             <div style="flex-shrink:0; max-height:220px; overflow-y:auto; border-bottom:1px solid var(--border);">
               <table class="bunkers-table">
@@ -17280,7 +17279,7 @@ html.auth-locked body > *:not(#authGateModal) {
                 <button class="cp-toggle-btn" data-grade="bio" onclick="setBunkerChartGrade('bio')" data-tooltip="B24 biofuel blend spot price ($/MT).">Biofuel (B24)</button>
               </div>
               <div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:IBM Plex Mono, monospace;">
-                Source: Ship &amp; Bunker RPC Spot History (482k records, 2023–2026)
+                Source: Ship &amp; Bunker port archive (510k quotes, to 2026-10-26) + its daily prices page (8 ports and the regional averages since)
               </div>
             </div>
 
@@ -52328,21 +52327,21 @@ function escapeHtml(str) {
           html = `<div class="rt-title">${title}</div>`;
           if (k && k.global_obs) html += `<div class="rt-row"><span class="rt-label">Observation Date</span><span class="rt-val" style="font-family:IBM Plex Mono, monospace;">${k.global_obs}${k.global_prev_obs ? ' (Δ vs ' + k.global_prev_obs + ')' : ''}</span></div>`;
           if (grade === 'VLSFO') {
-            const val = k ? '$' + k.global_vlsfo.toFixed(2) + '/MT' : 'reference value $865.50/MT (before the daily bunker data loads)';
+            const val = (k && k.global_vlsfo != null) ? '$' + k.global_vlsfo.toFixed(2) + '/MT' : 'not loaded';
             if (k && k.global_vlsfo_chg != null) { const c = k.global_vlsfo_chg; const cStr = (c > 0 ? '+$' : (c < 0 ? '-$' : '$')) + Math.abs(c).toFixed(2) + '/MT'; html += `<div class="rt-row"><span class="rt-label">Δ vs Prior Obs (D/D)</span><span class="rt-val ${c <= 0 ? 'pos' : 'neg'}" style="font-weight:700;">${cStr}</span></div>`; }
             html += `<div class="rt-row"><span class="rt-label">Global Benchmark</span><span class="rt-val" style="color:#3fb950;font-weight:700;">${val}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Specification</span><span class="rt-val">Very Low Sulfur Fuel Oil (&le;0.50% S)</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Regulatory Mandate</span><span class="rt-val">IMO 2020 Global Sulfur Cap Compliant</span></div>`;
             html += `<div class="rt-note">Universal marine fuel consumed by non-scrubber merchant vessels outside Emission Control Areas (ECAs).</div>`;
           } else if (grade === 'IFO380') {
-            const val = k ? '$' + k.global_hsfo.toFixed(2) + '/MT' : 'reference value $663.50/MT (before the daily bunker data loads)';
+            const val = (k && k.global_hsfo != null) ? '$' + k.global_hsfo.toFixed(2) + '/MT' : 'not loaded';
             if (k && k.global_hsfo_chg != null) { const c = k.global_hsfo_chg; const cStr = (c > 0 ? '+$' : (c < 0 ? '-$' : '$')) + Math.abs(c).toFixed(2) + '/MT'; html += `<div class="rt-row"><span class="rt-label">Δ vs Prior Obs (D/D)</span><span class="rt-val ${c <= 0 ? 'pos' : 'neg'}" style="font-weight:700;">${cStr}</span></div>`; }
             html += `<div class="rt-row"><span class="rt-label">Global Benchmark</span><span class="rt-val" style="color:var(--accent);font-weight:700;">${val}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Specification</span><span class="rt-val">High Sulfur Fuel Oil (&le;3.50% S)</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Scrubber Requirement</span><span class="rt-val" style="color:#e3b341;">EGCS / Scrubber Mandatory</span></div>`;
             html += `<div class="rt-note">Heavy fuel oil permitted only on vessels equipped with exhaust gas cleaning scrubbers. Major cost-saving driver when Hi-5 spread widens.</div>`;
           } else if (grade === 'MGO') {
-            const val = k ? '$' + k.global_mgo.toFixed(2) + '/MT' : 'reference value $1,464.50/MT (before the daily bunker data loads)';
+            const val = (k && k.global_mgo != null) ? '$' + k.global_mgo.toFixed(2) + '/MT' : 'not loaded';
             if (k && k.global_mgo_chg != null) { const c = k.global_mgo_chg; const cStr = (c > 0 ? '+$' : (c < 0 ? '-$' : '$')) + Math.abs(c).toFixed(2) + '/MT'; html += `<div class="rt-row"><span class="rt-label">Δ vs Prior Obs (D/D)</span><span class="rt-val ${c <= 0 ? 'pos' : 'neg'}" style="font-weight:700;">${cStr}</span></div>`; }
             html += `<div class="rt-row"><span class="rt-label">Global Benchmark</span><span class="rt-val" style="color:#e3b341;font-weight:700;">${val}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Specification</span><span class="rt-val">Marine Gasoil / LSMGO (&le;0.10% S)</span></div>`;
@@ -52350,14 +52349,14 @@ function escapeHtml(str) {
             html += `<div class="rt-note">Distillate fuel mandatory inside designated Emission Control Areas (0.10% sulfur) and during EU port stays.</div>`;
           } else if (grade === 'EUA') {
             const val = (k && k.eu_ets_carbon_eur != null) ? '€' + k.eu_ets_carbon_eur.toFixed(2) + '/t' : 'EUA reference value not in the loaded bunker data; no fallback figure shown';
-            if (k && k.eu_ets_obs) html += `<div class="rt-row"><span class="rt-label">Observation Date</span><span class="rt-val" style="font-family:IBM Plex Mono, monospace;">${k.eu_ets_obs} (static screening assumption)</span></div>`;
+            if (k && k.eu_ets_obs) html += `<div class="rt-row"><span class="rt-label">Observation Date</span><span class="rt-val" style="font-family:IBM Plex Mono, monospace;">${k.eu_ets_obs}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Carbon Allowance</span><span class="rt-val" style="color:var(--yellow);font-weight:700;">${val}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Scope</span><span class="rt-val">EU MRV Shipping Voyages (5,000+ GT)</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Phase-In Schedule</span><span class="rt-val">40% in 2024, 70% in 2025, 100% in 2026</span></div>`;
-            html += `<div class="rt-note">EUA level is a static screening assumption: no live carbon feed is wired yet. The daily voyage penalty derives from it.</div>`;
+            html += `<div class="rt-note">EUA settlement price from the weekly EU ETS carbon feed (data/derived/eu_ets_carbon_daily.csv). The Capesize cost is that week's figure from the same file.</div>`;
             html += `<div class="rt-note">Vessels sailing to, from, or between EU ports must surrender European Union Allowances (EUAs) for 3.114 tonnes of CO2 emitted per tonne of bunker fuel consumed.</div>`;
           } else if (grade === 'VOL') {
-            const val = k ? (k.singapore_monthly_vol_mt / 1000000).toFixed(2) + 'M MT' : '4.50M MT';
+            const val = (k && k.singapore_monthly_vol_mt != null) ? (k.singapore_monthly_vol_mt / 1000000).toFixed(2) + 'M MT' : 'not loaded';
             if (k && k.singapore_vol_period) html += `<div class="rt-row"><span class="rt-label">Reporting Period</span><span class="rt-val" style="font-family:IBM Plex Mono, monospace;">${k.singapore_vol_period}${k.singapore_vol_yoy_pct != null ? ' · ' + (k.singapore_vol_yoy_pct > 0 ? '+' : '') + k.singapore_vol_yoy_pct.toFixed(1) + '% YoY' : ''}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Singapore MPA Volume</span><span class="rt-val" style="color:#00e5ff;font-weight:700;">${val}</span></div>`;
             html += `<div class="rt-row"><span class="rt-label">Global Share</span><span class="rt-val">~22% of World Seaborne Bunker Deliveries</span></div>`;
@@ -52393,7 +52392,7 @@ function escapeHtml(str) {
             spot: [(summary && summary.ports ? summary.ports.length : 221) + ' ports · VLSFO / MGO / HSFO with spread vs Singapore and a 12-month sparkline'],
             forward: [(summary && summary.forward_curves_12m ? Object.keys(summary.forward_curves_12m).length : 6) + ' hub curves · 12 monthly tenors · IFO380 / VLSFO / MGO / Hi-5'],
             volumes: ['Singapore monthly (MPA) and Rotterdam quarterly (Port Authority): the only ports publishing verified physical volumes'],
-            scrubber: [(summary && summary.scrubber_economics ? summary.scrubber_economics.length : 0) + ' ports · Hi-5 spread, Cape / VLCC TCE bonus, EU ETS cost per MT'],
+            scrubber: [(summary && summary.scrubber_ranking ? summary.scrubber_ranking.length : 0) + ' ports quoted in the last 90 days · Hi-5 spread, Cape / VLCC scrubber bonus (45 / 55 MT a day)'],
             altfuels: [(summary && summary.ports ? summary.ports.filter(p => p.lng != null || p.meoh != null || p.eua != null).length : 0) + ' ports with verified LNG / methanol / EUA indications']
           }[view] || [''];
           html = `<div class="rt-title">Bunkers Workspace</div>`;
@@ -52575,7 +52574,7 @@ function escapeHtml(str) {
             const spreadTxt = (spread > 0 ? '+' : '') + spread.toFixed(1) + ' $/MT';
             html += `<div class="rt-row"><span class="rt-label">Spread vs Singapore</span><span class="rt-val ${spreadCls}">${spreadTxt}</span></div>`;
           }
-          html += `<div class="rt-note">Delivered physical bunker price. Negative spread means fuel is cheaper than Singapore; positive spread indicates a location premium. Click row to inspect 2018–2026 historical monthly series and forward curves.</div>`;
+          html += `<div class="rt-note">Delivered physical bunker price. Negative spread means fuel is cheaper than Singapore; positive spread indicates a location premium. Click the row to plot its price history.</div>`;
         }
         else if (type === 'bunker-fwd-cell') {
           const title = target.getAttribute('data-tt-title') || 'Forward Bunker Contract';
@@ -52606,7 +52605,7 @@ function escapeHtml(str) {
           if (cape) html += `<div class="rt-row"><span class="rt-label">Capesize Scrubber TCE Boost</span><span class="rt-val pos" style="font-weight:700;">+$${cape}/day</span></div>`;
           if (vlcc) html += `<div class="rt-row"><span class="rt-label">VLCC Scrubber TCE Boost</span><span class="rt-val pos" style="font-weight:700;">+$${vlcc}/day</span></div>`;
           if (payback) html += `<div class="rt-row"><span class="rt-label">Scrubber CAPEX Payback</span><span class="rt-val">~${payback} Months</span></div>`;
-          html += `<div class="rt-row"><span class="rt-label">Typical Fuel Burn</span><span class="rt-val">Capesize ~45 MT/d · VLCC ~65 MT/d</span></div>`;
+          html += `<div class="rt-row"><span class="rt-label">Typical Fuel Burn</span><span class="rt-val">Capesize ~45 MT/d · VLCC ~55 MT/d</span></div>`;
           html += `<div class="rt-note">Formula: <strong>Daily Bunker Burn (MT) × Hi-5 Spread ($/MT)</strong>. A scrubber-fitted vessel burns cheaper HSFO, converting the fuel price spread directly into daily earnings outperformance.</div>`;
         }
         else if (type === 'tracking-hud') {
@@ -53435,6 +53434,7 @@ var bunkersSelectedRegion = 'all';
 var bunkersSelectedGrade = 'all';
 var bunkersSelectedFreshness = 'all';
 var bunkersSearchQuery = '';
+var bunkersSearchTimer = null;   // was never declared: every keystroke threw a ReferenceError
 var bunkersCurrentPage = 1;
 var BUNKERS_PAGE_SIZE = 50;
 
@@ -53581,26 +53581,45 @@ function updateBunkersHUD() {
   var elVol = document.getElementById('bunkerKpiVol');
 
   try { updateBunkerStatusPills(); } catch (e) {}
-  if (elVlsfo) elVlsfo.textContent = '$' + k.global_vlsfo.toFixed(2);
-  if (elHsfo) elHsfo.textContent = '$' + k.global_hsfo.toFixed(2);
-  if (elMgo) elMgo.textContent = '$' + k.global_mgo.toFixed(2);
-  if (elHi5) elHi5.textContent = '$' + k.singapore_hi5.toFixed(2);
+  function money(v) { return v == null ? '\u2014' : '$' + v.toFixed(2); }
+  if (elVlsfo) elVlsfo.textContent = money(k.global_vlsfo);
+  if (elHsfo) elHsfo.textContent = money(k.global_hsfo);
+  if (elMgo) elMgo.textContent = money(k.global_mgo);
+  if (elHi5) elHi5.textContent = money(k.singapore_hi5);
   if (elEts) elEts.textContent = k.eu_ets_carbon_eur != null ? '€' + k.eu_ets_carbon_eur.toFixed(2) : '\u2014';
-  if (elVol) elVol.textContent = (k.singapore_monthly_vol_mt / 1000000).toFixed(2) + 'M MT';
+  if (elVol) elVol.textContent = k.singapore_monthly_vol_mt != null ? (k.singapore_monthly_vol_mt / 1000000).toFixed(2) + 'M MT' : '\u2014';
+
+  // Header: say how many ports the daily feed still reaches. Ship & Bunker put
+  // per-port prices behind a login in late October 2026; its free page still
+  // gives about 8 ports and the regional averages each day.
+  var hdr = document.getElementById('bunkersHeaderSub');
+  var allP = summary.ports || [];
+  if (hdr && allP.length) {
+    var nLive = allP.filter(function (p) { return p.latest_date && p.latest_date >= bunkerActiveCutoff(); }).length;
+    hdr.textContent = 'Spot quotes for ' + allP.length + ' ports (' + nLive + ' quoted in the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days, the rest at their last quote) \u00b7 BunkerIndex regional benchmarks daily \u00b7 12M forward curves \u00b7 scrubber economics \u00b7 EU ETS carbon';
+  }
 
   var gObs = (k.global_obs || '').slice(5), gPrev = (k.global_prev_obs || '').slice(5);
-  setSub('bunkerKpiVlsfoSub', fmtChg(k.global_vlsfo_chg) + ' D/D (' + gObs + ' vs ' + gPrev + ') · Primary IMO 2020 Compliance Fuel', k.global_vlsfo_chg <= 0 ? 'good' : 'alert');
-  setSub('bunkerKpiHsfoSub', fmtChg(k.global_hsfo_chg) + ' D/D (' + gObs + ' vs ' + gPrev + ') · High Sulfur Scrubber-Fitted Fuel', k.global_hsfo_chg <= 0 ? 'good' : 'alert');
-  setSub('bunkerKpiMgoSub', fmtChg(k.global_mgo_chg) + ' D/D (' + gObs + ' vs ' + gPrev + ') · ECA Zone & Port Auxiliary Marine Gasoil', k.global_mgo_chg <= 0 ? 'good' : 'alert');
+  function globSub(chg) { return (chg != null ? fmtChg(chg) + ' D/D (' + gObs + ' vs ' + gPrev + ') \u00b7 ' : '') + 'Ship & Bunker global average'; }
+  setSub('bunkerKpiVlsfoSub', globSub(k.global_vlsfo_chg), k.global_vlsfo_chg <= 0 ? 'good' : 'alert');
+  setSub('bunkerKpiHsfoSub', globSub(k.global_hsfo_chg), k.global_hsfo_chg <= 0 ? 'good' : 'alert');
+  setSub('bunkerKpiMgoSub', globSub(k.global_mgo_chg), k.global_mgo_chg <= 0 ? 'good' : 'alert');
   var hObs = (k.hi5_obs || '').slice(5), hPrev = (k.hi5_prev_obs || '').slice(5);
-  setSub('bunkerKpiHi5Sub', fmtChg(k.singapore_hi5_chg) + ' 7D (SS ' + hObs + ' vs ' + hPrev + ') · Cape TCE +$' + Math.round(k.cape_scrubber_tce_bonus).toLocaleString('en-US') + '/d · Payback ~' + k.scrubber_payback_months + ' Mos', k.singapore_hi5_chg <= 0 ? 'purple' : 'alert');
+  var hGap = (k.hi5_obs && k.hi5_prev_obs) ? Math.round((Date.parse(k.hi5_obs) - Date.parse(k.hi5_prev_obs)) / 86400000) : null;
+  // The change is labelled with its real base date: the prior Singapore quote
+  // can be weeks back when the feed had a gap (10-26 to 12-04).
+  var hTag = hGap != null && hGap <= 8 ? '7D' : 'since ' + hPrev;
+  setSub('bunkerKpiHi5Sub',
+    (k.singapore_hi5_chg != null ? fmtChg(k.singapore_hi5_chg) + ' ' + hTag + ' \u00b7 ' : '') + 'VLSFO \u2212 IFO380 ' + hObs +
+    (k.cape_scrubber_tce_bonus != null ? ' \u00b7 Cape scrubber +$' + Math.round(k.cape_scrubber_tce_bonus).toLocaleString('en-US') + '/d' : '') +
+    (k.scrubber_payback_months != null ? ' \u00b7 payback ~' + k.scrubber_payback_months + ' mo' : ''), 'purple');
   var etsAge = ageDays(k.eu_ets_obs);
   setSub('bunkerKpiEtsSub',
     (k.eu_ets_obs ? 'EUA obs ' + k.eu_ets_obs + (etsAge > 10 ? ' (stale)' : '') + ' \u00b7 ' : '') +
     (k.eu_ets_daily_penalty_usd != null ? 'Capesize EU ETS cost ~$' + Math.round(k.eu_ets_daily_penalty_usd).toLocaleString('en-US') + '/d at 100% phase-in' : 'voyage cost unavailable'),
     etsAge > 10 ? 'alert' : 'warn');
   var yoy = k.singapore_vol_yoy_pct;
-  setSub('bunkerKpiVolSub', (yoy > 0 ? '+' : '') + yoy.toFixed(1) + '% YoY · MPA Singapore ' + (k.singapore_vol_period || '') + ' Monthly Delivery', yoy >= 0 ? 'cyan' : 'alert');
+  setSub('bunkerKpiVolSub', (yoy != null ? (yoy > 0 ? '+' : '') + yoy.toFixed(1) + '% YoY \u00b7 ' : '') + 'MPA Singapore ' + (k.singapore_vol_period || '') + ' monthly sales', yoy == null || yoy >= 0 ? 'cyan' : 'alert');
 
   // Port-level spot feed freshness. When the Ship & Bunker port feed stops
   // (it began returning HTTP 403 to the collector on 2026-10-27), the three
@@ -53640,8 +53659,8 @@ function updateBunkersHUD() {
 
   var hi5Card = document.querySelector('.bunkers-kpi-grid [data-tt-type="bunker-scrubber-cell"]');
   if (hi5Card) {
-    hi5Card.setAttribute('data-tt-hi5', k.singapore_hi5.toFixed(2));
-    hi5Card.setAttribute('data-tt-cape', Math.round(k.cape_scrubber_tce_bonus).toLocaleString('en-US'));
+    if (k.singapore_hi5 != null) hi5Card.setAttribute('data-tt-hi5', k.singapore_hi5.toFixed(2));
+    if (k.cape_scrubber_tce_bonus != null) hi5Card.setAttribute('data-tt-cape', Math.round(k.cape_scrubber_tce_bonus).toLocaleString('en-US'));
     if (k.hi5_obs && k.hi5_prev_obs) hi5Card.setAttribute('data-tt-obs', k.hi5_obs + ' vs ' + k.hi5_prev_obs);
     if (k.scrubber_payback_months != null) hi5Card.setAttribute('data-tt-payback', String(k.scrubber_payback_months));
   }
@@ -53701,11 +53720,14 @@ function plotBunkerPortMarkers() {
         var mgoStr = p.mgo ? '$' + p.mgo.toFixed(2) : '—';
         var hsfoStr = p.ifo380 ? '$' + p.ifo380.toFixed(2) : '—';
         var hi5Str = p.hi5_spread ? '$' + p.hi5_spread.toFixed(2) : '—';
-        var bioStr = p.bio ? '$' + p.bio.toFixed(2) : '—';
+        // Grades quoted before the port's newest date carry their own date.
+        var gdt = p.grade_dates || {};
+        var dTag = function (g) { var d = gdt[g]; return d && d !== p.latest_date ? ' (' + d.slice(5) + ')' : ''; };
+        var bioStr = p.bio ? '$' + p.bio.toFixed(2) + dTag('BIO') : '—';
         var altBits = [];
-        if (p.lng != null) altBits.push('LNG $' + p.lng.toFixed(2));
-        if (p.meoh != null) altBits.push('MEOH $' + p.meoh.toFixed(2));
-        if (p.eua != null) altBits.push('EUA $' + p.eua.toFixed(2));
+        if (p.lng != null) altBits.push('LNG $' + p.lng.toFixed(2) + dTag('LNG'));
+        if (p.meoh != null) altBits.push('MEOH $' + p.meoh.toFixed(2) + dTag('MEOH'));
+        if (p.eua != null) altBits.push('EUA $' + p.eua.toFixed(2) + dTag('EUA'));
         var altRow = altBits.length ? '<div><div class="signal-field-label">Alt Fuels (verified)</div><div class="signal-field-val" style="color:#00e5ff; font-size:var(--fs-micro);">' + escapeHtml(altBits.join(' · ')) + '</div></div>' : '';
 
         var spreadSgText = p.spread_vs_singapore > 0 ? '+' + p.spread_vs_singapore.toFixed(1) : (p.spread_vs_singapore != null ? p.spread_vs_singapore.toFixed(1) : '—');
@@ -53752,11 +53774,12 @@ function plotBunkerPortMarkers() {
   })();
 }
 
-// 'Active' = quoted within the last 60 days. This used to anchor the window
-// to the newest date in the archive, so once the feed stalled (last quote
-// 2026-10-26) every port looked "recent" forever. Anchor to today instead and
-// state how old the newest quote is on the pill.
-var BUNKER_ACTIVE_WINDOW_DAYS = 60;
+// 'Live' = quoted within the last 7 days, anchored to today. It was 60 days,
+// so six-week-old October quotes read as "Normal" beside this week's. Ship &
+// Bunker put per-port prices behind a login in late October 2026; only the
+// ports on its free prices page (about 8) and the regional averages still
+// update daily. Every other port shows its last quote with its date.
+var BUNKER_ACTIVE_WINDOW_DAYS = 7;
 function _bunkerTodayISO() {
   var n = new Date();
   return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
@@ -53781,15 +53804,17 @@ function updateBunkerStatusPills() {
   var ageTxt = '';
   if (newest) {
     var age = Math.round((Date.parse(_bunkerTodayISO() + 'T00:00:00Z') - Date.parse(newest + 'T00:00:00Z')) / 86400000);
-    ageTxt = ' · latest quote ' + age + 'd ago';
+    ageTxt = ' \u00b7 latest quote ' + age + 'd ago';
   }
   var all = document.getElementById('bunkerPillStatusAll');
   var act = document.getElementById('bunkerPillStatusActive');
   if (all) all.textContent = 'All Ports (' + ports.length + ')';
   if (act) {
-    act.textContent = 'Quoted since ' + cut.slice(5) + ageTxt + ' (' + nActive + ')';
-    act.setAttribute('data-tooltip', 'Ports with a quote in the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days (' + nActive + ' of ' + ports.length + '). Newest quote in the archive: ' + (newest || 'none') + '.');
+    act.textContent = 'Live, last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days (' + nActive + ')';
+    act.setAttribute('data-tooltip', 'Ports quoted in the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days (' + nActive + ' of ' + ports.length + '; newest quote ' + (newest || 'none') + ageTxt.replace(' \u00b7 latest quote', ',') + '). Ship & Bunker moved per-port prices behind a login in late October 2026; its free page still updates these ports and the regional averages daily. Other ports keep their last quote, dated in the table.');
   }
+  var regAll = document.querySelector('.bunkers-toolbar .bunkers-pill[data-region="all"]');
+  if (regAll) regAll.textContent = 'All Regions (' + ports.length + ' Ports)';
 }
 window.updateBunkerStatusPills = updateBunkerStatusPills;
 
@@ -53797,7 +53822,10 @@ function filterBunkersData() {
   var summary = DATA.bunkerSummary;
   var ports = summary && summary.ports ? summary.ports : [];
   var q = (bunkersSearchQuery || '').toLowerCase().trim();
+  var liveCut = bunkerActiveCutoff();
 
+  // Live ports first, then by name: the daily-quoted hubs used to sit
+  // alphabetically among 200 ports last quoted weeks or years ago.
   return ports.filter(function(p) {
     if (bunkersSelectedFreshness === 'active') {
       if (!p.latest_date || p.latest_date < bunkerActiveCutoff()) return false;
@@ -53823,6 +53851,9 @@ function filterBunkersData() {
     }
 
     return true;
+  }).sort(function (a, b) {
+    var la = (a.latest_date || '') >= liveCut ? 0 : 1, lb = (b.latest_date || '') >= liveCut ? 0 : 1;
+    return la - lb || String(a.name).localeCompare(String(b.name));
   });
 }
 
@@ -53831,8 +53862,14 @@ function bunkerPortDelta(portName) {
   var ports = summary && summary.ports ? summary.ports : [];
   var p = null;
   for (var i = 0; i < ports.length; i++) { if (ports[i].name === portName) { p = ports[i]; break; } }
-  var live = (p && typeof p.change_7d === 'number') ? p.change_7d : 0;
-  if (live) return { v: live, tag: '7D', src: '7-day pipeline change' };
+  if (p && typeof p.change_7d === 'number') {
+    // Base = the newest quote at least 7 days before the latest one. After a
+    // feed gap that can be weeks back, so the tag names the base date.
+    var ref = p.change_ref_date || '';
+    var gap = (ref && p.latest_date) ? Math.round((Date.parse(p.latest_date) - Date.parse(ref)) / 86400000) : null;
+    var tag = (gap != null && gap > 8) ? 'vs ' + ref.slice(5) : '7D';
+    return { v: p.change_7d, tag: tag, src: 'VLSFO change, ' + (ref || 'prior quote') + ' to ' + (p.latest_date || 'latest') };
+  }
   var ms = summary && summary.monthly_series ? summary.monthly_series[portName] : null;
   if (ms && ms.length >= 2) {
     var a = null, b = null, k;
@@ -53915,11 +53952,11 @@ function renderBunkersSpotTable() {
     if (total < totalMaster) {
       banner.style.display = 'flex';
       if (bunkersSelectedGrade === 'BIO') {
-        bannerText.innerHTML = '<strong>Filtered by Biofuels (B24 blend)</strong>: Displaying the premier bunkering hubs with verified commercial bio-bunker indications (Singapore, Rotterdam, Fujairah, Houston, Gibraltar, Algeciras, Huelva).';
+        bannerText.innerHTML = '<strong>Filtered by Biofuels (B24 blend)</strong>: ' + total + ' ports with a bio-bunker quote (' + escapeHtml(filtered.slice(0, 8).map(function (x) { return x.name; }).join(', ')) + (total > 8 ? ', \u2026' : '') + ').';
       } else if (bunkersSelectedGrade !== 'all') {
         bannerText.innerHTML = '<strong>Filtered by ' + escapeHtml(bunkersSelectedGrade) + '</strong>: ' + total + ' of ' + totalMaster + ' ports provide verified indications.';
       } else if (bunkersSelectedFreshness === 'active') {
-        bannerText.innerHTML = '<strong>Filtered to recently quoted ports</strong>: ' + total + ' of ' + totalMaster + ' ports quoted since ' + bunkerActiveCutoff() + '.';
+        bannerText.innerHTML = '<strong>Live ports</strong>: ' + total + ' of ' + totalMaster + ' ports quoted since ' + bunkerActiveCutoff() + '. Ship &amp; Bunker moved the other ports behind a login in late October 2026.';
       } else if (bunkersSelectedRegion !== 'all') {
         bannerText.innerHTML = '<strong>Filtered by ' + escapeHtml(bunkersSelectedRegion) + ' Region</strong>: ' + total + ' of ' + totalMaster + ' ports.';
       } else if (bunkersSearchQuery) {
@@ -53958,7 +53995,7 @@ function renderBunkersSpotTable() {
 
   tbody.innerHTML = '';
   if (!paged.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:var(--text-muted);">No bunker ports match current filters. <button onclick="setBunkerGrade(\'all\'); setBunkerRegion(\'all\'); setBunkerFreshness(\'all\');" style="background:none; border:none; color:var(--accent); text-decoration:underline; cursor:pointer;">Reset filters</button></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-muted);">No bunker ports match current filters. <button onclick="resetBunkerFilters();" style="background:none; border:none; color:var(--accent); text-decoration:underline; cursor:pointer;">Reset filters</button></td></tr>';
     return;
   }
 
@@ -53996,7 +54033,7 @@ function renderBunkersSpotTable() {
     // Thresholds relative to today (they were literal 2026-01-01 / 2026-08-01).
     var _bkActiveCut = bunkerActiveCutoff();
     var _bkAncientCut = new Date(Date.parse(_bkActiveCut + 'T00:00:00Z') - 305 * 86400000).toISOString().slice(0, 10);
-    var statusHtml = '<span class="bunker-normal-pill">Normal</span>';
+    var statusHtml = '<span class="bunker-normal-pill" title="Quoted ' + escapeHtml(p.latest_date || '') + ', within the last ' + BUNKER_ACTIVE_WINDOW_DAYS + ' days">Live</span>';
     if (p.is_outlier && p.outlier_flags && p.outlier_flags.length) {
       var outDesc = p.outlier_flags.map(function(f) { return f.grade + ' ' + (f.zscore > 0 ? '+' : '') + f.zscore + 'σ'; }).join(', ');
       statusHtml = '<span class="bunker-outlier-pill" data-tooltip="Statistical 3σ outlier: ' + escapeHtml(outDesc) + '">3σ OUTLIER</span>';
@@ -54005,7 +54042,7 @@ function renderBunkersSpotTable() {
       statusHtml = '<span class="bunker-ancient-pill" title="Historical baseline quote dating to ' + escapeHtml(p.latest_date) + ' (infrequent broker publication)">Hist ' + yr + '</span>';
     } else if (p.latest_date && p.latest_date < _bkActiveCut) {
       var ym = p.latest_date.slice(0, 7);
-      statusHtml = '<span class="bunker-stale-pill" title="Prior observation from ' + escapeHtml(p.latest_date) + '">Obs ' + ym + '</span>';
+      statusHtml = '<span class="bunker-stale-pill" title="Last quote ' + escapeHtml(p.latest_date) + '. Ship & Bunker stopped publishing this port free of charge in late October 2026.">Obs ' + ym + '</span>';
     }
 
     tr.setAttribute('data-tooltip', ' ');
@@ -54013,7 +54050,7 @@ function renderBunkersSpotTable() {
     tr.setAttribute('data-tt-port', p.name);
     tr.setAttribute('data-tt-region', p.region);
     tr.setAttribute('data-tt-vlsfo', p.vlsfo || 0);
-    tr.setAttribute('data-tt-spread', p.spread_vs_singapore || 0);
+    if (p.spread_vs_singapore != null) tr.setAttribute('data-tt-spread', p.spread_vs_singapore);
     tr.setAttribute('data-tt-hi5', p.hi5_spread || 0);
     tr.setAttribute('data-tt-title', p.name + ' (' + p.region + ')');
 
@@ -54024,7 +54061,7 @@ function renderBunkersSpotTable() {
     if (d) {
       var dCol = d.v > 0 ? 'var(--red)' : (d.v < 0 ? 'var(--green)' : 'var(--text-muted)');
       var dSign = d.v > 0 ? '+' : '';
-      var dTitle = d.tag === 'MoM*' ? 'Month-over-month price change from latest monthly series' : '7-day price delta from daily bunker updates';
+      var dTitle = d.tag === 'MoM*' ? 'Month-over-month price change from latest monthly series' : d.src;
       dHtml = '<span style="font-family:\'IBM Plex Mono\', monospace; font-weight:700; color:' + dCol + ';" title="' + dTitle + '">' + dSign + d.v.toFixed(2) + '</span>' +
         ' <span style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + d.tag + '</span>';
     } else {
@@ -54041,9 +54078,8 @@ function renderBunkersSpotTable() {
       '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>' +
       '</button>' +
       '</div>' +
-      '<div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + escapeHtml(p.code) + ' · ' + escapeHtml(p.country) + (p.latest_date ? (' · <span title="Last quote observation: ' + escapeHtml(p.latest_date) + '" style="color:' + (p.latest_date >= _bkActiveCut ? '#3fb950' : (p.latest_date < _bkAncientCut ? '#e3b341' : 'var(--text-muted)')) + ';">obs ' + escapeHtml(p.latest_date) + '</span>') : '') + '</div>' +
+      '<div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + escapeHtml(p.code) + ' · ' + escapeHtml(p.country) + ' · ' + escapeHtml(p.region) + (p.latest_date ? (' · <span title="Last quote observation: ' + escapeHtml(p.latest_date) + '" style="color:' + (p.latest_date >= _bkActiveCut ? '#3fb950' : (p.latest_date < _bkAncientCut ? '#e3b341' : 'var(--text-muted)')) + ';">obs ' + escapeHtml(p.latest_date) + '</span>') : '') + '</div>' +
       '</td>' +
-      '<td><span class="class-badge">' + escapeHtml(p.region) + '</span></td>' +
       '<td style="font-family:\'IBM Plex Mono\', monospace; font-weight:600; color:' + (p.vlsfo ? '#3fb950' : 'var(--text-muted)') + ';">' + vlsfoDisplay + '</td>' +
       '<td style="font-family:\'IBM Plex Mono\', monospace; color:' + (p.mgo ? '#e3b341' : 'var(--text-muted)') + ';">' + mgoDisplay + '</td>' +
       '<td style="' + col5Style + '">' + col5Text + '</td>' +
@@ -54071,7 +54107,9 @@ function selectBunkerPort(p) {
   var row = document.getElementById('bunker-row-' + p.name.replace(/\s+/g, '-'));
   if (row) row.classList.add('selected');
 
-  document.querySelectorAll('.bunkers-comp-card').forEach(function(c) { c.classList.remove('selected'); });
+  // Re-mark the composite cards (the clicked average stays highlighted; it
+  // used to be cleared by this very click).
+  renderBunkersCompositesStrip();
 
   if (bunkerGeoMap && p.lat && p.lon) {
     var zoomLevel = (p.name && p.name.includes('Average')) ? 3 : 6;
@@ -54148,6 +54186,20 @@ function setBunkerFreshness(freshness) {
 }
 window.setBunkerFreshness = setBunkerFreshness;
 
+// Clears the search box too: "Reset filters" under a no-match search used to
+// reset the pills and leave the query that caused the empty table.
+function resetBunkerFilters() {
+  var input = document.getElementById('bunkersSearchInput');
+  if (input) input.value = '';
+  bunkersSearchQuery = '';
+  bunkersSelectedGrade = 'all';
+  bunkersSelectedRegion = 'all';
+  document.querySelectorAll('.bunkers-toolbar .bunkers-pill[data-grade]').forEach(function (b) { b.classList.toggle('active', b.dataset.grade === 'all'); });
+  document.querySelectorAll('.bunkers-toolbar .bunkers-pill[data-region]').forEach(function (b) { b.classList.toggle('active', b.dataset.region === 'all'); });
+  setBunkerFreshness('all');
+}
+window.resetBunkerFilters = resetBunkerFilters;
+
 function onBunkersSearchInput() {
   var input = document.getElementById('bunkersSearchInput');
   bunkersSearchQuery = input ? input.value : '';
@@ -54191,6 +54243,8 @@ function renderBunkersForwardChart() {
   var fwdCurves = summary && summary.forward_curves_12m ? summary.forward_curves_12m[hub] : [];
   var meta = summary && summary.forward_curves_meta ? summary.forward_curves_meta[hub] : null;
 
+  var asOf = document.getElementById('bunkerFwdAsOfBadge');
+  if (asOf) asOf.textContent = 'MODELLED · BunkerIndex forward table' + (meta && meta.as_of ? ' · as of ' + meta.as_of : '');
   var badge = document.getElementById('bunkerFwdStructureBadge');
   if (badge) {
     if (meta && meta.structure) {
@@ -54213,7 +54267,7 @@ function renderBunkersForwardChart() {
       fwdCurves.forEach(function(r) {
         var tr = document.createElement('tr');
         var isSpot = r.offset === 0;
-        var tenorLabel = isSpot ? 'M0 (Spot Anchor)' : 'M+' + r.offset + ' Delivery';
+        var tenorLabel = isSpot ? 'M0 spot (Ship & Bunker)' : 'M+' + r.offset + ' Delivery';
         var monthLabel = isSpot ? 'SPOT' : r.month;
         if (isSpot) tr.style.background = 'rgba(77, 154, 255, 0.08)';
 
@@ -54380,7 +54434,11 @@ function renderBunkersVolumesChart() {
       }
     });
   } else {
-    var rVols = (vols || []).slice(0, 16).reverse();
+    // Quarterly deliveries only, oldest first. It took the first 16 rows of a
+    // mixed list, so trailing-12-month totals (4x larger) were drawn as
+    // quarters and the chart stopped at 2024 while the table ran to 2026.
+    var rVols = (vols || []).filter(function (r) { return r.freq === 'Quarterly' && r.volume_mt != null; })
+      .sort(function (a, b) { return String(a.period).localeCompare(String(b.period)); }).slice(-16);
     var rLabels = rVols.map(function(r) { return r.period; });
     var rData = rVols.map(function(r) { return Math.round(r.volume_mt / 1000); });
 
@@ -54389,7 +54447,7 @@ function renderBunkersVolumesChart() {
       data: {
         labels: rLabels,
         datasets: [{
-          label: hub + ' Deliveries (k MT)',
+          label: hub + ' quarterly deliveries (k MT, quarter ending)',
           data: rData,
           backgroundColor: '#4d9aff',
           borderRadius: 3
@@ -54613,6 +54671,13 @@ function renderBunkerBixChart() {
 
   var summary = DATA.bunkerSummary;
   var bh = summary && summary.bix_history ? summary.bix_history : null;
+  // Hide region buttons with no archive (MidGulf has never published): the
+  // button drew an empty chart.
+  if (bh && bh.series) {
+    document.querySelectorAll('#bixRegionBtns .cp-toggle-btn').forEach(function (btn) {
+      btn.style.display = bh.series['BIX_' + btn.dataset.bixregion] ? '' : 'none';
+    });
+  }
   var suiteKey = 'BIX_' + bixChartRegion;
   var gradeData = bh && bh.series && bh.series[suiteKey] ? bh.series[suiteKey][bixChartGrade] : null;
 
@@ -54851,8 +54916,13 @@ function renderBunkersAltFuels() {
   }
   rows.forEach(function(p) {
     var tr = document.createElement('tr');
+    // Date the alt-fuel quotes themselves: the port's latest_date is its newest
+    // grade (often today's VLSFO), while LNG / MEOH / B24 can be from October.
+    var gd = p.grade_dates || {};
+    var altDates = ['LNG', 'MEOH', 'EUA', 'BIO'].map(function (g) { return gd[g]; }).filter(Boolean).sort();
+    var altDate = altDates.length ? (altDates[0] === altDates[altDates.length - 1] ? altDates[0] : altDates[0] + ' to ' + altDates[altDates.length - 1]) : p.latest_date;
     tr.innerHTML = '<td><div style="font-weight:700; color:#fff;">' + escapeHtml(p.name) + '</div>' +
-      '<div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + escapeHtml(p.code) + ' · ' + escapeHtml(p.region) + ' · ' + escapeHtml(p.latest_date) + '</div></td>' +
+      '<div style="font-size:var(--fs-micro); color:var(--text-muted); font-family:\'IBM Plex Mono\', monospace;">' + escapeHtml(p.code) + ' · ' + escapeHtml(p.region) + ' · quoted ' + escapeHtml(altDate || '') + '</div></td>' +
       '<td>' + cell(p.lng) + '</td><td>' + cell(p.meoh) + '</td><td>' + cell(p.eua) + '</td><td>' + cell(p.bio) + '</td>';
     tbody.appendChild(tr);
   });
@@ -54967,10 +55037,17 @@ function openBunkerPortDetail(portIdent) {
     }
   }
 
-  function fmtPrice(v) { return v != null ? '$' + v.toFixed(2) + '/MT' : '—'; }
-  document.getElementById('bunkerModalKpiVlsfo').textContent = fmtPrice(p.vlsfo);
-  document.getElementById('bunkerModalKpiMgo').textContent = fmtPrice(p.mgo);
-  document.getElementById('bunkerModalKpiHsfo').textContent = fmtPrice(p.ifo380);
+  // A grade quoted on an older date than the port's newest quote carries its
+  // own date: Rotterdam's LNG is from 10-23 while its VLSFO is from 12-07.
+  var gDates = p.grade_dates || {};
+  function fmtPrice(v, g) {
+    if (v == null) return '—';
+    var d = g && gDates[g];
+    return '$' + v.toFixed(2) + '/MT' + (d && d !== p.latest_date ? ' (' + d.slice(5) + ')' : '');
+  }
+  document.getElementById('bunkerModalKpiVlsfo').textContent = fmtPrice(p.vlsfo, 'VLSFO');
+  document.getElementById('bunkerModalKpiMgo').textContent = fmtPrice(p.mgo, gDates.MGO ? 'MGO' : 'LSMGO');
+  document.getElementById('bunkerModalKpiHsfo').textContent = fmtPrice(p.ifo380, 'IFO380');
   document.getElementById('bunkerModalKpiHi5').textContent = fmtPrice(p.hi5_spread);
 
   var spSg = p.spread_vs_singapore;
@@ -54981,9 +55058,9 @@ function openBunkerPortDetail(portIdent) {
     spEl.style.color = (spSg > 0 ? 'var(--red)' : (spSg < 0 ? 'var(--green)' : 'var(--text)'));
   }
 
-  document.getElementById('bunkerModalKpiBio').textContent = fmtPrice(p.bio);
-  document.getElementById('bunkerModalKpiLng').textContent = fmtPrice(p.lng);
-  document.getElementById('bunkerModalKpiMeoh').textContent = fmtPrice(p.meoh);
+  document.getElementById('bunkerModalKpiBio').textContent = fmtPrice(p.bio, 'BIO');
+  document.getElementById('bunkerModalKpiLng').textContent = fmtPrice(p.lng, 'LNG');
+  document.getElementById('bunkerModalKpiMeoh').textContent = fmtPrice(p.meoh, 'MEOH');
 
   var canvas = document.getElementById('bunkerPortDetailChart');
   if (canvas && typeof Chart !== 'undefined') {
@@ -55083,7 +55160,7 @@ function renderBunkerMainChart() {
     series = fullDaily.slice(-daysCount);
     labels = series.map(function(r) { return r.d; });
   } else {
-    series = monthlyMap[bunkersChartPort] || monthlyMap['Singapore'] || [];
+    series = monthlyMap[bunkersChartPort] || [];   // no silent Singapore stand-in under another port's title
     if (range === '6m') series = series.slice(-6);
     else if (range === '1y') series = series.slice(-12);
     else if (range === '3y' || range === 'all') series = series.slice(-36);
@@ -55133,7 +55210,8 @@ function renderBunkerMainChart() {
     color = '#a371f7';
     labelName = 'Hi-5 Scrubber Spread ($/MT)';
   } else if (grade === 'bio') {
-    data = series.map(function(r) { return r.bio || (r.vlsfo ? r.vlsfo * 1.25 : null); });
+    // Quoted B24 only. Months without a quote used to be filled with VLSFO x 1.25.
+    data = series.map(function(r) { return r.bio != null ? r.bio : null; });
     color = '#00e5ff';
     labelName = 'Biofuel Blend (B24 Drop-in)';
   }
@@ -55146,7 +55224,7 @@ function renderBunkerMainChart() {
     var nAllPorts = (summary && summary.ports ? summary.ports.length : 213);
     if (isDaily) {
       var periodText = range === '6m' ? 'Trailing 6 Months' : 'Trailing 1 Year';
-      subEl.innerHTML = '<span style="color:#00e5ff; font-weight:600; font-family:\'IBM Plex Mono\', monospace;">[DAILY HIGH-RES · ' + series.length + ' QUOTES]</span> ' + periodText + ' · Ship &amp; Bunker RPC Live Archive';
+      subEl.innerHTML = '<span style="color:#00e5ff; font-weight:600; font-family:\'IBM Plex Mono\', monospace;">[DAILY HIGH-RES · ' + series.length + ' QUOTES]</span> ' + periodText + ' · Ship &amp; Bunker port archive + daily prices page';
     } else if (hasDaily) {
       subEl.innerHTML = '<span style="color:#a371f7; font-weight:600; font-family:\'IBM Plex Mono\', monospace;">[MONTHLY MACRO]</span> 3-Year Historical Fuel Series (2023–2026) · Ship &amp; Bunker Benchmark Archive · Daily available via 6M/1Y (' + nDailyPorts + '/' + nAllPorts + ' ports)';
     } else {
