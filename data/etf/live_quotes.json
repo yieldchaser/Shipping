@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-08T02:57:42.981165+00:00",
+  "updated_at_utc": "2026-12-08T07:46:09.542163+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -15,8 +15,8 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 14.1212,
-      "netAssets": 28949058.86,
+      "navPrice": 14.1951,
+      "netAssets": 29100577.7,
       "sharesOutstanding": 2050040,
       "extended": {
         "session": "after_hours",
@@ -29,7 +29,7 @@
         "ask": null,
         "spread_pct": null,
         "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -1.0,
+        "vs_nav_pct": -1.52,
         "quality": "thin",
         "quality_reasons": [
           "49 shares traded",
@@ -51,9 +51,9 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 835.1388,
-      "netAssets": 117002940.72,
-      "sharesOutstanding": 140100,
+      "navPrice": 826.4959,
+      "netAssets": 111659589.4,
+      "sharesOutstanding": 135100,
       "extended": {
         "session": "after_hours",
         "session_label": "Global Trading Session",
@@ -65,7 +65,7 @@
         "ask": null,
         "spread_pct": null,
         "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -0.62,
+        "vs_nav_pct": 0.42,
         "quality": "thin",
         "quality_reasons": [
           "7 shares traded",
