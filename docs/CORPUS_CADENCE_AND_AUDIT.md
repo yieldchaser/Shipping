@@ -297,7 +297,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
 - **Coverage Span:** `2018-09-16` to `2026-12-04`
 - **Latest Ingested Document:** `2026-12-04_snp_0b8d86d6.md` (Status: **CURRENT (4d)**)
-- **Sample Ingested Report (Corpus):** [`2026-12-02_vlcc_16508aff.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-02_vlcc_16508aff.md)
+- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,828 Native Markdown files
 - **Extracted Markdown Dossiers:** 4,838 Markdown files
@@ -440,7 +440,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/demolition`](../data/extracted/md/hellenic/demolition)
 - **Publication Cadence:** Weekly (Saturday/Sunday) (Expected day: Saturday)
 - **Coverage Span:** `2021-07-02` to `2026-12-05`
-- **Latest Ingested Document:** `2026-12-05_gms-week-49-the-widening-gap_ship-recycling-market-insight-week-4_7ffdbcc993a3.pdf` (Status: **CURRENT (3d)**)
+- **Latest Ingested Document:** `2026-12-05_gms-week-49-the-widening-gap_Ship-recycling-market-insight-Week-49-12-04-2026-The-Widening-Gap.pdf` (Status: **CURRENT (3d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-05_gms-week-49-the-widening-gap.html`](../corpus/02-hellenic/demolition/2026/2026-12-05_gms-week-49-the-widening-gap.html)
 - **Sample Extracted Markdown (Digest):** [`gms_2026-12-04_week-49_the-widening-gap.md`](../data/extracted/md/hellenic/demolition/gms/2026/gms_2026-12-04_week-49_the-widening-gap.md)
 - **Raw Corpus Inventory:** 1,986 PDFs, 836 HTML files, 1,220 Images
@@ -472,7 +472,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-07`
-- **Latest Ingested Document:** `2026-12-07_mmi-daily-iron-ore-index-report-december-7-2026_io20261207-en_230dfcc10437.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-07_mmi-daily-iron-ore-index-report-december_io20261207-en.md)
 - **Raw Corpus Inventory:** 3,612 PDFs
@@ -639,7 +639,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/signal`](../data/extracted/md/signal)
 - **Publication Cadence:** Weekly (Friday) & Live Telemetry (Expected day: Friday)
 - **Coverage Span:** `2018-06-06` to `2026-12-04`
-- **Latest Ingested Document:** `market-insights-siatouro-the-second-tsv-delivery-for-simfer.html` (Status: **CURRENT (4d)**)
+- **Latest Ingested Document:** `weekly-tanker-market-monitor-week-48-2026.html` (Status: **CURRENT (4d)**)
 - **Sample Ingested Report (Corpus):** [`revision-eu-ets_with-annex_en_0.pdf`](../corpus/07-signal/pdfs/revision-eu-ets_with-annex_en_0.pdf)
 - **Sample Extracted Markdown (Digest):** [`why-chinas-crude-collapse-isnt-the-demand-story-it-looks-like.md`](../data/extracted/md/signal/newsroom/2026/why-chinas-crude-collapse-isnt-the-demand-story-it-looks-like.md)
 - **Raw Corpus Inventory:** 17 PDFs, 540 HTML files, 1,744 Images, 472 Native Markdown files
@@ -655,7 +655,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-04`
-- **Latest Ingested Document:** `2026-12-04_W49_tanker-report-week-49_tanker.html` (Status: **CURRENT (4d)**)
+- **Latest Ingested Document:** `2026-12-04_W49_gas-report-week-49_gas.html` (Status: **CURRENT (4d)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,094 HTML files, 2,274 Native Markdown files
