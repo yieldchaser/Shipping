@@ -1,0 +1,44 @@
+name: Fleet tracking freshness watch
+
+# The Signal Ocean fleet sync runs on the owner's laptop (Windows task ShippingFleetSync, 10:00 IST,
+# scripts/acquire/run_scheduled_fleet_sync.py) and pushes data/views/signal/ to main. Nothing in the
+# cloud noticed when it stopped (2026-11-18..30 laptop away, 12-02 and 12-08 login timeouts). This job
+# fails, and GitHub emails the owner, when the fleet snapshot is older than MAX_AGE_H.
+
+on:
+  schedule:
+    - cron: "30 9 * * *"     # 15:00 IST: 5 h after the laptop run, before GitHub's usual cron lateness matters
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MAX_AGE_H: "30"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: data/views/signal/fleet_positions_summary.json
+          sparse-checkout-cone-mode: false
+      - name: Check age of the newest fleet snapshot
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys, datetime as dt
+          p = "data/views/signal/fleet_positions_summary.json"
+          h = json.load(open(p, encoding="utf-8"))["header"]
+          as_of = dt.datetime.fromisoformat(h["as_of"])
+          age = (dt.datetime.now(dt.timezone.utc) - as_of).total_seconds() / 3600
+          msg = f"fleet snapshot as_of {h['as_of']} ({age:.1f} h old, {h.get('total_hulls')} hulls)"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(msg + "\n")
+          if age > float(os.environ["MAX_AGE_H"]):
+              print(f"::error::STALE {msg}. The laptop task ShippingFleetSync did not push today: "
+                    "check the laptop is on, then C:/Users/Dell/Github/Shipping/logs/fleet_sync.log; "
+                    "rerun with Start-ScheduledTask ShippingFleetSync.")
+              sys.exit(1)
+          print("OK", msg)
+          EOF
