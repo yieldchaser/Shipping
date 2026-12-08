@@ -47,7 +47,7 @@ Below is the **definitive, 20-category forensic inventory** of all data sources,
 
 ## 1. Fearnleys & Fearnpulse / Hasura GraphQL Intelligence (820k Rows, 175 Reports, 114 MB)
 
-Harvested directly from the private Hasura GraphQL backend (`https://pbrokerapp.hasura.app/v1/graphql`), representing a 52-year institutional commercial fixture and freight benchmark archive.
+Harvested directly from the private Hasura GraphQL backend (`https://hasura.fearnpulse.com/v1/graphql`; moved from `pbrokerapp.hasura.app` around 2026-12-05), representing a 52-year institutional commercial fixture and freight benchmark archive.
 
 | File Path | Format | Size | Records | Coverage | Contents & Recoverable Intelligence |
 | :--- | :--- | :--- | :--- | :--- | :--- |

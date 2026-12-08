@@ -98,7 +98,7 @@ A multi-firm archive spanning 2018 through October 2026 with **2,988 PDFs (3,223
 ### 2. Fearnleys Hasura Weekly Commentary Digest (`reports/fearnleys/` & `data/reports/fearnleys/`)
 *Freshly implemented and forensically verified October 4, 2026.*
 
-A dedicated weekly broker commentary digest engine directly extracts, normalizes, and sector-segregates institutional narrative intelligence from the **Fearnleys Hasura GraphQL backend (`https://pbrokerapp.hasura.app/v1/graphql`)**:
+A dedicated weekly broker commentary digest engine directly extracts, normalizes, and sector-segregates institutional narrative intelligence from the **Fearnleys Hasura GraphQL backend (`https://hasura.fearnpulse.com/v1/graphql`; moved from `pbrokerapp.hasura.app` around 2026-12-05)**:
 
 - **Repository Script:** [`scripts/fearnleys/generate_fearnleys_commentary_digest.py`](../scripts/fearnleys/generate_fearnleys_commentary_digest.py) integrated into the daily sync workflow [`scripts/fearnleys/daily_fearnleys_sync.py`](../scripts/fearnleys/daily_fearnleys_sync.py).
 - **Weekly Archives Generated:** **40 discrete weekly documents for 2026** stored under [`reports/fearnleys/commentary/2026/`](../reports/fearnleys/commentary/2026) and mirrored to [`data/reports/fearnleys/commentary/2026/`](../data/reports/fearnleys/commentary/2026).
