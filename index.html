@@ -5926,6 +5926,7 @@
       padding: 1px 5px;
       cursor: help;
     }
+    .tm-clear-overlay a { font-size: 14px; font-weight: 700; color: #f85149 !important; }
     .bunker-est-pill {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
@@ -44975,6 +44976,26 @@ function initTrackingMap() {
     disruptionMarkersLayer = L.layerGroup().addTo(trackingMap);
     activeVesselTrackLayer = L.layerGroup().addTo(trackingMap);
 
+    // A plotted ship track or route used to stay until the page was reloaded.
+    // This button appears under the zoom buttons while one is drawn; Esc does the same.
+    var ClearCtl = L.Control.extend({
+      options: { position: 'topleft' },
+      onAdd: function () {
+        var wrap = L.DomUtil.create('div', 'leaflet-bar tm-clear-overlay');
+        var a = L.DomUtil.create('a', '', wrap);
+        a.href = '#';
+        a.title = 'Clear the plotted ship track / route (Esc)';
+        a.setAttribute('role', 'button');
+        a.setAttribute('aria-label', 'Clear plotted track');
+        a.innerHTML = '&#x2715;';
+        L.DomEvent.disableClickPropagation(wrap);
+        L.DomEvent.on(a, 'click', function (e) { L.DomEvent.preventDefault(e); clearTrackingMapOverlays(); });
+        wrap.style.display = 'none';
+        return wrap;
+      }
+    });
+    window.__tmClearCtl = new ClearCtl().addTo(trackingMap);
+
     trackingMap.on('moveend', syncPortHubPinsToView);
 
     // While a zoom animates, ~2,000 pins each running their own transform transition,
@@ -47017,6 +47038,41 @@ function centerVesselOnMap() {
 }
 window.centerVesselOnMap = centerVesselOnMap;
 
+// Show the map's clear button only while a ship track or a route is drawn.
+function updateTrackingClearControl() {
+  var ctl = window.__tmClearCtl;
+  if (!ctl || !ctl.getContainer()) return;
+  var on = (activeVesselTrackLayer && activeVesselTrackLayer.getLayers().length > 0) ||
+           (typeof activeRoutePolyline !== 'undefined' && activeRoutePolyline && window.trackingMap && trackingMap.hasLayer(activeRoutePolyline));
+  ctl.getContainer().style.display = on ? '' : 'none';
+}
+function clearTrackingMapOverlays() {
+  if (!window.trackingMap) return;
+  if (activeVesselTrackLayer) activeVesselTrackLayer.clearLayers();
+  if (typeof activeRoutePolyline !== 'undefined' && activeRoutePolyline) { trackingMap.removeLayer(activeRoutePolyline); activeRoutePolyline = null; }
+  if (typeof activeCapePolyline !== 'undefined' && activeCapePolyline) { trackingMap.removeLayer(activeCapePolyline); activeCapePolyline = null; }
+  trackingMap.closePopup();
+  var hudDetail = document.getElementById('mapHudDetail');
+  if (hudDetail && /^Route: /.test(hudDetail.textContent || '')) hudDetail.textContent = '';
+  updateTrackingClearControl();
+}
+window.clearTrackingMapOverlays = clearTrackingMapOverlays;
+// Esc closes the topmost open dialog (bunker port detail, vessel card); with
+// none open on the Tracking tab it clears the plotted track / route.
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  var bm = document.getElementById('bunkerPortDetailModal');
+  if (bm && bm.style.display !== 'none' && typeof closeBunkerPortDetail === 'function') { closeBunkerPortDetail(); return; }
+  var vm = document.getElementById('vesselModalBackdrop');
+  if (vm && vm.style.display !== 'none' && typeof closeVesselModal === 'function') { closeVesselModal(); return; }
+  if (!window.trackingMap) return;
+  var c = trackingMap.getContainer();
+  if (!c || !c.offsetParent) return;   // Tracking tab not visible
+  clearTrackingMapOverlays();
+});
+
 function showVesselOnMap(imo) {
   if (!window.trackingMap) return;
   var cleanImo = String(imo).replace('IMO', '').trim();
@@ -47111,9 +47167,11 @@ function showVesselOnMap(imo) {
           fillOpacity: 0.9,
           weight: 3
         }).addTo(activeVesselTrackLayer);
-        pulseMarker.bindPopup('<strong>' + escapeHtml(vesselName) + '</strong><br>IMO: ' + cleanImo + '<br><span style="color:#38bdf8; font-size:11px;">Active AIS Position & Trajectory</span>').openPopup();
+        pulseMarker.bindPopup('<strong>' + escapeHtml(vesselName) + '</strong><br>IMO: ' + cleanImo + '<br><span style="color:#38bdf8; font-size:11px;">Active AIS Position & Trajectory</span>' +
+          '<br><a href="#" onclick="clearTrackingMapOverlays(); return false;" style="display:inline-block; margin-top:6px; font-size:11px; color:var(--text-muted);">&#x2715; Clear track</a>').openPopup();
       }
     }
+    updateTrackingClearControl();
   }
 
   if (typeof ensureAisHistory === 'function' && (!DATA.aisHistory || !DATA.aisHistory.trajectories)) {
@@ -49887,6 +49945,7 @@ function drawRouteLine(fit) {
   }).addTo(trackingMap);
 
   if (fit) trackingMap.fitBounds(activeRoutePolyline.getBounds(), { padding: [40, 40] });
+  if (typeof updateTrackingClearControl === 'function') updateTrackingClearControl();
 
   var hudDetail = document.getElementById('mapHudDetail');
   if (hudDetail) {
