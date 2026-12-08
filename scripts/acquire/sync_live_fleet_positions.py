@@ -25,13 +25,8 @@ GEO_DIR = REPO_ROOT / "data" / "geospatial"
 VIEWS_DIR = REPO_ROOT / "data" / "views" / "signal"
 MANIFEST_PATH = REPO_ROOT / "data" / "provenance" / "manifest.json"
 
-COOKIE = (
-    "ai_user=cZXcLZeNE+L1aNhm6mjEcz|2026-09-04T17:35:13.939Z; has_logged_in=true; "
-    "intercom-device-id-cynziaks=1dec6a0e-3671-4947-9c48-a9132eeffa51; "
-    ".AspNetCore.Identity.Application=CfDJ8ESwiAelOthHu5THadY14mSQQOoBq5uYox9v4UFQDSTKFFevu2uguxXd8nwzQsZkTgl_DgO7bv-OkslRSDbSRwtUIp3OC2AyToEU6leQDYooYCj34FVfD3ypctfxmhaeTyLRRNKHCAbMzi01kweM0d6VStH9bc8hxok-kkMjMnhURu0Jo6sfZaXxILrvXdn2ZFXLp2Msus73QTQMxXNZ0EnVeUk7OTeSMcWAMB6BSrtVNMdOSdHGv3DnH5DA7CZjd-MuAQhWX7YD3J2KP7h2mb1LjwRpZU37_6dK85S62tQN2Cgn1GOVTCuAYxGT7AIGrg5Po5BGrlO3BnbnKRb-88oTGILHbxsRNrwSyb-kR1XI2nonOO3vVCq1g1Z9k62zhlYU5sa61-vLUzmz1qEabCOLzITeDvKkNMWMUlF0txHoT55DrldgLUN8wag13kaiXMkV2gmEANZi48U7vjeyt_JYwzaRb8O60lAHZ6FsX4Nfiz85slyn0CjZp0FJ3O_jx3VEWCrkqCpwg-Ay4-XOuZkVeiJx9DFCyOgBW_Cp5K23vqGUQmzNGfdDvg9pOd6I2-rP8komHvLpA93r4BZOGqTpuKJrWIJsIbVPGDqZ-R59YQyumqN2Jc0yJabk55DyKqlmmv4mEGwhRW47t2Y2JfYwrArocO-mvfp00TrqIAgoVSpR2fbxApzkMxN1Wi5eF8LsvSFS1yHI2P0aw0Xs6umY4YXqXtizFAfQ8Wm4dDR8wRdnTpWZ1PsEFlsS8N2065L-FLp9PmBhyLRtegOyUJTqoBZ6wjXq0jTd3VVWQ9_o38U6v7vG5mjVhl0I5s1oAdpjKUaezX7qkgeg6jMId_I; "
-    "intercom-session-cynziaks=M2F0L0xQNDkyemVRSXJQcDA0RFBYbWRBTlM3bFRUWEdxajJxTGdIZ1JhUGVFZmdlY0Q3cVdiTXgrOStPa09GTFdDYlZtNDF1U01iRDY3YnpVUFJBRHpoNFFDVmpCUGF3MTArd20rSXQ4UStzL01XVUFWanFqYnZyRFlhdVAwWXh2YTBOSnQvaTdGamZwWDdOUFlza09MeEovSTJQZGVpaDZqWjVlQjNqVGZYbXdHVEU1WlRuL2lldzR5QzhDMVJqcTZvelpxMTFycmFudTRVd2I4am1hMnprY0JuZG1lWVFJRzVRY0ZNNUdqcW9QbkE4dk83cG1GTU0rU2NTSmtLazF6K3RCaGZXZW1HcGZyYmNZQTNWdFE9PS0tTUVYM1JPREg5d0ZhZVRjNzJJKzNHZz09--89ff7395f6fba33bcae792ba311f563b87287dbb; "
-    "ai_session=RLqibq1c2qSFH1B6wNyqch|1789796751670|1789797264245"
-)
+# Session cookie: never hardcode it here (public repo). Written by auto_refresh_signal_session.py.
+COOKIE = (REPO_ROOT / ".signal_session").read_text(encoding="utf-8").strip() if (REPO_ROOT / ".signal_session").exists() else ""
 
 HEADERS = {
     'accept': 'application/json, text/plain, */*',

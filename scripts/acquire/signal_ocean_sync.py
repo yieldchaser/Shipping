@@ -236,23 +236,28 @@ class SignalOceanClient:
             return None
 
         target_imos = []
-        if benchmark_only:
-            bench_path = REPO_ROOT / 'data' / 'reference' / 'benchmark_core_fleet.json'
-            if bench_path.exists():
-                try:
-                    with open(bench_path, 'r', encoding='utf-8') as bf:
-                        bench_data = json.load(bf)
-                    sector_key_lookup = {
-                        'capesize_vloc': 'dry_bulk',
-                        'vlcc_suezmax': 'tankers',
-                        'lng': 'lng',
-                        'lpg': 'lpg'
-                    }
-                    s_key = sector_key_lookup.get(sector, sector)
-                    target_imos = [v['imo'] for v in bench_data.get('sectors', {}).get(s_key, []) if v.get('imo')]
-                    logging.info('Selected %d benchmark hulls for %s (Benchmark Mode - 1 API call).', len(target_imos), sector)
-                except Exception as ex:
-                    logging.warning('Could not load benchmark catalog (%s), falling back to full registry: %s', bench_path, ex)
+        # Benchmark panel (scripts/acquire/build_benchmark_fleet.py): IMO -> class label. Labels that
+        # Signal does not use itself (LR2, LR1 = Aframax/Panamax tankers trading clean) are applied to
+        # the returned positions, in both modes, so analytics can tell them from crude/dry ships.
+        bench_class = {}
+        bench_path = REPO_ROOT / 'data' / 'reference' / 'benchmark_core_fleet.json'
+        if bench_path.exists():
+            try:
+                with open(bench_path, 'r', encoding='utf-8') as bf:
+                    bench_data = json.load(bf)
+                sector_key_lookup = {
+                    'capesize_vloc': 'dry_bulk',
+                    'vlcc_suezmax': 'tankers',
+                    'lng': 'lng',
+                    'lpg': 'lpg'
+                }
+                s_key = sector_key_lookup.get(sector, sector)
+                bench_class = {v['imo']: v.get('class') for v in bench_data.get('sectors', {}).get(s_key, []) if v.get('imo')}
+            except Exception as ex:
+                logging.warning('Could not load benchmark catalog (%s): %s', bench_path, ex)
+        if benchmark_only and bench_class:
+            target_imos = list(bench_class)
+            logging.info('Selected %d benchmark hulls for %s (Benchmark Mode - 1 API call).', len(target_imos), sector)
 
         if not target_imos:
             reg_file = GEO_DIR / meta['file']
@@ -268,6 +273,9 @@ class SignalOceanClient:
                 target_imos = [v['imo'] for v in reg if v.get('imo') and v.get('vesselClass') in classes]
             else:
                 target_imos = [v['imo'] for v in reg if v.get('imo')]
+            # the monthly full sweep must also cover the benchmark's extra classes (Handysize, LR1, ...)
+            seen = set(target_imos)
+            target_imos += [i for i in bench_class if i not in seen]
 
         url = ENDPOINTS['live_positions']
         results = []
@@ -303,6 +311,9 @@ class SignalOceanClient:
             time.sleep(sleep_duration)
 
         if results:
+            for r in results:
+                if bench_class.get(r.get('imo')) in ('LR1', 'LR2'):
+                    r['vesselClass'] = bench_class[r['imo']]
             logging.info('Successfully fetched %d live positions for %s.', len(results), sector)
             return results
         return None
