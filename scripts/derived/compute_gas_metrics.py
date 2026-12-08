@@ -337,8 +337,11 @@ def main():
         }, f, indent=2)
     logging.info("Saved gas port arrivals breakdown to %s.", OUTPUT_GAS_FILE)
 
-    # Sync into port_stress_summary.json
-    sync_gas_metrics_into_port_stress(port_arrivals_map)
+    # No longer synced into port_stress_summary.json. That file's weekly_calls are PortWatch
+    # arrivals per week; port_arrivals_map counts gas carriers of the tracked fleet sitting near
+    # a terminal at one moment. Z-scoring the snapshot against the weekly baseline flagged most
+    # LNG/LPG hubs as outages every day (Sabine Pass 0 vs 10/wk, Chiba LPG 7 vs 181/wk).
+    # sync_gas_metrics_into_port_stress is kept for reference only.
 
 
 if __name__ == "__main__":
