@@ -20,7 +20,7 @@ import numpy as np
 import time
 from datetime import datetime
 
-GQL_URL = "https://pbrokerapp.hasura.app/v1/graphql"
+GQL_URL = "https://hasura.fearnpulse.com/v1/graphql"
 GQL_HEADERS = {
     "Content-Type": "application/json",
     "Origin": "https://fearnpulse.com",

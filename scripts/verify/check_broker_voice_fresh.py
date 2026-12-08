@@ -26,7 +26,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 GRACE_HOURS = 14
-HASURA = "https://pbrokerapp.hasura.app/v1/graphql"
+HASURA = "https://hasura.fearnpulse.com/v1/graphql"
 H_HASURA = {"Content-Type": "application/json", "Origin": "https://fearnpulse.com",
             "User-Agent": "Mozilla/5.0 FearnpulseFreshnessCheck/1.0"}
 H_WEB = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36"}

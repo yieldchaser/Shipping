@@ -1,7 +1,7 @@
 import json
 import requests
 
-ENDPOINT = "https://pbrokerapp.hasura.app/v1/graphql"
+ENDPOINT = "https://hasura.fearnpulse.com/v1/graphql"
 HEADERS = {
     "Content-Type": "application/json",
     "Origin": "https://fearnpulse.com",

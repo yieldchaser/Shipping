@@ -4,7 +4,7 @@ Pulls historical spot rate time series from Fearnleys' public Hasura
 GraphQL endpoint (the same backend that serves fearnpulse.com).
 
 Confirmed via browser devtools (Sep 2026):
-  - Endpoint: https://pbrokerapp.hasura.app/v1/graphql
+  - Endpoint: https://hasura.fearnpulse.com/v1/graphql
   - No auth header / API key required for these queries. The CORS
     allow-list in the OPTIONS preflight scopes browser access to
     https://fearnpulse.com, but that's a browser-only restriction --
@@ -35,7 +35,7 @@ from datetime import date
 
 import requests
 
-ENDPOINT = "https://pbrokerapp.hasura.app/v1/graphql"
+ENDPOINT = "https://hasura.fearnpulse.com/v1/graphql"
 
 QUERY = """
 query GetRatesByMetaForRange($dateFrom: date!, $dateTo: date!, $rateType: String!, $rateSubtype: String!, $route: [String!]!, $rateUnit: String = "usd") {
