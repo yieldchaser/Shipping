@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-08T00:05:26.172903+00:00",
+  "updated_at_utc": "2026-12-08T02:57:42.981165+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -21,20 +21,19 @@
       "extended": {
         "session": "after_hours",
         "session_label": "Global Trading Session",
-        "price": 14.55,
-        "trade_time_et": "Dec 7, 2026 7:05 PM ET",
-        "trade_time_utc": "2026-12-08T00:05:00+00:00",
-        "volume": 45,
-        "bid": 12.31,
-        "ask": 15.79,
-        "spread_pct": 24.77,
-        "vs_regular_close_pct": 4.08,
-        "vs_nav_pct": 3.04,
+        "price": 13.98,
+        "trade_time_et": "Dec 7, 2026 7:30 PM ET",
+        "trade_time_utc": "2026-12-08T00:30:00+00:00",
+        "volume": 49,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
+        "vs_regular_close_pct": 0.0,
+        "vs_nav_pct": -1.0,
         "quality": "thin",
         "quality_reasons": [
-          "45 shares traded",
-          "bid/ask spread 24.8%",
-          "+3.0% vs NAV"
+          "49 shares traded",
+          "no two-sided quote"
         ],
         "source": "nasdaq"
       }
@@ -58,19 +57,19 @@
       "extended": {
         "session": "after_hours",
         "session_label": "Global Trading Session",
-        "price": 836.91,
-        "trade_time_et": "Dec 7, 2026 7:05 PM ET",
-        "trade_time_utc": "2026-12-08T00:05:00+00:00",
-        "volume": 6,
-        "bid": 790.0,
-        "ask": 851.0,
-        "spread_pct": 7.43,
-        "vs_regular_close_pct": 0.83,
-        "vs_nav_pct": 0.21,
+        "price": 830.0,
+        "trade_time_et": "Dec 7, 2026 7:30 PM ET",
+        "trade_time_utc": "2026-12-08T00:30:00+00:00",
+        "volume": 7,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
+        "vs_regular_close_pct": 0.0,
+        "vs_nav_pct": -0.62,
         "quality": "thin",
         "quality_reasons": [
-          "6 shares traded",
-          "bid/ask spread 7.4%"
+          "7 shares traded",
+          "no two-sided quote"
         ],
         "source": "nasdaq"
       }
