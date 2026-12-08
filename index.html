@@ -5926,6 +5926,16 @@
       padding: 1px 5px;
       cursor: help;
     }
+    .bunker-est-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: #58a6ff;
+      background: rgba(88, 166, 255, 0.12);
+      border: 1px solid rgba(88, 166, 255, 0.32);
+      border-radius: 3px;
+      padding: 1px 5px;
+      cursor: help;
+    }
 
     /* MODAL */
     .bunker-modal-backdrop {
@@ -52574,7 +52584,11 @@ function escapeHtml(str) {
             const spreadTxt = (spread > 0 ? '+' : '') + spread.toFixed(1) + ' $/MT';
             html += `<div class="rt-row"><span class="rt-label">Spread vs Singapore</span><span class="rt-val ${spreadCls}">${spreadTxt}</span></div>`;
           }
-          html += `<div class="rt-note">Delivered physical bunker price. Negative spread means fuel is cheaper than Singapore; positive spread indicates a location premium. Click the row to plot its price history.</div>`;
+          const isEst = target.getAttribute('data-tt-est') === '1';
+          const estRange = target.getAttribute('data-tt-est-range') || '';
+          html += `<div class="rt-note">${isEst
+            ? ('Distance-weighted VLSFO midpoint estimate' + (estRange ? ' (' + estRange + ')' : '') + ' computed from nearest priced ports via BunkerFuelPrices — not a direct port quote. ')
+            : 'Delivered physical bunker price. Negative spread means fuel is cheaper than Singapore; positive spread indicates a location premium. '}Click the row to plot its price history.</div>`;
         }
         else if (type === 'bunker-fwd-cell') {
           const title = target.getAttribute('data-tt-title') || 'Forward Bunker Contract';
@@ -53935,7 +53949,7 @@ function renderBunkersCompositesStrip() {
 var BUNKER_SOURCE_NAMES = {
   ShipAndBunker: 'Ship & Bunker', ShipAndBunker_PORT_CHART: 'Ship & Bunker', ShipAndBunker_RPC: 'Ship & Bunker',
   Bulugo: 'Bulugo', BunkerFuelPrices_Spot: 'BunkerFuelPrices', BunkerFuelPrices_Digest: 'BunkerFuelPrices',
-  BunkerFuelPrices_Weekly: 'BunkerFuelPrices (weekly)', OilMonster: 'OilMonster', MABUX_Free: 'MABUX',
+  BunkerFuelPrices_Weekly: 'BunkerFuelPrices (weekly)', BunkerFuelPrices_Estimate: 'BFP (Est.)', OilMonster: 'OilMonster', MABUX_Free: 'MABUX',
   CPC_Taiwan_XML: 'CPC Taiwan'
 };
 function bunkerPortSources(p) {
@@ -54061,6 +54075,11 @@ function renderBunkersSpotTable() {
     if (p.is_outlier && p.outlier_flags && p.outlier_flags.length) {
       var outDesc = p.outlier_flags.map(function(f) { return f.grade + ' ' + (f.zscore > 0 ? '+' : '') + f.zscore + 'σ'; }).join(', ');
       statusHtml = '<span class="bunker-outlier-pill" data-tooltip="Statistical 3σ outlier: ' + escapeHtml(outDesc) + '">3σ OUTLIER</span>';
+    } else if (p.is_estimate) {
+      var rngTxt = (Array.isArray(p.estimate_range) && p.estimate_range.length === 2)
+        ? (' ($' + Math.round(p.estimate_range[0]) + '–$' + Math.round(p.estimate_range[1]) + '/MT range)')
+        : '';
+      statusHtml = '<span class="bunker-est-pill" title="Distance-weighted VLSFO estimate' + escapeHtml(rngTxt) + ' from nearest priced ports via BunkerFuelPrices (' + escapeHtml(p.latest_date || '') + '), not a direct port quote.">Est.</span>';
     } else if (p.latest_date && p.latest_date < _bkAncientCut) {
       var yr = p.latest_date.slice(0, 4);
       statusHtml = '<span class="bunker-ancient-pill" title="Historical baseline quote dating to ' + escapeHtml(p.latest_date) + ' (infrequent broker publication)">Hist ' + yr + '</span>';
@@ -54075,6 +54094,12 @@ function renderBunkersSpotTable() {
     tr.setAttribute('data-tt-region', p.region);
     tr.setAttribute('data-tt-vlsfo', p.vlsfo || 0);
     if (p.spread_vs_singapore != null) tr.setAttribute('data-tt-spread', p.spread_vs_singapore);
+    if (p.is_estimate) {
+      tr.setAttribute('data-tt-est', '1');
+      if (Array.isArray(p.estimate_range) && p.estimate_range.length === 2) {
+        tr.setAttribute('data-tt-est-range', '$' + Math.round(p.estimate_range[0]) + '–$' + Math.round(p.estimate_range[1]) + '/MT');
+      }
+    }
     tr.setAttribute('data-tt-hi5', p.hi5_spread || 0);
     tr.setAttribute('data-tt-title', p.name + ' (' + p.region + ')');
 
