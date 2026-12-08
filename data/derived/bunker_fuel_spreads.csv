@@ -1,7 +1,9 @@
-port,region,vlsfo_price_usd_mt,hsfo_price_usd_mt,mgo_price_usd_mt,hi5_spread_usd_mt,cape_scrubber_tce_premium_usd_d,vlcc_scrubber_tce_premium_usd_d,eu_ets_co2_price_eur_mt,eu_ets_daily_penalty_usd_d
-Singapore,Asia / Malacca,592.50,448.00,715.00,144.50,6502.50,7947.50,72.50,1850.00
-Rotterdam,NW Europe,558.00,422.00,688.00,136.00,6120.00,7480.00,72.50,2450.00
-Fujairah,Middle East Gulf,585.00,439.00,728.00,146.00,6570.00,8030.00,72.50,1780.00
-Houston / US Gulf,Americas,574.00,431.00,704.00,143.00,6435.00,7865.00,72.50,1920.00
-Gibraltar / Algeciras,Mediterranean,582.00,435.00,712.00,147.00,6615.00,8085.00,72.50,2380.00
-Zhoushan,China,598.00,452.00,722.00,146.00,6570.00,8030.00,72.50,1650.00
+port,region,vlsfo_price_usd_mt,hsfo_price_usd_mt,mgo_price_usd_mt,hi5_spread_usd_mt,cape_scrubber_tce_premium_usd_d,vlcc_scrubber_tce_premium_usd_d,eu_ets_co2_price_eur_mt,capesize_eu_ets_cost_usd_d,quote_date,source
+LA / Long Beach,Americas,1016.0,753.5,1364.5,262.5,11812,14438,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Fujairah,EMEA,818.0,560.0,1397.5,258.0,11610,14190,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Singapore,APAC,848.0,595.0,1089.5,253.0,11385,13915,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Houston,Americas,739.0,509.0,1071.0,230.0,10350,12650,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Santos,Americas,712.0,511.0,1406.5,201.0,9045,11055,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+New York,Americas,749.5,551.0,1227.0,198.5,8932,10918,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Hong Kong,APAC,824.0,661.0,1046.5,163.0,7335,8965,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv
+Rotterdam,EMEA,663.0,559.5,1032.0,103.5,4658,5692,84.01,6357.05,2026-12-07,Ship & Bunker prices page; EUA from data/derived/eu_ets_carbon_daily.csv

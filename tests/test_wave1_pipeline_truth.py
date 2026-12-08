@@ -101,7 +101,14 @@ def test_bunker_cache_write_path_idempotent():
     v = master[(master["port_name"] == "Singapore") & (master["grade"] == "VLSFO")].copy()
     v["observation_date"] = pd.to_datetime(v["observation_date"], errors="coerce")
     v["price_usd"] = pd.to_numeric(v["price_usd"], errors="coerce")
-    v = v.dropna().sort_values("observation_date")
+    v = v.dropna()
+    # The daily feed carries the newest quotes (the master archive ends
+    # 2026-10-26); the cache merges both, daily winning on the same date.
+    daily = pd.read_csv(ROOT / "data" / "bunkers" / "bunker_prices_daily.csv")
+    d = daily[(daily["port"] == "singapore") & (daily["fuel_grade"] == "VLSFO")]
+    d = pd.DataFrame({"observation_date": pd.to_datetime(d["date"]), "price_usd": d["price_usd_mt"].astype(float)})
+    v = pd.concat([v[["observation_date", "price_usd"]], d]).drop_duplicates("observation_date", keep="last")
+    v = v.sort_values("observation_date")
     latest_dt = pd.to_datetime(sg["latest_date"])
     cand = v[v["observation_date"] <= latest_dt]
     last = cand.iloc[-1]
@@ -109,6 +116,7 @@ def test_bunker_cache_write_path_idempotent():
     expected = round(float(last["price_usd"]) - float(ref["price_usd"]), 2)
 
     assert sg["change_7d"] == expected, f"{sg['change_7d']} != {expected}"
+    assert sg["change_ref_date"] == ref["observation_date"].strftime("%Y-%m-%d")
     assert sg["change_7d"] != 0.0, "change_7d still stuck at 0.0"
     assert sg["vlsfo"] and sg["vlsfo"] > 0
 

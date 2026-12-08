@@ -30,9 +30,10 @@ def test_bunker_frontend_summary_json_exists():
     assert "d" in daily_series["Singapore"][0]
     assert "vlsfo" in daily_series["Singapore"][0]
 
-    # Verify 213 true physical ports + 6 composites + 2 macro benchmarks = 221 markets
+    # 212 physical ports + 6 composites + 3 macro benchmarks (Brent, EUA, WTI) = 221 markets
     ports = data["ports"]
-    assert len(ports) == 213, f"Expected 213 ports, got {len(ports)}"
+    assert len(ports) == 212, f"Expected 212 ports, got {len(ports)}"
+    assert "WTI" not in {p["name"] for p in ports}, "WTI is a crude benchmark, not a port"
     assert len(data.get("composites", [])) == 6, f"Expected 6 composites, got {len(data.get('composites', []))}"
     assert len(ports) + len(data.get("composites", [])) + len(data.get("macro_benchmarks", [])) == 221
 
@@ -43,13 +44,17 @@ def test_bunker_frontend_summary_json_exists():
     assert "Houston" in port_names
     assert "Fujairah" in port_names
 
-    # Verify coordinates exist on all ports
-    for p in ports:
-        assert "lat" in p and "lon" in p
-        assert isinstance(p["lat"], (int, float))
-        assert isinstance(p["lon"], (int, float))
-        assert -90 <= p["lat"] <= 90
-        assert -180 <= p["lon"] <= 180
+    # Coordinates come from the port registries (PortWatch LOCODE, Signal port
+    # names). A port neither knows has None and stays off the map; regional
+    # placeholders (40N 10E for all of EMEA) are gone.
+    placed = [p for p in ports if p["lat"] is not None]
+    assert len(placed) >= 200, f"only {len(placed)} ports placed"
+    for p in placed:
+        assert isinstance(p["lat"], (int, float)) and isinstance(p["lon"], (int, float))
+        assert -90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180
+        assert (p["lat"], p["lon"]) not in {(40.0, 10.0), (25.0, -85.0), (20.0, 115.0)}, p["name"]
+    abj = next(p for p in ports if p["name"] == "Abidjan")
+    assert 4 < abj["lat"] < 6.5 and -5 < abj["lon"] < -3, abj
 
     # Verify KPIs
     kpis = data["kpis"]
@@ -57,6 +62,10 @@ def test_bunker_frontend_summary_json_exists():
     assert kpis["global_hsfo"] > 0
     assert kpis["global_mgo"] > 0
     assert kpis["singapore_hi5"] > 0
+    # Hi-5 value and change come from one series (Singapore VLSFO - IFO380)
+    sg = next(p for p in ports if p["name"] == "Singapore")
+    assert kpis["hi5_obs"] == sg["latest_date"]
+    assert abs(kpis["singapore_hi5"] - (sg["vlsfo"] - sg["ifo380"])) < 0.01
     assert kpis["eu_ets_carbon_eur"] > 0
     assert kpis["singapore_monthly_vol_mt"] > 1000000
 
@@ -130,7 +139,7 @@ def test_bunker_coverage_honesty():
         data = json.load(f)
     n_ports = len(data["ports"])
     n_daily = len(data["daily_series"])
-    assert n_ports == 213
+    assert n_ports == 212   # WTI moved to macro_benchmarks
     assert n_daily >= 170, f"Daily-series coverage regressed: {n_daily}/221"
     assert n_daily < n_ports + 6, "monthly-only fallback must remain for sparse ports"
     assert {"Singapore", "Rotterdam"}.issubset(set(data["physical_volumes"].keys()))
@@ -220,7 +229,8 @@ def test_index_html_bunkers_phase_b():
     # (1) PROVENANCE debug bar fully gone (markup + css), EUA disclosure in tooltip
     assert 'class="bunkers-prov"' not in c
     assert "PROVENANCE \u00b7 levels" not in c
-    assert "EUA level is a static screening assumption" in c
+    # EUA is a live weekly feed now; the tooltip names it instead of calling it static
+    assert "weekly EU ETS carbon feed" in c
     # (2) BIX archive chart: full bix_history archive, not the trailing window
     assert "DATA.bunkerSummary.bix_history" in c or "summary.bix_history" in c
     assert "bunkerBixArchBadge" in c
