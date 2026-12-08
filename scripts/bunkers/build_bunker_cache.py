@@ -347,6 +347,9 @@ def build_bunker_summary():
             'lat': geo['lat'],
             'lon': geo['lon'],
             'latest_date': obs_date,
+            'latest_source': '',
+            'is_estimate': False,
+            'estimate_range': None,
             'vlsfo': None,
             'mgo': None,
             'ifo380': None,
@@ -382,12 +385,24 @@ def build_bunker_summary():
             target[pname] = _init_entry(pname, r['port_code'], obs_date, is_comp)
 
         p = target[pname]
-        if obs_date > p['latest_date']:
+        src = str(r.get('source', '') or '')
+        if obs_date > p['latest_date'] or (
+            obs_date == p['latest_date'] and p.get('latest_source') in ('', 'BunkerFuelPrices_Estimate') and src != 'BunkerFuelPrices_Estimate'
+        ):
             p['latest_date'] = obs_date
+            p['latest_source'] = src
+        elif not p.get('latest_source'):
+            p['latest_source'] = src
 
         p.setdefault('_gdate', {})[grade] = obs_date
-        p.setdefault('_gsrc', {})[grade] = str(r.get('source') or '')
-        if grade == 'VLSFO': p['vlsfo'] = price
+        p.setdefault('_gsrc', {})[grade] = src
+        if grade == 'VLSFO':
+            p['vlsfo'] = price
+            if src == 'BunkerFuelPrices_Estimate':
+                lo_e = sanitize_float(r.get('low_usd'), None)
+                hi_e = sanitize_float(r.get('high_usd'), None)
+                if lo_e is not None and hi_e is not None:
+                    p['_est_range'] = [lo_e, hi_e]
         elif grade in ['MGO', 'LSMGO']: 
             if p['mgo'] is None or grade == 'MGO': p['mgo'] = price
         elif grade in ['IFO380', 'HSFO']: p['ifo380'] = price
@@ -422,8 +437,11 @@ def build_bunker_summary():
                 continue   # an older daily row never overwrites a newer quote
             gd[grade] = d_obs
             matched_target.setdefault('_gsrc', {})[grade] = 'ShipAndBunker'   # daily feed = Ship & Bunker /prices
-            if d_obs > (matched_target['latest_date'] or ''):
+            if d_obs > (matched_target['latest_date'] or '') or (
+                d_obs == matched_target.get('latest_date') and matched_target.get('latest_source') == 'BunkerFuelPrices_Estimate'
+            ):
                 matched_target['latest_date'] = d_obs
+                matched_target['latest_source'] = 'ShipAndBunker_Daily'
             if grade == 'VLSFO': matched_target['vlsfo'] = price
             elif grade == 'MGO': matched_target['mgo'] = price
             elif grade == 'IFO380': matched_target['ifo380'] = price
@@ -446,8 +464,19 @@ def build_bunker_summary():
         ss, dv, dh = gd.get('SS'), gd.get('VLSFO'), gd.get('IFO380') or gd.get('HSFO')
         return bool(ss and dv and dh and ss < min(dv, dh))
     for p in list(ports_dict.values()) + list(composites_dict.values()):
+        p['is_estimate'] = (p.get('latest_source') == 'BunkerFuelPrices_Estimate')
+        est_rng = p.pop('_est_range', None)
+        p['estimate_range'] = est_rng if p['is_estimate'] else None
         if p['vlsfo'] and p['ifo380'] and (p['hi5_spread'] is None or p['hi5_spread'] == 0 or _ss_older(p)):
             p['hi5_spread'] = round(p['vlsfo'] - p['ifo380'], 2) if _same_week(p) else None
+        # A quoted Hi-5 more than a week older than the VLSFO beside it is not
+        # today's spread: Amsterdam paired a 12-08 VLSFO estimate with an
+        # October Hi-5 of $76. An estimated VLSFO never makes a Hi-5 either.
+        _gd = p.get('_gdate') or {}
+        if p['hi5_spread'] is not None and (p['is_estimate'] or (
+                _gd.get('SS') and _gd.get('VLSFO') and p['hi5_spread'] != round((p['vlsfo'] or 0) - (p['ifo380'] or 0), 2)
+                and (pd.to_datetime(_gd['VLSFO']) - pd.to_datetime(_gd['SS'])).days > 7)):
+            p['hi5_spread'] = None
         if p['is_composite']:
             continue
         p['spread_vs_singapore'] = round(p['vlsfo'] - singapore_vlsfo, 2) if (p['vlsfo'] and singapore_vlsfo) else None
@@ -479,15 +508,19 @@ def build_bunker_summary():
     # nearest VLSFO obs on/before (latest - 7 days). 0.0 when history is
     # insufficient. Never fabricated: both endpoints are real master rows.
     try:
-        _v = df_master[df_master['grade'] == 'VLSFO'][['port_name', 'observation_date', 'price_usd']].copy()
+        _v = df_master[df_master['grade'] == 'VLSFO'][['port_name', 'observation_date', 'price_usd', 'source']].copy()
+        # Estimate rows and observed quotes are separate series: Montevideo's
+        # 12-08 estimate against its 10-23 Ship & Bunker quote showed -$357.
+        _v['_est'] = _v['source'].astype(str).eq('BunkerFuelPrices_Estimate')
         _v['observation_date'] = pd.to_datetime(_v['observation_date'], errors='coerce')
         _v['price_usd'] = pd.to_numeric(_v['price_usd'], errors='coerce')
         _v = _v.dropna(subset=['observation_date', 'price_usd']).sort_values(['port_name', 'observation_date'])
         for pname, p in {**ports_dict, **composites_dict}.items():
-            _g = _v[_v['port_name'] == pname][['observation_date', 'price_usd']]
+            _pv = _v[_v['port_name'] == pname]
+            _g = _pv[_pv['_est'] == bool(p.get('is_estimate'))][['observation_date', 'price_usd']]
             # The daily feed carries the newest quotes for the ports it covers;
             # without it the 8 live ports showed an October change as "7D".
-            _dv = daily_vlsfo.get(p['name'])
+            _dv = None if p.get('is_estimate') else daily_vlsfo.get(p['name'])
             if _dv:
                 _g = pd.concat([_g, pd.DataFrame({'observation_date': pd.to_datetime([d for d, _ in _dv]),
                                                    'price_usd': [x for _, x in _dv]})])
@@ -938,7 +971,7 @@ def build_bunker_summary():
             'grades': ['VLSFO', 'MGO', 'LSMGO', 'IFO380', 'SS_Hi5', 'BIO', 'LNG', 'MEOH', 'EUA_Carbon'],
             'sources': ['Ship & Bunker RPC Archive + PORT_CHART (18 series daily)',
                         'CPC Corporation Taiwan Open Data XML (dataset 25578)',
-                        'BunkerFuelPrices (53 non-S&B ports spot + daily digests + 13w weekly history)',
+                        'BunkerFuelPrices (53 non-S&B ports spot + daily digests + 13w weekly history + 38 distance-weighted VLSFO estimates)',
                         'Bulugo JSON (50 non-S&B ports)', 'OilMonster regional tables',
                         'MABUX free daily sample',
                         'Bunker Index BIX Suites', 'MPA Singapore', 'Port of Rotterdam Authority', 'USDA AMS'],

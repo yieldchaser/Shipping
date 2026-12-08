@@ -274,3 +274,20 @@ def test_index_html_tab_nesting_regression():
     off = c.index('id="tab-offshore"')
     assert not (trk < bix < trk_end), "tab-bunkers nested inside tab-tracking"
     assert not (trk < off < trk_end), "tab-offshore nested inside tab-tracking"
+
+
+def test_bunker_estimates_do_not_mix_with_quotes():
+    """BunkerFuelPrices estimate ports: no Hi-5 and no change against a real quote."""
+    with open("data/bunkers/bunker_frontend_summary.json", "r", encoding="utf-8") as f:
+        ports = json.load(f)["ports"]
+    for p in ports:
+        if p.get("is_estimate"):
+            assert p["hi5_spread"] is None, p["name"]
+            if p.get("change_ref_date"):
+                assert p["change_ref_date"] >= "2026-11-27", (p["name"], p["change_ref_date"])
+        gd = p.get("grade_dates") or {}
+        if p["hi5_spread"] is not None and gd.get("SS") and gd.get("VLSFO") and gd["SS"] < gd["VLSFO"]:
+            # a quoted Hi-5 is never shown beside a VLSFO more than a week newer
+            import datetime as _dt
+            gap = (_dt.date.fromisoformat(gd["VLSFO"]) - _dt.date.fromisoformat(gd["SS"])).days
+            assert gap <= 7 or p["hi5_spread"] == round((p["vlsfo"] or 0) - (p["ifo380"] or 0), 2), p["name"]

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from bunker_pipeline.extractors.free_bunker_sources import (
     BFP_DIGEST_PORT_CODES,
+    BFP_ESTIMATE_PORT_SLUGS,
     BFP_PORT_SLUGS,
     BULUGO_JSON_NAME_TO_CODE,
     BULUGO_PORT_SLUGS,
@@ -12,6 +13,7 @@ from bunker_pipeline.extractors.free_bunker_sources import (
     MABUX_PORT_CODES,
     OILMONSTER_PORT_CODES,
     SB_PORT_CHART_CODES,
+    parse_bfp_estimate_html,
     parse_bfp_market_digest_html,
     parse_bfp_port_html,
     parse_bulugo_port_html,
@@ -26,6 +28,7 @@ from bunker_pipeline.storage.incremental_store import IncrementalBunkerStore
 
 def test_secondary_sources_disjoint_from_sb_port_chart():
     assert not (SB_PORT_CHART_CODES & set(BFP_PORT_SLUGS))
+    assert not (SB_PORT_CHART_CODES & set(BFP_ESTIMATE_PORT_SLUGS))
     assert not (SB_PORT_CHART_CODES & set(BULUGO_PORT_SLUGS))
     assert not (SB_PORT_CHART_CODES & set(BULUGO_JSON_NAME_TO_CODE.values()))
     assert not (SB_PORT_CHART_CODES & set(OILMONSTER_PORT_CODES.values()))
@@ -254,3 +257,46 @@ def test_drop_implausible_vlsfo():
     assert ("NL RTM", "VLSFO") in kept              # real quote
     assert ("XX SB", "VLSFO") in kept               # Ship & Bunker rows are never dropped
     assert ("EE TLL", "MGO") in kept and ("EE TLL", "IFO380") in kept
+
+
+def test_parse_bfp_estimate_html_and_precedence(tmp_path):
+    est_html = """
+    <html><body>
+      <div>Estimated · VLSFO · not observed at Dalian</div>
+      <div><span>$</span><span>815</span><span>–$</span><span>883</span><span>/MT</span></div>
+      <table>
+        <tr><th>Port</th><th>Distance, nm</th><th>VLSFO $/MT</th><th>Updated</th></tr>
+        <tr><td>Qingdao</td><td>183</td><td>$ 879</td><td>2026-12-08</td></tr>
+        <tr><td>Busan</td><td>424</td><td>$ 810</td><td>2026-12-07</td></tr>
+      </table>
+    </body></html>
+    """
+    recs = parse_bfp_estimate_html(est_html, "CN DLC", "Dalian")
+    assert len(recs) == 1
+    r = recs[0]
+    assert r["observation_date"] == "2026-12-08"
+    assert r["grade"] == "VLSFO"
+    assert r["price_usd"] == 849.0
+    assert r["low_usd"] == 815.0
+    assert r["high_usd"] == 883.0
+    assert r["source"] == "BunkerFuelPrices_Estimate"
+
+    # Observed spot pages must not emit estimates
+    assert parse_bfp_estimate_html("<html><body>VLSFO | $800/MT</body></html>", "CN DLC", "Dalian") == []
+
+    # Higher-rank observed quote on same date must overwrite estimate
+    store = IncrementalBunkerStore(csv_path=str(tmp_path / "m.csv"), json_path=str(tmp_path / "m.json"))
+    store.ingest_records(recs)
+    store.ingest_records([{
+        "observation_date": "2026-12-08",
+        "port_code": "CN DLC",
+        "port_name": "Dalian",
+        "grade": "VLSFO",
+        "delivery_term": "Prompt",
+        "price_usd": 860.0,
+        "source": "OilMonster",
+    }])
+    df = store.load_master_df()
+    assert len(df) == 1
+    assert df.iloc[0]["source"] == "OilMonster"
+    assert float(df.iloc[0]["price_usd"]) == 860.0

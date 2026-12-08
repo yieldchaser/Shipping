@@ -356,6 +356,51 @@ BFP_DIGEST_PORT_CODES: Dict[str, str] = {
     "Zhoushan": "CN ZOS",
 }
 
+# 38 ports that lack direct free spot quotes across public feeds, where
+# BunkerFuelPrices publishes a numeric distance-weighted VLSFO estimate
+# ("Estimated · VLSFO · not observed at <Port> ... $low–$high/MT").
+# Explicitly excludes CO SMR (Santa Marta) and every S&B priority hub.
+BFP_ESTIMATE_PORT_SLUGS: Dict[str, str] = {
+    "AE KLF": "khor-fakkan",
+    "BG VAR": "varna",
+    "BR MAO": "manaus",
+    "BR RIG": "rio-grande",
+    "CA QUE": "quebec",
+    "CL ANF": "antofagasta",
+    "CL IQQ": "iquique",
+    "CL SAI": "san-antonio",
+    "CN DLC": "dalian",
+    "CN NGB": "ningbo",
+    "CN TSN": "tianjin",
+    "CN XMN": "xiamen",
+    "CO BUN": "buenaventura",
+    "CO CTG": "cartagena",
+    "ES BCN": "barcelona",
+    "ES CEU": "ceuta",
+    "ES SCT": "santa-cruz-de-tenerife",
+    "IT GOA": "genoa",
+    "JP OSA": "osaka",
+    "NL AMS": "amsterdam",
+    "NL FLU": "vlissingen",
+    "NL TER": "terneuzen",
+    "OM SLL": "salalah",
+    "OM SOH": "sohar",
+    "PA CTB": "cristobal",
+    "PK BQM": "port-qasim",
+    "PK KHI": "karachi",
+    "PL GDN": "gdansk",
+    "PL GDY": "gdynia",
+    "PL SZZ": "szczecin",
+    "PT SIE": "sines",
+    "RO CND": "constanta",
+    "TH BKK": "bangkok",
+    "US PDX": "portland",
+    "US SAV": "savannah",
+    "UY MVD": "montevideo",
+    "VN HPH": "haiphong",
+    "VN SGN": "ho-chi-minh-city",
+}
+
 
 def load_port_names(path: str = VALID_MARKETS_PATH) -> Dict[str, str]:
     """Loads canonical {port_code: port_name} mapping from valid_markets.json."""
@@ -921,6 +966,66 @@ def parse_bfp_market_digest_html(
     return records
 
 
+def parse_bfp_estimate_html(
+    html: str,
+    port_code: str,
+    port_name: str,
+) -> List[dict]:
+    """
+    Parses a BunkerFuelPrices distance-weighted estimate card when a port has no
+    direct observed price (`Estimated · <GRADE> · not observed ... $lo–$hi /MT`).
+    Midpoint is recorded under `source="BunkerFuelPrices_Estimate"` with `low_usd`
+    and `high_usd` preserved; `observation_date` is the newest date from the
+    nearest-ports reference table on the page.
+    """
+    soup = BeautifulSoup(html, "lxml")
+    txt = soup.get_text(" ", strip=True)
+    m_est = re.search(
+        r"Estimated\s*·\s*([A-Z0-9]+)\s*·\s*not observed[^\$]{0,80}\$\s*([\d,]+(?:\.\d+)?)"
+        r"(?:\s*[–-]\s*\$\s*([\d,]+(?:\.\d+)?))?\s*/\s*MT",
+        txt,
+    )
+    if not m_est:
+        return []
+    std_grade = normalize_grade(m_est.group(1))
+    lo = float(m_est.group(2).replace(",", ""))
+    hi = float(m_est.group(3).replace(",", "")) if m_est.group(3) else lo
+    if lo > hi:
+        lo, hi = hi, lo
+    px = round((lo + hi) / 2.0, 2)
+    if not _is_valid_grade_price(std_grade, px):
+        return []
+    if not _is_valid_grade_price(std_grade, lo):
+        lo = px
+    if not _is_valid_grade_price(std_grade, hi):
+        hi = px
+
+    # Derive observation date strictly from the nearest-ports table dates on page
+    table_dates: List[str] = []
+    for table in soup.find_all("table"):
+        headers = [th.get_text(" ", strip=True) for th in table.find_all("th")]
+        if any("Distance" in h or "Updated" in h for h in headers):
+            for m_dt in re.finditer(r"\b(20\d{2}-\d{2}-\d{2})\b", table.get_text(" ", strip=True)):
+                table_dates.append(m_dt.group(1))
+    if not table_dates:
+        return []
+    obs_date = max(table_dates)
+
+    return [
+        _make_record(
+            obs_date=obs_date,
+            port_code=port_code,
+            port_name=port_name,
+            grade=std_grade,
+            price_usd=px,
+            source="BunkerFuelPrices_Estimate",
+            delivery_term="Estimated",
+            low_usd=lo,
+            high_usd=hi,
+        )
+    ]
+
+
 def fetch_shipandbunker_port_charts(
     since: str = "2021-12-01",
     code_to_name: Optional[Dict[str, str]] = None,
@@ -1055,6 +1160,31 @@ def fetch_bfp_market_digests(
     return all_records
 
 
+def fetch_bfp_estimates(
+    code_to_name: Optional[Dict[str, str]] = None,
+    max_workers: int = 8,
+) -> List[dict]:
+    """Fetches distance-weighted VLSFO estimate ranges for unquoted BFP ports."""
+    names = code_to_name or load_port_names()
+    session = requests.Session()
+
+    def _one(item: Tuple[str, str]) -> List[dict]:
+        code, slug = item
+        if code in SB_PORT_CHART_CODES:
+            return []
+        html = _http_get(f"{SITE_BFP}/bunker-prices/{slug}", session=session)
+        if not html:
+            return []
+        return parse_bfp_estimate_html(html, code, names.get(code, code))
+
+    all_records: List[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        for recs in pool.map(_one, BFP_ESTIMATE_PORT_SLUGS.items()):
+            all_records.extend(recs)
+    logger.info("BunkerFuelPrices estimates total records parsed: %d", len(all_records))
+    return all_records
+
+
 def fetch_mabux_free(code_to_name: Optional[Dict[str, str]] = None) -> List[dict]:
     """Fetches public unmasked port indications across MABUX `/price-indications/1..7`."""
     names = code_to_name or load_port_names()
@@ -1105,10 +1235,11 @@ def fetch_all_free_bunker_sources(
     Precedence is enforced by `IncrementalBunkerStore.ingest_records`:
       Ship & Bunker PORT_CHART > CPC_Taiwan_XML > BunkerFuelPrices_Spot >
       BunkerFuelPrices_Digest > Bulugo > OilMonster > MABUX_Free >
-      BunkerFuelPrices_Weekly.
+      BunkerFuelPrices_Weekly > BunkerFuelPrices_Estimate.
     """
     code_to_name = load_port_names()
     records: List[dict] = []
+    records.extend(fetch_bfp_estimates(code_to_name=code_to_name))
     records.extend(fetch_mabux_free(code_to_name=code_to_name))
     records.extend(fetch_oilmonster(code_to_name=code_to_name))
     records.extend(fetch_bulugo(code_to_name=code_to_name))

@@ -147,6 +147,7 @@ class IncrementalBunkerStore:
                 "OilMonster": 18,
                 "MABUX_Free": 15,
                 "BunkerFuelPrices_Weekly": 10,
+                "BunkerFuelPrices_Estimate": 5,
             }
             combined = pd.concat([existing_df, new_df], ignore_index=True)
             combined["_src_rank"] = combined["source"].map(lambda s: source_rank.get(str(s), 25))
