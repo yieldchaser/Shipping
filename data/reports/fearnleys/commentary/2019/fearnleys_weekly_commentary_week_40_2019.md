@@ -6,7 +6,7 @@ week: 40
 date_range: "2019-09-30 to 2019-10-01"
 comments_count: 13
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-09 19:22:34"
+generated_at: "2026-12-09 22:36:19"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 40, 2019

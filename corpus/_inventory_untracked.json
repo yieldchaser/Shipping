@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3003,
-      "untracked_bytes": 2300228973
+      "untracked_files": 3040,
+      "untracked_bytes": 2307240050
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,21 +47,6 @@
     }
   ],
   "entries": [
-    {
-      "path": "corpus/01-brokers/_digests/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.md",
-      "bytes": 100456,
-      "sha256": "766f2dde51dff299692384dd496c8a7b57da6cc60acb61fa3b814dd4006d2ca1"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/fearnleys/2026/fearnleys_10_12_2026_fearnleys_week_50_2026.md",
-      "bytes": 10714,
-      "sha256": "6b62abf0a74e5404e00a765d100dc1facd8da5d1d04be1700c7801e6f8ae0be6"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/intermodal/2026/intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.md",
-      "bytes": 24708,
-      "sha256": "980987972f0e503dfa08e644732e3d13d1761fefd9d737a36fb7c55b90f656ee"
-    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -4773,11 +4758,6 @@
       "sha256": "035ed9c7822847eb5ea01f3ec2d635dfcf038a18fdc8e8abc77ed049344bb636"
     },
     {
-      "path": "corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf",
-      "bytes": 921442,
-      "sha256": "0b2b937cf8b429a0f9e2ed046b840fc630df51fbd4571651272deccb7d28f2b5"
-    },
-    {
       "path": "corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W02_Bancosta-Weekly-2026-02_compressed.pdf",
       "bytes": 1690694,
       "sha256": "22fb18d2aa95c3ff2e2b1c8da06098447a028bf5318a236ca0f78590216c66d6"
@@ -5686,6 +5666,181 @@
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-7th-August-2026.pdf",
       "bytes": 186084,
       "sha256": "ae4069231c5ba43de6b80c9312ef4d52770ecf74060768b1e66890a9067dbfd7"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/2026/2026-12-09_fearnleys-tanker-market-wrap-up-nov-dec-2026.md",
+      "bytes": 15876,
+      "sha256": "a135e1bab21ca37ca734afbd46f5784e6c6db7053e218e3a0ab28f795796d5a3"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/arb.png",
+      "bytes": 167724,
+      "sha256": "e490d04fabc4bfd833997e1bb098a49abc1751afef46cc39ee65744f2586b654"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/attacks.png",
+      "bytes": 77754,
+      "sha256": "a69135de8d16602a29dfc999d4bf3ef7fb1ce828b8b38e0b50c27b6fb8f6d171"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/comeback.png",
+      "bytes": 76046,
+      "sha256": "01feebce1e59b01195d9a6db0e64195e30fd5baceecc4c4fb28b64420250c579"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackch.png",
+      "bytes": 269744,
+      "sha256": "51e828786972535b77eb248d21acd990552c7490e2dbaf60563ca7d3ea6450a5"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackeu.png",
+      "bytes": 198154,
+      "sha256": "46d6cd85c2db4bca109c05fa21bd9a763306d052cfb1ddd13c942eb204d7db55"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackus.png",
+      "bytes": 253815,
+      "sha256": "75720a63fc0c9168d61fbcb50b418b6d6e2230d7f8188ae8beb54020b12ed78f"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/dely.png",
+      "bytes": 99589,
+      "sha256": "d044aa13bf989fe4b048f47653620a00d0c6d40596fbad4c271053b220b03df8"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/fwd.png",
+      "bytes": 156082,
+      "sha256": "23dfa728921077705880035425ff656765a3ab6330f52157d19873a2e7544f9d"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/iea.png",
+      "bytes": 167422,
+      "sha256": "9ac00a9d4ec8a1f6dd728912767febb6ff5d7ddfa2409f23923e8b4bab86c61e"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ieaprod.png",
+      "bytes": 115113,
+      "sha256": "3dc8710d1c1ed20bd1d45dc5b4e4c78a24b6d4a5be107062dca449cb33b321c2"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/loadcpp.png",
+      "bytes": 205633,
+      "sha256": "e8d3dcf82b081f0c654390b8152a8f148e9d1a911683e256b76fa6f18e5f9d22"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/loadcrude.png",
+      "bytes": 204455,
+      "sha256": "6212d24e764b0f48b230e860440f213c1b0f16b08cdf2395cb93bc4ef1bf13ad"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ob-po.png",
+      "bytes": 86986,
+      "sha256": "03f942d4565276975d12b3fb76e1898e3478d5419dd311df6302af53ec3f60e1"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ob.png",
+      "bytes": 105864,
+      "sha256": "83aa78dc7383e77e13fb325a966532d674587536d94ceeb6f2f6f49598f7b2bf"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/oecd.png",
+      "bytes": 212780,
+      "sha256": "5ba1cce7125c4e2e84f8b6dfe893589bad7946af04d236836f95f30e8ec76118"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/opec.png",
+      "bytes": 164214,
+      "sha256": "94614ce1466c33c8e348d825f583feabbaee0e79466a543fa826f20faa652495"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/quarterlyc.png",
+      "bytes": 111289,
+      "sha256": "8c907627b8d90dd5322fcbe2a4c2e97ff59863016a7ab74003dbf8dae8aad106"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/quarterlyp.png",
+      "bytes": 105662,
+      "sha256": "660a43531943239f936940afac029a69b395b87cacdcaa4123c45f323c25ee0d"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/rates.png",
+      "bytes": 119288,
+      "sha256": "70632852c45a24e3a11a5415e6e7f709e5679b2b4e431a4cf1547a8a7e4f228a"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/refrun.png",
+      "bytes": 147726,
+      "sha256": "33c1766ad8f3be53e167c3b27bbce92b7a1d48fb4e98e0a1bc93b008ad645388"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenarioesc.png",
+      "bytes": 77856,
+      "sha256": "0907d321140066d5bd0b5e24a5800cc74b03ebc2c8049db8b273e56f83a3457e"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenariopeace.png",
+      "bytes": 75736,
+      "sha256": "5907e0312cd10769bdf5a1fdc990a1489036a891d702ba5e23e74074ee21b3f4"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenariosq.png",
+      "bytes": 76459,
+      "sha256": "f1bdee1629ff46b71376ebd02aaa746120990d284c9e54dbf85403e82db05106"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/stockc.png",
+      "bytes": 136024,
+      "sha256": "d63f1ed9a8ed1e4f1b90c3eec3bc349e4d1d95848f9dd1b6f428c465b23fda78"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/stocksg.png",
+      "bytes": 126609,
+      "sha256": "d325de7c04669658fe93ed033ca963d80a42698fedb9a0ddb3216a7c450cb838"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/sts.png",
+      "bytes": 198494,
+      "sha256": "611b826e0a87c76e9ca7dd24e750906aa3b624394075ceddf03369fc2dfb6a48"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tma.png",
+      "bytes": 155761,
+      "sha256": "1222227a35bf608962ea94ba0d333318f2c30cb590adc30d3c579f6e55f6febb"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmc.png",
+      "bytes": 133545,
+      "sha256": "a121f4048f8de4f62ebbadedb2e7ddbefb07d193eacc23b2379463ea70479394"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmm.png",
+      "bytes": 138430,
+      "sha256": "8d6db7d89c69c28374306f79c8e33bc1ad15488491ac72e35b0aa492a3ddffa3"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmp.png",
+      "bytes": 134755,
+      "sha256": "d5ce51f6b65375ef0540610242e62763a138844f165777a578cb34c7c0567b18"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tms.png",
+      "bytes": 172080,
+      "sha256": "9ac2a3325ba12b129e60e4e017405aedf65883bc0d72bccf70c642642b79e949"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmt.png",
+      "bytes": 85593,
+      "sha256": "b9710c3921fb9855af7c03fc41c89acbe77dbdd28762ef7e2f99c07b03e46430"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/images/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmv.png",
+      "bytes": 155960,
+      "sha256": "45656115fbec606f261286e9ef2f6a7c9a5f1d5a85477abca51f3f571fb85bf8"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys-md/pdfs/2026/2026-12-09_fearnleys-tanker-market-wrap-up-nov-dec-2026.pdf",
+      "bytes": 4983339,
+      "sha256": "93913f5352e8a4c824a6251f0fe99eaf55fa0542154b2ca87be0eacd5c2a5606"
     },
     {
       "path": "corpus/01-brokers/fearnleys/2018/fearnleys_2018_W29_fw_week_29_2018b.pdf",
@@ -6803,11 +6958,6 @@
       "sha256": "62cf00a3cc089f203f0f78bba113eae955cc570863e8e86f31ab61a0f3909015"
     },
     {
-      "path": "corpus/01-brokers/fearnleys/2026/fearnleys_10_12_2026_fearnleys_week_50_2026.pdf",
-      "bytes": 470231,
-      "sha256": "3d103c27af16bcbbd24999784fa05055b3247bab8571bcaafe96b1aed7ddd468"
-    },
-    {
       "path": "corpus/01-brokers/fearnleys/2026/fearnleys_2026_W01_Fearnleys-Weekly-Report-_-Fearnpulse.pdf",
       "bytes": 170207,
       "sha256": "45fe57f2b8d4eaf607f1420637b092c0a8a3c2aceb7e3719b0bb12b2bbb4801c"
@@ -7053,6 +7203,11 @@
       "sha256": "b1ac1a67973fe0c424ec467911767d5c9fb57093d496efa058944940fe7553c2"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/aframax/2026/2026-12-09_aframax_82f83eee.md",
+      "bytes": 1225,
+      "sha256": "1e0ff3de8e0e5090c0dab46eeaa1d3a0ea6c21e6d6175b5c1cc1e39db951822a"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/capesize/2026/2026-10-07_capesize_a7d21452.md",
       "bytes": 1805,
       "sha256": "aeaaf648c666f879fd095177f4982f4a4180521a0f6540ed8d7a47652e5e18a0"
@@ -7096,6 +7251,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/capesize/2026/2026-12-02_capesize_8858cf18.md",
       "bytes": 1912,
       "sha256": "773ec1a6d476289545392ff86bdce6a2f54ec0e8c1e493077d010271cac18ab9"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/capesize/2026/2026-12-09_capesize_8bfe9519.md",
+      "bytes": 1710,
+      "sha256": "bf788b9ef400805c2bb1728cb195d54ccd08a27199841d6af721c221fe248883"
     },
     {
       "path": "corpus/01-brokers/fearnleys/voice/chartering/2026/2026-10-07_chartering_25575d2a.md",
@@ -7143,6 +7303,11 @@
       "sha256": "74b2b8db5a1da379076185028ae8e7d1f010bf9e2d1a91c23c51eba2d4b55302"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/chartering/2026/2026-12-09_chartering_8bf20b7f.md",
+      "bytes": 1179,
+      "sha256": "7b4c9a330d868db8f82386456b8cf77e1705dea06cdcdb74209e587bd9fc4f75"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/lng/2026/2026-10-07_lng_c95e1439.md",
       "bytes": 2680,
       "sha256": "918f2aee1427bf2ff48f748c288d0dc0c0bbabdf00ecf5beaa20a2c8813ea5be"
@@ -7188,6 +7353,11 @@
       "sha256": "7d113d87f0426910802bad74307d008622ce0de04c26b9f7872c1e7ae665267d"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/lng/2026/2026-12-09_lng_a4d5c87a.md",
+      "bytes": 1324,
+      "sha256": "c08cf4e18f3200c428788a10b429a3b57883ce1fd9693d0b74365561f7046936"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/panamax/2026/2026-10-07_panamax_3c5c4b74.md",
       "bytes": 1418,
       "sha256": "72e071ba435e919014243f19738c2ad80cc6176c69b82ae99d5867dccbbbe5ce"
@@ -7231,6 +7401,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/panamax/2026/2026-12-02_panamax_054a5c61.md",
       "bytes": 1733,
       "sha256": "0a96a05ef5af8faa477dc837b2958f055c601145d1b82a6b338d10dba4f9d575"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/panamax/2026/2026-12-09_panamax_6291371b.md",
+      "bytes": 1644,
+      "sha256": "9f4b886a903036b171773c827b9fcff2f356d86cefd5f29a4568b0543328159c"
     },
     {
       "path": "corpus/01-brokers/fearnleys/voice/snp/2026/2026-10-16_snp_8435d822.md",
@@ -7318,6 +7493,11 @@
       "sha256": "476e257f645dc8893c6669ad370662af38ca75fb6a11007b07aa2f33f9b2f608"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/suezmax/2026/2026-12-09_suezmax_3b30535b.md",
+      "bytes": 1383,
+      "sha256": "5cad4c39c4b318a26f1098335c8dbc7c9d3d3e933e0a3483fe422491d6650b1e"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/supramax/2026/2026-10-07_supramax_3b64a519.md",
       "bytes": 1250,
       "sha256": "38a97c50a9269d585eb6a76a72e6bf296ac6b4daa6a9f5e9155a17f14d824f05"
@@ -7363,6 +7543,11 @@
       "sha256": "71a6385fb8153f067434f910a7165bc6b864085bbd3b2a81a92164b7c38d2076"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/supramax/2026/2026-12-09_supramax_74056f3d.md",
+      "bytes": 1272,
+      "sha256": "6b2e09ce4afbf136a943ae0a25402ca6fdfb64b8059151ee6f15352236648e47"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-10-07_vlcc_b1f018bd.md",
       "bytes": 1452,
       "sha256": "9c4f58988470eda15867f2a463a7a91df5887334685c95e38ec05df64fba0fa0"
@@ -7406,6 +7591,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-02_vlcc_16508aff.md",
       "bytes": 1420,
       "sha256": "8f08a66f29b7ebae74e5eb1cf3820dcf6f087e8dcce9f7a3efcdc722082b4a5f"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-09_vlcc_564d321a.md",
+      "bytes": 1529,
+      "sha256": "b3cc4fece1f03014a646e24fcb0d52d995d6bc68ff87a82877811d2b035653c4"
     },
     {
       "path": "corpus/01-brokers/gibson/2021/gibson_2021_2021-02-07-Oil-production-its-a-game-of-two-halves.pdf",
@@ -9046,11 +9236,6 @@
       "path": "corpus/01-brokers/intermodal/2025/intermodal_2025_W51_Intermodal-Report-Week-51-2025.pdf",
       "bytes": 1060310,
       "sha256": "c9fac24f50115f7a8d67584cb55124800745db44cb69b19d05fa0cd0a095b456"
-    },
-    {
-      "path": "corpus/01-brokers/intermodal/2026/intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf",
-      "bytes": 1184495,
-      "sha256": "e8eeee218e07041a7a123b492340c132aa82098854f75a61d6b868027909d418"
     },
     {
       "path": "corpus/01-brokers/intermodal/2026/intermodal_2026_W02_Intermodal-Report-Week-02-2026.pdf",
