@@ -90,6 +90,10 @@ jobs:
           python -m scripts.sentiment.score_v2 --parquet-only
 
       - name: Score anything the LLM has not reached (keyless local model)
+        env:
+          # Optional: NIM sentence embeddings lift the local model (spot r 0.79 -> 0.86,
+          # outlook 0.65 -> 0.73 vs the LLM). Without it the word model runs alone.
+          NIM_API_KEY: ${{ secrets.NIM_API_KEY }}
         run: python -m scripts.sentiment.score_local
 
       - name: Build Intelligence data

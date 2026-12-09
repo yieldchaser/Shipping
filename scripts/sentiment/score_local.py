@@ -13,7 +13,11 @@ statements. Tried and not kept: desk/segment one-hot features (no gain), integer
 rounding (worse). Sentence-embedding models were not tried: torch on every CI run
 costs minutes and a large download for a few hundredths of correlation.
 
-Rows it writes are tagged pv="local1" in scores_v2.parquet.gz. A later LLM run
+When emb_head.npz is present and NIM answers, spot/outlook come from the
+embedding head (spot r 0.90, outlook r 0.81 out of time; see emb_head.py) and this
+word model only decides which views a statement has. Without NIM it runs alone.
+
+Rows it writes are tagged pv="local1" (word model) or "local2" (with embeddings). A later LLM run
 re-scores them (it caches by text hash and never saw them), and build_parquet
 rewrites the parquet from the LLM cache first, so an LLM score always wins.
 
@@ -31,11 +35,13 @@ from scipy.sparse import hstack
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import Ridge, SGDClassifier
 
+from scripts.sentiment import emb_head
 from scripts.sentiment.common import OUT
 
 SCORES = OUT / "scores_v2.parquet.gz"
 UNITS = OUT / "units.parquet.gz"
-PV = "local1"
+PV = "local1"      # word model only
+PV_EMB = "local2"  # word model + embedding head (see emb_head.py)
 
 
 class _Feats:
@@ -105,8 +111,19 @@ def fill() -> int:
         out = llm
     else:
         pred = fit(llm.reset_index(drop=True))(todo.text)
+        pv = pd.Series(PV, index=todo.index)
+        head = emb_head.load()
+        E = emb_head.embed(todo.text.tolist()) if head is not None else None
+        if E is not None:
+            pe = emb_head.predict(head, E)
+            pe.index = todo.index
+            for k in ("spot", "outlook"):
+                m = pred[k].notna() & pe[k].notna()
+                pred.loc[m, k] = np.clip(emb_head.W_WORD * pred.loc[m, k] + (1 - emb_head.W_WORD) * pe.loc[m, k], -5, 5).round(2)
+            pv[pe.spot.notna() | pe.outlook.notna()] = PV_EMB
+        print(f"[score_local] embedding head: {'used for ' + str(int((pv == PV_EMB).sum())) if E is not None else 'not available, word model only'}")
         todo = todo.join(pred)
-        todo["pv"], todo["drivers"], todo["quote"] = PV, "[]", None
+        todo["pv"], todo["drivers"], todo["quote"] = pv, "[]", None
         todo = todo[todo.spot.notna() | todo.outlook.notna()]
         out = pd.concat([llm, todo[llm.columns]], ignore_index=True)
         print(f"[score_local] scored {len(todo)} statements the LLM has not reached "
