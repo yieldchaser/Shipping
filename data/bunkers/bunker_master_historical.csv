@@ -557521,7 +557521,7 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-07,KR INC,Inchon,MGO,Prompt,1381.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-07,KR INC,Inchon,VLSFO,Prompt,847.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-07,KR PUS,Busan,IFO380,Prompt,600.0,,,,,USD/MT,BunkerFuelPrices_Weekly
-2026-12-07,KR PUS,Busan,MGO,Prompt,1020.0,,,,,USD/MT,BunkerFuelPrices_Weekly
+2026-12-07,KR PUS,Busan,MGO,Prompt,995.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-07,KR PUS,Busan,VLSFO,Prompt,810.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-07,LK CMB,Colombo,MGO,Prompt,1495.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-07,LK CMB,Colombo,VLSFO,Prompt,905.0,,,,,USD/MT,BunkerFuelPrices_Weekly
@@ -557733,10 +557733,10 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-08,KR INC,Inchon,IFO380,Prompt,781.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,KR INC,Inchon,MGO,Prompt,1381.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,KR INC,Inchon,VLSFO,Prompt,847.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-08,KR PUS,Busan,IFO380,Prompt,605.0,,680.0,605.0,,USD/MT,Bulugo
+2026-12-08,KR PUS,Busan,IFO380,Prompt,600.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,KR PUS,Busan,LSMGO,Prompt,1027.0,,1027.0,1027.0,,USD/MT,Bulugo
-2026-12-08,KR PUS,Busan,MGO,Prompt,987.5,,1063.0,970.0,,USD/MT,Bulugo
-2026-12-08,KR PUS,Busan,VLSFO,Prompt,813.0,,824.0,804.0,,USD/MT,Bulugo
+2026-12-08,KR PUS,Busan,MGO,Prompt,970.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-08,KR PUS,Busan,VLSFO,Prompt,810.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,LK CMB,Colombo,LSMGO,Prompt,1495.0,,1495.0,1495.0,,USD/MT,Bulugo
 2026-12-08,LK CMB,Colombo,VLSFO,Prompt,905.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-08,LK HAM,Hambantota,IFO180,XB,700.0,,,,,USD/MT,MABUX_Free

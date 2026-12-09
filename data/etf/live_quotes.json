@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-09T00:02:50.872567+00:00",
+  "updated_at_utc": "2026-12-09T00:35:40.010910+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -22,18 +22,18 @@
         "session": "after_hours",
         "session_label": "Global Trading Session",
         "price": 14.88,
-        "trade_time_et": "Dec 8, 2026 7:02 PM ET",
-        "trade_time_utc": "2026-12-09T00:02:00+00:00",
-        "volume": 0,
-        "bid": 12.31,
+        "trade_time_et": "Dec 8, 2026 7:35 PM ET",
+        "trade_time_utc": "2026-12-09T00:35:00+00:00",
+        "volume": 2,
+        "bid": 13.45,
         "ask": 16.08,
-        "spread_pct": 26.56,
+        "spread_pct": 17.81,
         "vs_regular_close_pct": 1.22,
         "vs_nav_pct": 4.82,
         "quality": "thin",
         "quality_reasons": [
-          "0 shares traded",
-          "bid/ask spread 26.6%",
+          "2 shares traded",
+          "bid/ask spread 17.8%",
           "+4.8% vs NAV"
         ],
         "source": "nasdaq"
@@ -58,18 +58,18 @@
       "extended": {
         "session": "after_hours",
         "session_label": "Global Trading Session",
-        "price": 804.58,
-        "trade_time_et": "Dec 8, 2026 7:02 PM ET",
-        "trade_time_utc": "2026-12-09T00:02:00+00:00",
-        "volume": 15,
+        "price": 820.55,
+        "trade_time_et": "Dec 8, 2026 7:35 PM ET",
+        "trade_time_utc": "2026-12-09T00:35:00+00:00",
+        "volume": 21,
         "bid": 790.0,
         "ask": 933.53,
         "spread_pct": 16.66,
-        "vs_regular_close_pct": -1.95,
-        "vs_nav_pct": -2.65,
+        "vs_regular_close_pct": 0.0,
+        "vs_nav_pct": -0.72,
         "quality": "thin",
         "quality_reasons": [
-          "15 shares traded",
+          "21 shares traded",
           "bid/ask spread 16.7%"
         ],
         "source": "nasdaq"
