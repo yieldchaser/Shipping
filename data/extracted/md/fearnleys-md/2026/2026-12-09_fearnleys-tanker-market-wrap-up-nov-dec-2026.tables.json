@@ -1,0 +1,178 @@
+{
+  "report_id": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9",
+  "issue_date": "2026-12-09",
+  "year": 2026,
+  "department": "TANK",
+  "report_title": "Fearnleys Tanker Market Wrap-up Nov-Dec 2026",
+  "source_markdown": "2026-12-09_fearnleys-tanker-market-wrap-up-nov-dec-2026.md",
+  "tables": [],
+  "printed_image_tables": [],
+  "charts_count": 33,
+  "charts": [
+    {
+      "section": "Summary and outlook",
+      "title": "Monthly average spot rates",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/rates.png"
+    },
+    {
+      "section": "Scenarios for next year",
+      "title": "Peace – with OPEC+ unleashed",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenariopeace.png"
+    },
+    {
+      "section": "Scenarios for next year",
+      "title": "Status quo – still non-OPEC+ supply growth",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenariosq.png"
+    },
+    {
+      "section": "Scenarios for next year",
+      "title": "Escalation, more MEG production shut-ins",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenarioesc.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Seaborne crude loadings vs. Dec'25",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/loadcrude.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Seaborne CPP loadings vs. Dec'25",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/loadcpp.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Total tanker tonne-day demand (+2% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmt.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Crude tanker tonne-day demand (+6% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmc.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Product tanker tonne-day demand (-3% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmp.png"
+    },
+    {
+      "section": "Demand",
+      "title": "VLCC tonne-day demand (-2% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmv.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Suezmax tonne-day demand (+6% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tms.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Afra/LR2 tonne-day demand (+4% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tma.png"
+    },
+    {
+      "section": "Demand",
+      "title": "MR tonne-day demand (+5% YTD)",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmm.png"
+    },
+    {
+      "section": "Demand",
+      "title": "WTI vs. Murban (M2) spread - no USG-East arbitrage",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/arb.png"
+    },
+    {
+      "section": "Demand",
+      "title": "Increased Hormuz flow - more going direct instead of STS",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/sts.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "IEA oil demand vs. supply estimates",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/iea.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "Brent 7-1 month forward spread",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/fwd.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "Global crude oil stocks",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/stocksg.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "OECD stocks vs. 5-yr avg. aligned with Brent",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/oecd.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "China crude oil stocks",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/stockc.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "IEA production change forecast",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ieaprod.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "OPEC+ cuts and production",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/opec.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "Global refinery runs",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/refrun.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "Northwest Europe crack spreads",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackeu.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "U.S. Gulf crack spreads",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackus.png"
+    },
+    {
+      "section": "Oil market balances - more oil, but hardly a glut",
+      "title": "Bohai Bay crack spreads",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackch.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Orderbook to fleet at historically elevated levels",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ob.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Annual tanker deliveries",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/dely.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Scheduled deliveries vs. 20+ years old vessels",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ob-po.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Quarterly crude tanker deliveries",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/quarterlyc.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Quarterly product tanker deliveries",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/quarterlyp.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Confirmed capacity lost or delayed beyond normal voyage time",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/attacks.png"
+    },
+    {
+      "section": "Better ship availability and higher fleet growth to come - but still some disruptions",
+      "title": "Ex. shadow/sanctioned tonnage returning to carry compliant barrels",
+      "image": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/comeback.png"
+    }
+  ]
+}

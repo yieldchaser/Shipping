@@ -1,5 +1,384 @@
 [
   {
+    "id": "2ddc952a-26e4-4ad9-846a-9df7cb0d11c9",
+    "date": "2026-12-09",
+    "title": "Fearnleys Tanker Market Wrap-up Nov-Dec 2026",
+    "department": "TANK",
+    "slug": "fearnleys-tanker-market-wrap-up-nov-dec-2026",
+    "status": "published",
+    "pdf_url": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/report.pdf",
+    "audio_url": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/summary-en.mp3",
+    "content": [
+      {
+        "id": "0b7b4fef-7e64-4f21-bfa7-d126b8e6d36c",
+        "type": "heading1",
+        "content": "Hormuz narratives - fleet realities"
+      },
+      {
+        "id": "24a2330b-a46e-45d7-b690-2ed35dafebcf",
+        "type": "heading2",
+        "content": "Summary and outlook"
+      },
+      {
+        "id": "d529d0bd-3d56-4822-bcc3-1c6392cd656c",
+        "type": "fullWidthParagraph",
+        "content": "Rates have come off the October peaks as demand has softened slightly, fleet availability improved and oil pricing is more normalised. Tanker tonne-day demand is up about 2% year to date, although volumes and sailing distances have eased over the last month. Fleet growth is above 5% year to date, and higher once returning shadow tonnage is counted. Attacks around Hormuz continue to support risk premiums, however.\n\nUnder peace and status quo scenarios, demand and supply are broadly aligned on a weighted-average basis for 2027, but a surplus of ships may build toward year-end. Rates should therefore soften gradually through 2027, before deliveries ramp up further in 2028-30. An escalation would be a net negative for rates, and worse if higher oil prices lead to demand destruction.\n\nBottom line: strong near-term rates, gradual softening through 2027, and a wider risk of weakness from 2028.",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "8a15730c-85e3-4a25-83a1-7fafc02ab180",
+        "type": "fullWidthChartFromFile",
+        "title": "Monthly average spot rates",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/rates.png"
+      },
+      {
+        "id": "5540c766-55d8-40c7-9ce0-e9581fe649e8",
+        "type": "sourceText",
+        "content": "Source: Baltic Exchange"
+      },
+      {
+        "id": "2d0baa4c-208c-465b-b3ad-d224a00baad6",
+        "type": "heading2",
+        "content": "Scenarios for next year "
+      },
+      {
+        "id": "3d88302f-597d-4037-95e3-72bfd88ae39c",
+        "type": "fullWidthParagraph",
+        "content": "There are three main scenarios for the potential impact of the Middle East situation into 2027. The IEA forecasts non-OPEC+ production growth of 2.3 mbpd, which should boost tanker demand further in both peace and status quo scenarios. A broad escalation risks shut-ins again, possibly up to 5 mbpd, which may only partly be offset by further inefficiencies and slower sailing speeds. If there (lasting) peace, however, it is likely that core OPEC producers will open the (flood) gates, unwinding current production shut-ins. That may offset most, if not all, loss of inefficiencies, to see tanker demand strengthening even from recent all-time-highs. Risk premiums would be gone, however, so rates would likely be lower than at present, but still at levels which in any normal market would be considered very strong. \n\nThese demand and supply scenarios show weighted average through the year, which in both the peace and status quo suggest continued strong rates. By year-end, however, fleet growth should overtake demand also in the peace and status quo scenarios - by 1-3 percentage points as this is skewed toward the second half of the year. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "c7686731-c31e-4bab-93d3-359904717288",
+        "type": "thirdWidthChartFromFile",
+        "title": "Peace – with OPEC+ unleashed",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenariopeace.png"
+      },
+      {
+        "id": "c8b0725c-e138-49da-88a6-25d9c43b559c",
+        "type": "thirdWidthChartFromFile",
+        "title": "Status quo – still non-OPEC+ supply growth",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenariosq.png"
+      },
+      {
+        "id": "1a7b860d-c191-4931-9196-8485ac8e0046",
+        "type": "thirdWidthChartFromFile",
+        "title": "Escalation, more MEG production shut-ins",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/scenarioesc.png"
+      },
+      {
+        "id": "7aead57e-1e3c-42ef-a002-e583474617b6",
+        "type": "sourceText",
+        "content": "Source: IEA, Fearnleys, Vortexa"
+      },
+      {
+        "id": "e489c715-a4d1-41b0-995a-f24bbcf9cc2d",
+        "type": "thirdWidthParagraph",
+        "content": "Hormuz back to ~15 mbpd (pre-war peak less bypass gains)\nInefficiencies fully unwind in 2027\nRefinery runs increase by 2.75 mbpd\nScrapping/losses 0.5%\n",
+        "textAlignment": "center"
+      },
+      {
+        "id": "fdc3f145-a91e-432c-8c04-120fe92139c3",
+        "type": "thirdWidthParagraph",
+        "content": "Current run-rate volumes; no OPEC+ ramp-up\nInefficiencies hold like present situation\nRefinery runs increase by 1 mbpd\nScrapping/losses 0.5%\n",
+        "textAlignment": "center"
+      },
+      {
+        "id": "77fb8d37-e261-4dd5-890b-b9646759159c",
+        "type": "thirdWidthParagraph",
+        "content": "Hormuz flow down by 5 mbpd\n20% of transits attacked; sailing speed down 8%\nRefinery runs fall by 1 mbpd\nScrapping/losses 1.5%\n",
+        "textAlignment": "center"
+      },
+      {
+        "id": "bc3265e7-301b-4834-bd59-d35b2703ef66",
+        "type": "heading2",
+        "content": "Demand"
+      },
+      {
+        "id": "8358993a-cf37-4524-93b5-9a5ef83c07ba",
+        "type": "fullWidthParagraph",
+        "content": "Seaborne crude oil loadings have declined slightly over the last month, but remain in line with the pre-war level. The last three weeks loadings from inside Hormuz, CPC and USG have all been about 1 mbpd vs. the preceding three weeks, leading a softening for tanker demand - especially as there is now much less West-East movement than was the case earlier this year. According to some trackers, however, the Hormuz flow has not declined as much as meets the eye, but tracking has gotten more difficult due to longer AIS outages etc. \n\nCPP flow has remained about 1.5-2 mbpd below pre-war levels, but product tanker demand has still picked up somewhat due to more long-haul East to West middle distillate cargoes. Two thirds of the LR2 fleet remains tied up in dirty trade, which more than makes up for the shortfall in product tanker demand vs. pre-war levels. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "efe1f124-3f44-433c-a3e9-d3570ef83c43",
+        "type": "halfWidthChartFromFile",
+        "title": "Seaborne crude loadings vs. Dec'25",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/loadcrude.png"
+      },
+      {
+        "id": "fb241d9f-8ec5-4fd3-b124-50adb3c6399c",
+        "type": "halfWidthChartFromFile",
+        "title": "Seaborne CPP loadings vs. Dec'25",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/loadcpp.png"
+      },
+      {
+        "id": "cfd6f339-a17a-462a-95ed-eb23877c741f",
+        "type": "sourceText",
+        "content": "Source: Vortexa"
+      },
+      {
+        "id": "7094bf21-7d7d-4d9e-846c-a7c9e5b4c3c6",
+        "type": "fullWidthParagraph",
+        "content": "Overall tanker demand has come off the recent highs, but remains above pre-war and last year's levels. The decline in demand from the recent peak has been driven mainly by the biggest crude tankers, with slightly lower volumes, and much less long-haul shipments. \n\nOn a four-week average basis, demand for VLCCs is now 6% lower than the same time last year, 1% higher for Suezmax, 4% higher for Afra/LR2 and nearly 9% higher for MRs. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "41fe70ff-99f6-4761-ad41-f8eaee9e8cc9",
+        "type": "fullWidthChartFromFile",
+        "title": "Total tanker tonne-day demand (+2% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmt.png"
+      },
+      {
+        "id": "9dcacd67-cb68-432b-b327-ab74281e1a8a",
+        "type": "halfWidthChartFromFile",
+        "title": "Crude tanker tonne-day demand (+6% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmc.png"
+      },
+      {
+        "id": "be97af18-50c6-4bb6-9722-b7290640b80e",
+        "type": "halfWidthChartFromFile",
+        "title": "Product tanker tonne-day demand (-3% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmp.png"
+      },
+      {
+        "id": "68211c76-7802-403c-8a97-485e00ef8b9e",
+        "type": "halfWidthChartFromFile",
+        "title": "VLCC tonne-day demand (-2% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmv.png"
+      },
+      {
+        "id": "383be162-d52d-4194-b869-516914523091",
+        "type": "halfWidthChartFromFile",
+        "title": "Suezmax tonne-day demand (+6% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tms.png"
+      },
+      {
+        "id": "5a7776ca-f808-484e-befd-b656c3c4c013",
+        "type": "halfWidthChartFromFile",
+        "title": "Afra/LR2 tonne-day demand (+4% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tma.png"
+      },
+      {
+        "id": "4ac75636-9110-468e-965a-0c552d042833",
+        "type": "halfWidthChartFromFile",
+        "title": "MR tonne-day demand (+5% YTD)",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/tmm.png"
+      },
+      {
+        "id": "5ce074db-3c1f-4934-882c-0330d95eab67",
+        "type": "sourceText",
+        "content": "Source: Vortexa"
+      },
+      {
+        "id": "75c08198-8243-4547-92d2-7eccdadcfef1",
+        "type": "fullWidthParagraph",
+        "content": "The USG-East arbitrage has been shut for a few weeks now as crude availability from the MEG seems sufficient for Asian buyers. One factor contributing to this is China's taking a step back again from crude buying after having been more active last month. As a result there is much less long-haul demand for the biggest tankers, leaving more intra-Atlantic business for Suez- and Aframaxes. \n\nThere has also been a trend where a bigger portion of the increase in Hormuz flow has avoided STS and instead gone direct to the end destination(s), easing some inefficiencies and waiting time. Sinokor, Bahri and ADNOC carry about two-thirds of the VLCC barrels which now go direct, with nearly two thirds of this going to China and India. There is now a slightly higher number of owners willing to do Hormuz transits, and also the influx of ex. shadow tonnage. "
+      },
+      {
+        "id": "00ce2c0b-9c92-4889-94c7-6736c99fe5ce",
+        "type": "halfWidthChartFromFile",
+        "title": "WTI vs. Murban (M2) spread - no USG-East arbitrage",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/arb.png"
+      },
+      {
+        "id": "44ff66fe-de55-4ee2-9d2e-9ff362cd789e",
+        "type": "halfWidthChartFromFile",
+        "title": "Increased Hormuz flow - more going direct instead of STS",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/sts.png"
+      },
+      {
+        "id": "7f66e606-bc29-4ae8-8266-275058bc3d6c",
+        "type": "sourceText",
+        "content": "Source: Bloomberg, Vortexa"
+      },
+      {
+        "id": "22718d52-4c9f-46fe-afea-5267d5db9ff1",
+        "type": "heading2",
+        "content": "Oil market balances - more oil, but hardly a glut"
+      },
+      {
+        "id": "439a719d-7ca5-47c7-b86a-c711a2f03f83",
+        "type": "fullWidthParagraph",
+        "content": "Building on global oil supply gains of about 5 mbpd over the last three months, most of which from the MEG, many have called for an expected oil glut going into next year. The IEA's balances are the most exaggerated, forecasting a nearly 3.9 mbpd oversupplied oil market next year. That, however, relies on a significant OPEC comeback which in turn is dependent on the Middle East situation. That also assumes oil demand meaningfully below pre-war levels - which is highly unlikely if oil supply increases sufficiently to further soften prices. The Brent forward curve does not agree - still being backwardated, albeit less steeply. \n\nWith more crude oil supply coming from non-OPEC+ and constrained refinery capacity, however, some oversupply next year is likely. That supply increase can lift crude tanker demand further, but at the same time more normalised oil pricing may leave less room for extreme freight. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "c69ee8ef-80e7-4aee-8996-65809e410040",
+        "type": "halfWidthChartFromFile",
+        "title": "IEA oil demand vs. supply estimates",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/iea.png"
+      },
+      {
+        "id": "5326ce66-b83d-4d5b-aa03-4e0ead1de64c",
+        "type": "halfWidthChartFromFile",
+        "title": "Brent 7-1 month forward spread",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/fwd.png"
+      },
+      {
+        "id": "44bb8cc3-cca9-43bc-bb74-9f1c8dc82d55",
+        "type": "sourceText",
+        "content": "Source: IEA, Bloomberg"
+      },
+      {
+        "id": "e4d9c17d-619f-4fc6-ae0e-deb1d2f6b706",
+        "type": "fullWidthParagraph",
+        "content": "Global stocks have drawn by about 400 mb from the peak early this year - substantial, yet much less than feared. Over the last month, however, stocks have rebuilt by 50 mb following elevated global flows and capped refinery capacity. As flows have since ebbed slightly, the global oil market should now be fairly balanced, if not slightly short of oil as seasonal demand picks up. \n\nWith global oil supply expected to increase meaningfully next year and not much upside for refinery runs, stocks may rebuild to pre-war levels without too much stress. That said, there is a limit to how much more SPR can be drawn, so balances are at risk of becoming very stretched if new supply outages develop. "
+      },
+      {
+        "id": "017f5ff8-5ad3-4bda-a702-ecef8d646e35",
+        "type": "thirdWidthChartFromFile",
+        "title": "Global crude oil stocks",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/stocksg.png"
+      },
+      {
+        "id": "ffd48992-2963-4f1b-bec4-ce1456b2be0b",
+        "type": "thirdWidthChartFromFile",
+        "title": "OECD stocks vs. 5-yr avg. aligned with Brent",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/oecd.png"
+      },
+      {
+        "id": "80288791-d549-484a-aec4-82a88faaf2d6",
+        "type": "thirdWidthChartFromFile",
+        "title": "China crude oil stocks",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/stockc.png"
+      },
+      {
+        "id": "6e1ddd52-e2bb-49c2-b1cd-e5ffb9f1c75b",
+        "type": "sourceText",
+        "content": "Source: IEA, Vortexa"
+      },
+      {
+        "id": "4724c27d-d541-4d62-b09f-0eb7f92ff5cd",
+        "type": "fullWidthParagraph",
+        "content": "Americas supply growth has been the primary driver for tanker demand over the last decade (barring geopolitics). This should continue also next year, with the IEA estimating growth of 1.1 mbpd. Another 1.1 mbpd may come from Non-OPEC MEG producers - predominantly Qatar and the UAE where the new pipeline to Fujairah could facilitate for easier exports flow. The latter is a factor which could reduce inefficiencies for MEG exports slightly once fully operational. \n\nPending geopolitics there may be substantial upside from the OPEC+ too, with current production still nearly 4 mbpd lower than the pre-war peak. This is where a substantial oversupply scenario may come in next year - should there be (lasting) peace. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "52e6320f-4f09-428d-8dd7-1c940328dfc7",
+        "type": "halfWidthChartFromFile",
+        "title": "IEA production change forecast",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ieaprod.png"
+      },
+      {
+        "id": "060cf8e9-6d8e-4266-8bf5-66910e6123ab",
+        "type": "halfWidthChartFromFile",
+        "title": "OPEC+ cuts and production",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/opec.png"
+      },
+      {
+        "id": "677d734b-6570-456f-86d6-cbbc6d39d0d4",
+        "type": "sourceText",
+        "content": "Source: IEA, EIA, OPEC"
+      },
+      {
+        "id": "9980a0a7-d497-4f5b-a4ad-ce51e6d8bdca",
+        "type": "fullWidthParagraph",
+        "content": "Refinery runs remain more than 1 mbpd below the same time last year, despite OECD runs being 1 mbpd higher amid extraordinary crack spreads. These have, however, come under pressure lately, along with most other oil pricing. Nearly all but middle distillates cracks are now back to normalised levels, although the former remain very elevated. Global seaborne middle distillate exports are very elevated for the season, which could leave some more pressure on pricing near-term. This could cap runs to some extent going forward, and leaves less room for freight - for both crude and product tankers. Hence, further downside for refinery margins could leave some pressure on rates. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "aa282b85-ce51-4cf1-81da-925cae28b8e3",
+        "type": "halfWidthChartFromFile",
+        "title": "Global refinery runs",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/refrun.png"
+      },
+      {
+        "id": "34f3134e-94e9-486e-9348-2f88c59c2935",
+        "type": "halfWidthChartFromFile",
+        "title": "Northwest Europe crack spreads",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackeu.png"
+      },
+      {
+        "id": "502a711a-a7f8-4e03-bfd0-c186728febed",
+        "type": "halfWidthChartFromFile",
+        "title": "U.S. Gulf crack spreads",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackus.png"
+      },
+      {
+        "id": "9c161f63-7701-4225-8b33-ea05066131f1",
+        "type": "halfWidthChartFromFile",
+        "title": "Bohai Bay crack spreads",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/crackch.png"
+      },
+      {
+        "id": "79cee8a1-22f1-499a-8e7a-d977c8f5ef83",
+        "type": "sourceText",
+        "content": "Source: IEA, Bloomberg, EIA, Argus"
+      },
+      {
+        "id": "ee472c73-37ab-471c-a207-24e5e6c2750a",
+        "type": "heading2",
+        "content": "Better ship availability and higher fleet growth to come - but still some disruptions"
+      },
+      {
+        "id": "490df783-7e72-4b8a-a75f-ad4fb3eb8b9a",
+        "type": "fullWidthParagraph",
+        "content": "YTD through the beginning of December the total tanker fleet has grown by 5.2%. In addition to that comes about 1% which has been added through former shadow tankers having returned to the compliant market, mostly to function as Hormuz transit. \n\nAfter having paused since the beginning of the summer, newbuild ordering has picked up significantly the last months - especially for VLCCs and LR2s. The overall orderbook to fleet has increased to 30.9% - vs. the historical average of 20.5%. The biggest orderbook is seen for VLCCS, at a very high 42%. \n\nNext year's delivery schedule is weighted toward the second half, which means that fleet growth may be modest, at least for some time - although this year many deliveries have been earlier than scheduled. We do not expect any meaningful phase-out, as what would normally be phase-out candidates are already semi-phased out into the shadow markets. If anything, we have seen recently that there is rather a risk they may rejoin the compliant fleet due to elevated earnings. Phase-out is more likely a 2028-30 story when earnings will likely be lower and more compliant vessels also hit older age. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "4ae248ce-a080-48f2-83fc-706a7f2e8ee2",
+        "type": "fullWidthChartFromFile",
+        "title": "Orderbook to fleet at historically elevated levels",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ob.png"
+      },
+      {
+        "id": "a19c1c1f-054c-4d2e-82a2-2aeb1955f9e2",
+        "type": "halfWidthChartFromFile",
+        "title": "Annual tanker deliveries",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/dely.png"
+      },
+      {
+        "id": "754f42cd-68be-4eb6-803c-71e8e62291bc",
+        "type": "halfWidthChartFromFile",
+        "title": "Scheduled deliveries vs. 20+ years old vessels",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/ob-po.png"
+      },
+      {
+        "id": "e76bbbf0-8b59-4e4a-8afd-c2bf73d4d173",
+        "type": "halfWidthChartFromFile",
+        "title": "Quarterly crude tanker deliveries",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/quarterlyc.png"
+      },
+      {
+        "id": "f15844d0-e136-4d8d-bfab-b9874b5df1c8",
+        "type": "halfWidthChartFromFile",
+        "title": "Quarterly product tanker deliveries",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/quarterlyp.png"
+      },
+      {
+        "id": "426527db-f59b-4286-9174-cd3c79cd5052",
+        "type": "sourceText",
+        "content": "Source: Fearnleys"
+      },
+      {
+        "id": "7195759b-6ccd-4555-9507-7e7ff4f9d08c",
+        "type": "fullWidthParagraph",
+        "content": "So far this year there has been more shadow vessels coming back into the compliant market, mainly doing Hormuz shuttle, than there has been vessels confirmed disabled by Iranian attacks in the Hormuz Strait, including delays. Confirmed is a key word, as there are likely meaningfully more unconfirmed attacks and potential for more severe outages amid escalating attacks recently. \n\n'Sources' keep saying that various entities look into buying more sanctioned tankers if US waivers can be provided, with some suggesting 50 or more big tankers. If this proceeds it could more than offset escalating attacks going forward. The below count of returning shadow tankers so far only includes tankers which have previously been involved in Iranian/Venezuelan trade. In addition to this there are more ex. Russia tankers which now switch to doing Hormuz transit. ",
+        "textAlignment": "justify"
+      },
+      {
+        "id": "7bb294d3-10ea-4c87-9775-fa5d0b109c57",
+        "type": "halfWidthChartFromFile",
+        "title": "Confirmed capacity lost or delayed beyond normal voyage time ",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/attacks.png"
+      },
+      {
+        "id": "e77e7b0d-fd9e-451d-9287-8ca30889a000",
+        "type": "halfWidthChartFromFile",
+        "title": "Ex. shadow/sanctioned tonnage returning to carry compliant barrels",
+        "content": "https://pbrkapp.blob.core.windows.net/report/2ddc952a-26e4-4ad9-846a-9df7cb0d11c9/comeback.png"
+      },
+      {
+        "id": "5d581863-d697-402e-985d-855c666000f9",
+        "type": "sourceText",
+        "content": "Source: IMO, Vortexa, Fearnleys, OFAC"
+      }
+    ],
+    "created_at": "2026-11-23T10:40:50.121+00:00",
+    "updated_at": "2026-12-09T06:12:22.33+00:00"
+  },
+  {
     "id": "f80db6c3-0ff0-4b7f-aea1-66968fe77b26",
     "date": "2026-11-26",
     "title": " Fearnleys Dry Bulk Market Outlook",
