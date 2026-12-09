@@ -17,8 +17,8 @@
     },
     {
       "path": "corpus/04-poten",
-      "untracked_files": 1085,
-      "untracked_bytes": 290831542
+      "untracked_files": 1087,
+      "untracked_bytes": 291127338
     },
     {
       "path": "corpus/05-seabrokers",
@@ -35363,6 +35363,11 @@
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
     },
     {
+      "path": "corpus/04-poten/2026/poten_2026-12-07_china_s_dramatic_rebound.md",
+      "bytes": 2085,
+      "sha256": "8f8bc107ec2fdf45529dbfd2b9505ccfbd415de29ceb6365670df22d2acd1e79"
+    },
+    {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
       "bytes": 101160,
       "sha256": "e5b57740021416658f4dc257269af8015b08548688b7282c7e12db11fd5c3e99"
@@ -40786,6 +40791,11 @@
       "path": "corpus/04-poten/pdfs/2026/Weekly Opinion - July 10 2026 - Tanker Midterms - 2026 Edition.pdf",
       "bytes": 169413,
       "sha256": "73e017e6f01aa7ac5e9ab2de5e1c16b6c7bb3e4a7b351154ecef88926bed9a11"
+    },
+    {
+      "path": "corpus/04-poten/pdfs/2026/Weekly_Opinion - 7 December 2026 - Chinas Dramatic Rebound.pdf",
+      "bytes": 293711,
+      "sha256": "cd6d32b36cc6f49aebbe0c11ce3ccdf2f37171ee51e6a269d513e05bfff793a4"
     },
     {
       "path": "corpus/05-seabrokers/pdfs/2026-09-01_market-report-september-2026.pdf",
