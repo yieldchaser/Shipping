@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-09T00:35:40.010910+00:00",
+  "updated_at_utc": "2026-12-09T06:46:30.788879+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -15,26 +15,25 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 14.1951,
-      "netAssets": 29100577.7,
+      "navPrice": 14.598,
+      "netAssets": 29926558.77,
       "sharesOutstanding": 2050040,
       "extended": {
         "session": "after_hours",
         "session_label": "Global Trading Session",
         "price": 14.88,
-        "trade_time_et": "Dec 8, 2026 7:35 PM ET",
-        "trade_time_utc": "2026-12-09T00:35:00+00:00",
+        "trade_time_et": "Dec 8, 2026 7:30 PM ET",
+        "trade_time_utc": "2026-12-09T00:30:00+00:00",
         "volume": 2,
-        "bid": 13.45,
-        "ask": 16.08,
-        "spread_pct": 17.81,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
         "vs_regular_close_pct": 1.22,
-        "vs_nav_pct": 4.82,
+        "vs_nav_pct": 1.93,
         "quality": "thin",
         "quality_reasons": [
           "2 shares traded",
-          "bid/ask spread 17.8%",
-          "+4.8% vs NAV"
+          "no two-sided quote"
         ],
         "source": "nasdaq"
       }
@@ -52,25 +51,25 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 826.4959,
-      "netAssets": 111659589.4,
+      "navPrice": 827.879,
+      "netAssets": 111846451.51,
       "sharesOutstanding": 135100,
       "extended": {
         "session": "after_hours",
         "session_label": "Global Trading Session",
         "price": 820.55,
-        "trade_time_et": "Dec 8, 2026 7:35 PM ET",
-        "trade_time_utc": "2026-12-09T00:35:00+00:00",
-        "volume": 21,
-        "bid": 790.0,
-        "ask": 933.53,
-        "spread_pct": 16.66,
+        "trade_time_et": "Dec 8, 2026 7:30 PM ET",
+        "trade_time_utc": "2026-12-09T00:30:00+00:00",
+        "volume": 23,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
         "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -0.72,
+        "vs_nav_pct": -0.89,
         "quality": "thin",
         "quality_reasons": [
-          "21 shares traded",
-          "bid/ask spread 16.7%"
+          "23 shares traded",
+          "no two-sided quote"
         ],
         "source": "nasdaq"
       }
