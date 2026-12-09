@@ -23479,3 +23479,93 @@ issue_date,report_week,category,indicator,print_date,day_offset,value,is_latest,
 2026-12-01,48,Currencies,$ INDEX,2026-11-25,2,103.67,0,0.2%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,Currencies,$ INDEX,2026-11-24,3,103.81,0,0.2%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,Currencies,$ INDEX,2026-11-23,4,104.32,0,0.2%,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-08,49,Bonds,10year US Bond,2026-12-04,0,5.022,1,1.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bonds,10year US Bond,2026-12-03,1,5.076,0,1.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bonds,10year US Bond,2026-12-02,2,5.076,0,1.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bonds,10year US Bond,2026-12-01,3,5.054,0,1.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bonds,10year US Bond,2026-11-30,4,4.926,0,1.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,S&P 500,2026-12-04,0,7297.07,1,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,S&P 500,2026-12-03,1,7405.98,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,S&P 500,2026-12-02,2,7401.26,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,S&P 500,2026-12-01,3,7404.2,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,S&P 500,2026-11-30,4,7344.73,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nasdaq,2026-12-04,0,26895.39,1,0.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nasdaq,2026-12-03,1,27610.99,0,0.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nasdaq,2026-12-02,2,27367.56,0,0.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nasdaq,2026-12-01,3,27523.77,0,0.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nasdaq,2026-11-30,4,27065.43,0,0.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Dow Jones,2026-12-04,0,50760.79,1,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Dow Jones,2026-12-03,1,51156.87,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Dow Jones,2026-12-02,2,51257.32,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Dow Jones,2026-12-01,3,50935.33,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Dow Jones,2026-11-30,4,50823.73,0,0.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE 100,2026-12-04,0,10976.26,1,2.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE 100,2026-12-03,1,10926.52,0,2.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE 100,2026-12-02,2,10924.1,0,2.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE 100,2026-12-01,3,10785.39,0,2.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE 100,2026-11-30,4,10695.16,0,2.6%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE All-Share UK,2026-12-04,0,5901.15,1,2.4%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE All-Share UK,2026-12-03,1,5875.01,0,2.4%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE All-Share UK,2026-12-02,2,5870.61,0,2.4%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE All-Share UK,2026-12-01,3,5803.03,0,2.4%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,FTSE All-Share UK,2026-11-30,4,5758.1,0,2.4%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,CAC40,2026-12-04,0,8347.4,1,2.3%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,CAC40,2026-12-03,1,8365.59,0,2.3%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,CAC40,2026-12-02,2,8359.09,0,2.3%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,CAC40,2026-12-01,3,8217.69,0,2.3%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,CAC40,2026-11-30,4,8150.11,0,2.3%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Xetra Dax,2026-12-04,0,25917.05,1,1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Xetra Dax,2026-12-03,1,25812.68,0,1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Xetra Dax,2026-12-02,2,25801.24,0,1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Xetra Dax,2026-12-01,3,25558.8,0,1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Xetra Dax,2026-11-30,4,25373.68,0,1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nikkei,2026-12-04,0,59944.73,1,2.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nikkei,2026-12-03,1,61609.9,0,2.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nikkei,2026-12-02,2,60632.73,0,2.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nikkei,2026-12-01,3,60355.85,0,2.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Nikkei,2026-11-30,4,60070.75,0,2.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Hang Seng,2026-12-04,0,22272.52,1,-1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Hang Seng,2026-12-03,1,22536.62,0,-1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Hang Seng,2026-12-02,2,22663.35,0,-1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Hang Seng,2026-12-01,3,22800.89,0,-1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,Hang Seng,2026-11-30,4,22902.43,0,-1.9%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,DJ US Maritime,2026-12-04,0,449.58,1,7.5%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,DJ US Maritime,2026-12-03,1,451.05,0,7.5%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,DJ US Maritime,2026-12-02,2,444.42,0,7.5%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,DJ US Maritime,2026-12-01,3,437.0,0,7.5%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Stock Indices,DJ US Maritime,2026-11-30,4,421.31,0,7.5%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,€ / $,2026-12-04,0,1.08,1,-1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,€ / $,2026-12-03,1,1.08,0,-1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,€ / $,2026-12-02,2,1.08,0,-1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,€ / $,2026-12-01,3,1.09,0,-1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,€ / $,2026-11-30,4,1.09,0,-1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,£ / $,2026-12-04,0,1.3,1,-0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,£ / $,2026-12-03,1,1.3,0,-0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,£ / $,2026-12-02,2,1.3,0,-0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,£ / $,2026-12-01,3,1.3,0,-0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,£ / $,2026-11-30,4,1.3,0,-0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / ¥,2026-12-04,0,160.7,1,0.7%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / ¥,2026-12-03,1,160.87,0,0.7%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / ¥,2026-12-02,2,160.82,0,0.7%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / ¥,2026-12-01,3,160.81,0,0.7%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / ¥,2026-11-30,4,159.59,0,0.7%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / NoK,2026-12-04,0,9.91,1,1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / NoK,2026-12-03,1,9.86,0,1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / NoK,2026-12-02,2,9.81,0,1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / NoK,2026-12-01,3,9.82,0,1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ / NoK,2026-11-30,4,9.83,0,1.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Yuan / $,2026-12-04,0,6.67,1,0.2%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Yuan / $,2026-12-03,1,6.66,0,0.2%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Yuan / $,2026-12-02,2,6.66,0,0.2%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Yuan / $,2026-12-01,3,6.66,0,0.2%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Yuan / $,2026-11-30,4,6.65,0,0.2%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Won / $,2026-12-04,0,1318.1,1,-1.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Won / $,2026-12-03,1,1317.6,0,-1.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Won / $,2026-12-02,2,1325.26,0,-1.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Won / $,2026-12-01,3,1327.33,0,-1.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,Won / $,2026-11-30,4,1324.63,0,-1.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ INDEX,2026-12-04,0,104.9,1,0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ INDEX,2026-12-03,1,105.04,0,0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ INDEX,2026-12-02,2,104.84,0,0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ INDEX,2026-12-01,3,104.72,0,0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Currencies,$ INDEX,2026-11-30,4,104.39,0,0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf

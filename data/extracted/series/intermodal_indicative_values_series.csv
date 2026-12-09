@@ -2450,3 +2450,12 @@ issue_date,report_week,sector,vessel_class,age_profile,price_usd_m_current,price
 2026-12-01,48,Bulker,Kamsarmax 82K,5Y,42.0,42.0,0.0%,32.3,36.6,32.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,Bulker,Ultramax 63k,5Y,39.0,39.0,0.0%,31.3,34.4,29.5,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,Bulker,Handysize 37K,5Y,31.8,31.8,-0.2%,25.9,27.6,25.1,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-08,49,Tanker,VLCC 300KT DH,5Y,220.0,220.0,0.0%,115.5,113.0,99.5,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Tanker,Suezmax 150KT DH,5Y,150.0,150.0,0.0%,76.5,81.0,71.5,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Tanker,Aframax 110KT DH,5Y,95.0,95.0,0.0%,63.6,71.0,64.4,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Tanker,LR1 75KT DH,5Y,75.0,75.5,-0.7%,47.9,53.8,49.2,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Tanker,MR 52KT DH,5Y,55.0,55.8,-1.3%,41.4,45.8,41.4,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bulker,Capesize Eco 180k,5Y,80.0,78.8,1.6%,63.1,62.0,48.8,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bulker,Kamsarmax 82K,5Y,42.0,42.0,0.0%,32.3,36.6,32.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bulker,Ultramax 63k,5Y,39.0,39.0,0.0%,31.3,34.4,29.5,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Bulker,Handysize 37K,5Y,31.0,31.8,-2.4%,25.9,27.6,25.1,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf

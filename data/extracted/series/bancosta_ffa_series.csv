@@ -7977,3 +7977,39 @@ issue_date,report_week,vessel_class,tenor,unit,rate_current,rate_previous,change
 2026-11-30,48,Handysize,Q3 27,usd/day,"14,310","14,080",+1.6%,-27.3%,banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
 2026-11-30,48,Handysize,Q4 27,usd/day,"13,625","13,400",+1.7%,-30.8%,banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
 2026-11-30,48,Handysize,Q1 28,usd/day,"12,880","12,840",+0.3%,-34.5%,banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-12-07,49,Capesize,Dec-26,usd/day,"44,682","40,596",+10.1%,-6.3%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Jan-27,usd/day,"34,839","32,121",+8.5%,-26.9%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Feb-27,usd/day,"30,057","26,999",+11.3%,-36.9%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Mar-27,usd/day,"34,857","32,507",+7.2%,-26.9%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Apr-27,usd/day,"37,357","35,017",+6.7%,-21.6%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Q2 27,usd/day,"37,299","34,972",+6.7%,-21.8%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Q3 27,usd/day,"35,667","34,553",+3.2%,-25.2%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Q4 27,usd/day,"35,678","34,596",+3.1%,-25.2%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Capesize,Q1 28,usd/day,"27,310","26,674",+2.4%,-42.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Dec-26,usd/day,"21,943","20,536",+6.9%,-3.0%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Jan-27,usd/day,"18,382","17,732",+3.7%,-18.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Feb-27,usd/day,"17,486","16,814",+4.0%,-22.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Mar-27,usd/day,"19,282","18,782",+2.7%,-14.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Apr-27,usd/day,"19,750","19,089",+3.5%,-12.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Q2 27,usd/day,"19,660","19,051",+3.2%,-13.1%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Q3 27,usd/day,"17,614","17,100",+3.0%,-22.1%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Q4 27,usd/day,"16,604","16,236",+2.3%,-26.6%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Panamax,Q1 28,usd/day,"15,086","14,646",+3.0%,-33.3%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Dec-26,usd/day,"23,590","22,702",+3.9%,-0.3%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Jan-27,usd/day,"20,643","19,919",+3.6%,-12.8%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Feb-27,usd/day,"19,350","17,802",+8.7%,-18.2%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Mar-27,usd/day,"20,404","19,698",+3.6%,-13.8%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Apr-27,usd/day,"20,870","19,941",+4.7%,-11.8%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Q2 27,usd/day,"20,607","19,795",+4.1%,-12.9%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Q3 27,usd/day,"19,032","18,429",+3.3%,-19.6%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Q4 27,usd/day,"18,225","17,529",+4.0%,-23.0%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Supramax,Q1 28,usd/day,"16,616","16,166",+2.8%,-29.8%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Dec-26,usd/day,"19,815","19,485",+1.7%,-2.4%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Jan-27,usd/day,"18,080","17,615",+2.6%,-11.0%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Feb-27,usd/day,"15,890","15,220",+4.4%,-21.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Mar-27,usd/day,"17,000","16,885",+0.7%,-16.3%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Apr-27,usd/day,"16,620","15,760",+5.5%,-18.1%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Q2 27,usd/day,"16,387","15,653",+4.7%,-19.3%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Q3 27,usd/day,"14,740","14,310",+3.0%,-27.4%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Q4 27,usd/day,"14,030","13,625",+3.0%,-30.9%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-07,49,Handysize,Q1 28,usd/day,"13,055","12,880",+1.4%,-35.7%,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf

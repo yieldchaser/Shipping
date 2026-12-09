@@ -1299,3 +1299,8 @@ issue_date,report_week,index_name,index_current,tce_usd_day_current,index_prev,t
 2026-12-01,48,BPI,2315.0,20834.0,2140.0,19264.0,175.0,8.1%,1476.0,1561.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,BSI,1818.0,20945.0,1810.0,20850.0,8.0,0.5%,1127.0,1238.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,BHSI,1087.0,19571.0,1072.0,19296.0,15.0,1.4%,661.0,702.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-08,49,BDI,3298.0,,3137.0,,161.0,,1677.0,1743.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,BCI,5300.0,44561.0,5023.0,42055.0,277.0,6.0%,2566.0,2696.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,BPI,2484.0,22355.0,2315.0,20834.0,169.0,7.3%,1476.0,1561.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,BSI,1858.0,21452.0,1818.0,20945.0,40.0,2.4%,1127.0,1238.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,BHSI,1121.0,20171.0,1087.0,19571.0,34.0,3.1%,661.0,702.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf

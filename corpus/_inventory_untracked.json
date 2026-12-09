@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 2997,
-      "untracked_bytes": 2297516927
+      "untracked_files": 3003,
+      "untracked_bytes": 2300228973
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,21 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.md",
+      "bytes": 100456,
+      "sha256": "766f2dde51dff299692384dd496c8a7b57da6cc60acb61fa3b814dd4006d2ca1"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/fearnleys/2026/fearnleys_10_12_2026_fearnleys_week_50_2026.md",
+      "bytes": 10714,
+      "sha256": "6b62abf0a74e5404e00a765d100dc1facd8da5d1d04be1700c7801e6f8ae0be6"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/intermodal/2026/intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.md",
+      "bytes": 24708,
+      "sha256": "980987972f0e503dfa08e644732e3d13d1761fefd9d737a36fb7c55b90f656ee"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -4758,6 +4773,11 @@
       "sha256": "035ed9c7822847eb5ea01f3ec2d635dfcf038a18fdc8e8abc77ed049344bb636"
     },
     {
+      "path": "corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf",
+      "bytes": 921442,
+      "sha256": "0b2b937cf8b429a0f9e2ed046b840fc630df51fbd4571651272deccb7d28f2b5"
+    },
+    {
       "path": "corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W02_Bancosta-Weekly-2026-02_compressed.pdf",
       "bytes": 1690694,
       "sha256": "22fb18d2aa95c3ff2e2b1c8da06098447a028bf5318a236ca0f78590216c66d6"
@@ -6781,6 +6801,11 @@
       "path": "corpus/01-brokers/fearnleys/2026/fearnleys_01_10_2026_fearnleys_week_40_2026.pdf",
       "bytes": 463756,
       "sha256": "62cf00a3cc089f203f0f78bba113eae955cc570863e8e86f31ab61a0f3909015"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/2026/fearnleys_10_12_2026_fearnleys_week_50_2026.pdf",
+      "bytes": 470231,
+      "sha256": "3d103c27af16bcbbd24999784fa05055b3247bab8571bcaafe96b1aed7ddd468"
     },
     {
       "path": "corpus/01-brokers/fearnleys/2026/fearnleys_2026_W01_Fearnleys-Weekly-Report-_-Fearnpulse.pdf",
@@ -9021,6 +9046,11 @@
       "path": "corpus/01-brokers/intermodal/2025/intermodal_2025_W51_Intermodal-Report-Week-51-2025.pdf",
       "bytes": 1060310,
       "sha256": "c9fac24f50115f7a8d67584cb55124800745db44cb69b19d05fa0cd0a095b456"
+    },
+    {
+      "path": "corpus/01-brokers/intermodal/2026/intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf",
+      "bytes": 1184495,
+      "sha256": "e8eeee218e07041a7a123b492340c132aa82098854f75a61d6b868027909d418"
     },
     {
       "path": "corpus/01-brokers/intermodal/2026/intermodal_2026_W02_Intermodal-Report-Week-02-2026.pdf",

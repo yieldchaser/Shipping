@@ -5412,3 +5412,11 @@ issue_date,report_week,sector,vessel_class,tenor,rate_usd_day_current,rate_usd_d
 2026-12-01,48,Dry Bulk,Supramax 58K,3YR TC,15000.0,15000.0,0.0%,0.0,12327.0,12692.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,Dry Bulk,Handysize 32K,1YR TC,13750.0,13750.0,0.0%,0.0,10543.0,12385.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
 2026-12-01,48,Dry Bulk,Handysize 32K,3YR TC,12000.0,12000.0,0.0%,0.0,10394.0,9740.0,intermodal_02_12_2026_intermodal_weekly_market_report_week_48_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Capesize 180K,1YR TC,41500.0,40000.0,3.8%,1500.0,25238.0,27014.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Capesize 180K,3YR TC,28500.0,27750.0,2.7%,750.0,21438.0,22572.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Panamax 76K,1YR TC,18000.0,17000.0,5.9%,1000.0,13226.0,15024.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Panamax 76K,3YR TC,15000.0,14500.0,3.4%,500.0,11048.0,12567.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Supramax 58K,1YR TC,18500.0,18500.0,0.0%,0.0,12798.0,15529.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Supramax 58K,3YR TC,15000.0,15000.0,0.0%,0.0,12327.0,12692.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Handysize 32K,1YR TC,14000.0,13750.0,1.8%,250.0,10543.0,12385.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-08,49,Dry Bulk,Handysize 32K,3YR TC,12000.0,12000.0,0.0%,0.0,10394.0,9740.0,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf

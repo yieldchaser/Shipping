@@ -685,3 +685,10 @@ issue_date,report_week,segment,unit,value_current,value_previous,pct_change_wow,
 2026-11-23,48,"2500 teu (1Y, geared)",usd/day,40586.0,40205.0,+0.9%,+20.0%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
 2026-11-23,48,"1700 teu (1Y, geared)",usd/day,36136.0,36155.0,-0.1%,+37.1%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
 2026-11-23,48,"1100 teu (1Y, geared)",usd/day,17711.0,17723.0,-0.1%,+9.0%,corpus/01-brokers/banchero_costa/2026/banchero_costa_02_12_2026_banchero_costa_weekly_market_report_week_48_2026.pdf
+2026-11-30,49,ConTex,index,1701.0,1697.0,+0.2%,+14.5%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-11-30,49,"4250 teu (1Y, g’less)",usd/day,60335.0,60275.0,+0.1%,+18.5%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-11-30,49,"3500 teu (1Y, g’less)",usd/day,47670.0,47420.0,+0.5%,+14.3%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-11-30,49,"2700 teu (1Y, g’less)",usd/day,43593.0,43468.0,+0.3%,+22.6%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-11-30,49,"2500 teu (1Y, geared)",usd/day,40782.0,40586.0,+0.5%,+20.8%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-11-30,49,"1700 teu (1Y, geared)",usd/day,36409.0,36136.0,+0.8%,+39.1%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-11-30,49,"1100 teu (1Y, geared)",usd/day,17716.0,17711.0,+0.0%,+10.0%,corpus/01-brokers/banchero_costa/2026/banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
