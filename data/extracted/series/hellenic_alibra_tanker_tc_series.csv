@@ -7671,3 +7671,31 @@ issue_date,vessel_class,tenor,rate_usd_pdpr,eco_scrubber,trend,source_file
 2026-12-02,VLCC,2 YR,145000,False,down,2026-12-02_weekly-tanker-time-charter-estimates-december-2-2026.html
 2026-12-02,VLCC,3 YR,87500,True,down,2026-12-02_weekly-tanker-time-charter-estimates-december-2-2026.html
 2026-12-02,VLCC,5 YR,70000,True,down,2026-12-02_weekly-tanker-time-charter-estimates-december-2-2026.html
+2026-12-09,AFRA (115k dwt),1 YR,77500,False,up,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,AFRA (115k dwt),2 YR,60000,False,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,AFRA (115k dwt),3 YR,47500,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,AFRA (115k dwt),5 YR,42500,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,HANDY,1 YR,32000,False,up,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,HANDY,2 YR,25000,False,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,HANDY,3 YR,23000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,HANDY,5 YR,22500,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR1,1 YR,57500,False,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR1,2 YR,40000,False,down,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR1,3 YR,35000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR1,5 YR,36000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR2,1 YR,70000,False,up,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR2,2 YR,60000,False,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR2,3 YR,48500,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,LR2,5 YR,43500,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,MR IMO3,1 YR,31500,False,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,MR IMO3,2 YR,26500,False,down,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,MR IMO3,3 YR,28000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,MR IMO3,5 YR,26000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,SUEZ,1 YR,117500,False,up,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,SUEZ,2 YR,85000,False,down,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,SUEZ,3 YR,68500,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,SUEZ,5 YR,60000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,VLCC,1 YR,167500,False,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,VLCC,2 YR,125000,False,down,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,VLCC,3 YR,85000,True,down,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
+2026-12-09,VLCC,5 YR,80000,True,flat,2026-12-09_weekly-tanker-time-charter-estimates-december-9-2026.html
