@@ -1,0 +1,62 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-09_2026_12_09_the_intensification_of_el_nio__root",
+  "doc_id": "breakwave_insights_insights_2026-12-09_2026_12_09_the_intensification_of_el_nio",
+  "parent_id": null,
+  "title": "The intensification of El Niño",
+  "section_path": [
+    "The intensification of El Niño"
+  ],
+  "section_path_text": "The intensification of El Niño",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nBy Nikolaos Tagoulis\nThe intensification of El Niño has emerged as a growing concern for the shipping industry heading into 2027. The World Meteorological Organization identified the current El Niño as the strongest since modern records began in 1950, with conditions almost certain to persist throughout Q1 2027. While the phenomenon affects agricultural production, energy consumption and commodity trade flows, its impact on the Panama Canal warrants particular attention.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "lpg",
+    "container",
+    "atlantic",
+    "pacific",
+    "grain",
+    "crude_oil",
+    "products",
+    "gas",
+    "canal",
+    "could"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 977,
+  "source_path": "reports/breakwave/2026/2026-12-09_the-intensification-of-el-nio.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/9/the-intensification-of-el-nio",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-09_2026_12_09_the_intensification_of_el_nio__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-09_2026_12_09_the_intensification_of_el_nio",
+      "parent_id": "breakwave_insights_insights_2026-12-09_2026_12_09_the_intensification_of_el_nio__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "By Nikolaos Tagoulis\nThe intensification of El Niño has emerged as a growing concern for the shipping industry heading into 2027. The World Meteorological Organization identified the current El Niño as the strongest since modern records began in 1950, with conditions almost certain to persist throughout Q1 2027.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "lpg",
+        "container",
+        "atlantic",
+        "pacific",
+        "grain",
+        "crude_oil"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 975,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

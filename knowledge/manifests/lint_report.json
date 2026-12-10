@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T21:13:04Z",
-  "current_date": "2026-12-08",
+  "generated_at": "2026-12-10T00:15:43Z",
+  "current_date": "2026-12-10",
   "warning_count": 8,
   "high_severity_count": 4,
   "status_counts": {
@@ -41,7 +41,7 @@
             "avg_tone_score": -0.08,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-11-11"
+            "latest_date": "2026-12-09"
           },
           {
             "source": "breakwave",
@@ -55,7 +55,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-08"
+            "latest_date": "2026-12-09"
           }
         ],
         "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
@@ -81,24 +81,24 @@
           },
           {
             "source": "breakwave",
-            "avg_tone_score": 0.33,
+            "avg_tone_score": 0.12,
             "dominant_tone": "constructive",
-            "doc_count": 3,
+            "doc_count": 2,
             "latest_date": "2026-12-01"
           },
           {
             "source": "hellenic",
-            "avg_tone_score": 0.38,
+            "avg_tone_score": 0.25,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-08"
+            "latest_date": "2026-12-09"
           },
           {
             "source": "breakwave_insights",
             "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-08"
+            "latest_date": "2026-12-09"
           }
         ],
         "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
@@ -127,7 +127,7 @@
             "avg_tone_score": -0.08,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-11-11"
+            "latest_date": "2026-12-09"
           },
           {
             "source": "breakwave",
@@ -141,7 +141,7 @@
             "avg_tone_score": 0.75,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-08"
+            "latest_date": "2026-12-09"
           }
         ],
         "message": "VLCC and Suezmax shows recent tone divergence: breakwave_insights reads constructive while baltic reads cautiously_bearish."
@@ -151,7 +151,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 70 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 72 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -159,7 +159,7 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 70,
+        "age_days": 72,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,
@@ -182,14 +182,7 @@
             "avg_tone_score": 0.0,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
-          },
-          {
-            "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-08"
+            "latest_date": "2026-12-09"
           },
           {
             "source": "breakwave",
@@ -197,6 +190,13 @@
             "dominant_tone": "constructive",
             "doc_count": 6,
             "latest_date": "2026-12-08"
+          },
+          {
+            "source": "breakwave_insights",
+            "avg_tone_score": 0.75,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-09"
           },
           {
             "source": "baltic",
@@ -283,14 +283,14 @@
             "avg_tone_score": 0.0,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-02"
+            "latest_date": "2026-12-09"
           },
           {
             "source": "breakwave_insights",
             "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-08"
+            "latest_date": "2026-12-09"
           },
           {
             "source": "breakwave",
