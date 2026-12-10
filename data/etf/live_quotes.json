@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-10T04:05:21.279155+00:00",
+  "updated_at_utc": "2026-12-10T11:20:38.917590+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -15,8 +15,8 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 14.598,
-      "netAssets": 29926558.77,
+      "navPrice": 14.1088,
+      "netAssets": 28923531.85,
       "sharesOutstanding": 2050040,
       "extended": {
         "session": "after_hours",
@@ -29,11 +29,11 @@
         "ask": null,
         "spread_pct": null,
         "vs_regular_close_pct": -2.23,
-        "vs_nav_pct": -7.04,
+        "vs_nav_pct": -3.82,
         "quality": "thin",
         "quality_reasons": [
           "no two-sided quote",
-          "-7.0% vs NAV"
+          "-3.8% vs NAV"
         ],
         "source": "nasdaq"
       }
@@ -51,25 +51,25 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 827.879,
-      "netAssets": 111846451.51,
+      "navPrice": 797.1913,
+      "netAssets": 107700542.87,
       "sharesOutstanding": 135100,
       "extended": {
-        "session": "after_hours",
+        "session": "overnight",
         "session_label": "Global Trading Session",
-        "price": 794.93,
-        "trade_time_et": "Dec 9, 2026 7:30 PM ET",
-        "trade_time_utc": "2026-12-10T00:30:00+00:00",
-        "volume": 61,
-        "bid": null,
-        "ask": null,
-        "spread_pct": null,
-        "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -3.98,
+        "price": 765.1,
+        "trade_time_et": "Dec 10, 2026 1:21 AM ET",
+        "trade_time_utc": "2026-12-10T06:21:00+00:00",
+        "volume": 27,
+        "bid": 696.85,
+        "ask": 850.0,
+        "spread_pct": 19.8,
+        "vs_regular_close_pct": -3.75,
+        "vs_nav_pct": -4.03,
         "quality": "thin",
         "quality_reasons": [
-          "61 shares traded",
-          "no two-sided quote",
+          "27 shares traded",
+          "bid/ask spread 19.8%",
           "-4.0% vs NAV"
         ],
         "source": "nasdaq"
