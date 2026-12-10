@@ -1,12 +1,12 @@
 {
   "metadata": {
     "source_authority": "Fearnleys Weekly Report (fearnpulse.com/api/marketapi/TS)",
-    "updated_at_utc": "2026-09-10T18:22:45.051020+00:00",
+    "updated_at_utc": "2026-12-10T06:03:53.059064+00:00",
     "date_span": [
       "1985-01-04",
-      "2026-09-10"
+      "2026-12-09"
     ],
-    "total_dates": 14263,
+    "total_dates": 14347,
     "total_series": 34,
     "description": "Authoritative continuous dry bulk and tanker benchmark rates at full historical depth."
   },
@@ -21,9 +21,7 @@
       "first_date": "2004-01-14",
       "last_date": "2023-05-22",
       "row_count": 991,
-      "notes": "Historical benchmark MEG/Japan (TD3) transitioned to MEG/China (TD3C) around 2019-2020. Quoted in Worldscale points (15-140 WS), straddling both definitions (discontinued 2023-05).",
-      "historical_code": "TD3",
-      "straddle": true
+      "notes": "Historical benchmark MEG/Japan (TD3) transitioned to MEG/China (TD3C) around 2019-2020. Quoted in Worldscale points (15-140 WS), straddling both definitions (discontinued 2023-05)."
     },
     "2": {
       "tsid": 2,
@@ -57,8 +55,8 @@
       "unit": "worldscale",
       "status": "LIVE",
       "first_date": "2004-01-07",
-      "last_date": "2026-09-09",
-      "row_count": 1161,
+      "last_date": "2026-12-09",
+      "row_count": 1174,
       "notes": "TD20 crude benchmark (West Africa to UK-Continent), quoted in Worldscale points."
     },
     "5": {
@@ -129,8 +127,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2017-07-10",
-      "last_date": "2026-09-09",
-      "row_count": 403,
+      "last_date": "2026-12-09",
+      "row_count": 416,
       "notes": "Rates $23k-$145k/day. Far exceeds standard LR1 1Y TC ($30-35k/day); represents high-spec asset or LNGC."
     },
     "13": {
@@ -141,8 +139,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "1995-03-29",
-      "last_date": "2026-09-09",
-      "row_count": 1616,
+      "last_date": "2026-12-09",
+      "row_count": 1629,
       "notes": "Rates $15k-$110k/day. Far exceeds standard Handy 1Y TC ($14.5k/day); represents high-spec asset or VLGC."
     },
     "303": {
@@ -201,8 +199,8 @@
       "unit": "usd/bbl",
       "status": "LIVE",
       "first_date": "2020-04-17",
-      "last_date": "2026-08-10",
-      "row_count": 2227,
+      "last_date": "2026-12-09",
+      "row_count": 2243,
       "notes": "Brent crude front-month price ($59-$114/bbl)."
     },
     "5001": {
@@ -211,10 +209,10 @@
       "vessel_class": "FX",
       "route_code": null,
       "unit": "krw_per_usd",
-      "status": "DORMANT",
+      "status": "LIVE",
       "first_date": "1993-07-10",
-      "last_date": "2022-03-16",
-      "row_count": 10411,
+      "last_date": "2026-12-09",
+      "row_count": 10419,
       "notes": "Korean Won foreign exchange rate."
     },
     "5002": {
@@ -225,8 +223,8 @@
       "unit": "nok_per_usd",
       "status": "LIVE",
       "first_date": "1993-07-10",
-      "last_date": "2026-09-09",
-      "row_count": 11950,
+      "last_date": "2026-12-09",
+      "row_count": 12035,
       "notes": "Norwegian Krone foreign exchange rate."
     },
     "5003": {
@@ -237,8 +235,8 @@
       "unit": "usd_per_eur",
       "status": "LIVE",
       "first_date": "1993-07-10",
-      "last_date": "2026-09-09",
-      "row_count": 11891,
+      "last_date": "2026-12-09",
+      "row_count": 11976,
       "notes": "Euro foreign exchange rate."
     },
     "10001": {
@@ -249,8 +247,8 @@
       "unit": "usd/tonne",
       "status": "LIVE",
       "first_date": "1998-05-06",
-      "last_date": "2026-09-10",
-      "row_count": 7085,
+      "last_date": "2026-12-09",
+      "row_count": 7149,
       "notes": "Baltic C3 Capesize iron ore freight benchmark from Tubarao to Qingdao in USD/tonne."
     },
     "10002": {
@@ -261,8 +259,8 @@
       "unit": "usd/tonne",
       "status": "LIVE",
       "first_date": "1999-03-01",
-      "last_date": "2026-09-10",
-      "row_count": 6877,
+      "last_date": "2026-12-09",
+      "row_count": 6941,
       "notes": "Baltic C5 Capesize iron ore freight benchmark from Dampier to Qingdao in USD/tonne."
     },
     "10003": {
@@ -273,8 +271,8 @@
       "unit": "usd/tonne",
       "status": "LIVE",
       "first_date": "1999-03-01",
-      "last_date": "2026-09-10",
-      "row_count": 6877,
+      "last_date": "2026-12-09",
+      "row_count": 6941,
       "notes": "Baltic Capesize coal freight benchmark from Newcastle to Qingdao in USD/tonne."
     },
     "10010": {
@@ -285,8 +283,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2018-01-02",
-      "last_date": "2026-09-10",
-      "row_count": 2169,
+      "last_date": "2026-12-09",
+      "row_count": 2233,
       "notes": "Baltic P1A_82 Skaw-Gib transatlantic RV. Rate range $11.7k-$24.3k/day (median $17.4k). Corrected from mislabelled Capesize."
     },
     "10011": {
@@ -297,8 +295,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2018-01-02",
-      "last_date": "2026-09-10",
-      "row_count": 2169,
+      "last_date": "2026-12-09",
+      "row_count": 2233,
       "notes": "Baltic P2A_82 Skaw-Gib trip HK-S.Korea. Rate range $17.5k-$33.0k/day (median $24.9k). Corrected from mislabelled Capesize."
     },
     "10012": {
@@ -309,8 +307,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2018-01-02",
-      "last_date": "2026-09-10",
-      "row_count": 2169,
+      "last_date": "2026-12-09",
+      "row_count": 2233,
       "notes": "Baltic P3A_82 HK-S.Korea transpacific RV. Rate range $9.2k-$24.1k/day (median $16.8k). Corrected from mislabelled Capesize."
     },
     "10013": {
@@ -321,8 +319,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2018-01-02",
-      "last_date": "2026-09-10",
-      "row_count": 2169,
+      "last_date": "2026-12-09",
+      "row_count": 2233,
       "notes": "Baltic P4_82 HK-S.Korea to Skaw-Passero backhaul. Rate range $7.3k-$16.5k/day (median $10.8k). Corrected from mislabelled Capesize."
     },
     "11323": {
@@ -333,8 +331,8 @@
       "unit": "index",
       "status": "LIVE",
       "first_date": "1985-01-04",
-      "last_date": "2026-09-10",
-      "row_count": 10446,
+      "last_date": "2026-12-09",
+      "row_count": 10510,
       "notes": "Composite dry bulk shipping index (1,532 - 3,628 points)."
     },
     "12100": {
@@ -345,8 +343,8 @@
       "unit": "percent",
       "status": "LIVE",
       "first_date": "2024-01-23",
-      "last_date": "2026-08-06",
-      "row_count": 506,
+      "last_date": "2026-12-08",
+      "row_count": 528,
       "notes": "Benchmark interest rates in percent (3.6% - 4.5%)."
     },
     "120129": {
@@ -357,8 +355,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2023-05-02",
-      "last_date": "2026-09-10",
-      "row_count": 842,
+      "last_date": "2026-12-09",
+      "row_count": 906,
       "notes": "Baltic S1C US Gulf to China-Japan. Rate range $18.8k-$33.8k/day (median $28.4k). Corrected from mislabelled Panamax."
     },
     "120132": {
@@ -369,8 +367,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2023-05-02",
-      "last_date": "2026-09-10",
-      "row_count": 842,
+      "last_date": "2026-12-09",
+      "row_count": 906,
       "notes": "Baltic S4A US Gulf trip to Skaw-Passero (delivery USG). Peaked over 40kpd late 2023 (max 41,214), 34,757 on 2025-10-01."
     },
     "120133": {
@@ -381,8 +379,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2023-05-02",
-      "last_date": "2026-09-10",
-      "row_count": 842,
+      "last_date": "2026-12-09",
+      "row_count": 906,
       "notes": "Baltic S4B Skaw-Passero trip to US Gulf (delivery Continent). Max 20,675, 15,132 on 2025-10-01."
     },
     "120137": {
@@ -393,8 +391,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2023-05-02",
-      "last_date": "2026-09-10",
-      "row_count": 857,
+      "last_date": "2026-12-09",
+      "row_count": 921,
       "notes": "Baltic S10 South China trip via Indonesia to South China nickel/coal RV in USD/day. Rate range $7.5k-$17.9k/day."
     },
     "120654": {
@@ -405,8 +403,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2024-09-02",
-      "last_date": "2026-09-10",
-      "row_count": 507,
+      "last_date": "2026-12-09",
+      "row_count": 571,
       "notes": "Baltic C10_182 China-Japan transpacific RV. Rate range $16.4k-$63.2k/day (median $31.4k). Corrected from mislabelled Supramax."
     },
     "120655": {
@@ -417,8 +415,8 @@
       "unit": "usd/day",
       "status": "LIVE",
       "first_date": "2024-09-02",
-      "last_date": "2026-09-10",
-      "row_count": 507,
+      "last_date": "2026-12-09",
+      "row_count": 571,
       "notes": "Baltic C9_182 Continent/Med trip China-Japan fronthaul. Rate range $41.1k-$93.1k/day (median $55.6k). Corrected from mislabelled Supramax."
     }
   }
