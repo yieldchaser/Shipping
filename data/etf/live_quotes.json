@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-09T22:33:04.444911+00:00",
+  "updated_at_utc": "2026-12-10T01:10:31.270558+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -19,20 +19,21 @@
       "netAssets": 29926558.77,
       "sharesOutstanding": 2050040,
       "extended": {
-        "session": "after_hours",
-        "session_label": "Global Trading Session",
-        "price": 14.78,
-        "trade_time_et": "Dec 9, 2026 5:33 PM ET",
-        "trade_time_utc": "2026-12-09T22:33:00+00:00",
-        "volume": 1550,
+        "session": "extended",
+        "session_label": "Closed",
+        "price": 13.96,
+        "trade_time_et": "Dec 9, 2026",
+        "trade_time_utc": null,
+        "volume": 351614,
         "bid": 12.31,
         "ask": 16.08,
         "spread_pct": 26.56,
-        "vs_regular_close_pct": 6.48,
-        "vs_nav_pct": 1.25,
+        "vs_regular_close_pct": 0.58,
+        "vs_nav_pct": -4.37,
         "quality": "thin",
         "quality_reasons": [
-          "bid/ask spread 26.6%"
+          "bid/ask spread 26.6%",
+          "-4.4% vs NAV"
         ],
         "source": "nasdaq"
       }
@@ -54,22 +55,21 @@
       "netAssets": 111846451.51,
       "sharesOutstanding": 135100,
       "extended": {
-        "session": "after_hours",
-        "session_label": "Global Trading Session",
-        "price": 803.0,
-        "trade_time_et": "Dec 9, 2026 5:33 PM ET",
-        "trade_time_utc": "2026-12-09T22:33:00+00:00",
-        "volume": 15,
+        "session": "extended",
+        "session_label": "Closed",
+        "price": 789.06,
+        "trade_time_et": "Dec 9, 2026",
+        "trade_time_utc": null,
+        "volume": 33514,
         "bid": 730.0,
         "ask": 813.73,
         "spread_pct": 10.85,
-        "vs_regular_close_pct": 1.02,
-        "vs_nav_pct": -3.01,
+        "vs_regular_close_pct": -0.74,
+        "vs_nav_pct": -4.69,
         "quality": "thin",
         "quality_reasons": [
-          "15 shares traded",
           "bid/ask spread 10.8%",
-          "-3.0% vs NAV"
+          "-4.7% vs NAV"
         ],
         "source": "nasdaq"
       }
