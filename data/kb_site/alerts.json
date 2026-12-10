@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-09 18:47:57.528670",
+ "generated_utc": "2026-12-10 20:47:26.746954",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
-  "total": 17,
+  "total": 21,
   "by_type": {
-   "cycle_zone_change": 5,
-   "cycle_prob_cross": 5,
+   "cycle_zone_change": 7,
+   "cycle_prob_cross": 7,
    "wording_shift_mined": 4,
    "wording_shift": 2,
    "dispersion_spike": 1
@@ -14,36 +14,38 @@
   "by_segment": {
    "aframax": 3,
    "all_shipping": 2,
+   "dry_bulk": 2,
    "suezmax": 2,
    "tanker": 2,
    "vlcc": 3,
+   "vlgc": 2,
    "capesize": 1,
    "mr_clean": 4
   }
  },
  "sentiment_leads": {
   "capesize": {
-   "rho_tone_vs_fwd13w": 0.111,
-   "rho_tone_vs_cur13w": -0.114,
+   "rho_tone_vs_fwd13w": 0.113,
+   "rho_tone_vs_cur13w": -0.117,
    "best_lag_weeks": 0,
-   "best_rho": 0.111,
-   "n_weeks": 575,
+   "best_rho": 0.113,
+   "n_weeks": 576,
    "read": "tone leads/confirms forward 13w returns"
   },
   "panamax": {
-   "rho_tone_vs_fwd13w": -0.05,
-   "rho_tone_vs_cur13w": -0.057,
+   "rho_tone_vs_fwd13w": -0.051,
+   "rho_tone_vs_cur13w": -0.053,
    "best_lag_weeks": 4,
-   "best_rho": -0.097,
-   "n_weeks": 572,
+   "best_rho": -0.093,
+   "n_weeks": 573,
    "read": "weak / no clear lead-lag"
   },
   "supramax": {
-   "rho_tone_vs_fwd13w": 0.019,
-   "rho_tone_vs_cur13w": -0.079,
+   "rho_tone_vs_fwd13w": 0.014,
+   "rho_tone_vs_cur13w": -0.082,
    "best_lag_weeks": -4,
-   "best_rho": -0.062,
-   "n_weeks": 557,
+   "best_rho": -0.063,
+   "n_weeks": 558,
    "read": "weak / no clear lead-lag"
   },
   "handysize": {
@@ -58,12 +60,12 @@
    "rho_tone_vs_fwd13w": 0.046,
    "rho_tone_vs_cur13w": -0.158,
    "best_lag_weeks": 1,
-   "best_rho": 0.077,
+   "best_rho": 0.076,
    "n_weeks": 418,
    "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
   },
   "suezmax": {
-   "rho_tone_vs_fwd13w": -0.02,
+   "rho_tone_vs_fwd13w": -0.019,
    "rho_tone_vs_cur13w": -0.147,
    "best_lag_weeks": 4,
    "best_rho": -0.153,
@@ -72,17 +74,17 @@
   },
   "aframax": {
    "rho_tone_vs_fwd13w": 0.141,
-   "rho_tone_vs_cur13w": -0.234,
+   "rho_tone_vs_cur13w": -0.237,
    "best_lag_weeks": -1,
-   "best_rho": 0.161,
+   "best_rho": 0.16,
    "n_weeks": 417,
    "read": "tone leads/confirms forward 13w returns"
   },
   "mr_clean": {
-   "rho_tone_vs_fwd13w": 0.048,
-   "rho_tone_vs_cur13w": -0.08,
+   "rho_tone_vs_fwd13w": 0.046,
+   "rho_tone_vs_cur13w": -0.079,
    "best_lag_weeks": -4,
-   "best_rho": 0.089,
+   "best_rho": 0.087,
    "n_weeks": 660,
    "read": "weak / no clear lead-lag"
   },
@@ -91,15 +93,15 @@
    "rho_tone_vs_cur13w": -0.163,
    "best_lag_weeks": 0,
    "best_rho": 0.071,
-   "n_weeks": 407,
+   "n_weeks": 408,
    "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
   },
   "vlgc": {
-   "rho_tone_vs_fwd13w": 0.133,
+   "rho_tone_vs_fwd13w": 0.134,
    "rho_tone_vs_cur13w": -0.107,
    "best_lag_weeks": 0,
-   "best_rho": 0.133,
-   "n_weeks": 391,
+   "best_rho": 0.134,
+   "n_weeks": 392,
    "read": "tone leads/confirms forward 13w returns"
   },
   "container": {
@@ -506,37 +508,37 @@
    "trough_phrases": [
     {
      "phrase": "positive sentiment",
-     "log_odds": 1.47,
+     "log_odds": 1.44,
      "n_trough": 4,
      "n_peak": 0
     },
     {
      "phrase": "upside potential",
-     "log_odds": 1.47,
+     "log_odds": 1.44,
      "n_trough": 4,
      "n_peak": 0
     },
     {
      "phrase": "possible upside",
-     "log_odds": 1.25,
+     "log_odds": 1.21,
      "n_trough": 3,
      "n_peak": 0
     },
     {
      "phrase": "steady enquiry",
-     "log_odds": 1.25,
+     "log_odds": 1.21,
      "n_trough": 7,
      "n_peak": 1
     },
     {
      "phrase": "some upside",
-     "log_odds": 1.25,
+     "log_odds": 1.21,
      "n_trough": 3,
      "n_peak": 0
     },
     {
      "phrase": "marginally improved",
-     "log_odds": 1.25,
+     "log_odds": 1.21,
      "n_trough": 3,
      "n_peak": 0
     }
@@ -544,37 +546,37 @@
    "peak_phrases": [
     {
      "phrase": "more balanced",
-     "log_odds": 1.93,
+     "log_odds": 1.96,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "aframax floor",
-     "log_odds": 1.93,
+     "log_odds": 1.96,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "will hold",
-     "log_odds": 1.53,
+     "log_odds": 1.56,
      "n_peak": 3,
      "n_trough": 0
     },
     {
      "phrase": "uncertain itineraries",
-     "log_odds": 1.53,
+     "log_odds": 1.56,
      "n_peak": 3,
      "n_trough": 0
     },
     {
      "phrase": "rates surge",
-     "log_odds": 1.53,
+     "log_odds": 1.56,
      "n_peak": 3,
      "n_trough": 0
     },
     {
      "phrase": "saw rates surge",
-     "log_odds": 1.53,
+     "log_odds": 1.56,
      "n_peak": 3,
      "n_trough": 0
     }
@@ -901,10 +903,10 @@
    "segment": "aframax",
    "as_of": "2026-12-11",
    "title": "Aframax Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.388 P(peak)=0.612.",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.373 P(peak)=0.627.",
    "evidence": [
-    "P(trough) crossed to 0.388",
-    "P(peak) crossed to 0.612"
+    "P(trough) crossed to 0.373",
+    "P(peak) crossed to 0.627"
    ],
    "links": []
   },
@@ -915,9 +917,9 @@
    "segment": "aframax",
    "as_of": "2026-12-11",
    "title": "Aframax P(peak) crossed 0.6",
-   "detail": "P(peak) 0.42 -> 0.61 (zone Distribute).",
+   "detail": "P(peak) 0.42 -> 0.63 (zone Distribute).",
    "evidence": [
-    "P(peak) moved from 0.42 to 0.61"
+    "P(peak) moved from 0.42 to 0.63"
    ],
    "links": []
   },
@@ -928,10 +930,10 @@
    "segment": "all_shipping",
    "as_of": "2026-12-11",
    "title": "All Shipping Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.389 P(peak)=0.611.",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.372 P(peak)=0.628.",
    "evidence": [
-    "P(trough) crossed to 0.389",
-    "P(peak) crossed to 0.611"
+    "P(trough) crossed to 0.372",
+    "P(peak) crossed to 0.628"
    ],
    "links": []
   },
@@ -942,9 +944,36 @@
    "segment": "all_shipping",
    "as_of": "2026-12-11",
    "title": "All Shipping P(peak) crossed 0.6",
-   "detail": "P(peak) 0.57 -> 0.61 (zone Distribute).",
+   "detail": "P(peak) 0.57 -> 0.63 (zone Distribute).",
    "evidence": [
-    "P(peak) moved from 0.57 to 0.61"
+    "P(peak) moved from 0.57 to 0.63"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-dry_bulk-2026-12-11-zone",
+   "type": "cycle_zone_change",
+   "severity": "high",
+   "segment": "dry_bulk",
+   "as_of": "2026-12-11",
+   "title": "Dry Bulk Cycle Compass moved Hold -> Distribute",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.374 P(peak)=0.626.",
+   "evidence": [
+    "P(trough) crossed to 0.374",
+    "P(peak) crossed to 0.626"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-dry_bulk-2026-12-11-peakcross",
+   "type": "cycle_prob_cross",
+   "severity": "medium",
+   "segment": "dry_bulk",
+   "as_of": "2026-12-11",
+   "title": "Dry Bulk P(peak) crossed 0.6",
+   "detail": "P(peak) 0.59 -> 0.63 (zone Distribute).",
+   "evidence": [
+    "P(peak) moved from 0.59 to 0.63"
    ],
    "links": []
   },
@@ -955,10 +984,10 @@
    "segment": "suezmax",
    "as_of": "2026-12-11",
    "title": "Suezmax Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.37 P(peak)=0.63.",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.347 P(peak)=0.653.",
    "evidence": [
-    "P(trough) crossed to 0.37",
-    "P(peak) crossed to 0.63"
+    "P(trough) crossed to 0.347",
+    "P(peak) crossed to 0.653"
    ],
    "links": []
   },
@@ -969,9 +998,9 @@
    "segment": "suezmax",
    "as_of": "2026-12-11",
    "title": "Suezmax P(peak) crossed 0.6",
-   "detail": "P(peak) 0.59 -> 0.63 (zone Distribute).",
+   "detail": "P(peak) 0.59 -> 0.65 (zone Distribute).",
    "evidence": [
-    "P(peak) moved from 0.59 to 0.63"
+    "P(peak) moved from 0.59 to 0.65"
    ],
    "links": []
   },
@@ -982,10 +1011,10 @@
    "segment": "tanker",
    "as_of": "2026-12-11",
    "title": "Tanker Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.39 P(peak)=0.61.",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.366 P(peak)=0.634.",
    "evidence": [
-    "P(trough) crossed to 0.39",
-    "P(peak) crossed to 0.61"
+    "P(trough) crossed to 0.366",
+    "P(peak) crossed to 0.634"
    ],
    "links": []
   },
@@ -996,9 +1025,9 @@
    "segment": "tanker",
    "as_of": "2026-12-11",
    "title": "Tanker P(peak) crossed 0.6",
-   "detail": "P(peak) 0.59 -> 0.61 (zone Distribute).",
+   "detail": "P(peak) 0.59 -> 0.63 (zone Distribute).",
    "evidence": [
-    "P(peak) moved from 0.59 to 0.61"
+    "P(peak) moved from 0.59 to 0.63"
    ],
    "links": []
   },
@@ -1009,10 +1038,10 @@
    "segment": "vlcc",
    "as_of": "2026-12-11",
    "title": "Vlcc Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.399 P(peak)=0.601.",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.38 P(peak)=0.62.",
    "evidence": [
-    "P(trough) crossed to 0.399",
-    "P(peak) crossed to 0.601"
+    "P(trough) crossed to 0.38",
+    "P(peak) crossed to 0.62"
    ],
    "links": []
   },
@@ -1023,6 +1052,33 @@
    "segment": "vlcc",
    "as_of": "2026-12-11",
    "title": "Vlcc P(peak) crossed 0.6",
+   "detail": "P(peak) 0.59 -> 0.62 (zone Distribute).",
+   "evidence": [
+    "P(peak) moved from 0.59 to 0.62"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-vlgc-2026-12-11-zone",
+   "type": "cycle_zone_change",
+   "severity": "high",
+   "segment": "vlgc",
+   "as_of": "2026-12-11",
+   "title": "Vlgc Cycle Compass moved Hold -> Distribute",
+   "detail": "Zone changed from Hold to Distribute; P(trough)=0.397 P(peak)=0.603.",
+   "evidence": [
+    "P(trough) crossed to 0.397",
+    "P(peak) crossed to 0.603"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-vlgc-2026-12-11-peakcross",
+   "type": "cycle_prob_cross",
+   "severity": "medium",
+   "segment": "vlgc",
+   "as_of": "2026-12-11",
+   "title": "Vlgc P(peak) crossed 0.6",
    "detail": "P(peak) 0.59 -> 0.60 (zone Distribute).",
    "evidence": [
     "P(peak) moved from 0.59 to 0.60"
@@ -1030,11 +1086,11 @@
    "links": []
   },
   {
-   "id": "b-capesize-2026-12-07-mined-peak",
+   "id": "b-capesize-2026-12-10-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "capesize",
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-10",
    "title": "Capesize units hit mined 'peak' phrases",
    "detail": "3 recent unit(s) contain a phrase the cycle model associates with peak turns: 'much firmer'; 'firmer more'; 'firmer more than'",
    "evidence": [
@@ -1049,11 +1105,11 @@
    ]
   },
   {
-   "id": "b-vlcc-2026-12-07-mined-peak",
+   "id": "b-vlcc-2026-12-10-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "vlcc",
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-10",
    "title": "VLCC units hit mined 'peak' phrases",
    "detail": "2 recent unit(s) contain a phrase the cycle model associates with peak turns: 'already tight'; 'further improvement sentiment'; 'improvement sentiment'",
    "evidence": [
@@ -1066,11 +1122,11 @@
    ]
   },
   {
-   "id": "b-aframax-2026-12-07-mined-peak",
+   "id": "b-aframax-2026-12-09-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "aframax",
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-09",
    "title": "Aframax units hit mined 'peak' phrases",
    "detail": "3 recent unit(s) contain a phrase the cycle model associates with peak turns: 'very firm'; 'sharp correction'; 'expect firm'",
    "evidence": [
@@ -1085,13 +1141,13 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-05-bottom",
+   "id": "b-mr_clean-2026-12-07-bottom",
    "type": "wording_shift",
    "severity": "high",
    "segment": "mr_clean",
-   "as_of": "2026-12-05",
+   "as_of": "2026-12-07",
    "title": "MR/LR1 broker wording shifted toward 'bottom/floor/oversold' family",
-   "detail": "share of recent units (last 4w) 24% vs 7% in the prior 12w (n=58 recent).",
+   "detail": "share of recent units (last 4w) 25% vs 7% in the prior 12w (n=57 recent).",
    "evidence": [
     "k. A flurry of enquiry on Tuesday saw owners solidify a new floor around WS365-370 levels, where we remain. That said, with the list tighter and bad weather rolling in, it does not",
     "d further to WS210-220 midweek as the market looked for the floor. As the week draws to a close, tonnage is opening in the Med, and Aframaxes bottoming out should lend some support",
@@ -1104,13 +1160,13 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-05-peak",
+   "id": "b-mr_clean-2026-12-07-peak",
    "type": "wording_shift",
    "severity": "high",
    "segment": "mr_clean",
-   "as_of": "2026-12-05",
+   "as_of": "2026-12-07",
    "title": "MR/LR1 broker wording shifted toward 'peak/top/overheated' family",
-   "detail": "share of recent units (last 4w) 24% vs 8% in the prior 12w (n=58 recent).",
+   "detail": "share of recent units (last 4w) 25% vs 8% in the prior 12w (n=57 recent).",
    "evidence": [
     "General MR sentiment remains subdued, with downward corrections occurring this week whilst differentials are still wide open. It remains a position, grade, and options game for now",
     "he region then softened aggressively, which brought a sharp correction to WS250-260. Levels slipped further to WS210-220 midweek as the market looked for the floor. As the week dra",
@@ -1123,11 +1179,11 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-05-mined-peak",
+   "id": "b-mr_clean-2026-12-07-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "mr_clean",
-   "as_of": "2026-12-05",
+   "as_of": "2026-12-07",
    "title": "MR/LR1 units hit mined 'peak' phrases",
    "detail": "2 recent unit(s) contain a phrase the cycle model associates with peak turns: 'softer sentiment'; 'remain tight'; 'remains firm'",
    "evidence": [
@@ -1146,9 +1202,9 @@
    "segment": "mr_clean",
    "as_of": "2026-12-05/2026-12-11",
    "title": "MR/LR1 cross-broker dispersion spike",
-   "detail": "weekly dispersion 1.41 vs trailing median 0.29 (>=2x).",
+   "detail": "weekly dispersion 1.00 vs trailing median 0.29 (>=2x).",
    "evidence": [
-    "dispersion 1.41 vs median 0.29"
+    "dispersion 1.00 vs median 0.29"
    ],
    "links": []
   }

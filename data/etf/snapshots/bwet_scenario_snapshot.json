@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-10T05:05:20.152153+00:00",
+  "generation_timestamp_utc": "2026-12-10T20:47:08.110464+00:00",
   "fund_symbol": "BWET",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
   "holdings_snapshot_as_of_date": "2026-12-10",
@@ -20,8 +20,8 @@
     "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-10.csv",
     "expected_registry_sha256": "7cccc0d67b3b5de48052dfcddd0a5d1c3dde75cb29e9f7f8206bf97fee1551a8",
     "computed_archive_sha256": "7cccc0d67b3b5de48052dfcddd0a5d1c3dde75cb29e9f7f8206bf97fee1551a8",
-    "snapshot_content_sha256": "19ea80a80b65c8bbf1ada13d65e6a764707cec16f0fce071e8eeeb55a0a21dcf",
-    "manifest_snapshot_sha256": "19ea80a80b65c8bbf1ada13d65e6a764707cec16f0fce071e8eeeb55a0a21dcf",
+    "snapshot_content_sha256": "91212c547c40a10ace984e62f36158ffd499d6b9b5a8f91ec6de9614002257bd",
+    "manifest_snapshot_sha256": "91212c547c40a10ace984e62f36158ffd499d6b9b5a8f91ec6de9614002257bd",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
@@ -29,7 +29,7 @@
     "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-10T05:05:20.152153+00:00"
+    "reference_time_utc": "2026-12-10T20:47:08.110464+00:00"
   },
   "baseline": {
     "as_of_date": "2026-12-10",
