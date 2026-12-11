@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-10T00:55:29.582230+00:00",
-  "brief_date": "2026-12-10",
+  "generated_at": "2026-12-11T02:44:03.175840+00:00",
+  "brief_date": "2026-12-11",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
         "name": "Capesize 5TC FFA 180kt Timecharter Average M Dec 26",
         "ticker": "C5TCM Z26 INDEX",
         "lots": 135.0,
-        "price": 41179.0,
-        "market_value": 5559165.0,
-        "weight": 19.1
+        "price": 41546.0,
+        "market_value": 5608710.0,
+        "weight": 19.39
       },
       "next_contract": {
         "name": "Capesize 5TC 180kt Timecharter Average M Jan 27",
         "ticker": "C5TCM F27 FISF INDEX",
-        "lots": 105.0,
-        "price": 31336.0,
-        "market_value": 3290280.0,
-        "weight": 11.31
+        "lots": 110.0,
+        "price": 31368.0,
+        "market_value": 3450480.0,
+        "weight": 11.93
       },
-      "implied_roll_yield_pct": 23.9,
+      "implied_roll_yield_pct": 24.5,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $41,179/day (23.9% monthly backwardation carry between the nearest same-class expiries).",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 23.9% per month, if the curve stays unchanged.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $41,546/day (24.5% monthly backwardation carry between the nearest same-class expiries).",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 24.5% per month, if the curve stays unchanged.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap 3.50%/yr per the SEC prospectus).",
       "total_active_contracts": 12
     },
@@ -31,22 +31,22 @@
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26",
         "ticker": "DD3CM Z26 INDEX",
         "lots": 137.0,
-        "price": 199.117,
-        "market_value": 27279029.0,
-        "weight": 24.43
+        "price": 198.057,
+        "market_value": 27133809.0,
+        "weight": 25.19
       },
       "next_contract": {
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
         "ticker": "DD3CM F27 INDEX",
-        "lots": 175.0,
-        "price": 175.25,
-        "market_value": 30668750.0,
-        "weight": 27.47
+        "lots": 195.0,
+        "price": 165.0,
+        "market_value": 32175000.0,
+        "weight": 29.87
       },
-      "implied_roll_yield_pct": 11.99,
+      "implied_roll_yield_pct": 16.69,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26 settling above 199.117 USD/MT (12.0% monthly backwardation carry between the nearest same-class expiries).",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 12.0% per month, if the curve stays unchanged.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26 settling above 198.057 USD/MT (16.7% monthly backwardation carry between the nearest same-class expiries).",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 16.7% per month, if the curve stays unchanged.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap 3.50%/yr per the SEC prospectus).",
       "total_active_contracts": 8
     }
@@ -75,67 +75,67 @@
   ],
   "market_snapshot": {
     "bdi": {
-      "value": 3336.0,
-      "z_score_252d": 1.418,
-      "pctl_5y": 0.983,
-      "regime": "DISTRIBUTION",
-      "regime_emoji": "FLAT",
-      "ma200": 2793.1,
-      "roc60": -0.71
+      "value": 3357.0,
+      "z_score_252d": 1.449,
+      "pctl_5y": 0.987,
+      "regime": "EXPANSION",
+      "regime_emoji": "UP",
+      "ma200": 2799.3,
+      "roc60": 0.9
     },
     "capesize": {
-      "value": 5318.0,
-      "z_score_252d": 1.224,
-      "pctl_5y": 0.977,
+      "value": 5344.0,
+      "z_score_252d": 1.248,
+      "pctl_5y": 0.98,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 4392.1,
-      "roc60": -6.49
+      "ma200": 4403.2,
+      "roc60": -4.78
     },
     "panamax": {
-      "value": 2545.0,
-      "z_score_252d": 1.658,
+      "value": 2553.0,
+      "z_score_252d": 1.667,
       "pctl_5y": 1.0,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 2160.2,
-      "roc60": 7.66
+      "ma200": 2163.5,
+      "roc60": 9.81
     },
     "supramax": {
-      "value": 1897.0,
-      "z_score_252d": 1.388,
+      "value": 1922.0,
+      "z_score_252d": 1.468,
       "pctl_5y": 1.0,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1625.7,
-      "roc60": 9.27
+      "ma200": 1629.0,
+      "roc60": 9.95
     },
     "handysize": {
-      "value": 1137.0,
-      "z_score_252d": 2.059,
-      "pctl_5y": 0.875,
+      "value": 1142.0,
+      "z_score_252d": 2.069,
+      "pctl_5y": 0.878,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 902.5,
-      "roc60": 19.94
+      "ma200": 904.5,
+      "roc60": 18.83
     },
     "clean_tanker": {
-      "value": 2772.0,
-      "z_score_252d": 1.803,
-      "pctl_5y": 0.993,
+      "value": 2854.0,
+      "z_score_252d": 1.912,
+      "pctl_5y": 0.996,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1836.1,
-      "roc60": 47.92
+      "ma200": 1846.1,
+      "roc60": 50.53
     },
     "dirty_tanker": {
-      "value": 5204.0,
-      "z_score_252d": 1.144,
-      "pctl_5y": 0.973,
+      "value": 5198.0,
+      "z_score_252d": 1.132,
+      "pctl_5y": 0.972,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 3634.8,
-      "roc60": 15.67
+      "ma200": 3651.3,
+      "roc60": 12.66
     }
   },
   "vessel_classes": {
@@ -145,11 +145,11 @@
       "positioning_bias": "NEUTRAL",
       "confidence_score": 0.45,
       "confluence_note": "No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
-      "summary": "Dry Bulk rates are high but stalling at 3,336, above their usual range, down 1% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
+      "summary": "Dry Bulk rates are rising at 3,357, above their usual range, up 1% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
       "key_signals": [
-        "Quant: BDI value=3336.0, z=+1.42sigma, 5Y percentile=98.3%.",
+        "Quant: BDI value=3357.0, z=+1.45sigma, 5Y percentile=98.7%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
-        "Cross-check: CAPESIZE value=5318.0, z=+1.22sigma.",
+        "Cross-check: CAPESIZE value=5344.0, z=+1.25sigma.",
         "Latest report 2026-12-08: momentum=neutral, fundamentals=neutral."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
@@ -168,15 +168,15 @@
     },
     "tanker": {
       "confluence_type": "BULL_CONFLUENCE",
-      "momentum_grade": "UP",
+      "momentum_grade": "STRONG_UP",
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
       "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
-      "summary": "Tanker rates are rising at 2,772, above their usual range, up 48% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
+      "summary": "Tanker rates are rising at 2,854, above their usual range, up 51% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
       "key_signals": [
-        "Quant: CLEAN_TANKER value=2772.0, z=+1.47sigma, 5Y percentile=99.3%.",
+        "Quant: CLEAN_TANKER value=2854.0, z=+1.52sigma, 5Y percentile=99.6%.",
         "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
-        "Cross-check: DIRTY_TANKER value=5204.0, z=+1.14sigma.",
+        "Cross-check: DIRTY_TANKER value=5198.0, z=+1.13sigma.",
         "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
