@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10 20:47:53.195487",
+ "generated_utc": "2026-12-11 21:48:12.556041",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 107,
@@ -1198,8 +1198,8 @@
      "last_dir": 0.0
     },
     "Fearnleys Research": {
-     "n_units": 8,
-     "first_bull": null,
+     "n_units": 28,
+     "first_bull": "2026-05-28",
      "first_bear": "2026-01-29",
      "last_dir": -0.25
     },
@@ -2696,26 +2696,26 @@
      },
      {
       "date": "2024-08-16",
-      "P_trough": 0.498,
-      "P_peak": 0.502,
+      "P_trough": 0.566,
+      "P_peak": 0.434,
       "zone": "Hold"
      },
      {
       "date": "2024-08-30",
-      "P_trough": 0.463,
-      "P_peak": 0.537,
+      "P_trough": 0.462,
+      "P_peak": 0.538,
       "zone": "Hold"
      },
      {
       "date": "2024-09-13",
-      "P_trough": 0.476,
-      "P_peak": 0.524,
+      "P_trough": 0.474,
+      "P_peak": 0.526,
       "zone": "Hold"
      },
      {
       "date": "2024-09-27",
-      "P_trough": 0.487,
-      "P_peak": 0.513,
+      "P_trough": 0.485,
+      "P_peak": 0.515,
       "zone": "Hold"
      }
     ]
@@ -5804,25 +5804,25 @@
      "date": "2020-11-13",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The Keystone XL pipeline is an expansion of the existing Keystone pipeline that brings heavy crude oil from the oil sand fields in Western Canada to the Mid-Western states and to the U.S. Gulf coast. "
+     "text": "During the campaign, Mr. Biden has indicated that he would revoke the permit for the Keystone XL pipeline. The Canadian government is trying to convince the incoming administration to let the project "
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "For Canadian crude oil producers, the Keystone XL is a critical export route that would allow them to increase production further. The country has tried to develop efficient export routes to various c"
+     "date": "2020-11-20",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-20_tanker-report-week-47_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, owners were able to maintain the firming trend of the previous week and rates gained around five to six points for 75,000mt to sit now in the low WS80s. It was a s"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "As the top graph shows, Canadian crude oil production expanded gradually over the last decade, until Covid-19 hit earlier this year. Due to pipeline capacity shortages, producers had to resort to more"
+     "date": "2020-11-27",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-27_tanker-report-week-48_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers held the upper hand and were able to squeeze down rates from low WS80s to mid WS70s. Similarly, in the LR1 trade, rates for 55,000mt to Japan drifted do"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The second graph shows that virtually all of Canadian exports are for the U.S. The majority of the exports are to PADD II (Midwest) and growing volumes are heading to PADD III (U.S. Gulf) to replace V"
+     "date": "2020-12-04",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-12-04_tanker-report-week-49_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers have managed to squeeze rates down further with the market for 75,000mt starting the week in the very low WS70s before Idemitsu covered at WS67.5. Today"
     }
    ],
    "source_timeline": {
@@ -5839,10 +5839,10 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 22,
+     "n_units": 18,
      "first_bull": "2020-10-09",
      "first_bear": "2020-10-09",
-     "last_dir": 0.0
+     "last_dir": 0.75
     },
     "Signal": {
      "n_units": 2,
@@ -8486,7 +8486,7 @@
      "date": "2025-01-17",
      "source": "Gibson",
      "source_ref": "gibson/2025/gibson_2025-01-17_a-lot-can-happen-in-a-week.md",
-     "text": "On Suezmaxes, CPC has firmed this week with ws 90 paid, albeit on an early position where the charterer was limited for options. Prompt availability in the East Med has been cut down throughout the we"
+     "text": "Unquestionably, the latest OFAC sanctions target a significant share of Russian export capacity. For Suezmaxes and Aframaxes/LR2s, we are talking about 1.4 mbd of export capacity, assuming an Ust Luga"
     }
    ],
    "source_timeline": {
@@ -8527,10 +8527,10 @@
      "last_dir": 0.25
     },
     "Fearnleys Research": {
-     "n_units": 3,
-     "first_bull": null,
-     "first_bear": null,
-     "last_dir": 0.0
+     "n_units": 18,
+     "first_bull": "2025-03-28",
+     "first_bear": "2025-03-28",
+     "last_dir": 0.25
     },
     "Gibson": {
      "n_units": 64,
@@ -9117,10 +9117,10 @@
      "last_dir": -0.25
     },
     "Fearnleys Research": {
-     "n_units": 4,
-     "first_bull": null,
-     "first_bear": "2025-04-30",
-     "last_dir": -0.25
+     "n_units": 19,
+     "first_bull": "2025-03-28",
+     "first_bear": "2025-03-28",
+     "last_dir": 0.0
     },
     "Gibson": {
      "n_units": 66,
@@ -9918,15 +9918,15 @@
     },
     {
      "date": "2020-09-18",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "There are a few glimmers of hope for tanker owners in the BP outlook. Firstly, they expect that U.S. shale will rebound from Covid-19 and take market share from OPEC until the early 2030s, when shale "
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-09-18_tanker-report-week-38_tanker.md",
+     "text": "Another lacklustre week has seen a slight downturn in rates for most of the routes. The Middle East market has seen rates drop two to three points as 270,000mt AG/China is now W35, while 280,000mt to "
     },
     {
      "date": "2020-09-18",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "At first glance, the picture looks bleak for the crude oil tanker industry: lower oil demand, concentrated in Asia will reduce the need for tanker transportation. If oil producers start to compete for"
+     "text": "On Monday, 14 September, BP published its annual energy outlook for 2020. In this outlook, BP outlines three alternative energy scenarios looking ahead to 2050. BP stresses that they are not trying to"
     }
    ],
    "source_timeline": {
@@ -9943,7 +9943,7 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 36,
+     "n_units": 40,
      "first_bull": "2020-10-30",
      "first_bear": "2020-06-19",
      "last_dir": -0.25
