@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-06-25",
-    "composite_iaci": null,
-    "shanghai_nehru_port": 2288.0,
-    "shanghai_tanjung_pelepas": 1618.0,
-    "shanghai_singapore": 1136.0,
-    "shanghai_yokohama": 924.0,
-    "jakarta_shanghai": 80.0,
-    "busan_shanghai": 59.0,
-    "ho_chi_minh_shanghai": 65.0,
-    "yokohama_shanghai": 78.0
-  },
-  {
     "date": "2026-07-02",
     "composite_iaci": null,
     "shanghai_nehru_port": 2155.0,
@@ -285,6 +273,18 @@
     "jakarta_shanghai": 117.0,
     "busan_shanghai": 216.0,
     "ho_chi_minh_shanghai": 50.0,
+    "yokohama_shanghai": 155.0
+  },
+  {
+    "date": "2026-12-10",
+    "composite_iaci": null,
+    "shanghai_nehru_port": 3263.0,
+    "shanghai_tanjung_pelepas": 2235.0,
+    "shanghai_singapore": 2342.0,
+    "shanghai_yokohama": 1104.0,
+    "jakarta_shanghai": 123.0,
+    "busan_shanghai": 216.0,
+    "ho_chi_minh_shanghai": 49.0,
     "yokohama_shanghai": 155.0
   }
 ]
