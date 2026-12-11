@@ -3327,3 +3327,5 @@ date,week,month,year,port,port_region,loading,waiting_to_load,in_port,in_port_4y
 2026-11-19,46,11,2026,PNW,Pacific Northwest,5,3,2,,,,,,
 2026-11-26,47,11,2026,Gulf,Mississippi River,7,11,18,32.25,28.0,29.5,47.0,46.5,47.0
 2026-11-26,47,11,2026,PNW,Pacific Northwest,,,,,,,,,
+2026-12-03,48,12,2026,Gulf,Mississippi River,8,8,16,26.5,27.0,31.0,50.0,48.25,50.0
+2026-12-03,48,12,2026,PNW,Pacific Northwest,5,7,12,,,,,,
