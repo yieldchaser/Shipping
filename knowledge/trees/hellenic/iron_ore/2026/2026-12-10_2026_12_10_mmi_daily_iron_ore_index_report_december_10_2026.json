@@ -1,0 +1,118 @@
+{
+  "node_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__root",
+  "doc_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026",
+  "parent_id": null,
+  "title": "MMI Daily Iron Ore Index Report December 10 2026",
+  "section_path": [
+    "MMI Daily Iron Ore Index Report December 10 2026"
+  ],
+  "section_path_text": "MMI Daily Iron Ore Index Report December 10 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nIron ore futures pulled back today as unconfirmed mine output-cut rumors cooled market sentiment, sending Qingdao port spot offers,seaborne brands and all five daily MMi indices lower. DCE most traded I2705 closed at 642.0 yuan/mt, down 9.0 yuan (-1.38%) from 651.0 on Dec 9; SGX current-month FEFZ26 stood at USD 90.80/dmt. All eight mainstream spot products at Qingdao port fell 4 yuan/wmt: PB Fines (638), Newman Fines (646), Mac Fines (646), BRBF (701), Newman Lump (786), SSF (500), Carajas Fines (783) and PB Lump (781 yuan/wmt).",
+  "keywords": [
+    "china",
+    "brazil",
+    "australia",
+    "iron_ore",
+    "coal",
+    "products",
+    "steel",
+    "fines",
+    "ore",
+    "usd",
+    "dec",
+    "million"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 6537,
+  "source_path": "reports/hellenic/iron_ore/2026/2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026.html",
+  "source_url": "https://www.hellenicshippingnews.com/mmi-daily-iron-ore-index-report-december-10-2026",
+  "children": [
+    {
+      "node_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__s01_main",
+      "doc_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Iron ore futures pulled back today as unconfirmed mine output-cut rumors cooled market sentiment, sending Qingdao port spot offers,seaborne brands and all five daily MMi indices lower. DCE most traded I2705 closed at 642.0 yuan/mt, down 9.0 yuan (-1.38%) from 651.0 on Dec 9; SGX current-month FEFZ26 stood at USD 90.80/dmt.",
+      "keywords": [
+        "china",
+        "iron_ore",
+        "products",
+        "steel",
+        "million",
+        "dec",
+        "port",
+        "fines"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 710,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__s02_linked_asset_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026_10122026chinese2_d911a9fcb2ce_jpg",
+      "doc_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__root",
+      "title": "Linked asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_10122026chinese2_d911a9fcb2ce.jpg",
+      "section_path": [
+        "Linked asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_10122026chinese2_d911a9fcb2ce.jpg"
+      ],
+      "section_path_text": "Linked asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_10122026chinese2_d911a9fcb2ce.jpg",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/iron_ore/2026/assets/2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_10122026chinese2_d911a9fcb2ce.jpg\n\nLinked image asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_10122026chinese2_d911a9fcb2ce.jpg\n\nImage metadata: JPEG 1600x743 mode=RGB\n\nEmbedded info:\ndpi: (96, 96)\n\nOCR text:\n| us SMM Iron Ore Price Index Five MMi indices as of Dec 10\nMMi 61% Port Spot MMi 58% Port Spot MMi 65% Port Spot\nDaily Daity Daity\nyuan/wmt yuan/wmt yuan/wmt wae\nv-2 -0.31% Last 3 months v-1 = -0.16% Last 3 months v-4 -0.50% Last 3 months\nMTD avg 650 MTD avg 612 MTD avg 797\nSMM Domestic Ore\nMMi 61% Seaborne MMi 65% Seaborne Composite Index\nIndex Daily Index Daily Daily\n90.80 Narre 106.10 SA 793-11 -_\nUSD/dmt USD/dmt yuan/mt\nv-0.55 -0.60% Last 3 months v-0.65 -0.61% Last 3 months A+4.82 +0.61% Last 3 months\nMTD avg 91.37 MTD avg 106.76 MTD avg 793.11\nAs of Dec 4 - vs Nov 27\nwww.mmiprices.com jarek@mmiprices.com",
+      "keywords": [
+        "china",
+        "iron_ore",
+        "avg",
+        "last",
+        "mmi",
+        "months",
+        "mtd",
+        "daily"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 388,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__s03_linked_asset_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026_io20261210_en_fc8201ec0392_pdf",
+      "doc_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-10_2026_12_10_mmi_daily_iron_ore_index_report_december_10_2026__root",
+      "title": "Linked asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_io20261210-en_fc8201ec0392.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_io20261210-en_fc8201ec0392.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_io20261210-en_fc8201ec0392.pdf",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "Source asset: reports/hellenic/iron_ore/pdfs/2026-12-10_mmi-daily-iron-ore-index-report-december-10-2026_io20261210-en_fc8201ec0392.pdf\n\nSMM IRON ORE D A I LY\n\n2026-12-10 Thursday · Imported & Domestic Ore · Prices · Supply-Demand · Inventory · Commentary\n\nSource SMM / SGX\n\n# Futures ContractsSGX: latest price · DCE: close\n\n|SGX Iron Ore Current-month|DCE Iron Ore Most-traded I2705|\n|---|---|\n|Contract||\n|USD/dmt|yuan/mt|\n|FEFZ26 · 2026-12 · SGX|▼ -9.0-1.38%|\n|As of preparation: 2026-12-10 17:38:13 (UTC+8)|MTD avg 649.2|\n|Quote time: 12-10 17:19:15 (UTC+8)|As of Dec 10 · vs Dec 9|\n\nLatest price Daily\n\n## 90.80 642.0\n\nLast 3 months Last 3 months\n\n# SMM Iron Ore Price IndexFive MMi indices as of Dec 10\n\nMMi 61% Port Spot MMi 58% Port Spot MMi 65% Port Spot Daily Daily Daily\n\nyuan/wmt yuan/wmt yuan/wmt\n\n|▼ -2|-0.31%|Last 3 months|▼ -1|-0.16%|Last 3 months|▼ -4|-0.50%|Last 3 months|\n|---|---|---|---|---|---|---|---|---|\n|MTD avg 650|||MTD avg 612|||MTD avg 797 SMM Domestic Ore|||\n|MMi 61% Seaborne|||MMi 65% Seaborne|||Composite Index|||\n|Index|||Index||||||\n|USD/dmt|||USD/dmt|||yuan/mt|||\n|▼ -0.55|-0.60%|Last 3 months|▼ -0.65|-0.61%|Last 3 months|▲ +4.82|+0.61%|Last 3 months|\n|MTD avg ",
+      "keywords": [
+        "china",
+        "brazil",
+        "australia",
+        "iron_ore",
+        "coal",
+        "products",
+        "steel",
+        "fines"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 5350,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T00:18:31Z",
+ "generated_at": "2026-12-11T02:34:38Z",
  "compiler_version": 2,
  "count": 106,
  "files": [
@@ -386,7 +386,7 @@
    "path": "knowledge/chunks/hellenic_iron_ore_2026.jsonl",
    "stem": "hellenic_iron_ore_2026",
    "year": 2026,
-   "bytes": 17385239
+   "bytes": 17439002
   },
   {
    "file": "hellenic_shipbuilding.jsonl",
