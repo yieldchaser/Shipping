@@ -1,26 +1,26 @@
 {
   "BDRY": {
-    "date": "2026-12-09",
-    "nav": 14.1088,
-    "net_assets": 28923531.85,
+    "date": "2026-12-10",
+    "nav": 13.7068,
+    "net_assets": 28099555.48,
     "shares_outstanding": 2050040,
-    "market_price": 13.88,
-    "nav_change_dollars": -0.4892,
-    "nav_change_pct": -3.3511,
-    "market_price_change_dollars": -0.82,
-    "market_price_change_pct": -5.5782,
-    "premium_discount": -1.6217
+    "market_price": 13.48,
+    "nav_change_dollars": -0.402,
+    "nav_change_pct": -2.8493,
+    "market_price_change_dollars": -0.4,
+    "market_price_change_pct": -2.8818,
+    "premium_discount": -1.6547
   },
   "BWET": {
-    "date": "2026-12-09",
-    "nav": 797.1913,
-    "net_assets": 107700542.87,
+    "date": "2026-12-10",
+    "nav": 799.3236,
+    "net_assets": 107988616.65,
     "shares_outstanding": 135100,
-    "market_price": 794.93,
-    "nav_change_dollars": -30.6877,
-    "nav_change_pct": -3.7068,
-    "market_price_change_dollars": -25.62,
-    "market_price_change_pct": -3.1223,
-    "premium_discount": -0.2837
+    "market_price": 800.0,
+    "nav_change_dollars": 2.1323,
+    "nav_change_pct": 0.2675,
+    "market_price_change_dollars": 5.07,
+    "market_price_change_pct": 0.6378,
+    "premium_discount": 0.0846
   }
 }

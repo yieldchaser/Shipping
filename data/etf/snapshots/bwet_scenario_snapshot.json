@@ -1,27 +1,27 @@
 {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-10T20:47:08.110464+00:00",
+  "generation_timestamp_utc": "2026-12-11T07:04:33.017039+00:00",
   "fund_symbol": "BWET",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
-  "holdings_snapshot_as_of_date": "2026-12-10",
+  "holdings_snapshot_as_of_date": "2026-12-11",
   "is_official_as_of_date": true,
   "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
   "source_urls": [
     "https://amplifyetfs.com/bwet-holdings/"
   ],
   "source_hashes": {
-    "expected_registry_sha256": "7cccc0d67b3b5de48052dfcddd0a5d1c3dde75cb29e9f7f8206bf97fee1551a8",
-    "computed_archive_sha256": "7cccc0d67b3b5de48052dfcddd0a5d1c3dde75cb29e9f7f8206bf97fee1551a8"
+    "expected_registry_sha256": "f0ff8f4c0c794e38aa48884e73fbd4c08b7cee3b7630ccc92e188706749f18e9",
+    "computed_archive_sha256": "f0ff8f4c0c794e38aa48884e73fbd4c08b7cee3b7630ccc92e188706749f18e9"
   },
   "provenance": {
     "official_source_url": "https://amplifyetfs.com/bwet-holdings/",
-    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-10.csv",
-    "raw_source_sha256": "51eb6e4a21bf86e2bfcd08a5cfe86752c3c4d2f34c21d61d16b38278b85f9f7a",
-    "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-10.csv",
-    "expected_registry_sha256": "7cccc0d67b3b5de48052dfcddd0a5d1c3dde75cb29e9f7f8206bf97fee1551a8",
-    "computed_archive_sha256": "7cccc0d67b3b5de48052dfcddd0a5d1c3dde75cb29e9f7f8206bf97fee1551a8",
-    "snapshot_content_sha256": "91212c547c40a10ace984e62f36158ffd499d6b9b5a8f91ec6de9614002257bd",
-    "manifest_snapshot_sha256": "91212c547c40a10ace984e62f36158ffd499d6b9b5a8f91ec6de9614002257bd",
+    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-11.csv",
+    "raw_source_sha256": "b3a8e6a849911260543c8b4d6a7b306bba45c77a7fca7904f2caaf7ca4d5145d",
+    "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-11.csv",
+    "expected_registry_sha256": "f0ff8f4c0c794e38aa48884e73fbd4c08b7cee3b7630ccc92e188706749f18e9",
+    "computed_archive_sha256": "f0ff8f4c0c794e38aa48884e73fbd4c08b7cee3b7630ccc92e188706749f18e9",
+    "snapshot_content_sha256": "d2b0be3d525dc49ccc3e768cf0d26db2c2ac52365792584f5b8552fc4f61b604",
+    "manifest_snapshot_sha256": "d2b0be3d525dc49ccc3e768cf0d26db2c2ac52365792584f5b8552fc4f61b604",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
@@ -29,15 +29,15 @@
     "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-10T20:47:08.110464+00:00"
+    "reference_time_utc": "2026-12-11T07:04:33.017039+00:00"
   },
   "baseline": {
-    "as_of_date": "2026-12-10",
+    "as_of_date": "2026-12-11",
     "is_contemporaneous": true,
-    "total_nav_dollars": 107700542.87,
+    "total_nav_dollars": 107988616.65,
     "shares_outstanding": 135100,
-    "nav_per_share": 797.1913,
-    "market_price": 794.93,
+    "nav_per_share": 799.3236,
+    "market_price": 800.0,
     "source_description": "Official Amplified Disclosures & CFTC Statements"
   },
   "positions": [
@@ -48,18 +48,18 @@
       "lots": 137.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 198.057,
+      "price": 197.993,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 27133808.999999996
+      "position_notional": 27125041.0
     },
     {
       "contract_name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
       "ticker": "DD3CM F27 INDEX",
       "cusip": "DD3CM F27",
-      "lots": 195.0,
+      "lots": 205.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
       "price": 165.0,
@@ -67,35 +67,35 @@
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 32175000.0
+      "position_notional": 33825000.0
     },
     {
       "contract_name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Feb 27",
       "ticker": "DD3CM G27 INDEX",
       "cusip": "DD3CM G27",
-      "lots": 200.0,
+      "lots": 205.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 133.772,
+      "price": 134.893,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 26754399.999999996
+      "position_notional": 27653065.0
     },
     {
       "contract_name": "TD3C FFA 270kt Middle East Gulf to China USD/MT Mar 27",
       "ticker": "DD3CM H27 INDEX",
       "cusip": "DD3CM H27",
-      "lots": 200.0,
+      "lots": 205.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 123.13,
+      "price": 124.482,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 24626000.0
+      "position_notional": 25518810.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Dec 26",
@@ -104,12 +104,12 @@
       "lots": 25.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 71.056,
+      "price": 70.485,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 1776399.9999999998
+      "position_notional": 1762125.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Jan 27",
@@ -118,12 +118,12 @@
       "lots": 75.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 56.302,
+      "price": 56.205,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 4222650.0
+      "position_notional": 4215375.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Feb 27",
@@ -132,12 +132,12 @@
       "lots": 75.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 42.105,
+      "price": 41.573,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 3157874.9999999995
+      "position_notional": 3117975.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Mar 27",
@@ -146,12 +146,12 @@
       "lots": 75.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 35.222,
+      "price": 33.436,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 2641650.0
+      "position_notional": 2507700.0
     }
   ]
 }
