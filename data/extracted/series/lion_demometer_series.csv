@@ -671,3 +671,15 @@ issue_date,report_week,country,vessel_type,price_low,price_high,price_point,tren
 2026-12-04,49,Bangladesh,BULKER,520.0,525.0,522.5,Steady,USD_per_LDT
 2026-12-04,49,Bangladesh,TANKER,530.0,535.0,532.5,Steady,USD_per_LDT
 2026-12-04,49,Bangladesh,CONT/TWEEN,540.0,550.0,545.0,Steady,USD_per_LDT
+2026-12-11,50,Turkey,BULKER,285.0,290.0,287.5,Stable,USD_per_LDT
+2026-12-11,50,Turkey,TANKER,295.0,300.0,297.5,Stable,USD_per_LDT
+2026-12-11,50,Turkey,CONT/TWEEN,305.0,310.0,307.5,Stable,USD_per_LDT
+2026-12-11,50,Pakistan,BULKER,490.0,500.0,495.0,Firm (limited supply),USD_per_LDT
+2026-12-11,50,Pakistan,TANKER,515.0,525.0,520.0,Firm (limited supply),USD_per_LDT
+2026-12-11,50,Pakistan,CONT/TWEEN,530.0,535.0,532.5,Firm (limited supply),USD_per_LDT
+2026-12-11,50,India,BULKER,440.0,450.0,445.0,Soft,USD_per_LDT
+2026-12-11,50,India,TANKER,460.0,465.0,462.5,Soft,USD_per_LDT
+2026-12-11,50,India,CONT/TWEEN,470.0,475.0,472.5,Soft,USD_per_LDT
+2026-12-11,50,Bangladesh,BULKER,500.0,510.0,505.0,Stable (limited demand),USD_per_LDT
+2026-12-11,50,Bangladesh,TANKER,530.0,535.0,532.5,Stable (limited demand),USD_per_LDT
+2026-12-11,50,Bangladesh,CONT/TWEEN,540.0,550.0,545.0,Stable (limited demand),USD_per_LDT

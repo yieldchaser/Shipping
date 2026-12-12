@@ -1719,6 +1719,14 @@ issue_date,issue,report_week,segment,country,price_usd_per_ldt,source_file
 2026-11-06,2026-11-06,45,Tankers,Bangladesh,555.0,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,2026-11-06,45,Tankers,Pakistan,495.0,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,2026-11-06,45,Tankers,Turkey,290.0,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Bulkers,India,450.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Bulkers,Bangladesh,550.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Bulkers,Pakistan,465.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Bulkers,Turkey,280.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Tankers,India,465.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Tankers,Bangladesh,575.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Tankers,Pakistan,485.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,2026-12-11,50,Tankers,Turkey,290.0,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-13,2026-11-13,46,Bulkers,India,460.0,advanced_shipping_14_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-13,2026-11-13,46,Bulkers,Bangladesh,540.0,advanced_shipping_14_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-13,2026-11-13,46,Bulkers,Pakistan,480.0,advanced_shipping_14_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf

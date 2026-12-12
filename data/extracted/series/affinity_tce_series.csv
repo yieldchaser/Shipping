@@ -4209,3 +4209,22 @@ issue_date,report_week,sector,route,description,quantity_mt,tce_usd_per_day,tren
 2026-12-04,49,Dirty,TD27,Guyana / UKC,130000.0,209424.0,↓Softer,affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.pdf
 2026-12-04,49,Dirty,TD3C,ME Gulf / China,270000.0,1041916.0,↓Softer,affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.pdf
 2026-12-04,49,Dirty,TD7,UKC / UKC,80000.0,245963.0,↑Firmer,affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.pdf
+2026-12-11,50,Dirty,TD3C,ME Gulf / China,270000,849751.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD7,UKC / UKC,80000,304098.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD15,WAF / China,260000,225907.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD19,Med / Med,80000,236018.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD20,WAF / Cont,130000,224718.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD22,USG / China,270000,215913.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD25,USG / Cont,70000,205127.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD26,EC Mex / USG,70000,289610.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Dirty,TD27,Guyana / UKC,130000,227900.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC1,ME Gulf / Japan,75000,316628.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC2,Cont / USAC,37000,28185.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC5,ME Gulf / Japan,55000,211744.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC6,Algeria / EU Med,30000,116221.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC7,Sing. / ECA,30000,45467.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC8,ME Gulf / UKC,65000,247659.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC14,USG / UKC,38000,92946.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC17,ME Gulf / EAFR,35000,116350.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC20,ME Gulf / UKC,90000,313697.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,Clean,TC21,USG / Caribs,38000,159774.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf

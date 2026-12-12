@@ -1,0 +1,454 @@
+{
+  "convention": "iso",
+  "pages": 2,
+  "junk_pages": [
+    1
+  ],
+  "typed_confidence": "best-effort: card rows are exact geometry; see docs/affinity_survey.md",
+  "cards": [
+    {
+      "name": "BCTI / BDTI",
+      "columns": [
+        "metric",
+        "value",
+        "delta"
+      ],
+      "rows": [
+        [
+          "BDTI",
+          5035.0,
+          "↓Softer"
+        ],
+        [
+          "BCTI",
+          2880.0,
+          "↑Firmer"
+        ]
+      ],
+      "error": null,
+      "issue_date": "2026-12-11",
+      "report_week": 50,
+      "source_file": "affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf"
+    },
+    {
+      "name": "BDA",
+      "columns": [
+        "metric",
+        "value",
+        "delta"
+      ],
+      "rows": [
+        [
+          "TKR/LRG",
+          526.8,
+          3.3
+        ],
+        [
+          "TKR/MED",
+          533.4,
+          2.1
+        ],
+        [
+          "TKR/SML",
+          538.9,
+          2.6
+        ]
+      ],
+      "error": null,
+      "issue_date": "2026-12-11",
+      "report_week": 50,
+      "source_file": "affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf"
+    },
+    {
+      "name": "BALTIC TCE DIRTY",
+      "columns": [
+        "Route",
+        "Description",
+        "Qty",
+        "Value",
+        "W-O-W"
+      ],
+      "rows": [
+        [
+          "TD3C",
+          "ME Gulf / China",
+          "270,000",
+          "849,751",
+          "↓Softer"
+        ],
+        [
+          "TD7",
+          "UKC / UKC",
+          "80,000",
+          "304,098",
+          "↑Firmer"
+        ],
+        [
+          "TD15",
+          "WAF / China",
+          "260,000",
+          "225,907",
+          "↓Softer"
+        ],
+        [
+          "TD19",
+          "Med / Med",
+          "80,000",
+          "236,018",
+          "↓Softer"
+        ],
+        [
+          "TD20",
+          "WAF / Cont",
+          "130,000",
+          "224,718",
+          "↑Firmer"
+        ],
+        [
+          "TD22",
+          "USG / China",
+          "270,000",
+          "215,913",
+          "↓Softer"
+        ],
+        [
+          "TD25",
+          "USG / Cont",
+          "70,000",
+          "205,127",
+          "↑Firmer"
+        ],
+        [
+          "TD26",
+          "EC Mex / USG",
+          "70,000",
+          "289,610",
+          "↓Softer"
+        ],
+        [
+          "TD27",
+          "Guyana / UKC",
+          "130,000",
+          "227,900",
+          "↑Firmer"
+        ]
+      ],
+      "error": null,
+      "issue_date": "2026-12-11",
+      "report_week": 50,
+      "source_file": "affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf"
+    },
+    {
+      "name": "BALTIC TCE CLEAN",
+      "columns": [
+        "Route",
+        "Description",
+        "Qty",
+        "Value",
+        "W-O-W"
+      ],
+      "rows": [
+        [
+          "TC1",
+          "ME Gulf / Japan",
+          "75,000",
+          "316,628",
+          "↑Firmer"
+        ],
+        [
+          "TC2",
+          "Cont / USAC",
+          "37,000",
+          "28,185",
+          "↑Firmer"
+        ],
+        [
+          "TC5",
+          "ME Gulf / Japan",
+          "55,000",
+          "211,744",
+          "↑Firmer"
+        ],
+        [
+          "TC6",
+          "Algeria / EU Med",
+          "30,000",
+          "116,221",
+          "↑Firmer"
+        ],
+        [
+          "TC7",
+          "Sing. / ECA",
+          "30,000",
+          "45,467",
+          "↑Firmer"
+        ],
+        [
+          "TC8",
+          "ME Gulf / UKC",
+          "65,000",
+          "247,659",
+          "↑Firmer"
+        ],
+        [
+          "TC14",
+          "USG / UKC",
+          "38,000",
+          "92,946",
+          "↑Firmer"
+        ],
+        [
+          "TC17",
+          "ME Gulf / EAFR",
+          "35,000",
+          "116,350",
+          "↓Softer"
+        ],
+        [
+          "TC20",
+          "ME Gulf / UKC",
+          "90,000",
+          "313,697",
+          "↑Firmer"
+        ],
+        [
+          "TC21",
+          "USG / Caribs",
+          "38,000",
+          "159,774",
+          "↑Firmer"
+        ]
+      ],
+      "error": null,
+      "issue_date": "2026-12-11",
+      "report_week": 50,
+      "source_file": "affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf"
+    }
+  ],
+  "typed": {
+    "BCTI / BDTI": {
+      "date": "04/12/2026",
+      "bdti": 5035.0,
+      "bcti": 2880.0,
+      "arrows": [
+        "↓Softer",
+        "↑Firmer"
+      ]
+    },
+    "BDA": {
+      "metrics": [
+        "TKR/LRG",
+        "TKR/MED",
+        "TKR/SML"
+      ],
+      "values": [
+        526.8,
+        533.4,
+        538.9
+      ],
+      "deltas": [
+        3.3,
+        2.1,
+        2.6
+      ]
+    },
+    "BALTIC TCE DIRTY": [
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD3C",
+        "description": "ME Gulf / China",
+        "qty_dwt": 270000.0,
+        "value": 849751.0,
+        "value_raw": "849,751",
+        "unit": "USD/day",
+        "wow": "↓Softer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD7",
+        "description": "UKC / UKC",
+        "qty_dwt": 80000.0,
+        "value": 304098.0,
+        "value_raw": "304,098",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD15",
+        "description": "WAF / China",
+        "qty_dwt": 260000.0,
+        "value": 225907.0,
+        "value_raw": "225,907",
+        "unit": "USD/day",
+        "wow": "↓Softer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD19",
+        "description": "Med / Med",
+        "qty_dwt": 80000.0,
+        "value": 236018.0,
+        "value_raw": "236,018",
+        "unit": "USD/day",
+        "wow": "↓Softer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD20",
+        "description": "WAF / Cont",
+        "qty_dwt": 130000.0,
+        "value": 224718.0,
+        "value_raw": "224,718",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD22",
+        "description": "USG / China",
+        "qty_dwt": 270000.0,
+        "value": 215913.0,
+        "value_raw": "215,913",
+        "unit": "USD/day",
+        "wow": "↓Softer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD25",
+        "description": "USG / Cont",
+        "qty_dwt": 70000.0,
+        "value": 205127.0,
+        "value_raw": "205,127",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD26",
+        "description": "EC Mex / USG",
+        "qty_dwt": 70000.0,
+        "value": 289610.0,
+        "value_raw": "289,610",
+        "unit": "USD/day",
+        "wow": "↓Softer"
+      },
+      {
+        "card": "BALTIC TCE DIRTY",
+        "route": "TD27",
+        "description": "Guyana / UKC",
+        "qty_dwt": 130000.0,
+        "value": 227900.0,
+        "value_raw": "227,900",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      }
+    ],
+    "BALTIC TCE CLEAN": [
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC1",
+        "description": "ME Gulf / Japan",
+        "qty_dwt": 75000.0,
+        "value": 316628.0,
+        "value_raw": "316,628",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC2",
+        "description": "Cont / USAC",
+        "qty_dwt": 37000.0,
+        "value": 28185.0,
+        "value_raw": "28,185",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC5",
+        "description": "ME Gulf / Japan",
+        "qty_dwt": 55000.0,
+        "value": 211744.0,
+        "value_raw": "211,744",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC6",
+        "description": "Algeria / EU Med",
+        "qty_dwt": 30000.0,
+        "value": 116221.0,
+        "value_raw": "116,221",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC7",
+        "description": "Sing. / ECA",
+        "qty_dwt": 30000.0,
+        "value": 45467.0,
+        "value_raw": "45,467",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC8",
+        "description": "ME Gulf / UKC",
+        "qty_dwt": 65000.0,
+        "value": 247659.0,
+        "value_raw": "247,659",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC14",
+        "description": "USG / UKC",
+        "qty_dwt": 38000.0,
+        "value": 92946.0,
+        "value_raw": "92,946",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC17",
+        "description": "ME Gulf / EAFR",
+        "qty_dwt": 35000.0,
+        "value": 116350.0,
+        "value_raw": "116,350",
+        "unit": "USD/day",
+        "wow": "↓Softer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC20",
+        "description": "ME Gulf / UKC",
+        "qty_dwt": 90000.0,
+        "value": 313697.0,
+        "value_raw": "313,697",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      },
+      {
+        "card": "BALTIC TCE CLEAN",
+        "route": "TC21",
+        "description": "USG / Caribs",
+        "qty_dwt": 38000.0,
+        "value": 159774.0,
+        "value_raw": "159,774",
+        "unit": "USD/day",
+        "wow": "↑Firmer"
+      }
+    ]
+  },
+  "text_verified": 1.0,
+  "panel_values": 46,
+  "date_fragments_merged": [],
+  "missing_values": []
+}

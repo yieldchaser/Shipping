@@ -513,3 +513,5 @@ issue_date,report_week,index_name,value,trend_wow,source_file
 2026-11-27,48,BDTI,5109.0,↑ Firmer,affinity_28_11_2026_affinity_tanker_weekly_27_november_2026.pdf
 2026-12-04,49,BCTI,2617.0,↑ Firmer,affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.pdf
 2026-12-04,49,BDTI,5178.0,↑ Firmer,affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.pdf
+2026-12-11,50,BCTI,2880.0,↑ Firmer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-11,50,BDTI,5035.0,↓ Softer,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf

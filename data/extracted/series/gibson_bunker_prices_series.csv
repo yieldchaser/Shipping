@@ -1059,3 +1059,7 @@ issue_date,report_week,port,grade,change_wow,price_current,price_prev,price_last
 2026-12-04,49,Rotterdam,LSMGO,1.0,1061.0,1061.0,1243.0,corpus/01-brokers/gibson/html/2026/2026-12-04_clearing-the-decks.html
 2026-12-04,49,Rotterdam,VLSFO,-17.0,650.0,667.0,717.0,corpus/01-brokers/gibson/html/2026/2026-12-04_clearing-the-decks.html
 2026-12-04,49,Singapore,VLSFO,27.0,828.0,801.0,855.0,corpus/01-brokers/gibson/html/2026/2026-12-04_clearing-the-decks.html
+2026-12-11,50,Fujairah,VLSFO,7.0,809.0,802.0,851.0,corpus/01-brokers/gibson/html/2026/2026-12-11_vamos.html
+2026-12-11,50,Rotterdam,LSMGO,-87.0,975.0,1061.0,1213.0,corpus/01-brokers/gibson/html/2026/2026-12-11_vamos.html
+2026-12-11,50,Rotterdam,VLSFO,-22.0,628.0,650.0,734.0,corpus/01-brokers/gibson/html/2026/2026-12-11_vamos.html
+2026-12-11,50,Singapore,VLSFO,-23.0,805.0,828.0,827.0,corpus/01-brokers/gibson/html/2026/2026-12-11_vamos.html

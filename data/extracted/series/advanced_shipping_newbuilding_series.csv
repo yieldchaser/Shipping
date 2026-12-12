@@ -1467,6 +1467,22 @@ issue_date,report_week,section,units,capacity,capacity_raw,capacity_unit,yard,de
 2026-11-06,45,Containers,2,6000.0,6.000,teu,"Imabari, Japan",2030,Undisclosed,,Singaporean (Eastern Pacific),,4,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,45,Gas,1,102000.0,102.000,cbm,"Jiangnan, China",2030,$ 165m,165.0,Chinese (Zhejiang Jiahua Energy),Liquified hydrocarbon carriers,4,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,45,Gas,2,48000.0,48.000,cbm,"Huangpu Wenchong, China",2030,Undisclosed,,Greek (Benelux Overseas),,4,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Bulk Carriers,2,82000.0,82.000,dwt,"Hengli, China",2028/2029,Undisclosed,,Greek (Allseas Marine),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Bulk Carriers,1,64500.0,64.500,dwt,"Jiangmen Nanyang, China",2028,Undisclosed,,Italian (Premuda),Against 7-years T/C,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Bulk Carriers,2,64000.0,64.000,dwt,"Imabari, Japan",2030,Undisclosed,,Norwegian (Belships),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Tankers,2,157000.0,157.000,dwt,"DH, Korea",2030,$ 94m,94.0,Swiss (Swiss Maritime Capital),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Tankers,3+3,50000.0,50.000,dwt,"K, Korea",2029,$ 53m,53.0,Greek (Central Mare),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Tankers,3,50000.0,50.000,dwt,"CMJL Dingheng, China",2029,$ 50m,50.0,Italian (Premuda),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,12,24000.0,24.000,teu,"Yangzijiang, China",2029/2030,Undisclosed,,French (CMA CGM),LNG fueled,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,1,14200.0,14.200,teu,"Hudong-Zhonghua, China",2029,Undisclosed,,German (Peter Dohle),"Scrubber fitted, Ammonia & Methanol ready",5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,2,3200.0,3.200,teu,"Hengli, China",2028,Undisclosed,,Greek (Allseas Marine),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,2+2,3200.0,3.200,teu,"Hengli, China",2029,Undisclosed,,Greek (DryDel Shipping),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,1,2700.0,2.700,teu,"Jiangsu Haizhongzhou, China",2029,Undisclosed,,Chinese (Suzhou Port and Shipping Group),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,1,1600.0,1.600,teu,"Jiangsu Haizhongzhou, China",2028,Undisclosed,,Chinese (Suzhou Port and Shipping Group),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,2,1400.0,1.400,teu,"Linhai Huipu, China",2028/2029,Undisclosed,,Malaysian (MTT Shipping),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Containers,2,1092.0,1.092,teu,"Linhai Huipu, China",2028/2029,Undisclosed,,Malaysian (MTT Shipping),,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Gas,10,174000.0,174.000,cbm,"Hanwha Ocean, Korea",2030/2031,$ 250m,250.0,US (Venture Global),LNG,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-11,50,Gas,1,174000.0,174.000,cbm,"Samsung, Korea",2029,$ 248m,248.0,UK based (Purus Marine),LNG,5,advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-13,46,Bulk Carriers,1,82000.0,82.000,dwt,"Oshima, Japan",2030,Undisclosed,,Greek (AE Nomikos),,5,advanced_shipping_14_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-13,46,Bulk Carriers,1,82000.0,82.000,dwt,"Hengli, China",2029,Undisclosed,,Greek (Leon Shipping & Trading),,5,advanced_shipping_14_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-13,46,Tankers,6,309000.0,309.000,dwt,"Cosco Yangzhou, China",2029/2030,Undisclosed,,Chinese (CSET),LNG ready,5,advanced_shipping_14_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf

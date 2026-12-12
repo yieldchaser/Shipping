@@ -1,0 +1,153 @@
+{
+  "issue_date": "2026-12-11",
+  "report_week": 50,
+  "year": 2026,
+  "quote_of_the_week": {
+    "type": "Quote of the Week",
+    "quote": "The four most dangerous words in investing are: 'This time it's different.",
+    "author": "Sir John Templeton (American-born British investor and fund manager) W E E K A T A G L A N C E BULKERS TANKERS CONTAINERS PCC DEMOLITION 15 8 3 2 Quiet Market Snapshot: Activity eased ahead of the Christmas and New Year holidays, but values held firm. Headline deal: Turkish buyers, understood to be clients of Beks, paid USD 81 mill en bloc for the Capesize sisters ATHENS and VILLARS."
+  },
+  "market_commentary": {
+    "overview": "Sale & Purchase: With the holiday season approaching, activity eased to twenty-eight vessels this week (15 \nbulkers, 8 tankers, 3 containerships and 2 PCCs), down from 30 - 33 a week in weeks 47 - 49.  \nValues remain firm, supported by strong freight, with the BDI at its highest level since late September. We \nexpect only a handful of further deals before Christmas. \nIn bulkers, Turkish buyers, understood to be clients of Beks, paid USD 81 mill en bloc for the Capesize sisters \nATHENS (180,012 dwt, 2012 Daehan) and VILLARS (179,905 dwt, 2011 Daehan), a firm price given their \nimminent special surveys.  \nAmong the Kamsarmaxes, the modern JAL KALP (81,978 dwt, 2021 Shin Kurushima) fetched USD 41.5 mill, \nwhile the eco BBG YULIN (82,293 dwt, 2015 Oshima) went for USD 28.55 mill at a Chinese online auction with \nonly one bidder. Chinese buyers remained the most active, taking seven of the fifteen bulkers. \nIn tankers, the MR GREAT EPSILON (49,298 dwt, 2020 New Times) was sold for USD 45.1 mill at a Chinese \nonline auction after six bidders placed around 70 bids, while Thai buyers paid USD 45.6 mill for the 2025-built \nTIAN SHU XING with a five-year time charter attached.  \nThe stainless-steel chemical segment was busy, with five units changing hands, including the LAVRAKI and \nCITY ISLAND en bloc for USD 32 mill. ADNOC is also rumoured to have taken around ten VLCCs from \nSinokor/MSC through purchase options. \nIn containers, clients of AD Ports paid USD 45 mill for the PANSTAR ACRO (2,758 TEU, 2011), USD 5 mill more \nthan Panstar paid for her in August. \nFor a detailed review and additional information regarding this week's transactions, kindly refer to our \n\"representative sales\" section.",
+    "demolition": "The market remained quiet, with strong freight keeping older tonnage trading and many \nrecyclers spending part of the week at the TradeWinds conference in Istanbul.  \nOnly two priced sales were reported, both to Bangladesh: the PCC MALAYSIA STAR at USD 630+ per LT and \nthe reefer WANTONG 499 at USD 595 per LT.  \nBangladesh and Pakistan are now on a par as the best-paying destinations; Pakistan is firm on limited \ntonnage, India has softened and Turkey is unchanged. We expect few fresh candidates before the year end. \nFor an overview of demolition market rates, please check our comprehensive demometer below:"
+  },
+  "baltic_indices": [],
+  "tables": {
+    "demometer": [
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Turkey",
+        "vessel_type": "BULKER",
+        "price_low": 285.0,
+        "price_high": 290.0,
+        "price_point": 287.5,
+        "trend": "Stable",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Turkey",
+        "vessel_type": "TANKER",
+        "price_low": 295.0,
+        "price_high": 300.0,
+        "price_point": 297.5,
+        "trend": "Stable",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Turkey",
+        "vessel_type": "CONT/TWEEN",
+        "price_low": 305.0,
+        "price_high": 310.0,
+        "price_point": 307.5,
+        "trend": "Stable",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Pakistan",
+        "vessel_type": "BULKER",
+        "price_low": 490.0,
+        "price_high": 500.0,
+        "price_point": 495.0,
+        "trend": "Firm (limited supply)",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Pakistan",
+        "vessel_type": "TANKER",
+        "price_low": 515.0,
+        "price_high": 525.0,
+        "price_point": 520.0,
+        "trend": "Firm (limited supply)",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Pakistan",
+        "vessel_type": "CONT/TWEEN",
+        "price_low": 530.0,
+        "price_high": 535.0,
+        "price_point": 532.5,
+        "trend": "Firm (limited supply)",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "India",
+        "vessel_type": "BULKER",
+        "price_low": 440.0,
+        "price_high": 450.0,
+        "price_point": 445.0,
+        "trend": "Soft",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "India",
+        "vessel_type": "TANKER",
+        "price_low": 460.0,
+        "price_high": 465.0,
+        "price_point": 462.5,
+        "trend": "Soft",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "India",
+        "vessel_type": "CONT/TWEEN",
+        "price_low": 470.0,
+        "price_high": 475.0,
+        "price_point": 472.5,
+        "trend": "Soft",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Bangladesh",
+        "vessel_type": "BULKER",
+        "price_low": 500.0,
+        "price_high": 510.0,
+        "price_point": 505.0,
+        "trend": "Stable (limited demand)",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Bangladesh",
+        "vessel_type": "TANKER",
+        "price_low": 530.0,
+        "price_high": 535.0,
+        "price_point": 532.5,
+        "trend": "Stable (limited demand)",
+        "unit": "USD_per_LDT"
+      },
+      {
+        "issue_date": "2026-12-11",
+        "report_week": 50,
+        "country": "Bangladesh",
+        "vessel_type": "CONT/TWEEN",
+        "price_low": 540.0,
+        "price_high": 550.0,
+        "price_point": 545.0,
+        "trend": "Stable (limited demand)",
+        "unit": "USD_per_LDT"
+      }
+    ],
+    "secondhand_sales": [],
+    "demolition_sales": []
+  }
+}
