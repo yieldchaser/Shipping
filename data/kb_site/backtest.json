@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11 21:47:54.167976",
+ "generated_utc": "2026-12-12 20:31:53.476386",
  "method": "score vs forward rate returns since 2010; spearman rank corr; regime-bucket hit rates; score-quantile cut calibration; tilt read off sign of fwd13 rho",
  "horizons_weeks": [
   4,
@@ -500,7 +500,7 @@
       "decile": 8,
       "score_min": 66.6,
       "score_max": 75.5,
-      "mean_fwd13": -0.12,
+      "mean_fwd13": -0.11,
       "n": 77
      },
      {
@@ -643,7 +643,7 @@
       "decile": 9,
       "score_min": 81.4,
       "score_max": 95.2,
-      "mean_fwd13": 29.4,
+      "mean_fwd13": 29.39,
       "n": 44
      }
     ],
@@ -659,7 +659,7 @@
     {
      "regime": "Expansion",
      "n": 54,
-     "mean_fwd": 36.69,
+     "mean_fwd": 36.68,
      "median_fwd": 13.17,
      "hit_rate": 63.0
     },
@@ -915,7 +915,7 @@
       "decile": 9,
       "score_min": 83.5,
       "score_max": 95.9,
-      "mean_fwd13": -21.64,
+      "mean_fwd13": -21.78,
       "n": 44
      }
     ],
@@ -931,7 +931,7 @@
     {
      "regime": "Expansion",
      "n": 65,
-     "mean_fwd": -9.13,
+     "mean_fwd": -9.23,
      "median_fwd": -21.79,
      "hit_rate": 33.8
     },
@@ -964,7 +964,7 @@
      "hit_rate": 77.8
     }
    ],
-   "playbook": "Historically, Soft scores saw the best fwd 13w returns (40.2% avg, 83% positive), while Expansion scores saw the worst (-9.1% avg, 34% positive). Expansion: fwd13w avg -9.1% hit 34% (n=65); Firm: fwd13w avg 20.5% hit 46% (n=112); Neutral: fwd13w avg 22.4% hit 53% (n=157); Soft: fwd13w avg 40.2% hit 83% (n=92); Distress: fwd13w avg 35.1% hit 78% (n=9)"
+   "playbook": "Historically, Soft scores saw the best fwd 13w returns (40.2% avg, 83% positive), while Expansion scores saw the worst (-9.2% avg, 34% positive). Expansion: fwd13w avg -9.2% hit 34% (n=65); Firm: fwd13w avg 20.5% hit 46% (n=112); Neutral: fwd13w avg 22.4% hit 53% (n=157); Soft: fwd13w avg 40.2% hit 83% (n=92); Distress: fwd13w avg 35.1% hit 78% (n=9)"
   },
   "mr_clean": {
    "n_weeks": 834,
@@ -1660,7 +1660,7 @@
       "decile": 9,
       "score_min": 77.9,
       "score_max": 92.6,
-      "mean_fwd13": 2.37,
+      "mean_fwd13": 2.36,
       "n": 83
      }
     ],
@@ -1676,7 +1676,7 @@
     {
      "regime": "Expansion",
      "n": 56,
-     "mean_fwd": -6.45,
+     "mean_fwd": -6.47,
      "median_fwd": -14.29,
      "hit_rate": 30.4
     },
@@ -1932,7 +1932,7 @@
       "decile": 9,
       "score_min": 67.4,
       "score_max": 95.3,
-      "mean_fwd13": 8.05,
+      "mean_fwd13": 8.03,
       "n": 88
      }
     ],
