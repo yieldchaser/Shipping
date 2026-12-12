@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-12T03:44:49.707134+00:00",
+  "updated_at_utc": "2026-12-12T11:53:45.328721+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -15,8 +15,8 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 13.7068,
-      "netAssets": 28099555.48,
+      "navPrice": 13.8914,
+      "netAssets": 28477853.77,
       "sharesOutstanding": 2050040,
       "extended": {
         "session": "extended",
@@ -29,7 +29,7 @@
         "ask": null,
         "spread_pct": null,
         "vs_regular_close_pct": 0.91,
-        "vs_nav_pct": 0.64,
+        "vs_nav_pct": -0.69,
         "quality": "thin",
         "quality_reasons": [
           "no two-sided quote"
@@ -50,8 +50,8 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 799.3236,
-      "netAssets": 107988616.65,
+      "navPrice": 704.6245,
+      "netAssets": 95194768.97,
       "sharesOutstanding": 135100,
       "extended": {
         "session": "extended",
@@ -64,11 +64,10 @@
         "ask": null,
         "spread_pct": null,
         "vs_regular_close_pct": -0.8,
-        "vs_nav_pct": -13.79,
+        "vs_nav_pct": -2.21,
         "quality": "thin",
         "quality_reasons": [
-          "no two-sided quote",
-          "-13.8% vs NAV"
+          "no two-sided quote"
         ],
         "source": "nasdaq"
       }
