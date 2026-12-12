@@ -614653,3 +614653,5 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 912654,2026-12-11,,,,,,,,Panamax,BULK,Cement,,,,
 912655,2026-12-11,,,,,,,,Panamax,BULK,Rice,,,,1sp/1sp; try vsls dates CAN TRY UPTO 30-35000 MT
 912656,2026-12-11,,,,,,,,Panamax,BULK,Bgd Rice,,,,1sp/1sp
+912673,2026-12-12,US,,,,,,,Panamax,BULK,Drilling Pipes,,,,part cargo - PL on request
+912674,2026-12-12,,,,,,,,Panamax,BULK,,,,,"container fitted vsl, upto fcc 40' HC"
