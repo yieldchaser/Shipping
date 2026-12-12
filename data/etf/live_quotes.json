@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T21:57:53.765552+00:00",
+  "updated_at_utc": "2026-12-12T03:44:49.707134+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -19,21 +19,20 @@
       "netAssets": 28099555.48,
       "sharesOutstanding": 2050040,
       "extended": {
-        "session": "after_hours",
-        "session_label": "Global Trading Session",
-        "price": 13.67,
-        "trade_time_et": "Dec 11, 2026 4:57 PM ET",
-        "trade_time_utc": "2026-12-11T21:57:00+00:00",
-        "volume": 0,
-        "bid": 12.31,
-        "ask": 16.08,
-        "spread_pct": 26.56,
-        "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": -0.27,
+        "session": "extended",
+        "session_label": "Closed",
+        "price": 13.795,
+        "trade_time_et": "Dec 11, 2026",
+        "trade_time_utc": null,
+        "volume": 13449,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
+        "vs_regular_close_pct": 0.91,
+        "vs_nav_pct": 0.64,
         "quality": "thin",
         "quality_reasons": [
-          "0 shares traded",
-          "bid/ask spread 26.6%"
+          "no two-sided quote"
         ],
         "source": "nasdaq"
       }
@@ -46,7 +45,7 @@
       "change_percent": -13.1725,
       "regular_market_day_high": 795.16,
       "regular_market_day_low": 683.57,
-      "regular_market_volume": 60683,
+      "regular_market_volume": 60715,
       "market_time_utc": "2026-12-11T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",
@@ -55,22 +54,21 @@
       "netAssets": 107988616.65,
       "sharesOutstanding": 135100,
       "extended": {
-        "session": "after_hours",
-        "session_label": "Global Trading Session",
-        "price": 675.22,
-        "trade_time_et": "Dec 11, 2026 4:57 PM ET",
-        "trade_time_utc": "2026-12-11T21:57:00+00:00",
-        "volume": 2,
-        "bid": 600.0,
-        "ask": 732.0,
-        "spread_pct": 19.82,
-        "vs_regular_close_pct": -2.79,
-        "vs_nav_pct": -15.53,
+        "session": "extended",
+        "session_label": "Closed",
+        "price": 689.07,
+        "trade_time_et": "Dec 11, 2026",
+        "trade_time_utc": null,
+        "volume": 60795,
+        "bid": null,
+        "ask": null,
+        "spread_pct": null,
+        "vs_regular_close_pct": -0.8,
+        "vs_nav_pct": -13.79,
         "quality": "thin",
         "quality_reasons": [
-          "2 shares traded",
-          "bid/ask spread 19.8%",
-          "-15.5% vs NAV"
+          "no two-sided quote",
+          "-13.8% vs NAV"
         ],
         "source": "nasdaq"
       }
