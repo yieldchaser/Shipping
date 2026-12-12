@@ -1,0 +1,146 @@
+{
+  "node_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__root",
+  "doc_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry",
+  "parent_id": null,
+  "title": "Bulk report - Week 50",
+  "section_path": [
+    "Bulk report - Week 50"
+  ],
+  "section_path_text": "Bulk report - Week 50",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Capesize\nThe market experienced a volatile week, with an initial recovery giving way to a more pronounced correction towards the close. The BCI 182 5TC finished at $46,003, down $1,668 from Monday's close. The Pacific initially showed reasonable demand, with several miners active and operators providing additional support.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "supramax",
+    "handysize",
+    "china",
+    "brazil",
+    "australia",
+    "atlantic",
+    "pacific",
+    "west_africa",
+    "europe",
+    "india"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1007,
+  "source_path": "reports/baltic/dry/2026/2026-12-11_W50_bulk-report-week-50_dry.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__s01_capesize",
+      "doc_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry",
+      "parent_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__root",
+      "title": "Capesize",
+      "section_path": [
+        "Capesize"
+      ],
+      "section_path_text": "Capesize",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "The market experienced a volatile week, with an initial recovery giving way to a more pronounced correction towards the close. The BCI 182 5TC finished at $46,003, down $1,668 from Monday's close.",
+      "keywords": [
+        "china",
+        "brazil",
+        "atlantic",
+        "pacific",
+        "west_africa",
+        "demand",
+        "activity",
+        "close."
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 206,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__s02_panamax_kamsarmax",
+      "doc_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry",
+      "parent_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__root",
+      "title": "Panamax-Kamsarmax",
+      "section_path": [
+        "Panamax-Kamsarmax"
+      ],
+      "section_path_text": "Panamax-Kamsarmax",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "The Panamax market was mixed over the week, with firmer Pacific conditions offset by softer Atlantic sentiment, reflected in the P5TC gaining ground early before easing. In the North Atlantic, an 82,000-dwt fixed a trip via the US East Coast to India at around $36,000.",
+      "keywords": [
+        "panamax",
+        "china",
+        "australia",
+        "atlantic",
+        "pacific",
+        "india",
+        "japan",
+        "dwt"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 336,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__s03_ultramax_supramax",
+      "doc_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry",
+      "parent_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__root",
+      "title": "Ultramax/Supramax",
+      "section_path": [
+        "Ultramax/Supramax"
+      ],
+      "section_path_text": "Ultramax/Supramax",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "The Supramax market firmed across most loading areas, led by the US Gulf and Southeast Asia. In the Atlantic, tight prompt tonnage supported US Gulf rates, with transatlantic rates rising faster than fronthaul rates.",
+      "keywords": [
+        "supramax",
+        "atlantic",
+        "europe",
+        "india",
+        "us_gulf",
+        "coal",
+        "vessel",
+        "dwt"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 201,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__s04_handysize",
+      "doc_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry",
+      "parent_id": "baltic_dry_2026-12-11_2026_12_11_w50_bulk_report_week_50_dry__root",
+      "title": "Handysize",
+      "section_path": [
+        "Handysize"
+      ],
+      "section_path_text": "Handysize",
+      "level": 1,
+      "ordinal": 4,
+      "summary": "The Handysize market firmed over the week after a quiet start, generally led by the US Gulf and the Pacific. The Continent and Mediterranean remained broadly balanced, with rates generally holding firm and sentiment still largely positional.",
+      "keywords": [
+        "handysize",
+        "china",
+        "atlantic",
+        "pacific",
+        "west_africa",
+        "europe",
+        "us_gulf",
+        "steel"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 242,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

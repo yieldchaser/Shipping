@@ -1,0 +1,90 @@
+{
+  "node_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22__root",
+  "doc_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22",
+  "parent_id": null,
+  "title": "CLARKSONS HELLAS - SnP WEEKLY",
+  "section_path": [
+    "CLARKSONS HELLAS - SnP WEEKLY"
+  ],
+  "section_path_text": "CLARKSONS HELLAS - SnP WEEKLY",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nGeopolitical tensions remained elevated this week. According to the Joint Maritime Information Center, around 20 tankers were struck inthe Strait of Hormuz in November, and attacks have since spread to the anchorages off Fujairah, prompting a growing number of vessels to avoid the area. Elsewhere, 19 countries agreed to step up boardings and inspections of Russia's \"shadow fleet\".",
+  "keywords": [
+    "capesize",
+    "supramax",
+    "handysize",
+    "vlcc",
+    "suezmax",
+    "aframax",
+    "china",
+    "brazil",
+    "australia",
+    "pacific",
+    "us_gulf",
+    "japan"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 2937,
+  "source_path": "reports/hellenic/shipbuilding/2026/2026-12-11_clarksons-hellas-snp-weekly-22.html",
+  "source_url": "https://www.hellenicshippingnews.com/clarksons-hellas-snp-weekly-22",
+  "children": [
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22__s01_main",
+      "doc_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22",
+      "parent_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Geopolitical tensions remained elevated this week. According to the Joint Maritime Information Center, around 20 tankers were struck inthe Strait of Hormuz in November, and attacks have since spread to the anchorages off Fujairah, prompting a growing number of vessels to avoid the area.",
+      "keywords": [
+        "capesize",
+        "supramax",
+        "handysize",
+        "vlcc",
+        "suezmax",
+        "aframax",
+        "china",
+        "brazil"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 901,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22__s02_linked_asset_2026_12_11_clarksons_hellas_snp_weekly_22_weekly_sales_11th_december_2026_b4fa254a7de2_pdf",
+      "doc_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22",
+      "parent_id": "hellenic_shipbuilding_2026-12-11_2026_12_11_clarksons_hellas_snp_weekly_22__root",
+      "title": "Linked asset: 2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/shipbuilding/pdfs/2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf\n\n### Clarkson Hellas Ltd. # Desk Talk\n\nGeopolitical tensions remained elevated this week.",
+      "keywords": [
+        "capesize",
+        "supramax",
+        "handysize",
+        "vlcc",
+        "suezmax",
+        "aframax",
+        "china",
+        "brazil"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 1990,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "node_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas__root",
+  "doc_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas",
+  "parent_id": null,
+  "title": "Gas report - Week 50",
+  "section_path": [
+    "Gas report - Week 50"
+  ],
+  "section_path_text": "Gas report - Week 50",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "LNG\nThe LNG market remained subdued this week, with limited additional requirements and ample available tonnage continuing to weigh on freight rates. The Atlantic remained particularly weak, with the East-West arbitrage firmly closed, while growing vessel availability in the Pacific also put pressure on rates. On the BLNG1 Gladstone-Tokyo route, rates declined $3,000 week-on-week to settle at $33,300/day.",
+  "keywords": [
+    "lng",
+    "lpg",
+    "atlantic",
+    "pacific",
+    "grain",
+    "gas",
+    "day.",
+    "route",
+    "limited",
+    "settle",
+    "arbitrage",
+    "assessment"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 445,
+  "source_path": "reports/baltic/gas/2026/2026-12-11_W50_gas-report-week-50_gas.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas__s01_lng",
+      "doc_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas",
+      "parent_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas__root",
+      "title": "LNG",
+      "section_path": [
+        "LNG"
+      ],
+      "section_path_text": "LNG",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "The LNG market remained subdued this week, with limited additional requirements and ample available tonnage continuing to weigh on freight rates. The Atlantic remained particularly weak, with the East-West arbitrage firmly closed, while growing vessel availability in the Pacific also put pressure on rates.",
+      "keywords": [
+        "lng",
+        "atlantic",
+        "pacific",
+        "grain",
+        "gas",
+        "assessment",
+        "day",
+        "day."
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 245,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas__s02_lpg",
+      "doc_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas",
+      "parent_id": "baltic_gas_2026-12-11_2026_12_11_w50_gas_report_week_50_gas__root",
+      "title": "LPG",
+      "section_path": [
+        "LPG"
+      ],
+      "section_path_text": "LPG",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "The LPG market strengthened significantly this week, with a sharp pick-up in activity following two relatively quiet weeks. A widening arbitrage supported renewed cargo activity, rapidly tightening the position list and strengthening freight sentiment.",
+      "keywords": [
+        "lpg",
+        "gas",
+        "day.",
+        "per",
+        "route",
+        "tce",
+        "tonne",
+        "activity"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 194,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

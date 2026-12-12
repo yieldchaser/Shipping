@@ -1,0 +1,62 @@
+{
+  "node_id": "baltic_container_2026-12-11_2026_12_11_w50_container_report_week_50_container__root",
+  "doc_id": "baltic_container_2026-12-11_2026_12_11_w50_container_report_week_50_container",
+  "parent_id": null,
+  "title": "Container Report - Week 50",
+  "section_path": [
+    "Container Report - Week 50"
+  ],
+  "section_path_text": "Container Report - Week 50",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Container\nContainer freight rates have not moved a great deal over the past week, although peak season surcharges are expected to kick in in mid-December. The FBX Weighted Average increased by 27 points from 3,483 at the end of last week, ending the week at 3,510. The major transpacific trade lane from Asia into the US West Coast (FBX01) saw rates ease marginally by USD53, from USD6,654 at the end of last week, ending this week at USD6,601/FEU.",
+  "keywords": [
+    "container",
+    "pacific",
+    "europe",
+    "end",
+    "last",
+    "saw",
+    "trade",
+    "asia",
+    "feu",
+    "peak",
+    "season",
+    "coast"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 273,
+  "source_path": "reports/baltic/container/2026/2026-12-11_W50_container-report-week-50_container.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_container_2026-12-11_2026_12_11_w50_container_report_week_50_container__s01_container",
+      "doc_id": "baltic_container_2026-12-11_2026_12_11_w50_container_report_week_50_container",
+      "parent_id": "baltic_container_2026-12-11_2026_12_11_w50_container_report_week_50_container__root",
+      "title": "Container",
+      "section_path": [
+        "Container"
+      ],
+      "section_path_text": "Container",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Container freight rates have not moved a great deal over the past week, although peak season surcharges are expected to kick in in mid-December. The FBX Weighted Average increased by 27 points from 3,483 at the end of last week, ending the week at 3,510.",
+      "keywords": [
+        "container",
+        "pacific",
+        "europe",
+        "end",
+        "last",
+        "saw",
+        "trade",
+        "asia"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 271,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}
