@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3015,
-      "untracked_bytes": 2299616997
+      "untracked_files": 3006,
+      "untracked_bytes": 2297530007
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,31 +47,6 @@
     }
   ],
   "entries": [
-    {
-      "path": "corpus/01-brokers/_digests/advanced_shipping/2026/advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.md",
-      "bytes": 18858,
-      "sha256": "2638cc90d7981ba7a8b5c0d5fe939fb90b094befcd89cbfd40ee0f2de323cde3"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/affinity/2026/affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.md",
-      "bytes": 12718,
-      "sha256": "2c788bde82daded7c1f6fa0f1acccb8b6d55e959a5e7499ee68ccc9eff8f4c38"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/agora/2026/agora_11_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.md",
-      "bytes": 10199,
-      "sha256": "cbffe0139b23d1d7451f14d31cb46c2350a3c5e161a71d1647123ca4e62cbad2"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/gibson/2026/gibson_12_12_2026_gibson_tanker_report_vamos.md",
-      "bytes": 706,
-      "sha256": "4672a05c37d132458d27e010bc24361735d1ced6774645f6538a7843dc8c1091"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/lion/2026/lion_11_12_2026_lion_shipbrokers_weekly_market_report_week_50_2026.md",
-      "bytes": 11180,
-      "sha256": "4f24143c5c760ce4d82a9ef6dbb4bee73b4b788dbc8fcc3456bc11bde5251502"
-    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -1146,11 +1121,6 @@
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_03_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
       "bytes": 1023184,
       "sha256": "65cfe5f2afb8feb3b295356965e488d620377b628bb791b70b7c8be282126764"
-    },
-    {
-      "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
-      "bytes": 1018355,
-      "sha256": "21fe955e57aaa53bfac70f721fc271ff7d84f33e26dedcb1d8a9d2c70769b5c2"
     },
     {
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_19_09_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
@@ -2433,11 +2403,6 @@
       "sha256": "dcbcb0dc5c0a7ae86f9b7a364ca86153b5c50566f99a9ec18c900db6839ef838"
     },
     {
-      "path": "corpus/01-brokers/affinity/2026/affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf",
-      "bytes": 133340,
-      "sha256": "8e71fa7b6a0bfd4b035ea073ef84100bd8d307204dac5f3e50df46a13079a2bd"
-    },
-    {
       "path": "corpus/01-brokers/affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.pdf",
       "bytes": 273471,
       "sha256": "b612166f74e9ed43c56ae424603e74fc730eb5a5d702c358bb313999965020e4"
@@ -3566,11 +3531,6 @@
       "path": "corpus/01-brokers/agora/2026/agora_02_10_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
       "bytes": 275539,
       "sha256": "695269dfd12759f94385168d9e2293a0ab370460908453c7d641ed8a018add3e"
-    },
-    {
-      "path": "corpus/01-brokers/agora/2026/agora_11_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
-      "bytes": 276161,
-      "sha256": "4f6e0c88ac0c043aa468ae711d820378b79120e896b656987c19f3882a7a1800"
     },
     {
       "path": "corpus/01-brokers/agora/2026/agora_18_09_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
@@ -7313,6 +7273,11 @@
       "sha256": "f6608e0e6a6ebc94fb32dcc1dd48cf4715266ce7decee279ea7f83990c1bd9fd"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/snp/2026/2026-12-11_snp_59916466.md",
+      "bytes": 1814,
+      "sha256": "f105e3e7628ff6699157820e3664da8eb6529aedd91886621091a960bb9cf159"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/suezmax/2026/2026-10-07_suezmax_90cee00b.md",
       "bytes": 1652,
       "sha256": "cab6f23163dffba6de0aeb697285d7d64756543bf46786bf9ee92340d7389604"
@@ -8006,11 +7971,6 @@
       "path": "corpus/01-brokers/gibson/2023/gibson_2023_Gibson-Shipbrokers_week-34.pdf",
       "bytes": 960664,
       "sha256": "98705825d2fed4e4dd41bb9f492a44d129f8eb0333a3d62047701191060f5f7e"
-    },
-    {
-      "path": "corpus/01-brokers/gibson/html/2026/2026-12-11_vamos.html",
-      "bytes": 163138,
-      "sha256": "39fdb45c3d5ec93c036852a489ae8d2ea754f8bbc7a9cba175a881dc6815f4ca"
     },
     {
       "path": "corpus/01-brokers/intermodal/2021/intermodal_2021_W26_Intermodal-Report-Week-26-2021.pdf",
@@ -9936,11 +9896,6 @@
       "path": "corpus/01-brokers/lion/2026/lion_02_10_2026_lion_shipbrokers_weekly_market_report_week_40_2026.pdf",
       "bytes": 1852449,
       "sha256": "f6f19434443cd370be0109bd415ee4c6c8063d2565c376703dcdcd5979194806"
-    },
-    {
-      "path": "corpus/01-brokers/lion/2026/lion_11_12_2026_lion_shipbrokers_weekly_market_report_week_50_2026.pdf",
-      "bytes": 444149,
-      "sha256": "20c9b64c0511bc29a4fc087faaffb913700f32b7b433f3541404c38359beacfd"
     },
     {
       "path": "corpus/01-brokers/lion/2026/lion_2026_W02_Lion-Weekly-Report-09-January-2026-W02.pdf",

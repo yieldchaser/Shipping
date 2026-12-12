@@ -3,14 +3,14 @@ title: "Fearnleys Weekly Broker Commentary - Week 50, 2026"
 source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 50
-date_range: "2026-12-09 to 2026-12-09"
-comments_count: 8
+date_range: "2026-12-09 to 2026-12-11"
+comments_count: 9
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-11 08:38:58"
+generated_at: "2026-12-12 00:40:18"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 50, 2026
-*Coverage Period: 2026-12-09 to 2026-12-09 | Total Notes: 8*
+*Coverage Period: 2026-12-09 to 2026-12-11 | Total Notes: 9*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 50 (2026).
@@ -73,6 +73,15 @@ The LNG shipping market has continued to tick over without much event this week.
 ---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
+### SnP Weekly Comment
+**Date:** 2026-12-11 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+NORDIC VEGA (164k dwt Bohai 2010) selling to TMC at USD 99M shows that despite a recent slowdown in crude second-hand transactions, owners are still able to find regional buyers at great levels. The geopolitical situation is as precarious as ever, and the only certainty is that there will be no quick fix to the inefficiencies plaguing the current market. Over in the chemical space, Stainless Tankers have sold two of their J19 fleet LAVRAKI/CITY ISLAND (20/19k dwt Usuki/Fukuoka 2007) for USD 32M en bloc.
+ 
+The dry market remains uneventful, yet healthy, with excellent earnings still on offer, and owners are going into the winter festive period with smiles on their faces and with the hope that the recent stability will provide a strong platform for next year. With some luck the current earnings will avoid, or at least dampen, the usual seasonal slowdown around Chinese New Year, which is the first week of February 2027. There is a slowdown in second hand activity as prospective buyers start thinking ahead to next year, and how things may pan out from a more macro perspective. In a rare newcastlemax transaction, scrubber fitted SAMC TRANSPORTER (206k dwt Imabari 2006) sold for USD 33M.
+
+---
+
 ### Chartering Weekly Comment
 **Date:** 2026-12-09 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
 

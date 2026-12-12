@@ -6,7 +6,7 @@ week: 39
 date_range: "2026-09-23 to 2026-09-25"
 comments_count: 9
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-11 08:38:57"
+generated_at: "2026-12-12 00:40:18"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 39, 2026
