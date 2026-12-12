@@ -2,18 +2,18 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3007,
-      "untracked_bytes": 2297738994
+      "untracked_files": 3006,
+      "untracked_bytes": 2297530007
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4070,
-      "untracked_bytes": 2397619072
+      "untracked_files": 4057,
+      "untracked_bytes": 2389108169
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 15,
-      "untracked_bytes": 2497823
+      "untracked_files": 9,
+      "untracked_bytes": 2035986
     },
     {
       "path": "corpus/04-poten",
@@ -34,11 +34,6 @@
       "path": "corpus/07-signal",
       "untracked_files": 298,
       "untracked_bytes": 174706385
-    },
-    {
-      "path": "corpus/08-baltic",
-      "untracked_files": 10,
-      "untracked_bytes": 44223
     },
     {
       "path": "corpus/09-ppa",
@@ -5631,11 +5626,6 @@
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-04th-Sept-2026.pdf",
       "bytes": 193934,
       "sha256": "b53f09739818dc39859bef4dbe5d46c7e31684ec68eb58f08e08007055451de3"
-    },
-    {
-      "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-11th-December-2026.pdf",
-      "bytes": 208987,
-      "sha256": "1d6957652eb73cf6e4f1ff459212dcc9777f2652d0a5b90dd60bf55dcb344512"
     },
     {
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-11th-Sep-2026-.pdf",
@@ -15103,21 +15093,6 @@
       "sha256": "0bba66ef4bd0790e891d2fa8957aff2678eaaf35df892acb039919ba36270d07"
     },
     {
-      "path": "corpus/02-hellenic/demolition/2026/2026-12-12_best-oasis-weekly-recycling-market-report-11-december-2026.html",
-      "bytes": 3174,
-      "sha256": "0bc2d4117551d5cc485768d945d73ddbf8b69f541109f4ba62648a0d3955706c"
-    },
-    {
-      "path": "corpus/02-hellenic/demolition/2026/2026-12-12_gms-week-50-the-market-needs-convincing.html",
-      "bytes": 6341,
-      "sha256": "a5f2607629885875e133eb5bc2f4e7bef29b75e16bbcc6bf77e52f87a7861bbe"
-    },
-    {
-      "path": "corpus/02-hellenic/demolition/2026/assets/2026-12-12_gms-week-50-the-market-needs-convincing_174563_3d2dbf7b3642.jpg",
-      "bytes": 42399,
-      "sha256": "5d18bb314f410464e29f216bbfe01d21614e83d1096134d7ccb0d9b6a3fbbd2f"
-    },
-    {
       "path": "corpus/02-hellenic/demolition/pdfs/2024-04-15_Ship-recycling-market-insight-week-15-2024-Ramadan_Resurgence\u2026Or_Not.pdf",
       "bytes": 653148,
       "sha256": "a79a268821e132d8cdeb7fcd037d30c80ded62b9953ad0804fd3f7244207ab74"
@@ -15141,16 +15116,6 @@
       "path": "corpus/02-hellenic/demolition/pdfs/2026-08-15_best-oasis-weekly-recycling-market-report-14-august-2026_weekly-ship-recycling-report-08-augu_4ca6a14ecc27.pdf",
       "bytes": 1526416,
       "sha256": "52b23f9d42d155925f97c66cebc616237a05be249ba46e4de12f1473f63b3c70"
-    },
-    {
-      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-12_best-oasis-weekly-recycling-market-report-11-december-2026_weekly-ship-recycling-report-05-dece_312d3d2dbfa3.pdf",
-      "bytes": 1511769,
-      "sha256": "1b5b73544e30f5b7883e376a8d490170fad3048d013aca308c53c9abd3a60c7d"
-    },
-    {
-      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-12_gms-week-50-the-market-needs-convincing_ship-recycling-market-insight-week-5_60d2e3283bcc.pdf",
-      "bytes": 949923,
-      "sha256": "7e6d03cac062f533a55b66b42b580b79374716c59cf69da47674b2ef05276c89"
     },
     {
       "path": "corpus/02-hellenic/demolition/pdfs/athenian/2021-07-07_athenian-shipbrokers-s-a-demolition-quick-update-week-26-2021_ship-recycling-weekly-26-2021-atheni_3c137c5215b0.pdf",
@@ -18063,11 +18028,6 @@
       "sha256": "7a526abe182eb3180698b293ecab270c9013bd392dab9c82c8d27534dac96b4e"
     },
     {
-      "path": "corpus/02-hellenic/demolition/pdfs/best_oasis/2026-12-12_best-oasis-weekly-recycling-market-repor_Weekly-Ship-Recycling-Report-05-December-11-December-2026.pdf",
-      "bytes": 1511769,
-      "sha256": "1b5b73544e30f5b7883e376a8d490170fad3048d013aca308c53c9abd3a60c7d"
-    },
-    {
       "path": "corpus/02-hellenic/demolition/pdfs/gms/2021-07-05_gms-week-27-double-trouble_web_818af89830b3.pdf",
       "bytes": 92695,
       "sha256": "7e926d7c780688c2730e09f8d3b78f1f80cfcc722d8d092b87398031a9b35d29"
@@ -20578,24 +20538,9 @@
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
     },
     {
-      "path": "corpus/02-hellenic/demolition/pdfs/gms/2026-12-12_gms-week-50-the-market-needs-convincing_Ship-recycling-market-insight-Week-50-12-11-2026-The-Market-Needs-Convincing.pdf",
-      "bytes": 949923,
-      "sha256": "7e6d03cac062f533a55b66b42b580b79374716c59cf69da47674b2ef05276c89"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-11_mmi-daily-iron-ore-index-report-december-11-2026.html",
-      "bytes": 5261,
-      "sha256": "5af016f3c03777280e9fe84aa62c0ed704258cf60024250ec973c5a7152f3a0e"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-11_mmi-daily-iron-ore-index-report-december-11-2026_11122026_bb3606ce4331.jpg",
-      "bytes": 186151,
-      "sha256": "a6c76f8f20bce7fabbc109fa0b7025dba98973698c6049402f898a7899326582"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30593,11 +30538,6 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-11_mmi-daily-iron-ore-index-report-december-11-2026_io20261211-en_b62e022f7abf.pdf",
-      "bytes": 1564315,
-      "sha256": "b71d6a040f5b16de9238d14b9a73c4661fe4c60e885226ab5c74e94d77e55213"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -31986,16 +31926,6 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-11_mmi-daily-iron-ore-index-report-december_io20261211-en.pdf",
-      "bytes": 1564315,
-      "sha256": "b71d6a040f5b16de9238d14b9a73c4661fe4c60e885226ab5c74e94d77e55213"
-    },
-    {
-      "path": "corpus/02-hellenic/shipbuilding/2026/2026-12-11_clarksons-hellas-snp-weekly-22.html",
-      "bytes": 6576,
-      "sha256": "2014f318917d655cc158aacb134444ca1f29853bd77055ba205e464e43408df1"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35243,11 +35173,6 @@
       "sha256": "f9b17ac1d3d8345d08fa3e1dff456fbda1b177a8892fc18ae73fa9e8d055ee75"
     },
     {
-      "path": "corpus/02-hellenic/shipbuilding/pdfs/2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf",
-      "bytes": 208987,
-      "sha256": "1d6957652eb73cf6e4f1ff459212dcc9777f2652d0a5b90dd60bf55dcb344512"
-    },
-    {
       "path": "corpus/02-hellenic/shipbuilding/pdfs/2026/2026-01-09_Weekly-Sales-09th-Jan-2026.pdf",
       "bytes": 265051,
       "sha256": "1cfe3b032023eceffc182a223688d542594e1739a53bbd1c115511ef84ddfc52"
@@ -35438,16 +35363,6 @@
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
     },
     {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-11_indias-thermal-coal-demand-potential-fulfilled-or-unfulfilled.html",
-      "bytes": 11926,
-      "sha256": "09030b2c844210ad40ce1f8afbe6f703efbcdae0745ecf4d51cdec610f140e0c"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-11_indias-thermal-coal-demand-potential-fulfilled-or-unfulfilled.md",
-      "bytes": 10688,
-      "sha256": "7cc876d7d29b8d28dee853d944bb9874bf06ca78126d463eb0426e1b4b7d040a"
-    },
-    {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
       "bytes": 69365,
       "sha256": "9848c9a3aaba37a9e84f8cd2263fff62c7771135c466216f51114381d1621e5f"
@@ -35491,26 +35406,6 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-11_indias-thermal-coal-demand-potential-fulfilled-or-unfulfilled_img_2tow1_0c876776070d.png",
-      "bytes": 47225,
-      "sha256": "38e4d0ad628c6e8b9cd65f484ee704472b3718a4baa2f047c5c199524923811e"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-11_indias-thermal-coal-demand-potential-fulfilled-or-unfulfilled_img_3tow2_8e69a2d6bb92.png",
-      "bytes": 88244,
-      "sha256": "548ba158b96d1db03cd672033b067a601bc64856d6ed8d1475a5d95db0f654b1"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-11_indias-thermal-coal-demand-potential-fulfilled-or-unfulfilled_img_4tow3_a2afac1d7248.png",
-      "bytes": 116483,
-      "sha256": "25fc4ac5e9e183bb3686aac3862e058394485fe72b4f9750604d0fdd14e2f742"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-11_indias-thermal-coal-demand-potential-fulfilled-or-unfulfilled_img_rgb-color-brs-shipbrokers-monogram-l_c365f35f1de5.png",
-      "bytes": 187271,
-      "sha256": "a71e6d4f37fccf966018a1881470c6b0c2d6eb21234a5aa245a44a6f401ba0fe"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
@@ -43871,56 +43766,6 @@
       "path": "corpus/07-signal/images/6aab9b1af1afff7802ecc95b_Weeklies (Tanker & Dry).png",
       "bytes": 1548138,
       "sha256": "85b4a55553187dc53bebf16853fd14f226ba445c55f28d3b698e48b7abf032de"
-    },
-    {
-      "path": "corpus/08-baltic/container/2026/2026-12-11_W50_container-report-week-50_container.html",
-      "bytes": 3144,
-      "sha256": "46ee722a5cf52ad80eba3aeed682606ceeb94247729538c6f06a9f339ec16696"
-    },
-    {
-      "path": "corpus/08-baltic/container/2026/2026-12-11_W50_container-report-week-50_container.md",
-      "bytes": 2047,
-      "sha256": "966f032583b40a821e215061a922a9384525e36401f8a781cd421e366c390461"
-    },
-    {
-      "path": "corpus/08-baltic/dry/2026/2026-12-11_W50_bulk-report-week-50_dry.html",
-      "bytes": 6515,
-      "sha256": "e56981ea6ca756e841daa22f8887f196a201579c133f18ccc4e4b3357ebdfbd8"
-    },
-    {
-      "path": "corpus/08-baltic/dry/2026/2026-12-11_W50_bulk-report-week-50_dry.md",
-      "bytes": 5410,
-      "sha256": "fd5aff3db768f634dee570c1b0f24804c9b3457c2c4b4941034d827c73484ad1"
-    },
-    {
-      "path": "corpus/08-baltic/gas/2026/2026-12-11_W50_gas-report-week-50_gas.html",
-      "bytes": 4042,
-      "sha256": "f990b2a51a242abeb2168108354e09d75a45fcc11da69b71343b3a9c1b23905e"
-    },
-    {
-      "path": "corpus/08-baltic/gas/2026/2026-12-11_W50_gas-report-week-50_gas.md",
-      "bytes": 2885,
-      "sha256": "c75484ba2b49c2562a5c71b1b75fd21dc121dbb9eeab0f125d73c401fe610eff"
-    },
-    {
-      "path": "corpus/08-baltic/ningbo/2026/2026-12-11_ningbo-containerised-freight-index-11122_ningbo.html",
-      "bytes": 4950,
-      "sha256": "fa9ecfba2636cd0d59de61c8997e82d85c482379290cf1ee068d04f1df1e69ca"
-    },
-    {
-      "path": "corpus/08-baltic/ningbo/2026/2026-12-11_ningbo-containerised-freight-index-11122_ningbo.md",
-      "bytes": 3138,
-      "sha256": "756829d056593f03236705a480a105e8d979d93350283b07c03bdbdc7c5ace21"
-    },
-    {
-      "path": "corpus/08-baltic/tanker/2026/2026-12-11_W50_tanker-report-week-50_tanker.html",
-      "bytes": 6634,
-      "sha256": "37f4153b1e1da59e21c0f47768ddbca1ab6a2c9c5c0abcb75f8f41cc8f77514a"
-    },
-    {
-      "path": "corpus/08-baltic/tanker/2026/2026-12-11_W50_tanker-report-week-50_tanker.md",
-      "bytes": 5458,
-      "sha256": "4df982848667096d12d0aed938422d082af1341c2f9f8bbd602a83af62c104ea"
     },
     {
       "path": "corpus/09-ppa/_root_pdfs/dampier_2026_june.pdf",
