@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-11T21:47:47.469711+00:00",
+  "generation_timestamp_utc": "2026-12-12T07:10:26.725468+00:00",
   "fund_symbol": "BWET",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
   "holdings_snapshot_as_of_date": "2026-12-11",
@@ -20,8 +20,8 @@
     "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-11.csv",
     "expected_registry_sha256": "f0ff8f4c0c794e38aa48884e73fbd4c08b7cee3b7630ccc92e188706749f18e9",
     "computed_archive_sha256": "f0ff8f4c0c794e38aa48884e73fbd4c08b7cee3b7630ccc92e188706749f18e9",
-    "snapshot_content_sha256": "367d61b0fecf786b800bc6ddb43b3e7583ffe73fa5e1b3a2f727095b2bb461b3",
-    "manifest_snapshot_sha256": "367d61b0fecf786b800bc6ddb43b3e7583ffe73fa5e1b3a2f727095b2bb461b3",
+    "snapshot_content_sha256": "04cbe76864e969a946222f06346b521dda037c529a53197ea370df4a57a54a87",
+    "manifest_snapshot_sha256": "04cbe76864e969a946222f06346b521dda037c529a53197ea370df4a57a54a87",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
@@ -29,15 +29,15 @@
     "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-11T21:47:47.469711+00:00"
+    "reference_time_utc": "2026-12-12T07:10:26.725468+00:00"
   },
   "baseline": {
     "as_of_date": "2026-12-11",
     "is_contemporaneous": true,
-    "total_nav_dollars": 107988616.65,
+    "total_nav_dollars": 95194768.97,
     "shares_outstanding": 135100,
-    "nav_per_share": 799.3236,
-    "market_price": 800.0,
+    "nav_per_share": 704.6245,
+    "market_price": 694.62,
     "source_description": "Official Amplified Disclosures & CFTC Statements"
   },
   "positions": [
