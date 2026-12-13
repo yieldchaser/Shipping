@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12 20:31:59.779584",
+ "generated_utc": "2026-12-13 19:49:06.995542",
  "schema": "cycle_compass_v1",
  "method": "turning points: rolling 52w min/max + >=30% fwd 13w move, same-type >=52w apart; features point-in-time; primary signal is a rule-based z-score blend (expanding mean/std, direction-coded feature priors, sigmoid-calibrated); walk-forward logistic regression (annual retrain, train on past only) is blended 50/50 ONLY when the training sample has >=15 labelled troughs AND peaks (none do today), else pure z-blend; P(trough/peak within +/- 8 weeks); zone: Accumulate >=0.60, Distribute >=0.60, else Hold; zone_prob is the probability behind the call and borderline flags |P-0.60|<=0.05; lead_lag_weeks >0 means the signal led the turn",
  "turn_window_weeks": 8,
@@ -1302,12 +1302,12 @@
    "label": "All Shipping",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.585,
+   "zone_prob": 0.586,
    "zone_signal": "peak",
-   "distance_to_cut": -0.015,
+   "distance_to_cut": -0.014,
    "borderline": true,
-   "P_trough": 0.415,
-   "P_peak": 0.585,
+   "P_trough": 0.414,
+   "P_peak": 0.586,
    "drivers": [
     "rate_level high",
     "positioning low",
@@ -2161,7 +2161,7 @@
      0.418,
      0.388,
      0.428,
-     0.415
+     0.414
     ],
     "P_peak": [
      0.623,
@@ -2424,7 +2424,7 @@
      0.582,
      0.612,
      0.572,
-     0.585
+     0.586
     ],
     "zone": [
      "Distribute",
@@ -2695,16 +2695,16 @@
    "label": "Capesize",
    "model_used": "z-blend",
    "zone": "Distribute",
-   "zone_prob": 0.602,
+   "zone_prob": 0.603,
    "zone_signal": "peak",
-   "distance_to_cut": 0.002,
+   "distance_to_cut": 0.003,
    "borderline": true,
-   "P_trough": 0.398,
-   "P_peak": 0.602,
+   "P_trough": 0.397,
+   "P_peak": 0.603,
    "drivers": [
     "rate_level high",
-    "bdry_prem low",
-    "term high"
+    "term high",
+    "bdry_prem low"
    ],
    "turning_points": {
     "troughs": [
@@ -3654,7 +3654,7 @@
      0.415,
      0.371,
      0.386,
-     0.398
+     0.397
     ],
     "P_peak": [
      0.615,
@@ -3906,7 +3906,7 @@
      0.585,
      0.629,
      0.614,
-     0.602
+     0.603
     ],
     "zone": [
      "Distribute",
@@ -4813,12 +4813,12 @@
    "label": "Dry Bulk",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.586,
+   "zone_prob": 0.587,
    "zone_signal": "peak",
-   "distance_to_cut": -0.014,
+   "distance_to_cut": -0.013,
    "borderline": true,
-   "P_trough": 0.414,
-   "P_peak": 0.586,
+   "P_trough": 0.413,
+   "P_peak": 0.587,
    "drivers": [
     "bdry_prem low",
     "rate_level high",
@@ -5855,7 +5855,7 @@
      0.456,
      0.398,
      0.412,
-     0.414
+     0.413
     ],
     "P_peak": [
      0.64,
@@ -6118,7 +6118,7 @@
      0.544,
      0.602,
      0.588,
-     0.586
+     0.587
     ],
     "zone": [
      "Distribute",
@@ -7767,12 +7767,12 @@
    "label": "Handysize",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.521,
+   "zone_prob": 0.522,
    "zone_signal": "peak",
-   "distance_to_cut": -0.079,
+   "distance_to_cut": -0.078,
    "borderline": false,
-   "P_trough": 0.479,
-   "P_peak": 0.521,
+   "P_trough": 0.478,
+   "P_peak": 0.522,
    "drivers": [
     "bdry_prem low",
     "positioning low",
@@ -8577,7 +8577,7 @@
      0.479,
      0.426,
      0.471,
-     0.479
+     0.478
     ],
     "P_peak": [
      0.607,
@@ -8837,7 +8837,7 @@
      0.521,
      0.574,
      0.529,
-     0.521
+     0.522
     ],
     "zone": [
      "Distribute",
@@ -11878,12 +11878,12 @@
    "label": "Panamax",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.541,
+   "zone_prob": 0.542,
    "zone_signal": "peak",
-   "distance_to_cut": -0.059,
+   "distance_to_cut": -0.058,
    "borderline": false,
-   "P_trough": 0.459,
-   "P_peak": 0.541,
+   "P_trough": 0.458,
+   "P_peak": 0.542,
    "drivers": [
     "bdry_prem low",
     "cargo low",
@@ -12745,7 +12745,7 @@
      0.506,
      0.458,
      0.449,
-     0.459
+     0.458
     ],
     "P_peak": [
      0.641,
@@ -12995,7 +12995,7 @@
      0.494,
      0.542,
      0.551,
-     0.541
+     0.542
     ],
     "zone": [
      "Distribute",
@@ -14477,12 +14477,12 @@
    "label": "Supramax",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.563,
+   "zone_prob": 0.564,
    "zone_signal": "peak",
-   "distance_to_cut": -0.037,
+   "distance_to_cut": -0.036,
    "borderline": true,
-   "P_trough": 0.437,
-   "P_peak": 0.563,
+   "P_trough": 0.436,
+   "P_peak": 0.564,
    "drivers": [
     "cargo low",
     "bdry_prem low",
@@ -15219,7 +15219,7 @@
      0.456,
      0.409,
      0.451,
-     0.437
+     0.436
     ],
     "P_peak": [
      0.67,
@@ -15469,7 +15469,7 @@
      0.544,
      0.591,
      0.549,
-     0.563
+     0.564
     ],
     "zone": [
      "Distribute",
