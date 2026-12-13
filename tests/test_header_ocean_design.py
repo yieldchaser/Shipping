@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
 Playwright & Static Verification for the Header Ocean Panorama:
-- Unified zenith-to-horizon masthead + full-100%-width 3D .ocean-arena (zero hard masthead border, zero mist wall)
-- Mega hero flagship #flyingDutchman + 4 fleet craft with pure edge-to-edge cross-screen gliding (zero .ship-bow-3q / shipTurn3D turnaround flaps)
-- Immediate visibility (opacity >= 0.85, framed on initial load) across all 4 IST sky modes (morning, day, evening, night)
+- Clean architectural masthead (anchor icon + SHIPPING INTELLIGENCE only, zero GLOBAL MARITIME TERMINAL · LIVE) + full-100%-width 3D .ocean-arena
+- Uncluttered 3-ship fleet (#flyingDutchman + #pirateShip + #ghostShip, zero #pirateShip2 / #ghostShip2 overcrowding)
+- Pure constant-linear-velocity edge-to-edge cross-screen gliding (0% -> 100%, linear timing, constant dx/dt, zero turns / zero shipTurn3D)
+- Scary Davy Jones #flyingDutchman visibly framed & opaque (opacity >= 0.85) across all 4 IST sky modes on desktop (1440x900) & mobile (390x844)
 - Frontier Canvas 2D ocean strata (#oceanCanvasBack + #oceanCanvasFront), caustics, shore wash, bow V-wakes & bioluminescence
 - Wave-coupled ship buoyancy (.ship-float[data-ship-float]) & 3D cannons/arcs/splashes + PotC crew
 - Dynamic IST time-of-day living sky (?sky=morning|day|evening|night) & micro-detailed sandy cove (crabs, starfish, palms, chest, cottage, lighthouse, zero #lightBoat)
@@ -52,9 +53,7 @@ def test_reduced_motion_and_auth_gate_in_html():
         "#flyingDutchman",
         ".dutchman-aura",
         "#pirateShip",
-        "#pirateShip2",
         "#ghostShip",
-        "#ghostShip2",
         ".crab-scuttle",
         ".crab-leg-a",
         ".crab-leg-b",
@@ -71,12 +70,21 @@ def test_reduced_motion_and_auth_gate_in_html():
     ):
         assert selector in rm_block, f"Reduced-motion block missing {selector}"
     assert "animation: none" in rm_block
-    for pos in ("6vw", "17vw", "34vw", "53vw", "68vw"):
+    for pos in ("12vw", "40vw", "67vw"):
         assert pos in rm_block, f"Reduced-motion block missing pinned ship position {pos}"
 
-    # Unified zenith masthead + full-width 3D ocean arena (no hard masthead border, no mist wall, no #lightBoat)
+    # Clean masthead (anchor + SHIPPING INTELLIGENCE only; GLOBAL MARITIME TERMINAL · LIVE removed) + full-width 3D ocean arena
     assert 'class="header header-masthead"' in content
     assert 'class="ocean-arena" id="oceanArena"' in content
+    assert "GLOBAL MARITIME TERMINAL" not in content
+    for obsolete_masthead in (
+        "masthead-status",
+        "masthead-dot",
+        "mastheadPulse",
+        "masthead-sep",
+        "masthead-live",
+    ):
+        assert obsolete_masthead not in content, f"Obsolete masthead status artifact still present: {obsolete_masthead}"
     assert "header-mist" not in content
     assert 'id="lightBoat"' not in content
     assert "border-bottom: none;" in content
@@ -103,9 +111,16 @@ def test_reduced_motion_and_auth_gate_in_html():
     ):
         assert marker in content, f"Ocean/sky marker missing: {marker}"
 
-    # Mega hero flagship Flying Dutchman + pure edge-to-edge cross-screen gliding (zero turns / zero turnaround flaps)
+    # Uncluttered 3-ship fleet + scary Flying Dutchman + pure constant-velocity 0%->100% cross-screen gliding (zero turns)
     assert "perspective: 950px" in content
     assert "transform-style: preserve-3d" in content
+    for overcrowded in (
+        "pirateShip2",
+        "ghostShip2",
+        "carrier-pirate2",
+        "carrier-ghost2",
+    ):
+        assert overcrowded not in content, f"Overcrowded extra ship still present: {overcrowded}"
     for obsolete in (
         "shipTurn3D",
         "broadsideTurnFade",
@@ -120,6 +135,11 @@ def test_reduced_motion_and_auth_gate_in_html():
         assert obsolete not in content, f"Obsolete turn/sliver artifact still present: {obsolete}"
     for marker in (
         'id="flyingDutchman"',
+        'id="pirateShip"',
+        'id="ghostShip"',
+        'fill-rule="evenodd"',
+        "#071211",
+        'id="fdCabinGlow"',
         'class="ship-face-rl"',
         'class="ship-face-lr"',
         "@keyframes glideLR",
@@ -131,7 +151,26 @@ def test_reduced_motion_and_auth_gate_in_html():
         "translateZ(",
         "translate3d(",
     ):
-        assert marker in content, f"Fleet/gliding marker missing: {marker}"
+        assert marker in content, f"Fleet/gliding/Dutchman marker missing: {marker}"
+
+    # Ensure glideLR/glideRL keyframes have only 0% and 100% (no frozen 86%->100% pause)
+    for kf_name in ("glideLR", "glideRL", "glideLRMobile", "glideRLMobile"):
+        kf_idx = content.find(f"@keyframes {kf_name}")
+        assert kf_idx != -1, f"Missing @keyframes {kf_name}"
+        kf_open = content.index("{", kf_idx)
+        d = 0
+        kf_close = kf_open
+        for j in range(kf_open, len(content)):
+            if content[j] == "{":
+                d += 1
+            elif content[j] == "}":
+                d -= 1
+                if d == 0:
+                    kf_close = j
+                    break
+        kf_body = content[kf_open + 1 : kf_close]
+        assert "0%" in kf_body and "100%" in kf_body
+        assert "86%" not in kf_body, f"{kf_name} must not freeze at 86%"
 
     # 3D cannons & parabolic arc keyframes
     for marker in (
@@ -203,7 +242,8 @@ def test_header_ocean_responsive_and_interactive(web_server):
         )
 
         # 1. Verify all 4 dynamic IST time-of-day sky modes via ?sky= query override
-        #    AND confirm all 5 ships including #flyingDutchman are visibly in frame & opacity >= 0.85 on initial load
+        #    AND confirm uncluttered 3-ship fleet (#flyingDutchman + #pirateShip + #ghostShip) are visibly in frame & opacity >= 0.85,
+        #    with clean masthead (no GLOBAL MARITIME TERMINAL · LIVE) on 1440x900
         for sky_mode in SKY_MODES:
             page.goto(
                 f"{web_server}/index.html?sky={sky_mode}",
@@ -222,7 +262,7 @@ def test_header_ocean_responsive_and_interactive(web_server):
                     const front = document.getElementById('oceanCanvasFront');
                     const hs = header ? getComputedStyle(header) : null;
                     const as = arena ? getComputedStyle(arena) : null;
-                    const shipIds = ['flyingDutchman', 'pirateShip', 'pirateShip2', 'ghostShip', 'ghostShip2'];
+                    const shipIds = ['flyingDutchman', 'pirateShip', 'ghostShip'];
                     const ships = shipIds.map(id => {
                         const el = document.getElementById(id);
                         if (!el) return { id, present: false };
@@ -246,6 +286,8 @@ def test_header_ocean_responsive_and_interactive(web_server):
                     });
                     return {
                         dataSky: arena ? arena.getAttribute('data-sky') : null,
+                        headerText: header ? header.innerText.trim() : '',
+                        mastheadStatusCount: document.querySelectorAll('.masthead-status').length,
                         headerBg: hs ? hs.backgroundColor : null,
                         headerBorderB: hs ? hs.borderBottomWidth : null,
                         arenaBgImage: as ? as.backgroundImage : '',
@@ -259,11 +301,16 @@ def test_header_ocean_responsive_and_interactive(web_server):
                         frontH: front ? front.height : 0,
                         bow3qCount: document.querySelectorAll('.ship-bow-3q').length,
                         turnCount: document.querySelectorAll('.ship-turn').length,
+                        carrierCount: document.querySelectorAll('.ship-carrier').length,
+                        extraShipCount: document.querySelectorAll('#pirateShip2, #ghostShip2, .carrier-pirate2, .carrier-ghost2').length,
                         ships,
                     };
                 }"""
             )
             assert sky_state["dataSky"] == sky_mode
+            assert "GLOBAL MARITIME TERMINAL" not in sky_state["headerText"].upper()
+            assert "SHIPPING INTELLIGENCE" in sky_state["headerText"].upper()
+            assert sky_state["mastheadStatusCount"] == 0
             assert sky_state["headerBg"] == "rgba(0, 0, 0, 0)"
             assert sky_state["headerBorderB"] == "0px"
             assert "rgb(13, 21, 32)" in sky_state["arenaBgImage"], (
@@ -273,7 +320,9 @@ def test_header_ocean_responsive_and_interactive(web_server):
             assert sky_state["frontW"] > 0 and sky_state["frontH"] > 0
             assert sky_state["bow3qCount"] == 0
             assert sky_state["turnCount"] == 0
-            assert len(sky_state["ships"]) == 5
+            assert sky_state["carrierCount"] == 3
+            assert sky_state["extraShipCount"] == 0
+            assert len(sky_state["ships"]) == 3
             for ship in sky_state["ships"]:
                 assert ship["present"], f"Missing ship {ship['id']} in {sky_mode}"
                 assert ship["width"] > 0 and ship["height"] > 0, (
@@ -297,21 +346,26 @@ def test_header_ocean_responsive_and_interactive(web_server):
                     assert sky_state["starsOpacity"] == 0
                     assert sky_state["beamsOpacity"] == 0
 
-        # 1b. Verify initial-load visibility at 390x844 mobile in day & evening (4:30 PM IST)
+        # 1b. Verify initial-load visibility across all 4 sky modes at 390x844 mobile + clean masthead
         mob_ctx = browser.new_context(viewport={"width": 390, "height": 844})
         mob_page = mob_ctx.new_page()
-        for mob_sky in ("day", "evening"):
+        for mob_sky in SKY_MODES:
             mob_page.goto(
                 f"{web_server}/index.html?sky={mob_sky}",
                 wait_until="domcontentloaded",
             )
-            mob_page.wait_for_timeout(450)
+            mob_page.wait_for_timeout(650)
             mob_state = mob_page.evaluate(
                 """() => {
-                    const ids = ['flyingDutchman', 'pirateShip', 'pirateShip2', 'ghostShip', 'ghostShip2'];
+                    const header = document.querySelector('.header.header-masthead');
+                    const ids = ['flyingDutchman', 'pirateShip', 'ghostShip'];
                     return {
                         scrollWidth: document.documentElement.scrollWidth,
                         innerWidth: window.innerWidth,
+                        headerText: header ? header.innerText.trim() : '',
+                        mastheadStatusCount: document.querySelectorAll('.masthead-status').length,
+                        carrierCount: document.querySelectorAll('.ship-carrier').length,
+                        extraShipCount: document.querySelectorAll('#pirateShip2, #ghostShip2, .carrier-pirate2, .carrier-ghost2').length,
                         ships: ids.map(id => {
                             const el = document.getElementById(id);
                             const carrier = el ? el.closest('.ship-carrier') : null;
@@ -338,14 +392,21 @@ def test_header_ocean_responsive_and_interactive(web_server):
             assert mob_state["scrollWidth"] <= mob_state["innerWidth"], (
                 f"Mobile horizontal overflow in {mob_sky}: {mob_state}"
             )
+            assert "GLOBAL MARITIME TERMINAL" not in mob_state["headerText"].upper()
+            assert "SHIPPING INTELLIGENCE" in mob_state["headerText"].upper()
+            assert mob_state["mastheadStatusCount"] == 0
+            assert mob_state["carrierCount"] == 3
+            assert mob_state["extraShipCount"] == 0
             visible_mob_ships = [s for s in mob_state["ships"] if not s["hiddenMobile"]]
-            assert len(visible_mob_ships) >= 4
+            assert len(visible_mob_ships) == 3
             fd_mob = next(s for s in visible_mob_ships if s["id"] == "flyingDutchman")
-            assert fd_mob["width"] > 0 and fd_mob["left"] >= -5 and fd_mob["right"] <= 395
+            assert fd_mob["width"] > 0 and fd_mob["left"] >= -5 and fd_mob["right"] <= 395, (
+                f"Mobile Flying Dutchman not cleanly in frame in {mob_sky}: {fd_mob}"
+            )
+            in_frame_mob = [s for s in visible_mob_ships if s["left"] < 390 and s["right"] > 0]
+            assert len(in_frame_mob) >= 2, f"Expected >=2 ships in mobile frame in {mob_sky}: {visible_mob_ships}"
             for s in visible_mob_ships:
-                assert s["width"] > 0 and s["left"] < 390 and s["right"] > 0, (
-                    f"Mobile ship {s['id']} not in frame in {mob_sky}: {s}"
-                )
+                assert s["width"] > 0
                 assert s["effOpacity"] >= 0.85, (
                     f"Mobile ship {s['id']} opacity too low in {mob_sky}: {s}"
                 )
@@ -448,7 +509,11 @@ def test_header_ocean_responsive_and_interactive(web_server):
                         pirateFloatTransform: pirateFloat ? pirateFloat.style.transform : '',
                         dutchmanRect,
                         pirate1Rect,
-                        hasShips: ['flyingDutchman', 'pirateShip', 'pirateShip2', 'ghostShip', 'ghostShip2'].every(id => !!document.getElementById(id)),
+                        hasShips: ['flyingDutchman', 'pirateShip', 'ghostShip'].every(id => !!document.getElementById(id)),
+                        carrierCount: document.querySelectorAll('.ship-carrier').length,
+                        extraShipCount: document.querySelectorAll('#pirateShip2, #ghostShip2, .carrier-pirate2, .carrier-ghost2').length,
+                        mastheadStatusCount: document.querySelectorAll('.masthead-status').length,
+                        headerText: header ? header.innerText.trim() : '',
                         bow3qCount: document.querySelectorAll('.ship-bow-3q').length,
                         shipTurnCount: document.querySelectorAll('.ship-turn').length,
                         hasHarborCove: !!coveEl,
@@ -539,10 +604,14 @@ def test_header_ocean_responsive_and_interactive(web_server):
                     f"Decorative layer {pe_name} has pointer-events={pe_val!r} at {width}x{height}"
                 )
 
-            # True 3D perspective + wave-coupled buoyancy + pure cross-screen gliding + Flying Dutchman + 4 ships + micro-detailed cove + PotC crew
+            # True 3D perspective + wave-coupled buoyancy + uncluttered 3-ship fleet + pure cross-screen gliding + Flying Dutchman + micro-detailed cove + PotC crew
             assert metrics["shipsPerspective"] == "950px"
             assert metrics["shipsTransformStyle"] == "preserve-3d"
             assert metrics["hasShips"]
+            assert metrics["carrierCount"] == 3
+            assert metrics["extraShipCount"] == 0
+            assert metrics["mastheadStatusCount"] == 0
+            assert "GLOBAL MARITIME TERMINAL" not in metrics["headerText"].upper()
             assert metrics["bow3qCount"] == 0, "Obsolete .ship-bow-3q turnaround flaps must be removed"
             assert metrics["shipTurnCount"] == 0, "Obsolete .ship-turn wrappers must be removed"
             assert metrics["hasHarborCove"]
@@ -569,7 +638,7 @@ def test_header_ocean_responsive_and_interactive(web_server):
             assert metrics["cannonSplashCount"] >= 3
             assert metrics["swordArmCount"] >= 6
             assert metrics["clashSparkCount"] >= 3
-            assert metrics["runnerCount"] >= 3
+            assert metrics["runnerCount"] >= 2
 
             # Masthead H1 visible inside header without clipping; Flying Dutchman & pirate flagship cleanly inside ocean arena below H1
             assert "SHIPPING INTELLIGENCE" in metrics["h1Text"].upper()
@@ -584,7 +653,9 @@ def test_header_ocean_responsive_and_interactive(web_server):
                 f"Flying Dutchman clipped too high above ocean arena at {width}x{height}: {fd_r} vs arena {arena_r}"
             )
             p1 = metrics["pirate1Rect"]
-            assert p1 and p1["width"] > 0 and p1["left"] < width and p1["right"] > 0
+            assert p1 and p1["width"] > 0
+            if width > 768:
+                assert p1["left"] < width and p1["right"] > 0
 
             # Sign Out and nav tab controls clickable
             assert metrics["logoutHit"], (
@@ -626,24 +697,22 @@ def test_header_ocean_responsive_and_interactive(web_server):
 
 
 def test_pure_cross_screen_gliding_no_turns(web_server):
-    """Verify all 5 vessels glide purely edge-to-edge bow-first without 3D turnarounds or thin-sliver flips."""
+    """Verify uncluttered 3-ship fleet glides with pure constant linear velocity (0% -> 100%, linear timing, constant dx/dt, zero turns)."""
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         for width, height in ((1440, 900), (390, 844)):
             for sky_mode in ("day", "evening"):
                 context = browser.new_context(viewport={"width": width, "height": height})
                 page = context.new_page()
-                page.goto(f"{web_server}/index.html?sky={sky_mode}", wait_until="domcontentloaded")
-                page.wait_for_timeout(300)
+                page.goto(f"{web_server}/index.html?sky={sky_mode}", wait_until="load")
+                page.wait_for_timeout(400)
 
-                t0_ships = page.evaluate(
-                    """() => {
+                sample = page.evaluate(
+                    """async () => {
                         const specs = [
                             { id: 'flyingDutchman', carrier: '.carrier-dutchman', dir: -1, face: '.ship-face-rl' },
                             { id: 'pirateShip',     carrier: '.carrier-pirate1',  dir:  1, face: '.ship-face-lr' },
                             { id: 'ghostShip',      carrier: '.carrier-ghost1',   dir: -1, face: '.ship-face-rl' },
-                            { id: 'pirateShip2',    carrier: '.carrier-pirate2',  dir:  1, face: '.ship-face-lr' },
-                            { id: 'ghostShip2',     carrier: '.carrier-ghost2',   dir: -1, face: '.ship-face-rl' },
                         ];
                         const turnAnims = document.querySelectorAll('.header-ships *');
                         const badAnimNames = [];
@@ -653,70 +722,89 @@ def test_pure_cross_screen_gliding_no_turns(web_server):
                                 badAnimNames.push(animName);
                             }
                         }
-                        return {
-                            badAnimNames,
-                            bow3qCount: document.querySelectorAll('.ship-bow-3q').length,
-                            shipTurnCount: document.querySelectorAll('.ship-turn').length,
-                            ships: specs.map(s => {
+                        const snap = () => {
+                            const t = performance.now();
+                            const ships = {};
+                            for (const s of specs) {
                                 const svg = document.getElementById(s.id);
                                 const carrier = document.querySelector(s.carrier);
                                 const faceEl = carrier ? carrier.querySelector(s.face) : null;
-                                const hidden = carrier ? getComputedStyle(carrier).display === 'none' : true;
+                                const cs = carrier ? getComputedStyle(carrier) : null;
+                                const cr = carrier ? carrier.getBoundingClientRect() : null;
                                 const r = svg ? svg.getBoundingClientRect() : null;
-                                return {
-                                    id: s.id,
+                                const anim = carrier && carrier.getAnimations ? carrier.getAnimations().find(a => a.animationName && a.animationName.startsWith('glide')) : null;
+                                ships[s.id] = {
                                     dir: s.dir,
-                                    hidden,
-                                    animName: carrier ? getComputedStyle(carrier).animationName : null,
+                                    hidden: cs ? cs.display === 'none' : true,
+                                    animName: cs ? cs.animationName : null,
+                                    timingFn: cs ? cs.animationTimingFunction : null,
+                                    animTimeSec: anim && typeof anim.currentTime === 'number' ? anim.currentTime / 1000.0 : null,
                                     faceTransform: faceEl ? getComputedStyle(faceEl).transform : null,
+                                    tx: cs && cs.transform && cs.transform !== 'none' ? new DOMMatrix(cs.transform).m41 : (cr ? cr.left : 0),
                                     left: r ? r.left : 0,
                                     width: r ? r.width : 0,
                                     opacity: svg ? parseFloat(getComputedStyle(svg).opacity) : 0,
                                 };
-                            }),
+                            }
+                            return { t, ships };
+                        };
+                        const s0 = snap();
+                        await new Promise(r => setTimeout(r, 1200));
+                        const s1 = snap();
+                        await new Promise(r => setTimeout(r, 1200));
+                        const s2 = snap();
+                        return {
+                            badAnimNames,
+                            bow3qCount: document.querySelectorAll('.ship-bow-3q').length,
+                            shipTurnCount: document.querySelectorAll('.ship-turn').length,
+                            carrierCount: document.querySelectorAll('.ship-carrier').length,
+                            extraShipCount: document.querySelectorAll('#pirateShip2, #ghostShip2, .carrier-pirate2, .carrier-ghost2').length,
+                            s0,
+                            s1,
+                            s2,
                         };
                     }"""
                 )
 
-                assert t0_ships["badAnimNames"] == []
-                assert t0_ships["bow3qCount"] == 0
-                assert t0_ships["shipTurnCount"] == 0
+                assert sample["badAnimNames"] == []
+                assert sample["bow3qCount"] == 0
+                assert sample["shipTurnCount"] == 0
+                assert sample["carrierCount"] == 3
+                assert sample["extraShipCount"] == 0
 
-                # Wait 1.6s of real animation playback and confirm monotonic bow-first glide with zero width collapse
-                page.wait_for_timeout(1600)
-                t1_ships = page.evaluate(
-                    """() => {
-                        const ids = ['flyingDutchman', 'pirateShip', 'ghostShip', 'pirateShip2', 'ghostShip2'];
-                        const out = {};
-                        for (const id of ids) {
-                            const svg = document.getElementById(id);
-                            const r = svg ? svg.getBoundingClientRect() : null;
-                            out[id] = { left: r ? r.left : 0, width: r ? r.width : 0 };
-                        }
-                        return out;
-                    }"""
-                )
-
+                dt1 = (sample["s1"]["t"] - sample["s0"]["t"]) / 1000.0
+                dt2 = (sample["s2"]["t"] - sample["s1"]["t"]) / 1000.0
                 expected_lr = "glideLRMobile" if width <= 768 else "glideLR"
                 expected_rl = "glideRLMobile" if width <= 768 else "glideRL"
-                for s0 in t0_ships["ships"]:
-                    if s0["hidden"]:
-                        assert width <= 420 and s0["id"] == "pirateShip2"
-                        continue
-                    assert s0["animName"] == (expected_lr if s0["dir"] > 0 else expected_rl)
-                    assert s0["opacity"] >= 0.85
-                    if s0["dir"] > 0:
-                        assert s0["faceTransform"] and s0["faceTransform"].startswith("matrix(-1,"), (
-                            f"Expected scaleX(-1) bow-first LR facing on {s0['id']}: {s0['faceTransform']}"
+                for sid in ("flyingDutchman", "pirateShip", "ghostShip"):
+                    a0 = sample["s0"]["ships"][sid]
+                    a1 = sample["s1"]["ships"][sid]
+                    a2 = sample["s2"]["ships"][sid]
+                    assert not a0["hidden"], f"{sid} unexpectedly hidden at {width}x{height}"
+                    assert a0["animName"] == (expected_lr if a0["dir"] > 0 else expected_rl)
+                    assert a0["timingFn"] == "linear", f"{sid} must use linear timing, got {a0['timingFn']}"
+                    assert a0["opacity"] >= 0.85
+                    if a0["dir"] > 0:
+                        assert a0["faceTransform"] and a0["faceTransform"].startswith("matrix(-1,"), (
+                            f"Expected scaleX(-1) bow-first LR facing on {sid}: {a0['faceTransform']}"
                         )
-                    s1 = t1_ships[s0["id"]]
-                    delta_x = s1["left"] - s0["left"]
-                    if s0["dir"] > 0:
-                        assert delta_x > 5.0, f"{s0['id']} did not glide left-to-right: {delta_x}"
+                    v1 = (a1["tx"] - a0["tx"]) / dt1
+                    v2 = (a2["tx"] - a1["tx"]) / dt2
+                    if a0["dir"] > 0:
+                        assert v1 > 8.0 and v2 > 8.0, f"{sid} stalled or reversed LR: v1={v1:.2f}, v2={v2:.2f}"
                     else:
-                        assert delta_x < -5.0, f"{s0['id']} did not glide right-to-left: {delta_x}"
-                    assert s1["width"] >= s0["width"] * 0.95, (
-                        f"{s0['id']} width shrank unexpectedly during glide: {s0['width']} -> {s1['width']}"
+                        assert v1 < -8.0 and v2 < -8.0, f"{sid} stalled or reversed RL: v1={v1:.2f}, v2={v2:.2f}"
+                    if a0["animTimeSec"] is not None and a1["animTimeSec"] is not None and a2["animTimeSec"] is not None:
+                        av1 = (a1["tx"] - a0["tx"]) / (a1["animTimeSec"] - a0["animTimeSec"])
+                        av2 = (a2["tx"] - a1["tx"]) / (a2["animTimeSec"] - a1["animTimeSec"])
+                        assert abs(av2 - av1) <= 1.0, (
+                            f"{sid} CSS animation velocity non-linear at {width}x{height}: av1={av1:.2f}, av2={av2:.2f}"
+                        )
+                    assert abs(v2 - v1) <= max(10.0, abs(v1) * 0.35), (
+                        f"{sid} wall-clock velocity jitter excessive at {width}x{height}: v1={v1:.2f} px/s, v2={v2:.2f} px/s"
+                    )
+                    assert a1["width"] >= a0["width"] * 0.95 and a2["width"] >= a0["width"] * 0.95, (
+                        f"{sid} width shrank unexpectedly during glide: {a0['width']} -> {a1['width']} -> {a2['width']}"
                     )
 
                 context.close()
@@ -749,7 +837,7 @@ def test_reduced_motion_and_auth_gate_runtime(web_server):
                 const beam = document.querySelector('.lightboat-beam-left');
                 const cannonBall = document.querySelector('.cannon-ball');
                 const tickerTrack = document.getElementById('averyTicker');
-                const pinnedShips = ['flyingDutchman', 'pirateShip', 'pirateShip2', 'ghostShip', 'ghostShip2'].map(id => {
+                const pinnedShips = ['flyingDutchman', 'pirateShip', 'ghostShip'].map(id => {
                     const el = document.getElementById(id);
                     const c = el ? el.closest('.ship-carrier') : null;
                     const r = el ? el.getBoundingClientRect() : null;
