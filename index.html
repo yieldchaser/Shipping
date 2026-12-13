@@ -7141,6 +7141,7 @@ html.auth-locked body > *:not(#authGateModal) {
       align-items: center;
       gap: 10px;
     }
+    #headerOuter .masthead-status { display: none !important; }
     .masthead-pill {
       display: inline-flex;
       align-items: center;
@@ -13957,11 +13958,11 @@ html.auth-locked body > *:not(#authGateModal) {
     el._pt = setTimeout(function () { el.classList.remove('active'); }, ms || 2200);
   }
 
-  /* V3 Calibrated Waterline Lanes (ships sit IN the swells so foreground crests lap bottom 12-16% of hulls) */
+  /* V3 Calibrated Waterline Lanes (ships ride proudly on the swells with bottom ~10% keel tucked into water) */
   var LANES = {
-    FAR:  { bottomPx: 13, scale: 0.88, z: 2, yFrac: 0.64 },
-    MID:  { bottomPx: 7,  scale: 0.98, z: 4, yFrac: 0.72 },
-    NEAR: { bottomPx: 1,  scale: 1.04, z: 6, yFrac: 0.79 }
+    FAR:  { bottomPx: 23, scale: 0.88, z: 2, yFrac: 0.62 },
+    MID:  { bottomPx: 18, scale: 0.98, z: 4, yFrac: 0.69 },
+    NEAR: { bottomPx: 12, scale: 1.04, z: 6, yFrac: 0.75 }
   };
 
   function makeShip(id, dir, lane, speed, halfW, initState, initX) {
@@ -13986,7 +13987,7 @@ html.auth-locked body > *:not(#authGateModal) {
       recoil: 0,
       clipBottomPct: 0,
       breachTilt: 0,
-      cooldown: 0,
+      cooldown: id === 'dutchman' ? 10 : 0,
       fireCooldown: 2 + Math.random() * 3,
       wakeTimer: 0,
       phaseSeed: Math.random() * 6.28,
@@ -15832,7 +15833,10 @@ html.auth-locked body > *:not(#authGateModal) {
       var s = ships[i];
       if (s.state === 'OFFSCREEN') {
         s.cooldown -= dt;
-        if (s.cooldown <= 0 && !s.isDutchman) {
+        if (s.isDutchman && s.cooldown <= 0) {
+          s.cooldown = 28 + Math.random() * 14;
+          triggerEvent('DUTCHMAN_OVERRIDE');
+        } else if (s.cooldown <= 0 && !s.isDutchman) {
           // Spawn regular vessel cleanly with spacing
           s.state = 'CRUISING';
           s.speed = s.baseSpeed;
@@ -16150,7 +16154,7 @@ html.auth-locked body > *:not(#authGateModal) {
     drawGlitterColumn(frontCtx, simTime, currentPal);
 
     // Mid Wave Stratum
-    drawWaveStratum(frontCtx, horizonY + 17, simTime, 1.8, 0.94,
+    drawWaveStratum(frontCtx, horizonY + 21, simTime, 1.8, 0.94,
       gradCache.midWave, rgbStr(currentPal.crest, 0.50), currentPal, true, 0.6);
 
     drawSoulFerryAndPowderKeg(frontCtx, simTime, currentPal);
@@ -16179,8 +16183,8 @@ html.auth-locked body > *:not(#authGateModal) {
       frontCtx.restore();
     }
 
-    // Fore Wave Stratum (raised so crests genuinely lap across bottom 12-16% of hulls!)
-    drawWaveStratum(frontCtx, horizonY + 26, simTime, 3.3, 0.92,
+    // Fore Wave Stratum (nudged down so only bottom ~10% keel tucks into swell, keeping hulls, gunports & crew visible)
+    drawWaveStratum(frontCtx, horizonY + 31, simTime, 3.3, 0.92,
       gradCache.foreWave, rgbStr(currentPal.crest, 0.56), currentPal, true, 1.0);
     // Bow-wave spray curls leaping over plunging bows
     drawBowSprayCurls(frontCtx);

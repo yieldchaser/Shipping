@@ -57,6 +57,14 @@ def test_v3_header_production_extraction_and_auth_gate():
         "Asia/Kolkata",
         "@keyframes ticker-scroll",
         "@media (prefers-reduced-motion: reduce)",
+        "#headerOuter .masthead-status { display: none !important; }",
+        "bottomPx: 23, scale: 0.88, z: 2, yFrac: 0.62",
+        "bottomPx: 18, scale: 0.98, z: 4, yFrac: 0.69",
+        "bottomPx: 12, scale: 1.04, z: 6, yFrac: 0.75",
+        "horizonY + 21",
+        "horizonY + 31",
+        "cooldown: id === 'dutchman' ? 10 : 0",
+        "s.isDutchman && s.cooldown <= 0",
     ):
         assert marker in content, f"Missing required v3 production marker: {marker}"
 
@@ -150,11 +158,19 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
                 ];
                 const present = Object.fromEntries(ids.map(id => [id, !!document.getElementById(id)]));
                 const tel = window.OceanDirector ? window.OceanDirector.getTelemetry() : null;
+                const ms = document.querySelector('#headerOuter .masthead-status');
+                const p1c = document.getElementById('carrier-pirate1');
+                const g1c = document.getElementById('carrier-ghost1');
                 return {
                     present,
                     hasSetOceanSky: typeof window.setOceanSky === 'function',
                     hasOceanDirector: !!window.OceanDirector && typeof window.OceanDirector.trigger === 'function',
                     tel,
+                    mastheadStatusDisplay: ms ? getComputedStyle(ms).display : null,
+                    hudRegimeInDom: !!document.getElementById('hudRegime'),
+                    hudEventInDom: !!document.getElementById('hudEvent'),
+                    pirateBottom: p1c ? p1c.style.bottom : null,
+                    ghostBottom: g1c ? g1c.style.bottom : null,
                     hudRegime: document.getElementById('hudRegime') ? document.getElementById('hudRegime').textContent.trim() : '',
                     tickerItems: document.querySelectorAll('#averyTicker .ticker-item').length,
                 };
@@ -163,6 +179,11 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
         assert all(live_state["present"].values()), f"Missing required IDs: {live_state['present']}"
         assert live_state["hasSetOceanSky"] is True
         assert live_state["hasOceanDirector"] is True
+        assert live_state["mastheadStatusDisplay"] == "none"
+        assert live_state["hudRegimeInDom"] is True
+        assert live_state["hudEventInDom"] is True
+        assert live_state["pirateBottom"] == "18px"
+        assert live_state["ghostBottom"] == "23px"
         assert live_state["tel"] is not None
         assert live_state["tel"]["isLive"] is True, f"Expected live IST by default, got {live_state['tel']}"
 
@@ -174,6 +195,13 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
         )
         assert live_state["tickerItems"] == 24
         assert len(live_state["hudRegime"]) > 0
+
+        # Wait naturally past ~10s initial cooldown and assert Flying Dutchman breaches on its own
+        page.wait_for_timeout(11200)
+        natural_tel = page.evaluate("() => window.OceanDirector.getTelemetry()")
+        assert natural_tel["dutchmanState"] != "OFFSCREEN", (
+            f"Expected Flying Dutchman to auto-breach after ~10s, got {natural_tel}"
+        )
 
         # 2. Verify setOceanSky presets + return to live IST + rare dynamic events (Dutchman Breach & Kraken)
         for sky_mode in SKY_MODES:
