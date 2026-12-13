@@ -198,117 +198,470 @@
       box-shadow: 0 2px 6px rgba(88, 166, 255, 0.4);
     }
 
-    /* HEADER */
+    /* HEADER — GRANDIOSE MARITIME OCEAN, SANDY COVE & BIDIRECTIONAL GPU FLEET */
+    .header-outer {
+      background: linear-gradient(180deg, #050910 0%, #091221 56%, #081527 100%);
+      border-bottom: 1px solid rgba(77, 154, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
     .header {
-      padding: 12px 20px;
+      padding: 0;
+      height: 86px;
+      min-height: 86px;
+      display: block;
+      position: relative;
+      z-index: 100;
+      overflow: hidden;
+      max-width: 100%;
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: relative;
-      z-index: 100;
+      z-index: 4;
+    }
+    /* Soft radial/linear mist vignette behind wordmark so ships dissolve smoothly instead of slicing */
+    .header-inner::before {
+      content: '';
+      position: absolute;
+      left: -40px;
+      top: 0;
+      bottom: 0;
+      width: 390px;
+      background: linear-gradient(90deg, rgba(5, 9, 16, 0.96) 0%, rgba(5, 9, 16, 0.86) 52%, rgba(5, 9, 16, 0.32) 78%, rgba(5, 9, 16, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Crisp Night Sky: sharp crescent moon, varied stars & sparkles */
+    .header-sky {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
-      max-width: 1400px;
-      margin: 0 auto;
+    }
+    .header-sky-svg {
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      display: block;
     }
-    .header-outer {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+    .sky-star {
+      animation: starTwinkle 4.2s ease-in-out infinite;
     }
+    .sky-star.s2 { animation-delay: -1.4s; animation-duration: 5.4s; }
+    .sky-star.s3 { animation-delay: -2.7s; animation-duration: 3.6s; }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.36; }
+      50%      { opacity: 1; }
+    }
+    .moon-ripple {
+      animation: moonShimmer 3.6s ease-in-out infinite;
+    }
+    .moon-ripple.r2 { animation-delay: -1.2s; }
+    .moon-ripple.r3 { animation-delay: -2.4s; }
+    @keyframes moonShimmer {
+      0%, 100% { opacity: 0.24; transform: scaleX(0.94); }
+      50%      { opacity: 0.58; transform: scaleX(1.08); }
+    }
+
+    /* Seamless Edge-to-Edge Ocean Base + Periodic 200% Wave Ribbons (div wrappers prevent SVG clamping) */
+    .header-sea-base {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30px;
+      background: linear-gradient(180deg, rgba(16, 54, 96, 0.42) 0%, rgba(10, 32, 58, 0.88) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .header-waves {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .header-waves-back { z-index: 0; }
+    .header-waves-front { z-index: 3; }
+    .wave-ribbon {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 200%;
+      max-width: none;
+      height: 100%;
+      display: flex;
+      will-change: transform;
+    }
+    .wave-tile {
+      width: 50%;
+      flex: 0 0 50%;
+      height: 100%;
+      display: block;
+    }
+    .wave-ribbon.back {
+      animation: waveDrift 20s linear infinite;
+    }
+    .wave-ribbon.mid {
+      animation: waveDriftRev 13s linear infinite;
+    }
+    .wave-ribbon.fore {
+      animation: waveDrift 8.5s linear infinite;
+    }
+    @keyframes waveDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes waveDriftRev {
+      from { transform: translate3d(-50%, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Sandy Beach Cove, Timber Jetty, Port Lighthouse & Moored Light-Boat */
+    .header-cove {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 256px;
+      height: 86px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+    #harborCove {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    #lightBoat {
+      transform-origin: 70px 66px;
+      animation: floatShipGentle 3.2s ease-in-out infinite;
+    }
+    .beach-foam {
+      animation: beachWash 3.4s ease-in-out infinite;
+    }
+    @keyframes beachWash {
+      0%, 100% { opacity: 0.45; transform: translateX(2px) translateY(0.5px); }
+      50%      { opacity: 0.92; transform: translateX(-2.5px) translateY(-1px); }
+    }
+    .lightboat-beam-left {
+      transform-origin: 222px 21px;
+      animation: lightBoatSweepL 6.5s ease-in-out infinite;
+    }
+    .lightboat-beam-right {
+      transform-origin: 222px 21px;
+      animation: lightBoatSweepR 6.5s ease-in-out infinite;
+    }
+    @keyframes lightBoatSweepL {
+      0%, 100% { opacity: 0.56; transform: rotate(-6deg) scaleX(1.06); }
+      50%      { opacity: 0.16; transform: rotate(8deg) scaleX(0.84); }
+    }
+    @keyframes lightBoatSweepR {
+      0%, 100% { opacity: 0.16; transform: rotate(6deg) scaleX(0.84); }
+      50%      { opacity: 0.52; transform: rotate(-7deg) scaleX(1.06); }
+    }
+
+    /* Sailing Fleet Layer — GPU-Composited Bidirectional Patrol (Forward <-> Backward) */
+    .header-ships {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.5) 185px, #000 310px, #000 100%);
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.5) 185px, #000 310px, #000 100%);
+    }
+    .header-ships svg {
+      opacity: 0.98;
+    }
+    .ship-carrier {
+      position: absolute;
+      left: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .ship-turn {
+      transform-origin: 50% 70%;
+      will-change: transform;
+    }
+
+    /* Patrol X tracks (GPU translate3d only) + paired turnaround scaleX(±1) flips */
+    .ship-carrier.carrier-pirate1 {
+      bottom: 4px;
+      z-index: 3;
+      animation: patrolPirate1 34s ease-in-out infinite;
+      animation-delay: -9s;
+    }
+    .turn-pirate1 {
+      animation: shipTurnFlip 34s linear infinite;
+      animation-delay: -9s;
+    }
+    .ship-carrier.carrier-ghost1 {
+      bottom: 5px;
+      z-index: 2;
+      animation: patrolGhost1 39s ease-in-out infinite;
+      animation-delay: -25s;
+    }
+    .turn-ghost1 {
+      animation: shipTurnFlip 39s linear infinite;
+      animation-delay: -25s;
+    }
+    .ship-carrier.carrier-pirate2 {
+      bottom: 10px;
+      z-index: 1;
+      animation: patrolPirate2 44s ease-in-out infinite;
+      animation-delay: -32s;
+    }
+    .turn-pirate2 {
+      animation: shipTurnFlip 44s linear infinite;
+      animation-delay: -32s;
+    }
+    .ship-carrier.carrier-ghost2 {
+      bottom: 10px;
+      z-index: 1;
+      animation: patrolGhost2 48s ease-in-out infinite;
+      animation-delay: -3s;
+    }
+    .turn-ghost2 {
+      animation: shipTurnFlip 48s linear infinite;
+      animation-delay: -3s;
+    }
+
+    @keyframes patrolPirate1 {
+      0%, 3%    { transform: translate3d(68vw, 0, 0); }
+      46%, 53%  { transform: translate3d(23vw, 0, 0); }
+      97%, 100% { transform: translate3d(68vw, 0, 0); }
+    }
+    @keyframes patrolGhost1 {
+      0%, 3%    { transform: translate3d(64vw, 0, 0); }
+      46%, 53%  { transform: translate3d(20vw, 0, 0); }
+      97%, 100% { transform: translate3d(64vw, 0, 0); }
+    }
+    @keyframes patrolPirate2 {
+      0%, 3%    { transform: translate3d(72vw, 0, 0); }
+      46%, 53%  { transform: translate3d(28vw, 0, 0); }
+      97%, 100% { transform: translate3d(72vw, 0, 0); }
+    }
+    @keyframes patrolGhost2 {
+      0%, 3%    { transform: translate3d(66vw, 0, 0); }
+      46%, 53%  { transform: translate3d(21vw, 0, 0); }
+      97%, 100% { transform: translate3d(66vw, 0, 0); }
+    }
+    @keyframes shipTurnFlip {
+      0%, 46%   { transform: scaleX(1); }
+      49.5%     { transform: scaleX(0.14); }
+      53%, 96%  { transform: scaleX(-1); }
+      99.5%     { transform: scaleX(0.14); }
+      100%      { transform: scaleX(1); }
+    }
+
+    @keyframes floatShip {
+      0%   { transform: translateY(1px) rotate(-1.6deg); }
+      50%  { transform: translateY(-3.5px) rotate(1.8deg); }
+      100% { transform: translateY(1px) rotate(-1.6deg); }
+    }
+    @keyframes floatShipGentle {
+      0%   { transform: translateY(0.5px) rotate(1.1deg); }
+      50%  { transform: translateY(-2.8px) rotate(-1.3deg); }
+      100% { transform: translateY(0.5px) rotate(1.1deg); }
+    }
+
     #pirateShip,
     #pirateShip2,
     #ghostShip,
     #ghostShip2,
     #stormGhostShip,
     #royalGhostShip {
-      animation: floatShip 3s ease-in-out infinite;
-      transform-origin: center;
+      display: block;
+      transform-origin: 50% 82%;
     }
-
-    @keyframes floatShip {
-      0%   { transform: translateY(0px); }
-      50%  { transform: translateY(-3px); }
-      100% { transform: translateY(0px); }
-    }
-
-    @keyframes ship-sail {
-      0%   { left: 100%; }
-      100% { left: -210px; }
-    }
-
     #pirateShip {
-      width: 134px;
-      position: absolute;
-      top: -4px;
-      animation: ship-sail 55s linear infinite, floatShip 2.8s ease-in-out infinite;
+      width: 158px;
+      height: auto;
+      animation: floatShip 2.7s ease-in-out infinite;
     }
-
-    #pirateShip2 {
-      width: 134px;
-      position: absolute;
-      top: -4px;
-      animation: ship-sail 55s linear infinite, floatShip 2.8s ease-in-out infinite;
-      animation-delay: -13.75s, -0.5s;
-    }
-
     #ghostShip {
-      width: 134px;
-      position: absolute;
-      top: -4px;
-      animation: ship-sail 55s linear infinite, floatShip 3.5s ease-in-out infinite;
-      animation-delay: -27.5s, -1s;
+      width: 160px;
+      height: auto;
+      animation: floatShipGentle 3.3s ease-in-out infinite;
+      animation-delay: -1.1s;
     }
-
+    #pirateShip2 {
+      width: 138px;
+      height: auto;
+      animation: floatShip 3.0s ease-in-out infinite;
+      animation-delay: -0.6s;
+    }
     #ghostShip2 {
-      width: 134px;
-      position: absolute;
-      top: -4px;
-      animation: ship-sail 55s linear infinite, floatShip 3.5s ease-in-out infinite;
-      animation-delay: -41.25s, -1.5s;
+      width: 140px;
+      height: auto;
+      animation: floatShipGentle 3.6s ease-in-out infinite;
+      animation-delay: -1.8s;
     }
 
-    .header-ships {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 0;
+    /* Action on & around the ships: bold sword-fighting pirates, running crew, flag flutter & cannon splashes */
+    .jolly-flutter {
+      transform-origin: 119px 35px;
+      animation: flagFlutter 1.4s ease-in-out infinite;
+    }
+    @keyframes flagFlutter {
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      50%      { transform: skewY(-6deg) scaleX(0.92); }
+    }
+    .lantern-glow {
+      animation: lanternPulse 2.1s ease-in-out infinite;
+    }
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.72; }
+      50%      { opacity: 1; }
+    }
+    .wake-foam {
+      animation: wakeRipple 1.8s ease-in-out infinite;
+    }
+    @keyframes wakeRipple {
+      0%, 100% { opacity: 0.45; transform: translateX(0); }
+      50%      { opacity: 0.92; transform: translateX(3px); }
+    }
+    .sword-arm-a {
+      animation: swordClashA 1.1s ease-in-out infinite;
+    }
+    .sword-arm-b {
+      animation: swordClashB 1.1s ease-in-out infinite;
+    }
+    .clash-spark {
+      animation: clashSparkAnim 1.1s ease-out infinite;
+    }
+    @keyframes swordClashA {
+      0%, 100% { transform: rotate(-22deg); }
+      42%      { transform: rotate(24deg); }
+      66%      { transform: rotate(8deg); }
+    }
+    @keyframes swordClashB {
+      0%, 100% { transform: rotate(22deg); }
+      42%      { transform: rotate(-24deg); }
+      66%      { transform: rotate(-8deg); }
+    }
+    @keyframes clashSparkAnim {
+      0%, 35%  { opacity: 0; transform: scale(0.3); }
+      43%      { opacity: 1; transform: scale(1.45); }
+      58%      { opacity: 0; transform: scale(0.65); }
+      100%     { opacity: 0; }
+    }
+    .pirate-runner {
+      animation: pirateSprint 4.2s ease-in-out infinite;
+    }
+    .runner-leg-l {
+      animation: runnerStride 0.34s ease-in-out infinite alternate;
+    }
+    .runner-leg-r {
+      animation: runnerStride 0.34s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes pirateSprint {
+      0%, 100% { transform: translateX(0px); }
+      48%      { transform: translateX(28px); }
+      52%      { transform: translateX(28px) scaleX(-1); }
+      96%      { transform: translateX(0px) scaleX(-1); }
+    }
+    @keyframes runnerStride {
+      from { transform: rotate(-26deg); }
+      to   { transform: rotate(26deg); }
+    }
+    .cannon-flash {
+      opacity: 0;
+      transform-origin: 35px 81px;
+      animation: cannonFlashAnim 7.2s ease-out infinite;
+    }
+    .cannon-smoke {
+      opacity: 0;
+      transform-origin: 28px 79px;
+      animation: cannonSmokeAnim 7.2s ease-out infinite;
+    }
+    .cannon-ball {
+      opacity: 0;
+      animation: cannonBallAnim 7.2s linear infinite;
+    }
+    .cannon-splash {
+      opacity: 0;
+      transform-origin: 5px 96px;
+      animation: cannonSplashAnim 7.2s ease-out infinite;
+    }
+    @keyframes cannonFlashAnim {
+      0%, 36%  { opacity: 0; transform: scale(0.4); }
+      39%      { opacity: 1; transform: scale(1.45); }
+      44%      { opacity: 0; transform: scale(0.8); }
+      100%     { opacity: 0; }
+    }
+    @keyframes cannonSmokeAnim {
+      0%, 37%  { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      42%      { opacity: 0.8; transform: translate(-5px, -5px) scale(1.15); }
+      56%      { opacity: 0; transform: translate(-15px, -12px) scale(2.0); }
+      100%     { opacity: 0; }
+    }
+    @keyframes cannonBallAnim {
+      0%, 37%  { opacity: 0; transform: translate(0, 0); }
+      39%      { opacity: 1; transform: translate(0, 0); }
+      45%      { opacity: 1; transform: translate(-15px, -11px); }
+      51%      { opacity: 0.95; transform: translate(-29px, 15px); }
+      52%, 100%{ opacity: 0; transform: translate(-30px, 16px); }
+    }
+    @keyframes cannonSplashAnim {
+      0%, 50%  { opacity: 0; transform: scale(0.35); }
+      52%      { opacity: 1; transform: scale(1.1); }
+      65%      { opacity: 0; transform: scale(2.0); }
+      100%     { opacity: 0; }
     }
 
-    .header-ships svg {
-      opacity: 0.9;
-    }
-
-    /* Narrow phones: the sailing sprites start at left:100% and sit past the
-       viewport edge. Clip them horizontally to the header so they cannot widen the page. */
     @media (max-width: 420px) {
       .header-ships {
         overflow-x: clip;
-        overflow-y: visible;
+        overflow-y: hidden;
         max-width: 100%;
+      }
+      .ship-carrier.carrier-pirate2,
+      .ship-carrier.carrier-ghost2 {
+        display: none;
       }
     }
 
     .header h1 {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
-      color: var(--accent);
+      color: #6ab0ff;
       position: relative;
-      /* Ships sail the full width of the header behind this. Without an opaque
-         backdrop the wordmark sits on top of a moving sprite and stops being
-         readable, which is what it looked like on every tab. The ships keep
-         sailing; they just pass behind a solid chip. */
-      background: var(--card);
-      padding-right: 16px;
+      background: transparent;
+      padding: 6px 16px 6px 0;
       border-radius: 4px;
       z-index: 3;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.085em;
+      text-shadow: 0 2px 12px rgba(5, 9, 16, 0.98), 0 0 22px rgba(77, 154, 255, 0.28);
+    }
+
+    .header h1 .icon-tile-lg {
+      background: linear-gradient(135deg, rgba(77, 154, 255, 0.2), rgba(77, 154, 255, 0.07));
+      border-color: rgba(77, 154, 255, 0.42);
+      box-shadow: 0 0 18px rgba(77, 154, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .header h1 span.logo {
@@ -322,31 +675,47 @@
       border-bottom: 1px solid var(--border);
     }
     .index-bar {
-      padding: 8px 20px;
+      padding: 7px 20px;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 10px;
       align-items: center;
+      justify-content: space-between;
       max-width: 1400px;
       margin: 0 auto;
     }
-    .index-bar::-webkit-scrollbar { display: none; }
+    .index-pills-wrap {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .index-pills-wrap::-webkit-scrollbar { display: none; }
+    .index-meta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
     
     .index-bar-label {
       font-size: var(--fs-micro);
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-right: 8px;
+      margin-right: 6px;
       font-family: 'IBM Plex Mono', monospace;
+      flex-shrink: 0;
     }
 
     .index-pill {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
@@ -354,16 +723,17 @@
       white-space: nowrap;
       transition: all 0.2s ease;
       font-family: 'IBM Plex Sans', sans-serif;
+      flex-shrink: 0;
     }
     .index-pill:hover {
       border-color: var(--text-muted);
       color: var(--text);
     }
     .index-pill.active {
-      background: rgba(77, 154, 255, 0.1);
+      background: rgba(77, 154, 255, 0.12);
       border-color: var(--accent);
       color: var(--accent);
-      box-shadow: 0 2px 10px rgba(77, 154, 255, 0.1);
+      box-shadow: 0 2px 10px rgba(77, 154, 255, 0.12);
     }
 
     /* TABS */
@@ -391,7 +761,8 @@
        other tab they changed nothing, so they are hidden there. The bar itself
        stays for the data-as-of stamp and sign-out. */
     body[data-tab]:not([data-tab="dashboard"]):not([data-tab="seasonality"]):not([data-tab="signals"]) .index-bar .index-pill,
-    body[data-tab]:not([data-tab="dashboard"]):not([data-tab="seasonality"]):not([data-tab="signals"]) .index-bar .index-bar-label {
+    body[data-tab]:not([data-tab="dashboard"]):not([data-tab="seasonality"]):not([data-tab="signals"]) .index-bar .index-bar-label,
+    body[data-tab]:not([data-tab="dashboard"]):not([data-tab="seasonality"]):not([data-tab="signals"]) .index-bar .index-pills-wrap {
       display: none;
     }
 
@@ -817,19 +1188,19 @@
       color: var(--text-muted);
     }
 
-    /* ── Henry Avery ticker ── */
+    /* ── Henry Avery floating marquee ticker ── */
     .ticker-wrap {
       overflow: hidden;
       white-space: nowrap;
-      background: linear-gradient(90deg, rgba(240,192,64,0.07) 0%, rgba(240,192,64,0.03) 50%, rgba(240,192,64,0.07) 100%);
-      border-bottom: 1px solid rgba(240,192,64,0.18);
-      padding: 7px 0;
+      background: linear-gradient(90deg, rgba(240, 192, 64, 0.075) 0%, rgba(77, 154, 255, 0.035) 50%, rgba(240, 192, 64, 0.075) 100%);
+      border-bottom: 1px solid rgba(240, 192, 64, 0.2);
+      padding: 6px 0;
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      min-height: 32px;
-      mask-image: linear-gradient(90deg, transparent 0%, #000 40px, #000 calc(100% - 40px), transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40px, #000 calc(100% - 40px), transparent 100%);
+      min-height: 35px;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 44px, #000 calc(100% - 44px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 44px, #000 calc(100% - 44px), transparent 100%);
     }
     .ticker-track {
       display: inline-flex;
@@ -849,26 +1220,86 @@
       to   { transform: translateX(-50%); }
     }
     .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track { animation: none; }
-    }
     .ticker-item {
       display: inline-flex;
       align-items: center;
-      padding-right: 64px;
+      padding-right: 60px;
       font-size: 12px;
-      color: rgba(240,192,64,0.85);
+      color: rgba(245, 212, 114, 0.92);
       font-style: italic;
       letter-spacing: 0.2px;
       flex: 0 0 auto;
     }
     .ticker-item .ticker-attr {
       font-style: normal;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      color: rgba(240,192,64,0.5);
-      margin-left: 8px;
+      color: rgba(240, 192, 64, 0.72);
+      background: rgba(240, 192, 64, 0.08);
+      border: 1px solid rgba(240, 192, 64, 0.2);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 9px;
     }
-    .ticker-item .ticker-icon { font-style: normal; margin-right: 8px; }
+    .ticker-item .ticker-icon {
+      display: inline-flex;
+      align-items: center;
+      font-style: normal;
+      margin-right: 8px;
+    }
+    .ticker-icon .icon-tile {
+      box-shadow: 0 0 10px rgba(77, 154, 255, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sky-star,
+      .moon-ripple,
+      .wave-ribbon,
+      .beach-foam,
+      .lightboat-beam-left,
+      .lightboat-beam-right,
+      #lightBoat,
+      #pirateShip,
+      #pirateShip2,
+      #ghostShip,
+      #ghostShip2,
+      .ship-turn,
+      .jolly-flutter,
+      .lantern-glow,
+      .wake-foam,
+      .sword-arm-a,
+      .sword-arm-b,
+      .clash-spark,
+      .pirate-runner,
+      .runner-leg-l,
+      .runner-leg-r,
+      .cannon-flash,
+      .cannon-smoke,
+      .cannon-ball,
+      .cannon-splash,
+      .ticker-track {
+        animation: none !important;
+      }
+      .ship-carrier {
+        animation: none !important;
+      }
+      .ship-carrier.carrier-ghost1 { transform: translate3d(38vw, 0, 0); }
+      .ship-carrier.carrier-pirate1 { transform: translate3d(58vw, 0, 0); }
+      .ship-carrier.carrier-ghost2 { transform: translate3d(24vw, 0, 0); }
+      .ship-carrier.carrier-pirate2 { transform: translate3d(70vw, 0, 0); }
+      .cannon-flash,
+      .cannon-smoke,
+      .cannon-ball,
+      .cannon-splash,
+      .clash-spark {
+        opacity: 0 !important;
+      }
+      .ticker-wrap {
+        overflow-x: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+    }
 
     .year-checkboxes {
       display: flex;
@@ -2184,10 +2615,105 @@
         padding: 12px;
       }
 
-      /* ── Header: stack product selector below title on very small screens ── */
+      /* ── Header, Sandy Cove, Bidirectional Fleet & Floating Marquee on Mobile ── */
       .header {
-        padding: 10px 12px;
-        gap: 10px;
+        padding: 0;
+        height: 74px;
+        min-height: 74px;
+      }
+      .header-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .header-inner::before {
+        width: 262px;
+        background: linear-gradient(90deg, rgba(5, 9, 16, 0.99) 0%, rgba(5, 9, 16, 0.96) 76%, rgba(5, 9, 16, 0.35) 90%, rgba(5, 9, 16, 0) 100%);
+      }
+      .header-ships {
+        -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.06) 216px, #000 242px, #000 100%);
+        mask-image: linear-gradient(90deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.06) 216px, #000 242px, #000 100%);
+      }
+      .header h1 {
+        font-size: 13px;
+        letter-spacing: 0.055em;
+        gap: 8px;
+        padding: 4px 8px 4px 0;
+      }
+      .header h1 .icon-tile-lg {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+      }
+      .header-waves { height: 26px; }
+      .header-sea-base { height: 22px; }
+      .header-cove {
+        width: 118px;
+        height: 74px;
+      }
+      #pirateShip { width: 108px; }
+      #ghostShip  { width: 110px; }
+      #pirateShip2 { width: 96px; }
+      #ghostShip2  { width: 98px; }
+      @keyframes patrolPirate1Mobile {
+        0%, 4%    { transform: translate3d(57vw, 0, 0); }
+        46%, 54%  { transform: translate3d(52vw, 0, 0); }
+        96%, 100% { transform: translate3d(57vw, 0, 0); }
+      }
+      @keyframes patrolGhost1Mobile {
+        0%, 4%    { transform: translate3d(55vw, 0, 0); }
+        46%, 54%  { transform: translate3d(26vw, 0, 0); }
+        96%, 100% { transform: translate3d(55vw, 0, 0); }
+      }
+      @keyframes patrolGhost2Mobile {
+        0%, 4%    { transform: translate3d(55vw, 0, 0); }
+        46%, 54%  { transform: translate3d(32vw, 0, 0); }
+        96%, 100% { transform: translate3d(55vw, 0, 0); }
+      }
+      .ship-carrier.carrier-pirate1 {
+        bottom: 3px;
+        animation-name: patrolPirate1Mobile;
+        animation-duration: 24s;
+        animation-delay: -1s;
+      }
+      .turn-pirate1 {
+        animation-duration: 24s;
+        animation-delay: -1s;
+      }
+      .ship-carrier.carrier-ghost1 {
+        bottom: 4px;
+        animation-name: patrolGhost1Mobile;
+        animation-duration: 30s;
+        animation-delay: -15s;
+      }
+      .turn-ghost1 {
+        animation-duration: 30s;
+        animation-delay: -15s;
+      }
+      .ship-carrier.carrier-ghost2 {
+        bottom: 7px;
+        animation-name: patrolGhost2Mobile;
+        animation-duration: 34s;
+        animation-delay: -8s;
+      }
+      .turn-ghost2 {
+        animation-duration: 34s;
+        animation-delay: -8s;
+      }
+
+      .index-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 7px 12px;
+      }
+      .index-pills-wrap {
+        width: 100%;
+        gap: 6px;
+      }
+      .index-meta-wrap {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
       }
 
       .product-selector {
@@ -2201,8 +2727,25 @@
       }
 
       .updated-at {
-        width: 100%;
+        width: auto;
         margin-left: 0;
+        white-space: nowrap;
+      }
+      .auth-logout-btn {
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+
+      /* Mobile Floating Marquee: sleek single-row 35px strip matching desktop */
+      .ticker-wrap {
+        padding: 6px 0;
+        min-height: 34px;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+      }
+      .ticker-item {
+        font-size: 11.5px;
+        padding-right: 44px;
       }
 
       /* ── Dashboard hero: reduce giant price font ── */
@@ -2330,6 +2873,17 @@
 
     /* Extra-small screens (phones < 480px) */
     @media (max-width: 480px) {
+      .header h1 {
+        font-size: 12.5px;
+        letter-spacing: 0.05em;
+        gap: 7px;
+      }
+      .header-cove {
+        width: 98px;
+        height: 74px;
+      }
+      #pirateShip { width: 90px; }
+      #ghostShip  { width: 92px; }
       .main {
         padding: 8px;
       }
@@ -7500,10 +8054,79 @@ html.auth-locked body > *:not(#authGateModal) {
     <div class="loading-progress" id="loadingProgress">Loading dashboard views...</div>
   </div>
 
-  <!-- HEADER -->
+  <!-- HEADER: GRANDIOSE MARITIME OCEAN, SANDY BEACH COVE & BIDIRECTIONAL GPU FLEET -->
   <div class="header-outer">
   <div class="header">
-    <div class="header-ships">
+    <!-- Crisp Night Sky: Sharp Crescent Moon, Sparkles & Starfield -->
+    <div class="header-sky" aria-hidden="true">
+      <svg class="header-sky-svg" viewBox="0 0 1400 86" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c9e2ff" stop-opacity="0.34"/>
+            <stop offset="48%" stop-color="#4d9aff" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#050910" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="skyFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1"/>
+            <stop offset="28%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+          </linearGradient>
+          <mask id="skyLeftMask">
+            <rect x="0" y="0" width="1400" height="86" fill="url(#skyFadeL)"/>
+          </mask>
+        </defs>
+        <g mask="url(#skyLeftMask)">
+          <!-- Crisp Starfield & 4-Point Sparkles -->
+          <circle class="sky-star" cx="350" cy="14" r="1.1" fill="#dcebff"/>
+          <circle class="sky-star s2" cx="420" cy="28" r="0.9" fill="#9cc8ff"/>
+          <path class="sky-star s3" d="M495 10 L496.2 13.5 L499.7 14.7 L496.2 15.9 L495 19.4 L493.8 15.9 L490.3 14.7 L493.8 13.5 Z" fill="#f0f7ff"/>
+          <circle class="sky-star" cx="565" cy="24" r="1.2" fill="#cfe3ff"/>
+          <circle class="sky-star s2" cx="635" cy="11" r="1.0" fill="#e6f0ff"/>
+          <circle class="sky-star s3" cx="715" cy="29" r="0.9" fill="#9cc8ff"/>
+          <path class="sky-star" d="M785 11 L786 14 L789 15 L786 16 L785 19 L784 16 L781 15 L784 14 Z" fill="#ffe8a3"/>
+          <circle class="sky-star s2" cx="858" cy="21" r="1.2" fill="#e6f0ff"/>
+          <circle class="sky-star s3" cx="932" cy="13" r="1.0" fill="#cfe3ff"/>
+          <circle class="sky-star" cx="1005" cy="27" r="1.1" fill="#9cc8ff"/>
+          <path class="sky-star s2" d="M1068 9 L1069 12 L1072 13 L1069 14 L1068 17 L1067 14 L1064 13 L1067 12 Z" fill="#f0f7ff"/>
+          <circle class="sky-star s3" cx="1204" cy="16" r="1.2" fill="#e6f0ff"/>
+          <circle class="sky-star" cx="1265" cy="11" r="1.0" fill="#cfe3ff"/>
+          <circle class="sky-star s2" cx="1325" cy="22" r="0.9" fill="#9cc8ff"/>
+        </g>
+        <!-- Crisp Luminous Crescent Moon (plump solid crescent, tight halo) -->
+        <circle cx="1116" cy="21" r="16" fill="url(#moonHalo)"/>
+        <path d="M1122 12 A10.5 10.5 0 1 0 1122 30 A12.5 12.5 0 0 1 1122 12 Z" fill="#f4f8ff" stroke="#ffe6a3" stroke-width="0.4"/>
+        <circle cx="1110.5" cy="19" r="1.1" fill="#cbdcf5" opacity="0.45"/>
+        <circle cx="1112.5" cy="24.5" r="0.8" fill="#cbdcf5" opacity="0.4"/>
+        <!-- Moonlight Reflection Column on Sea -->
+        <ellipse class="moon-ripple" cx="1116" cy="61" rx="13" ry="1.2" fill="#b8daff" opacity="0.4"/>
+        <ellipse class="moon-ripple r2" cx="1116" cy="67" rx="19" ry="1.1" fill="#79b8ff" opacity="0.34"/>
+        <ellipse class="moon-ripple r3" cx="1116" cy="73" rx="11" ry="1.0" fill="#b8daff" opacity="0.3"/>
+        <ellipse class="moon-ripple" cx="1116" cy="79" rx="15" ry="0.9" fill="#4d9aff" opacity="0.24"/>
+        <!-- Subtle Horizon Line -->
+        <line x1="0" y1="54" x2="1400" y2="54" stroke="rgba(77, 154, 255, 0.18)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Continuous Full-Width Ocean Base + Seamless Periodic Back Swell -->
+    <div class="header-sea-base" aria-hidden="true"></div>
+    <div class="header-waves header-waves-back" aria-hidden="true">
+      <div class="wave-ribbon back">
+        <svg class="wave-tile" viewBox="0 0 600 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 10 Q75 3 150 10 T300 10 T450 10 T600 10 L600 34 L0 34 Z" fill="rgba(18, 56, 94, 0.72)"/>
+          <path d="M0 10 Q75 3 150 10 T300 10 T450 10 T600 10" fill="none" stroke="rgba(88, 184, 255, 0.36)" stroke-width="1.2"/>
+        </svg>
+        <svg class="wave-tile" viewBox="0 0 600 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 10 Q75 3 150 10 T300 10 T450 10 T600 10 L600 34 L0 34 Z" fill="rgba(18, 56, 94, 0.72)"/>
+          <path d="M0 10 Q75 3 150 10 T300 10 T450 10 T600 10" fill="none" stroke="rgba(88, 184, 255, 0.36)" stroke-width="1.2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Living Fleet Layer: 4 Grandiose Ships Moving Forward & Backward on GPU Transforms -->
+    <div class="header-ships" aria-hidden="true">
+      <!-- Grandiose Pirate Ship #1 (Hero Pursuer with Bold Sword Duelists, Running Pirate & Cannon Splash) -->
+      <div class="ship-carrier carrier-pirate1">
+        <div class="ship-turn turn-pirate1">
       <svg id="pirateShip" filter="url(#pirateGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
 <defs>
   <filter id="pirateGlow">
@@ -7514,6 +8137,15 @@ html.auth-locked body > *:not(#authGateModal) {
     </feMerge>
   </filter>
 </defs>
+<!-- Cannon Flash, Smoke, Arcing Shot & Water Splash Crown -->
+<circle class="cannon-flash" cx="35" cy="81" r="6" fill="#ffd166"/>
+<circle class="cannon-smoke" cx="28" cy="79" r="6" fill="#e2e8f0"/>
+<circle class="cannon-ball" cx="34" cy="80" r="2.6" fill="#ffd700"/>
+<g class="cannon-splash">
+  <ellipse cx="5" cy="96" rx="9" ry="2.8" fill="none" stroke="#7ef9ff" stroke-width="1.8"/>
+  <path d="M0 95 L2 87 M5 94 L5 85 M10 95 L8 87" stroke="#e0f7ff" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+<!-- Original Grandiose Hull & Treasure -->
 <path d="M20 80 Q70 100 200 80 L175 100 L60 100 Z" fill="#282b33"/>
 <rect x="35" y="75" width="170" height="8" fill="#3b3e47"/>
 <line x1="35" y1="75" x2="205" y2="75" stroke="#f0c040" stroke-width="2"/>
@@ -7523,13 +8155,57 @@ html.auth-locked body > *:not(#authGateModal) {
 <rect x="155" y="75" width="22" height="10" fill="#3b3e47"/><rect x="155" y="72" width="22" height="5" fill="#4a4e59"/>
 <circle cx="120" cy="82" r="4" fill="#ffd700"/><circle cx="125" cy="85" r="4" fill="#ffd700"/><circle cx="130" cy="82" r="4" fill="#ffd700"/><circle cx="135" cy="85" r="4" fill="#ffd700"/><circle cx="140" cy="82" r="4" fill="#ffd700"/><circle cx="145" cy="85" r="4" fill="#ffd700"/>
 <circle cx="150" cy="84" r="3" fill="#c0c0c0"/><circle cx="155" cy="86" r="3" fill="#c0c0c0"/>
+<!-- Masts, Fluttering Flags, Sails & Skull Emblem -->
 <rect x="70" y="35" width="4" height="40" fill="#18191c"/><rect x="115" y="28" width="4" height="47" fill="#18191c"/><rect x="160" y="38" width="4" height="37" fill="#18191c"/>
-<polygon points="74,35 95,42 74,50" fill="#ff3b30"/><polygon points="119,28 140,35 119,45" fill="#ff3b30"/><polygon points="164,38 185,45 164,55" fill="#ff3b30"/>
+<g class="jolly-flutter">
+  <polygon points="74,35 95,42 74,50" fill="#ff3b30"/><polygon points="119,28 140,35 119,45" fill="#ff3b30"/><polygon points="164,38 185,45 164,55" fill="#ff3b30"/>
+</g>
 <path d="M74 45 Q55 60 74 75 Z" fill="#2e323b"/><path d="M119 40 Q95 65 119 75 Z" fill="#1a1a1c"/><path d="M164 50 Q145 65 164 75 Z" fill="#2e323b"/>
 <circle cx="120" cy="60" r="7" fill="#ffffff"/><circle cx="120" cy="58.5" r="3" fill="#000"/><circle cx="118.8" cy="58" r="0.5" fill="#fff"/><circle cx="121.2" cy="58" r="0.5" fill="#fff"/><rect x="118.8" y="60.5" width="2.4" height="1" fill="#000"/><line x1="116" y1="64" x2="124" y2="68" stroke="#000" stroke-width="1"/><line x1="124" y1="64" x2="116" y2="68" stroke="#000" stroke-width="1"/>
+<!-- Bold Sword-Dueling Pirates on Foredeck (readable silhouettes + clashing cutlasses + X clash sparks) -->
+<g>
+  <!-- Pirate A (Left, Red Bandana & Coat) -->
+  <circle cx="40" cy="56" r="3.8" fill="#fde68a"/><path d="M35.5 55 Q40 50.5 44.5 55 Z" fill="#ff3b30"/>
+  <rect x="37" y="59.5" width="6" height="8.5" rx="1.4" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
+  <line x1="38.5" y1="68" x2="35.5" y2="75" stroke="#ffffff" stroke-width="2"/><line x1="41.5" y1="68" x2="44.5" y2="75" stroke="#ffffff" stroke-width="2"/>
+  <g class="sword-arm-a" style="transform-origin: 43px 62px;">
+    <line x1="43" y1="62" x2="56" y2="50" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="45.5" cy="59.5" r="1.6" fill="#ffd700"/>
+  </g>
+  <!-- Pirate B (Right, Gold Tricorn & Navy Coat) -->
+  <circle cx="62" cy="56" r="3.8" fill="#fde68a"/><polygon points="56.5,55 62,50 67.5,55" fill="#111827" stroke="#ffd700" stroke-width="0.9"/>
+  <rect x="59" y="59.5" width="6" height="8.5" rx="1.4" fill="#1e293b" stroke="#7ef9ff" stroke-width="0.9"/>
+  <line x1="60.5" y1="68" x2="57.5" y2="75" stroke="#ffffff" stroke-width="2"/><line x1="63.5" y1="68" x2="66.5" y2="75" stroke="#ffffff" stroke-width="2"/>
+  <g class="sword-arm-b" style="transform-origin: 59px 62px;">
+    <line x1="59" y1="62" x2="46" y2="50" stroke="#7ef9ff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="56.5" cy="59.5" r="1.6" fill="#ffd700"/>
+  </g>
+  <!-- Bright X-Shaped Clash Sparks -->
+  <g class="clash-spark" style="transform-origin: 51px 52px;">
+    <line x1="43" y1="46" x2="59" y2="58" stroke="#ffd700" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="59" y1="46" x2="43" y2="58" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="51" cy="52" r="3.2" fill="#fffbeb"/>
+  </g>
+</g>
+<!-- Bold Sprinting Pirate on Aft Deck -->
+<g class="pirate-runner">
+  <circle cx="176" cy="56" r="3.4" fill="#fde68a"/><path d="M172.5 55 Q176 51 179.5 55 Z" fill="#ff3b30"/>
+  <rect x="173" y="59.5" width="6" height="8" rx="1.2" fill="#0f172a" stroke="#ffd700" stroke-width="0.9"/>
+  <line class="runner-leg-l" style="transform-origin: 175px 67.5px;" x1="175" y1="67.5" x2="171.5" y2="75" stroke="#ffffff" stroke-width="2"/>
+  <line class="runner-leg-r" style="transform-origin: 177px 67.5px;" x1="177" y1="67.5" x2="180.5" y2="75" stroke="#ffffff" stroke-width="2"/>
+  <line x1="179" y1="62" x2="189" y2="52" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<!-- Bow Spray & Wake -->
+<path class="wake-foam" d="M26 92 Q34 86 44 93" fill="none" stroke="#9cd8ff" stroke-width="1.8" stroke-linecap="round"/>
+<line class="wake-foam" x1="178" y1="98" x2="228" y2="98" stroke="#7ef9ff" stroke-width="1.6" stroke-dasharray="8 5" opacity="0.65"/>
 </svg>
+        </div>
+      </div>
 
-<svg id="pirateShip2" filter="url(#pirateGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
+      <!-- Grandiose Pirate Ship #2 -->
+      <div class="ship-carrier carrier-pirate2">
+        <div class="ship-turn turn-pirate2">
+      <svg id="pirateShip2" filter="url(#pirateGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
 <path d="M20 80 Q70 100 200 80 L175 100 L60 100 Z" fill="#282b33"/>
 <rect x="35" y="75" width="170" height="8" fill="#3b3e47"/>
 <line x1="35" y1="75" x2="205" y2="75" stroke="#f0c040" stroke-width="2"/>
@@ -7540,11 +8216,28 @@ html.auth-locked body > *:not(#authGateModal) {
 <circle cx="120" cy="82" r="4" fill="#ffd700"/><circle cx="125" cy="85" r="4" fill="#ffd700"/><circle cx="130" cy="82" r="4" fill="#ffd700"/><circle cx="135" cy="85" r="4" fill="#ffd700"/><circle cx="140" cy="82" r="4" fill="#ffd700"/><circle cx="145" cy="85" r="4" fill="#ffd700"/>
 <circle cx="150" cy="84" r="3" fill="#c0c0c0"/><circle cx="155" cy="86" r="3" fill="#c0c0c0"/>
 <rect x="70" y="35" width="4" height="40" fill="#18191c"/><rect x="115" y="28" width="4" height="47" fill="#18191c"/><rect x="160" y="38" width="4" height="37" fill="#18191c"/>
-<polygon points="74,35 95,42 74,50" fill="#ff3b30"/><polygon points="119,28 140,35 119,45" fill="#ff3b30"/><polygon points="164,38 185,45 164,55" fill="#ff3b30"/>
+<g class="jolly-flutter">
+  <polygon points="74,35 95,42 74,50" fill="#ff3b30"/><polygon points="119,28 140,35 119,45" fill="#ff3b30"/><polygon points="164,38 185,45 164,55" fill="#ff3b30"/>
+</g>
 <path d="M74 45 Q55 60 74 75 Z" fill="#2e323b"/><path d="M119 40 Q95 65 119 75 Z" fill="#1a1a1c"/><path d="M164 50 Q145 65 164 75 Z" fill="#2e323b"/>
 <circle cx="120" cy="60" r="7" fill="#ffffff"/><circle cx="120" cy="58.5" r="3" fill="#000"/><circle cx="118.8" cy="58" r="0.5" fill="#fff"/><circle cx="121.2" cy="58" r="0.5" fill="#fff"/><rect x="118.8" y="60.5" width="2.4" height="1" fill="#000"/><line x1="116" y1="64" x2="124" y2="68" stroke="#000" stroke-width="1"/><line x1="124" y1="64" x2="116" y2="68" stroke="#000" stroke-width="1"/>
+<!-- Sprinting Pirate on Deck -->
+<g class="pirate-runner">
+  <circle cx="44" cy="57" r="3.2" fill="#fde68a"/><path d="M40.5 56 Q44 52 47.5 56 Z" fill="#ff3b30"/>
+  <rect x="41.5" y="60.5" width="5" height="7" rx="1.2" fill="#111827" stroke="#f0c040" stroke-width="0.8"/>
+  <line class="runner-leg-l" style="transform-origin: 43px 67.5px;" x1="43" y1="67.5" x2="40" y2="75" stroke="#ffffff" stroke-width="1.8"/>
+  <line class="runner-leg-r" style="transform-origin: 45px 67.5px;" x1="45" y1="67.5" x2="48" y2="75" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="46.5" y1="63" x2="56" y2="54" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<path class="wake-foam" d="M26 92 Q34 86 44 93" fill="none" stroke="#8fd0ff" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
-<svg id="ghostShip" filter="url(#ghostGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
+        </div>
+      </div>
+
+      <!-- Grandiose Ghost Ship #1 (Cyan Sails, Gold Treasure & Bold Sword-Fighting Ghost Pirates) -->
+      <div class="ship-carrier carrier-ghost1">
+        <div class="ship-turn turn-ghost1">
+      <svg id="ghostShip" filter="url(#ghostGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
 <defs>
   <filter id="ghostGlow">
     <feGaussianBlur stdDeviation="1.5" result="blur"/>
@@ -7558,69 +8251,58 @@ html.auth-locked body > *:not(#authGateModal) {
 <path d="M18 79 Q75 104 212 79 L185 103 L52 103 Z" fill="#5f6675"/>
 <rect x="32" y="72" width="180" height="10" fill="#778093"/>
 <line x1="32" y1="72" x2="212" y2="72" stroke="#c9f6ff" stroke-width="3"/>
-
 <!-- CANNONS -->
 <circle cx="85" cy="91" r="5" fill="#303641"/>
 <circle cx="110" cy="91" r="5" fill="#303641"/>
 <circle cx="135" cy="91" r="5" fill="#303641"/>
 <circle cx="160" cy="91" r="5" fill="#303641"/>
-
 <!-- HEAVY TREASURE -->
-<circle cx="60" cy="82" r="4" fill="#ffd700"/>
-<circle cx="65" cy="85" r="4" fill="#ffd700"/>
-<circle cx="70" cy="82" r="4" fill="#ffd700"/>
-<circle cx="75" cy="85" r="4" fill="#ffd700"/>
-<circle cx="80" cy="82" r="4" fill="#ffd700"/>
-<circle cx="85" cy="85" r="4" fill="#ffd700"/>
-
-<circle cx="125" cy="82" r="4" fill="#ffd700"/>
-<circle cx="130" cy="85" r="4" fill="#ffd700"/>
-<circle cx="135" cy="82" r="4" fill="#ffd700"/>
-<circle cx="140" cy="85" r="4" fill="#ffd700"/>
-<circle cx="145" cy="82" r="4" fill="#ffd700"/>
-<circle cx="150" cy="85" r="4" fill="#ffd700"/>
-
+<circle cx="60" cy="82" r="4" fill="#ffd700"/><circle cx="65" cy="85" r="4" fill="#ffd700"/><circle cx="70" cy="82" r="4" fill="#ffd700"/><circle cx="75" cy="85" r="4" fill="#ffd700"/><circle cx="80" cy="82" r="4" fill="#ffd700"/><circle cx="85" cy="85" r="4" fill="#ffd700"/>
+<circle cx="125" cy="82" r="4" fill="#ffd700"/><circle cx="130" cy="85" r="4" fill="#ffd700"/><circle cx="135" cy="82" r="4" fill="#ffd700"/><circle cx="140" cy="85" r="4" fill="#ffd700"/><circle cx="145" cy="82" r="4" fill="#ffd700"/><circle cx="150" cy="85" r="4" fill="#ffd700"/>
 <!-- SILVER -->
-<circle cx="55" cy="84" r="3" fill="#c0c0c0"/>
-<circle cx="50" cy="86" r="3" fill="#c0c0c0"/>
-<circle cx="155" cy="84" r="3" fill="#c0c0c0"/>
-<circle cx="160" cy="86" r="3" fill="#c0c0c0"/>
-
+<circle cx="55" cy="84" r="3" fill="#c0c0c0"/><circle cx="50" cy="86" r="3" fill="#c0c0c0"/><circle cx="155" cy="84" r="3" fill="#c0c0c0"/><circle cx="160" cy="86" r="3" fill="#c0c0c0"/>
 <!-- CHEST -->
-<rect x="170" y="74" width="24" height="11" fill="#778093"/>
-<rect x="170" y="70" width="24" height="6" fill="#9aa3b5"/>
-
+<rect x="170" y="74" width="24" height="11" fill="#778093"/><rect x="170" y="70" width="24" height="6" fill="#9aa3b5"/>
 <!-- MASTS (TALL CENTER) -->
-<rect x="65" y="36" width="4" height="36" fill="#7a8596"/>
-<rect x="116" y="18" width="5" height="54" fill="#7a8596"/>
-<rect x="170" y="38" width="4" height="34" fill="#7a8596"/>
-
+<rect x="65" y="36" width="4" height="36" fill="#7a8596"/><rect x="116" y="18" width="5" height="54" fill="#7a8596"/><rect x="170" y="38" width="4" height="34" fill="#7a8596"/>
 <!-- FLAGS -->
-<polygon points="69,36 92,44 69,52" fill="#7ef9ff"/>
-<polygon points="121,18 150,28 121,42" fill="#7ef9ff"/>
-<polygon points="174,38 197,46 174,55" fill="#7ef9ff"/>
-
-<!-- EXTRA FLAGS -->
-<polygon points="74,42 84,46 74,50" fill="#aefcff"/>
-<polygon points="126,30 136,34 126,38" fill="#aefcff"/>
-<polygon points="178,44 188,48 178,52" fill="#aefcff"/>
-
+<g class="jolly-flutter" style="transform-origin: 121px 28px;">
+  <polygon points="69,36 92,44 69,52" fill="#7ef9ff"/><polygon points="121,18 150,28 121,42" fill="#7ef9ff"/><polygon points="174,38 197,46 174,55" fill="#7ef9ff"/>
+  <polygon points="74,42 84,46 74,50" fill="#aefcff"/><polygon points="126,30 136,34 126,38" fill="#aefcff"/><polygon points="178,44 188,48 178,52" fill="#aefcff"/>
+</g>
 <!-- SAILS -->
-<path d="M69 46 Q48 60 69 72 Z" fill="#e6fbff"/>
-<path d="M121 32 Q90 60 121 72 Z" fill="#9be7f5"/>
-<path d="M174 48 Q154 60 174 72 Z" fill="#e6fbff"/>
-
+<path d="M69 46 Q48 60 69 72 Z" fill="#e6fbff"/><path d="M121 32 Q90 60 121 72 Z" fill="#9be7f5"/><path d="M174 48 Q154 60 174 72 Z" fill="#e6fbff"/>
 <!-- EMBLEM -->
-<circle cx="121" cy="58" r="7" fill="#ffffff"/>
-<circle cx="121" cy="56.5" r="3" fill="#000"/>
-<circle cx="119.8" cy="56" r="0.5" fill="#fff"/>
-<circle cx="122.2" cy="56" r="0.5" fill="#fff"/>
-<rect x="119.8" y="58.5" width="2.4" height="1" fill="#000"/>
-<line x1="117" y1="62" x2="125" y2="66" stroke="#000" stroke-width="1"/>
-<line x1="125" y1="62" x2="117" y2="66" stroke="#000" stroke-width="1"/>
+<circle cx="121" cy="58" r="7" fill="#ffffff"/><circle cx="121" cy="56.5" r="3" fill="#000"/><circle cx="119.8" cy="56" r="0.5" fill="#fff"/><circle cx="122.2" cy="56" r="0.5" fill="#fff"/><rect x="119.8" y="58.5" width="2.4" height="1" fill="#000"/><line x1="117" y1="62" x2="125" y2="66" stroke="#000" stroke-width="1"/><line x1="125" y1="62" x2="117" y2="66" stroke="#000" stroke-width="1"/>
+<!-- Bold Sword-Dueling Spectral Pirates on Foredeck -->
+<g>
+  <circle cx="37" cy="54" r="3.6" fill="#c9f6ff"/><rect x="34.5" y="57.5" width="5" height="8" rx="1.2" fill="#1e293b" stroke="#7ef9ff" stroke-width="0.9"/>
+  <line x1="36" y1="65.5" x2="33.5" y2="72" stroke="#aefcff" stroke-width="1.8"/><line x1="38" y1="65.5" x2="40.5" y2="72" stroke="#aefcff" stroke-width="1.8"/>
+  <g class="sword-arm-a" style="transform-origin: 39px 60px;">
+    <line x1="39" y1="60" x2="51" y2="48" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <circle cx="57" cy="54" r="3.6" fill="#fde68a"/><rect x="54.5" y="57.5" width="5" height="8" rx="1.2" fill="#0f172a" stroke="#ffd700" stroke-width="0.9"/>
+  <line x1="56" y1="65.5" x2="53.5" y2="72" stroke="#ffffff" stroke-width="1.8"/><line x1="58" y1="65.5" x2="60.5" y2="72" stroke="#ffffff" stroke-width="1.8"/>
+  <g class="sword-arm-b" style="transform-origin: 55px 60px;">
+    <line x1="55" y1="60" x2="43" y2="48" stroke="#7ef9ff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="clash-spark" style="transform-origin: 47px 50px;">
+    <line x1="40" y1="45" x2="54" y2="55" stroke="#7ef9ff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="54" y1="45" x2="40" y2="55" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="47" cy="50" r="2.8" fill="#fffbeb"/>
+  </g>
+</g>
+<!-- Bow Spray & Wake -->
+<path class="wake-foam" d="M22 93 Q32 87 42 94" fill="none" stroke="#aefcff" stroke-width="1.8" stroke-linecap="round"/>
+<line class="wake-foam" x1="186" y1="100" x2="232" y2="100" stroke="#7ef9ff" stroke-width="1.6" stroke-dasharray="8 5" opacity="0.65"/>
 </svg>
+        </div>
+      </div>
 
-<svg id="ghostShip2" filter="url(#ghostGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
+      <!-- Grandiose Ghost Ship #2 -->
+      <div class="ship-carrier carrier-ghost2">
+        <div class="ship-turn turn-ghost2">
+      <svg id="ghostShip2" filter="url(#ghostGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="170">
 <path d="M18 79 Q75 104 212 79 L185 103 L52 103 Z" fill="#5f6675"/>
 <rect x="32" y="72" width="180" height="10" fill="#778093"/>
 <line x1="32" y1="72" x2="212" y2="72" stroke="#c9f6ff" stroke-width="3"/>
@@ -7630,45 +8312,176 @@ html.auth-locked body > *:not(#authGateModal) {
 <circle cx="55" cy="84" r="3" fill="#c0c0c0"/><circle cx="50" cy="86" r="3" fill="#c0c0c0"/><circle cx="155" cy="84" r="3" fill="#c0c0c0"/><circle cx="160" cy="86" r="3" fill="#c0c0c0"/>
 <rect x="170" y="74" width="24" height="11" fill="#778093"/><rect x="170" y="70" width="24" height="6" fill="#9aa3b5"/>
 <rect x="65" y="36" width="4" height="36" fill="#7a8596"/><rect x="116" y="18" width="5" height="54" fill="#7a8596"/><rect x="170" y="38" width="4" height="34" fill="#7a8596"/>
-<polygon points="69,36 92,44 69,52" fill="#7ef9ff"/><polygon points="121,18 150,28 121,42" fill="#7ef9ff"/><polygon points="174,38 197,46 174,55" fill="#7ef9ff"/>
-<polygon points="74,42 84,46 74,50" fill="#aefcff"/><polygon points="126,30 136,34 126,38" fill="#aefcff"/><polygon points="178,44 188,48 178,52" fill="#aefcff"/>
+<g class="jolly-flutter" style="transform-origin: 121px 28px;">
+  <polygon points="69,36 92,44 69,52" fill="#7ef9ff"/><polygon points="121,18 150,28 121,42" fill="#7ef9ff"/><polygon points="174,38 197,46 174,55" fill="#7ef9ff"/>
+  <polygon points="74,42 84,46 74,50" fill="#aefcff"/><polygon points="126,30 136,34 126,38" fill="#aefcff"/><polygon points="178,44 188,48 178,52" fill="#aefcff"/>
+</g>
 <path d="M69 46 Q48 60 69 72 Z" fill="#e6fbff"/><path d="M121 32 Q90 60 121 72 Z" fill="#9be7f5"/><path d="M174 48 Q154 60 174 72 Z" fill="#e6fbff"/>
 <circle cx="121" cy="58" r="7" fill="#ffffff"/><circle cx="121" cy="56.5" r="3" fill="#000"/><circle cx="119.8" cy="56" r="0.5" fill="#fff"/><circle cx="122.2" cy="56" r="0.5" fill="#fff"/><rect x="119.8" y="58.5" width="2.4" height="1" fill="#000"/><line x1="117" y1="62" x2="125" y2="66" stroke="#000" stroke-width="1"/><line x1="125" y1="62" x2="117" y2="66" stroke="#000" stroke-width="1"/>
+<!-- Running Spectral Pirate on Deck -->
+<g class="pirate-runner">
+  <circle cx="42" cy="56" r="3.1" fill="#c9f6ff"/><rect x="39.5" y="59.5" width="5" height="7" rx="1.2" fill="#1e293b" stroke="#7ef9ff" stroke-width="0.8"/>
+  <line class="runner-leg-l" style="transform-origin: 41px 66.5px;" x1="41" y1="66.5" x2="38" y2="72" stroke="#aefcff" stroke-width="1.8"/>
+  <line class="runner-leg-r" style="transform-origin: 43px 66.5px;" x1="43" y1="66.5" x2="46" y2="72" stroke="#aefcff" stroke-width="1.8"/>
+  <line x1="44.5" y1="61" x2="53" y2="53" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
+</g>
+<path class="wake-foam" d="M22 93 Q32 87 42 94" fill="none" stroke="#aefcff" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
+        </div>
+      </div>
     </div> <!-- /header-ships -->
-    <h1><div class="icon-tile icon-tile-accent icon-tile-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M5 12l2 2"/><path d="M19 12l-2 2"/></svg></div> &nbsp;Shipping Intelligence</h1>
+
+    <!-- Sandy Beach Cove, Timber Jetty, Port Lighthouse & Moored Light-Boat -->
+    <div class="header-cove" aria-hidden="true">
+      <svg id="harborCove" viewBox="0 0 260 88" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wetSandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8c6d42"/>
+            <stop offset="100%" stop-color="#5c4627"/>
+          </linearGradient>
+          <linearGradient id="drySandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e4c385"/>
+            <stop offset="55%" stop-color="#c49b57"/>
+            <stop offset="100%" stop-color="#8f6c36"/>
+          </linearGradient>
+          <linearGradient id="lbBeamL" x1="100%" y1="50%" x2="0%" y2="50%">
+            <stop offset="0%" stop-color="#ffe066" stop-opacity="0.72"/>
+            <stop offset="45%" stop-color="#7ef9ff" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#050910" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lbBeamR" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#ffe066" stop-opacity="0.62"/>
+            <stop offset="55%" stop-color="#7ef9ff" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#050910" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="lbLanternHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8cc" stop-opacity="0.98"/>
+            <stop offset="45%" stop-color="#ffd700" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Sweeping Port Lighthouse Beams (above cove sky) -->
+        <polygon class="lightboat-beam-left" points="222,21 68,-2 68,38" fill="url(#lbBeamL)"/>
+        <polygon class="lightboat-beam-right" points="222,21 268,7 268,31" fill="url(#lbBeamR)"/>
+
+        <!-- Golden Sandy Beach Shoreline & Headland Berm -->
+        <path d="M110 88 Q128 73 160 66 Q198 56 260 53 L260 88 Z" fill="url(#wetSandGrad)"/>
+        <path d="M126 88 Q144 74 176 66 Q210 58 260 56 L260 88 Z" fill="url(#drySandGrad)"/>
+        <path d="M138 83 Q166 73 198 67 Q226 62 256 61" fill="none" stroke="#f2d9a2" stroke-width="1.2" opacity="0.5"/>
+        <!-- Dune Grass Tufts -->
+        <path d="M188 65 L186 59 M189 65 L190 58 M191 65 L193 60" stroke="#3c7a5c" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M242 58 L240 52 M244 58 L245 51 M246 58 L248 53" stroke="#3c7a5c" stroke-width="1.2" stroke-linecap="round"/>
+
+        <!-- Animated White/Cyan Beach Surf Foam Lapping onto Sand -->
+        <path class="beach-foam" d="M108 87 Q127 72 158 65 Q186 59 216 57" fill="none" stroke="#e0f7ff" stroke-width="2" stroke-linecap="round"/>
+        <path class="beach-foam" d="M116 88 Q134 76 164 69" fill="none" stroke="#7ef9ff" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- Timber Harbor Jetty / Dock Pier Extending into Cove -->
+        <rect x="112" y="64" width="6" height="17" fill="#3e2a1d"/>
+        <rect x="132" y="64" width="5" height="16" fill="#3e2a1d"/>
+        <rect x="152" y="63" width="5" height="14" fill="#3e2a1d"/>
+        <rect x="108" y="60" width="62" height="5" rx="1" fill="#7d583a" stroke="#4a3222" stroke-width="0.7"/>
+        <rect x="114" y="56" width="3" height="4" fill="#4a3222"/>
+        <rect x="142" y="56" width="3" height="4" fill="#4a3222"/>
+        <circle class="lantern-glow" cx="115.5" cy="55" r="2.2" fill="#ffd166"/>
+        <circle class="lantern-glow" cx="143.5" cy="55" r="2.1" fill="#ffd166"/>
+
+        <!-- Port Lighthouse Anchored on Sandy Headland -->
+        <rect x="208" y="54" width="28" height="7" rx="1.5" fill="#475569"/>
+        <polygon points="214,55 218,25 226,25 230,55" fill="#e2e8f0"/>
+        <polygon points="215.6,44 228.4,44 229.2,50 214.8,50" fill="#ef4444"/>
+        <polygon points="216.8,33 227.2,33 227.8,38.5 216.2,38.5" fill="#ef4444"/>
+        <rect x="214" y="23" width="16" height="2.8" rx="1" fill="#334155"/>
+        <circle cx="222" cy="21" r="12" fill="url(#lbLanternHalo)"/>
+        <rect x="218" y="16.5" width="8" height="6.5" rx="1" fill="#ffe066" stroke="#f59e0b" stroke-width="0.8"/>
+        <polygon points="216.5,16.5 222,12 227.5,16.5" fill="#ef4444"/>
+        <circle class="lantern-glow" cx="222" cy="19.8" r="2.6" fill="#fffbeb"/>
+
+        <!-- Moored Harbor Light-Boat Gently Bobbing Off the Jetty -->
+        <path d="M98 67 Q106 69 113 61" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 1.5" opacity="0.8"/>
+        <g id="lightBoat">
+          <path d="M36 64 Q68 74 102 63 L96 75 L44 75 Z" fill="#c2362d"/>
+          <rect x="42" y="60" width="56" height="4.5" rx="1" fill="#273345"/>
+          <line x1="40" y1="64" x2="100" y2="63" stroke="#f0c040" stroke-width="1.5"/>
+          <rect x="53" y="52" width="17" height="8" rx="1" fill="#3b4c63"/>
+          <rect x="69" y="42" width="2.5" height="18" fill="#cbd5e1"/>
+          <circle cx="70.2" cy="41" r="4.5" fill="url(#lbLanternHalo)"/>
+          <circle class="lantern-glow" cx="70.2" cy="41" r="1.9" fill="#ffe066"/>
+          <circle cx="53" cy="68" r="1.7" fill="#ffd700"/>
+          <circle cx="64" cy="69" r="1.7" fill="#ffd700"/>
+          <circle cx="75" cy="69" r="1.7" fill="#ffd700"/>
+          <circle cx="86" cy="68" r="1.7" fill="#ffd700"/>
+          <ellipse class="moon-ripple" cx="70" cy="77" rx="14" ry="1.2" fill="#ffd700" opacity="0.45"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Seamless Surfing / Cresting Wave Ribbons (layered in front of ship keels & cove base) -->
+    <div class="header-waves header-waves-front" aria-hidden="true">
+      <div class="wave-ribbon mid">
+        <svg class="wave-tile" viewBox="0 0 600 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 16 Q50 8 100 16 T200 16 T300 16 T400 16 T500 16 T600 16 L600 34 L0 34 Z" fill="rgba(14, 52, 92, 0.62)"/>
+          <path d="M0 16 Q50 8 100 16 T200 16 T300 16 T400 16 T500 16 T600 16" fill="none" stroke="rgba(96, 197, 255, 0.48)" stroke-width="1.3"/>
+          <path d="M43 11 Q50 9 57 11 M243 11 Q250 9 257 11 M443 11 Q450 9 457 11" fill="none" stroke="rgba(224, 242, 254, 0.6)" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <svg class="wave-tile" viewBox="0 0 600 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 16 Q50 8 100 16 T200 16 T300 16 T400 16 T500 16 T600 16 L600 34 L0 34 Z" fill="rgba(14, 52, 92, 0.62)"/>
+          <path d="M0 16 Q50 8 100 16 T200 16 T300 16 T400 16 T500 16 T600 16" fill="none" stroke="rgba(96, 197, 255, 0.48)" stroke-width="1.3"/>
+          <path d="M43 11 Q50 9 57 11 M243 11 Q250 9 257 11 M443 11 Q450 9 457 11" fill="none" stroke="rgba(224, 242, 254, 0.6)" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wave-ribbon fore">
+        <svg class="wave-tile" viewBox="0 0 600 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 23 Q37.5 16 75 23 T150 23 T225 23 T300 23 T375 23 T450 23 T525 23 T600 23 L600 34 L0 34 Z" fill="rgba(8, 22, 40, 0.78)"/>
+          <path d="M0 23 Q37.5 16 75 23 T150 23 T225 23 T300 23 T375 23 T450 23 T525 23 T600 23" fill="none" stroke="rgba(126, 249, 255, 0.5)" stroke-width="1.1"/>
+        </svg>
+        <svg class="wave-tile" viewBox="0 0 600 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 23 Q37.5 16 75 23 T150 23 T225 23 T300 23 T375 23 T450 23 T525 23 T600 23 L600 34 L0 34 Z" fill="rgba(8, 22, 40, 0.78)"/>
+          <path d="M0 23 Q37.5 16 75 23 T150 23 T225 23 T300 23 T375 23 T450 23 T525 23 T600 23" fill="none" stroke="rgba(126, 249, 255, 0.5)" stroke-width="1.1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="header-inner">
+      <h1><div class="icon-tile icon-tile-accent icon-tile-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M5 12l2 2"/><path d="M19 12l-2 2"/></svg></div>Shipping Intelligence</h1>
+    </div>
   </div>
   </div><!-- /header-outer -->
 
   <!-- INDEX SELECTOR PILLS -->
   <div class="index-bar-outer">
   <div class="index-bar">
-    <span class="index-bar-label">Sector</span>
-    <button class="index-pill active" data-val="bdiy">BDI</button>
-    <button class="index-pill" data-val="bdry_spot">BDRY</button>
-    <button class="index-pill" data-val="cape">Capesize</button>
-    <button class="index-pill" data-val="panama">Panamax</button>
-    <button class="index-pill" data-val="suprama">Supramax</button>
-    <button class="index-pill" data-val="handysize">Handysize</button>
-    <button class="index-pill" data-val="dirtytanker">BDTI</button>
-    <button class="index-pill" data-val="cleantanker">BCTI</button>
-    <button class="index-pill" data-val="bdryff">BDRYFF</button>
-    <button class="index-pill" data-val="bwetff">BWETFF</button>
+    <div class="index-pills-wrap">
+      <span class="index-bar-label">Sector</span>
+      <button class="index-pill active" data-val="bdiy">BDI</button>
+      <button class="index-pill" data-val="bdry_spot">BDRY</button>
+      <button class="index-pill" data-val="cape">Capesize</button>
+      <button class="index-pill" data-val="panama">Panamax</button>
+      <button class="index-pill" data-val="suprama">Supramax</button>
+      <button class="index-pill" data-val="handysize">Handysize</button>
+      <button class="index-pill" data-val="dirtytanker">BDTI</button>
+      <button class="index-pill" data-val="cleantanker">BCTI</button>
+      <button class="index-pill" data-val="bdryff">BDRYFF</button>
+      <button class="index-pill" data-val="bwetff">BWETFF</button>
+    </div>
 
     <div id="staleBuildToast" class="stale-toast" role="status" aria-live="polite" style="display:none;">
-    <span class="stale-toast-msg">Site updated: reload for the latest build</span>
-    <button id="staleBuildReloadBtn" class="stale-toast-btn" type="button">Reload</button>
-    <button id="staleBuildCloseBtn" class="stale-toast-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
-  </div>
-  <div class="updated-at" id="updatedAt"><span class="live-dot" id="liveDot">●</span><span id="updatedAtText"></span></div>
-  <button id="authLogoutBtn" class="auth-logout-btn" title="Sign out" type="button" onclick="handlePlatformLogout()" style="display:none;">
-    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-      <polyline points="16 17 21 12 16 7"></polyline>
-      <line x1="21" y1="12" x2="9" y2="12"></line>
-    </svg>
-    <span>Sign Out</span>
-  </button>
+      <span class="stale-toast-msg">Site updated: reload for the latest build</span>
+      <button id="staleBuildReloadBtn" class="stale-toast-btn" type="button">Reload</button>
+      <button id="staleBuildCloseBtn" class="stale-toast-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
+    </div>
+    <div class="index-meta-wrap">
+      <div class="updated-at" id="updatedAt"><span class="live-dot" id="liveDot">●</span><span id="updatedAtText"></span></div>
+      <button id="authLogoutBtn" class="auth-logout-btn" title="Sign out" type="button" onclick="handlePlatformLogout()" style="display:none;">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
 
     <!-- Hidden select to drive the legacy Javascript app state seamlessly -->
     <select id="globalProduct" style="display:none;">
@@ -12184,8 +12997,8 @@ html.auth-locked body > *:not(#authGateModal) {
   </div>
   </div><!-- /tabs-bar-outer -->
 
-  <!-- HENRY AVERY TICKER -->
-  <div class="ticker-wrap">
+  <!-- HENRY AVERY FLOATING QUOTES TICKER -->
+  <div class="ticker-wrap" id="tickerWrap">
     <div class="ticker-track" id="averyTicker"></div>
   </div>
   <script>
@@ -12217,13 +13030,13 @@ html.auth-locked body > *:not(#authGateModal) {
         { text: '“I am the master of my fate, I am the captain of my soul.”', attr: 'William Ernest Henley' },
         { text: '“Savvy?”', attr: 'Captain Jack Sparrow' }
       ];
-      var icon = '<span class="icon-tile icon-tile-accent icon-tile-sm" style="margin-right:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg></span>';
+      var icon = '<span class="icon-tile icon-tile-accent icon-tile-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg></span>';
       var el = document.getElementById('averyTicker');
       if (!el) return;
 
       function itemHtml(q) {
         return '<span class="ticker-item"><span class="ticker-icon">' + icon + '</span>' +
-               q.text + (q.attr ? '<span class="ticker-attr">— ' + q.attr + '</span>' : '') +
+               q.text + (q.attr ? '<span class="ticker-attr">' + q.attr + '</span>' : '') +
                '</span>';
       }
 
@@ -12233,7 +13046,7 @@ html.auth-locked body > *:not(#authGateModal) {
       el.innerHTML = pass + pass;
 
       // Constant scroll speed (px/sec) regardless of how many quotes there are.
-      var PX_PER_SEC = 55;
+      var PX_PER_SEC = 58;
       function setSpeed() {
         var onePass = el.scrollWidth / 2;
         if (!onePass) return;
