@@ -294,10 +294,10 @@
       "publisher": "Fearnleys Broker Voice (Hasura Desk Feeds)",
       "category_id": "broker_fearnleys_voice",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (2d)",
+      "days_ago": 2,
       "latest_raw_date": "",
-      "latest_md_date": "2026-12-09",
+      "latest_md_date": "2026-12-11",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -306,7 +306,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-09 (4d)",
+          "detail": "newest MD 2026-12-11 (2d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -338,7 +338,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-10 (3d)",
+          "detail": "newest MD 2026-12-11 (2d)",
           "extra": "cadence Weekly"
         },
         "tables": {
