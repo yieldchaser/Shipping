@@ -7133,34 +7133,6 @@ html.auth-locked body > *:not(#authGateModal) {
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 1px 10px rgba(77, 154, 255, 0.25));
     }
-    .masthead-status {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      color: rgba(152, 204, 255, 0.78);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    #headerOuter .masthead-status { display: none !important; }
-    .masthead-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(13, 21, 32, 0.6);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      color: #99f6e4;
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-    }
-    .masthead-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #2dd4bf;
-      box-shadow: 0 0 8px #2dd4bf;
-    }
 
     /* Shared Icon Tile */
     .icon-tile {
@@ -7547,7 +7519,6 @@ html.auth-locked body > *:not(#authGateModal) {
       .header { height: 34px; min-height: 34px; }
       .header-inner { padding: 0 12px; }
       .header h1 { font-size: 13px; letter-spacing: 0.08em; }
-      .masthead-status { display: none; }
       .ocean-arena { height: 86px; min-height: 86px; }
       .header-cove { width: 152px; height: 86px; }
       #flyingDutchman { width: 142px; }
@@ -7986,10 +7957,6 @@ html.auth-locked body > *:not(#authGateModal) {
           </span>
           <span class="masthead-wordmark">Shipping Intelligence</span>
         </h1>
-        <div class="masthead-status" aria-live="polite">
-          <span class="masthead-pill"><span class="masthead-dot"></span><span id="hudRegime">NIGHT WATCH</span></span>
-          <span id="hudEvent">Calm Abyssal Swell</span>
-        </div>
       </div>
     </header>
 
@@ -13958,11 +13925,11 @@ html.auth-locked body > *:not(#authGateModal) {
     el._pt = setTimeout(function () { el.classList.remove('active'); }, ms || 2200);
   }
 
-  /* V3 Calibrated Waterline Lanes (ships ride proudly on the swells with bottom ~10% keel tucked into water) */
+  /* V3 Calibrated Waterline Lanes (ships ride proudly above the foreground swell) */
   var LANES = {
-    FAR:  { bottomPx: 23, scale: 0.88, z: 2, yFrac: 0.62 },
-    MID:  { bottomPx: 18, scale: 0.98, z: 4, yFrac: 0.69 },
-    NEAR: { bottomPx: 12, scale: 1.04, z: 6, yFrac: 0.75 }
+    FAR:  { bottomPx: 29, scale: 0.88, z: 2, yFrac: 0.58 },
+    MID:  { bottomPx: 25, scale: 0.98, z: 4, yFrac: 0.63 },
+    NEAR: { bottomPx: 23, scale: 1.04, z: 6, yFrac: 0.67 }
   };
 
   function makeShip(id, dir, lane, speed, halfW, initState, initX) {
@@ -15954,7 +15921,7 @@ html.auth-locked body > *:not(#authGateModal) {
       // Apply GPU transform to DOM
       if (s.elCarrier) {
         s.elCarrier.style.zIndex = String(s.lane.z);
-        s.elCarrier.style.bottom = s.lane.bottomPx + 'px';
+        s.elCarrier.style.bottom = Math.round(s.lane.bottomPx * (arenaH / 122)) + 'px';
         s.elCarrier.style.transform = 'translate3d(' + (s.x - s.halfW).toFixed(1) + 'px,' + s.yOffset.toFixed(1) + 'px,0) scale(' + s.lane.scale + ')';
       }
       if (s.elFloat) {
@@ -16154,7 +16121,7 @@ html.auth-locked body > *:not(#authGateModal) {
     drawGlitterColumn(frontCtx, simTime, currentPal);
 
     // Mid Wave Stratum
-    drawWaveStratum(frontCtx, horizonY + 21, simTime, 1.8, 0.94,
+    drawWaveStratum(frontCtx, horizonY + (arenaH < 95 ? 20 : 24), simTime, 1.8, 0.84,
       gradCache.midWave, rgbStr(currentPal.crest, 0.50), currentPal, true, 0.6);
 
     drawSoulFerryAndPowderKeg(frontCtx, simTime, currentPal);
@@ -16183,8 +16150,8 @@ html.auth-locked body > *:not(#authGateModal) {
       frontCtx.restore();
     }
 
-    // Fore Wave Stratum (nudged down so only bottom ~10% keel tucks into swell, keeping hulls, gunports & crew visible)
-    drawWaveStratum(frontCtx, horizonY + 31, simTime, 3.3, 0.92,
+    // Fore Wave Stratum (nudged down cleanly so full hulls, gunports & crew ride proudly above swells)
+    drawWaveStratum(frontCtx, horizonY + (arenaH < 95 ? 27 : 35), simTime, 3.3, 0.78,
       gradCache.foreWave, rgbStr(currentPal.crest, 0.56), currentPal, true, 1.0);
     // Bow-wave spray curls leaping over plunging bows
     drawBowSprayCurls(frontCtx);

@@ -57,16 +57,23 @@ def test_v3_header_production_extraction_and_auth_gate():
         "Asia/Kolkata",
         "@keyframes ticker-scroll",
         "@media (prefers-reduced-motion: reduce)",
-        "#headerOuter .masthead-status { display: none !important; }",
-        "bottomPx: 23, scale: 0.88, z: 2, yFrac: 0.62",
-        "bottomPx: 18, scale: 0.98, z: 4, yFrac: 0.69",
-        "bottomPx: 12, scale: 1.04, z: 6, yFrac: 0.75",
-        "horizonY + 21",
-        "horizonY + 31",
+        "bottomPx: 29, scale: 0.88, z: 2, yFrac: 0.58",
+        "bottomPx: 25, scale: 0.98, z: 4, yFrac: 0.63",
+        "bottomPx: 23, scale: 1.04, z: 6, yFrac: 0.67",
+        "horizonY + (arenaH < 95 ? 20 : 24)",
+        "horizonY + (arenaH < 95 ? 27 : 35)",
         "cooldown: id === 'dutchman' ? 10 : 0",
         "s.isDutchman && s.cooldown <= 0",
     ):
         assert marker in content, f"Missing required v3 production marker: {marker}"
+
+    # Ensure top-right masthead status labels are completely removed from HTML/CSS
+    for removed in (
+        'class="masthead-status"',
+        'id="hudRegime"',
+        'id="hudEvent"',
+    ):
+        assert removed not in content, f"Removed top-right status label still present: {removed}"
 
     # Ensure no showcase-only artifacts leaked into production index.html
     for forbidden in (
@@ -158,7 +165,7 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
                 ];
                 const present = Object.fromEntries(ids.map(id => [id, !!document.getElementById(id)]));
                 const tel = window.OceanDirector ? window.OceanDirector.getTelemetry() : null;
-                const ms = document.querySelector('#headerOuter .masthead-status');
+                const hdr = document.querySelector('.header.header-masthead');
                 const p1c = document.getElementById('carrier-pirate1');
                 const g1c = document.getElementById('carrier-ghost1');
                 return {
@@ -166,12 +173,10 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
                     hasSetOceanSky: typeof window.setOceanSky === 'function',
                     hasOceanDirector: !!window.OceanDirector && typeof window.OceanDirector.trigger === 'function',
                     tel,
-                    mastheadStatusDisplay: ms ? getComputedStyle(ms).display : null,
-                    hudRegimeInDom: !!document.getElementById('hudRegime'),
-                    hudEventInDom: !!document.getElementById('hudEvent'),
+                    mastheadStatusCount: document.querySelectorAll('#headerOuter .masthead-status, #hudRegime, #hudEvent').length,
+                    headerText: hdr ? hdr.innerText.trim() : '',
                     pirateBottom: p1c ? p1c.style.bottom : null,
                     ghostBottom: g1c ? g1c.style.bottom : null,
-                    hudRegime: document.getElementById('hudRegime') ? document.getElementById('hudRegime').textContent.trim() : '',
                     tickerItems: document.querySelectorAll('#averyTicker .ticker-item').length,
                 };
             }"""
@@ -179,11 +184,10 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
         assert all(live_state["present"].values()), f"Missing required IDs: {live_state['present']}"
         assert live_state["hasSetOceanSky"] is True
         assert live_state["hasOceanDirector"] is True
-        assert live_state["mastheadStatusDisplay"] == "none"
-        assert live_state["hudRegimeInDom"] is True
-        assert live_state["hudEventInDom"] is True
-        assert live_state["pirateBottom"] == "18px"
-        assert live_state["ghostBottom"] == "23px"
+        assert live_state["mastheadStatusCount"] == 0
+        assert live_state["headerText"].upper() == "SHIPPING INTELLIGENCE"
+        assert live_state["pirateBottom"] == "25px"
+        assert live_state["ghostBottom"] == "29px"
         assert live_state["tel"] is not None
         assert live_state["tel"]["isLive"] is True, f"Expected live IST by default, got {live_state['tel']}"
 
@@ -194,7 +198,6 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
             f"IST hour mismatch: actual={actual_hour:.2f}, expected={expected_ist:.2f}"
         )
         assert live_state["tickerItems"] == 24
-        assert len(live_state["hudRegime"]) > 0
 
         # Wait naturally past ~10s initial cooldown and assert Flying Dutchman breaches on its own
         page.wait_for_timeout(11200)
