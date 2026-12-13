@@ -332,14 +332,25 @@
     .ocean-arena[data-sky="night"] .lighthouse-beams   { opacity: 1; }
     .lighthouse-beams { transition: opacity 0.5s ease; }
 
-    /* Ensure Ghost Ships & Flying Dutchman remain crisp against bright morning/day skies */
+    /* Ensure Ghost Ships & Flying Dutchman remain crisp and unmistakable across all skies */
     .ocean-arena[data-sky="day"] #ghostShip,
     .ocean-arena[data-sky="day"] #ghostShip2,
-    .ocean-arena[data-sky="day"] #flyingDutchman,
     .ocean-arena[data-sky="morning"] #ghostShip,
-    .ocean-arena[data-sky="morning"] #ghostShip2,
-    .ocean-arena[data-sky="morning"] #flyingDutchman {
+    .ocean-arena[data-sky="morning"] #ghostShip2 {
       filter: drop-shadow(0 1px 2.5px rgba(7, 22, 42, 0.58));
+    }
+    .ocean-arena[data-sky="day"] #flyingDutchman,
+    .ocean-arena[data-sky="morning"] #flyingDutchman {
+      opacity: 1;
+      filter: drop-shadow(0 1.5px 3.5px rgba(4, 18, 36, 0.82)) drop-shadow(0 0 6px rgba(45, 212, 191, 0.56));
+    }
+    .ocean-arena[data-sky="evening"] #flyingDutchman {
+      opacity: 1;
+      filter: drop-shadow(0 1.5px 4px rgba(10, 8, 24, 0.78)) drop-shadow(0 0 10px rgba(45, 212, 191, 0.86)) drop-shadow(0 0 18px rgba(20, 184, 166, 0.45));
+    }
+    .ocean-arena[data-sky="night"] #flyingDutchman {
+      opacity: 1;
+      filter: drop-shadow(0 0 11px rgba(45, 212, 191, 0.92)) drop-shadow(0 0 22px rgba(20, 184, 166, 0.52));
     }
 
     .sky-star {
@@ -497,7 +508,7 @@
       50%      { opacity: 0.54; transform: rotate(-7deg) scaleX(1.06); }
     }
 
-    /* True 3D Perspective Fleet Layer (GPU translate3d + rotateY/rotateX banked U-turns + wrap-arounds) */
+    /* Depth Parallax Fleet Layer (Pure Edge-to-Edge Cross-Screen Gliding, Zero Turns/Flips) */
     .header-ships {
       position: absolute;
       inset: 0;
@@ -521,178 +532,72 @@
       will-change: transform;
       transform-style: preserve-3d;
     }
-    .ship-turn {
-      transform-origin: 50% 72%;
-      will-change: transform;
-      transform-style: preserve-3d;
-      backface-visibility: visible;
-    }
     .ship-depth {
       transform-style: preserve-3d;
     }
     .ship-float {
       transform-origin: 50% 82%;
       will-change: transform;
-      transform-style: preserve-3d;
       position: relative;
     }
-    /* True 3D Bow/Three-Quarter Volumetric Plane (Perpendicular at rotateY(-90deg), zero 2px stick!) */
-    .ship-broadside {
-      display: block;
-      backface-visibility: visible;
+    .ship-face-rl {
+      transform: scaleX(1);
     }
-    .ship-bow-3q {
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 84px;
-      height: auto;
-      margin-left: -42px;
-      transform: rotateY(-90deg);
-      transform-origin: 50% 72%;
-      backface-visibility: visible;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .ship-bow-dutchman {
-      width: 92px;
-      margin-left: -46px;
-    }
-    .turn-dutchman .ship-broadside {
-      animation: broadsideTurnFade 41s ease-in-out infinite;
-      animation-delay: -13s;
-    }
-    .turn-dutchman .ship-bow-3q {
-      animation: bowTurnFade 41s ease-in-out infinite;
-      animation-delay: -13s;
-    }
-    .turn-pirate1 .ship-broadside {
-      animation: broadsideTurnFade 32s ease-in-out infinite;
-      animation-delay: -6s;
-    }
-    .turn-pirate1 .ship-bow-3q {
-      animation: bowTurnFade 32s ease-in-out infinite;
-      animation-delay: -6s;
-    }
-    .turn-ghost1 .ship-broadside {
-      animation: broadsideTurnFade 37s ease-in-out infinite;
-      animation-delay: -22s;
-    }
-    .turn-ghost1 .ship-bow-3q {
-      animation: bowTurnFade 37s ease-in-out infinite;
-      animation-delay: -22s;
-    }
-    @keyframes broadsideTurnFade {
-      0%, 45.3%   { opacity: 1; }
-      45.8%, 51.6%{ opacity: 0; }
-      52.1%, 95.2%{ opacity: 1; }
-      95.7%, 99.1%{ opacity: 0; }
-      99.6%, 100% { opacity: 1; }
-    }
-    @keyframes bowTurnFade {
-      0%, 45.3%   { opacity: 0; }
-      45.8%, 51.6%{ opacity: 1; }
-      52.1%, 95.2%{ opacity: 0; }
-      95.7%, 99.1%{ opacity: 1; }
-      99.6%, 100% { opacity: 0; }
+    .ship-face-lr {
+      transform: scaleX(-1);
     }
 
-    /* Depth Parallax Planes & Choreographed Trajectories (100% Full-Width Arena) */
+    /* Depth Parallax Planes & Pure Edge-to-Edge Cross-Screen Gliding (Staggered t=0 Framing) */
     .ship-carrier.carrier-dutchman {
       bottom: 2px;
       z-index: 5;
-      animation: patrolDutchman 41s ease-in-out infinite;
-      animation-delay: -13s;
-    }
-    .turn-dutchman {
-      animation: shipTurn3D 41s ease-in-out infinite;
-      animation-delay: -13s;
+      animation: glideRL 44s linear infinite;
+      animation-delay: -22.38s;
     }
     .depth-dutchman { transform: translateZ(26px) scale(1.03); }
 
     .ship-carrier.carrier-pirate1 {
       bottom: 4px;
       z-index: 4;
-      animation: patrolPirate1 32s ease-in-out infinite;
-      animation-delay: -6s;
-    }
-    .turn-pirate1 {
-      animation: shipTurn3D 32s ease-in-out infinite;
-      animation-delay: -6s;
+      animation: glideLR 36s linear infinite;
+      animation-delay: -16.57s;
     }
     .depth-pirate1 { transform: translateZ(20px) scale(1.03); }
 
     .ship-carrier.carrier-ghost1 {
       bottom: 9px;
       z-index: 3;
-      animation: patrolGhost1 37s ease-in-out infinite;
-      animation-delay: -22s;
-    }
-    .turn-ghost1 {
-      animation: shipTurn3D 37s ease-in-out infinite;
-      animation-delay: -22s;
+      animation: glideRL 40s linear infinite;
+      animation-delay: -24.95s;
     }
     .depth-ghost1 { transform: translateZ(2px) scale(0.95); }
 
     .ship-carrier.carrier-ghost2 {
       bottom: 18px;
       z-index: 1;
-      animation: crossOceanLR 46s linear infinite;
-      animation-delay: -16s;
-    }
-    .turn-ghost2 {
-      transform: rotateY(180deg);
+      animation: glideRL 50s linear infinite;
+      animation-delay: -20.89s;
     }
     .depth-ghost2 { transform: translateZ(-115px) scale(0.76); }
 
     .ship-carrier.carrier-pirate2 {
       bottom: 17px;
       z-index: 1;
-      animation: crossOceanRL 42s linear infinite;
-      animation-delay: -11s;
-    }
-    .turn-pirate2 {
-      transform: rotateY(0deg);
+      animation: glideLR 46s linear infinite;
+      animation-delay: -25.07s;
     }
     .depth-pirate2 { transform: translateZ(-95px) scale(0.78); }
 
-    /* Mega Hero Flagship & Foreground Ships: Full-Arena Patrol */
-    @keyframes patrolDutchman {
-      0%, 3%    { transform: translate3d(68vw, 0, 0); }
-      46%, 53%  { transform: translate3d(3vw, 0, 0); }
-      97%, 100% { transform: translate3d(68vw, 0, 0); }
+    /* Pure Cross-Screen Edge-to-Edge Gliding with Natural Offscreen Breather Gap (86%-100%) */
+    @keyframes glideLR {
+      0%   { transform: translate3d(-24vw, 0, 0); }
+      86%  { transform: translate3d(118vw, 0, 0); }
+      100% { transform: translate3d(118vw, 0, 0); }
     }
-    @keyframes patrolPirate1 {
-      0%, 3%    { transform: translate3d(70vw, 0, 0); }
-      46%, 53%  { transform: translate3d(4vw, 0, 0); }
-      97%, 100% { transform: translate3d(70vw, 0, 0); }
-    }
-    @keyframes patrolGhost1 {
-      0%, 3%    { transform: translate3d(73vw, 0, 0); }
-      46%, 53%  { transform: translate3d(8vw, 0, 0); }
-      97%, 100% { transform: translate3d(73vw, 0, 0); }
-    }
-    /* Distant Horizon Ships: Smooth Full-Width Screen Pass-Throughs */
-    @keyframes crossOceanLR {
-      0%   { transform: translate3d(-16vw, 0, 0); }
-      100% { transform: translate3d(106vw, 0, 0); }
-    }
-    @keyframes crossOceanRL {
-      0%   { transform: translate3d(106vw, 0, 0); }
-      100% { transform: translate3d(-16vw, 0, 0); }
-    }
-    /* True 3D Banked/Heeled Yaw U-Turn (rotateY + rotateX heel + translateZ) */
-    @keyframes shipTurn3D {
-      0%, 42%   { transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg); }
-      45.5%     { transform: rotateY(56deg) rotateX(10deg) rotateZ(-3deg) translateZ(14px); }
-      47.5%     { transform: rotateY(82deg) rotateX(12deg) rotateZ(-4deg) translateZ(18px); }
-      49.5%     { transform: rotateY(106deg) rotateX(11deg) rotateZ(3deg) translateZ(16px); }
-      51.5%     { transform: rotateY(144deg) rotateX(8deg) rotateZ(2deg) translateZ(10px); }
-      53%, 92%  { transform: rotateY(180deg) rotateX(0deg) rotateZ(0deg); }
-      95.5%     { transform: rotateY(124deg) rotateX(10deg) rotateZ(3deg) translateZ(14px); }
-      97.5%     { transform: rotateY(98deg) rotateX(12deg) rotateZ(4deg) translateZ(18px); }
-      98.8%     { transform: rotateY(72deg) rotateX(10deg) rotateZ(-2.5deg) translateZ(14px); }
-      100%      { transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg); }
+    @keyframes glideRL {
+      0%   { transform: translate3d(118vw, 0, 0); }
+      86%  { transform: translate3d(-24vw, 0, 0); }
+      100% { transform: translate3d(-24vw, 0, 0); }
     }
 
     @keyframes floatShip {
@@ -719,31 +624,35 @@
     #flyingDutchman {
       width: 192px;
       height: auto;
+      opacity: 1;
+      filter: drop-shadow(0 0 9px rgba(45, 212, 191, 0.78)) drop-shadow(0 2px 5px rgba(4, 18, 22, 0.72));
     }
     .dutchman-aura {
       animation: dutchmanAuraPulse 3.6s ease-in-out infinite;
     }
     @keyframes dutchmanAuraPulse {
-      0%, 100% { opacity: 0.58; }
-      50%      { opacity: 0.96; }
+      0%, 100% { opacity: 0.74; }
+      50%      { opacity: 1; }
     }
     #pirateShip {
       width: 158px;
       height: auto;
+      opacity: 0.98;
     }
     #ghostShip {
       width: 160px;
       height: auto;
+      opacity: 0.98;
     }
     #pirateShip2 {
       width: 136px;
       height: auto;
-      opacity: 0.92;
+      opacity: 0.94;
     }
     #ghostShip2 {
       width: 138px;
       height: auto;
-      opacity: 0.88;
+      opacity: 0.92;
     }
 
     /* Action on & around the ships: sword-dueling pirates, running crew, flag flutter & 3D cannon cross-fire */
@@ -1558,15 +1467,12 @@
       .lightboat-beam-left,
       .lightboat-beam-right,
       .ship-float,
-      .ship-broadside,
-      .ship-bow-3q,
       #flyingDutchman,
       .dutchman-aura,
       #pirateShip,
       #pirateShip2,
       #ghostShip,
       #ghostShip2,
-      .ship-turn,
       .jolly-flutter,
       .lantern-glow,
       .wake-foam,
@@ -1588,16 +1494,11 @@
       .ship-carrier {
         animation: none !important;
       }
-      .ship-carrier.carrier-ghost2 { transform: translate3d(8vw, 0, 0); }
-      .ship-carrier.carrier-ghost1 { transform: translate3d(22vw, 0, 0); }
-      .ship-carrier.carrier-dutchman { transform: translate3d(40vw, 0, 0); }
-      .ship-carrier.carrier-pirate1 { transform: translate3d(58vw, 0, 0); }
-      .ship-carrier.carrier-pirate2 { transform: translate3d(74vw, 0, 0); }
-      .turn-dutchman,
-      .turn-pirate1,
-      .turn-ghost1 { transform: rotateY(0deg); }
-      .ship-broadside { opacity: 1 !important; }
-      .ship-bow-3q { opacity: 0 !important; display: none !important; }
+      .ship-carrier.carrier-ghost2 { transform: translate3d(6vw, 0, 0); }
+      .ship-carrier.carrier-pirate1 { transform: translate3d(17vw, 0, 0); }
+      .ship-carrier.carrier-dutchman { transform: translate3d(34vw, 0, 0); }
+      .ship-carrier.carrier-ghost1 { transform: translate3d(53vw, 0, 0); }
+      .ship-carrier.carrier-pirate2 { transform: translate3d(68vw, 0, 0); }
       .cannon-flash,
       .cannon-smoke,
       .cannon-smoke-ring,
@@ -2962,77 +2863,45 @@
       #ghostShip  { width: 114px; }
       #pirateShip2 { width: 94px; }
       #ghostShip2  { width: 96px; }
-      @keyframes patrolDutchmanMobile {
-        0%, 4%    { transform: translate3d(48vw, 0, 0); }
-        46%, 54%  { transform: translate3d(1vw, 0, 0); }
-        96%, 100% { transform: translate3d(48vw, 0, 0); }
+      @keyframes glideLRMobile {
+        0%   { transform: translate3d(-42vw, 0, 0); }
+        86%  { transform: translate3d(112vw, 0, 0); }
+        100% { transform: translate3d(112vw, 0, 0); }
       }
-      @keyframes patrolPirate1Mobile {
-        0%, 4%    { transform: translate3d(55vw, 0, 0); }
-        46%, 54%  { transform: translate3d(2vw, 0, 0); }
-        96%, 100% { transform: translate3d(55vw, 0, 0); }
-      }
-      @keyframes patrolGhost1Mobile {
-        0%, 4%    { transform: translate3d(57vw, 0, 0); }
-        46%, 54%  { transform: translate3d(5vw, 0, 0); }
-        96%, 100% { transform: translate3d(57vw, 0, 0); }
+      @keyframes glideRLMobile {
+        0%   { transform: translate3d(112vw, 0, 0); }
+        86%  { transform: translate3d(-42vw, 0, 0); }
+        100% { transform: translate3d(-42vw, 0, 0); }
       }
       .ship-carrier.carrier-dutchman {
         bottom: 3px;
-        animation-name: patrolDutchmanMobile;
-        animation-duration: 34s;
-        animation-delay: -11s;
-      }
-      .turn-dutchman {
-        animation-duration: 34s;
-        animation-delay: -11s;
-      }
-      .turn-dutchman .ship-broadside,
-      .turn-dutchman .ship-bow-3q {
-        animation-duration: 34s;
-        animation-delay: -11s;
+        animation-name: glideRLMobile;
+        animation-duration: 36s;
+        animation-delay: -15.88s;
       }
       .ship-carrier.carrier-pirate1 {
         bottom: 2px;
-        animation-name: patrolPirate1Mobile;
-        animation-duration: 26s;
-        animation-delay: -15s;
-      }
-      .turn-pirate1 {
-        animation-duration: 26s;
-        animation-delay: -15s;
-      }
-      .turn-pirate1 .ship-broadside,
-      .turn-pirate1 .ship-bow-3q {
-        animation-duration: 26s;
-        animation-delay: -15s;
+        animation-name: glideLRMobile;
+        animation-duration: 30s;
+        animation-delay: -15.75s;
       }
       .ship-carrier.carrier-ghost1 {
         bottom: 5px;
-        animation-name: patrolGhost1Mobile;
-        animation-duration: 29s;
-        animation-delay: -4s;
+        animation-name: glideRLMobile;
+        animation-duration: 33s;
+        animation-delay: -18.80s;
       }
-      .turn-ghost1 {
-        animation-duration: 29s;
-        animation-delay: -4s;
-      }
-      .turn-ghost1 .ship-broadside,
-      .turn-ghost1 .ship-bow-3q {
-        animation-duration: 29s;
-        animation-delay: -4s;
-      }
-      .ship-bow-3q { width: 68px; margin-left: -34px; }
-      .ship-bow-dutchman { width: 74px; margin-left: -37px; }
       .ship-carrier.carrier-ghost2 {
         bottom: 14px;
-        animation-duration: 36s;
-        animation-delay: -12s;
+        animation-name: glideRLMobile;
+        animation-duration: 40s;
+        animation-delay: -14.07s;
       }
       .ship-carrier.carrier-pirate2 {
         bottom: 13px;
-        animation-duration: 34s;
-        animation-delay: -9s;
+        animation-name: glideLRMobile;
+        animation-duration: 38s;
+        animation-delay: -17.40s;
       }
 
       .index-bar {
@@ -8491,22 +8360,22 @@ html.auth-locked body > *:not(#authGateModal) {
         <canvas id="oceanCanvasBack" class="ocean-canvas"></canvas>
       </div>
 
-      <!-- True 3D Perspective Fleet Layer (Depth Parallax + Wave-Coupled Buoyancy + Volumetric 3D Bow Turns) -->
+      <!-- Depth Parallax Fleet Layer (Pure Edge-to-Edge Cross-Screen Gliding + Wave-Coupled Buoyancy) -->
       <div class="header-ships" aria-hidden="true">
         <!-- Mega Hero Flagship: THE FLYING DUTCHMAN (Barnacled Hull, Spiked Sea-Beast Prow, Tattered Spectral Emerald Sails, Davy Jones) -->
         <div class="ship-carrier carrier-dutchman">
           <div class="ship-depth depth-dutchman">
-            <div class="ship-turn turn-dutchman">
-              <div class="ship-float" data-ship-float="dutchman">
-                <svg id="flyingDutchman" class="ship-broadside" filter="url(#dutchmanGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 124" width="204">
+            <div class="ship-float" data-ship-float="dutchman">
+              <div class="ship-face-rl">
+                <svg id="flyingDutchman" filter="url(#dutchmanGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 124" width="204">
                   <defs>
                     <filter id="dutchmanGlow" x="-35%" y="-35%" width="170%" height="170%">
                       <feGaussianBlur stdDeviation="1.5" result="blur"/>
                       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                     </filter>
                     <radialGradient id="fdSpectralAura" cx="50%" cy="62%" r="54%">
-                      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
-                      <stop offset="55%" stop-color="#0f766e" stop-opacity="0.14"/>
+                      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.44"/>
+                      <stop offset="55%" stop-color="#0f766e" stop-opacity="0.2"/>
                       <stop offset="100%" stop-color="#042f2e" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="fdHullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -8678,31 +8547,6 @@ html.auth-locked body > *:not(#authGateModal) {
                   <path class="wake-foam" d="M26 102 Q36 95 48 103" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
                   <line class="wake-foam" x1="214" y1="109" x2="268" y2="109" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="9 5" opacity="0.72"/>
                 </svg>
-                <!-- 3D Volumetric Bow/Three-Quarter View during Mid-Sea Banked Turn (Zero 2px Sliver!) -->
-                <svg class="ship-bow-3q ship-bow-dutchman" viewBox="0 0 132 124" width="132" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="fdBowHull" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#051215"/><stop offset="50%" stop-color="#1b4348"/><stop offset="100%" stop-color="#07191c"/>
-                    </linearGradient>
-                    <linearGradient id="fdBowSail" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#99f6e4"/><stop offset="55%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0f766e"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Wide Sculpted Bow Flanks Flaring Outward -->
-                  <path d="M18 82 Q30 112 66 116 Q102 112 114 82 L102 74 L30 74 Z" fill="url(#fdBowHull)" stroke="#2dd4bf" stroke-width="0.9"/>
-                  <path d="M26 90 Q66 102 106 90 M32 99 Q66 109 100 99" fill="none" stroke="rgba(94,234,212,0.35)" stroke-width="0.8"/>
-                  <circle cx="38" cy="87" r="2.2" fill="#ffd166"/><circle cx="94" cy="87" r="2.2" fill="#ffd166"/>
-                  <!-- Center Mast, Crossed Yardarms & 3-Tier Billowing Tattered Sails -->
-                  <rect x="63.5" y="24" width="5" height="58" fill="#0c2024"/>
-                  <rect x="30" y="32" width="72" height="2.8" rx="1" fill="#134e4a"/>
-                  <rect x="20" y="49" width="92" height="3.2" rx="1" fill="#134e4a"/>
-                  <path d="M34 35 Q66 42 98 35 L94 46 L81 44 L66 48 L51 44 L38 46 Z" fill="url(#fdBowSail)" stroke="#99f6e4" stroke-width="0.6"/>
-                  <path d="M22 52 Q66 61 110 52 L105 72 L86 68 L66 74 L46 68 L27 72 Z" fill="url(#fdBowSail)" stroke="#99f6e4" stroke-width="0.7"/>
-                  <!-- Glowing Prow Figurehead & Bowsprit -->
-                  <path d="M66 114 L61 84 L66 78 L71 84 Z" fill="#133338" stroke="#5eead4" stroke-width="0.8"/>
-                  <circle cx="66" cy="83" r="3" fill="#2dd4bf"/><circle cx="66" cy="83" r="1.4" fill="#fef08a"/>
-                  <path d="M36 112 Q66 118 96 112" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
-                </svg>
               </div>
             </div>
           </div>
@@ -8711,9 +8555,9 @@ html.auth-locked body > *:not(#authGateModal) {
         <!-- Foreground Hero Pirate Ship #1 (3D Sculpted Planked Hull, Carved Figurehead, Ratlines, Brass Cannons & Duelists) -->
         <div class="ship-carrier carrier-pirate1">
           <div class="ship-depth depth-pirate1">
-            <div class="ship-turn turn-pirate1">
-              <div class="ship-float" data-ship-float="pirate1">
-              <svg id="pirateShip" class="ship-broadside" filter="url(#pirateGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 114" width="166">
+            <div class="ship-float" data-ship-float="pirate1">
+              <div class="ship-face-lr">
+              <svg id="pirateShip" filter="url(#pirateGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 114" width="166">
                 <defs>
                   <filter id="pirateGlow" x="-35%" y="-35%" width="170%" height="170%">
                     <feGaussianBlur stdDeviation="1.4" result="blur"/>
@@ -8864,20 +8708,6 @@ html.auth-locked body > *:not(#authGateModal) {
                 <path class="wake-foam" d="M24 94 Q33 87 44 95" fill="none" stroke="#9cd8ff" stroke-width="1.8" stroke-linecap="round"/>
                 <line class="wake-foam" x1="184" y1="100" x2="236" y2="100" stroke="#7ef9ff" stroke-width="1.6" stroke-dasharray="8 5" opacity="0.68"/>
               </svg>
-              <!-- 3D Volumetric Bow/Three-Quarter View during Mid-Sea Banked Turn -->
-              <svg class="ship-bow-3q" viewBox="0 0 112 114" width="112" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16 78 Q26 103 56 106 Q86 103 96 78 L86 71 L26 71 Z" fill="#292d37" stroke="#f0c040" stroke-width="0.8"/>
-                <path d="M22 85 Q56 96 90 85 M28 93 Q56 102 84 93" fill="none" stroke="rgba(240,192,64,0.28)" stroke-width="0.7"/>
-                <circle cx="33" cy="82" r="2" fill="#ffd166"/><circle cx="79" cy="82" r="2" fill="#ffd166"/>
-                <rect x="54" y="20" width="4" height="58" fill="#18191e"/>
-                <rect x="26" y="29" width="60" height="2.6" rx="1" fill="#4b3a28"/>
-                <rect x="18" y="45" width="76" height="2.8" rx="1" fill="#4b3a28"/>
-                <path d="M28 31 Q56 38 84 31 L81 43 Q56 47 31 43 Z" fill="#3a3f4b" stroke="rgba(255,255,255,0.2)" stroke-width="0.6"/>
-                <path d="M20 48 Q56 56 92 48 L88 68 Q56 73 24 68 Z" fill="#2c303a" stroke="rgba(255,255,255,0.22)" stroke-width="0.7"/>
-                <circle cx="56" cy="58" r="3.4" fill="#f1f5f9"/>
-                <path d="M56 104 L52 79 L56 74 L60 79 Z" fill="#4f3b28" stroke="#f0c040" stroke-width="0.7"/>
-                <path d="M32 103 Q56 108 80 103" fill="none" stroke="#9cd8ff" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
               </div>
             </div>
           </div>
@@ -8886,8 +8716,8 @@ html.auth-locked body > *:not(#authGateModal) {
         <!-- Distant Horizon Pirate Raider #2 (Planked Hull, Carved Figurehead, Ratlines, Glowing Windows) -->
         <div class="ship-carrier carrier-pirate2">
           <div class="ship-depth depth-pirate2">
-            <div class="ship-turn turn-pirate2">
-              <div class="ship-float" data-ship-float="pirate2">
+            <div class="ship-float" data-ship-float="pirate2">
+              <div class="ship-face-lr">
               <svg id="pirateShip2" filter="url(#pirateGlow2)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 114" width="140">
                 <defs>
                   <filter id="pirateGlow2">
@@ -8952,9 +8782,9 @@ html.auth-locked body > *:not(#authGateModal) {
         <!-- Foreground-Mid Spectral Ghost Ship #1 (Planked Hull, Spectral Figurehead, Ratlines, Glowing Portholes & Cross-Fire) -->
         <div class="ship-carrier carrier-ghost1">
           <div class="ship-depth depth-ghost1">
-            <div class="ship-turn turn-ghost1">
-              <div class="ship-float" data-ship-float="ghost1">
-              <svg id="ghostShip" class="ship-broadside" filter="url(#ghostGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 114" width="168">
+            <div class="ship-float" data-ship-float="ghost1">
+              <div class="ship-face-rl">
+              <svg id="ghostShip" filter="url(#ghostGlow)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 114" width="168">
                 <defs>
                   <filter id="ghostGlow" x="-35%" y="-35%" width="170%" height="170%">
                     <feGaussianBlur stdDeviation="1.4" result="blur"/>
@@ -9098,20 +8928,6 @@ html.auth-locked body > *:not(#authGateModal) {
                 <path class="wake-foam" d="M22 93 Q32 87 42 94" fill="none" stroke="#aefcff" stroke-width="1.8" stroke-linecap="round"/>
                 <line class="wake-foam" x1="188" y1="100" x2="236" y2="100" stroke="#7ef9ff" stroke-width="1.6" stroke-dasharray="8 5" opacity="0.65"/>
               </svg>
-              <!-- 3D Volumetric Bow/Three-Quarter View during Mid-Sea Banked Turn -->
-              <svg class="ship-bow-3q" viewBox="0 0 112 114" width="112" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16 78 Q26 103 56 106 Q86 103 96 78 L86 71 L26 71 Z" fill="#535c6e" stroke="#aefcff" stroke-width="0.8"/>
-                <path d="M22 85 Q56 96 90 85 M28 93 Q56 102 84 93" fill="none" stroke="rgba(174,252,255,0.34)" stroke-width="0.7"/>
-                <circle cx="33" cy="82" r="2" fill="#7ef9ff"/><circle cx="79" cy="82" r="2" fill="#7ef9ff"/>
-                <rect x="54" y="16" width="4" height="62" fill="#7a8596"/>
-                <rect x="25" y="26" width="62" height="2.6" rx="1" fill="#94a3b8"/>
-                <rect x="17" y="43" width="78" height="2.8" rx="1" fill="#94a3b8"/>
-                <path d="M27 29 Q56 36 85 29 L81 41 Q56 45 31 41 Z" fill="#8de3f5" stroke="#ffffff" stroke-width="0.6"/>
-                <path d="M19 46 Q56 54 93 46 L89 68 Q56 73 23 68 Z" fill="#a8ebf7" stroke="#ffffff" stroke-width="0.7"/>
-                <circle cx="56" cy="56" r="3.4" fill="#0f172a"/>
-                <path d="M56 104 L52 79 L56 74 L60 79 Z" fill="#64748b" stroke="#aefcff" stroke-width="0.7"/>
-                <path d="M32 103 Q56 108 80 103" fill="none" stroke="#aefcff" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
               </div>
             </div>
           </div>
@@ -9120,8 +8936,8 @@ html.auth-locked body > *:not(#authGateModal) {
         <!-- Distant Horizon Ghost Frigate #2 (Planked Hull, Spectral Figurehead, Ratlines, Glowing Windows) -->
         <div class="ship-carrier carrier-ghost2">
           <div class="ship-depth depth-ghost2">
-            <div class="ship-turn turn-ghost2">
-              <div class="ship-float" data-ship-float="ghost2">
+            <div class="ship-float" data-ship-float="ghost2">
+              <div class="ship-face-rl">
               <svg id="ghostShip2" filter="url(#ghostGlow2)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 114" width="142">
                 <defs>
                   <filter id="ghostGlow2">
@@ -9410,7 +9226,7 @@ html.auth-locked body > *:not(#authGateModal) {
           crestRgb: '255, 240, 214',
           causticRgb: [148, 226, 255],
           sunCore: ['#fffef2', '#ffe099', '#ff9b54'],
-          biolumAlpha: 0.28,
+          biolumAlpha: 0.42,
           shaftAlpha: 0.07
         },
         day: {
@@ -9425,7 +9241,7 @@ html.auth-locked body > *:not(#authGateModal) {
           crestRgb: '240, 252, 255',
           causticRgb: [130, 238, 255],
           sunCore: ['#ffffff', '#fff2a6', '#ffd257'],
-          biolumAlpha: 0.18,
+          biolumAlpha: 0.34,
           shaftAlpha: 0.09
         },
         evening: {
@@ -9440,7 +9256,7 @@ html.auth-locked body > *:not(#authGateModal) {
           crestRgb: '255, 226, 194',
           causticRgb: [94, 234, 212],
           sunCore: ['#fff3c4', '#ffab5e', '#ff5938'],
-          biolumAlpha: 0.56,
+          biolumAlpha: 0.78,
           shaftAlpha: 0.08
         },
         night: {
@@ -9455,7 +9271,7 @@ html.auth-locked body > *:not(#authGateModal) {
           crestRgb: '226, 246, 255',
           causticRgb: [45, 212, 191],
           sunCore: ['#fffdf0', '#ffe18c', '#ffa94d'],
-          biolumAlpha: 0.82,
+          biolumAlpha: 0.96,
           shaftAlpha: 0.04
         }
       };
@@ -9809,44 +9625,45 @@ html.auth-locked body > *:not(#authGateModal) {
         ghost2:   { h: 0, p: 0 }
       };
 
-      function easeInOut(u) {
-        return 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, u)));
-      }
+      var SHIP_DIR = {
+        dutchman: -1,
+        pirate1:  1,
+        ghost1:   -1,
+        pirate2:  1,
+        ghost2:   -1
+      };
 
       function estimateShipX(key, nowSec) {
         var mobile = arenaW <= 768;
+        var small = arenaW <= 480;
+        var startVw = mobile ? -0.42 : -0.24;
+        var endVw = mobile ? 1.12 : 1.18;
+        var span = (endVw - startVw) * arenaW;
+        var dir = SHIP_DIR[key] || -1;
+        var dur, del, halfW;
         if (key === 'dutchman') {
-          var durD = mobile ? 34 : 41, delD = mobile ? 11 : 13;
-          var phD = (((nowSec + delD) % durD) + durD) % durD / durD;
-          var minXD = (mobile ? 0.01 : 0.03) * arenaW, maxXD = (mobile ? 0.48 : 0.68) * arenaW;
-          var uD = phD < 0.5 ? easeInOut(phD / 0.46) : easeInOut(1 - Math.max(0, phD - 0.53) / 0.44);
-          return maxXD - (maxXD - minXD) * uD + (mobile ? 73 : 102);
+          dur = mobile ? 36 : 44; del = mobile ? 15.88 : 22.38;
+          halfW = small ? 64 : (mobile ? 69 : 96);
+        } else if (key === 'pirate1') {
+          dur = mobile ? 30 : 36; del = mobile ? 15.75 : 16.57;
+          halfW = small ? 49 : (mobile ? 56 : 79);
+        } else if (key === 'ghost1') {
+          dur = mobile ? 33 : 40; del = mobile ? 18.80 : 24.95;
+          halfW = small ? 50 : (mobile ? 57 : 80);
+        } else if (key === 'pirate2') {
+          dur = mobile ? 38 : 46; del = mobile ? 17.40 : 25.07;
+          halfW = mobile ? 47 : 68;
+        } else {
+          dur = mobile ? 40 : 50; del = mobile ? 14.07 : 20.89;
+          halfW = small ? 42 : (mobile ? 48 : 69);
         }
-        if (key === 'pirate1') {
-          var dur = mobile ? 26 : 32, del = mobile ? 15 : 6;
-          var ph = (((nowSec + del) % dur) + dur) % dur / dur;
-          var minX = (mobile ? 0.02 : 0.04) * arenaW, maxX = (mobile ? 0.55 : 0.70) * arenaW;
-          var u = ph < 0.5 ? easeInOut(ph / 0.46) : easeInOut(1 - Math.max(0, ph - 0.53) / 0.44);
-          return maxX - (maxX - minX) * u + (mobile ? 56 : 79);
-        }
-        if (key === 'ghost1') {
-          var durG = mobile ? 29 : 37, delG = mobile ? 4 : 22;
-          var phG = (((nowSec + delG) % durG) + durG) % durG / durG;
-          var minXG = (mobile ? 0.05 : 0.08) * arenaW, maxXG = (mobile ? 0.57 : 0.73) * arenaW;
-          var uG = phG < 0.5 ? easeInOut(phG / 0.46) : easeInOut(1 - Math.max(0, phG - 0.53) / 0.44);
-          return maxXG - (maxXG - minXG) * uG + (mobile ? 57 : 80);
-        }
-        if (key === 'ghost2') {
-          var durG2 = mobile ? 36 : 46, delG2 = mobile ? 12 : 16;
-          var phG2 = (((nowSec + delG2) % durG2) + durG2) % durG2 / durG2;
-          return (-0.16 + 1.22 * phG2) * arenaW + 65;
-        }
-        var durP2 = mobile ? 34 : 42, delP2 = mobile ? 9 : 11;
-        var phP2 = (((nowSec + delP2) % durP2) + durP2) % durP2 / durP2;
-        return (1.06 - 1.22 * phP2) * arenaW + 65;
+        var ph = (((nowSec + del) % dur) + dur) % dur / dur;
+        var u = ph < 0.86 ? (ph / 0.86) : 1;
+        var leftX = dir > 0 ? (startVw * arenaW + span * u) : (endVw * arenaW - span * u);
+        return leftX + halfW;
       }
 
-      /* Ship Bow V-Wakes, Stern Foam Trails & Flying Dutchman Bioluminescent Ripples (Fable-5.2/004 + Opus-5.5/022) */
+      /* Ship Bow V-Wakes, Stern Foam Trails & Flying Dutchman Bioluminescent Ripples */
       function drawShipWakes(ctx, w, h, t, pal) {
         var specs = [
           { key: 'dutchman', yFrac: 0.69, spread: 4.5, len: 56, isDutchman: true },
@@ -9856,8 +9673,8 @@ html.auth-locked body > *:not(#authGateModal) {
         for (var s = 0; s < specs.length; s++) {
           var sp = specs[s];
           var xNow = estimateShipX(sp.key, t);
-          var xPrev = estimateShipX(sp.key, t - 0.16);
-          var dir = xNow >= xPrev ? 1 : -1; // +1 moving right, -1 moving left
+          if (xNow < -130 || xNow > w + 130) continue;
+          var dir = SHIP_DIR[sp.key]; // +1 moving right, -1 moving left
           var wy = h * sp.yFrac;
           var bowX = xNow + dir * (sp.isDutchman ? 46 : 36);
           var sternX = xNow - dir * (sp.isDutchman ? 46 : 36);
