@@ -7,10 +7,10 @@
 
 ## 1. Executive Summary
 
-- **Raw corpus:** 59,447 files across 32 sources: 12,297 PDF, 9,252 HTML, 23,739 images, 13,725 native MD.
-- **Parsed Markdown:** 21,203 MDs.
+- **Raw corpus:** 59,457 files across 32 sources: 12,297 PDF, 9,252 HTML, 23,739 images, 13,735 native MD.
+- **Parsed Markdown:** 21,213 MDs.
   - Broker reports: 8,362 MDs from 16 brokers.
-  - SEC filings: 1,407 MDs.
+  - SEC filings: 1,417 MDs.
   - Reference books: 12 MDs for 12 PDFs.
 - **Status (2026-12-13)**, from each source's cadence (CURRENT within the allowed gap, DUE up to twice it, STALE beyond; PARSE BEHIND = a raw issue from the last 120 days has no MD near its date, or the newest MD is older than the newest issue):
   - CURRENT: 28
@@ -58,7 +58,7 @@
 | **Signal Ocean (Fleet Telemetry & Monitors)** | Weekly (Friday) & Live Telemetry | `2026-12-11` | `2026-12-11` | **CURRENT (2d)** | 17 PDF, 547 HTML, 1,756 IMG, 473 MD | 473 | 0.8% | 0 / 0 | [`data/extracted/md/signal`](../data/extracted/md/signal) | Yes (Bauxite/Coal/Crude flow monitors, trade flow heatmaps) | `signal_reports_metadata.csv (472 rows)` |
 | **Baltic Exchange Weekly** | Weekly (Friday) | `2026-12-11` | `2026-12-11` | **CURRENT (2d)** | 3,099 HTML, 2,279 MD | 2,279 | 24.4% | 0 / 0 | [`data/extracted/md/baltic`](../data/extracted/md/baltic) | No (Detailed fixture narratives and route earnings) | `baltic_reports_metadata.csv (2,279 rows)` |
 | **Pilbara Ports Authority (PPA)** | Monthly (month M figures published ~20th of M+1) | `2026-07-28` | `n/a` | **STALE (134d, cadence monthly)** | 518 PDF | 0 | 0.0% | 0 / 0 | [`data/commodities`](../data/commodities) | No (Port Hedland & Dampier iron ore export tonnage tables) | `australia_ppa_iron_ore.csv (427 rows)` |
-| **SEC EDGAR: Listed Shipping & Dry Bulk Corporates (26 Issuers)** | Continuous / Statutory Filing Triggers (10-K, 20-F, 10-Q, 6-K, Material 8-K) | `2026-12-04` | `2026-12-04` | **CURRENT (9d)** | 1,407 MD | 1,407 | 0.0% | 0 / 0 | [`corpus/10-companies`](../corpus/10-companies) | No (Complete tabular statutory financials, fleet lists, debt notes) | `Direct structured Markdown with standardized YAML frontmatter across 26 corporate subdirectories` |
+| **SEC EDGAR: Listed Shipping & Dry Bulk Corporates (26 Issuers)** | Continuous / Statutory Filing Triggers (10-K, 20-F, 10-Q, 6-K, Material 8-K) | `2026-12-11` | `2026-12-11` | **CURRENT (2d)** | 1,417 MD | 1,417 | 0.0% | 0 / 0 | [`corpus/10-companies`](../corpus/10-companies) | No (Complete tabular statutory financials, fleet lists, debt notes) | `Direct structured Markdown with standardized YAML frontmatter across 26 corporate subdirectories` |
 | **Maritime Reference Literature & Academic Textbooks (12 Books)** | Static Reference Corpus | `n/a` | `n/a` | **REFERENCE** | 12 PDF, 12 MD | 12 | 0.0% | 0 / 0 | [`corpus/books`](../corpus/books) | Yes (LaTeX math formulas, figures, port facilities) | `Normalized Markdown in corpus/books/*.md (no series; text corpus)` |
 
 ### 2.1 Sources needing attention
@@ -391,7 +391,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/ssy`](../data/extracted/md/ssy)
 - **Publication Cadence:** Weekly (Monday) (Expected day: Monday)
 - **Coverage Span:** `2021-07-05` to `2026-12-07`
-- **Latest Ingested Document:** `ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.pdf` (Status: **CURRENT (6d)**)
+- **Latest Ingested Document:** `ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026.pdf` (Status: **CURRENT (6d)**)
 - **Sample Ingested Report (Corpus):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf`](../corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md`](../data/extracted/md/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md)
 - **Raw Corpus Inventory:** 554 PDFs
@@ -471,7 +471,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-11`
-- **Latest Ingested Document:** `2026-12-11_mmi-daily-iron-ore-index-report-december_io20261211-en.pdf` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-11_mmi-daily-iron-ore-index-report-december-11-2026_io20261211-en_b62e022f7abf.pdf` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-11_mmi-daily-iron-ore-index-report-december_io20261211-en.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-11_mmi-daily-iron-ore-index-report-december_io20261211-en.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-11_mmi-daily-iron-ore-index-report-december_io20261211-en.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-11_mmi-daily-iron-ore-index-report-december_io20261211-en.md)
 - **Raw Corpus Inventory:** 3,620 PDFs
@@ -487,7 +487,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/clarksons`](../data/extracted/md/clarksons)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2021-07-02` to `2026-12-11`
-- **Latest Ingested Document:** `2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
+- **Latest Ingested Document:** `2026-12-11_clarksons-hellas-snp-weekly-22.html` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
 - **Sample Ingested Report (Corpus):** [`2026-12-11_clarksons-hellas-snp-weekly-22.html`](../corpus/02-hellenic/shipbuilding/2026/2026-12-11_clarksons-hellas-snp-weekly-22.html)
 - **Sample Extracted Markdown (Digest):** [`clarksons_23_10_2026_clarksons_hellas_snp_weekly.md`](../data/extracted/md/clarksons/2026/clarksons_23_10_2026_clarksons_hellas_snp_weekly.md)
 - **Raw Corpus Inventory:** 1,058 PDFs, 406 HTML files, 180 Images
@@ -654,7 +654,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-11`
-- **Latest Ingested Document:** `2026-12-11_W50_bulk-report-week-50_dry.html` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-11_W50_container-report-week-50_container.html` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,099 HTML files, 2,279 Native Markdown files
@@ -685,12 +685,12 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Corpus Directory (Raw Source):** [`corpus/10-companies`](../corpus/10-companies)
 - **Extracted Markdown Path (Normalized Dossiers):** [`corpus/10-companies`](../corpus/10-companies)
 - **Publication Cadence:** Continuous / Statutory Filing Triggers (10-K, 20-F, 10-Q, 6-K, Material 8-K) (Expected day: Continuous)
-- **Coverage Span:** `2015-03-02` to `2026-12-04`
-- **Latest Ingested Document:** `VALE_6-K_2026-12-04_0001292814-26-005458.md` (Status: **CURRENT (9d)**)
-- **Sample Ingested Report (Corpus):** [`VALE_6-K_2026-12-04_0001292814-26-005458.md`](../corpus/10-companies/VALE/6-K/VALE_6-K_2026-12-04_0001292814-26-005458.md)
-- **Sample Extracted Markdown (Digest):** [`VALE_6-K_2026-12-04_0001292814-26-005458.md`](../corpus/10-companies/VALE/6-K/VALE_6-K_2026-12-04_0001292814-26-005458.md)
-- **Raw Corpus Inventory:** 1,407 Native Markdown files
-- **Extracted Markdown Dossiers:** 1,407 Markdown files
+- **Coverage Span:** `2015-03-02` to `2026-12-11`
+- **Latest Ingested Document:** `VALE_6-K_2026-12-11_0001292814-26-005504.md` (Status: **CURRENT (2d)**)
+- **Sample Ingested Report (Corpus):** [`VALE_6-K_2026-12-11_0001292814-26-005504.md`](../corpus/10-companies/VALE/6-K/VALE_6-K_2026-12-11_0001292814-26-005504.md)
+- **Sample Extracted Markdown (Digest):** [`VALE_6-K_2026-12-11_0001292814-26-005504.md`](../corpus/10-companies/VALE/6-K/VALE_6-K_2026-12-11_0001292814-26-005504.md)
+- **Raw Corpus Inventory:** 1,417 Native Markdown files
+- **Extracted Markdown Dossiers:** 1,417 Markdown files
 - **Chart Extraction:** No (Complete tabular statutory financials, fleet lists, debt notes)
 - **Chart Engine / Technique:** sec2md HTML DOM parser + standardized YAML frontmatter normalizer
 - **Stacked Series CSVs:** Direct structured Markdown with standardized YAML frontmatter across 26 corporate subdirectories
