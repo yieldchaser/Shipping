@@ -17,8 +17,8 @@
     },
     {
       "path": "corpus/04-poten",
-      "untracked_files": 1086,
-      "untracked_bytes": 292007735
+      "untracked_files": 1085,
+      "untracked_bytes": 290831542
     },
     {
       "path": "corpus/05-seabrokers",
@@ -40831,11 +40831,6 @@
       "path": "corpus/04-poten/pdfs/2026/Weekly Opinion - July 10 2026 - Tanker Midterms - 2026 Edition.pdf",
       "bytes": 169413,
       "sha256": "73e017e6f01aa7ac5e9ab2de5e1c16b6c7bb3e4a7b351154ecef88926bed9a11"
-    },
-    {
-      "path": "corpus/04-poten/x_images/2026/2026-12-12_ed_fin_2131643151110852722_1.jpg",
-      "bytes": 1176193,
-      "sha256": "c935b624d96f05621e13ee3ad6138ba1ee0cf88b4b82295fdafe543a46efc3b3"
     },
     {
       "path": "corpus/05-seabrokers/pdfs/2026-09-01_market-report-september-2026.pdf",
