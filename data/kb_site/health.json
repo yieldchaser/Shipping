@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13 19:48:54.994182",
+ "generated_utc": "2026-12-14 22:03:44.327785",
  "schema": "market_health_v2",
  "as_of": {
   "segments": {
@@ -166,16 +166,16 @@
     "container": "2026-12-04"
    },
    "supply": {
-    "capesize": "2026-12-13",
-    "panamax": "2026-12-13",
-    "supramax": "2026-12-13",
-    "handysize": "2026-12-13",
-    "vlcc": "2026-12-13",
-    "suezmax": "2026-12-13",
-    "aframax": "2026-12-13",
-    "mr_clean": "2026-12-13",
-    "lng": "2026-12-13",
-    "vlgc": "2026-12-13"
+    "capesize": "2026-12-14",
+    "panamax": "2026-12-14",
+    "supramax": "2026-12-14",
+    "handysize": "2026-12-14",
+    "vlcc": "2026-12-14",
+    "suezmax": "2026-12-14",
+    "aframax": "2026-12-14",
+    "mr_clean": "2026-12-14",
+    "lng": "2026-12-14",
+    "vlgc": "2026-12-14"
    }
   }
  },
@@ -214,7 +214,7 @@
     "orderbook_to_fleet_pct": 13.1,
     "active_vessel_count": 1703,
     "vessel_class": "Capesize",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -2863,7 +2863,7 @@
     "orderbook_to_fleet_pct": 6.5,
     "active_vessel_count": 2992,
     "vessel_class": "Panamax / Kamsarmax",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -5496,7 +5496,7 @@
     "orderbook_to_fleet_pct": 7.7,
     "active_vessel_count": 4133,
     "vessel_class": "Supramax / Ultramax",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -8125,7 +8125,7 @@
     "orderbook_to_fleet_pct": 2.3,
     "active_vessel_count": 3404,
     "vessel_class": "Handysize",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -10840,7 +10840,7 @@
     "orderbook_to_fleet_pct": 23.6,
     "active_vessel_count": 1070,
     "vessel_class": "VLCC",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -13584,7 +13584,7 @@
     "orderbook_to_fleet_pct": 21.8,
     "active_vessel_count": 783,
     "vessel_class": "Suezmax",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -16328,7 +16328,7 @@
     "orderbook_to_fleet_pct": 12.4,
     "active_vessel_count": 1375,
     "vessel_class": "Aframax / LR2",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -19072,7 +19072,7 @@
     "orderbook_to_fleet_pct": 10.5,
     "active_vessel_count": 2097,
     "vessel_class": "MR2 Product Tanker",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -21786,7 +21786,7 @@
     "orderbook_to_fleet_pct": 27.2,
     "active_vessel_count": 983,
     "vessel_class": "LNG Carrier",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -24524,7 +24524,7 @@
     "orderbook_to_fleet_pct": 35.5,
     "active_vessel_count": 495,
     "vessel_class": "VLGC (Very Large Gas Carrier)",
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },

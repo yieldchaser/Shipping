@@ -1,15 +1,15 @@
 {
   "metadata": {
-    "generated_at": "2026-12-13T19:48:13Z",
-    "as_of": "2026-12-13",
+    "generated_at": "2026-12-14T22:03:20Z",
+    "as_of": "2026-12-14",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
   },
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-13T19:48:13Z",
-      "as_of": "2026-12-13",
+      "generated_at": "2026-12-14T22:03:20Z",
+      "as_of": "2026-12-14",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
     },
@@ -253,10 +253,10 @@
         "min_date": "2024-01",
         "max_date": "2026-09",
         "as_of": "2026-09",
-        "row_count": 614660,
-        "total_fixtures": 614660,
-        "classified_fixtures": 456029,
-        "unclassified_fixtures": 158631,
+        "row_count": 614676,
+        "total_fixtures": 614676,
+        "classified_fixtures": 456044,
+        "unclassified_fixtures": 158632,
         "unclassified_pct": 25.81,
         "fixtures_with_parsed_qty": 28470,
         "parsed_qty_pct": 4.63,
@@ -283,9 +283,9 @@
   "commodity_flow_matrix": {
     "metadata": {
       "source": "Fearnleys Fixtures Ledger (data/derived/fearnleys_fixtures_full.csv)",
-      "total_fixtures": 614660,
-      "classified_fixtures": 456029,
-      "unclassified_fixtures": 158631,
+      "total_fixtures": 614676,
+      "classified_fixtures": 456044,
+      "unclassified_fixtures": 158632,
       "unclassified_pct": 25.81,
       "fixtures_with_parsed_qty": 28470,
       "parsed_qty_pct": 4.63,
@@ -335,7 +335,7 @@
         "2023": 6998,
         "2024": 19052,
         "2025": 287342,
-        "2026": 271041
+        "2026": 271057
       },
       "recent_months": [
         "2024-01",
@@ -377,15 +377,15 @@
     "groups": {
       "Unclassified": {
         "group": "Unclassified",
-        "fixture_count": 158631,
+        "fixture_count": 158632,
         "parsed_qty_count": 2785,
         "parsed_qty_pct": 1.76,
-        "coverage_label": "2,785 / 158,631 fixtures (1.76% volume coverage)",
+        "coverage_label": "2,785 / 158,632 fixtures (1.76% volume coverage)",
         "total_qty_mt": 132576972.7,
         "top_commodities": [
           {
             "name": "Unclassified / General Fixture",
-            "count": 158631
+            "count": 158632
           }
         ],
         "top_trade_lanes": [
@@ -464,15 +464,15 @@
       },
       "Tankers & Gas": {
         "group": "Tankers & Gas",
-        "fixture_count": 115678,
+        "fixture_count": 115679,
         "parsed_qty_count": 3211,
         "parsed_qty_pct": 2.78,
-        "coverage_label": "3,211 / 115,678 fixtures (2.78% volume coverage)",
+        "coverage_label": "3,211 / 115,679 fixtures (2.78% volume coverage)",
         "total_qty_mt": 123349092.7,
         "top_commodities": [
           {
             "name": "Crude Oil",
-            "count": 46928
+            "count": 46929
           },
           {
             "name": "Clean Petroleum Products (CPP)",
@@ -579,19 +579,19 @@
       },
       "Agricultural Products": {
         "group": "Agricultural Products",
-        "fixture_count": 92056,
+        "fixture_count": 92058,
         "parsed_qty_count": 11702,
         "parsed_qty_pct": 12.71,
-        "coverage_label": "11,702 / 92,056 fixtures (12.71% volume coverage)",
+        "coverage_label": "11,702 / 92,058 fixtures (12.71% volume coverage)",
         "total_qty_mt": 472546686.4,
         "top_commodities": [
           {
             "name": "Grain (Clean/General)",
-            "count": 66854
+            "count": 66855
           },
           {
             "name": "Wheat",
-            "count": 10422
+            "count": 10423
           },
           {
             "name": "Corn",
@@ -789,10 +789,10 @@
       },
       "Other Classified Cargo": {
         "group": "Other Classified Cargo",
-        "fixture_count": 63804,
+        "fixture_count": 63806,
         "parsed_qty_count": 2486,
         "parsed_qty_pct": 3.9,
-        "coverage_label": "2,486 / 63,804 fixtures (3.9% volume coverage)",
+        "coverage_label": "2,486 / 63,806 fixtures (3.9% volume coverage)",
         "total_qty_mt": 156453077.5,
         "top_commodities": [
           {
@@ -904,15 +904,15 @@
       },
       "Energy": {
         "group": "Energy",
-        "fixture_count": 34777,
+        "fixture_count": 34779,
         "parsed_qty_count": 725,
         "parsed_qty_pct": 2.08,
-        "coverage_label": "725 / 34,777 fixtures (2.08% volume coverage)",
+        "coverage_label": "725 / 34,779 fixtures (2.08% volume coverage)",
         "total_qty_mt": 40020772.9,
         "top_commodities": [
           {
             "name": "Coal",
-            "count": 29708
+            "count": 29710
           },
           {
             "name": "Petcoke",
@@ -999,19 +999,19 @@
       },
       "Ores and Rocks": {
         "group": "Ores and Rocks",
-        "fixture_count": 23371,
+        "fixture_count": 23377,
         "parsed_qty_count": 1023,
         "parsed_qty_pct": 4.38,
-        "coverage_label": "1,023 / 23,371 fixtures (4.38% volume coverage)",
+        "coverage_label": "1,023 / 23,377 fixtures (4.38% volume coverage)",
         "total_qty_mt": 40495484.6,
         "top_commodities": [
           {
             "name": "Iron Ore",
-            "count": 14931
+            "count": 14933
           },
           {
             "name": "Bauxite",
-            "count": 2568
+            "count": 2571
           },
           {
             "name": "Alumina",
@@ -1023,7 +1023,7 @@
           },
           {
             "name": "Nickel Ore",
-            "count": 1141
+            "count": 1142
           },
           {
             "name": "Chrome Ore",
@@ -1308,10 +1308,10 @@
       },
       "Dry Bulk / Industrial Minerals": {
         "group": "Dry Bulk / Industrial Minerals",
-        "fixture_count": 8612,
+        "fixture_count": 8614,
         "parsed_qty_count": 161,
         "parsed_qty_pct": 1.87,
-        "coverage_label": "161 / 8,612 fixtures (1.87% volume coverage)",
+        "coverage_label": "161 / 8,614 fixtures (1.87% volume coverage)",
         "total_qty_mt": 6042544.7,
         "top_commodities": [
           {
@@ -1328,7 +1328,7 @@
           },
           {
             "name": "Gypsum",
-            "count": 2019
+            "count": 2021
           }
         ],
         "top_trade_lanes": [
@@ -1498,15 +1498,15 @@
         "canonical": "Unclassified / General Fixture",
         "group": "Unclassified",
         "subgroup": "Unclassified / General Fixture",
-        "fixture_count": 158631,
+        "fixture_count": 158632,
         "parsed_qty_count": 2785,
         "parsed_qty_pct": 1.76,
-        "coverage_label": "2,785 / 158,631 fixtures (1.76% volume coverage)",
+        "coverage_label": "2,785 / 158,632 fixtures (1.76% volume coverage)",
         "total_qty_mt": 132576972.7,
         "avg_cargo_size_mt": 47603.9,
         "periods": {
           "all_time": {
-            "fixtures": 158631,
+            "fixtures": 158632,
             "qty_mt": 132576972.7
           },
           "last_12m": {
@@ -1539,7 +1539,7 @@
             "qty_mt": 28346420.9
           },
           "Handysize": {
-            "fixtures": 50201,
+            "fixtures": 50202,
             "qty_mt": 73398113.9
           },
           "Lme": {
@@ -1595,7 +1595,7 @@
           },
           {
             "class": "Handysize",
-            "count": 50201
+            "count": 50202
           },
           {
             "class": "Supramax",
@@ -1646,15 +1646,15 @@
         "canonical": "Grain (Clean/General)",
         "group": "Agricultural Products",
         "subgroup": "Grains",
-        "fixture_count": 66854,
+        "fixture_count": 66855,
         "parsed_qty_count": 10846,
         "parsed_qty_pct": 16.22,
-        "coverage_label": "10,846 / 66,854 fixtures (16.22% volume coverage)",
+        "coverage_label": "10,846 / 66,855 fixtures (16.22% volume coverage)",
         "total_qty_mt": 443804091.2,
         "avg_cargo_size_mt": 40918.7,
         "periods": {
           "all_time": {
-            "fixtures": 66854,
+            "fixtures": 66855,
             "qty_mt": 443804091.2
           },
           "last_12m": {
@@ -1687,7 +1687,7 @@
             "qty_mt": 215675406.5
           },
           "Handysize": {
-            "fixtures": 15975,
+            "fixtures": 15976,
             "qty_mt": 78847932.6
           },
           "Tankers & Gas": {
@@ -1747,7 +1747,7 @@
           },
           {
             "class": "Handysize",
-            "count": 15975
+            "count": 15976
           },
           {
             "class": "Capesize",
@@ -1942,15 +1942,15 @@
         "canonical": "Crude Oil",
         "group": "Tankers & Gas",
         "subgroup": "Crude Oil",
-        "fixture_count": 46928,
+        "fixture_count": 46929,
         "parsed_qty_count": 35,
         "parsed_qty_pct": 0.07,
-        "coverage_label": "35 / 46,928 fixtures (0.07% volume coverage)",
+        "coverage_label": "35 / 46,929 fixtures (0.07% volume coverage)",
         "total_qty_mt": 3937157.6,
         "avg_cargo_size_mt": 112490.2,
         "periods": {
           "all_time": {
-            "fixtures": 46928,
+            "fixtures": 46929,
             "qty_mt": 3937157.6
           },
           "last_12m": {
@@ -1979,7 +1979,7 @@
             "qty_mt": 0.0
           },
           "Panamax": {
-            "fixtures": 100,
+            "fixtures": 101,
             "qty_mt": 139596.6
           },
           "Supramax": {
@@ -2047,7 +2047,7 @@
           },
           {
             "class": "Panamax",
-            "count": 100
+            "count": 101
           }
         ],
         "recent_monthly_fixtures": [
@@ -2238,15 +2238,15 @@
         "canonical": "Coal",
         "group": "Energy",
         "subgroup": "Coal",
-        "fixture_count": 29708,
+        "fixture_count": 29710,
         "parsed_qty_count": 547,
         "parsed_qty_pct": 1.84,
-        "coverage_label": "547 / 29,708 fixtures (1.84% volume coverage)",
+        "coverage_label": "547 / 29,710 fixtures (1.84% volume coverage)",
         "total_qty_mt": 28509737.5,
         "avg_cargo_size_mt": 52120.2,
         "periods": {
           "all_time": {
-            "fixtures": 29708,
+            "fixtures": 29710,
             "qty_mt": 28509737.5
           },
           "last_12m": {
@@ -2267,7 +2267,7 @@
         },
         "vessel_breakdown": {
           "Panamax": {
-            "fixtures": 25627,
+            "fixtures": 25629,
             "qty_mt": 21211693.5
           },
           "Supramax": {
@@ -2331,7 +2331,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 25627
+            "count": 25629
           },
           {
             "class": "Supramax",
@@ -2682,15 +2682,15 @@
         "canonical": "Iron Ore",
         "group": "Ores and Rocks",
         "subgroup": "Iron Ore",
-        "fixture_count": 14931,
+        "fixture_count": 14933,
         "parsed_qty_count": 398,
         "parsed_qty_pct": 2.67,
-        "coverage_label": "398 / 14,931 fixtures (2.67% volume coverage)",
+        "coverage_label": "398 / 14,933 fixtures (2.67% volume coverage)",
         "total_qty_mt": 20304465.7,
         "avg_cargo_size_mt": 51016.2,
         "periods": {
           "all_time": {
-            "fixtures": 14931,
+            "fixtures": 14933,
             "qty_mt": 20304465.7
           },
           "last_12m": {
@@ -2719,7 +2719,7 @@
             "qty_mt": 6953652.2
           },
           "Panamax": {
-            "fixtures": 9620,
+            "fixtures": 9622,
             "qty_mt": 7952460.2
           },
           "Handysize": {
@@ -2775,7 +2775,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 9620
+            "count": 9622
           },
           {
             "class": "Capesize",
@@ -2830,15 +2830,15 @@
         "canonical": "Wheat",
         "group": "Agricultural Products",
         "subgroup": "Grains",
-        "fixture_count": 10422,
+        "fixture_count": 10423,
         "parsed_qty_count": 540,
         "parsed_qty_pct": 5.18,
-        "coverage_label": "540 / 10,422 fixtures (5.18% volume coverage)",
+        "coverage_label": "540 / 10,423 fixtures (5.18% volume coverage)",
         "total_qty_mt": 15120924.2,
         "avg_cargo_size_mt": 28001.7,
         "periods": {
           "all_time": {
-            "fixtures": 10422,
+            "fixtures": 10423,
             "qty_mt": 15120924.2
           },
           "last_12m": {
@@ -2867,7 +2867,7 @@
             "qty_mt": 3803827.7
           },
           "Panamax": {
-            "fixtures": 7682,
+            "fixtures": 7683,
             "qty_mt": 1413334.9
           },
           "Capesize": {
@@ -2919,7 +2919,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 7682
+            "count": 7683
           },
           {
             "class": "Supramax",
@@ -4479,15 +4479,15 @@
         "canonical": "Bauxite",
         "group": "Ores and Rocks",
         "subgroup": "Other Ores and Rocks",
-        "fixture_count": 2568,
+        "fixture_count": 2571,
         "parsed_qty_count": 317,
-        "parsed_qty_pct": 12.34,
-        "coverage_label": "317 / 2,568 fixtures (12.34% volume coverage)",
+        "parsed_qty_pct": 12.33,
+        "coverage_label": "317 / 2,571 fixtures (12.33% volume coverage)",
         "total_qty_mt": 10321436.8,
         "avg_cargo_size_mt": 32559.7,
         "periods": {
           "all_time": {
-            "fixtures": 2568,
+            "fixtures": 2571,
             "qty_mt": 10321436.8
           },
           "last_12m": {
@@ -4520,7 +4520,7 @@
             "qty_mt": 518705.8
           },
           "Capesize": {
-            "fixtures": 183,
+            "fixtures": 186,
             "qty_mt": 0.0
           },
           "Tankers & Gas": {
@@ -4562,7 +4562,7 @@
           },
           {
             "class": "Capesize",
-            "count": 183
+            "count": 186
           },
           {
             "class": "Handysize",
@@ -5178,15 +5178,15 @@
         "canonical": "Gypsum",
         "group": "Dry Bulk / Industrial Minerals",
         "subgroup": "Industrial Minerals",
-        "fixture_count": 2019,
+        "fixture_count": 2021,
         "parsed_qty_count": 9,
         "parsed_qty_pct": 0.45,
-        "coverage_label": "9 / 2,019 fixtures (0.45% volume coverage)",
+        "coverage_label": "9 / 2,021 fixtures (0.45% volume coverage)",
         "total_qty_mt": 439584.2,
         "avg_cargo_size_mt": 48842.7,
         "periods": {
           "all_time": {
-            "fixtures": 2019,
+            "fixtures": 2021,
             "qty_mt": 439584.2
           },
           "last_12m": {
@@ -5219,7 +5219,7 @@
             "qty_mt": 0.0
           },
           "Panamax": {
-            "fixtures": 1727,
+            "fixtures": 1729,
             "qty_mt": 280500.0
           },
           "Tankers & Gas": {
@@ -5267,7 +5267,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 1727
+            "count": 1729
           },
           {
             "class": "Supramax",
@@ -6085,15 +6085,15 @@
         "canonical": "Nickel Ore",
         "group": "Ores and Rocks",
         "subgroup": "Other Ores and Rocks",
-        "fixture_count": 1141,
+        "fixture_count": 1142,
         "parsed_qty_count": 157,
-        "parsed_qty_pct": 13.76,
-        "coverage_label": "157 / 1,141 fixtures (13.76% volume coverage)",
+        "parsed_qty_pct": 13.75,
+        "coverage_label": "157 / 1,142 fixtures (13.75% volume coverage)",
         "total_qty_mt": 4880219.1,
         "avg_cargo_size_mt": 31084.2,
         "periods": {
           "all_time": {
-            "fixtures": 1141,
+            "fixtures": 1142,
             "qty_mt": 4880219.1
           },
           "last_12m": {
@@ -6114,7 +6114,7 @@
         },
         "vessel_breakdown": {
           "Supramax": {
-            "fixtures": 950,
+            "fixtures": 951,
             "qty_mt": 4763219.1
           },
           "Panamax": {
@@ -6138,7 +6138,7 @@
         "top_vessel_classes": [
           {
             "class": "Supramax",
-            "count": 950
+            "count": 951
           },
           {
             "class": "Panamax",
@@ -9078,15 +9078,15 @@
         "canonical": "Aggregates",
         "group": "Other Classified Cargo",
         "subgroup": "Specialized / Niche",
-        "fixture_count": 329,
+        "fixture_count": 330,
         "parsed_qty_count": 0,
         "parsed_qty_pct": 0.0,
-        "coverage_label": "0 / 329 fixtures (0.0% volume coverage)",
+        "coverage_label": "0 / 330 fixtures (0.0% volume coverage)",
         "total_qty_mt": 0.0,
         "avg_cargo_size_mt": null,
         "periods": {
           "all_time": {
-            "fixtures": 329,
+            "fixtures": 330,
             "qty_mt": 0.0
           },
           "last_12m": {
@@ -9111,7 +9111,7 @@
             "qty_mt": 0.0
           },
           "Panamax": {
-            "fixtures": 261,
+            "fixtures": 262,
             "qty_mt": 0.0
           },
           "Handysize": {
@@ -9131,7 +9131,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 261
+            "count": 262
           },
           {
             "class": "Supramax",
@@ -86940,10 +86940,10 @@
         "canonical": "Other Minor Cargoes",
         "group": "Other Classified Cargo",
         "subgroup": "Specialized / Niche",
-        "fixture_count": 16446,
+        "fixture_count": 16447,
         "parsed_qty_count": 1163,
         "parsed_qty_pct": 7.07,
-        "coverage_label": "1,163 / 16,446 fixtures (7.07% volume coverage)",
+        "coverage_label": "1,163 / 16,447 fixtures (7.07% volume coverage)",
         "total_qty_mt": 68501956.1,
         "avg_cargo_size_mt": 58901.1,
         "top_trade_lanes": [],
@@ -87960,7 +87960,7 @@
         "group": "Ores and Rocks",
         "status": "LIVE_NATIONAL",
         "source": "MDIC ComexStat (Brazil) & Pilbara Ports Authority (Hedland/Dampier)",
-        "fixtures": 14931,
+        "fixtures": 14933,
         "has_national": true
       },
       {
@@ -87968,7 +87968,7 @@
         "group": "Tankers & Gas",
         "status": "LIVE_NATIONAL",
         "source": "US EIA Weekly Crude Exports (WCREXUS2 - US Total) & MDIC ComexStat",
-        "fixtures": 46928,
+        "fixtures": 46929,
         "has_national": true
       },
       {
@@ -87976,7 +87976,7 @@
         "group": "Agricultural Products",
         "status": "LIVE_NATIONAL",
         "source": "USDA FAS Commitments, USDA FGIS Inspections, Argentina MAGyP & MDIC ComexStat",
-        "fixtures": 83188,
+        "fixtures": 83190,
         "has_national": true
       },
       {
@@ -87984,7 +87984,7 @@
         "group": "Energy",
         "status": "LIVE_NATIONAL",
         "source": "Port of Newcastle Coal Terminal, Australia DISR REQ & Indonesia BPS Coal Series",
-        "fixtures": 29708,
+        "fixtures": 29710,
         "has_national": true
       },
       {
@@ -87992,7 +87992,7 @@
         "group": "Ores and Rocks",
         "status": "LIVE_MIRROR",
         "source": "China GACC 26060000 / 28182000 (Mirror) & Guinea Ministere des Mines Ledger",
-        "fixtures": 4735,
+        "fixtures": 4738,
         "has_national": true
       },
       {
@@ -88040,7 +88040,7 @@
         "group": "Dry Bulk / Industrial Minerals",
         "status": "FIXTURE_DERIVED",
         "source": "Fearnleys Fixture Ledger (Broker Reported)",
-        "fixtures": 6396,
+        "fixtures": 6398,
         "has_national": false
       },
       {
@@ -88048,7 +88048,7 @@
         "group": "Ores and Rocks",
         "status": "LIVE_NATIONAL",
         "source": "PSA OpenSTAT (Philippines Nickel Ore Exports) & Broker Fixtures",
-        "fixtures": 1441,
+        "fixtures": 1442,
         "has_national": true
       }
     ]
