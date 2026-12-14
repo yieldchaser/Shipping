@@ -62,8 +62,9 @@ def test_v3_header_production_extraction_and_auth_gate():
         "bottomPx: 23, scale: 1.04, z: 6, yFrac: 0.67",
         "horizonY + (arenaH < 95 ? 20 : 24)",
         "horizonY + (arenaH < 95 ? 27 : 35)",
-        "cooldown: id === 'dutchman' ? 10 : 0",
+        "cooldown: id === 'dutchman' ? 18 : 0",
         "s.isDutchman && s.cooldown <= 0",
+        "55 + Math.random() * 35",
         'body[data-tab]:not([data-tab="dashboard"]) #oceanArena',
         "drawCelestialSun",
         "VESSEL_ROSTER",
@@ -213,12 +214,39 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
         )
         assert live_state["tickerItems"] == 24
 
-        # Wait naturally past ~10s initial cooldown and assert Flying Dutchman breaches on its own
-        page.wait_for_timeout(11200)
+        # Wait naturally past ~18s initial mythical cooldown and assert Flying Dutchman breaches on its own
+        page.wait_for_function(
+            "() => window.OceanDirector && window.OceanDirector.getTelemetry().dutchmanState !== 'OFFSCREEN'",
+            timeout=22000,
+        )
         natural_tel = page.evaluate("() => window.OceanDirector.getTelemetry()")
         assert natural_tel["dutchmanState"] != "OFFSCREEN", (
-            f"Expected Flying Dutchman to auto-breach after ~10s, got {natural_tel}"
+            f"Expected Flying Dutchman to auto-breach after ~18s, got {natural_tel}"
         )
+
+        # Verify quote author matches quote typography with no rounded pill box
+        attr_style = page.evaluate(
+            """() => {
+                const item = document.querySelector('#averyTicker .ticker-item');
+                const attr = document.querySelector('#averyTicker .ticker-attr');
+                if (!item || !attr) return null;
+                const si = getComputedStyle(item);
+                const sa = getComputedStyle(attr);
+                return {
+                    itemFont: si.fontFamily,
+                    attrFont: sa.fontFamily,
+                    itemStyle: si.fontStyle,
+                    attrStyle: sa.fontStyle,
+                    borderRadius: sa.borderRadius,
+                    borderWidth: sa.borderTopWidth,
+                    text: attr.textContent,
+                };
+            }"""
+        )
+        assert attr_style and attr_style["itemFont"] == attr_style["attrFont"]
+        assert attr_style["itemStyle"] == attr_style["attrStyle"]
+        assert attr_style["borderRadius"] == "0px"
+        assert attr_style["borderWidth"] == "0px"
 
         # 2. Verify setOceanSky presets + midday sun clearance + return to live IST
         for sky_mode in SKY_MODES:
@@ -248,7 +276,11 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
             f"Expected vessels near Davy Jones to FLEE or ENGAGE, got {dutch_tel['fleet']}"
         )
 
-        # Trigger KRAKEN_BREACH, let Kraken sink a vessel, and verify a NEW vessel variant renders (not the dead ship)
+        # Ensure a non-Dutchman vessel is in the bay, trigger KRAKEN_BREACH, let Kraken sink it, and verify a NEW variant renders
+        page.wait_for_function(
+            "() => window.OceanDirector && window.OceanDirector.getTelemetry().fleet.some(s => s.id !== 'dutchman' && s.state !== 'OFFSCREEN' && s.state !== 'SINKING')",
+            timeout=15000,
+        )
         page.evaluate("() => window.OceanDirector.trigger('KRAKEN_BREACH')")
         page.wait_for_timeout(900)
         ev_state = page.evaluate(

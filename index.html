@@ -7509,15 +7509,15 @@ html.auth-locked body > *:not(#authGateModal) {
       flex: 0 0 auto;
     }
     .ticker-item .ticker-attr {
-      font-style: normal;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      color: rgba(240, 192, 64, 0.78);
-      background: rgba(240, 192, 64, 0.09);
-      border: 1px solid rgba(240, 192, 64, 0.22);
-      border-radius: 999px;
-      padding: 1px 8px;
-      margin-left: 9px;
+      font-style: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      color: rgba(245, 212, 114, 0.92);
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin-left: 6px;
     }
     .ticker-item .ticker-icon {
       display: inline-flex;
@@ -14693,7 +14693,7 @@ html.auth-locked body > *:not(#authGateModal) {
       recoil: 0,
       clipBottomPct: 0,
       breachTilt: 0,
-      cooldown: id === 'dutchman' ? 10 : 0,
+      cooldown: id === 'dutchman' ? 18 : 0,
       fireCooldown: 2 + Math.random() * 3,
       turnCooldown: 0,
       dutchmanStandoffT: 0,
@@ -14803,7 +14803,7 @@ html.auth-locked body > *:not(#authGateModal) {
     state: 'DORMANT', // DORMANT | TELEGRAPH | EMERGE | THRASH | SLAM | SUBMERGE
     t: 0,
     thrashDur: 2.8,
-    cooldown: 6.5, // First autonomous Kraken appearance happens soon!
+    cooldown: 24, // Mystical Kraken stays rare so each breach feels ominous
     x: 480,
     scale: 1.0,
     isFullBreach: true,
@@ -14978,15 +14978,16 @@ html.auth-locked body > *:not(#authGateModal) {
     }
 
     if (name === 'KRAKEN_BREACH') {
-      var kMin = Math.min(90, arenaW * 0.18);
-      var kMax = Math.max(kMin + 30, coveGuard - (arenaW <= 480 ? 22 : 60));
+      var kMin = Math.min(48, arenaW * 0.12);
+      var kMax = Math.max(kMin + 30, coveGuard - (arenaW <= 480 ? 18 : 36));
       var prey = null;
       for (var ki = 0; ki < ships.length; ki++) {
         if (!ships[ki].isDutchman && ships[ki].state !== 'OFFSCREEN' && ships[ki].state !== 'SINKING' && ships[ki].x > kMin && ships[ki].x < kMax) {
           prey = ships[ki]; break;
         }
       }
-      var kx = prey ? clamp(prey.x + prey.dir * 24, kMin, kMax) : safeX;
+      var lead = prey ? clamp(prey.speed * 0.9, 20, 48) : 24;
+      var kx = prey ? clamp(prey.x + prey.dir * lead, kMin, kMax) : safeX;
       startKrakenSequence(kx, prey, true);
       if (kraken.state === 'TELEGRAPH' || kraken.state === 'SLAM') {
         state.seaStateTarget = 1.52;
@@ -15105,7 +15106,7 @@ html.auth-locked body > *:not(#authGateModal) {
     if (getShip('pirate1').variantIndex === 0) pool.push('JACK_DINGHY');
     if (h >= 17.5 && h <= 19.6) pool.push('GREEN_FLASH', 'GREEN_FLASH');
     var fd = getShip('dutchman');
-    if (fd.state === 'OFFSCREEN') pool.push('DUTCHMAN_OVERRIDE');
+    if (fd.state === 'OFFSCREEN' && fd.cooldown <= 12) pool.push('DUTCHMAN_OVERRIDE');
     else if (fd.state === 'CRUISING') pool.push('DUTCHMAN_SUBMERGE');
     var choice = pool[Math.floor(Math.random() * pool.length)];
     triggerEvent(choice);
@@ -16423,7 +16424,7 @@ html.auth-locked body > *:not(#authGateModal) {
         var kx = prey ? clamp(prey.x + prey.dir * 24, kMinX, kMaxX) :
           clamp(arenaW * (0.22 + Math.random() * 0.36), kMinX, kMaxX);
         startKrakenSequence(kx, prey, Math.random() < 0.78);
-        kraken.cooldown = 16 + Math.random() * 12;
+        kraken.cooldown = 55 + Math.random() * 35;
       }
     } else {
       kraken.t += dt;
@@ -16431,9 +16432,9 @@ html.auth-locked body > *:not(#authGateModal) {
       // Dynamically track non-Dutchman prey ONLY during active hunt phases (freeze target during SLAM / SUBMERGE)
       if (kraken.state === 'TELEGRAPH' || kraken.state === 'EMERGE' || kraken.state === 'THRASH') {
         var tkGuard = arenaW - (arenaW <= 768 ? 160 : 330);
-        var tkMin = Math.min(60, arenaW * 0.10);
-        var tkMax = Math.max(tkMin + 30, tkGuard - (arenaW <= 480 ? 16 : 30));
-        var nearest = null, bestD = arenaW <= 480 ? 110 : 140;
+        var tkMin = Math.min(36, arenaW * 0.08);
+        var tkMax = Math.max(tkMin + 30, tkGuard - (arenaW <= 480 ? 12 : 24));
+        var nearest = null, bestD = arenaW <= 480 ? 120 : 165;
         for (var ksj = 0; ksj < ships.length; ksj++) {
           if (ships[ksj].isDutchman || ships[ksj].state === 'OFFSCREEN' || ships[ksj].state === 'SINKING') continue;
           if (ships[ksj].x < tkMin || ships[ksj].x > tkMax) continue;
@@ -16448,7 +16449,10 @@ html.auth-locked body > *:not(#authGateModal) {
         if (Math.random() < 0.32) {
           kraken.ripples.push({ x: kraken.x + (Math.random() - 0.5) * 32, r: 8, maxR: 52 * kraken.scale, alpha: 0.45, speed: 62 });
         }
-        if (kraken.targetShip) kraken.targetShip.vh += Math.sin(kraken.t * 14) * 0.14;
+        if (kraken.targetShip) {
+          kraken.targetShip.vh += Math.sin(kraken.t * 14) * 0.14;
+          kraken.targetShip.speedScale = 0.62;
+        }
         if (kraken.t >= 1.2) {
           kraken.state = 'EMERGE'; kraken.t = 0;
           kraken.plumes.push({ x: kraken.x, y: arenaH * 0.78, life: 0, maxLife: 0.65, height: 42 * kraken.scale, width: 12 * kraken.scale });
@@ -16546,7 +16550,7 @@ html.auth-locked body > *:not(#authGateModal) {
         if (kraken.t >= 1.3) {
           kraken.state = 'DORMANT';
           kraken.targetShip = null;
-          kraken.cooldown = 16 + Math.random() * 12;
+          kraken.cooldown = 55 + Math.random() * 35;
         }
       }
     }
@@ -16741,7 +16745,7 @@ html.auth-locked body > *:not(#authGateModal) {
       if (s.state === 'OFFSCREEN') {
         s.cooldown -= dt;
         if (s.isDutchman && s.cooldown <= 0) {
-          s.cooldown = 28 + Math.random() * 14;
+          s.cooldown = 60 + Math.random() * 30;
           triggerEvent('DUTCHMAN_OVERRIDE');
         } else if (s.cooldown <= 0 && !s.isDutchman) {
           // Spawn vessel cleanly without overlapping sibling vessels on the same edge
@@ -16864,7 +16868,7 @@ html.auth-locked body > *:not(#authGateModal) {
       // Offscreen wrap check
       if ((s.dir > 0 && s.x > arenaW + sHw + 70) || (s.dir < 0 && s.x < -sHw - 70)) {
         s.state = 'OFFSCREEN';
-        s.cooldown = s.isDutchman ? 35 : (4 + Math.random() * 6);
+        s.cooldown = s.isDutchman ? (58 + Math.random() * 28) : (4 + Math.random() * 6);
         if (s.isDutchman) { s.engagedShipId = null; s.hadEncounter = false; }
         else if (fdAi && fdAi.engagedShipId === s.id) fdAi.engagedShipId = null;
         if (s.elCarrier) s.elCarrier.style.transform = 'translate3d(-500px, 0, 0)';
@@ -17336,7 +17340,7 @@ html.auth-locked body > *:not(#authGateModal) {
   if (tickerEl) {
     var pass = quotes.map(function (q) {
       return '<span class="ticker-item"><span class="ticker-icon">' + tickerIcon + '</span>' +
-        q.text + (q.attr ? '<span class="ticker-attr">' + q.attr + '</span>' : '') + '</span>';
+        q.text + (q.attr ? '<span class="ticker-attr">— ' + q.attr + '</span>' : '') + '</span>';
     }).join('');
     tickerEl.innerHTML = pass + pass;
     var setSpeed = function () {
