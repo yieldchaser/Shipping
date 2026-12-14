@@ -6,7 +6,7 @@ week: 32
 date_range: "2023-08-09 to 2023-08-11"
 comments_count: 11
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-14 07:08:44"
+generated_at: "2026-12-14 23:13:45"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 32, 2023

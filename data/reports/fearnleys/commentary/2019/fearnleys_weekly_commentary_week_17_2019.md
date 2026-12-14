@@ -6,7 +6,7 @@ week: 17
 date_range: "2019-04-23 to 2019-04-24"
 comments_count: 13
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-14 07:08:41"
+generated_at: "2026-12-14 23:13:41"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 17, 2019

@@ -6,7 +6,7 @@ week: 3
 date_range: "2022-01-17 to 2022-01-21"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-14 07:08:43"
+generated_at: "2026-12-14 23:13:44"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 03, 2022
