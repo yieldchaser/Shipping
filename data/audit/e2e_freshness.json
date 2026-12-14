@@ -294,10 +294,10 @@
       "publisher": "Fearnleys Broker Voice (Hasura Desk Feeds)",
       "category_id": "broker_fearnleys_voice",
       "frequency": "Weekly",
-      "status": "CURRENT (5d)",
-      "days_ago": 5,
+      "status": "CURRENT (3d)",
+      "days_ago": 3,
       "latest_raw_date": "",
-      "latest_md_date": "2026-12-09",
+      "latest_md_date": "2026-12-11",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -306,7 +306,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-09 (5d)",
+          "detail": "newest MD 2026-12-11 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -338,7 +338,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-10 (4d)",
+          "detail": "newest MD 2026-12-11 (3d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -792,7 +792,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_07_12_2026_ssy_pacific_capesize_index_7_december_2026.md, 40 recent MDs"
+          "extra": "ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "star_asia_2026_W49_Market-Report-Week-49.md, 40 recent MDs"
+          "extra": "star_asia_30_11_2026_star_asia_shipbroking_weekly_market_report_week_48.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
