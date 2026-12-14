@@ -7088,6 +7088,11 @@ html.auth-locked body > *:not(#authGateModal) {
       overflow: hidden;
       transition: background 0.4s ease;
     }
+    /* Show ocean animation & quote marquee ONLY on the Dashboard tab */
+    body[data-tab]:not([data-tab="dashboard"]) #oceanArena,
+    body[data-tab]:not([data-tab="dashboard"]) #tickerWrap {
+      display: none !important;
+    }
 
     /* Tier 1: Clean Seamless Zenith Masthead */
     .header {
@@ -7640,7 +7645,7 @@ html.auth-locked body > *:not(#authGateModal) {
   </style>
 </head>
 
-<body>
+<body data-tab="dashboard">
 
   <!-- AUTHENTICATION GATE (RESTRICTED ACCESS) -->
   <div id="authGateModal" class="auth-gate-overlay" style="display: none;">
@@ -8011,9 +8016,9 @@ html.auth-locked body > *:not(#authGateModal) {
             <circle id="sunDisc" cx="1080" cy="48" r="11.5" fill="url(#sky-sun-core)"/>
           </g>
 
-          <!-- Crescent / Blood Moon -->
-          <g id="skyMoonGroup" opacity="1">
-            <circle cx="1075" cy="24" r="22" fill="url(#sky-moon-halo)"/>
+          <!-- Crescent / Blood Moon (padded well clear of top masthead edge) -->
+          <g id="skyMoonGroup" opacity="1" transform="translate(0, 7)">
+            <circle cx="1075" cy="24" r="19" fill="url(#sky-moon-halo)"/>
             <path id="moonCrescent" d="M1081 13 A11.5 11.5 0 1 0 1081 35 A13.2 13.2 0 0 1 1081 13 Z" fill="#f4f8ff" stroke="#ffe6a3" stroke-width="0.45"/>
             <circle cx="1069" cy="22" r="1.1" fill="#cbdcf5" opacity="0.42"/>
             <circle cx="1071" cy="27.5" r="0.85" fill="#cbdcf5" opacity="0.35"/>
@@ -8380,6 +8385,8 @@ html.auth-locked body > *:not(#authGateModal) {
                   </linearGradient>
                 </defs>
 
+                <!-- Variant 0: The Black Pearl -->
+                <g class="vessel-variant" data-variant="0" data-vessel-name="The Black Pearl" style="display: inline;">
                 <!-- Bowsprit & Curved Golden-Bone Figurehead -->
                 <polygon points="39,82 4,62 6,66 39,87" fill="#1b1815" stroke="#b4832c" stroke-width="0.65"/>
                 <path d="M28 84 Q18 76 23 68 Q29 66 34 76 Z" fill="#d4a03a" stroke="#18120c" stroke-width="0.6"/>
@@ -8562,6 +8569,154 @@ html.auth-locked body > *:not(#authGateModal) {
                   <circle cx="211.4" cy="62.7" r="0.42" fill="#090d12"/>
                   <path d="M210.4 65.6 L208.2 64.0" stroke="#5c4033" stroke-width="1.0" stroke-linecap="round"/>
                 </g>
+                </g>
+
+                <!-- Variant 1: Queen Anne's Revenge (Crimson Mahogany Warship) -->
+                <g class="vessel-variant" data-variant="1" data-vessel-name="Queen Anne's Revenge" style="display: none;">
+                  <polygon points="38,82 4,61 6,65 38,87" fill="#3b0d0c" stroke="#f59e0b" stroke-width="0.7"/>
+                  <path d="M26 83 Q18 75 23 67 Q29 66 33 75 Z" fill="#fef3c7" stroke="#450a0a" stroke-width="0.6"/>
+                  <!-- Rigging & Masts -->
+                  <g stroke="rgba(251, 191, 36, 0.34)" stroke-width="0.65">
+                    <line x1="7" y1="62" x2="77" y2="30"/><line x1="77" y1="30" x2="128" y2="15"/><line x1="128" y1="15" x2="180" y2="32"/>
+                    <line x1="68" y1="79" x2="77" y2="30"/><line x1="86" y1="79" x2="77" y2="30"/>
+                    <line x1="117" y1="79" x2="128" y2="15"/><line x1="139" y1="79" x2="128" y2="15"/>
+                  </g>
+                  <rect x="75" y="29" width="4.4" height="51" fill="#2c0b0e"/>
+                  <rect x="126" y="14" width="5.2" height="66" fill="#2c0b0e"/>
+                  <rect x="178" y="31" width="4.4" height="49" fill="#2c0b0e"/>
+                  <g class="jolly-flutter" style="transform-origin: 130px 22px;">
+                    <path d="M79 29 L106 33 L97 37.5 L105 42 L79 45 Z" fill="#f59e0b" stroke="#78350f" stroke-width="0.45"/>
+                    <path d="M131 14 L168 18.5 L155 24 L166 29.5 L131 34 Z" fill="#dc2626" stroke="#450a0a" stroke-width="0.5"/>
+                    <path d="M182 31 L208 35 L199 39.5 L207 44 L182 47 Z" fill="#f59e0b" stroke="#78350f" stroke-width="0.45"/>
+                  </g>
+                  <!-- Mahogany & Crimson Armored Hull -->
+                  <path d="M26 85 Q96 114 232 84 L208 112 L64 112 Z" fill="#450a0a" stroke="#180506" stroke-width="1"/>
+                  <path d="M36 90 Q126 102 224 89" fill="none" stroke="#f59e0b" stroke-width="1.4" opacity="0.8"/>
+                  <rect x="38" y="79" width="194" height="8.5" rx="1" fill="#7f1d1d"/>
+                  <line x1="36" y1="79.5" x2="234" y2="79.5" stroke="#fbbf24" stroke-width="1.9"/>
+                  <!-- Gold-Gilded Stern Gallery -->
+                  <polygon points="184,79 236,67 233,86 184,89" fill="#3f0d12" stroke="#f59e0b" stroke-width="0.9"/>
+                  <rect x="198" y="73" width="6" height="6" rx="0.7" fill="#ef4444" stroke="#fbbf24" stroke-width="0.5"/>
+                  <rect x="208" y="72" width="6" height="6" rx="0.7" fill="#f97316" stroke="#fbbf24" stroke-width="0.5"/>
+                  <rect x="218" y="71" width="6" height="6" rx="0.7" fill="#ef4444" stroke="#fbbf24" stroke-width="0.5"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 237px 67px;">
+                    <line x1="237" y1="67" x2="237" y2="73" stroke="#fbbf24" stroke-width="0.8"/>
+                    <circle class="lantern-glow" cx="237" cy="75.5" r="2.8" fill="#fb923c" stroke="#7c2d12" stroke-width="0.6"/>
+                  </g>
+                  <!-- Brass Broadside Cannons -->
+                  <g fill="#f59e0b" stroke="#1c0a09" stroke-width="0.5">
+                    <rect x="82" y="94.5" width="11" height="4.2" rx="1"/><rect x="110" y="95.5" width="11" height="4.2" rx="1"/>
+                    <rect x="138" y="95.5" width="11" height="4.2" rx="1"/><rect x="166" y="93.5" width="11" height="4.2" rx="1"/>
+                  </g>
+                  <!-- Crimson Striped Billowing Buccaneer Sails -->
+                  <path d="M78 40 C52 52, 52 69, 78 79 L87 73 L79 60 L88 49 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="0.6"/>
+                  <path d="M130 30 C92 46, 92 69, 130 79 L142 73 L129 61 L143 49 L137 37 Z" fill="#b91c1c" stroke="#fef3c7" stroke-width="0.7"/>
+                  <path d="M108 48 L131 44 M106 58 L132 54 M109 68 L131 65" stroke="#1f0708" stroke-width="2.1" opacity="0.65"/>
+                  <circle cx="118" cy="57" r="4.5" fill="none" stroke="#fde68a" stroke-width="1.2"/>
+                  <path d="M114 64 L122 51 M122 64 L114 51" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M181 43 C157 54, 157 69, 181 78 L190 73 L181 60 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="0.6"/>
+                  <!-- Blackbeard vs Quartermaster Crew Choreography -->
+                  <g>
+                    <g>
+                      <path d="M44 63 H52 L53 74 L48 72 L42 74 Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="0.5"/>
+                      <circle cx="48" cy="58.5" r="2.9" fill="#e5c195"/>
+                      <path d="M44 59 Q48 63 52 59 Z" fill="#18181b"/>
+                      <path d="M41 55.5 Q48 52 55 55.5 Q48 57 41 55.5 Z" fill="#18181b" stroke="#fbbf24" stroke-width="0.45"/>
+                      <g class="sword-arm-a" style="transform-origin: 51.5px 65px;">
+                        <path d="M51 64.5 L57 62.5 Q62 58 65 51 Q62 58 56 64.5 Z" fill="#fde68a"/>
+                      </g>
+                    </g>
+                    <g>
+                      <path d="M67 63 H75 L76 74 L71 72 L65 74 Z" fill="#18181b" stroke="#f87171" stroke-width="0.5"/>
+                      <circle cx="71" cy="58.5" r="2.8" fill="#f3d4a0"/>
+                      <path d="M68 56.5 Q71 54.5 74 56.5 Z" fill="#dc2626"/>
+                      <g class="sword-arm-b" style="transform-origin: 67px 65px;">
+                        <path d="M67 64.5 L61 62.5 Q57 58 54 51 Q57 58 62 64.5 Z" fill="#e2e8f0"/>
+                      </g>
+                    </g>
+                    <g class="clash-spark" style="transform-origin: 59.5px 54px;">
+                      <line x1="53" y1="49" x2="66" y2="59" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
+                      <line x1="66" y1="49" x2="53" y2="59" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="pirate-runner">
+                    <path class="runner-leg-l" style="transform-origin: 150.5px 71px;" d="M150 71 L147 78 H151 Z" fill="#1c1917"/>
+                    <path class="runner-leg-r" style="transform-origin: 153.5px 71px;" d="M153 71 L156 78 H152 Z" fill="#1c1917"/>
+                    <rect x="148" y="62" width="7.5" height="9.5" rx="1" fill="#991b1b" stroke="#fbbf24" stroke-width="0.45"/>
+                    <circle cx="151.8" cy="58.8" r="2.6" fill="#f3d4a0"/>
+                  </g>
+                </g>
+
+                <!-- Variant 2: HMS Endeavour (Naval Ivory & Sapphire Frigate) -->
+                <g class="vessel-variant" data-variant="2" data-vessel-name="HMS Endeavour" style="display: none;">
+                  <polygon points="38,82 5,61 7,65 38,87" fill="#78350f" stroke="#fde68a" stroke-width="0.65"/>
+                  <path d="M26 83 Q19 74 24 67 Q30 66 33 75 Z" fill="#facc15" stroke="#451a03" stroke-width="0.55"/>
+                  <g stroke="rgba(226, 232, 240, 0.36)" stroke-width="0.65">
+                    <line x1="7" y1="62" x2="77" y2="30"/><line x1="77" y1="30" x2="128" y2="15"/><line x1="128" y1="15" x2="180" y2="32"/>
+                    <line x1="68" y1="79" x2="77" y2="30"/><line x1="86" y1="79" x2="77" y2="30"/>
+                    <line x1="117" y1="79" x2="128" y2="15"/><line x1="139" y1="79" x2="128" y2="15"/>
+                  </g>
+                  <rect x="75" y="29" width="4.2" height="51" fill="#78350f"/>
+                  <rect x="126" y="14" width="5" height="66" fill="#78350f"/>
+                  <rect x="178" y="31" width="4.2" height="49" fill="#78350f"/>
+                  <g class="jolly-flutter" style="transform-origin: 130px 22px;">
+                    <path d="M79 29 L106 33 L97 37.5 L105 42 L79 45 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.45"/>
+                    <path d="M131 14 L168 18.5 L155 24 L166 29.5 L131 34 Z" fill="#1e40af" stroke="#facc15" stroke-width="0.5"/>
+                    <path d="M182 31 L208 35 L199 39.5 L207 44 L182 47 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.45"/>
+                  </g>
+                  <!-- Honey-Oak & Navy Armored Hull with Ochre Gun Stripe -->
+                  <path d="M26 85 Q96 114 232 84 L208 112 L64 112 Z" fill="#172554" stroke="#090d16" stroke-width="1"/>
+                  <path d="M37 93 Q126 105 223 92" fill="none" stroke="#eab308" stroke-width="4.2" opacity="0.9"/>
+                  <rect x="38" y="79" width="194" height="8.5" rx="1" fill="#1e3a8a"/>
+                  <line x1="36" y1="79.5" x2="234" y2="79.5" stroke="#facc15" stroke-width="1.8"/>
+                  <polygon points="184,79 235,68 232,86 184,89" fill="#1e293b" stroke="#facc15" stroke-width="0.9"/>
+                  <rect x="198" y="73" width="6" height="6" rx="0.7" fill="#bfdbfe" stroke="#facc15" stroke-width="0.5"/>
+                  <rect x="208" y="72" width="6" height="6" rx="0.7" fill="#fde68a" stroke="#facc15" stroke-width="0.5"/>
+                  <rect x="218" y="71" width="6" height="6" rx="0.7" fill="#bfdbfe" stroke="#facc15" stroke-width="0.5"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 236px 68px;">
+                    <line x1="236" y1="68" x2="236" y2="73" stroke="#facc15" stroke-width="0.8"/>
+                    <circle class="lantern-glow" cx="236" cy="75.5" r="2.8" fill="#fef08a" stroke="#ca8a04" stroke-width="0.6"/>
+                  </g>
+                  <g fill="#111827" stroke="#facc15" stroke-width="0.55">
+                    <rect x="82" y="94.5" width="11" height="4" rx="1"/><rect x="110" y="95.5" width="11" height="4" rx="1"/>
+                    <rect x="138" y="95.5" width="11" height="4" rx="1"/><rect x="166" y="93.5" width="11" height="4" rx="1"/>
+                  </g>
+                  <!-- Tall Crisp Ivory Square Naval Sails -->
+                  <path d="M78 39 C54 50, 54 68, 78 78 L84 78 C88 66, 88 50, 84 39 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.65"/>
+                  <path d="M130 28 C96 42, 96 67, 130 78 L138 78 C143 65, 143 42, 138 28 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.75"/>
+                  <path d="M111 49 L126 57 M111 57 L126 49" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="118.5" cy="53" r="2.6" fill="#eab308"/>
+                  <path d="M181 42 C160 52, 160 68, 181 77 L187 77 C190 66, 190 52, 187 42 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.65"/>
+                  <!-- Uniformed Naval Officer Crew -->
+                  <g>
+                    <g>
+                      <path d="M44 63 H52 L53 74 L48 72 L42 74 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.55"/>
+                      <circle cx="48" cy="58.5" r="2.8" fill="#f3d4a0"/>
+                      <path d="M41 55.5 Q48 52 55 55.5 Q48 57 41 55.5 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
+                      <g class="sword-arm-a" style="transform-origin: 51.5px 65px;">
+                        <path d="M51 64.5 L57 62.5 Q62 58 65 51 Q62 58 56 64.5 Z" fill="#e2e8f0"/>
+                      </g>
+                    </g>
+                    <g>
+                      <path d="M67 63 H75 L76 74 L71 72 L65 74 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.55"/>
+                      <circle cx="71" cy="58.5" r="2.8" fill="#f3d4a0"/>
+                      <path d="M64 55.5 Q71 52 78 55.5 Q71 57 64 55.5 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
+                      <g class="sword-arm-b" style="transform-origin: 67px 65px;">
+                        <path d="M67 64.5 L61 62.5 Q57 58 54 51 Q57 58 62 64.5 Z" fill="#ffffff"/>
+                      </g>
+                    </g>
+                    <g class="clash-spark" style="transform-origin: 59.5px 54px;">
+                      <line x1="53" y1="49" x2="66" y2="59" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
+                      <line x1="66" y1="49" x2="53" y2="59" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="pirate-runner">
+                    <path class="runner-leg-l" style="transform-origin: 150.5px 71px;" d="M150 71 L147 78 H151 Z" fill="#0f172a"/>
+                    <path class="runner-leg-r" style="transform-origin: 153.5px 71px;" d="M153 71 L156 78 H152 Z" fill="#0f172a"/>
+                    <rect x="148" y="62" width="7.5" height="9.5" rx="1" fill="#1d4ed8" stroke="#facc15" stroke-width="0.45"/>
+                    <circle cx="151.8" cy="58.8" r="2.6" fill="#f3d4a0"/>
+                  </g>
+                </g>
 
                 <!-- V3 Panic '!' Badge (pops briefly when fleeing Davy Jones!) -->
                 <g id="panic-pirate1" class="panic-badge" transform="translate(132 4)">
@@ -8597,6 +8752,8 @@ html.auth-locked body > *:not(#authGateModal) {
                   </linearGradient>
                 </defs>
 
+                <!-- Variant 0: The Silent Mary (Cursed Phantom Frigate) -->
+                <g class="vessel-variant" data-variant="0" data-vessel-name="The Silent Mary" style="display: inline;">
                 <!-- Ribcage Bowsprit & Spectral Figurehead -->
                 <polygon points="36,80 4,62 6,66 36,84" fill="#475569" stroke="#aefcff" stroke-width="0.6"/>
                 <path d="M26 81 Q18 74 22 67 Q28 66 31 74 Z" fill="#cffafe" stroke="#1e293b" stroke-width="0.55"/>
@@ -8705,6 +8862,105 @@ html.auth-locked body > *:not(#authGateModal) {
                 <g opacity="0.22" transform="translate(4.5, -1)">
                   <path d="M22 83 Q90 110 222 82" fill="none" stroke="#7ef9ff" stroke-width="1.6"/>
                   <path d="M126 30 C90 46, 90 66, 126 76" fill="none" stroke="#aefcff" stroke-width="1.4"/>
+                </g>
+                </g>
+
+                <!-- Variant 1: Crimson Monsoon (Eastern Battened War-Junk) -->
+                <g class="vessel-variant" data-variant="1" data-vessel-name="Crimson Monsoon" style="display: none;">
+                  <polygon points="35,80 6,62 9,66 36,84" fill="#451a03" stroke="#f59e0b" stroke-width="0.6"/>
+                  <!-- Carved Dragon Prow -->
+                  <path d="M25 81 Q17 72 22 65 Q28 65 32 74 Z" fill="#dc2626" stroke="#facc15" stroke-width="0.6"/>
+                  <rect x="69" y="30" width="4.2" height="47" fill="#29170b"/>
+                  <rect x="122" y="15" width="5" height="62" fill="#29170b"/>
+                  <rect x="176" y="32" width="4.2" height="45" fill="#29170b"/>
+                  <g class="jolly-flutter" style="transform-origin: 126px 24px;">
+                    <path d="M73 30 L98 34 L90 38.5 L98 43 L73 46 Z" fill="#eab308"/>
+                    <path d="M127 15 L158 19.5 L147 24.5 L156 29.5 L127 34 Z" fill="#dc2626" stroke="#facc15" stroke-width="0.45"/>
+                    <path d="M180 32 L204 36 L195 40.5 L202 45 L180 48 Z" fill="#eab308"/>
+                  </g>
+                  <!-- Lacquer Ironwood Hull & Tall Sweeping Stern Castle -->
+                  <path d="M22 82 Q92 109 224 81 L200 107 L56 107 Z" fill="#2b1710" stroke="#0c0704" stroke-width="0.9"/>
+                  <rect x="34" y="75" width="188" height="8" rx="1" fill="#451a03"/>
+                  <line x1="33" y1="75.5" x2="224" y2="75.5" stroke="#f59e0b" stroke-width="2"/>
+                  <polygon points="174,75 228,62 223,83 174,85" fill="#7f1d1d" stroke="#f59e0b" stroke-width="0.85"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 230px 63px;">
+                    <line x1="230" y1="63" x2="230" y2="69" stroke="#facc15" stroke-width="0.7"/>
+                    <ellipse class="lantern-glow" cx="230" cy="72" rx="3.4" ry="4" fill="#ef4444" stroke="#facc15" stroke-width="0.6"/>
+                  </g>
+                  <!-- Ribbed Vermilion Battened Junk Sails -->
+                  <path d="M72 34 L50 40 L48 73 L74 75 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="0.6"/>
+                  <path d="M125 22 L92 29 L90 73 L127 75 Z" fill="#dc2626" stroke="#fde68a" stroke-width="0.7"/>
+                  <path d="M92 38 H125 M91 49 H126 M91 61 H126" stroke="#450a0a" stroke-width="1.3"/>
+                  <circle cx="109" cy="54" r="4.8" fill="none" stroke="#fde047" stroke-width="1.2"/>
+                  <path d="M179 36 L156 42 L154 73 L181 75 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="0.6"/>
+                  <!-- Corsair Duelists -->
+                  <g>
+                    <g>
+                      <rect x="41" y="61" width="7" height="9.5" rx="1" fill="#7f1d1d" stroke="#facc15" stroke-width="0.45"/>
+                      <circle cx="44.5" cy="57.5" r="2.6" fill="#e5c195"/>
+                      <g class="sword-arm-a" style="transform-origin: 47.5px 63px;">
+                        <path d="M47 62.5 L53 60.5 Q57 56 59 50 Q56 56 52 62.5 Z" fill="#fde68a"/>
+                      </g>
+                    </g>
+                    <g>
+                      <rect x="61" y="61" width="7" height="9.5" rx="1" fill="#1e293b" stroke="#f87171" stroke-width="0.45"/>
+                      <circle cx="64.5" cy="57.5" r="2.6" fill="#e5c195"/>
+                      <g class="sword-arm-b" style="transform-origin: 61px 63px;">
+                        <path d="M61 62.5 L55 60.5 Q51 56 49 50 Q52 56 56 62.5 Z" fill="#e2e8f0"/>
+                      </g>
+                    </g>
+                    <g class="clash-spark" style="transform-origin: 54px 52px;">
+                      <line x1="48" y1="48" x2="60" y2="57" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="60" y1="48" x2="48" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Variant 2: Golden Horizon (Saffron Lateen Corsair Xebec) -->
+                <g class="vessel-variant" data-variant="2" data-vessel-name="Golden Horizon" style="display: none;">
+                  <polygon points="36,80 4,60 7,65 36,84" fill="#713f12" stroke="#fcd34d" stroke-width="0.6"/>
+                  <rect x="74" y="29" width="4" height="48" fill="#422006"/>
+                  <rect x="132" y="18" width="4.6" height="59" fill="#422006"/>
+                  <g class="jolly-flutter" style="transform-origin: 134px 24px;">
+                    <path d="M78 29 L104 33 L95 37.5 L103 42 L78 45 Z" fill="#10b981"/>
+                    <path d="M136 18 L166 22.5 L155 27.5 L164 32.5 L136 37 Z" fill="#059669" stroke="#fcd34d" stroke-width="0.45"/>
+                  </g>
+                  <!-- Sleek Desert-Teak & Brass Corsair Hull -->
+                  <path d="M18 82 Q92 108 220 80 L198 106 L54 106 Z" fill="#2c1d0d" stroke="#090d12" stroke-width="0.9"/>
+                  <path d="M32 88 Q122 99 214 87" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                  <rect x="34" y="75" width="186" height="7.5" rx="1" fill="#422006"/>
+                  <line x1="33" y1="75.5" x2="220" y2="75.5" stroke="#fcd34d" stroke-width="1.9"/>
+                  <polygon points="174,75 222,66 219,83 174,85" fill="#1c1917" stroke="#fcd34d" stroke-width="0.85"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 226px 68px;">
+                    <circle class="lantern-glow" cx="226" cy="74" r="2.6" fill="#fbbf24" stroke="#78350f" stroke-width="0.6"/>
+                  </g>
+                  <!-- Sweeping Triangular Lateen Saffron Sails -->
+                  <line x1="42" y1="68" x2="102" y2="28" stroke="#92400e" stroke-width="1.6"/>
+                  <path d="M44 67 Q74 62 98 31 Q82 68 74 75 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="0.65"/>
+                  <line x1="100" y1="66" x2="176" y2="22" stroke="#92400e" stroke-width="1.8"/>
+                  <path d="M102 65 Q142 58 172 25 Q150 68 134 75 Z" fill="#d97706" stroke="#fde68a" stroke-width="0.7"/>
+                  <path d="M138 47 A5 5 0 1 0 144 55 A4 4 0 0 1 138 47 Z" fill="#fef3c7" opacity="0.88"/>
+                  <!-- Corsair Scimitar Crew -->
+                  <g>
+                    <g>
+                      <rect x="42" y="61" width="7" height="9.5" rx="1" fill="#065f46" stroke="#fcd34d" stroke-width="0.45"/>
+                      <circle cx="45.5" cy="57.5" r="2.6" fill="#e5c195"/>
+                      <g class="sword-arm-a" style="transform-origin: 48.5px 63px;">
+                        <path d="M48 62.5 L54 60.5 Q58 56 60 50 Q57 56 53 62.5 Z" fill="#fef08a"/>
+                      </g>
+                    </g>
+                    <g>
+                      <rect x="61" y="61" width="7" height="9.5" rx="1" fill="#7c2d12" stroke="#fcd34d" stroke-width="0.45"/>
+                      <circle cx="64.5" cy="57.5" r="2.6" fill="#e5c195"/>
+                      <g class="sword-arm-b" style="transform-origin: 61px 63px;">
+                        <path d="M61 62.5 L55 60.5 Q51 56 49 50 Q52 56 56 62.5 Z" fill="#e2e8f0"/>
+                      </g>
+                    </g>
+                    <g class="clash-spark" style="transform-origin: 54.5px 52px;">
+                      <line x1="48" y1="48" x2="61" y2="57" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="61" y1="48" x2="48" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    </g>
+                  </g>
                 </g>
 
                 <!-- V3 Panic '!' Badge (pops briefly when fleeing Davy Jones!) -->
@@ -13707,6 +13963,28 @@ html.auth-locked body > *:not(#authGateModal) {
 
   var currentPal = sampleAtmosphere(getActiveHour());
 
+  function getSunGeometry(h) {
+    var isDayArc = h >= 5.5 && h <= 19.2;
+    var dayArcT = isDayArc ? clamp((h - 5.5) / 13.7, 0, 1) : 0;
+    var sunArcSin = isDayArc ? Math.sin(dayArcT * Math.PI) : 0;
+    var sunR = arenaH < 95 ? 7.5 : 10.5;
+    var haloR = arenaH < 95 ? 20 : 28;
+    var rayOuterR = arenaH < 95 ? 18 : 25;
+    var sunX = arenaW * (0.78 - dayArcT * 0.14);
+    var minSunY = haloR + 3;
+    var maxSunY = Math.max(minSunY + 4, horizonY - 12);
+    var sunY = clamp((horizonY - 10) - sunArcSin * (horizonY * 0.32), minSunY, maxSunY);
+    return {
+      isDayArc: isDayArc,
+      alpha: isDayArc ? clamp(sunArcSin * 1.4, 0, 1) : 0,
+      x: sunX,
+      y: sunY,
+      sunR: sunR,
+      haloR: haloR,
+      rayOuterR: rayOuterR
+    };
+  }
+
   function syncSkyDOM(h, pal) {
     rootStyle.setProperty('--sky-top', rgbStr(pal.skyTop));
     rootStyle.setProperty('--sky-mid', rgbStr(pal.skyMid));
@@ -13717,17 +13995,14 @@ html.auth-locked body > *:not(#authGateModal) {
     rootStyle.setProperty('--fort-fire-op', fortFireOp.toFixed(2));
 
     if (skyStarsEl) skyStarsEl.setAttribute('opacity', pal.stars.toFixed(2));
-    var isDayArc = h >= 5.5 && h <= 19.2;
-    if (skySunEl) {
-      var sunAlpha = isDayArc ? Math.sin(((h - 5.5) / 13.7) * Math.PI) : 0;
-      skySunEl.setAttribute('opacity', clamp(sunAlpha * 1.4, 0, 1).toFixed(2));
-      var sx = 1140 - ((h - 5.5) / 13.7) * 260;
-      var sy = 62 - Math.sin(((h - 5.5) / 13.7) * Math.PI) * 42;
-      if (sunDiscEl) { sunDiscEl.setAttribute('cx', sx.toFixed(1)); sunDiscEl.setAttribute('cy', sy.toFixed(1)); }
-      if (sunHaloEl) { sunHaloEl.setAttribute('cx', sx.toFixed(1)); sunHaloEl.setAttribute('cy', sy.toFixed(1)); }
-    }
+    var sg = getSunGeometry(h);
+    state.sunX = sg.x;
+    state.sunY = sg.y;
+    state.isDayArc = sg.isDayArc;
+    // Rendered crisply on oceanCanvasBack so sun rays & halo never slice under top bar
+    if (skySunEl) skySunEl.setAttribute('opacity', '0');
     if (skyMoonEl) {
-      var moonAlpha = isDayArc ? 0 : 1;
+      var moonAlpha = sg.isDayArc ? 0 : 1;
       skyMoonEl.setAttribute('opacity', (moonAlpha * (1 - state.squall * 0.5)).toFixed(2));
       if (moonCrescentEl) {
         moonCrescentEl.setAttribute('fill', state.bloodMoon ? '#ef4444' : '#f4f8ff');
@@ -13736,7 +14011,60 @@ html.auth-locked body > *:not(#authGateModal) {
       if (moonHaloStop0) moonHaloStop0.setAttribute('stop-color', state.bloodMoon ? '#ef4444' : '#d8ebff');
       if (moonHaloStop1) moonHaloStop1.setAttribute('stop-color', state.bloodMoon ? '#991b1b' : '#4d9aff');
     }
-    if (hudRegimeEl) hudRegimeEl.textContent = state.bloodMoon && !isDayArc ? 'BLOOD MOON' : pal.regime;
+    if (hudRegimeEl) hudRegimeEl.textContent = state.bloodMoon && !sg.isDayArc ? 'BLOOD MOON' : pal.regime;
+  }
+
+  function drawCelestialSun(ctx, h, t) {
+    var sg = getSunGeometry(h);
+    var vis = sg.alpha * (1 - state.squall * 0.72);
+    if (!sg.isDayArc || vis <= 0.02) return;
+    ctx.save();
+    // Soft outer radial halo bounded strictly inside [0, horizonY]
+    var halo = ctx.createRadialGradient(sg.x, sg.y, 1, sg.x, sg.y, sg.haloR);
+    halo.addColorStop(0, 'rgba(255, 244, 196,' + (0.70 * vis).toFixed(3) + ')');
+    halo.addColorStop(0.42, 'rgba(255, 168, 92,' + (0.24 * vis).toFixed(3) + ')');
+    halo.addColorStop(0.78, 'rgba(255, 118, 56,' + (0.06 * vis).toFixed(3) + ')');
+    halo.addColorStop(1, 'rgba(255, 107, 53, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(sg.x, sg.y, sg.haloR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle volumetric sun rays bounded safely below the top masthead bar
+    var maxRay = Math.min(sg.rayOuterR, sg.y - 3);
+    if (maxRay > sg.sunR + 2) {
+      var rays = 10;
+      var spin = t * 0.06;
+      for (var ri = 0; ri < rays; ri++) {
+        var ang = spin + (ri / rays) * Math.PI * 2;
+        var pulse = 0.55 + 0.45 * Math.sin(t * 1.1 + ri * 1.7);
+        var rEnd = sg.sunR + (maxRay - sg.sunR) * (0.72 + 0.28 * pulse);
+        var x0 = sg.x + Math.cos(ang) * (sg.sunR * 0.85);
+        var y0 = sg.y + Math.sin(ang) * (sg.sunR * 0.85);
+        var x1 = sg.x + Math.cos(ang) * rEnd;
+        var y1 = sg.y + Math.sin(ang) * rEnd;
+        var rg = ctx.createLinearGradient(x0, y0, x1, y1);
+        rg.addColorStop(0, 'rgba(255, 232, 163,' + (0.28 * vis * pulse).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(255, 178, 86, 0)');
+        ctx.strokeStyle = rg;
+        ctx.lineWidth = arenaH < 95 ? 1.4 : 2.1;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      }
+    }
+
+    // Crisp luminous solar disc
+    var disc = ctx.createRadialGradient(sg.x - sg.sunR * 0.15, sg.y - sg.sunR * 0.15, 0.5, sg.x, sg.y, sg.sunR);
+    disc.addColorStop(0, 'rgba(255, 253, 240,' + vis.toFixed(3) + ')');
+    disc.addColorStop(0.65, 'rgba(255, 225, 140,' + vis.toFixed(3) + ')');
+    disc.addColorStop(1, 'rgba(255, 169, 77,' + vis.toFixed(3) + ')');
+    ctx.fillStyle = disc;
+    ctx.beginPath();
+    ctx.arc(sg.x, sg.y, sg.sunR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
   /* =========================================================================
@@ -13932,17 +14260,45 @@ html.auth-locked body > *:not(#authGateModal) {
     NEAR: { bottomPx: 23, scale: 1.04, z: 6, yFrac: 0.67 }
   };
 
+  var VESSEL_ROSTER = {
+    pirate1:  ['The Black Pearl', "Queen Anne's Revenge", 'HMS Endeavour'],
+    ghost1:   ['The Silent Mary', 'Crimson Monsoon', 'Golden Horizon'],
+    dutchman: ['The Flying Dutchman']
+  };
+
+  function applyVesselVariant(s) {
+    if (!s || !s.elCarrier) return;
+    var roster = VESSEL_ROSTER[s.id];
+    if (roster && roster.length) {
+      s.variantIndex = ((s.variantIndex || 0) % roster.length + roster.length) % roster.length;
+      s.vesselName = roster[s.variantIndex];
+    }
+    var groups = s.elCarrier.querySelectorAll('.vessel-variant');
+    if (groups && groups.length) {
+      for (var gi = 0; gi < groups.length; gi++) {
+        var idx = parseInt(groups[gi].getAttribute('data-variant') || '0', 10);
+        groups[gi].style.display = idx === s.variantIndex ? 'inline' : 'none';
+      }
+    }
+    s.elCarrier.setAttribute('data-vessel-variant', String(s.variantIndex || 0));
+    if (s.vesselName) s.elCarrier.setAttribute('data-vessel-name', s.vesselName);
+  }
+
   function makeShip(id, dir, lane, speed, halfW, initState, initX) {
     var carrier = document.getElementById('carrier-' + id);
     var flt = document.querySelector('[data-ship-float="' + id + '"]');
     var face = document.querySelector('[data-ship-face="' + id + '"]');
-    return {
+    var roster = VESSEL_ROSTER[id] || [id];
+    var ship = {
       id: id,
       isDutchman: id === 'dutchman',
       elCarrier: carrier,
       elFloat: flt,
       elFace: face,
-      state: initState, // OFFSCREEN | CRUISING | ENGAGING | FLEEING | BREACHING | SUBMERGING
+      variantIndex: 0,
+      vesselName: roster[0],
+      sunkByKraken: false,
+      state: initState, // OFFSCREEN | CRUISING | ENGAGING | FLEEING | BREACHING | SUBMERGING | SINKING
       dir: dir,         // +1 = L->R, -1 = R->L
       lane: lane,
       x: initX,
@@ -13956,6 +14312,11 @@ html.auth-locked body > *:not(#authGateModal) {
       breachTilt: 0,
       cooldown: id === 'dutchman' ? 10 : 0,
       fireCooldown: 2 + Math.random() * 3,
+      turnCooldown: 0,
+      dutchmanStandoffT: 0,
+      engagedShipId: null,
+      hadEncounter: false,
+      _lastPanicTime: -10,
       wakeTimer: 0,
       phaseSeed: Math.random() * 6.28,
       stateTimer: 0,
@@ -13966,6 +14327,8 @@ html.auth-locked body > *:not(#authGateModal) {
       damage: 0,
       smokeTimer: 0
     };
+    applyVesselVariant(ship);
+    return ship;
   }
 
   var ships = [
@@ -14092,7 +14455,7 @@ html.auth-locked body > *:not(#authGateModal) {
     kraken.mawRise = 0;
     kraken.slamHitFired = false;
     kraken.sinkTriggered = false;
-    kraken.sinkAttack = !!(targetShip && !targetShip.isDutchman && Math.random() < 0.45);
+    kraken.sinkAttack = !!(targetShip && !targetShip.isDutchman && (forceFullMaw || Math.random() < 0.8));
     kraken.waterY = targetShip ? (arenaH * targetShip.lane.yFrac + 2) : (arenaH * 0.76);
     var specs = [
       { layer: 'back',  ox: -34, len: 62, rad: 8.4, lean: -0.56, delay: 0.14, freq: 3.1, ph: 0.4, grabber: false },
@@ -14150,6 +14513,8 @@ html.auth-locked body > *:not(#authGateModal) {
       fd.stateTimer = 0;
       fd.x = safeX;
       fd.dir = -1;
+      fd.engagedShipId = null;
+      fd.hadEncounter = false;
       applyShipFacing(fd);
       fd.clipBottomPct = 100;
       fd.yOffset = 46;
@@ -14157,20 +14522,36 @@ html.auth-locked body > *:not(#authGateModal) {
       state.squallTarget = 0.92;
       state.seaStateTarget = 1.65;
       activeEvent = { name: 'DUTCHMAN_OVERRIDE', t: 0, dur: 8.0 };
-      // Nearby vessels panic & flee, pop '!', and fire a wild harmless shot!
+      // Fleet reacts realistically: up to 1 warship (Black Pearl slot) may brace for an encounter while others flee in terror!
       triggerCastawayDuck(4600);
       triggerCrowScatter(5600);
       for (var i = 0; i < ships.length; i++) {
-        if (!ships[i].isDutchman && ships[i].state !== 'OFFSCREEN') {
-          ships[i].state = 'FLEEING';
-          // Always turn tail and sail AWAY from The Flying Dutchman!
-          ships[i].dir = ships[i].x < fd.x ? -1 : 1;
-          applyShipFacing(ships[i]);
-          ships[i].speed = ships[i].baseSpeed * 2.15;
-          setShipCrewState(ships[i], 'panic', 7.5);
-          triggerPanicBadge(ships[i].id, 2300);
-          if (Math.abs(ships[i].x - fd.x) < 380) {
-            fireCannon(ships[i], fd.x + (ships[i].x < fd.x ? -58 : 58));
+        var vs = ships[i];
+        if (!vs.isDutchman && vs.state !== 'OFFSCREEN' && vs.state !== 'SINKING') {
+          var awayDir = vs.x < fd.x ? -1 : 1;
+          var distToFd = Math.abs(vs.x - fd.x);
+          if (!fd.engagedShipId && vs.id === 'pirate1' && distToFd >= 120 && distToFd <= 340 && Math.random() < 0.55) {
+            fd.engagedShipId = vs.id;
+            fd.hadEncounter = true;
+            vs.state = 'ENGAGING';
+            vs.dutchmanStandoffT = 5.5;
+            vs.dir = -awayDir;
+            vs.turnCooldown = 2.0;
+            applyShipFacing(vs);
+            setShipCrewState(vs, 'duel', 5.5);
+            fireCannon(vs, fd.x + awayDir * 24);
+          } else {
+            vs.state = 'FLEEING';
+            vs.dir = awayDir;
+            vs.turnCooldown = 2.2;
+            applyShipFacing(vs);
+            vs.speed = vs.baseSpeed * 2.15;
+            setShipCrewState(vs, 'panic', 7.5);
+            triggerPanicBadge(vs.id, 2300);
+            vs._lastPanicTime = simTime;
+            if (distToFd < 380) {
+              fireCannon(vs, fd.x + awayDir * 58);
+            }
           }
         }
       }
@@ -14199,11 +14580,11 @@ html.auth-locked body > *:not(#authGateModal) {
     if (name === 'KRAKEN_BREACH') {
       var prey = null;
       for (var ki = 0; ki < ships.length; ki++) {
-        if (!ships[ki].isDutchman && ships[ki].state !== 'OFFSCREEN' && ships[ki].x > 120 && ships[ki].x < coveGuard - 60) {
+        if (!ships[ki].isDutchman && ships[ki].state !== 'OFFSCREEN' && ships[ki].state !== 'SINKING' && ships[ki].x > 120 && ships[ki].x < coveGuard - 60) {
           prey = ships[ki]; break;
         }
       }
-      var kx = prey ? clamp(prey.x - prey.dir * 38, 110, Math.max(160, coveGuard - 60)) : safeX;
+      var kx = prey ? clamp(prey.x + prey.dir * 24, 110, Math.max(160, coveGuard - 60)) : safeX;
       startKrakenSequence(kx, prey, true);
       state.seaStateTarget = 1.52;
       activeEvent = { name: 'KRAKEN_BREACH', t: 0, dur: 7.2 };
@@ -14850,7 +15231,7 @@ html.auth-locked body > *:not(#authGateModal) {
 
   /* Quadratic Perspective Specular Glints (GPT-6.3 Astra 021 pattern) */
   function drawGlitterColumn(ctx, t, pal) {
-    var lightX = arenaW * 0.74;
+    var lightX = state.isDayArc && state.sunX ? state.sunX : arenaW * 0.76;
     var waterH = arenaH - horizonY;
     var rows = 8;
     ctx.save();
@@ -15597,11 +15978,11 @@ html.auth-locked body > *:not(#authGateModal) {
         var kGuard = arenaW - (arenaW <= 768 ? 160 : 330);
         var prey = null;
         for (var ksi = 0; ksi < ships.length; ksi++) {
-          if (!ships[ksi].isDutchman && ships[ksi].state !== 'OFFSCREEN' && ships[ksi].x > 120 && ships[ksi].x < kGuard - 60) {
+          if (!ships[ksi].isDutchman && ships[ksi].state !== 'OFFSCREEN' && ships[ksi].state !== 'SINKING' && ships[ksi].x > 120 && ships[ksi].x < kGuard - 60) {
             prey = ships[ksi]; break;
           }
         }
-        var kx = prey ? clamp(prey.x - prey.dir * 38, 110, Math.max(160, kGuard - 60)) :
+        var kx = prey ? clamp(prey.x + prey.dir * 24, 110, Math.max(160, kGuard - 60)) :
           clamp(arenaW * (0.22 + Math.random() * 0.42), 110, Math.max(160, kGuard - 60));
         startKrakenSequence(kx, prey, Math.random() < 0.78);
         kraken.cooldown = 16 + Math.random() * 12;
@@ -15609,10 +15990,10 @@ html.auth-locked body > *:not(#authGateModal) {
     } else {
       kraken.t += dt;
       kraken.mawPulse += dt * 4.5;
-      // Dynamically lock onto nearest ship within 115px
-      var nearest = null, bestD = 115;
+      // Dynamically lock onto nearest non-Dutchman prey within 140px
+      var nearest = null, bestD = 140;
       for (var ksj = 0; ksj < ships.length; ksj++) {
-        if (ships[ksj].state === 'OFFSCREEN') continue;
+        if (ships[ksj].isDutchman || ships[ksj].state === 'OFFSCREEN' || ships[ksj].state === 'SINKING') continue;
         var kd = Math.abs(ships[ksj].x - kraken.x);
         if (kd < bestD) { bestD = kd; nearest = ships[ksj]; }
       }
@@ -15633,6 +16014,10 @@ html.auth-locked body > *:not(#authGateModal) {
         var ep = clamp(kraken.t / 1.0, 0, 1);
         kraken.boilAlpha = 1;
         kraken.mawRise = kraken.isFullBreach ? clamp((ep - 0.12) / 0.88, 0, 1) : 0;
+        if (kraken.targetShip && kraken.targetShip.state !== 'OFFSCREEN') {
+          kraken.targetShip.speedScale = 0.42;
+          setShipCrewState(kraken.targetShip, 'panic', 3.5);
+        }
         for (var ti = 0; ti < kraken.tentacles.length; ti++) {
           var tp = clamp((kraken.t - kraken.tentacles[ti].delay) / 0.75, 0, 1);
           kraken.tentacles[ti].rise = 1 - Math.pow(1 - tp, 3);
@@ -15688,8 +16073,10 @@ html.auth-locked body > *:not(#authGateModal) {
               }
               if (kraken.sinkAttack && !vic.isDutchman && !kraken.sinkTriggered) {
                 kraken.sinkTriggered = true;
+                vic.sunkByKraken = true;
                 vic.state = 'SINKING';
                 vic.stateTimer = 0;
+                if (getShip('dutchman').engagedShipId === vic.id) getShip('dutchman').engagedShipId = null;
                 triggerPanicBadge(vic.id, 3000);
                 // If Black Pearl sinks with Jack aboard, Jack escapes in his sinking dinghy!
                 if (vic.id === 'pirate1' && !jackDinghy.active) {
@@ -15794,6 +16181,102 @@ html.auth-locked body > *:not(#authGateModal) {
       }
     }
 
+    // Davy Jones's Flying Dutchman Tactical Reactions: nearby ships either flee in terror or 1 brave ship engages!
+    var fdAi = getShip('dutchman');
+    var dutchmanActive = fdAi && (fdAi.state === 'BREACHING' || fdAi.state === 'CRUISING');
+    for (var di = 0; di < ships.length; di++) {
+      var ds = ships[di];
+      ds.turnCooldown = Math.max(0, (ds.turnCooldown || 0) - dt);
+      if (ds.isDutchman || ds.state === 'OFFSCREEN' || ds.state === 'SINKING') continue;
+      if (!dutchmanActive) {
+        if (ds.state === 'FLEEING' || ds.state === 'ENGAGING') {
+          ds.state = 'CRUISING';
+          setShipCrewState(ds, 'calm', 0);
+        }
+        continue;
+      }
+      var fdx = ds.x - fdAi.x;
+      var fDist = Math.abs(fdx);
+      var awayD = fdx >= 0 ? 1 : -1;
+      if (fDist < 120) {
+        // Too close to the Dutchman! Break off & scatter away immediately so vessels never ghost cleanly through it
+        if (fdAi.engagedShipId === ds.id) fdAi.engagedShipId = null;
+        ds.state = 'FLEEING';
+        if (ds.dir !== awayD && ds.turnCooldown <= 0) {
+          ds.dir = awayD;
+          applyShipFacing(ds);
+          ds.turnCooldown = 2.0;
+        }
+        ds.speedScale = Math.max(ds.speedScale, 1.3);
+        setShipCrewState(ds, 'panic', 3.2);
+        if (simTime - (ds._lastPanicTime || -10) > 2.6) {
+          triggerPanicBadge(ds.id, 1800);
+          ds._lastPanicTime = simTime;
+        }
+      } else if (ds.state === 'ENGAGING' && fdAi.engagedShipId === ds.id) {
+        ds.dutchmanStandoffT -= dt;
+        setShipCrewState(ds, 'duel', 1.2);
+        if (fDist > 210 && ds.dir !== -awayD && ds.turnCooldown <= 0) {
+          ds.dir = -awayD;
+          applyShipFacing(ds);
+          ds.turnCooldown = 1.6;
+        }
+        if (ds.fireCooldown <= 0 && fDist < 280) {
+          fireCannon(ds, fdAi.x + awayD * 18);
+          ds.fireCooldown = 2.0 + Math.random() * 1.1;
+        }
+        if (fdAi.fireCooldown <= 0 && fDist < 280) {
+          fireCannon(fdAi, ds.x - awayD * 18);
+          fdAi.fireCooldown = 2.2 + Math.random() * 1.2;
+        }
+        if (ds.dutchmanStandoffT <= 0 || fDist > 330) {
+          fdAi.engagedShipId = null;
+          ds.state = 'FLEEING';
+          if (ds.dir !== awayD) {
+            ds.dir = awayD;
+            applyShipFacing(ds);
+          }
+          ds.turnCooldown = 2.4;
+          setShipCrewState(ds, 'panic', 3.5);
+          triggerPanicBadge(ds.id, 1800);
+          ds._lastPanicTime = simTime;
+        }
+      } else if (fDist < 275) {
+        if (!fdAi.hadEncounter && !fdAi.engagedShipId && ds.id === 'pirate1' && fDist >= 135 && ds.turnCooldown <= 0) {
+          fdAi.hadEncounter = true;
+          fdAi.engagedShipId = ds.id;
+          ds.state = 'ENGAGING';
+          ds.dutchmanStandoffT = 5.5;
+          if (ds.dir !== -awayD) {
+            ds.dir = -awayD;
+            applyShipFacing(ds);
+          }
+          ds.turnCooldown = 1.8;
+          setShipCrewState(ds, 'duel', 5.0);
+          if (ds.fireCooldown <= 0.4) {
+            fireCannon(ds, fdAi.x + awayD * 20);
+            ds.fireCooldown = 2.0;
+          }
+        } else {
+          ds.state = 'FLEEING';
+          if (ds.dir !== awayD && ds.turnCooldown <= 0) {
+            ds.dir = awayD;
+            applyShipFacing(ds);
+            ds.turnCooldown = 2.2;
+          }
+          setShipCrewState(ds, 'panic', 3.2);
+          if (simTime - (ds._lastPanicTime || -10) > 2.6) {
+            triggerPanicBadge(ds.id, 1800);
+            ds._lastPanicTime = simTime;
+          }
+        }
+      } else if ((ds.state === 'FLEEING' || ds.state === 'ENGAGING') && fDist > 340 && ds.turnCooldown <= 0) {
+        if (fdAi.engagedShipId === ds.id) fdAi.engagedShipId = null;
+        ds.state = 'CRUISING';
+        setShipCrewState(ds, 'calm', 0);
+      }
+    }
+
     // Update Fleet Kinematics
     var visibleCount = 0;
     for (var i = 0; i < ships.length; i++) {
@@ -15804,12 +16287,15 @@ html.auth-locked body > *:not(#authGateModal) {
           s.cooldown = 28 + Math.random() * 14;
           triggerEvent('DUTCHMAN_OVERRIDE');
         } else if (s.cooldown <= 0 && !s.isDutchman) {
-          // Spawn regular vessel cleanly with spacing
+          // Spawn vessel cleanly away from edges & Dutchman if prowling
           s.state = 'CRUISING';
           s.speed = s.baseSpeed;
           s.yOffset = 0;
           s.clipBottomPct = 0;
           s.breachTilt = 0;
+          if (dutchmanActive && fdAi.x > arenaW * 0.5) s.dir = 1;
+          else if (dutchmanActive) s.dir = -1;
+          applyShipFacing(s);
           s.x = s.dir > 0 ? (-s.halfW - 40) : (arenaW + s.halfW + 40);
         }
         continue;
@@ -15865,15 +16351,27 @@ html.auth-locked body > *:not(#authGateModal) {
           spawnParticle(0, s.x + (Math.random() - 0.5) * 32, arenaH * s.lane.yFrac, (Math.random() - 0.5) * 24, -18 - Math.random() * 20, 0.55, 1.8);
         }
         if (skp >= 1) {
+          // When Kraken destroys a ship, rotate to a brand-new replacement vessel instead of respawning the dead ship!
+          if (s.sunkByKraken && !s.isDutchman) {
+            s.variantIndex = (s.variantIndex || 0) + 1;
+            applyVesselVariant(s);
+            s.sunkByKraken = false;
+            // New ship can also hail from a fresh heading
+            s.dir = Math.random() < 0.5 ? 1 : -1;
+            applyShipFacing(s);
+          }
           s.state = 'OFFSCREEN';
-          s.cooldown = 8.5 + Math.random() * 5;
+          s.cooldown = 6.5 + Math.random() * 4.5;
           s.damage = 0;
           s.clipBottomPct = 0;
           s.yOffset = 0;
           s.breachTilt = 0;
+          setShipCrewState(s, 'calm', 0);
+          if (s.elCarrier) s.elCarrier.style.transform = 'translate3d(-500px, 0, 0)';
+          continue;
         }
       } else {
-        // Horizontal cruise / flee with natural wind-gust speed variation
+        // Horizontal cruise / flee / encounter with natural wind-gust speed variation
         // Independent Per-Ship Crew Choreography (Fights happen SOMETIMES, calm sailing SOMETIMES!)
         s.crewLock = Math.max(0, s.crewLock - dt);
         s.crewTimer -= dt;
@@ -15887,7 +16385,7 @@ html.auth-locked body > *:not(#authGateModal) {
           }
         }
         var gust = 1 + 0.14 * Math.sin(simTime * 0.27 + s.phaseSeed) + 0.07 * Math.sin(simTime * 0.61);
-        var targetSpd = s.state === 'FLEEING' ? s.baseSpeed * 2.1 : (s.state === 'ENGAGING' ? s.baseSpeed * 0.75 : s.baseSpeed);
+        var targetSpd = s.state === 'FLEEING' ? s.baseSpeed * 2.15 : (s.state === 'ENGAGING' ? s.baseSpeed * 0.65 : s.baseSpeed);
         s.speed += (targetSpd - s.speed) * Math.min(1, dt * 2.5);
         s.x += s.dir * s.speed * (s.speedScale || 1) * gust * dt;
       }
@@ -15896,6 +16394,8 @@ html.auth-locked body > *:not(#authGateModal) {
       if ((s.dir > 0 && s.x > arenaW + s.halfW + 70) || (s.dir < 0 && s.x < -s.halfW - 70)) {
         s.state = 'OFFSCREEN';
         s.cooldown = s.isDutchman ? 35 : (4 + Math.random() * 6);
+        if (s.isDutchman) { s.engagedShipId = null; s.hadEncounter = false; }
+        else if (fdAi && fdAi.engagedShipId === s.id) fdAi.engagedShipId = null;
         if (s.elCarrier) s.elCarrier.style.transform = 'translate3d(-500px, 0, 0)';
         continue;
       }
@@ -16073,6 +16573,7 @@ html.auth-locked body > *:not(#authGateModal) {
     syncCachedGradients(currentPal);
 
     // --- BACK CANVAS ---
+    drawCelestialSun(backCtx, h, simTime);
     drawPaintedCloudsAndHorizon(backCtx, simTime);
     drawMistBanks(backCtx, simTime, currentPal);
     drawGreenFlash(backCtx);
@@ -16235,9 +16736,15 @@ html.auth-locked body > *:not(#authGateModal) {
     updateAndDrawBioluminescence(frontCtx, simTime, rdt, currentPal);
   }
 
+  function isDashboardTab() {
+    if (!document.body) return true;
+    var tab = document.body.getAttribute('data-tab');
+    return !tab || tab === 'dashboard';
+  }
+
   function tick(ts) {
     requestAnimationFrame(tick);
-    if (document.hidden || !inView) { lastTs = ts; return; }
+    if (document.hidden || !inView || !isDashboardTab()) { lastTs = ts; return; }
     if (!lastTs) lastTs = ts;
     var dt = Math.min(0.05, (ts - lastTs) * 0.001);
     lastTs = ts;
@@ -16304,6 +16811,15 @@ html.auth-locked body > *:not(#authGateModal) {
     },
     resize: function () { sizeCanvases(); renderFrame(); },
     getTelemetry: function () {
+      var fleetInfo = [];
+      for (var fi = 0; fi < ships.length; fi++) {
+        fleetInfo.push({
+          id: ships[fi].id,
+          name: ships[fi].vesselName,
+          variant: ships[fi].variantIndex,
+          state: ships[fi].state
+        });
+      }
       return {
         hour: getActiveHour(),
         isLive: state.hourOverride === null,
@@ -16313,6 +16829,9 @@ html.auth-locked body > *:not(#authGateModal) {
         dutchmanState: getShip('dutchman').state,
         activeEvent: activeEvent ? (state.activeEventLabel || activeEvent.name) : 'None (Auto)',
         seaState: state.seaState,
+        sunY: state.sunY,
+        isDayArc: !!state.isDayArc,
+        fleet: fleetInfo,
         fps: state.fps || 60
       };
     }
@@ -29145,6 +29664,13 @@ function buildMaster() {
       currentTab = tabId;
       window.currentTab = currentTab;
       if (document.body) document.body.setAttribute('data-tab', tabId);
+      if (tabId === 'dashboard' && window.OceanDirector && typeof window.OceanDirector.resize === 'function') {
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(function () { window.OceanDirector.resize(); });
+        } else {
+          window.OceanDirector.resize();
+        }
+      }
       // Hide alert bar on non-dashboard tabs
       const alertsEl = document.getElementById('alertsContainer');
       if (alertsEl) alertsEl.style.display = tabId === 'dashboard' ? '' : 'none';

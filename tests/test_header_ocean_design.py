@@ -64,6 +64,14 @@ def test_v3_header_production_extraction_and_auth_gate():
         "horizonY + (arenaH < 95 ? 27 : 35)",
         "cooldown: id === 'dutchman' ? 10 : 0",
         "s.isDutchman && s.cooldown <= 0",
+        'body[data-tab]:not([data-tab="dashboard"]) #oceanArena',
+        "drawCelestialSun",
+        "VESSEL_ROSTER",
+        "applyVesselVariant",
+        'data-vessel-name="Queen Anne\'s Revenge"',
+        'data-vessel-name="HMS Endeavour"',
+        'data-vessel-name="Crimson Monsoon"',
+        'data-vessel-name="Golden Horizon"',
     ):
         assert marker in content, f"Missing required v3 production marker: {marker}"
 
@@ -206,23 +214,36 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
             f"Expected Flying Dutchman to auto-breach after ~10s, got {natural_tel}"
         )
 
-        # 2. Verify setOceanSky presets + return to live IST + rare dynamic events (Dutchman Breach & Kraken)
+        # 2. Verify setOceanSky presets + midday sun clearance + return to live IST
         for sky_mode in SKY_MODES:
             page.evaluate("(m) => window.setOceanSky(m)", sky_mode)
             page.wait_for_timeout(120)
             tel = page.evaluate("() => window.OceanDirector.getTelemetry()")
             assert tel["isLive"] is False
+            if sky_mode == "day":
+                assert tel["isDayArc"] is True
+                assert tel["sunY"] >= 31.0, f"Midday sun halo/rays too high (cut by bar): sunY={tel['sunY']}"
 
         page.evaluate("() => window.setOceanSky('live')")
         page.wait_for_timeout(120)
         assert page.evaluate("() => window.OceanDirector.getTelemetry().isLive") is True
 
-        page.evaluate(
-            """() => {
-                window.OceanDirector.trigger('DUTCHMAN_OVERRIDE');
-                window.OceanDirector.trigger('KRAKEN_BREACH');
-            }"""
+        # Trigger DUTCHMAN_OVERRIDE and verify active non-sinking ships react tactically (FLEEING or ENGAGING)
+        page.evaluate("() => window.OceanDirector.trigger('DUTCHMAN_OVERRIDE')")
+        page.wait_for_timeout(350)
+        dutch_tel = page.evaluate("() => window.OceanDirector.getTelemetry()")
+        assert dutch_tel["visibleVessels"] >= 2
+        other_states = [
+            s["state"]
+            for s in dutch_tel["fleet"]
+            if s["id"] != "dutchman" and s["state"] not in ("OFFSCREEN", "SINKING")
+        ]
+        assert other_states and all(st in ("FLEEING", "ENGAGING") for st in other_states), (
+            f"Expected vessels near Davy Jones to FLEE or ENGAGE, got {dutch_tel['fleet']}"
         )
+
+        # Trigger KRAKEN_BREACH, let Kraken sink a vessel, and verify a NEW vessel variant renders (not the dead ship)
+        page.evaluate("() => window.OceanDirector.trigger('KRAKEN_BREACH')")
         page.wait_for_timeout(900)
         ev_state = page.evaluate(
             """() => {
@@ -235,9 +256,19 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
                 };
             }"""
         )
-        assert ev_state["tel"]["visibleVessels"] == 3
         assert ev_state["fdRect"] and ev_state["fdRect"]["width"] > 0
         assert ev_state["fdOpacity"] >= 0.85
+
+        # Wait through TELEGRAPH + EMERGE + THRASH + SLAM + SINKING for sunken vessel to rotate to a new variant
+        page.wait_for_function(
+            "() => window.OceanDirector && window.OceanDirector.getTelemetry().fleet.some(s => s.id !== 'dutchman' && s.variant > 0)",
+            timeout=14000,
+        )
+        post_kraken = page.evaluate("() => window.OceanDirector.getTelemetry()")
+        rotated_ships = [s for s in post_kraken["fleet"] if s["id"] != "dutchman" and s["variant"] > 0]
+        assert rotated_ships, (
+            f"Expected Kraken destruction to rotate to a new vessel variant, got {post_kraken['fleet']}"
+        )
 
         # 3. Verify all 5 responsive viewports: 0px horizontal overflow, full-width canvases, clickable controls & marquee
         page.goto(f"{web_server}/index.html", wait_until="domcontentloaded")
@@ -362,12 +393,37 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
             assert metrics["tickerItemCount"] == 24
             assert len(metrics["firstQuoteText"]) > 5
 
-        # Verify tab switching remains functional
+        # Verify dashboard scrolling + dashboard-only animation visibility across tabs
         page.set_viewport_size({"width": 1440, "height": 900})
         page.wait_for_timeout(150)
-        page.locator("button.tab-btn[data-tab='bunkers']").click()
+        assert page.locator("#oceanArena").is_visible()
+        assert page.locator("#tickerWrap").is_visible()
+
+        # Scrolling down and back up on dashboard keeps animation cleanly on dashboard
+        page.evaluate("() => window.scrollTo(0, 480)")
+        page.wait_for_timeout(100)
+        page.evaluate("() => window.scrollTo(0, 0)")
+        page.wait_for_timeout(100)
+        assert page.locator("#oceanArena").is_visible()
+        assert page.locator("#tickerWrap").is_visible()
+
+        # Switching to non-dashboard tabs hides ocean animation & marquee completely
+        for non_dash_tab in ("bunkers", "seasonality"):
+            page.locator(f"button.tab-btn[data-tab='{non_dash_tab}']").click()
+            page.wait_for_timeout(250)
+            assert page.locator(f"#tab-{non_dash_tab}").is_visible()
+            assert not page.locator("#oceanArena").is_visible(), (
+                f"#oceanArena should be hidden on {non_dash_tab} tab"
+            )
+            assert not page.locator("#tickerWrap").is_visible(), (
+                f"#tickerWrap should be hidden on {non_dash_tab} tab"
+            )
+
+        # Returning to Dashboard restores ocean arena & marquee cleanly
+        page.locator("button.tab-btn[data-tab='dashboard']").click()
         page.wait_for_timeout(250)
-        assert page.locator("#tab-bunkers").is_visible()
+        assert page.locator("#oceanArena").is_visible()
+        assert page.locator("#tickerWrap").is_visible()
 
         browser.close()
 
