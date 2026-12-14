@@ -7367,12 +7367,24 @@ html.auth-locked body > *:not(#authGateModal) {
       opacity: 0;
       transition: opacity 0.35s ease;
     }
+    #headerOuter #carrier-pirate1[data-jack-aboard="false"] [data-variant="0"] .clash-spark {
+      opacity: 0 !important;
+      animation: none !important;
+    }
+    #headerOuter #carrier-pirate1[data-jack-aboard="false"] [data-variant="0"] #charBarbossa .sword-arm-b {
+      transform: rotate(-28deg);
+      animation: none !important;
+    }
     #headerOuter #charJackSparrow { transition: opacity 0.35s ease; }
     @media (prefers-reduced-motion: reduce) {
       #headerOuter .ship-carrier .sword-arm-a,
       #headerOuter .ship-carrier .sword-arm-b,
-      #headerOuter .ship-carrier .clash-spark {
+      #headerOuter .ship-carrier .clash-spark,
+      #headerOuter .ship-carrier .pirate-runner {
         animation: none !important;
+      }
+      #headerOuter .ship-carrier .clash-spark {
+        opacity: 0 !important;
       }
     }
     @keyframes swordClashA {
@@ -7622,6 +7634,7 @@ html.auth-locked body > *:not(#authGateModal) {
       opacity: 0;
       transform: translateY(4px) scale(0.7);
       transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      transform-box: fill-box;
       transform-origin: center;
     }
     #headerOuter .panic-badge.active {
@@ -8383,6 +8396,49 @@ html.auth-locked body > *:not(#authGateModal) {
                     <stop offset="55%" stop-color="#f59e0b"/>
                     <stop offset="100%" stop-color="#9a3412"/>
                   </linearGradient>
+                  <!-- Queen Anne's Revenge Gradients -->
+                  <linearGradient id="qar-hull" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#6b1414"/>
+                    <stop offset="46%" stop-color="#3a0a0a"/>
+                    <stop offset="100%" stop-color="#140404"/>
+                  </linearGradient>
+                  <linearGradient id="qar-sail" x1="100%" y1="10%" x2="0%" y2="90%">
+                    <stop offset="0%" stop-color="#2e0708"/>
+                    <stop offset="42%" stop-color="#881313"/>
+                    <stop offset="82%" stop-color="#b91c1c"/>
+                    <stop offset="100%" stop-color="#e11d48"/>
+                  </linearGradient>
+                  <linearGradient id="qar-sail-back" x1="100%" y1="10%" x2="0%" y2="90%">
+                    <stop offset="0%" stop-color="#180405" stop-opacity="0.96"/>
+                    <stop offset="70%" stop-color="#5c0a0a" stop-opacity="0.90"/>
+                    <stop offset="100%" stop-color="#991b1b" stop-opacity="0.65"/>
+                  </linearGradient>
+                  <linearGradient id="qar-fire" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="48%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#991b1b"/>
+                  </linearGradient>
+                  <!-- HMS Endeavour Gradients -->
+                  <linearGradient id="hms-hull" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#27406b"/>
+                    <stop offset="44%" stop-color="#152440"/>
+                    <stop offset="100%" stop-color="#080e1a"/>
+                  </linearGradient>
+                  <linearGradient id="hms-ochre" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="50%" stop-color="#eab308"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                  </linearGradient>
+                  <linearGradient id="hms-sail" x1="100%" y1="12%" x2="0%" y2="88%">
+                    <stop offset="0%" stop-color="#cbd5e1"/>
+                    <stop offset="52%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#f8fafc"/>
+                  </linearGradient>
+                  <linearGradient id="hms-sail-back" x1="100%" y1="10%" x2="0%" y2="90%">
+                    <stop offset="0%" stop-color="#64748b" stop-opacity="0.94"/>
+                    <stop offset="70%" stop-color="#94a3b8" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.72"/>
+                  </linearGradient>
                 </defs>
 
                 <!-- Variant 0: The Black Pearl -->
@@ -8571,158 +8627,309 @@ html.auth-locked body > *:not(#authGateModal) {
                 </g>
                 </g>
 
-                <!-- Variant 1: Queen Anne's Revenge (Crimson Mahogany Warship) -->
+                <!-- Variant 1: Queen Anne's Revenge (Blackbeard's Fiery Crimson-Mahogany Flagship) -->
                 <g class="vessel-variant" data-variant="1" data-vessel-name="Queen Anne's Revenge" style="display: none;">
-                  <polygon points="38,82 4,61 6,65 38,87" fill="#3b0d0c" stroke="#f59e0b" stroke-width="0.7"/>
-                  <path d="M26 83 Q18 75 23 67 Q29 66 33 75 Z" fill="#fef3c7" stroke="#450a0a" stroke-width="0.6"/>
-                  <!-- Rigging & Masts -->
-                  <g stroke="rgba(251, 191, 36, 0.34)" stroke-width="0.65">
-                    <line x1="7" y1="62" x2="77" y2="30"/><line x1="77" y1="30" x2="128" y2="15"/><line x1="128" y1="15" x2="180" y2="32"/>
+                  <!-- Iron-Bound Bowsprit, Sculpted Skeletal Reaper Figurehead & Bow Greek-Fire Brazier -->
+                  <polygon points="39,82 4,61 6,66 39,87" fill="#2a0a09" stroke="#f59e0b" stroke-width="0.7"/>
+                  <line x1="16" y1="68" x2="18" y2="73" stroke="#f59e0b" stroke-width="0.9"/>
+                  <line x1="28" y1="75" x2="30" y2="80" stroke="#f59e0b" stroke-width="0.9"/>
+                  <path d="M27 84 Q18 76 23 68 Q29 66 34 76 Z" fill="#e7e5e4" stroke="#180506" stroke-width="0.65"/>
+                  <circle cx="25.2" cy="72" r="1.1" fill="#090d12"/><circle cx="28.0" cy="72" r="1.0" fill="#090d12"/>
+                  <circle class="cursed-eye-pulse" cx="25.2" cy="72" r="0.65" fill="#fb923c"/>
+                  <!-- Greek-Fire Ember Brazier at Prow -->
+                  <path d="M18 77 L22 72 L25 76 L21 80 Z" fill="#1c1917" stroke="#f59e0b" stroke-width="0.45"/>
+                  <path class="lantern-glow" d="M19.5 73 Q21 67 23.5 72 Q22 75 19.5 73 Z" fill="url(#qar-fire)"/>
+
+                  <!-- Multi-Layer Standing Rigging, Stays & Ratline Shroud Ladders -->
+                  <g stroke="rgba(251, 191, 36, 0.34)" stroke-width="0.75">
+                    <line x1="7" y1="62" x2="77" y2="30"/><line x1="77" y1="30" x2="128" y2="15"/>
+                    <line x1="128" y1="15" x2="180" y2="32"/><line x1="180" y1="32" x2="233" y2="66"/>
+                  </g>
+                  <g stroke="rgba(253, 224, 71, 0.26)" stroke-width="0.58">
                     <line x1="68" y1="79" x2="77" y2="30"/><line x1="86" y1="79" x2="77" y2="30"/>
-                    <line x1="117" y1="79" x2="128" y2="15"/><line x1="139" y1="79" x2="128" y2="15"/>
+                    <line x1="70" y1="68" x2="84" y2="68"/><line x1="72" y1="57" x2="82" y2="57"/><line x1="74" y1="46" x2="80" y2="46"/>
+                    <line x1="115" y1="79" x2="128" y2="16"/><line x1="141" y1="79" x2="128" y2="16"/>
+                    <line x1="118" y1="67" x2="138" y2="67"/><line x1="120" y1="55" x2="136" y2="55"/><line x1="123" y1="43" x2="133" y2="43"/>
+                    <line x1="170" y1="78" x2="180" y2="32"/><line x1="190" y1="78" x2="180" y2="32"/>
+                    <line x1="173" y1="66" x2="187" y2="66"/><line x1="175" y1="54" x2="185" y2="54"/>
                   </g>
-                  <rect x="75" y="29" width="4.4" height="51" fill="#2c0b0e"/>
-                  <rect x="126" y="14" width="5.2" height="66" fill="#2c0b0e"/>
-                  <rect x="178" y="31" width="4.4" height="49" fill="#2c0b0e"/>
-                  <g class="jolly-flutter" style="transform-origin: 130px 22px;">
-                    <path d="M79 29 L106 33 L97 37.5 L105 42 L79 45 Z" fill="#f59e0b" stroke="#78350f" stroke-width="0.45"/>
-                    <path d="M131 14 L168 18.5 L155 24 L166 29.5 L131 34 Z" fill="#dc2626" stroke="#450a0a" stroke-width="0.5"/>
-                    <path d="M182 31 L208 35 L199 39.5 L207 44 L182 47 Z" fill="#f59e0b" stroke="#78350f" stroke-width="0.45"/>
+                  <!-- Masts, Tapered Yardarms & Crow's Nest Lookout -->
+                  <polygon points="75,79 75.5,30 78.5,30 79.2,79" fill="#29090b" stroke="#78350f" stroke-width="0.4"/>
+                  <polygon points="125.5,79 126,15 130,15 131,79" fill="#29090b" stroke="#78350f" stroke-width="0.45"/>
+                  <polygon points="178,78 178.5,32 181.5,32 182.2,78" fill="#29090b" stroke="#78350f" stroke-width="0.4"/>
+                  <polygon points="60,39 92,43 91.5,45.2 59.5,41.2" fill="#3b0d0c" stroke="#f59e0b" stroke-width="0.4"/>
+                  <polygon points="103,31 154,26.5 154.5,29.2 103.5,33.5" fill="#3b0d0c" stroke="#f59e0b" stroke-width="0.45"/>
+                  <polygon points="165,42 195,39 195.5,41.2 165.5,44.2" fill="#3b0d0c" stroke="#f59e0b" stroke-width="0.4"/>
+                  <rect x="120" y="24" width="16" height="3.2" rx="1" fill="#3b0d0c" stroke="#fbbf24" stroke-width="0.45"/>
+                  <!-- Crow's Nest Buccaneer Lookout with Brass Spyglass -->
+                  <path d="M125 24 L125.8 20.8 H130.4 L131.2 24 Z" fill="#7f1d1d" stroke="#f59e0b" stroke-width="0.35"/>
+                  <circle cx="128" cy="19.4" r="1.9" fill="#e5c195"/>
+                  <path d="M124.2 18.6 Q128 16.2 131.8 18.6 Q128 19.4 124.2 18.6 Z" fill="#18181b" stroke="#fbbf24" stroke-width="0.35"/>
+                  <path d="M126.4 20.6 L119 19.4 L119.2 20.6 L126.4 21.4 Z" fill="#fbbf24" stroke="#78350f" stroke-width="0.3"/>
+                  <!-- Fluttering Swallowtail Blood-Red & Gold Pennants -->
+                  <g class="jolly-flutter" style="transform-origin: 130px 24px;">
+                    <path d="M79 30 L108 33.5 L98 38.2 L106 43 L79 46 Z" fill="#b91c1c" stroke="#450a0a" stroke-width="0.45"/>
+                    <path d="M131 15 L169 19.5 L155 25 L167 31 L131 35 Z" fill="#991b1b" stroke="#f59e0b" stroke-width="0.5"/>
+                    <path d="M182 32 L209 36 L199 40.5 L207 45 L182 48 Z" fill="#b91c1c" stroke="#450a0a" stroke-width="0.45"/>
                   </g>
-                  <!-- Mahogany & Crimson Armored Hull -->
-                  <path d="M26 85 Q96 114 232 84 L208 112 L64 112 Z" fill="#450a0a" stroke="#180506" stroke-width="1"/>
-                  <path d="M36 90 Q126 102 224 89" fill="none" stroke="#f59e0b" stroke-width="1.4" opacity="0.8"/>
-                  <rect x="38" y="79" width="194" height="8.5" rx="1" fill="#7f1d1d"/>
-                  <line x1="36" y1="79.5" x2="234" y2="79.5" stroke="#fbbf24" stroke-width="1.9"/>
-                  <!-- Gold-Gilded Stern Gallery -->
-                  <polygon points="184,79 236,67 233,86 184,89" fill="#3f0d12" stroke="#f59e0b" stroke-width="0.9"/>
-                  <rect x="198" y="73" width="6" height="6" rx="0.7" fill="#ef4444" stroke="#fbbf24" stroke-width="0.5"/>
-                  <rect x="208" y="72" width="6" height="6" rx="0.7" fill="#f97316" stroke="#fbbf24" stroke-width="0.5"/>
-                  <rect x="218" y="71" width="6" height="6" rx="0.7" fill="#ef4444" stroke="#fbbf24" stroke-width="0.5"/>
-                  <g class="stern-lantern-sway" style="transform-origin: 237px 67px;">
-                    <line x1="237" y1="67" x2="237" y2="73" stroke="#fbbf24" stroke-width="0.8"/>
-                    <circle class="lantern-glow" cx="237" cy="75.5" r="2.8" fill="#fb923c" stroke="#7c2d12" stroke-width="0.6"/>
+
+                  <!-- Sculpted Double-Planked Mahogany Hull with Timber Grain, Battle Scars & Anchor -->
+                  <path d="M26 85 Q96 114 232 84 L208 112 L64 112 Z" fill="url(#qar-hull)" stroke="#090202" stroke-width="1"/>
+                  <path d="M40 92 Q126 104 221 91 M52 100 Q128 110 212 99" fill="none" stroke="rgba(251, 191, 36, 0.22)" stroke-width="0.75"/>
+                  <rect x="38" y="79" width="193" height="9" rx="1" fill="#5c1111" stroke="#240505" stroke-width="0.5"/>
+                  <line x1="36" y1="79.5" x2="233" y2="79.5" stroke="#f59e0b" stroke-width="2"/>
+                  <path d="M84 95 L90 99 M86 99 L92 95 M154 96 L160 100" stroke="#7f1d1d" stroke-width="0.9"/>
+                  <!-- Dangling Bow Iron Anchor & Spoked Helm Wheel -->
+                  <circle cx="48" cy="89.5" r="1.4" fill="#090b10" stroke="#f59e0b" stroke-width="0.5"/>
+                  <path d="M48 90.5 V102 M44.5 99.5 Q48 104.5 51.5 99.5 M45.5 93.5 H50.5" fill="none" stroke="#d4d4d8" stroke-width="1.15" stroke-linecap="round"/>
+                  <circle cx="177" cy="73.5" r="4.2" fill="none" stroke="#f59e0b" stroke-width="0.85"/>
+                  <path d="M177 68.5 V78.5 M172 73.5 H182 M173.4 69.9 L180.6 77.1 M180.6 69.9 L173.4 77.1" stroke="#d97706" stroke-width="0.6" stroke-linecap="round"/>
+
+                  <!-- Ornate Fiery Stern Castle, Triple Mullioned Ruby-Ember Panes, Iron Lantern & Scarlet Parrot -->
+                  <polygon points="184,79 235,68 232,86 184,89" fill="#3a0a0a" stroke="#f59e0b" stroke-width="0.9"/>
+                  <rect x="198" y="73" width="6" height="6" rx="0.7" fill="url(#qar-fire)" stroke="#180506" stroke-width="0.5"/>
+                  <rect x="208" y="72" width="6" height="6" rx="0.7" fill="url(#qar-fire)" stroke="#180506" stroke-width="0.5"/>
+                  <rect x="218" y="71" width="6" height="6" rx="0.7" fill="url(#qar-fire)" stroke="#180506" stroke-width="0.5"/>
+                  <path d="M201 73 V79 M198 76 H204 M211 72 V78 M208 75 H214 M221 71 V77 M218 74 H224" stroke="#180506" stroke-width="0.45"/>
+                  <path d="M234 68 Q237 66 238 69" fill="none" stroke="#f59e0b" stroke-width="0.8"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 237px 68px;">
+                    <line x1="237" y1="68" x2="237" y2="73" stroke="#f59e0b" stroke-width="0.8"/>
+                    <polygon points="234.5,73 239.5,73 238.5,78.5 235.5,78.5" fill="url(#qar-fire)" stroke="#180506" stroke-width="0.55"/>
+                    <circle class="lantern-glow" cx="237" cy="75.8" r="2.2" fill="#fef08a"/>
                   </g>
-                  <!-- Brass Broadside Cannons -->
-                  <g fill="#f59e0b" stroke="#1c0a09" stroke-width="0.5">
-                    <rect x="82" y="94.5" width="11" height="4.2" rx="1"/><rect x="110" y="95.5" width="11" height="4.2" rx="1"/>
-                    <rect x="138" y="95.5" width="11" height="4.2" rx="1"/><rect x="166" y="93.5" width="11" height="4.2" rx="1"/>
+                  <!-- Scarlet & Gold Ship's Parrot perched on Stern Rail -->
+                  <g class="lod-micro">
+                    <ellipse cx="212" cy="66.5" rx="2.0" ry="2.6" fill="#dc2626" stroke="#450a0a" stroke-width="0.35"/>
+                    <path d="M213.4 67.5 L217 70.5 L214.5 70 Z" fill="#1d4ed8"/>
+                    <circle cx="211.6" cy="63.6" r="1.4" fill="#ef4444"/>
+                    <path d="M210.4 63.8 L208.6 64.6 L210.4 65 Z" fill="#facc15"/>
                   </g>
-                  <!-- Crimson Striped Billowing Buccaneer Sails -->
-                  <path d="M78 40 C52 52, 52 69, 78 79 L87 73 L79 60 L88 49 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="0.6"/>
-                  <path d="M130 30 C92 46, 92 69, 130 79 L142 73 L129 61 L143 49 L137 37 Z" fill="#b91c1c" stroke="#fef3c7" stroke-width="0.7"/>
-                  <path d="M108 48 L131 44 M106 58 L132 54 M109 68 L131 65" stroke="#1f0708" stroke-width="2.1" opacity="0.65"/>
-                  <circle cx="118" cy="57" r="4.5" fill="none" stroke="#fde68a" stroke-width="1.2"/>
-                  <path d="M114 64 L122 51 M122 64 L114 51" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/>
-                  <path d="M181 43 C157 54, 157 69, 181 78 L190 73 L181 60 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="0.6"/>
-                  <!-- Blackbeard vs Quartermaster Crew Choreography -->
+
+                  <!-- Hinged Gold-Rimmed Crimson Gunport Shutters & Wheeled Brass Broadside Cannons -->
+                  <path d="M85 91.5 H95 L94 88.2 H86 Z M113 92.5 H123 L122 89.2 H114 Z M141 92.5 H151 L150 89.2 H142 Z M169 90.5 H179 L178 87.2 H170 Z" fill="#7f1d1d" stroke="#f59e0b" stroke-width="0.45"/>
+                  <g>
+                    <circle cx="90" cy="97" r="4.8" fill="#180506" stroke="#78350f" stroke-width="0.5"/><rect x="82" y="95" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="118" cy="98" r="4.8" fill="#180506" stroke="#78350f" stroke-width="0.5"/><rect x="110" y="96" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="146" cy="98" r="4.8" fill="#180506" stroke="#78350f" stroke-width="0.5"/><rect x="138" y="96" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="174" cy="96" r="4.8" fill="#180506" stroke="#78350f" stroke-width="0.5"/><rect x="166" y="94" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                  </g>
+
+                  <!-- Dual-Layer Shaded & Battle-Tattered Crimson Sails + Flaming Hourglass Crest -->
+                  <path d="M84 42 C60 54, 60 69, 84 79 L93 74 L84 61 Z" fill="url(#qar-sail-back)"/>
+                  <path d="M137 33 C102 48, 102 68, 137 79 L147 73 L135 58 L145 43 Z" fill="url(#qar-sail-back)"/>
+                  <path d="M186 45 C164 56, 164 69, 186 78 L194 72 L185 60 Z" fill="url(#qar-sail-back)"/>
+                  <path fill-rule="evenodd" d="M79 41 C54 53, 54 69, 79 79 L87 74 L77 67 L88 60 L78 52 Z M68 62 L73 61 L72 66 Z" fill="url(#qar-sail)" stroke="#fca5a5" stroke-width="0.55"/>
+                  <path fill-rule="evenodd" d="M131 31 C94 47, 94 69, 131 79 L142 74 L127 65 L143 56 L128 47 L139 39 Z M112 52 L117 51 L116 56 Z" fill="url(#qar-sail)" stroke="#fde68a" stroke-width="0.65"/>
+                  <path fill-rule="evenodd" d="M182 44 C159 55, 159 69, 182 78 L190 73 L180 65 L191 57 Z" fill="url(#qar-sail)" stroke="#fca5a5" stroke-width="0.55"/>
+                  <!-- Skeletal Flaming Hourglass & Crossed Bones Sail Emblem -->
+                  <g opacity="0.92">
+                    <polygon points="116,52 126,52 121,57.5 126,63 116,63 121,57.5" fill="none" stroke="#fde047" stroke-width="1.25"/>
+                    <polygon points="118.5,61.5 123.5,61.5 121,58.5" fill="#fb923c"/>
+                    <circle cx="121" cy="49.2" r="2.2" fill="#f8fafc"/>
+                  </g>
+
+                  <!-- CAPTAIN BLACKBEARD (Burning Slow-Match Fuses in Beard) vs. SCARLET QUARTERMASTER -->
                   <g>
                     <g>
-                      <path d="M44 63 H52 L53 74 L48 72 L42 74 Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="0.5"/>
-                      <circle cx="48" cy="58.5" r="2.9" fill="#e5c195"/>
-                      <path d="M44 59 Q48 63 52 59 Z" fill="#18181b"/>
-                      <path d="M41 55.5 Q48 52 55 55.5 Q48 57 41 55.5 Z" fill="#18181b" stroke="#fbbf24" stroke-width="0.45"/>
-                      <g class="sword-arm-a" style="transform-origin: 51.5px 65px;">
-                        <path d="M51 64.5 L57 62.5 Q62 58 65 51 Q62 58 56 64.5 Z" fill="#fde68a"/>
+                      <path d="M44.6 72.2 L41.8 78.4 L39.2 79.5 L43.8 79.6 L46.2 73.2 Z" fill="#18181b" stroke="#f59e0b" stroke-width="0.4"/>
+                      <path d="M49.6 72.2 L52.4 78.4 L55.2 79.5 L50.4 79.6 L48.2 73.2 Z" fill="#18181b" stroke="#f59e0b" stroke-width="0.4"/>
+                      <path d="M43.2 62.0 L51.8 62.0 L53.4 73.4 L48.0 71.8 L40.6 73.8 L41.8 66.8 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="0.5"/>
+                      <path d="M45.8 62.4 H49.6 L49.0 68.4 H46.4 Z" fill="#fef3c7"/>
+                      <line x1="43.8" y1="68.8" x2="52.0" y2="68.8" stroke="#1c1917" stroke-width="1.2"/>
+                      <rect x="47.0" y="68.0" width="1.8" height="1.6" rx="0.25" fill="#facc15"/>
+                      <!-- Blackbeard Head, Braided Beard & Glowing Orange Match-Fuse Embers -->
+                      <circle cx="47.8" cy="58.4" r="2.9" fill="#e5c195"/>
+                      <path d="M44.6 59.2 L44.2 64.2 L46.2 63.0 L47.8 64.8 L49.4 63.0 L51.4 64.2 L50.8 59.2 Z" fill="#09090b"/>
+                      <circle class="lantern-glow" cx="44.2" cy="63.8" r="0.9" fill="#f97316"/><circle class="lantern-glow" cx="51.4" cy="63.8" r="0.9" fill="#fde047"/>
+                      <path d="M40.4 55.6 Q44.2 56.6 47.8 53.0 Q51.4 56.6 55.2 55.6 Q51.8 57.8 47.8 57.2 Q43.8 57.8 40.4 55.6 Z" fill="#18181b" stroke="#f59e0b" stroke-width="0.5"/>
+                      <g class="sword-arm-a" style="transform-origin: 51.2px 64.6px;">
+                        <path d="M51.0 64.2 L55.8 62.6 L56.2 64.2 L51.4 65.8 Z" fill="#7f1d1d"/>
+                        <path d="M55.2 63.2 Q61.2 59.0 65.4 51.4 Q62.8 58.2 56.0 64.2 Z" fill="#fde68a" stroke="#ffffff" stroke-width="0.4"/>
+                        <circle cx="55.4" cy="63.4" r="1.3" fill="#f59e0b"/>
                       </g>
                     </g>
                     <g>
-                      <path d="M67 63 H75 L76 74 L71 72 L65 74 Z" fill="#18181b" stroke="#f87171" stroke-width="0.5"/>
-                      <circle cx="71" cy="58.5" r="2.8" fill="#f3d4a0"/>
-                      <path d="M68 56.5 Q71 54.5 74 56.5 Z" fill="#dc2626"/>
-                      <g class="sword-arm-b" style="transform-origin: 67px 65px;">
-                        <path d="M67 64.5 L61 62.5 Q57 58 54 51 Q57 58 62 64.5 Z" fill="#e2e8f0"/>
+                      <path d="M68.4 72.2 L65.4 78.4 L62.8 79.5 L67.6 79.6 L69.8 73.2 Z" fill="#1e1b18" stroke="#f87171" stroke-width="0.4"/>
+                      <path d="M73.0 72.2 L75.6 78.4 L78.2 79.5 L73.4 79.6 L71.4 73.2 Z" fill="#1e1b18" stroke="#f87171" stroke-width="0.4"/>
+                      <path d="M66.6 61.8 L75.4 61.8 L77.6 73.6 L71.6 71.8 L65.4 73.4 Z" fill="#18181b" stroke="#f87171" stroke-width="0.55"/>
+                      <line x1="66.6" y1="68.4" x2="75.8" y2="68.4" stroke="#991b1b" stroke-width="1.3"/>
+                      <circle cx="71.0" cy="58.2" r="2.8" fill="#f3d4a0"/>
+                      <path d="M68.0 57.0 Q71.0 54.8 74.0 57.0 L75.6 58.2 L73.6 58.0 Z" fill="#dc2626"/>
+                      <g class="sword-arm-b" style="transform-origin: 67.2px 64.6px;">
+                        <path d="M67.4 64.2 L62.6 62.6 L62.2 64.2 L67.0 65.8 Z" fill="#991b1b"/>
+                        <path d="M63.2 63.2 Q57.4 59.0 53.6 51.4 Q56.4 58.2 62.6 64.2 Z" fill="#e2e8f0" stroke="#ffffff" stroke-width="0.4"/>
+                        <circle cx="63.0" cy="63.4" r="1.3" fill="#ffd700"/>
                       </g>
                     </g>
                     <g class="clash-spark" style="transform-origin: 59.5px 54px;">
-                      <line x1="53" y1="49" x2="66" y2="59" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
-                      <line x1="66" y1="49" x2="53" y2="59" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+                      <line x1="52.5" y1="48.8" x2="66.5" y2="59.2" stroke="#fb923c" stroke-width="2.0" stroke-linecap="round"/>
+                      <line x1="66.5" y1="48.8" x2="52.5" y2="59.2" stroke="#ffffff" stroke-width="2.0" stroke-linecap="round"/>
+                      <circle cx="59.5" cy="54" r="2.7" fill="#fffbeb"/>
                     </g>
                   </g>
-                  <g class="pirate-runner">
-                    <path class="runner-leg-l" style="transform-origin: 150.5px 71px;" d="M150 71 L147 78 H151 Z" fill="#1c1917"/>
-                    <path class="runner-leg-r" style="transform-origin: 153.5px 71px;" d="M153 71 L156 78 H152 Z" fill="#1c1917"/>
-                    <rect x="148" y="62" width="7.5" height="9.5" rx="1" fill="#991b1b" stroke="#fbbf24" stroke-width="0.45"/>
-                    <circle cx="151.8" cy="58.8" r="2.6" fill="#f3d4a0"/>
+                  <!-- Mainmast Shroud Climber -->
+                  <g class="rigging-swing lod-micro" style="transform-origin: 121px 44px;">
+                    <path d="M120.5 49 L123 44.5 L121.8 43.8 L119.5 48.4 Z" fill="#e5c195"/>
+                    <path d="M117.6 48.2 L122.4 48.6 L121.8 55.6 L117 54.8 Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="0.4"/>
+                    <circle cx="120" cy="46.2" r="2.1" fill="#f3d4a0"/>
+                    <path d="M118 45.2 Q120 43.6 122 45.2 Z" fill="#dc2626"/>
                   </g>
+                  <!-- Deckhand Powder-Runner -->
+                  <g class="pirate-runner">
+                    <path class="runner-leg-l" style="transform-origin: 150.5px 71.2px;" d="M150.0 71.0 L147.2 77.6 L145.4 78.6 L149.4 78.8 L151.6 71.8 Z" fill="#1c1917"/>
+                    <path class="runner-leg-r" style="transform-origin: 153.5px 71.2px;" d="M153.0 71.0 L155.8 77.6 L158.0 78.6 L154.0 78.8 L151.8 71.8 Z" fill="#1c1917"/>
+                    <path d="M148.4 62.2 L155.6 62.2 L156.8 71.8 L152.0 70.4 L147.2 71.8 Z" fill="#991b1b" stroke="#fbbf24" stroke-width="0.5"/>
+                    <circle cx="152.0" cy="58.8" r="2.7" fill="#f3d4a0"/>
+                    <path d="M149.0 57.6 Q152.0 55.4 155.2 57.6 L157.0 58.6 L154.6 58.6 Z" fill="#18181b"/>
+                    <path d="M155.4 64.4 Q160.4 61.0 163.8 55.6 Q161.4 60.2 156.2 65.4 Z" fill="#fde68a"/>
+                  </g>
+                  <!-- Moonlit Windward Waterline Rim-Stroke -->
+                  <path d="M28 84 Q96 112 224 85" fill="none" stroke="rgba(253, 224, 71, 0.30)" stroke-width="1.15" stroke-linecap="round"/>
                 </g>
 
-                <!-- Variant 2: HMS Endeavour (Naval Ivory & Sapphire Frigate) -->
+                <!-- Variant 2: HMS Endeavour (Royal Navy 100-Gun Ivory & Sapphire Man-of-War) -->
                 <g class="vessel-variant" data-variant="2" data-vessel-name="HMS Endeavour" style="display: none;">
-                  <polygon points="38,82 5,61 7,65 38,87" fill="#78350f" stroke="#fde68a" stroke-width="0.65"/>
-                  <path d="M26 83 Q19 74 24 67 Q30 66 33 75 Z" fill="#facc15" stroke="#451a03" stroke-width="0.55"/>
-                  <g stroke="rgba(226, 232, 240, 0.36)" stroke-width="0.65">
-                    <line x1="7" y1="62" x2="77" y2="30"/><line x1="77" y1="30" x2="128" y2="15"/><line x1="128" y1="15" x2="180" y2="32"/>
-                    <line x1="68" y1="79" x2="77" y2="30"/><line x1="86" y1="79" x2="77" y2="30"/>
-                    <line x1="117" y1="79" x2="128" y2="15"/><line x1="139" y1="79" x2="128" y2="15"/>
+                  <!-- Bowsprit, Flying Jib Staysail, Crowned Golden Rampant Lion Figurehead & Heavy Brass Anchor -->
+                  <polygon points="39,82 4,60 6,65 39,87" fill="#78350f" stroke="#fde68a" stroke-width="0.65"/>
+                  <path d="M12 63 L64 38 L52 67 Z" fill="url(#hms-sail-back)" stroke="rgba(255,255,255,0.35)" stroke-width="0.5"/>
+                  <path d="M27 83 Q19 74 24 67 Q30 66 34 75 Z" fill="#facc15" stroke="#451a03" stroke-width="0.6"/>
+                  <path d="M23 67 L25 63 L27.5 66 L29.5 63 L31 67 Z" fill="#fef08a"/>
+
+                  <!-- Full Royal Navy Standing Rigging & Shroud Ratline Ladders -->
+                  <g stroke="rgba(226, 232, 240, 0.36)" stroke-width="0.75">
+                    <line x1="6" y1="61" x2="77" y2="29"/><line x1="77" y1="29" x2="128" y2="14"/>
+                    <line x1="128" y1="14" x2="180" y2="31"/><line x1="180" y1="31" x2="233" y2="66"/>
                   </g>
-                  <rect x="75" y="29" width="4.2" height="51" fill="#78350f"/>
-                  <rect x="126" y="14" width="5" height="66" fill="#78350f"/>
-                  <rect x="178" y="31" width="4.2" height="49" fill="#78350f"/>
+                  <g stroke="rgba(226, 232, 240, 0.28)" stroke-width="0.58">
+                    <line x1="68" y1="79" x2="77" y2="29"/><line x1="86" y1="79" x2="77" y2="29"/>
+                    <line x1="70" y1="68" x2="84" y2="68"/><line x1="72" y1="57" x2="82" y2="57"/><line x1="74" y1="46" x2="80" y2="46"/>
+                    <line x1="115" y1="79" x2="128" y2="15"/><line x1="141" y1="79" x2="128" y2="15"/>
+                    <line x1="118" y1="67" x2="138" y2="67"/><line x1="120" y1="55" x2="136" y2="55"/><line x1="123" y1="43" x2="133" y2="43"/>
+                    <line x1="170" y1="78" x2="180" y2="31"/><line x1="190" y1="78" x2="180" y2="31"/>
+                    <line x1="173" y1="66" x2="187" y2="66"/><line x1="175" y1="54" x2="185" y2="54"/>
+                  </g>
+                  <polygon points="75,79 75.5,29 78.5,29 79.2,79" fill="#5c2d0c" stroke="#d97706" stroke-width="0.4"/>
+                  <polygon points="125.5,79 126,14 130,14 131,79" fill="#5c2d0c" stroke="#d97706" stroke-width="0.45"/>
+                  <polygon points="178,78 178.5,31 181.5,31 182.2,78" fill="#5c2d0c" stroke="#d97706" stroke-width="0.4"/>
+                  <polygon points="60,39 92,42 91.5,44.2 59.5,41.2" fill="#451a03" stroke="#facc15" stroke-width="0.4"/>
+                  <polygon points="103,29 154,25.5 154.5,28.2 103.5,31.5" fill="#451a03" stroke="#facc15" stroke-width="0.45"/>
+                  <polygon points="165,41 195,38 195.5,40.2 165.5,43.2" fill="#451a03" stroke="#facc15" stroke-width="0.4"/>
+                  <rect x="120" y="23" width="16" height="3.2" rx="1" fill="#451a03" stroke="#facc15" stroke-width="0.45"/>
+                  <!-- Crow's Nest Marine Lookout with Shako & Brass Spyglass -->
+                  <path d="M125 23 L125.8 19.8 H130.4 L131.2 23 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.35"/>
+                  <circle cx="128" cy="18.4" r="1.9" fill="#f3d4a0"/>
+                  <rect x="126.2" y="14.8" width="3.6" height="2.6" rx="0.4" fill="#0f172a" stroke="#facc15" stroke-width="0.35"/>
+                  <path d="M126.4 19.6 L119 18.4 L119.2 19.6 L126.4 20.4 Z" fill="#fbbf24" stroke="#78350f" stroke-width="0.3"/>
+                  <!-- Royal Sapphire Swallowtail Ensigns -->
                   <g class="jolly-flutter" style="transform-origin: 130px 22px;">
-                    <path d="M79 29 L106 33 L97 37.5 L105 42 L79 45 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.45"/>
-                    <path d="M131 14 L168 18.5 L155 24 L166 29.5 L131 34 Z" fill="#1e40af" stroke="#facc15" stroke-width="0.5"/>
-                    <path d="M182 31 L208 35 L199 39.5 L207 44 L182 47 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.45"/>
+                    <path d="M79 29 L107 33 L97 37.5 L105 42 L79 45 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.45"/>
+                    <path d="M131 14 L169 18.5 L155 24 L167 29.5 L131 34 Z" fill="#1e40af" stroke="#facc15" stroke-width="0.5"/>
+                    <path d="M182 31 L209 35 L199 39.5 L207 44 L182 47 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.45"/>
                   </g>
-                  <!-- Honey-Oak & Navy Armored Hull with Ochre Gun Stripe -->
-                  <path d="M26 85 Q96 114 232 84 L208 112 L64 112 Z" fill="#172554" stroke="#090d16" stroke-width="1"/>
-                  <path d="M37 93 Q126 105 223 92" fill="none" stroke="#eab308" stroke-width="4.2" opacity="0.9"/>
-                  <rect x="38" y="79" width="194" height="8.5" rx="1" fill="#1e3a8a"/>
-                  <line x1="36" y1="79.5" x2="234" y2="79.5" stroke="#facc15" stroke-width="1.8"/>
-                  <polygon points="184,79 235,68 232,86 184,89" fill="#1e293b" stroke="#facc15" stroke-width="0.9"/>
-                  <rect x="198" y="73" width="6" height="6" rx="0.7" fill="#bfdbfe" stroke="#facc15" stroke-width="0.5"/>
-                  <rect x="208" y="72" width="6" height="6" rx="0.7" fill="#fde68a" stroke="#facc15" stroke-width="0.5"/>
-                  <rect x="218" y="71" width="6" height="6" rx="0.7" fill="#bfdbfe" stroke="#facc15" stroke-width="0.5"/>
+
+                  <!-- Double-Decked Navy & Ochre Hull with Plank Grain, Bow Anchor & Spoked Helm Wheel -->
+                  <path d="M26 85 Q96 114 232 84 L208 112 L64 112 Z" fill="url(#hms-hull)" stroke="#060b16" stroke-width="1"/>
+                  <path d="M36 93 Q126 105 223 92" fill="none" stroke="url(#hms-ochre)" stroke-width="4.5" opacity="0.95"/>
+                  <path d="M44 101 Q128 111 214 100" fill="none" stroke="url(#hms-ochre)" stroke-width="2.6" opacity="0.72"/>
+                  <rect x="38" y="79" width="193" height="9" rx="1" fill="#1e3a8a"/>
+                  <line x1="36" y1="79.5" x2="233" y2="79.5" stroke="#facc15" stroke-width="1.9"/>
+                  <circle cx="48" cy="89.5" r="1.4" fill="#090b10" stroke="#facc15" stroke-width="0.5"/>
+                  <path d="M48 90.5 V102 M44.5 99.5 Q48 104.5 51.5 99.5 M45.5 93.5 H50.5" fill="none" stroke="#fde68a" stroke-width="1.15" stroke-linecap="round"/>
+                  <circle cx="177" cy="73.5" r="4.2" fill="none" stroke="#facc15" stroke-width="0.85"/>
+                  <path d="M177 68.5 V78.5 M172 73.5 H182 M173.4 69.9 L180.6 77.1 M180.6 69.9 L173.4 77.1" stroke="#ca8a04" stroke-width="0.6" stroke-linecap="round"/>
+
+                  <!-- Gilded Admiralty Stern Gallery, Diamond Mullion Glass & Swaying Brass Lantern -->
+                  <polygon points="184,79 235,68 232,86 184,89" fill="#172554" stroke="#facc15" stroke-width="0.9"/>
+                  <rect x="198" y="73" width="6" height="6" rx="0.7" fill="#bfdbfe" stroke="#facc15" stroke-width="0.55"/>
+                  <rect x="208" y="72" width="6" height="6" rx="0.7" fill="url(#bp-amber)" stroke="#facc15" stroke-width="0.55"/>
+                  <rect x="218" y="71" width="6" height="6" rx="0.7" fill="#bfdbfe" stroke="#facc15" stroke-width="0.55"/>
+                  <path d="M201 73 V79 M198 76 H204 M211 72 V78 M208 75 H214 M221 71 V77 M218 74 H224" stroke="#1e293b" stroke-width="0.45"/>
                   <g class="stern-lantern-sway" style="transform-origin: 236px 68px;">
                     <line x1="236" y1="68" x2="236" y2="73" stroke="#facc15" stroke-width="0.8"/>
-                    <circle class="lantern-glow" cx="236" cy="75.5" r="2.8" fill="#fef08a" stroke="#ca8a04" stroke-width="0.6"/>
+                    <polygon points="233.5,73 238.5,73 237.6,78.5 234.4,78.5" fill="#fef08a" stroke="#78350f" stroke-width="0.55"/>
+                    <circle class="lantern-glow" cx="236" cy="75.5" r="2.2" fill="#ffffff"/>
                   </g>
-                  <g fill="#111827" stroke="#facc15" stroke-width="0.55">
-                    <rect x="82" y="94.5" width="11" height="4" rx="1"/><rect x="110" y="95.5" width="11" height="4" rx="1"/>
-                    <rect x="138" y="95.5" width="11" height="4" rx="1"/><rect x="166" y="93.5" width="11" height="4" rx="1"/>
+
+                  <!-- Open Scarlet Royal Navy Gunport Shutters & Two-Deck Brass 32-Pounder Cannons -->
+                  <path d="M85 91.5 H95 L94 88.2 H86 Z M113 92.5 H123 L122 89.2 H114 Z M141 92.5 H151 L150 89.2 H142 Z M169 90.5 H179 L178 87.2 H170 Z" fill="#991b1b" stroke="#facc15" stroke-width="0.45"/>
+                  <g>
+                    <circle cx="90" cy="97" r="4.8" fill="#090d16" stroke="#ca8a04" stroke-width="0.5"/><rect x="82" y="95" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="118" cy="98" r="4.8" fill="#090d16" stroke="#ca8a04" stroke-width="0.5"/><rect x="110" y="96" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="146" cy="98" r="4.8" fill="#090d16" stroke="#ca8a04" stroke-width="0.5"/><rect x="138" y="96" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="174" cy="96" r="4.8" fill="#090d16" stroke="#ca8a04" stroke-width="0.5"/><rect x="166" y="94" width="11" height="4" rx="1" fill="url(#bp-brass)"/>
                   </g>
-                  <!-- Tall Crisp Ivory Square Naval Sails -->
-                  <path d="M78 39 C54 50, 54 68, 78 78 L84 78 C88 66, 88 50, 84 39 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.65"/>
-                  <path d="M130 28 C96 42, 96 67, 130 78 L138 78 C143 65, 143 42, 138 28 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.75"/>
-                  <path d="M111 49 L126 57 M111 57 L126 49" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="118.5" cy="53" r="2.6" fill="#eab308"/>
-                  <path d="M181 42 C160 52, 160 68, 181 77 L187 77 C190 66, 190 52, 187 42 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.65"/>
-                  <!-- Uniformed Naval Officer Crew -->
+
+                  <!-- Crisp Two-Layer Ivory Canvas Sails with Reef Stitches & EITC Compass-Lion Crest -->
+                  <path d="M83 41 C61 52, 61 68, 83 78 L90 77 C93 65, 93 51, 90 41 Z" fill="url(#hms-sail-back)"/>
+                  <path d="M135 30 C102 44, 102 67, 135 78 L143 78 C147 65, 147 43, 143 30 Z" fill="url(#hms-sail-back)"/>
+                  <path d="M185 44 C165 54, 165 68, 185 77 L191 77 C194 66, 194 53, 191 44 Z" fill="url(#hms-sail-back)"/>
+                  <path d="M78 39 C54 50, 54 68, 78 78 L85 78 C89 66, 89 50, 85 39 Z" fill="url(#hms-sail)" stroke="#94a3b8" stroke-width="0.65"/>
+                  <path d="M130 28 C96 42, 96 67, 130 78 L138 78 C143 65, 143 42, 138 28 Z" fill="url(#hms-sail)" stroke="#94a3b8" stroke-width="0.75"/>
+                  <path d="M181 42 C160 52, 160 68, 181 77 L187 77 C190 66, 190 52, 187 42 Z" fill="url(#hms-sail)" stroke="#94a3b8" stroke-width="0.65"/>
+                  <!-- Reef Point Lines & Sapphire/Gold Royal Emblem -->
+                  <path d="M107 44 H134 M104 64 H135" stroke="rgba(100,116,139,0.45)" stroke-width="0.7" stroke-dasharray="2,2"/>
+                  <path d="M111 49 L126 57 M111 57 L126 49" stroke="#1d4ed8" stroke-width="2.1" stroke-linecap="round"/>
+                  <circle cx="118.5" cy="53" r="2.9" fill="#eab308" stroke="#1e3a8a" stroke-width="0.5"/>
+
+                  <!-- LORD ADMIRAL (Gold-Epaulette Navy Coat & Bicorne) vs. REDCOAT MARINE OFFICER -->
                   <g>
                     <g>
-                      <path d="M44 63 H52 L53 74 L48 72 L42 74 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.55"/>
-                      <circle cx="48" cy="58.5" r="2.8" fill="#f3d4a0"/>
-                      <path d="M41 55.5 Q48 52 55 55.5 Q48 57 41 55.5 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
-                      <g class="sword-arm-a" style="transform-origin: 51.5px 65px;">
-                        <path d="M51 64.5 L57 62.5 Q62 58 65 51 Q62 58 56 64.5 Z" fill="#e2e8f0"/>
+                      <path d="M44.6 72.2 L41.8 78.4 L39.2 79.5 L43.8 79.6 L46.2 73.2 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.4"/>
+                      <path d="M49.6 72.2 L52.4 78.4 L55.2 79.5 L50.4 79.6 L48.2 73.2 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.4"/>
+                      <path d="M43.2 62.0 L51.8 62.0 L53.4 73.4 L48.0 71.8 L40.6 73.8 L41.8 66.8 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.55"/>
+                      <path d="M46.2 62.4 H49.6 L49.0 68.4 H46.4 Z" fill="#f8fafc"/>
+                      <rect x="42.4" y="61.6" width="2.2" height="1.4" rx="0.4" fill="#facc15"/><rect x="50.8" y="61.6" width="2.2" height="1.4" rx="0.4" fill="#facc15"/>
+                      <circle cx="47.8" cy="58.4" r="2.8" fill="#f3d4a0"/>
+                      <path d="M40.4 55.6 Q47.8 52.2 55.2 55.6 Q47.8 57.6 40.4 55.6 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
+                      <g class="sword-arm-a" style="transform-origin: 51.2px 64.6px;">
+                        <path d="M51.0 64.2 L55.8 62.6 L56.2 64.2 L51.4 65.8 Z" fill="#1e3a8a"/>
+                        <path d="M55.2 63.2 Q61.2 59.0 65.4 51.4 Q62.8 58.2 56.0 64.2 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.4"/>
+                        <circle cx="55.4" cy="63.4" r="1.3" fill="#ffd700"/>
                       </g>
                     </g>
                     <g>
-                      <path d="M67 63 H75 L76 74 L71 72 L65 74 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.55"/>
-                      <circle cx="71" cy="58.5" r="2.8" fill="#f3d4a0"/>
-                      <path d="M64 55.5 Q71 52 78 55.5 Q71 57 64 55.5 Z" fill="#0f172a" stroke="#facc15" stroke-width="0.5"/>
-                      <g class="sword-arm-b" style="transform-origin: 67px 65px;">
-                        <path d="M67 64.5 L61 62.5 Q57 58 54 51 Q57 58 62 64.5 Z" fill="#ffffff"/>
+                      <path d="M68.4 72.2 L65.4 78.4 L62.8 79.5 L67.6 79.6 L69.8 73.2 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.4"/>
+                      <path d="M73.0 72.2 L75.6 78.4 L78.2 79.5 L73.4 79.6 L71.4 73.2 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.4"/>
+                      <path d="M66.6 61.8 L75.4 61.8 L77.6 73.6 L71.6 71.8 L65.4 73.4 Z" fill="#991b1b" stroke="#f8fafc" stroke-width="0.5"/>
+                      <line x1="67.2" y1="62.2" x2="74.8" y2="71.2" stroke="#f8fafc" stroke-width="1.1"/><line x1="74.8" y1="62.2" x2="67.2" y2="71.2" stroke="#f8fafc" stroke-width="1.1"/>
+                      <circle cx="71.0" cy="58.2" r="2.8" fill="#f3d4a0"/>
+                      <rect x="68.8" y="53.6" width="4.4" height="3.2" rx="0.4" fill="#0f172a" stroke="#facc15" stroke-width="0.4"/>
+                      <g class="sword-arm-b" style="transform-origin: 67.2px 64.6px;">
+                        <path d="M67.4 64.2 L62.6 62.6 L62.2 64.2 L67.0 65.8 Z" fill="#991b1b"/>
+                        <path d="M63.2 63.2 Q57.4 59.0 53.6 51.4 Q56.4 58.2 62.6 64.2 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.4"/>
+                        <circle cx="63.0" cy="63.4" r="1.3" fill="#ffd700"/>
                       </g>
                     </g>
                     <g class="clash-spark" style="transform-origin: 59.5px 54px;">
-                      <line x1="53" y1="49" x2="66" y2="59" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
-                      <line x1="66" y1="49" x2="53" y2="59" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+                      <line x1="52.5" y1="48.8" x2="66.5" y2="59.2" stroke="#fde047" stroke-width="2.0" stroke-linecap="round"/>
+                      <line x1="66.5" y1="48.8" x2="52.5" y2="59.2" stroke="#ffffff" stroke-width="2.0" stroke-linecap="round"/>
+                      <circle cx="59.5" cy="54" r="2.7" fill="#fffbeb"/>
                     </g>
                   </g>
-                  <g class="pirate-runner">
-                    <path class="runner-leg-l" style="transform-origin: 150.5px 71px;" d="M150 71 L147 78 H151 Z" fill="#0f172a"/>
-                    <path class="runner-leg-r" style="transform-origin: 153.5px 71px;" d="M153 71 L156 78 H152 Z" fill="#0f172a"/>
-                    <rect x="148" y="62" width="7.5" height="9.5" rx="1" fill="#1d4ed8" stroke="#facc15" stroke-width="0.45"/>
-                    <circle cx="151.8" cy="58.8" r="2.6" fill="#f3d4a0"/>
+                  <!-- Naval Rigging Climber & Redcoat Deck Runner -->
+                  <g class="rigging-swing lod-micro" style="transform-origin: 121px 44px;">
+                    <path d="M120.5 49 L123 44.5 L121.8 43.8 L119.5 48.4 Z" fill="#f3d4a0"/>
+                    <path d="M117.6 48.2 L122.4 48.6 L121.8 55.6 L117 54.8 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="0.4"/>
+                    <circle cx="120" cy="46.2" r="2.1" fill="#f3d4a0"/>
                   </g>
+                  <g class="pirate-runner">
+                    <path class="runner-leg-l" style="transform-origin: 150.5px 71.2px;" d="M150.0 71.0 L147.2 77.6 L145.4 78.6 L149.4 78.8 L151.6 71.8 Z" fill="#0f172a"/>
+                    <path class="runner-leg-r" style="transform-origin: 153.5px 71.2px;" d="M153.0 71.0 L155.8 77.6 L158.0 78.6 L154.0 78.8 L151.8 71.8 Z" fill="#0f172a"/>
+                    <path d="M148.4 62.2 L155.6 62.2 L156.8 71.8 L152.0 70.4 L147.2 71.8 Z" fill="#991b1b" stroke="#f8fafc" stroke-width="0.45"/>
+                    <circle cx="152.0" cy="58.8" r="2.7" fill="#f3d4a0"/>
+                    <rect x="150.2" y="54.6" width="3.6" height="2.6" rx="0.3" fill="#0f172a"/>
+                    <path d="M155.4 64.4 Q160.4 61.0 163.8 55.6 Q161.4 60.2 156.2 65.4 Z" fill="#e2e8f0"/>
+                  </g>
+                  <path d="M28 84 Q96 112 224 85" fill="none" stroke="rgba(186, 218, 255, 0.36)" stroke-width="1.15" stroke-linecap="round"/>
                 </g>
 
-                <!-- V3 Panic '!' Badge (pops briefly when fleeing Davy Jones!) -->
-                <g id="panic-pirate1" class="panic-badge" transform="translate(132 4)">
-                  <rect x="-5" y="0" width="10" height="16" rx="3" fill="rgba(15, 23, 42, 0.86)" stroke="#f59e0b" stroke-width="1"/>
-                  <line x1="0" y1="3.5" x2="0" y2="10" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="0" cy="13.2" r="1.15" fill="#fde047"/>
+                <!-- V3 Panic '!' Badge (outer SVG positioning + inner CSS animate so translate isn't clobbered!) -->
+                <g transform="translate(132 4)">
+                  <g id="panic-pirate1" class="panic-badge">
+                    <rect x="-5" y="0" width="10" height="16" rx="3" fill="rgba(15, 23, 42, 0.86)" stroke="#f59e0b" stroke-width="1"/>
+                    <line x1="0" y1="3.5" x2="0" y2="10" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="0" cy="13.2" r="1.15" fill="#fde047"/>
+                  </g>
                 </g>
               </svg>
             </div>
@@ -8749,6 +8956,36 @@ html.auth-locked body > *:not(#authGateModal) {
                     <stop offset="0%" stop-color="#aefcff"/>
                     <stop offset="50%" stop-color="#3f5266"/>
                     <stop offset="100%" stop-color="#17202b"/>
+                  </linearGradient>
+                  <!-- Crimson Monsoon Eastern War-Junk Gradients -->
+                  <linearGradient id="cm-hull" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4d2618"/>
+                    <stop offset="46%" stop-color="#29130c"/>
+                    <stop offset="100%" stop-color="#0f0704"/>
+                  </linearGradient>
+                  <linearGradient id="cm-sail" x1="100%" y1="10%" x2="0%" y2="90%">
+                    <stop offset="0%" stop-color="#7f1d1d"/>
+                    <stop offset="50%" stop-color="#b91c1c"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                  <linearGradient id="cm-sail-back" x1="100%" y1="10%" x2="0%" y2="90%">
+                    <stop offset="0%" stop-color="#450a0a" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#991b1b" stop-opacity="0.72"/>
+                  </linearGradient>
+                  <!-- Golden Horizon Sovereign Corsair Gradients -->
+                  <linearGradient id="gh-hull" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#573a19"/>
+                    <stop offset="46%" stop-color="#2e1d0b"/>
+                    <stop offset="100%" stop-color="#120b04"/>
+                  </linearGradient>
+                  <linearGradient id="gh-sail" x1="100%" y1="8%" x2="0%" y2="92%">
+                    <stop offset="0%" stop-color="#fef3c7"/>
+                    <stop offset="46%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#9a3412"/>
+                  </linearGradient>
+                  <linearGradient id="gh-sail-back" x1="100%" y1="10%" x2="0%" y2="90%">
+                    <stop offset="0%" stop-color="#92400e" stop-opacity="0.94"/>
+                    <stop offset="100%" stop-color="#d97706" stop-opacity="0.68"/>
                   </linearGradient>
                 </defs>
 
@@ -8865,109 +9102,249 @@ html.auth-locked body > *:not(#authGateModal) {
                 </g>
                 </g>
 
-                <!-- Variant 1: Crimson Monsoon (Eastern Battened War-Junk) -->
+                <!-- Variant 1: Crimson Monsoon (Imperial Eastern Dread War-Junk — keel aligned at y=108) -->
                 <g class="vessel-variant" data-variant="1" data-vessel-name="Crimson Monsoon" style="display: none;">
-                  <polygon points="35,80 6,62 9,66 36,84" fill="#451a03" stroke="#f59e0b" stroke-width="0.6"/>
-                  <!-- Carved Dragon Prow -->
-                  <path d="M25 81 Q17 72 22 65 Q28 65 32 74 Z" fill="#dc2626" stroke="#facc15" stroke-width="0.6"/>
-                  <rect x="69" y="30" width="4.2" height="47" fill="#29170b"/>
-                  <rect x="122" y="15" width="5" height="62" fill="#29170b"/>
-                  <rect x="176" y="32" width="4.2" height="45" fill="#29170b"/>
+                  <!-- Carved Bowsprit & Jade-Eyed Horned Imperial Sea-Dragon Prow -->
+                  <polygon points="36,80 4,61 7,65 36,84" fill="#3a190d" stroke="#f59e0b" stroke-width="0.65"/>
+                  <path d="M26 81 Q16 72 21 63 Q26 60 32 72 Z" fill="#dc2626" stroke="#facc15" stroke-width="0.65"/>
+                  <path d="M21 63 L17 57 L23 61 M19 69 Q13 70 11 74" fill="none" stroke="#facc15" stroke-width="0.8" stroke-linecap="round"/>
+                  <circle class="cursed-eye-pulse" cx="22.8" cy="66.8" r="1.1" fill="#34d399"/>
+
+                  <!-- Woven Rattan Standing Rigging, Stays & Crow's Nest Lookout -->
+                  <g stroke="rgba(253, 224, 71, 0.30)" stroke-width="0.7">
+                    <line x1="6" y1="62" x2="72" y2="31"/><line x1="72" y1="31" x2="124" y2="15"/>
+                    <line x1="124" y1="15" x2="178" y2="33"/><line x1="178" y1="33" x2="225" y2="62"/>
+                  </g>
+                  <g stroke="rgba(251, 191, 36, 0.25)" stroke-width="0.55">
+                    <line x1="63" y1="76" x2="72" y2="31"/><line x1="81" y1="76" x2="72" y2="31"/>
+                    <line x1="66" y1="65" x2="78" y2="65"/><line x1="68" y1="54" x2="76" y2="54"/>
+                    <line x1="112" y1="76" x2="124" y2="16"/><line x1="136" y1="76" x2="124" y2="16"/>
+                    <line x1="115" y1="64" x2="133" y2="64"/><line x1="118" y1="52" x2="130" y2="52"/><line x1="120" y1="40" x2="128" y2="40"/>
+                    <line x1="168" y1="76" x2="178" y2="33"/><line x1="188" y1="76" x2="178" y2="33"/>
+                    <line x1="171" y1="64" x2="185" y2="64"/>
+                  </g>
+                  <polygon points="70,76 70.5,30 73.5,30 74.2,76" fill="#241108" stroke="#b45309" stroke-width="0.4"/>
+                  <polygon points="122,76 122.5,15 126.5,15 127.2,76" fill="#241108" stroke="#b45309" stroke-width="0.45"/>
+                  <polygon points="176,76 176.5,32 179.5,32 180.2,76" fill="#241108" stroke="#b45309" stroke-width="0.4"/>
+                  <!-- Crow's Nest Watch & War-Banners -->
+                  <rect x="117" y="23" width="15" height="3" rx="0.8" fill="#451a03" stroke="#facc15" stroke-width="0.45"/>
+                  <circle cx="124.5" cy="19.2" r="1.75" fill="#e5c195"/>
+                  <path d="M121 18.6 Q124.5 16.0 128 18.6 Z" fill="#1c1917" stroke="#facc15" stroke-width="0.3"/>
+                  <path d="M123 20.2 L116.5 19.2 L116.7 20.2 L123 21.0 Z" fill="#fbbf24"/>
                   <g class="jolly-flutter" style="transform-origin: 126px 24px;">
-                    <path d="M73 30 L98 34 L90 38.5 L98 43 L73 46 Z" fill="#eab308"/>
-                    <path d="M127 15 L158 19.5 L147 24.5 L156 29.5 L127 34 Z" fill="#dc2626" stroke="#facc15" stroke-width="0.45"/>
-                    <path d="M180 32 L204 36 L195 40.5 L202 45 L180 48 Z" fill="#eab308"/>
+                    <path d="M74 30 L101 34 L92 38.5 L100 43 L74 47 Z" fill="#eab308" stroke="#78350f" stroke-width="0.4"/>
+                    <path d="M126.5 15 L161 19.5 L149 24.5 L159 30 L126.5 34 Z" fill="#dc2626" stroke="#facc15" stroke-width="0.45"/>
+                    <path d="M180 32 L205 36 L196 40.5 L203 45 L180 48 Z" fill="#eab308" stroke="#78350f" stroke-width="0.4"/>
                   </g>
-                  <!-- Lacquer Ironwood Hull & Tall Sweeping Stern Castle -->
-                  <path d="M22 82 Q92 109 224 81 L200 107 L56 107 Z" fill="#2b1710" stroke="#0c0704" stroke-width="0.9"/>
-                  <rect x="34" y="75" width="188" height="8" rx="1" fill="#451a03"/>
-                  <line x1="33" y1="75.5" x2="224" y2="75.5" stroke="#f59e0b" stroke-width="2"/>
-                  <polygon points="174,75 228,62 223,83 174,85" fill="#7f1d1d" stroke="#f59e0b" stroke-width="0.85"/>
-                  <g class="stern-lantern-sway" style="transform-origin: 230px 63px;">
-                    <line x1="230" y1="63" x2="230" y2="69" stroke="#facc15" stroke-width="0.7"/>
-                    <ellipse class="lantern-glow" cx="230" cy="72" rx="3.4" ry="4" fill="#ef4444" stroke="#facc15" stroke-width="0.6"/>
+
+                  <!-- Sculpted Ironwood Planked Hull, Rib Framing, Bronze Shields & Swivel Cannons -->
+                  <path d="M22 83 Q90 110 222 82 L198 108 L58 108 Z" fill="url(#cm-hull)" stroke="#0c0704" stroke-width="0.9"/>
+                  <path d="M36 90 Q122 101 212 89 M48 98 Q126 107 204 97" fill="none" stroke="rgba(250, 204, 21, 0.22)" stroke-width="0.7"/>
+                  <rect x="34" y="76" width="188" height="9" rx="1" fill="#451a03"/>
+                  <line x1="33" y1="76.5" x2="222" y2="76.5" stroke="#f59e0b" stroke-width="2.1"/>
+                  <!-- Dangling Bow Bronze Anchor (above hull plank) -->
+                  <circle cx="44" cy="86" r="1.3" fill="#0c0704" stroke="#fbbf24" stroke-width="0.45"/>
+                  <path d="M44 87 V98 M40.8 95.8 Q44 100.2 47.2 95.8 M41.8 90.2 H46.2" fill="none" stroke="#fbbf24" stroke-width="1.05" stroke-linecap="round" opacity="0.9"/>
+                  <!-- Round Bronze Imperial War Shields along Bulwark -->
+                  <g fill="#d97706" stroke="#fde68a" stroke-width="0.45">
+                    <circle cx="88" cy="80.5" r="2.7"/><circle cx="102" cy="80.5" r="2.7"/>
+                    <circle cx="116" cy="80.5" r="2.7"/><circle cx="130" cy="80.5" r="2.7"/>
+                    <circle cx="144" cy="80.5" r="2.7"/><circle cx="158" cy="80.5" r="2.7"/>
                   </g>
-                  <!-- Ribbed Vermilion Battened Junk Sails -->
-                  <path d="M72 34 L50 40 L48 73 L74 75 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="0.6"/>
-                  <path d="M125 22 L92 29 L90 73 L127 75 Z" fill="#dc2626" stroke="#fde68a" stroke-width="0.7"/>
-                  <path d="M92 38 H125 M91 49 H126 M91 61 H126" stroke="#450a0a" stroke-width="1.3"/>
-                  <circle cx="109" cy="54" r="4.8" fill="none" stroke="#fde047" stroke-width="1.2"/>
-                  <path d="M179 36 L156 42 L154 73 L181 75 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="0.6"/>
-                  <!-- Corsair Duelists -->
+                  <!-- Wheeled Imperial Swivel Cannons -->
+                  <g>
+                    <circle cx="88" cy="95" r="4.6" fill="#180506"/><rect x="81" y="93" width="10" height="3.8" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="116" cy="96" r="4.6" fill="#180506"/><rect x="109" y="94" width="10" height="3.8" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="144" cy="96" r="4.6" fill="#180506"/><rect x="137" y="94" width="10" height="3.8" rx="1" fill="url(#bp-brass)"/>
+                  </g>
+
+                  <!-- Sweeping Pagoda Stern Castle & Tasselled Red Silk Palace Lantern -->
+                  <polygon points="174,76 226,61 222,84 174,86" fill="#7f1d1d" stroke="#facc15" stroke-width="0.9"/>
+                  <rect x="188" y="70" width="5.5" height="5.5" rx="0.6" fill="url(#bp-amber)" stroke="#facc15" stroke-width="0.45"/>
+                  <rect x="197" y="69" width="5.5" height="5.5" rx="0.6" fill="#ef4444" stroke="#facc15" stroke-width="0.45"/>
+                  <rect x="206" y="68" width="5.5" height="5.5" rx="0.6" fill="url(#bp-amber)" stroke="#facc15" stroke-width="0.45"/>
+                  <path d="M225 62 Q230 60 231 64" fill="none" stroke="#facc15" stroke-width="0.9"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 231px 64px;">
+                    <line x1="231" y1="64" x2="231" y2="68.5" stroke="#facc15" stroke-width="0.7"/>
+                    <ellipse class="lantern-glow" cx="231" cy="72" rx="3.4" ry="4.2" fill="#ef4444" stroke="#facc15" stroke-width="0.6"/>
+                    <line x1="231" y1="76.2" x2="231" y2="79.2" stroke="#facc15" stroke-width="0.8"/>
+                  </g>
+
+                  <!-- Dual-Layer Scalloped Battened Vermilion Silk Junk Sails & Imperial Dragon Crest -->
+                  <path d="M77 36 L55 41 L53 72 L78 75 Z" fill="url(#cm-sail-back)"/>
+                  <path d="M130 24 L98 30 L96 72 L131 75 Z" fill="url(#cm-sail-back)"/>
+                  <path d="M183 38 L161 43 L159 72 L185 75 Z" fill="url(#cm-sail-back)"/>
+                  <path fill-rule="evenodd" d="M72 34 L48 40 L47 73 L74 75 L76 64 L68 57 L76 47 Z M59 54 L63 53 L62 58 Z" fill="url(#cm-sail)" stroke="#fca5a5" stroke-width="0.6"/>
+                  <path fill-rule="evenodd" d="M125 21 L90 28 L89 73 L127 75 L129 63 L120 54 L130 43 L123 32 Z M104 42 L109 41 L108 46 Z" fill="url(#cm-sail)" stroke="#fde68a" stroke-width="0.7"/>
+                  <path d="M90 38 H125 M89.5 49 H126 M89.5 61 H126" stroke="#450a0a" stroke-width="1.3"/>
+                  <path fill-rule="evenodd" d="M178 36 L154 42 L153 73 L180 75 L182 64 L174 56 L181 46 Z" fill="url(#cm-sail)" stroke="#fca5a5" stroke-width="0.6"/>
+                  <!-- Golden Dragon Ring Crest -->
+                  <circle cx="108" cy="54" r="4.8" fill="none" stroke="#fde047" stroke-width="1.25"/>
+                  <path d="M105 54 Q108 49.5 111 54 Q108 58.5 105 54 Z" fill="#34d399" opacity="0.85"/>
+
+                  <!-- WARLORD CAPTAIN vs. MASKED CORSAIR LIEUTENANT + RIGGING CLIMBER + DECK RUNNER -->
                   <g>
                     <g>
-                      <rect x="41" y="61" width="7" height="9.5" rx="1" fill="#7f1d1d" stroke="#facc15" stroke-width="0.45"/>
-                      <circle cx="44.5" cy="57.5" r="2.6" fill="#e5c195"/>
-                      <g class="sword-arm-a" style="transform-origin: 47.5px 63px;">
-                        <path d="M47 62.5 L53 60.5 Q57 56 59 50 Q56 56 52 62.5 Z" fill="#fde68a"/>
+                      <path d="M41.6 70.0 L39.0 75.8 L36.8 76.8 L41.0 76.9 L43.2 70.8 Z" fill="#1c1917" stroke="#facc15" stroke-width="0.4"/>
+                      <path d="M46.2 70.0 L48.6 75.8 L51.0 76.8 L46.8 76.9 L44.8 70.8 Z" fill="#1c1917" stroke="#facc15" stroke-width="0.4"/>
+                      <path d="M39.8 60.4 L48.0 60.4 L49.6 71.0 L44.2 69.2 L38.6 71.0 Z" fill="#7f1d1d" stroke="#facc15" stroke-width="0.55"/>
+                      <circle cx="44.1" cy="57.2" r="2.6" fill="#e5c195"/>
+                      <path d="M38.2 55.6 Q44.1 51.8 50.0 55.6 Z" fill="#1c1917" stroke="#facc15" stroke-width="0.45"/>
+                      <g class="sword-arm-a" style="transform-origin: 47.4px 63.0px;">
+                        <path d="M47.2 62.6 L51.4 61.2 L51.8 62.6 L47.6 64.0 Z" fill="#450a0a"/>
+                        <path d="M51.0 61.8 Q56.2 57.6 59.6 50.4 Q57.2 56.8 51.8 62.6 Z" fill="#fde68a" stroke="#ffffff" stroke-width="0.35"/>
                       </g>
                     </g>
                     <g>
-                      <rect x="61" y="61" width="7" height="9.5" rx="1" fill="#1e293b" stroke="#f87171" stroke-width="0.45"/>
-                      <circle cx="64.5" cy="57.5" r="2.6" fill="#e5c195"/>
-                      <g class="sword-arm-b" style="transform-origin: 61px 63px;">
-                        <path d="M61 62.5 L55 60.5 Q51 56 49 50 Q52 56 56 62.5 Z" fill="#e2e8f0"/>
+                      <path d="M61.8 70.0 L59.2 75.8 L57.0 76.8 L61.2 76.9 L63.4 70.8 Z" fill="#1e293b" stroke="#f87171" stroke-width="0.4"/>
+                      <path d="M66.2 70.0 L68.8 75.8 L71.2 76.8 L67.0 76.9 L64.8 70.8 Z" fill="#1e293b" stroke="#f87171" stroke-width="0.4"/>
+                      <path d="M60.2 60.4 L68.2 60.4 L69.8 71.0 L64.4 69.2 L59.0 71.0 Z" fill="#1e293b" stroke="#f87171" stroke-width="0.55"/>
+                      <circle cx="64.3" cy="57.2" r="2.6" fill="#e5c195"/>
+                      <path d="M61.4 56.2 Q64.3 54.0 67.2 56.2 L69.2 57.2 L66.8 57.2 Z" fill="#dc2626"/>
+                      <g class="sword-arm-b" style="transform-origin: 60.8px 63.0px;">
+                        <path d="M61.0 62.6 L56.8 61.2 L56.4 62.6 L60.6 64.0 Z" fill="#334155"/>
+                        <path d="M57.2 61.8 Q52.0 57.6 48.8 50.4 Q51.2 56.8 56.4 62.6 Z" fill="#ffffff" stroke="#fde68a" stroke-width="0.35"/>
                       </g>
                     </g>
-                    <g class="clash-spark" style="transform-origin: 54px 52px;">
-                      <line x1="48" y1="48" x2="60" y2="57" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
-                      <line x1="60" y1="48" x2="48" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <g class="clash-spark" style="transform-origin: 54.2px 52.5px;">
+                      <line x1="47.8" y1="47.8" x2="60.6" y2="57.2" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
+                      <line x1="60.6" y1="47.8" x2="47.8" y2="57.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
                     </g>
                   </g>
+                  <g class="rigging-swing lod-micro" style="transform-origin: 117px 44px;">
+                    <path d="M116.5 48.5 L119 44 L117.8 43.3 L115.5 47.9 Z" fill="#e5c195"/>
+                    <path d="M113.8 47.8 L118.4 48.2 L117.8 54.8 L113.2 54 Z" fill="#7f1d1d" stroke="#facc15" stroke-width="0.4"/>
+                    <circle cx="116" cy="45.8" r="2.0" fill="#e5c195"/>
+                  </g>
+                  <g class="pirate-runner">
+                    <path class="runner-leg-l" style="transform-origin: 146.5px 68.5px;" d="M146.0 68.4 L143.4 74.6 L141.8 75.6 L145.6 75.7 L147.6 69.2 Z" fill="#1c1917"/>
+                    <path class="runner-leg-r" style="transform-origin: 149.5px 68.5px;" d="M149.0 68.4 L151.6 74.6 L153.6 75.6 L149.8 75.7 L147.8 69.2 Z" fill="#1c1917"/>
+                    <path d="M144.4 60.0 L151.4 60.0 L152.4 69.0 L147.8 67.6 L143.2 69.0 Z" fill="#991b1b" stroke="#facc15" stroke-width="0.45"/>
+                    <circle cx="147.8" cy="56.8" r="2.5" fill="#e5c195"/>
+                    <path d="M151.0 62.0 Q155.8 58.6 159.0 53.6 Q156.6 58.0 151.8 63.0 Z" fill="#fde68a"/>
+                  </g>
+                  <path d="M24 84 Q92 109 216 83" fill="none" stroke="rgba(250, 204, 21, 0.28)" stroke-width="1.15" stroke-linecap="round"/>
                 </g>
 
-                <!-- Variant 2: Golden Horizon (Saffron Lateen Corsair Xebec) -->
+                <!-- Variant 2: Golden Horizon (Sovereign Barbary Corsair Xebec — keel aligned at y=108) -->
                 <g class="vessel-variant" data-variant="2" data-vessel-name="Golden Horizon" style="display: none;">
-                  <polygon points="36,80 4,60 7,65 36,84" fill="#713f12" stroke="#fcd34d" stroke-width="0.6"/>
-                  <rect x="74" y="29" width="4" height="48" fill="#422006"/>
-                  <rect x="132" y="18" width="4.6" height="59" fill="#422006"/>
-                  <g class="jolly-flutter" style="transform-origin: 134px 24px;">
-                    <path d="M78 29 L104 33 L95 37.5 L103 42 L78 45 Z" fill="#10b981"/>
-                    <path d="M136 18 L166 22.5 L155 27.5 L164 32.5 L136 37 Z" fill="#059669" stroke="#fcd34d" stroke-width="0.45"/>
+                  <!-- Sculpted Gilded Falcon-Ram Bowsprit & Emerald Finial -->
+                  <polygon points="36,80 3,59 6,64 36,84" fill="#713f12" stroke="#fcd34d" stroke-width="0.65"/>
+                  <path d="M25 81 Q17 72 22 65 Q28 65 32 74 Z" fill="#facc15" stroke="#422006" stroke-width="0.55"/>
+
+                  <!-- Spiderweb Brass Shrouds, Ratline Ladders, Crow's Nest & Crescent Pennants -->
+                  <g stroke="rgba(252, 211, 77, 0.34)" stroke-width="0.72">
+                    <line x1="6" y1="60" x2="73" y2="28"/><line x1="73" y1="28" x2="128" y2="16"/>
+                    <line x1="128" y1="16" x2="180" y2="33"/><line x1="180" y1="33" x2="222" y2="66"/>
                   </g>
-                  <!-- Sleek Desert-Teak & Brass Corsair Hull -->
-                  <path d="M18 82 Q92 108 220 80 L198 106 L54 106 Z" fill="#2c1d0d" stroke="#090d12" stroke-width="0.9"/>
+                  <g stroke="rgba(252, 211, 77, 0.25)" stroke-width="0.55">
+                    <line x1="65" y1="76" x2="73" y2="28"/><line x1="81" y1="76" x2="73" y2="28"/>
+                    <line x1="67" y1="64" x2="79" y2="64"/><line x1="69" y1="53" x2="77" y2="53"/>
+                    <line x1="118" y1="76" x2="128" y2="17"/><line x1="138" y1="76" x2="128" y2="17"/>
+                    <line x1="120" y1="63" x2="136" y2="63"/><line x1="122" y1="50" x2="134" y2="50"/>
+                    <line x1="172" y1="76" x2="180" y2="33"/><line x1="188" y1="76" x2="180" y2="33"/>
+                  </g>
+                  <polygon points="71,76 72,28 75,28 75.5,76" fill="#422006" stroke="#d97706" stroke-width="0.4"/>
+                  <polygon points="126,76 127,16 130.5,16 131,76" fill="#422006" stroke="#d97706" stroke-width="0.45"/>
+                  <polygon points="178,76 178.5,33 181.5,33 182,76" fill="#422006" stroke="#d97706" stroke-width="0.4"/>
+                  <rect x="121" y="23" width="15" height="3" rx="0.8" fill="#422006" stroke="#fcd34d" stroke-width="0.45"/>
+                  <circle cx="128.5" cy="19.2" r="1.75" fill="#e5c195"/>
+                  <ellipse cx="128.5" cy="17.8" rx="2.4" ry="1.2" fill="#f8fafc" stroke="#10b981" stroke-width="0.35"/>
+                  <g class="jolly-flutter" style="transform-origin: 131px 23px;">
+                    <path d="M75 28 L102 32 L93 36.5 L101 41 L75 44 Z" fill="#10b981" stroke="#fcd34d" stroke-width="0.4"/>
+                    <path d="M130.5 16 L163 20.5 L151 25.5 L161 31 L130.5 35 Z" fill="#059669" stroke="#fcd34d" stroke-width="0.45"/>
+                    <path d="M181.5 33 L206 37 L197 41.5 L204 46 L181.5 49 Z" fill="#10b981" stroke="#fcd34d" stroke-width="0.4"/>
+                  </g>
+
+                  <!-- Polished Desert-Teak & Emerald Arabesque Hull (bottom at y=108 matching Silent Mary!) -->
+                  <path d="M22 83 Q90 110 222 82 L198 108 L58 108 Z" fill="url(#gh-hull)" stroke="#090d12" stroke-width="0.9"/>
+                  <path d="M35 89 Q122 100 212 88 M47 97 Q126 106 204 96" fill="none" stroke="rgba(252, 211, 77, 0.24)" stroke-width="0.7"/>
                   <path d="M32 88 Q122 99 214 87" fill="none" stroke="#10b981" stroke-width="2.2"/>
-                  <rect x="34" y="75" width="186" height="7.5" rx="1" fill="#422006"/>
-                  <line x1="33" y1="75.5" x2="220" y2="75.5" stroke="#fcd34d" stroke-width="1.9"/>
-                  <polygon points="174,75 222,66 219,83 174,85" fill="#1c1917" stroke="#fcd34d" stroke-width="0.85"/>
-                  <g class="stern-lantern-sway" style="transform-origin: 226px 68px;">
-                    <circle class="lantern-glow" cx="226" cy="74" r="2.6" fill="#fbbf24" stroke="#78350f" stroke-width="0.6"/>
+                  <rect x="34" y="76" width="188" height="8" rx="1" fill="#422006"/>
+                  <line x1="33" y1="76.5" x2="222" y2="76.5" stroke="#fcd34d" stroke-width="2.0"/>
+                  <!-- Dangling Brass Corsair Anchor (above hull plank) -->
+                  <circle cx="44" cy="86" r="1.3" fill="#120b04" stroke="#fcd34d" stroke-width="0.45"/>
+                  <path d="M44 87 V98 M40.8 95.8 Q44 100.2 47.2 95.8 M41.8 90.2 H46.2" fill="none" stroke="#fcd34d" stroke-width="1.05" stroke-linecap="round" opacity="0.9"/>
+                  <!-- Moorish Star-Window Stern Gallery & Pierced Incense Lantern -->
+                  <polygon points="174,76 224,66 221,84 174,86" fill="#1c1917" stroke="#fcd34d" stroke-width="0.9"/>
+                  <path d="M188 75 C188 70.5, 194 70.5, 194 75 L194 78 H188 Z" fill="#34d399" stroke="#fcd34d" stroke-width="0.45"/>
+                  <path d="M197 74 C197 69.5, 203 69.5, 203 74 L203 77 H197 Z" fill="#fbbf24" stroke="#fcd34d" stroke-width="0.45"/>
+                  <path d="M206 73 C206 68.5, 212 68.5, 212 73 L212 76 H206 Z" fill="#34d399" stroke="#fcd34d" stroke-width="0.45"/>
+                  <path d="M223 67 Q228 65 230 69" fill="none" stroke="#fcd34d" stroke-width="0.9"/>
+                  <g class="stern-lantern-sway" style="transform-origin: 230px 69px;">
+                    <line x1="230" y1="69" x2="230" y2="73" stroke="#fcd34d" stroke-width="0.7"/>
+                    <polygon points="227.5,73 232.5,73 231.5,78.5 228.5,78.5" fill="#fbbf24" stroke="#78350f" stroke-width="0.55"/>
+                    <circle class="lantern-glow" cx="230" cy="75.5" r="2.0" fill="#fef08a"/>
                   </g>
-                  <!-- Sweeping Triangular Lateen Saffron Sails -->
-                  <line x1="42" y1="68" x2="102" y2="28" stroke="#92400e" stroke-width="1.6"/>
-                  <path d="M44 67 Q74 62 98 31 Q82 68 74 75 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="0.65"/>
-                  <line x1="100" y1="66" x2="176" y2="22" stroke="#92400e" stroke-width="1.8"/>
-                  <path d="M102 65 Q142 58 172 25 Q150 68 134 75 Z" fill="#d97706" stroke="#fde68a" stroke-width="0.7"/>
-                  <path d="M138 47 A5 5 0 1 0 144 55 A4 4 0 0 1 138 47 Z" fill="#fef3c7" opacity="0.88"/>
-                  <!-- Corsair Scimitar Crew -->
+                  <!-- Engraved Brass Deck Culverins -->
+                  <g>
+                    <circle cx="88" cy="95" r="4.6" fill="#17120c"/><rect x="81" y="93" width="10" height="3.8" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="116" cy="96" r="4.6" fill="#17120c"/><rect x="109" y="94" width="10" height="3.8" rx="1" fill="url(#bp-brass)"/>
+                    <circle cx="144" cy="96" r="4.6" fill="#17120c"/><rect x="137" y="94" width="10" height="3.8" rx="1" fill="url(#bp-brass)"/>
+                  </g>
+
+                  <!-- Dual-Layer Sweeping Triangular Lateen Sunset-Saffron Sails & Emerald Crescent Crest -->
+                  <line x1="42" y1="69" x2="103" y2="27" stroke="#92400e" stroke-width="1.6"/>
+                  <path d="M47 68 Q77 62 101 30 Q86 68 77 75 Z" fill="url(#gh-sail-back)"/>
+                  <path d="M43 67 Q73 62 98 30 Q81 68 73 75 Z" fill="url(#gh-sail)" stroke="#fef3c7" stroke-width="0.65"/>
+                  <line x1="99" y1="67" x2="177" y2="21" stroke="#92400e" stroke-width="1.8"/>
+                  <path d="M106 66 Q146 58 175 24 Q153 68 137 75 Z" fill="url(#gh-sail-back)"/>
+                  <path d="M101 65 Q141 58 171 24 Q149 68 133 75 Z" fill="url(#gh-sail)" stroke="#fde68a" stroke-width="0.7"/>
+                  <path d="M137 46 A5 5 0 1 0 143 54 A4 4 0 0 1 137 46 Z" fill="#fef3c7" opacity="0.92"/>
+                  <line x1="158" y1="66" x2="214" y2="33" stroke="#92400e" stroke-width="1.5"/>
+                  <path d="M160 65 Q188 60 211 35 Q194 68 182 75 Z" fill="url(#gh-sail)" stroke="#fef3c7" stroke-width="0.55"/>
+
+                  <!-- JEWELLED CORSAIR ADMIRAL vs. SHIELD-MATE + RIGGING CLIMBER + DECK RUNNER -->
                   <g>
                     <g>
-                      <rect x="42" y="61" width="7" height="9.5" rx="1" fill="#065f46" stroke="#fcd34d" stroke-width="0.45"/>
-                      <circle cx="45.5" cy="57.5" r="2.6" fill="#e5c195"/>
-                      <g class="sword-arm-a" style="transform-origin: 48.5px 63px;">
-                        <path d="M48 62.5 L54 60.5 Q58 56 60 50 Q57 56 53 62.5 Z" fill="#fef08a"/>
+                      <path d="M41.6 70.0 L39.0 75.8 L36.8 76.8 L41.0 76.9 L43.2 70.8 Z" fill="#1c1917" stroke="#fcd34d" stroke-width="0.4"/>
+                      <path d="M46.2 70.0 L48.6 75.8 L51.0 76.8 L46.8 76.9 L44.8 70.8 Z" fill="#1c1917" stroke="#fcd34d" stroke-width="0.4"/>
+                      <path d="M39.8 60.4 L48.0 60.4 L49.6 71.0 L44.2 69.2 L38.6 71.0 Z" fill="#065f46" stroke="#fcd34d" stroke-width="0.55"/>
+                      <circle cx="44.1" cy="57.2" r="2.6" fill="#e5c195"/>
+                      <ellipse cx="44.1" cy="55.2" rx="3.4" ry="1.8" fill="#f8fafc" stroke="#10b981" stroke-width="0.45"/>
+                      <g class="sword-arm-a" style="transform-origin: 47.4px 63.0px;">
+                        <path d="M47.2 62.6 L51.4 61.2 L51.8 62.6 L47.6 64.0 Z" fill="#047857"/>
+                        <path d="M51.0 61.8 Q56.2 57.6 59.6 50.4 Q57.2 56.8 51.8 62.6 Z" fill="#fef08a" stroke="#ffffff" stroke-width="0.35"/>
                       </g>
                     </g>
                     <g>
-                      <rect x="61" y="61" width="7" height="9.5" rx="1" fill="#7c2d12" stroke="#fcd34d" stroke-width="0.45"/>
-                      <circle cx="64.5" cy="57.5" r="2.6" fill="#e5c195"/>
-                      <g class="sword-arm-b" style="transform-origin: 61px 63px;">
-                        <path d="M61 62.5 L55 60.5 Q51 56 49 50 Q52 56 56 62.5 Z" fill="#e2e8f0"/>
+                      <path d="M61.8 70.0 L59.2 75.8 L57.0 76.8 L61.2 76.9 L63.4 70.8 Z" fill="#1e293b" stroke="#fcd34d" stroke-width="0.4"/>
+                      <path d="M66.2 70.0 L68.8 75.8 L71.2 76.8 L67.0 76.9 L64.8 70.8 Z" fill="#1e293b" stroke="#fcd34d" stroke-width="0.4"/>
+                      <path d="M60.2 60.4 L68.2 60.4 L69.8 71.0 L64.4 69.2 L59.0 71.0 Z" fill="#7c2d12" stroke="#fcd34d" stroke-width="0.55"/>
+                      <circle cx="64.3" cy="57.2" r="2.6" fill="#e5c195"/>
+                      <path d="M61.4 56.2 Q64.3 54.0 67.2 56.2 L69.2 57.2 L66.8 57.2 Z" fill="#059669"/>
+                      <g class="sword-arm-b" style="transform-origin: 60.8px 63.0px;">
+                        <path d="M61.0 62.6 L56.8 61.2 L56.4 62.6 L60.6 64.0 Z" fill="#92400e"/>
+                        <path d="M57.2 61.8 Q52.0 57.6 48.8 50.4 Q51.2 56.8 56.4 62.6 Z" fill="#ffffff" stroke="#fde68a" stroke-width="0.35"/>
                       </g>
                     </g>
-                    <g class="clash-spark" style="transform-origin: 54.5px 52px;">
-                      <line x1="48" y1="48" x2="61" y2="57" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
-                      <line x1="61" y1="48" x2="48" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <g class="clash-spark" style="transform-origin: 54.2px 52.5px;">
+                      <line x1="47.8" y1="47.8" x2="60.6" y2="57.2" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>
+                      <line x1="60.6" y1="47.8" x2="47.8" y2="57.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
                     </g>
                   </g>
+                  <g class="rigging-swing lod-micro" style="transform-origin: 121px 44px;">
+                    <path d="M120.5 48.5 L123 44 L121.8 43.3 L119.5 47.9 Z" fill="#e5c195"/>
+                    <path d="M117.8 47.8 L122.4 48.2 L121.8 54.8 L117.2 54 Z" fill="#065f46" stroke="#fcd34d" stroke-width="0.4"/>
+                    <circle cx="120" cy="45.8" r="2.0" fill="#e5c195"/>
+                  </g>
+                  <g class="pirate-runner">
+                    <path class="runner-leg-l" style="transform-origin: 146.5px 68.5px;" d="M146.0 68.4 L143.4 74.6 L141.8 75.6 L145.6 75.7 L147.6 69.2 Z" fill="#1c1917"/>
+                    <path class="runner-leg-r" style="transform-origin: 149.5px 68.5px;" d="M149.0 68.4 L151.6 74.6 L153.6 75.6 L149.8 75.7 L147.8 69.2 Z" fill="#1c1917"/>
+                    <path d="M144.4 60.0 L151.4 60.0 L152.4 69.0 L147.8 67.6 L143.2 69.0 Z" fill="#047857" stroke="#fcd34d" stroke-width="0.45"/>
+                    <circle cx="147.8" cy="56.8" r="2.5" fill="#e5c195"/>
+                    <path d="M151.0 62.0 Q155.8 58.6 159.0 53.6 Q156.6 58.0 151.8 63.0 Z" fill="#fef08a"/>
+                  </g>
+                  <path d="M24 84 Q92 109 216 83" fill="none" stroke="rgba(252, 211, 77, 0.30)" stroke-width="1.15" stroke-linecap="round"/>
                 </g>
 
-                <!-- V3 Panic '!' Badge (pops briefly when fleeing Davy Jones!) -->
-                <g id="panic-ghost1" class="panic-badge" transform="translate(124 2)">
-                  <rect x="-5" y="0" width="10" height="16" rx="3" fill="rgba(15, 23, 42, 0.86)" stroke="#5eead4" stroke-width="1"/>
-                  <line x1="0" y1="3.5" x2="0" y2="10" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="0" cy="13.2" r="1.15" fill="#a7f3d0"/>
+                <!-- V3 Panic '!' Badge (outer SVG translate + inner CSS animate so translate isn't clobbered!) -->
+                <g transform="translate(124 2)">
+                  <g id="panic-ghost1" class="panic-badge">
+                    <rect x="-5" y="0" width="10" height="16" rx="3" fill="rgba(15, 23, 42, 0.86)" stroke="#5eead4" stroke-width="1"/>
+                    <line x1="0" y1="3.5" x2="0" y2="10" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="0" cy="13.2" r="1.15" fill="#a7f3d0"/>
+                  </g>
                 </g>
               </svg>
             </div>
@@ -13970,7 +14347,9 @@ html.auth-locked body > *:not(#authGateModal) {
     var sunR = arenaH < 95 ? 7.5 : 10.5;
     var haloR = arenaH < 95 ? 20 : 28;
     var rayOuterR = arenaH < 95 ? 18 : 25;
-    var sunX = arenaW * (0.78 - dayArcT * 0.14);
+    var coveW = arenaW <= 480 ? 130 : (arenaW <= 768 ? 152 : 318);
+    var maxSunX = Math.max(arenaW * 0.45, arenaW - coveW - haloR * 0.65);
+    var sunX = clamp(arenaW * (0.78 - dayArcT * 0.14), haloR + 12, maxSunX);
     var minSunY = haloR + 3;
     var maxSunY = Math.max(minSunY + 4, horizonY - 12);
     var sunY = clamp((horizonY - 10) - sunArcSin * (horizonY * 0.32), minSunY, maxSunY);
@@ -14019,6 +14398,10 @@ html.auth-locked body > *:not(#authGateModal) {
     var vis = sg.alpha * (1 - state.squall * 0.72);
     if (!sg.isDayArc || vis <= 0.02) return;
     ctx.save();
+    // Clip above horizon mist so dawn/dusk solar halo & rays never bleed into the ocean band
+    ctx.beginPath();
+    ctx.rect(0, 0, arenaW, horizonY + 2);
+    ctx.clip();
     // Soft outer radial halo bounded strictly inside [0, horizonY]
     var halo = ctx.createRadialGradient(sg.x, sg.y, 1, sg.x, sg.y, sg.haloR);
     halo.addColorStop(0, 'rgba(255, 244, 196,' + (0.70 * vis).toFixed(3) + ')');
@@ -14358,12 +14741,27 @@ html.auth-locked body > *:not(#authGateModal) {
   }
   for (var si = 0; si < ships.length; si++) applyShipFacing(ships[si]);
 
+  function getHalfW(s) {
+    if (!s) return 84;
+    if (arenaW <= 480) return s.isDutchman ? 65 : (s.id === 'pirate1' ? 51 : 50);
+    if (arenaW <= 768) return s.isDutchman ? 71 : (s.id === 'pirate1' ? 57 : 56);
+    return s.halfW;
+  }
+
+  function getShipWaterY(s) {
+    if (!s) return arenaH * 0.7;
+    var frac = s.isDutchman ? 0.75 : (s.id === 'pirate1' ? 0.72 : 0.67);
+    return Math.min(arenaH - 3, arenaH * frac);
+  }
+
   function fireCannon(shooter, targetX) {
     var dir = shooter.dir;
-    var muzzleX = shooter.x + dir * (shooter.halfW * 0.62);
-    var muzzleY = arenaH * shooter.lane.yFrac - 14;
+    var hw = getHalfW(shooter);
+    var wy = getShipWaterY(shooter);
+    var muzzleX = shooter.x + dir * (hw * 0.62);
+    var muzzleY = wy - (arenaH < 95 ? 12 : 17);
     var landX = targetX !== undefined ? targetX : (muzzleX + dir * (110 + Math.random() * 70));
-    var landY = arenaH * shooter.lane.yFrac + 3;
+    var landY = wy + 1;
     var flightT = 0.68 + Math.random() * 0.22;
     var g = 195;
     var vx = (landX - muzzleX) / flightT;
@@ -14387,7 +14785,7 @@ html.auth-locked body > *:not(#authGateModal) {
     }
     spawnParticle(3, muzzleX, muzzleY - 2, dir * 18, -14, 0.9, 9);
     playBoom(shooter.isDutchman ? 85 : 115, 0.38, 0.16);
-    if (shooter.id === 'pirate1') triggerMonkeyHop();
+    if (shooter.id === 'pirate1' && shooter.variantIndex === 0) triggerMonkeyHop();
     if (muzzleX > arenaW * 0.45) triggerCrowScatter(4800);
   }
 
@@ -14456,7 +14854,7 @@ html.auth-locked body > *:not(#authGateModal) {
     kraken.slamHitFired = false;
     kraken.sinkTriggered = false;
     kraken.sinkAttack = !!(targetShip && !targetShip.isDutchman && (forceFullMaw || Math.random() < 0.8));
-    kraken.waterY = targetShip ? (arenaH * targetShip.lane.yFrac + 2) : (arenaH * 0.76);
+    kraken.waterY = targetShip ? getShipWaterY(targetShip) : (arenaH * 0.74);
     var specs = [
       { layer: 'back',  ox: -34, len: 62, rad: 8.4, lean: -0.56, delay: 0.14, freq: 3.1, ph: 0.4, grabber: false },
       { layer: 'back',  ox:  32, len: 66, rad: 8.6, lean:  0.60, delay: 0.22, freq: 2.9, ph: 2.1, grabber: false },
@@ -14567,6 +14965,8 @@ html.auth-locked body > *:not(#authGateModal) {
         triggerEvent('DUTCHMAN_OVERRIDE');
         return;
       }
+      fd2.engagedShipId = null;
+      fd2.hadEncounter = false;
       fd2.state = 'SUBMERGING';
       fd2.stateTimer = 0;
       state.squallTarget = 0.65;
@@ -14578,30 +14978,39 @@ html.auth-locked body > *:not(#authGateModal) {
     }
 
     if (name === 'KRAKEN_BREACH') {
+      var kMin = Math.min(90, arenaW * 0.18);
+      var kMax = Math.max(kMin + 30, coveGuard - (arenaW <= 480 ? 22 : 60));
       var prey = null;
       for (var ki = 0; ki < ships.length; ki++) {
-        if (!ships[ki].isDutchman && ships[ki].state !== 'OFFSCREEN' && ships[ki].state !== 'SINKING' && ships[ki].x > 120 && ships[ki].x < coveGuard - 60) {
+        if (!ships[ki].isDutchman && ships[ki].state !== 'OFFSCREEN' && ships[ki].state !== 'SINKING' && ships[ki].x > kMin && ships[ki].x < kMax) {
           prey = ships[ki]; break;
         }
       }
-      var kx = prey ? clamp(prey.x + prey.dir * 24, 110, Math.max(160, coveGuard - 60)) : safeX;
+      var kx = prey ? clamp(prey.x + prey.dir * 24, kMin, kMax) : safeX;
       startKrakenSequence(kx, prey, true);
-      state.seaStateTarget = 1.52;
-      activeEvent = { name: 'KRAKEN_BREACH', t: 0, dur: 7.2 };
-      playBoom(52, 0.9, 0.22);
-      state.activeEventLabel = 'Release the Kraken!'; if (hudEv) hudEv.textContent = 'Release the Kraken!';
+      if (kraken.state === 'TELEGRAPH' || kraken.state === 'SLAM') {
+        state.seaStateTarget = 1.52;
+        activeEvent = { name: 'KRAKEN_BREACH', t: 0, dur: 7.2 };
+        playBoom(52, 0.9, 0.22);
+        state.activeEventLabel = 'Release the Kraken!'; if (hudEv) hudEv.textContent = 'Release the Kraken!';
+      }
       return;
     }
 
     if (name === 'JACK_DINGHY') {
+      var pearl = getShip('pirate1');
+      if (pearl && pearl.variantIndex !== 0) {
+        if (pearl.elCarrier) pearl.elCarrier.setAttribute('data-jack-aboard', 'true');
+        return;
+      }
       jackDinghy.active = true;
       jackDinghy.dir = Math.random() < 0.7 ? 1 : -1;
       jackDinghy.x = jackDinghy.dir > 0 ? -40 : (coveGuard + 30);
       jackDinghy.t = 0;
       jackDinghy.dur = 19;
       jackDinghy.mode = Math.random() < 0.72 ? 'heroic' : 'bailing';
-      var pearl = getShip('pirate1');
       if (pearl && pearl.elCarrier) pearl.elCarrier.setAttribute('data-jack-aboard', 'false');
+      activeEvent = { name: 'JACK_DINGHY', t: 0, dur: 6.5 };
       state.activeEventLabel = 'Captain Jack Sparrow Adrift'; if (hudEv) hudEv.textContent = 'Captain Jack Sparrow Adrift';
       return;
     }
@@ -14610,6 +15019,7 @@ html.auth-locked body > *:not(#authGateModal) {
       soulFerry.active = true; soulFerry.t = 0; soulFerry.dur = 15;
       powderKeg.active = true; powderKeg.exploded = false; powderKeg.expT = 0;
       powderKeg.dir = -1; powderKeg.x = coveGuard - 20;
+      activeEvent = { name: 'SOUL_FERRY', t: 0, dur: 6.5 };
       state.activeEventLabel = 'Souls Beneath & Powder Keg'; if (hudEv) hudEv.textContent = 'Souls Beneath & Powder Keg';
       return;
     }
@@ -14646,12 +15056,21 @@ html.auth-locked body > *:not(#authGateModal) {
 
     if (name === 'BROADSIDE_DUEL') {
       var p1 = getShip('pirate1'), g1 = getShip('ghost1');
-      p1.state = 'CRUISING'; p1.dir = 1; applyShipFacing(p1); p1.x = arenaW * 0.28;
-      g1.state = 'CRUISING'; g1.dir = -1; applyShipFacing(g1); g1.x = arenaW * 0.56;
-      setShipCrewState(p1, 'duel', 7.5);
-      setShipCrewState(g1, 'duel', 7.5);
-      fireCannon(p1, g1.x - 10);
-      setTimeout(function () { fireCannon(g1, p1.x + 12); }, 280);
+      if (p1.state !== 'SINKING') {
+        p1.state = 'CRUISING'; p1.dir = 1; applyShipFacing(p1); p1.x = arenaW * 0.28;
+        p1.clipBottomPct = 0; p1.yOffset = 0; p1.breachTilt = 0; p1.damage = 0; p1.sunkByKraken = false;
+        setShipCrewState(p1, 'duel', 7.5);
+      }
+      if (g1.state !== 'SINKING') {
+        g1.state = 'CRUISING'; g1.dir = -1; applyShipFacing(g1); g1.x = arenaW * 0.56;
+        g1.clipBottomPct = 0; g1.yOffset = 0; g1.breachTilt = 0; g1.damage = 0; g1.sunkByKraken = false;
+        setShipCrewState(g1, 'duel', 7.5);
+      }
+      if (p1.state !== 'SINKING' && g1.state !== 'SINKING') {
+        fireCannon(p1, g1.x - 10);
+        setTimeout(function () { if (g1.state !== 'OFFSCREEN' && g1.state !== 'SINKING') fireCannon(g1, p1.x + 12); }, 280);
+      }
+      activeEvent = { name: 'BROADSIDE_DUEL', t: 0, dur: 6.5 };
       state.activeEventLabel = 'Broadside Cannon Skirmish'; if (hudEv) hudEv.textContent = 'Broadside Cannon Skirmish';
       return;
     }
@@ -14675,16 +15094,19 @@ html.auth-locked body > *:not(#authGateModal) {
         vx: 260, vy: 58, life: 0.75, maxLife: 0.75
       });
       cursedBottle.active = true; cursedBottle.x = -12;
+      activeEvent = { name: 'SKY_FLOCK', t: 0, dur: 5.5 };
       state.activeEventLabel = 'Cursed Flock & Shooting Star'; if (hudEv) hudEv.textContent = 'Cursed Flock & Shooting Star';
     }
   }
 
   function pickAutoEvent() {
     var h = getActiveHour();
-    var pool = ['SQUALL_LIGHTNING', 'MAELSTROM', 'SKY_FLOCK', 'DUTCHMAN_OVERRIDE', 'BROADSIDE_DUEL', 'JACK_DINGHY'];
+    var pool = ['SQUALL_LIGHTNING', 'MAELSTROM', 'SKY_FLOCK', 'BROADSIDE_DUEL'];
+    if (getShip('pirate1').variantIndex === 0) pool.push('JACK_DINGHY');
     if (h >= 17.5 && h <= 19.6) pool.push('GREEN_FLASH', 'GREEN_FLASH');
     var fd = getShip('dutchman');
-    if (fd.state === 'CRUISING') pool.push('DUTCHMAN_SUBMERGE');
+    if (fd.state === 'OFFSCREEN') pool.push('DUTCHMAN_OVERRIDE');
+    else if (fd.state === 'CRUISING') pool.push('DUTCHMAN_SUBMERGE');
     var choice = pool[Math.floor(Math.random() * pool.length)];
     triggerEvent(choice);
   }
@@ -14766,7 +15188,9 @@ html.auth-locked body > *:not(#authGateModal) {
   var bioHead = 0;
 
   headerOuterEl.addEventListener('pointermove', function (e) {
+    if (!isDashboardTab()) return;
     var rect = arena.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
     var nx = e.clientX - rect.left;
     var ny = e.clientY - rect.top;
     ptr.vx = ptr.active ? (nx - ptr.x) : 0;
@@ -14870,11 +15294,12 @@ html.auth-locked body > *:not(#authGateModal) {
     for (var i = 0; i < ships.length; i++) {
       var s = ships[i];
       if (s.state === 'OFFSCREEN' || s.clipBottomPct > 82) continue;
-      var wy = arenaH * s.lane.yFrac + s.h * 0.55 + 2;
+      var hw = getHalfW(s);
+      var wy = getShipWaterY(s) + s.h * 0.55;
       ctx.save();
       ctx.translate(s.x, wy);
       ctx.rotate(s.p * 0.012);
-      ctx.scale(s.halfW * 0.92 * s.lane.scale, 6.2 * s.lane.scale);
+      ctx.scale(hw * 0.92 * s.lane.scale, 6.2 * s.lane.scale);
       ctx.beginPath();
       ctx.arc(0, 0, 1, 0, Math.PI * 2);
       ctx.fillStyle = gradCache.keelAO;
@@ -14892,8 +15317,9 @@ html.auth-locked body > *:not(#authGateModal) {
       // Draw bow-wave spray curl when bow plunges into wave trough or ship is fleeing fast
       var intensity = Math.max(s.vh > 0.08 ? clamp((s.vh - 0.08) * 1.4, 0, 1) : 0, s.state === 'FLEEING' ? 0.65 : 0);
       if (intensity < 0.12) continue;
-      var bowX = s.x + s.dir * (s.halfW * 0.72 * s.lane.scale);
-      var bowY = arenaH * s.lane.yFrac + s.h * 0.55 + 1;
+      var hw = getHalfW(s);
+      var bowX = s.x + s.dir * (hw * 0.72 * s.lane.scale);
+      var bowY = getShipWaterY(s) + s.h * 0.55 - 1;
       var curlH = (4.2 + intensity * 6.5) * s.lane.scale;
       var curlW = (6.8 + intensity * 8.0) * s.lane.scale;
 
@@ -15029,6 +15455,7 @@ html.auth-locked body > *:not(#authGateModal) {
   }
 
   function sizeCanvases() {
+    if (arena.clientHeight === 0 || arena.clientWidth === 0) return;
     arenaW = arena.clientWidth || window.innerWidth || 1400;
     arenaH = arena.clientHeight || 122;
     horizonY = Math.round(arenaH * 0.56);
@@ -15231,13 +15658,16 @@ html.auth-locked body > *:not(#authGateModal) {
 
   /* Quadratic Perspective Specular Glints (GPT-6.3 Astra 021 pattern) */
   function drawGlitterColumn(ctx, t, pal) {
-    var lightX = state.isDayArc && state.sunX ? state.sunX : arenaW * 0.76;
-    var waterH = arenaH - horizonY;
+    var coveW = arenaW <= 480 ? 130 : (arenaW <= 768 ? 152 : 318);
+    var nightX = Math.min(arenaW - coveW - 26, arenaW * 0.74);
+    var lightX = state.isDayArc && state.sunX ? state.sunX : Math.max(arenaW * 0.35, nightX);
+    var waterTop = horizonY + 7;
+    var waterH = Math.max(8, arenaH - waterTop);
     var rows = 8;
     ctx.save();
     for (var r = 0; r < rows; r++) {
       var q = Math.pow((r + 0.5) / rows, 1.85); // Quadratic perspective foreshortening
-      var ry = horizonY + 3 + q * (waterH - 6);
+      var ry = waterTop + q * (waterH - 3);
       var spread = 24 + q * 68;
       for (var k = -2; k <= 2; k++) {
         var gx = lightX + k * (spread * 0.34) + Math.sin(t * (1.1 + r * 0.2) + k * 2.3) * 6;
@@ -15283,9 +15713,10 @@ html.auth-locked body > *:not(#authGateModal) {
     for (var i = 0; i < ships.length; i++) {
       var s = ships[i];
       if (s.state === 'OFFSCREEN') continue;
-      var wyBase = arenaH * s.lane.yFrac + 2;
-      var bowX = s.x + s.dir * (s.halfW * 0.72);
-      var sternX = s.x - s.dir * (s.halfW * 0.72);
+      var hw = getHalfW(s);
+      var wyBase = getShipWaterY(s);
+      var bowX = s.x + s.dir * (hw * 0.72);
+      var sternX = s.x - s.dir * (hw * 0.72);
 
       // Kelvin V-wake arms
       ctx.save();
@@ -15305,7 +15736,9 @@ html.auth-locked body > *:not(#authGateModal) {
 
       // 10-strip tapered water reflection of stern lantern / cursed cabin
       if (pal.lantern > 0.1 || s.isDutchman) {
-        var refCol = s.isDutchman ? [45, 212, 191] : (s.id === 'ghost1' ? [126, 249, 255] : [255, 204, 92]);
+        var refCol = s.isDutchman ? [45, 212, 191]
+          : (s.id === 'ghost1' ? (s.variantIndex === 1 ? [239, 68, 68] : (s.variantIndex === 2 ? [251, 191, 36] : [126, 249, 255]))
+          : (s.variantIndex === 1 ? [249, 115, 22] : [255, 204, 92]));
         var refAlpha = s.isDutchman ? 0.72 : pal.lantern * 0.62;
         for (var r = 0; r < 10; r++) {
           var ry = wyBase + 2 + r * 2.1;
@@ -15822,7 +16255,7 @@ html.auth-locked body > *:not(#authGateModal) {
     var env = Math.sin(u * Math.PI);
     var rMax = 48 * env;
     if (rMax < 3) return;
-    var cx = maelstrom.x, cy = maelstrom.y;
+    var cx = maelstrom.x, cy = clamp(maelstrom.y, horizonY + 8, arenaH - 4);
 
     ctx.save();
     var core = ctx.createRadialGradient(cx, cy, 2, cx, cy, rMax);
@@ -15960,6 +16393,9 @@ html.auth-locked body > *:not(#authGateModal) {
       }
     }
 
+    // Reset per-frame speed multipliers BEFORE Kraken & anti-overlap logic
+    for (var ai = 0; ai < ships.length; ai++) ships[ai].speedScale = 1.0;
+
     // --- INDEPENDENT KRAKEN STATE MACHINE & HULL-GRAB PHYSICS ---
     kraken.scale = arenaH < 95 ? 0.66 : 1.0;
     for (var kri = kraken.ripples.length - 1; kri >= 0; kri--) {
@@ -15976,28 +16412,36 @@ html.auth-locked body > *:not(#authGateModal) {
       kraken.cooldown -= dt;
       if (kraken.cooldown <= 0) {
         var kGuard = arenaW - (arenaW <= 768 ? 160 : 330);
+        var kMinX = Math.min(90, arenaW * 0.18);
+        var kMaxX = Math.max(kMinX + 30, kGuard - (arenaW <= 480 ? 22 : 60));
         var prey = null;
         for (var ksi = 0; ksi < ships.length; ksi++) {
-          if (!ships[ksi].isDutchman && ships[ksi].state !== 'OFFSCREEN' && ships[ksi].state !== 'SINKING' && ships[ksi].x > 120 && ships[ksi].x < kGuard - 60) {
+          if (!ships[ksi].isDutchman && ships[ksi].state !== 'OFFSCREEN' && ships[ksi].state !== 'SINKING' && ships[ksi].x > kMinX && ships[ksi].x < kMaxX) {
             prey = ships[ksi]; break;
           }
         }
-        var kx = prey ? clamp(prey.x + prey.dir * 24, 110, Math.max(160, kGuard - 60)) :
-          clamp(arenaW * (0.22 + Math.random() * 0.42), 110, Math.max(160, kGuard - 60));
+        var kx = prey ? clamp(prey.x + prey.dir * 24, kMinX, kMaxX) :
+          clamp(arenaW * (0.22 + Math.random() * 0.36), kMinX, kMaxX);
         startKrakenSequence(kx, prey, Math.random() < 0.78);
         kraken.cooldown = 16 + Math.random() * 12;
       }
     } else {
       kraken.t += dt;
       kraken.mawPulse += dt * 4.5;
-      // Dynamically lock onto nearest non-Dutchman prey within 140px
-      var nearest = null, bestD = 140;
-      for (var ksj = 0; ksj < ships.length; ksj++) {
-        if (ships[ksj].isDutchman || ships[ksj].state === 'OFFSCREEN' || ships[ksj].state === 'SINKING') continue;
-        var kd = Math.abs(ships[ksj].x - kraken.x);
-        if (kd < bestD) { bestD = kd; nearest = ships[ksj]; }
+      // Dynamically track non-Dutchman prey ONLY during active hunt phases (freeze target during SLAM / SUBMERGE)
+      if (kraken.state === 'TELEGRAPH' || kraken.state === 'EMERGE' || kraken.state === 'THRASH') {
+        var tkGuard = arenaW - (arenaW <= 768 ? 160 : 330);
+        var tkMin = Math.min(60, arenaW * 0.10);
+        var tkMax = Math.max(tkMin + 30, tkGuard - (arenaW <= 480 ? 16 : 30));
+        var nearest = null, bestD = arenaW <= 480 ? 110 : 140;
+        for (var ksj = 0; ksj < ships.length; ksj++) {
+          if (ships[ksj].isDutchman || ships[ksj].state === 'OFFSCREEN' || ships[ksj].state === 'SINKING') continue;
+          if (ships[ksj].x < tkMin || ships[ksj].x > tkMax) continue;
+          var kd = Math.abs(ships[ksj].x - kraken.x);
+          if (kd < bestD) { bestD = kd; nearest = ships[ksj]; }
+        }
+        kraken.targetShip = nearest;
       }
-      kraken.targetShip = nearest;
 
       if (kraken.state === 'TELEGRAPH') {
         kraken.boilAlpha = clamp(kraken.t / 1.2, 0, 1);
@@ -16028,7 +16472,7 @@ html.auth-locked body > *:not(#authGateModal) {
         kraken.mawRise = kraken.isFullBreach ? (1 + Math.sin(kraken.mawPulse) * 0.06) : 0;
         if (kraken.targetShip && kraken.targetShip.state !== 'OFFSCREEN') {
           var ts = kraken.targetShip;
-          kraken.waterY += ((arenaH * ts.lane.yFrac + 2) - kraken.waterY) * Math.min(1, dt * 4);
+          kraken.waterY += (getShipWaterY(ts) - kraken.waterY) * Math.min(1, dt * 4);
           var grip = clamp(1 - Math.abs(ts.x - kraken.x) / 115, 0, 1);
           ts.vh += Math.sin(kraken.t * 5.4) * 0.65 * grip;
           ts.vp += Math.cos(kraken.t * 4.3) * 0.45 * grip;
@@ -16077,9 +16521,10 @@ html.auth-locked body > *:not(#authGateModal) {
                 vic.state = 'SINKING';
                 vic.stateTimer = 0;
                 if (getShip('dutchman').engagedShipId === vic.id) getShip('dutchman').engagedShipId = null;
+                setShipCrewState(vic, 'panic', 3.5);
                 triggerPanicBadge(vic.id, 3000);
                 // If Black Pearl sinks with Jack aboard, Jack escapes in his sinking dinghy!
-                if (vic.id === 'pirate1' && !jackDinghy.active) {
+                if (vic.id === 'pirate1' && vic.variantIndex === 0 && !jackDinghy.active) {
                   jackDinghy.active = true; jackDinghy.t = 0; jackDinghy.dur = 17;
                   jackDinghy.dir = vic.dir; jackDinghy.x = vic.x;
                   jackDinghy.mode = 'heroic';
@@ -16118,7 +16563,7 @@ html.auth-locked body > *:not(#authGateModal) {
       }
     } else {
       jackDinghy.cooldown -= dt;
-      if (jackDinghy.cooldown <= 0) triggerEvent('JACK_DINGHY');
+      if (jackDinghy.cooldown <= 0 && getShip('pirate1').variantIndex === 0) triggerEvent('JACK_DINGHY');
     }
 
     if (soulFerry.active) {
@@ -16166,17 +16611,17 @@ html.auth-locked body > *:not(#authGateModal) {
     if (state.squall > 0.25) arena.classList.add('squall-active');
     else arena.classList.remove('squall-active');
 
-    // 1D Anti-Overlap Ship Separation (keeps silhouettes readable when sailing same direction)
-    for (var ai = 0; ai < ships.length; ai++) ships[ai].speedScale = 1.0;
+    // 1D Anti-Overlap Ship Separation (keeps silhouettes readable without erasing Kraken grip!)
     for (var si1 = 0; si1 < ships.length; si1++) {
       for (var si2 = si1 + 1; si2 < ships.length; si2++) {
         var sa = ships[si1], sb = ships[si2];
         if (sa.state === 'OFFSCREEN' || sb.state === 'OFFSCREEN') continue;
+        if (sa === kraken.targetShip || sb === kraken.targetShip) continue;
         if (sa.dir !== sb.dir) continue;
         var gap = (sb.x - sa.x) * sa.dir; // >0 means sb is ahead of sa
-        if (Math.abs(gap) < 165) {
-          if (gap >= 0) { sa.speedScale = 0.56; sb.speedScale = 1.18; }
-          else { sb.speedScale = 0.56; sa.speedScale = 1.18; }
+        if (Math.abs(gap) < (arenaW <= 480 ? 115 : 165)) {
+          if (gap >= 0) { sa.speedScale = Math.min(sa.speedScale, 0.56); sb.speedScale = Math.max(sb.speedScale, 1.18); }
+          else { sb.speedScale = Math.min(sb.speedScale, 0.56); sa.speedScale = Math.max(sa.speedScale, 1.18); }
         }
       }
     }
@@ -16184,10 +16629,20 @@ html.auth-locked body > *:not(#authGateModal) {
     // Davy Jones's Flying Dutchman Tactical Reactions: nearby ships either flee in terror or 1 brave ship engages!
     var fdAi = getShip('dutchman');
     var dutchmanActive = fdAi && (fdAi.state === 'BREACHING' || fdAi.state === 'CRUISING');
+    var minDutchDist = arenaW <= 480 ? 88 : 120;
+    var engageMinDist = arenaW <= 480 ? 95 : 135;
+    var detectMaxDist = arenaW <= 480 ? 195 : 275;
+    var calmOutDist = arenaW <= 480 ? 235 : 340;
     for (var di = 0; di < ships.length; di++) {
       var ds = ships[di];
       ds.turnCooldown = Math.max(0, (ds.turnCooldown || 0) - dt);
       if (ds.isDutchman || ds.state === 'OFFSCREEN' || ds.state === 'SINKING') continue;
+      if (kraken.targetShip === ds && kraken.state !== 'DORMANT') {
+        if (fdAi.engagedShipId === ds.id) fdAi.engagedShipId = null;
+        if (ds.state === 'ENGAGING') ds.state = 'FLEEING';
+        setShipCrewState(ds, 'panic', 3.0);
+        continue;
+      }
       if (!dutchmanActive) {
         if (ds.state === 'FLEEING' || ds.state === 'ENGAGING') {
           ds.state = 'CRUISING';
@@ -16198,14 +16653,15 @@ html.auth-locked body > *:not(#authGateModal) {
       var fdx = ds.x - fdAi.x;
       var fDist = Math.abs(fdx);
       var awayD = fdx >= 0 ? 1 : -1;
-      if (fDist < 120) {
-        // Too close to the Dutchman! Break off & scatter away immediately so vessels never ghost cleanly through it
+      var inVisibleBay = ds.x > 16 && ds.x < arenaW - 16;
+      if (fDist < minDutchDist) {
+        // Emergency scatter! Break off immediately (ignore turnCooldown so ship NEVER rams straight through Dutchman)
         if (fdAi.engagedShipId === ds.id) fdAi.engagedShipId = null;
         ds.state = 'FLEEING';
-        if (ds.dir !== awayD && ds.turnCooldown <= 0) {
+        if (ds.dir !== awayD) {
           ds.dir = awayD;
           applyShipFacing(ds);
-          ds.turnCooldown = 2.0;
+          ds.turnCooldown = 1.6;
         }
         ds.speedScale = Math.max(ds.speedScale, 1.3);
         setShipCrewState(ds, 'panic', 3.2);
@@ -16216,20 +16672,20 @@ html.auth-locked body > *:not(#authGateModal) {
       } else if (ds.state === 'ENGAGING' && fdAi.engagedShipId === ds.id) {
         ds.dutchmanStandoffT -= dt;
         setShipCrewState(ds, 'duel', 1.2);
-        if (fDist > 210 && ds.dir !== -awayD && ds.turnCooldown <= 0) {
+        if (fDist > detectMaxDist * 0.76 && ds.dir !== -awayD && ds.turnCooldown <= 0) {
           ds.dir = -awayD;
           applyShipFacing(ds);
           ds.turnCooldown = 1.6;
         }
-        if (ds.fireCooldown <= 0 && fDist < 280) {
+        if (ds.fireCooldown <= 0 && fDist < calmOutDist) {
           fireCannon(ds, fdAi.x + awayD * 18);
           ds.fireCooldown = 2.0 + Math.random() * 1.1;
         }
-        if (fdAi.fireCooldown <= 0 && fDist < 280) {
+        if (fdAi.fireCooldown <= 0 && fDist < calmOutDist) {
           fireCannon(fdAi, ds.x - awayD * 18);
           fdAi.fireCooldown = 2.2 + Math.random() * 1.2;
         }
-        if (ds.dutchmanStandoffT <= 0 || fDist > 330) {
+        if (ds.dutchmanStandoffT <= 0 || fDist > calmOutDist) {
           fdAi.engagedShipId = null;
           ds.state = 'FLEEING';
           if (ds.dir !== awayD) {
@@ -16241,8 +16697,8 @@ html.auth-locked body > *:not(#authGateModal) {
           triggerPanicBadge(ds.id, 1800);
           ds._lastPanicTime = simTime;
         }
-      } else if (fDist < 275) {
-        if (!fdAi.hadEncounter && !fdAi.engagedShipId && ds.id === 'pirate1' && fDist >= 135 && ds.turnCooldown <= 0) {
+      } else if (fDist < detectMaxDist && inVisibleBay) {
+        if (!fdAi.hadEncounter && !fdAi.engagedShipId && ds.id === 'pirate1' && fDist >= engageMinDist && ds.turnCooldown <= 0) {
           fdAi.hadEncounter = true;
           fdAi.engagedShipId = ds.id;
           ds.state = 'ENGAGING';
@@ -16270,7 +16726,7 @@ html.auth-locked body > *:not(#authGateModal) {
             ds._lastPanicTime = simTime;
           }
         }
-      } else if ((ds.state === 'FLEEING' || ds.state === 'ENGAGING') && fDist > 340 && ds.turnCooldown <= 0) {
+      } else if ((ds.state === 'FLEEING' || ds.state === 'ENGAGING') && fDist > calmOutDist && ds.turnCooldown <= 0) {
         if (fdAi.engagedShipId === ds.id) fdAi.engagedShipId = null;
         ds.state = 'CRUISING';
         setShipCrewState(ds, 'calm', 0);
@@ -16281,22 +16737,34 @@ html.auth-locked body > *:not(#authGateModal) {
     var visibleCount = 0;
     for (var i = 0; i < ships.length; i++) {
       var s = ships[i];
+      var sHw = getHalfW(s);
       if (s.state === 'OFFSCREEN') {
         s.cooldown -= dt;
         if (s.isDutchman && s.cooldown <= 0) {
           s.cooldown = 28 + Math.random() * 14;
           triggerEvent('DUTCHMAN_OVERRIDE');
         } else if (s.cooldown <= 0 && !s.isDutchman) {
-          // Spawn vessel cleanly away from edges & Dutchman if prowling
+          // Spawn vessel cleanly without overlapping sibling vessels on the same edge
+          var spawnDir = dutchmanActive ? (fdAi.x > arenaW * 0.5 ? 1 : -1) : s.dir;
+          var candX = spawnDir > 0 ? (-sHw - 36) : (arenaW + sHw + 36);
+          var tooClose = false;
+          for (var oj = 0; oj < ships.length; oj++) {
+            if (oj !== i && ships[oj].state !== 'OFFSCREEN' && Math.abs(ships[oj].x - candX) < 170) {
+              tooClose = true; break;
+            }
+          }
+          if (tooClose) {
+            s.cooldown = 3.2;
+            continue;
+          }
           s.state = 'CRUISING';
           s.speed = s.baseSpeed;
           s.yOffset = 0;
           s.clipBottomPct = 0;
           s.breachTilt = 0;
-          if (dutchmanActive && fdAi.x > arenaW * 0.5) s.dir = 1;
-          else if (dutchmanActive) s.dir = -1;
+          s.dir = spawnDir;
           applyShipFacing(s);
-          s.x = s.dir > 0 ? (-s.halfW - 40) : (arenaW + s.halfW + 40);
+          s.x = candX;
         }
         continue;
       }
@@ -16333,8 +16801,11 @@ html.auth-locked body > *:not(#authGateModal) {
         } else if (s.stateTimer < 3.4) {
           s.clipBottomPct = 100;
         } else {
-          // Re-breach at new position!
-          s.x = clamp(s.x + (s.x > arenaW * 0.45 ? -arenaW * 0.24 : arenaW * 0.24), 140, arenaW - 340);
+          // Re-breach at new position safely clear of edges & cove across desktop + mobile!
+          var subGuard = arenaW - (arenaW <= 768 ? 160 : 330);
+          var subMin = Math.min(140, arenaW * 0.25);
+          var subMax = Math.max(subMin + 30, subGuard - 60);
+          s.x = clamp(s.x + (s.x > arenaW * 0.45 ? -arenaW * 0.24 : arenaW * 0.24), subMin, subMax);
           s.state = 'BREACHING';
           s.stateTimer = 0;
           playBoom(58, 1.2, 0.2);
@@ -16391,7 +16862,7 @@ html.auth-locked body > *:not(#authGateModal) {
       }
 
       // Offscreen wrap check
-      if ((s.dir > 0 && s.x > arenaW + s.halfW + 70) || (s.dir < 0 && s.x < -s.halfW - 70)) {
+      if ((s.dir > 0 && s.x > arenaW + sHw + 70) || (s.dir < 0 && s.x < -sHw - 70)) {
         s.state = 'OFFSCREEN';
         s.cooldown = s.isDutchman ? 35 : (4 + Math.random() * 6);
         if (s.isDutchman) { s.engagedShipId = null; s.hadEncounter = false; }
@@ -16404,7 +16875,7 @@ html.auth-locked body > *:not(#authGateModal) {
       s.wakeTimer -= dt;
       if (s.wakeTimer <= 0 && s.clipBottomPct < 75) {
         s.wakeTimer = 0.11;
-        spawnWake(s.x - s.dir * s.halfW * 0.65, arenaH * s.lane.yFrac + 2, s.isDutchman);
+        spawnWake(s.x - s.dir * sHw * 0.65, getShipWaterY(s), s.isDutchman);
       }
 
       // 2nd-Order Damped Spring Buoyancy (GPT-6.3 Astra 021 pattern!)
@@ -16422,7 +16893,7 @@ html.auth-locked body > *:not(#authGateModal) {
       if (s.elCarrier) {
         s.elCarrier.style.zIndex = String(s.lane.z);
         s.elCarrier.style.bottom = Math.round(s.lane.bottomPx * (arenaH / 122)) + 'px';
-        s.elCarrier.style.transform = 'translate3d(' + (s.x - s.halfW).toFixed(1) + 'px,' + s.yOffset.toFixed(1) + 'px,0) scale(' + s.lane.scale + ')';
+        s.elCarrier.style.transform = 'translate3d(' + (s.x - sHw).toFixed(1) + 'px,' + s.yOffset.toFixed(1) + 'px,0) scale(' + s.lane.scale + ')';
       }
       if (s.elFloat) {
         var fleePitch = s.state === 'FLEEING' ? (-2.2 * s.dir) : 0;
@@ -16762,9 +17233,15 @@ html.auth-locked body > *:not(#authGateModal) {
   }
 
   if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(function () { sizeCanvases(); renderFrame(); }).observe(arena);
+    new ResizeObserver(function () {
+      if (!isDashboardTab() || arena.clientHeight === 0) return;
+      sizeCanvases(); renderFrame();
+    }).observe(arena);
   } else {
-    window.addEventListener('resize', function () { sizeCanvases(); renderFrame(); });
+    window.addEventListener('resize', function () {
+      if (!isDashboardTab() || arena.clientHeight === 0) return;
+      sizeCanvases(); renderFrame();
+    });
   }
   if (typeof IntersectionObserver !== 'undefined') {
     new IntersectionObserver(function (entries) {

@@ -72,6 +72,12 @@ def test_v3_header_production_extraction_and_auth_gate():
         'data-vessel-name="HMS Endeavour"',
         'data-vessel-name="Crimson Monsoon"',
         'data-vessel-name="Golden Horizon"',
+        'id="qar-hull"',
+        'id="hms-hull"',
+        'id="cm-hull"',
+        'id="gh-hull"',
+        "getHalfW",
+        "getShipWaterY",
     ):
         assert marker in content, f"Missing required v3 production marker: {marker}"
 
