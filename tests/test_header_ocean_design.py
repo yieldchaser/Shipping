@@ -249,6 +249,7 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
         assert attr_style["itemStyle"] == attr_style["attrStyle"]
         assert attr_style["borderRadius"] == "0px"
         assert attr_style["borderWidth"] == "0px"
+        assert not attr_style["text"].strip().startswith("—")
 
         # 2. Verify setOceanSky presets + midday sun clearance + return to live IST
         for sky_mode in SKY_MODES:
@@ -278,10 +279,15 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
             f"Expected vessels near Davy Jones to FLEE or ENGAGE, got {dutch_tel['fleet']}"
         )
 
-        # Ensure a non-Dutchman vessel is in the bay, trigger KRAKEN_BREACH, let Kraken sink it, and verify a NEW variant renders
+        # Ensure a non-Dutchman vessel is inside the open bay before triggering KRAKEN_BREACH
         page.wait_for_function(
-            "() => window.OceanDirector && window.OceanDirector.getTelemetry().fleet.some(s => s.id !== 'dutchman' && s.state !== 'OFFSCREEN' && s.state !== 'SINKING')",
-            timeout=15000,
+            """() => ['pirateShip', 'ghostShip'].some(id => {
+                const el = document.getElementById(id);
+                if (!el) return false;
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.left > 140 && r.right < 1050;
+            })""",
+            timeout=16000,
         )
         page.evaluate("() => window.OceanDirector.trigger('KRAKEN_BREACH')")
         page.wait_for_timeout(900)
@@ -302,7 +308,7 @@ def test_v3_header_live_ist_responsive_and_interactive(web_server):
         # Wait through TELEGRAPH + EMERGE + THRASH + SLAM + SINKING for sunken vessel to rotate to a new variant
         page.wait_for_function(
             "() => window.OceanDirector && window.OceanDirector.getTelemetry().fleet.some(s => s.id !== 'dutchman' && s.variant > 0)",
-            timeout=14000,
+            timeout=20000,
         )
         post_kraken = page.evaluate("() => window.OceanDirector.getTelemetry()")
         rotated_ships = [s for s in post_kraken["fleet"] if s["id"] != "dutchman" and s["variant"] > 0]

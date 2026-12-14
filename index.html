@@ -7517,7 +7517,7 @@ html.auth-locked body > *:not(#authGateModal) {
       border: none;
       border-radius: 0;
       padding: 0;
-      margin-left: 6px;
+      margin-left: 8px;
     }
     .ticker-item .ticker-icon {
       display: inline-flex;
@@ -15003,6 +15003,13 @@ html.auth-locked body > *:not(#authGateModal) {
           prey = ships[ki]; break;
         }
       }
+      if (!prey) {
+        for (var kj = 0; kj < ships.length; kj++) {
+          if (!ships[kj].isDutchman && ships[kj].state !== 'OFFSCREEN' && ships[kj].state !== 'SINKING') {
+            prey = ships[kj]; break;
+          }
+        }
+      }
       var lead = prey ? clamp(prey.speed * 0.9, 20, 48) : 24;
       var kx = prey ? clamp(prey.x + prey.dir * lead, kMin, kMax) : safeX;
       startKrakenSequence(kx, prey, true);
@@ -17389,7 +17396,7 @@ html.auth-locked body > *:not(#authGateModal) {
   if (tickerEl) {
     var pass = quotes.map(function (q) {
       return '<span class="ticker-item"><span class="ticker-icon">' + tickerIcon + '</span>' +
-        q.text + (q.attr ? '<span class="ticker-attr">— ' + q.attr + '</span>' : '') + '</span>';
+        q.text + (q.attr ? '<span class="ticker-attr">' + q.attr + '</span>' : '') + '</span>';
     }).join('');
     tickerEl.innerHTML = pass + pass;
     var setSpeed = function () {
