@@ -14895,9 +14895,26 @@ html.auth-locked body > *:not(#authGateModal) {
     var my = (y0 + y1) * 0.5;
     buildLightning(x0, y0, mx, my, disp * 0.56, depth - 1, out);
     buildLightning(mx, my, x1, y1, disp * 0.56, depth - 1, out);
-    if (depth === 3 && Math.random() < 0.72) {
-      buildLightning(mx, my, mx + (Math.random() - 0.5) * 42, my + 24, disp * 0.4, 2, out);
+    if (depth >= 2 && Math.random() < 0.72) {
+      buildLightning(mx, my, mx + (Math.random() - 0.5) * 48, my + 26, disp * 0.42, 2, out);
     }
+  }
+
+  var ambientLightningCooldown = 12;
+
+  function strikeLightningBolt(targetX, playAudio) {
+    var coveGuard = arenaW - (arenaW <= 768 ? 160 : 330);
+    var bx = targetX !== undefined ? targetX : clamp(arenaW * (0.20 + Math.random() * 0.48), 90, Math.max(150, coveGuard - 40));
+    state.lightningSegments = [];
+    buildLightning(bx + (Math.random() - 0.5) * 68, 0, bx, horizonY + 8, 38, 5, state.lightningSegments);
+    // Secondary sky branch for vivid forked storm silhouette
+    buildLightning(bx + (Math.random() - 0.5) * 28, horizonY * 0.22, bx + (Math.random() < 0.5 ? -52 : 52), horizonY * 0.85, 22, 3, state.lightningSegments);
+    state.lightningBoltX = bx;
+    state.lightningAlpha = 1.0;
+    for (var ls = 0; ls < 5; ls++) {
+      spawnParticle(1, bx + (Math.random() - 0.5) * 18, horizonY + 8, (Math.random() - 0.5) * 34, -14 - Math.random() * 18, 0.45, 2.2);
+    }
+    if (playAudio) playBoom(48, 1.5, 0.22);
   }
 
   function triggerEvent(name) {
@@ -15026,15 +15043,12 @@ html.auth-locked body > *:not(#authGateModal) {
     }
 
     if (name === 'SQUALL_LIGHTNING') {
-      state.squallTarget = 0.85;
-      state.seaStateTarget = 1.55;
-      state.lightningSegments = [];
-      buildLightning(safeX + (Math.random() - 0.5) * 60, 0, safeX, horizonY + 8, 34, 5, state.lightningSegments);
-      state.lightningAlpha = 1.0;
-      activeEvent = { name: 'SQUALL_LIGHTNING', t: 0, dur: 6.0, restruck: false };
-      triggerCastawayDuck(3600);
-      triggerCrowScatter(5000);
-      playBoom(48, 1.6, 0.22);
+      state.squallTarget = 0.88;
+      state.seaStateTarget = 1.58;
+      strikeLightningBolt(safeX, true);
+      activeEvent = { name: 'SQUALL_LIGHTNING', t: 0, dur: 7.0, stage: 0 };
+      triggerCastawayDuck(3800);
+      triggerCrowScatter(5200);
       state.activeEventLabel = 'Caribbean Lightning Squall';
       if (hudEv) hudEv.textContent = state.activeEventLabel;
       return;
@@ -15102,7 +15116,7 @@ html.auth-locked body > *:not(#authGateModal) {
 
   function pickAutoEvent() {
     var h = getActiveHour();
-    var pool = ['SQUALL_LIGHTNING', 'MAELSTROM', 'SKY_FLOCK', 'BROADSIDE_DUEL'];
+    var pool = ['SQUALL_LIGHTNING', 'SQUALL_LIGHTNING', 'MAELSTROM', 'SKY_FLOCK', 'BROADSIDE_DUEL'];
     if (getShip('pirate1').variantIndex === 0) pool.push('JACK_DINGHY');
     if (h >= 17.5 && h <= 19.6) pool.push('GREEN_FLASH', 'GREEN_FLASH');
     var fd = getShip('dutchman');
@@ -16286,22 +16300,44 @@ html.auth-locked body > *:not(#authGateModal) {
     ctx.restore();
   }
 
-  /* Forked Lightning */
+  /* Multi-Layered Forked Lightning + Sky Sheet Illumination + Horizon Strike Flare */
   function drawLightning(ctx) {
     if (state.lightningAlpha <= 0.02 || !state.lightningSegments.length) return;
+    var a = state.lightningAlpha;
+    var bx = state.lightningBoltX || (arenaW * 0.42);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.strokeStyle = 'rgba(147, 210, 255,' + (state.lightningAlpha * 0.45).toFixed(3) + ')';
-    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Wide atmospheric sheet-lightning cloud flash across sky
+    var sheet = ctx.createRadialGradient(bx, horizonY * 0.35, 6, bx, horizonY * 0.45, Math.max(130, arenaW * 0.22));
+    sheet.addColorStop(0, 'rgba(205, 236, 255,' + (a * 0.38).toFixed(3) + ')');
+    sheet.addColorStop(0.5, 'rgba(110, 185, 255,' + (a * 0.16).toFixed(3) + ')');
+    sheet.addColorStop(1, 'rgba(30, 80, 160, 0)');
+    ctx.fillStyle = sheet;
+    ctx.fillRect(0, 0, arenaW, horizonY + 12);
+
     ctx.beginPath();
     for (var i = 0; i < state.lightningSegments.length; i++) {
       var seg = state.lightningSegments[i];
       ctx.moveTo(seg[0], seg[1]); ctx.lineTo(seg[2], seg[3]);
     }
+    ctx.strokeStyle = 'rgba(88, 175, 255,' + (a * 0.44).toFixed(3) + ')';
+    ctx.lineWidth = 8.0;
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(245, 252, 255,' + state.lightningAlpha.toFixed(3) + ')';
-    ctx.lineWidth = 1.4;
+
+    ctx.strokeStyle = 'rgba(186, 232, 255,' + (a * 0.80).toFixed(3) + ')';
+    ctx.lineWidth = 3.2;
     ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 255, 255,' + a.toFixed(3) + ')';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Horizon strike flash glow
+    ctx.globalAlpha = clamp(a * 0.9, 0, 1);
+    ctx.drawImage(SPR_CYAN, bx - 24, horizonY - 2, 48, 20);
     ctx.restore();
   }
 
@@ -16365,13 +16401,20 @@ html.auth-locked body > *:not(#authGateModal) {
         state.greenFlash *= Math.exp(-4 * dt);
       }
       if (activeEvent.name === 'SQUALL_LIGHTNING') {
-        state.lightningAlpha *= Math.exp(-5.5 * dt);
-        if (!activeEvent.restruck && activeEvent.t > 0.24) {
-          activeEvent.restruck = true;
-          state.lightningAlpha = 0.82;
+        state.lightningAlpha *= Math.exp(-2.8 * dt);
+        if (activeEvent.stage === 0 && activeEvent.t > 0.24) {
+          activeEvent.stage = 1;
+          state.lightningAlpha = 0.88;
+        } else if (activeEvent.stage === 1 && activeEvent.t > 2.15) {
+          activeEvent.stage = 2;
+          strikeLightningBolt(undefined, true);
+        } else if (activeEvent.stage === 2 && activeEvent.t > 4.25) {
+          activeEvent.stage = 3;
+          strikeLightningBolt(undefined, false);
+          state.lightningAlpha = 0.78;
         }
         // Spawn rain streaks during squall
-        if (activeEvent.t < activeEvent.dur * 0.82) {
+        if (activeEvent.t < activeEvent.dur * 0.85) {
           for (var rn = 0; rn < 3; rn++) {
             spawnParticle(5, Math.random() * (arenaW + 80), -4, -95, 220, 0.62, 1);
           }
@@ -16386,7 +16429,13 @@ html.auth-locked body > *:not(#authGateModal) {
         state.activeEventLabel = 'Calm Abyssal Swell'; if (hudEv) hudEv.textContent = 'Calm Abyssal Swell';
       }
     } else {
-      state.lightningAlpha *= Math.exp(-6 * dt);
+      state.lightningAlpha *= Math.exp(-2.8 * dt);
+      ambientLightningCooldown -= dt;
+      if (ambientLightningCooldown <= 0) {
+        ambientLightningCooldown = 20 + Math.random() * 14;
+        strikeLightningBolt(undefined, false);
+        state.lightningAlpha = 0.85;
+      }
       nextAutoEventIn -= dt;
       if (nextAutoEventIn <= 0) {
         nextAutoEventIn = 18 + Math.random() * 14;
@@ -16609,8 +16658,8 @@ html.auth-locked body > *:not(#authGateModal) {
       if (maelstrom.t >= maelstrom.dur) maelstrom.active = false;
     }
 
-    // Lightning flash CSS silhouette pulse
-    if (state.lightningAlpha > 0.26) arena.classList.add('lightning-flash');
+    // Lightning flash CSS silhouette pulse (only on peak bolt discharge so vessels stay clear)
+    if (state.lightningAlpha > 0.68) arena.classList.add('lightning-flash');
     else arena.classList.remove('lightning-flash');
     if (state.squall > 0.25) arena.classList.add('squall-active');
     else arena.classList.remove('squall-active');

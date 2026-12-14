@@ -65,6 +65,8 @@ def test_v3_header_production_extraction_and_auth_gate():
         "cooldown: id === 'dutchman' ? 18 : 0",
         "s.isDutchman && s.cooldown <= 0",
         "55 + Math.random() * 35",
+        "strikeLightningBolt",
+        "lightningBoltX",
         'body[data-tab]:not([data-tab="dashboard"]) #oceanArena',
         "drawCelestialSun",
         "VESSEL_ROSTER",
