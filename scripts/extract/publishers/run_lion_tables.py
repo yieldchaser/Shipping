@@ -440,6 +440,176 @@ def split_report_deals(text):
     return parsed_deals
 
 
+
+# --- table layout (from W50 2026): "Representative Sales" printed as a grid, one cell per column ---
+# Lion moved from one narrative line per deal ("M/V NAME (dwt, blt ...) sold for $ x mill to ...") to a
+# table: VESSEL | DWT | BUILT | YARD | USD MILL | BUYERS | COMMENTS, and for demolition
+# VESSEL | TYPE | LDT | BUILT | PRICE | DESTINATION / NOTES. The text stream prints each cell on its own
+# line, so the narrative splitter finds no vessel tag and returns nothing. Read the grid by word position.
+TABLE_BANNERS = {'BULKERS': 'BULKERS', 'TANKERS': 'TANKERS', 'CONT/PCC': 'CONTAINER-MPP-TWEEN',
+                 'CONT/MPP/TWEEN': 'CONTAINER-MPP-TWEEN', 'CONT/TWEEN': 'CONTAINER-MPP-TWEEN',
+                 'CONTAINERS': 'CONTAINER-MPP-TWEEN', 'CONT/MPP': 'CONTAINER-MPP-TWEEN',
+                 'GENERAL CARGO': 'CONTAINER-MPP-TWEEN', 'GAS': 'GAS', 'LPG': 'GAS', 'PCC': 'CONTAINER-MPP-TWEEN',
+                 'MISCELLANEOUS': 'DEMOLITION'}
+TAG_FOR = {'BULKERS': 'M/V', 'TANKERS': 'M/T', 'CONTAINER-MPP-TWEEN': 'C/V', 'GAS': 'M/T'}
+COUNTRIES_ALL = COUNTRY_UPPER + ['JAPAN', 'GERMANY', 'TAIWAN', 'PHILIPPINES', 'DENMARK', 'NORWAY', 'CROATIA',
+                                 'ROMANIA', 'POLAND', 'SPAIN', 'ITALY', 'USA', 'NETHERLANDS', 'FINLAND']
+
+
+def _lines(page):
+    """Words grouped into printed lines: [(y, [(x0, text), ...])]."""
+    rows = []
+    for x0, y0, x1, y1, t, *_ in sorted(page.get_text('words'), key=lambda w: (round(w[1]), w[0])):
+        if rows and abs(rows[-1][0] - y0) < 3:
+            rows[-1][1].append((x0, t))
+        else:
+            rows.append([y0, [(x0, t)]])
+    return [(y, sorted(ws)) for y, ws in rows]
+
+
+def _num(s):
+    m = re.search(r'\d[\d,]*(?:\.\d+)?', s or '')
+    return float(m.group(0).replace(',', '')) if m else None
+
+
+def _split_slash(s, n):
+    parts = [p.strip() for p in re.split(r'\s*/\s*', s or '')]
+    return parts if len(parts) == n else [s] * n
+
+
+def _yard_country(s):
+    s = ' '.join((s or '').split())
+    if ',' in s:
+        y, c = s.rsplit(',', 1)
+        return y.strip() or None, c.strip() or None
+    if s.upper() in COUNTRIES_ALL:
+        return None, s
+    return (s or None), None
+
+
+def _table_rows(doc):
+    """Yield (section, {column: text}) for every grid row after 'Representative Sales'."""
+    started, cols, section, row, stop = False, None, None, None, False
+    for page in doc:
+        if stop:
+            break
+        for y, ws in _lines(page):
+            line = ' '.join(t for _, t in ws)
+            squeezed = line.replace(' ', '').upper()
+            if not started:
+                started = 'REPRESENTATIVESALES' in squeezed
+                continue
+            if squeezed.startswith('LEGALDISCLAIMER'):
+                stop = True
+                break
+            if squeezed in {b.replace(' ', '') for b in TABLE_BANNERS}:
+                if row:
+                    yield section, row
+                row = None
+                section = TABLE_BANNERS[next(b for b in TABLE_BANNERS if b.replace(' ', '') == squeezed)]
+                continue
+            heads = [t for _, t in ws]
+            if heads and heads[0] == 'VESSEL' and ('DWT' in heads or 'LDT' in heads):
+                if row:
+                    yield section, row
+                row = None
+                cols = []
+                for x, t in ws:
+                    if t == 'MILL' and cols and cols[-1][1] == 'USD':
+                        cols[-1] = (cols[-1][0], 'USD MILL')
+                    elif t in ('/', 'NOTES') and cols:
+                        cols[-1] = (cols[-1][0], cols[-1][1] + ' ' + t)
+                    else:
+                        cols.append((x, t))
+                continue
+            if re.search(r'Lion Research|www\.lionshipbrokers|^L I O N|^W E E K L Y|Please note', line) \
+                    or re.fullmatch(r'\d{1,2}|Demolition', line.strip()):
+                if row:
+                    yield section, row
+                row = None
+                continue
+            if not cols or section is None:
+                continue
+            cells = {}
+            for x, t in ws:
+                name = cols[0][1]
+                for cx, cn in cols:
+                    if x >= cx - 4:
+                        name = cn
+                cells[name] = (cells.get(name, '') + ' ' + t).strip()
+            built = cells.get('BUILT', '')
+            if re.match(r'\d{4}', built) and not (row and row.get('BUILT', '').rstrip().endswith('/')):
+                if row:
+                    yield section, row
+                row = {}
+            if row is None:
+                continue
+            for k, v in cells.items():
+                row[k] = (row.get(k, '') + ' ' + v).strip()
+    if row:
+        yield section, row
+
+
+def _deal(section, sub, vessel, dwt, ldt, built, yard, country, price_m, price_lt, price_raw, en_bloc, basis,
+          buyer, dest, comments):
+    f = parse_specs('')
+    ss = re.search(r'\bSS(?:/DD)?\s*(?:due\s*)?(\d{2}/\d{4})', comments or '')
+    dd = re.search(r'\b(?:SS/)?DD\s*(?:due\s*)?(\d{2}/\d{4})', comments or '')
+    return {
+        'section': section, 'sub_section': sub, 'tag': TAG_FOR.get(section, ''), 'vessel': vessel,
+        'dwt': dwt, 'ldt': ldt, 'built_year': built, 'yard': yard, 'country': country, 'class': f['class'],
+        'ss_due': ss.group(1) if ss else None, 'dd_due': dd.group(1) if dd else None,
+        'price_usd_m': price_m, 'price_per_lt': price_lt, 'price_raw': price_raw, 'en_bloc': en_bloc,
+        'price_basis': basis, 'buyer': buyer, 'dest_country': dest,
+        'deal_kind': 'demo' if section == 'DEMOLITION' else 'sold',
+        'specs_raw': '', 'tail_raw': '', 'comments': comments or '',
+    }
+
+
+def split_table_deals(pdf_path):
+    """Deals from the grid layout; [] when the PDF has no such grid (older narrative issues)."""
+    try:
+        doc = pymupdf.open(pdf_path)
+    except Exception:
+        return []
+    out = []
+    with doc:
+        for section, r in _table_rows(doc):
+            names = [n for n in re.split(r'\s*/\s*', r.get('VESSEL', '')) if n]
+            if not names:
+                continue
+            n = len(names)
+            if section == 'DEMOLITION':
+                price = r.get('PRICE', '')
+                notes = r.get('DESTINATION / NOTES', '') or r.get('DESTINATION', '')
+                dest = next((c.capitalize() for c in COUNTRY_UPPER if re.search(r'\b' + c + r'\b', notes, re.I)), None)
+                built = re.match(r'(\d{4})\s*(.*)', r.get('BUILT', ''))
+                ldt = _num(r.get('LDT'))
+                out.append(_deal('DEMOLITION', (r.get('TYPE') or '').upper() or None, names[0], None,
+                                 int(ldt) if ldt else None, int(built.group(1)) if built else None, None,
+                                 (built.group(2) or None) if built else None, None, _num(price), price or None,
+                                 False, '', None, dest, notes))
+                continue
+            usd = r.get('USD MILL', '')
+            en_bloc = bool(re.search(r'en\s+bloc', usd, re.I))
+            each = bool(re.search(r'\beach\b', usd, re.I))
+            price = _num(usd)
+            dwts = _split_slash(r.get('DWT', ''), n)
+            builts = _split_slash(r.get('BUILT', ''), n)
+            yc = r.get('YARD', '')
+            yard, country = _yard_country(yc)
+            yards = _split_slash(yard, n) if yard else [None] * n
+            buyer = ' '.join(r.get('BUYERS', '').split()) or None
+            for i, name in enumerate(names):
+                d = _num(re.sub(r'\(.*', '', dwts[i]))
+                b = re.search(r'\d{4}', builts[i])
+                out.append(_deal(section, None, name, int(d) if d else None, None, int(b.group(0)) if b else None,
+                                 yards[i], country, price, None, usd or None, en_bloc or n > 1,
+                                 'each' if each else ('en bloc' if (en_bloc or n > 1) else ''), buyer, None,
+                                 r.get('COMMENTS', '')))
+    return out
+
+
 def extract_full_report(text, source_path, pages_count=1):
     text = clean_text(text)
     # 2026 W43 layout: every page after the first opens with a running header (letter-spaced
@@ -533,6 +703,8 @@ def extract_full_report(text, source_path, pages_count=1):
 
     dem_table, dem_series = parse_demometer_block(text, date_str, week_int)
     deals = split_report_deals(text)
+    if not deals and str(source_path).lower().endswith('.pdf') and os.path.exists(source_path):
+        deals = split_table_deals(source_path)
 
     secondhand_deals = [d for d in deals if d['deal_kind'] == 'sold']
     demo_deals = [d for d in deals if d['deal_kind'] == 'demo']

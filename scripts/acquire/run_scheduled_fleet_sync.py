@@ -228,7 +228,7 @@ def main():
         subprocess.run(
             ["git", "add", "data/views/signal/", "data/geospatial/", "data/derived/", "data/reference/"],
             cwd=str(REPO_ROOT),
-            check=True
+            check=True, capture_output=True, text=True   # (stderr reaches the log if it fails)
         )
         status_res = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=str(REPO_ROOT), capture_output=True, text=True)
         if not status_res.stdout.strip():
@@ -254,7 +254,8 @@ def main():
 
         logger.info("SUCCESS: Fresh fleet data successfully committed and pushed to GitHub!")
     except Exception as ex:
-        logger.error("Git synchronization step failed: %s", ex)
+        # git's own message (index.lock, pathspec, disk full...) says why; 12-09..12-14 2026 failed without it
+        logger.error("Git synchronization step failed: %s\n%s", ex, (getattr(ex, "stderr", None) or "").strip())
         return 1
 
     return 0
