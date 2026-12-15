@@ -31,6 +31,8 @@ jobs:
           p = "data/views/signal/fleet_positions_summary.json"
           h = json.load(open(p, encoding="utf-8"))["header"]
           as_of = dt.datetime.fromisoformat(h["as_of"])
+          if as_of.tzinfo is None:   # a bare date ("2026-12-15") or naive stamp is UTC
+              as_of = as_of.replace(tzinfo=dt.timezone.utc)
           age = (dt.datetime.now(dt.timezone.utc) - as_of).total_seconds() / 3600
           msg = f"fleet snapshot as_of {h['as_of']} ({age:.1f} h old, {h.get('total_hulls')} hulls)"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:

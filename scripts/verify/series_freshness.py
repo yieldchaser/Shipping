@@ -78,6 +78,7 @@ OCCASIONAL = {   # printed only in some issues: name -> reason
     "carriers_demolition_series": "weeks with no demolition deal print \"None Reported\" (W39-W41 2026, checked on the PDFs)",
     "gms_demolition_sales_series": "weeks with no fresh recycling sale print \"NO MARKET SALES REPORTED\" (W43-W48 2026, checked on the MDs)",
     "advanced_shipping_demo_sales_series": "Demolition Sales section printed in some issues only (W45-W48 2026 have no section, checked on the MDs)",
+    "intermodal_demo_sales_series": "reported demolition sales table printed in some issues only (W46, W47, W49 2026 have none, checked on the PDFs)",
     "seabrokers_fleet_moves_series": "ARRIVALS/DEPARTURES printed as tables some months, plain-text lists others (October 2026 is text, not a table)",
 }
 DATE_COLS = ("issue_date", "report_date", "date", "as_of_date", "week_ending")

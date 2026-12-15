@@ -116,10 +116,13 @@ FIX_RX = re.compile(
     r"(?P<account_af>.+?)\s+(?:at\s+)?(?P<cur2>USD|EUR|EU|€)\s+(?P<rate2>[\d,]+)"
     r"|(?:fixed|extended)\s+(?:to|with)\s+(?:for\s+)?"
     r"(?P<period3>\d+(?:\s*-\s*\d+)?)\s*mo(?:n(?:ths?)?|s)?\s+(?:at\s+)?(?P<cur3>USD|EUR|EU|€)\s+(?P<rate3>[\d,]+)"
+    r"|(?:fixed|extended)\s+(?:to|with)\s+(?P<account_yr>.+?)\s+for\s+(?P<years>one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+years?\s+"
+    r"(?:at\s+)?(?P<cur_yr>USD|EUR|EU|€)\s+(?P<rate_yr>[\d,]+)"
     r"|(?:fixed|extended)\s+(?:to|with)\s+(?P<account_np>.+?)\s+"
     r"(?:at\s+)?(?P<cur_np>USD|EUR|EU|€)\s+(?P<rate_np>[\d,]+)"
     r")", re.I)
 
+_YEARS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 _FIX_MARKER = re.compile(r"(?i)(?:\*{0,2})?(?:some\s+)?reported\s+fixtures?:?")
 
 
@@ -166,7 +169,8 @@ def parse_fixtures_prose(lines):
     # carry "fixed/extends" verbs, but the fixtures marker text never appears elsewhere anyway.
     m = re.search(r"^#+\s*\*{0,2}CONTAINERSHIP MARKET", text, re.M | re.I)
     if m:
-        nxt = re.search(r"^#+", text[m.end():], re.M)
+        # the fixtures marker can itself be a heading ("## Reported fixtures", 2026 W49): not the section end
+        nxt = re.search(r"^#+(?!#)(?!\s*\*{0,2}(?:some\s+)?reported\s+fixture)", text[m.end():], re.M | re.I)
         text = text[m.end():m.end() + (nxt.start() if nxt else 0)]
     out = []
     for ln in text.splitlines():
@@ -176,16 +180,19 @@ def parse_fixtures_prose(lines):
             s = s[mmk.end():]
         for mm in FIX_RX.finditer(s):
             g = mm.groupdict()
-            rate = g["rate1"] or g["rate2"] or g["rate3"] or g["rate_np"] or ""
-            cur = g["cur1"] or g["cur2"] or g["cur3"] or g["cur_np"] or "USD"
+            rate = g["rate1"] or g["rate2"] or g["rate3"] or g["rate_yr"] or g["rate_np"] or ""
+            cur = g["cur1"] or g["cur2"] or g["cur3"] or g["cur_yr"] or g["cur_np"] or "USD"
+            yrs = g["years"]
+            yrs = (_YEARS.index(yrs.lower()) + 1) if yrs and yrs.lower() in _YEARS else (int(yrs) if yrs else None)
             out.append({
                 "vessel_name": g["name"].strip(),
                 "built": g["built"],
                 "teu": g["teu"].replace(",", ""),
                 "teu_14": (g["teu14"] or "").replace(",", ""),
                 "gear": "YES" if g["gear"] == "geared" else "NO",
-                "account": (g["account_bf"] or g["account_af"] or g["account_np"] or "").strip(),
-                "period_mos": re.sub(r"\s*-\s*", "-", g["period1"] or g["period2"] or g["period3"] or ""),
+                "account": (g["account_bf"] or g["account_af"] or g["account_yr"] or g["account_np"] or "").strip(),
+                "period_mos": (str(yrs * 12) if yrs else
+                               re.sub(r"\s*-\s*", "-", g["period1"] or g["period2"] or g["period3"] or "")),
                 "rate_usd_day": fixture_rate(f"{cur} {rate}")[0],
                 "rate_eur_day": fixture_rate(f"{cur} {rate}")[1],
             })
@@ -200,8 +207,9 @@ def parse_doc(md_path):
     out = {"secondhand_matrix": [], "vhss": [], "fx": [], "fixtures": []}
 
     h, rows = parse_gfm_table(
-        lines, lambda c: c and c[0].upper() in ("VESSEL CLASS", "CATEGORY") and any(x.upper() == "W-O-W" for x in c),
-        # "Category" also heads the product tanker tables (2026 W40): the matrix prices vessel classes in usd mln
+        lines, lambda c: c and c[0].upper() in ("VESSEL CLASS", "CATEGORY", "ROUTE / BENCHMARK") and any(strip_label(x).upper() == "W-O-W" for x in c),
+        # "Category" also heads the product tanker tables (2026 W40) and "Route / Benchmark" the 2026 W49 matrix:
+        # the matrix is the table that prices vessel classes in usd mln
         lambda rows: any(len(r) > 1 and strip_label(r[0]).lower().startswith(VCLASSES)
                          and r[1].strip().lower() == "usd mln" for r in rows))
     for r in rows:
