@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T00:50:19.200563+00:00",
-  "brief_date": "2026-12-13",
+  "generated_at": "2026-12-15T06:46:06.408041+00:00",
+  "brief_date": "2026-12-15",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
@@ -171,13 +171,13 @@
       "momentum_grade": "UP",
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
-      "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
-      "summary": "Tanker rates are rising at 2,880, above their usual range, up 48% in three months. Recent analyst sentiment skews positive (neutral:2, positive:4). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 4 read positive and 0 negative.",
+      "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
+      "summary": "Tanker rates are rising at 2,880, above their usual range, up 48% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
       "key_signals": [
         "Quant: CLEAN_TANKER value=2880.0, z=+1.47sigma, 5Y percentile=99.8%.",
-        "Qual: last 6 reports sentiment mix -> neutral:2, positive:4.",
+        "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
         "Cross-check: DIRTY_TANKER value=5035.0, z=+1.02sigma.",
-        "Latest report 2026-12-01: momentum=positive, fundamentals=positive."
+        "Latest report 2026-12-15: momentum=neutral, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
       "outlook": "Stay constructive on tanker while rates and analyst tone keep pointing up.",
@@ -185,12 +185,12 @@
       "watch": "Upcoming OPEC+ production quota decisions and Middle East route fixture volume are the near-term catalysts.",
       "risk_note": "A sudden compression in crude arbitrage margins or rapid fleet repositioning would invalidate the upside thesis.",
       "report_dates": [
+        "2026-12-15",
         "2026-12-01",
         "2026-11-17",
         "2026-11-03",
         "2026-10-20",
-        "2026-10-06",
-        "2026-09-22"
+        "2026-10-06"
       ]
     }
   },
@@ -208,11 +208,11 @@
     "breakwave_drybulk_2026-10-27",
     "breakwave_drybulk_2026-10-13",
     "breakwave_drybulk_2026-09-29",
+    "breakwave_tankers_2026-12-15",
     "breakwave_tankers_2026-12-01",
     "breakwave_tankers_2026-11-17",
     "breakwave_tankers_2026-11-03",
     "breakwave_tankers_2026-10-20",
-    "breakwave_tankers_2026-10-06",
-    "breakwave_tankers_2026-09-22"
+    "breakwave_tankers_2026-10-06"
   ]
 }
