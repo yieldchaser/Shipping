@@ -3819,3 +3819,12 @@ issue_date,report_week,sector,vessel_class,metric,rate_usd_day,source_file
 2026-12-07,49,Tanker,VLCC,Average T/CE,506432.0,xclusiv_2026_xclusiv-2026_12_07
 2026-12-07,49,Tanker,Suezmax,Average T/CE,268898.0,xclusiv_2026_xclusiv-2026_12_07
 2026-12-07,49,Tanker,Aframax,Average T/CE,239825.0,xclusiv_2026_xclusiv-2026_12_07
+2026-12-14,50,Dry Bulk,Capesize,C5TC Average,42500.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Dry Bulk,Panamax,P5TC Average,22256.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Dry Bulk,Ultramax,S11TC Average,24650.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Dry Bulk,Supramax,10TC Average,22616.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Dry Bulk,Supramax,S3TC Average,23572.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Dry Bulk,Handysize,7TC Average,20942.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Tanker,VLCC,Average T/CE,430524.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Tanker,Suezmax,Average T/CE,288082.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026
+2026-12-14,50,Tanker,Aframax,Average T/CE,241891.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026

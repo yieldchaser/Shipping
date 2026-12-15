@@ -5369,3 +5369,23 @@ issue_date,report_week,year,basin,route,cargo_size,weight_pct,rates_date_prev,ra
 2026-12-04,49,2026,Atlantic,TUBARAO/QINGDAO,"160,000/10%",10%,2026-11-27,2026-12-04,35.45,35.45,0.0,ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.pdf
 2026-12-04,49,2026,Atlantic,T/C TRIP CONT/FAR EAST,"180,000 DWT",10%,2026-11-27,2026-12-04,12.71,13.72,1.01,ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.pdf
 2026-12-04,49,2026,Atlantic,T/C TRANSATLANTIC ROUND,"180,000 DWT",10%,2026-11-27,2026-12-04,7.68,9.29,1.61,ssy_07_12_2026_ssy_atlantic_capesize_index_7_december_2026.pdf
+2026-12-11,50,2026,Pacific,RICHARDS BAY/MUNDRA,"150,000/10%",10%,2026-12-04,2026-12-11,17.35,17.05,-0.3,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,DAMPIER/QINGDAO,"170,000/10%",10%,2026-12-04,2026-12-11,16.0,14.5,-1.5,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,SALDAHNA BAY/QINGDAO,"170,000/10%",10%,2026-12-04,2026-12-11,26.3,26.0,-0.3,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,RICHARDS BAY/FANGCHENG,"150,000/10%",10%,2026-12-04,2026-12-11,25.9,25.6,-0.3,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,CAPE LAMBERT/ROTTERDAM,"160,000/10%",10%,2026-12-04,2026-12-11,20.85,21.7,0.85,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,QUEENSLAND/JAPAN,"150,000/10%",10%,2026-12-04,2026-12-11,19.85,18.5,-1.35,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,QUEENSLAND/ROTTERDAM,"150,000/10%",10%,2026-12-04,2026-12-11,29.6,27.25,-2.35,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,NSW/ZHOUSHAN,"130,000/10%",10%,2026-12-04,2026-12-11,20.7,19.35,-1.35,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,T/C TRIP FAR EAST/CONT,"180,000 DWT",10%,2026-12-04,2026-12-11,3.35,3.74,0.39,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Pacific,T/C TRANSPACIFIC ROUND,"180,000 DWT",10%,2026-12-04,2026-12-11,8.36,7.29,-1.07,ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,NARVIK/ROTTERDAM,"150,000/10%",10%,2026-12-04,2026-12-11,10.8,11.25,0.45,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,TUBARAO/ROTTERDAM,"170,000/10%",10%,2026-12-04,2026-12-11,19.45,20.3,0.85,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,RICHARDS BAY/ROTTERDAM,"150,000/10%",10%,2026-12-04,2026-12-11,19.9,20.75,0.85,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,SEVEN ISLANDS/ROTTERDAM,"170,000/10%",10%,2026-12-04,2026-12-11,19.3,20.3,1.0,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,PUERTO BOLIVAR/ROTTERDAM,"160,000/10%",10%,2026-12-04,2026-12-11,23.1,24.1,1.0,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,NOUADHIBOU/QINGDAO,"170,000/10%",10%,2026-12-04,2026-12-11,36.75,35.9,-0.85,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,TUBARAO/JAPAN,"160,000/10%",10%,2026-12-04,2026-12-11,35.15,34.3,-0.85,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,TUBARAO/QINGDAO,"160,000/10%",10%,2026-12-04,2026-12-11,35.45,34.6,-0.85,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,T/C TRIP CONT/FAR EAST,"180,000 DWT",10%,2026-12-04,2026-12-11,13.72,13.93,0.21,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf
+2026-12-11,50,2026,Atlantic,T/C TRANSATLANTIC ROUND,"180,000 DWT",10%,2026-12-04,2026-12-11,9.29,9.88,0.59,ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf

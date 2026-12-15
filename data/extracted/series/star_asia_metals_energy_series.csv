@@ -1444,3 +1444,12 @@ issue_date,report_week,category,index_name,units,price,change,pct_change,contrac
 2026-12-04,49,Energy,Brent Crude (ICE),USD / bbl.,91.58,-1.36,-1.46%,FEB 2027,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
 2026-12-04,49,Energy,Crude Oil (Tokyo),JPY / kl,"86,300.00",-800.00,-0.92%,DEC 2026,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
 2026-12-04,49,Energy,Natural Gas (Nymex),USD / MMBtu,3.56,-0.10,-2.73%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.pdf
+2026-12-11,50,Industrial Metals,Copper (Comex),USD / lb.,555.25,-10.50,-1.86%,MAR 2027,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Industrial Metals,3Mo Copper (LME),USD / MT,"12,357.00",+190.50,+1.57%,N/A,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Industrial Metals,3Mo Aluminium (LME),USD / MT,"2,813.00",-7.50,-0.27%,N/A,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Industrial Metals,3Mo Zinc (LME),USD / MT,"3,548.50",+86.00,+2.48%,N/A,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Industrial Metals,3Mo Tin (LME),USD / MT,"42,246.00",+372.00,+0.89%,N/A,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Energy,WTI Crude Oil (Nymex),USD / bbl.,81.57,-0.44,-0.54%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Energy,Brent Crude (ICE),USD / bbl.,89.58,-0.12,-0.13%,FEB 2027,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Energy,Crude Oil (Tokyo),JPY / kl,"86,400.00",+100.00,+0.12%,DEC 2026,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-11,50,Energy,Natural Gas (Nymex),USD / MMBtu,3.93,+0.28,+7.68%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf

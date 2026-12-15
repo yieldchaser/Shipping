@@ -8859,3 +8859,35 @@ issue_date,report_week,sector,vessel_type,tenor,price_usd_mill,source_file
 2026-12-07,49,Tanker,MR2,5 Year,54.0,xclusiv_2026_xclusiv-2026_12_07.pdf
 2026-12-07,49,Tanker,MR2,10 Year,44.0,xclusiv_2026_xclusiv-2026_12_07.pdf
 2026-12-07,49,Tanker,MR2,15 Year,32.0,xclusiv_2026_xclusiv-2026_12_07.pdf
+2026-12-14,50,Dry,Capesize,Resale,87.3,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Capesize,5 Year,78.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Capesize,10 Year,61.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Capesize,15 Year,44.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Kamsarmax,Resale,47.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Kamsarmax,5 Year,42.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Kamsarmax,10 Year,34.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Kamsarmax,15 Year,22.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Ultramax,Resale,45.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Ultramax,5 Year,39.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Ultramax,10 Year,30.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Supramax,15 Year,21.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Handysize,Resale,38.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Handysize,5 Year,31.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Handysize,10 Year,25.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Dry,Handysize,15 Year,14.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,VLCC,Resale,241.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,VLCC,5 Year,216.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,VLCC,10 Year,191.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,VLCC,15 Year,162.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Suezmax,Resale,170.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Suezmax,5 Year,146.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Suezmax,10 Year,126.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Suezmax,15 Year,101.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Aframax,Resale,110.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Aframax,5 Year,93.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Aframax,10 Year,77.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,Aframax,15 Year,63.5,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,MR2,Resale,63.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,MR2,5 Year,54.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,MR2,10 Year,44.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-14,50,Tanker,MR2,15 Year,32.0,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf

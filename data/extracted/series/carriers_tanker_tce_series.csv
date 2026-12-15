@@ -854,3 +854,9 @@ issue_date,report_week,metric_name,current_value,week_change,prev_value,source_f
 2026-12-07,49,SUEZ TCE,271808.0,9929.0,261879.0,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
 2026-12-07,49,AFRA TCE,241496.0,29996.0,211500.0,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
 2026-12-07,49,MR ATLANTIC TC routes,74026.0,23169.0,51857.0,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-14,50,Baltic DIRTY Tanker Index,4865.0,-316.0,5181.0,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Baltic CLEAN Tanker Index,2890.0,260.0,2630.0,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,VLCC TCE,410061.0,-96413.0,506474.0,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,SUEZ TCE,288914.0,17106.0,271808.0,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,AFRA TCE,238311.0,-3185.0,241496.0,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,MR ATLANTIC TC routes,107431.0,33405.0,74026.0,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf

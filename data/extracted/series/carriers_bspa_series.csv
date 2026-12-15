@@ -854,3 +854,11 @@ issue_date,report_week,sector,vessel_class,size_dwt,price_usd_m,sentiment_arrow,
 2026-12-07,49,Bulkers,Panamax,82500,42.199,UP,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
 2026-12-07,49,Bulkers,Ultramax,63500,39.542,UP,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
 2026-12-07,49,Bulkers,Handysize,38200,31.347,DOWN,carriers_07_12_2026_carriers_sales_purchase_market_report_week_49.pdf
+2026-12-14,50,Tankers,Vlcc,305000,216.6,DOWN,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Tankers,Suezmax,158000,142.411,UP,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Tankers,Aframax,115000,101.288,UP,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Tankers,Mr Product,51000,53.579,DOWN,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Bulkers,Capesize,180000,76.926,UP,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Bulkers,Panamax,82500,42.214,UP,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Bulkers,Ultramax,63500,39.537,DOWN,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-14,50,Bulkers,Handysize,38200,31.338,DOWN,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
