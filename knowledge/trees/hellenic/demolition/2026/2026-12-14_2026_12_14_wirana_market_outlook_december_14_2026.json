@@ -1,0 +1,90 @@
+{
+  "node_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026__root",
+  "doc_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026",
+  "parent_id": null,
+  "title": "Wirana Market Outlook - December 14, 2026",
+  "section_path": [
+    "Wirana Market Outlook - December 14, 2026"
+  ],
+  "section_path_text": "Wirana Market Outlook - December 14, 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nThe local steel market has bounced back this week and prices offered by ship recyclers have also improved. Local steel plate prices jumped up by\nSource: Wirana Shipping Corp Pte Ltd\n\nLinked asset: 2026-12-14_wirana-market-outlook-december-14-2026_demo-market-report-dec-14-2026-marke_653ff1b744a1.pdf\nSource asset: reports/hellenic/demolition/pdfs/2026-12-14_wirana-market-outlook-december-14-2026_demo-market-report-dec-14-2026-marke_653ff1b744a1.pdf\n\n# <u>DEMO MARKET REPORT & MARKET OUTLOOK - December 14, 2026</u>\n\n<u>Report No.202/07111226/14122026</u>\n\n## <u>COMMENTARY</u>\n\n**INDIA** - The local steel market has bounced back this week and prices offered by ship recyclers have also improved. Local steel plate prices jumped up by USD 19/MT whereas local scrap prices were increased by USD 16/MT.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "handysize",
+    "vlcc",
+    "lng",
+    "lpg",
+    "container",
+    "china",
+    "brazil",
+    "europe",
+    "india",
+    "products"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 3734,
+  "source_path": "reports/hellenic/demolition/2026/2026-12-14_wirana-market-outlook-december-14-2026.html",
+  "source_url": "https://www.hellenicshippingnews.com/wirana-market-outlook-december-14-2026",
+  "children": [
+    {
+      "node_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026__s01_main",
+      "doc_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026",
+      "parent_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "The local steel market has bounced back this week and prices offered by ship recyclers have also improved. Local steel plate prices jumped up by\nSource: Wirana Shipping Corp Pte Ltd",
+      "keywords": [
+        "steel",
+        "local",
+        "prices",
+        "back",
+        "bounced",
+        "corp",
+        "improved.",
+        "jumped"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 37,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026__s02_linked_asset_2026_12_14_wirana_market_outlook_december_14_2026_demo_market_report_dec_14_2026_marke_653ff1b744a1_pdf",
+      "doc_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026",
+      "parent_id": "hellenic_demolition_2026-12-14_2026_12_14_wirana_market_outlook_december_14_2026__root",
+      "title": "Linked asset: 2026-12-14_wirana-market-outlook-december-14-2026_demo-market-report-dec-14-2026-marke_653ff1b744a1.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-14_wirana-market-outlook-december-14-2026_demo-market-report-dec-14-2026-marke_653ff1b744a1.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-14_wirana-market-outlook-december-14-2026_demo-market-report-dec-14-2026-marke_653ff1b744a1.pdf",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/demolition/pdfs/2026-12-14_wirana-market-outlook-december-14-2026_demo-market-report-dec-14-2026-marke_653ff1b744a1.pdf\n\n# <u>DEMO MARKET REPORT & MARKET OUTLOOK - December 14, 2026</u>\n\n<u>Report No.202/07111226/14122026</u>\n\n## <u>COMMENTARY</u>\n\n**INDIA** - The local steel market has bounced back this week and prices offered by ship recyclers have also improved. Local steel plate prices jumped up by USD 19/MT whereas local scrap prices were increased by USD 16/MT.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "handysize",
+        "vlcc",
+        "lng",
+        "lpg",
+        "container",
+        "china"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 3648,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

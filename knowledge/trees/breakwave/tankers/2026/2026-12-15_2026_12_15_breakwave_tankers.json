@@ -1,0 +1,90 @@
+{
+  "node_id": "breakwave_tankers_2026-12-15__root",
+  "doc_id": "breakwave_tankers_2026-12-15",
+  "parent_id": null,
+  "title": "Tanker Shipping - December 15, 2026",
+  "section_path": [
+    "Tanker Shipping - December 15, 2026"
+  ],
+  "section_path_text": "Tanker Shipping - December 15, 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Fujairah Attacks Put Gulf Shuttle Trade to the Test - Three months ago, damage Short-term Indicators to Saudi Arabia's East-West pipeline disrupted crude flows to Yanbu just as Momentum: Neutral prompt VLCC availability was tightening, pushing Arabian Gulf-China earnings above $1 million/day within a week. December's attacks off Fujairah have brought Sentiment: Neutral offshore transfer risks back into focus, but the impact on freight has so far been Fundamentals: Positive more measured, with rates easing rather than reversing sharply. STS transfers from Hormuz off Fujairah and Sohar have provided an alternative for owners reluctant Breakwave Tanker to enter the Gulf.",
+  "keywords": [
+    "vlcc",
+    "suezmax",
+    "china",
+    "meg",
+    "west_africa",
+    "europe",
+    "crude_oil",
+    "yoy",
+    "ytd",
+    "oil",
+    "supply",
+    "crude"
+  ],
+  "page_start": 1,
+  "page_end": 2,
+  "token_count": 976,
+  "source_path": "reports/tankers/2026/2026-12-15_Breakwave_Tankers.pdf",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "breakwave_tankers_2026-12-15__s01_overview",
+      "doc_id": "breakwave_tankers_2026-12-15",
+      "parent_id": "breakwave_tankers_2026-12-15__root",
+      "title": "Overview",
+      "section_path": [
+        "Overview"
+      ],
+      "section_path_text": "Overview",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "- Fujairah Attacks Put Gulf Shuttle Trade to the Test - Three months ago, damage Short-term Indicators to Saudi Arabia's East-West pipeline disrupted crude flows to Yanbu just as Momentum: Neutral prompt VLCC availability was tightening, pushing Arabian Gulf-China earnings above $1 million/day within a week. December's attacks off Fujairah have brought Sentiment: Neutral offshore transfer risks back into focus, but the impact on freight has so far been Fundamentals: Positive more measured, with rates easing rather than reversing sharply.",
+      "keywords": [
+        "vlcc",
+        "china",
+        "meg",
+        "crude_oil",
+        "fujairah",
+        "new",
+        "supply",
+        "attacks"
+      ],
+      "page_start": 1,
+      "page_end": 1,
+      "token_count": 695,
+      "section_type": "overview",
+      "children": []
+    },
+    {
+      "node_id": "breakwave_tankers_2026-12-15__s02_fundamentals",
+      "doc_id": "breakwave_tankers_2026-12-15",
+      "parent_id": "breakwave_tankers_2026-12-15__root",
+      "title": "Fundamentals",
+      "section_path": [
+        "Fundamentals"
+      ],
+      "section_path_text": "Fundamentals",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "- World Oil Demand (YTD: 105,527 kbpd, YOY: 0.1%)\n- Oil Supply, OPEC (YTD: 23,240 kbpd, YOY: -19.8%)\n- Oil Supply, non-OPEC (YTD: 79,676 kbpd, YOY: 8.7%)\n- OECD Total Crude Oil Stocks (YTD: 1035.5 MMbls, YOY: 0.6%)\n- US Crude Oil Exports (YTD: 40.0 MMbls, YOY: 13.4%)\n- China Oil Imports (YTD: 450.7 MMbls, YOY: -13.8%)\n- Global Crude Oil On Water (YTD: 1286.9 MMbls, YOY: -3.7%)\n- Tanker Fleet (YTD: 740.9 mdwt, YOY: 4.7%)\n- VLCC Middle East-Asia, USD/ton (YTD: 117.02, YOY: 643.9%)\n- Suezmax West Africa-Europe, USD/ton (YTD: 54.76, YOY: 194.0%)",
+      "keywords": [
+        "vlcc",
+        "suezmax",
+        "china",
+        "west_africa",
+        "europe",
+        "crude_oil",
+        "yoy",
+        "ytd"
+      ],
+      "page_start": 2,
+      "page_end": 2,
+      "token_count": 280,
+      "section_type": "fundamentals",
+      "children": []
+    }
+  ]
+}
