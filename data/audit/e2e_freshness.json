@@ -262,14 +262,14 @@
       "publisher": "Drewry Maritime AIS Fleet Performance",
       "category_id": "drewry_ais",
       "frequency": "Weekly (irregular)",
-      "status": "DUE (33d, cadence weekly (irregular))",
-      "days_ago": 33,
-      "latest_raw_date": "2026-11-12",
+      "status": "CURRENT (5d)",
+      "days_ago": 5,
+      "latest_raw_date": "2026-12-10",
       "latest_md_date": "2026-12-10",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-11-12 (33d, due)",
+          "detail": "newest raw 2026-12-10 (5d)",
           "extra": "cadence Weekly (irregular)"
         },
         "parsed": {
@@ -311,7 +311,7 @@
         },
         "tables": {
           "state": "GREEN",
-          "detail": "text-only source (35% of recent MDs print tables)",
+          "detail": "text-only source (38% of recent MDs print tables)",
           "extra": "40 recent MDs, not tables-gated"
         },
         "series": {
@@ -774,8 +774,8 @@
       "publisher": "Pilbara Ports Authority (PPA)",
       "category_id": "ppa",
       "frequency": "Monthly",
-      "status": "STALE (136d, cadence monthly)",
-      "days_ago": 136,
+      "status": "CURRENT (14d)",
+      "days_ago": 14,
       "latest_raw_date": "2026-07-28",
       "latest_md_date": "",
       "stages": {
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.md, 40 recent MDs"
+          "extra": "ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",

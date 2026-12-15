@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-15T16:51:52.513667+00:00",
+  "updated_at_utc": "2026-12-15T17:37:09.581082+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -10,7 +10,7 @@
       "change_percent": 1.7505,
       "regular_market_day_high": 14.05,
       "regular_market_day_low": 13.95,
-      "regular_market_volume": 1775,
+      "regular_market_volume": 1835,
       "market_time_utc": "2026-12-15T16:11:02+00:00",
       "currency": "USD",
       "exchange": "PCX",
@@ -22,9 +22,9 @@
         "session": "extended",
         "session_label": "U.S. Trading Session",
         "price": 13.95,
-        "trade_time_et": "Dec 15, 2026 11:51 AM ET",
-        "trade_time_utc": "2026-12-15T16:51:00+00:00",
-        "volume": 1775,
+        "trade_time_et": "Dec 15, 2026 12:37 PM ET",
+        "trade_time_utc": "2026-12-15T17:37:00+00:00",
+        "volume": 1835,
         "bid": 13.62,
         "ask": 14.04,
         "spread_pct": 3.04,
@@ -39,20 +39,38 @@
     },
     "BWET": {
       "symbol": "BWET",
-      "price": 565.115,
+      "price": 563.58,
       "previous_close": 550.21,
-      "change": 14.905,
-      "change_percent": 2.709,
+      "change": 13.37,
+      "change_percent": 2.43,
       "regular_market_day_high": 572.505,
       "regular_market_day_low": 546.485,
-      "regular_market_volume": 30483,
-      "market_time_utc": "2026-12-15T16:50:18+00:00",
+      "regular_market_volume": 32581,
+      "market_time_utc": "2026-12-15T17:32:18+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
       "navPrice": 551.7596,
       "netAssets": 63507534.99,
-      "sharesOutstanding": 115100
+      "sharesOutstanding": 115100,
+      "extended": {
+        "session": "extended",
+        "session_label": "U.S. Trading Session",
+        "price": 563.58,
+        "trade_time_et": "Dec 15, 2026 12:36 PM ET",
+        "trade_time_utc": "2026-12-15T17:36:00+00:00",
+        "volume": 32562,
+        "bid": 556.23,
+        "ask": 570.96,
+        "spread_pct": 2.61,
+        "vs_regular_close_pct": 0.0,
+        "vs_nav_pct": 2.14,
+        "quality": "thin",
+        "quality_reasons": [
+          "bid/ask spread 2.6%"
+        ],
+        "source": "nasdaq"
+      }
     }
   }
 }
