@@ -221,6 +221,11 @@ def status_for(entry: dict, f: dict, today: date) -> Tuple[str, int]:
     # that and the pill reported "CURRENT (34d)" for a raw feed 4+ months dead.) Fall back to
     # the parsed MD / series date only when the channel has no raw issues at all.
     anchor = f["latest_raw_date"] or f["latest_md_date"] or f.get("latest_series_date", "")
+    if entry.get("series_date_csv") and f.get("latest_series_date", "") > anchor:
+        # series-only feeds (PPA): the CI scraper caches its PDFs under hash names outside the corpus, so
+        # corpus/ stops at the last hand-saved PDF (2026-07-28) while every new month lands in the series
+        # (2026-11-01 Port Hedland, provenance live_ppa_pdf, fetched 2026-12-15). Their series IS the raw feed.
+        anchor = f["latest_series_date"]
     due_from = date.fromisoformat(anchor)
     if entry.get("issue_dated_covered_month"):
         # issues are dated the 1st of the month they cover and published at the start of the NEXT month
