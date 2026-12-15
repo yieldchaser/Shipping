@@ -121,12 +121,12 @@
       "fetch_method": "Wayback PDF Parse",
       "fetch_script": "scripts/scrapers/fetch_australia_ppa.py",
       "output_file": "data/commodities/australia_ppa_iron_ore.csv",
-      "row_count": 427,
+      "row_count": 429,
       "date_span": [
         "2002-07-01",
-        "2026-10-01"
+        "2026-11-01"
       ],
-      "last_fetched_utc": "2026-12-14T22:02:16Z",
+      "last_fetched_utc": "2026-12-15T01:10:23.813288+00:00",
       "unit": "Throughput MT",
       "is_derived": false,
       "derivation": null,
@@ -2162,7 +2162,7 @@
         "2013-01-01",
         "2026-11-01"
       ],
-      "last_fetched_utc": "2026-12-07T19:23:12.474092+00:00",
+      "last_fetched_utc": "2026-12-15T01:35:13.122012+00:00",
       "unit": "Tonnes / USD FOB/CIF",
       "is_derived": false,
       "derivation": null
@@ -2181,7 +2181,7 @@
         "2024-01-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-12-07T19:23:23.139776+00:00",
+      "last_fetched_utc": "2026-12-15T01:35:25.165932+00:00",
       "unit": "Mt / month",
       "is_derived": false,
       "derivation": null,
@@ -2201,7 +2201,7 @@
         "2022-01-01",
         "2026-10-01"
       ],
-      "last_fetched_utc": "2026-12-07T19:24:30.286571+00:00",
+      "last_fetched_utc": "2026-12-15T01:36:34.718690+00:00",
       "unit": "Mt / month",
       "is_derived": false,
       "derivation": null,

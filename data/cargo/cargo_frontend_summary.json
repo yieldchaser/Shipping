@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-15T00:26:33Z",
+    "generated_at": "2026-12-15T01:42:44Z",
     "as_of": "2026-12-15",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-15T00:26:33Z",
+      "generated_at": "2026-12-15T01:42:44Z",
       "as_of": "2026-12-15",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -34,11 +34,11 @@
         "source_url": "https://www.pilbaraports.com.au/",
         "span": "2002\u20132026",
         "min_date": "2002-07-01",
-        "max_date": "2026-10-01",
+        "max_date": "2026-11-01",
         "hedland_min_date": "2015-08",
         "dampier_min_date": "2002-07",
-        "as_of": "2026-10",
-        "row_count": 427,
+        "as_of": "2026-11",
+        "row_count": 429,
         "miners_row_count": 40,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
@@ -63,9 +63,9 @@
         "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
         "span": "1991\u20132026",
         "min_date": "1991-02-08",
-        "max_date": "2026-11-27",
-        "as_of": "2026-11-27",
-        "row_count": 1869,
+        "max_date": "2026-12-04",
+        "as_of": "2026-12-04",
+        "row_count": 1870,
         "status": "LIVE",
         "unit": "Thousand Barrels/Day (kbpd)"
       },
@@ -139,15 +139,15 @@
         "freight_note": "Guinea-to-China bauxite requires Capesize vessels traversing ~11,000 nautical miles via Cape of Good Hope, generating sustained long-haul ton-mile absorption for Atlantic Capesizes compared to shorter Pacific routes."
       },
       "who_feeds_china": {
-        "source": "China GACC customs statistics: chinadata.live HS series",
+        "source": "China GACC customs statistics: chinadata.live HS series, continued from 2026-11 by the GACC Monthly Bulletin (same-scope lines)",
         "publisher": "General Administration of Customs of the People's Republic of China",
         "method": "Monthly customs import value by HS code (USD)",
         "source_url": "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=1",
         "span": "2018\u20132026",
         "min_date": "2018-01",
-        "max_date": "2026-10",
-        "as_of": "2026-10",
-        "row_count": 1060,
+        "max_date": "2026-11",
+        "as_of": "2026-11",
+        "row_count": 1063,
         "status": "LIVE_USD_DISCLAIMER",
         "disclaimer": "USD value, not tonnage (tonnage for the bulletin lines is in china_customs_bulletin)",
         "unit": "USD Millions ($M/mo)"
@@ -159,9 +159,9 @@
         "source_url": "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=1",
         "span": "2019\u20132026",
         "min_date": "2019-01",
-        "max_date": "2026-10",
-        "as_of": "2026-10",
-        "row_count": 5538,
+        "max_date": "2026-11",
+        "as_of": "2026-11",
+        "row_count": 5603,
         "status": "LIVE",
         "unit": "Mt and USD million per month"
       },
@@ -88722,7 +88722,7 @@
         46.605,
         48.904,
         48.165,
-        null,
+        42.632,
         null
       ],
       "freight_label": "Baltic C5 Freight Rate ($/MT)",
@@ -89472,8 +89472,8 @@
         14.692,
         14.849,
         15.235,
-        17.23,
-        null,
+        17.407,
+        14.958,
         null
       ],
       "freight_label": "Baltic C5 Freight Rate ($/MT)",
@@ -92356,11 +92356,11 @@
       "source_url": "https://www.pilbaraports.com.au/",
       "span": "2002\u20132026",
       "min_date": "2002-07-01",
-      "max_date": "2026-10-01",
+      "max_date": "2026-11-01",
       "hedland_min_date": "2015-08",
       "dampier_min_date": "2002-07",
-      "as_of": "2026-10",
-      "row_count": 427,
+      "as_of": "2026-11",
+      "row_count": 429,
       "miners_row_count": 40,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
@@ -92595,7 +92595,7 @@
           46.6,
           48.9,
           48.16,
-          null,
+          42.63,
           null
         ]
       },
@@ -93012,8 +93012,8 @@
           14.69,
           14.85,
           15.23,
-          17.23,
-          null,
+          17.41,
+          14.96,
           null
         ]
       },
@@ -93430,8 +93430,8 @@
           12.59,
           12.8,
           13.53,
-          14.92,
-          null,
+          15.08,
+          12.75,
           null
         ]
       },
@@ -93848,8 +93848,8 @@
           58.92,
           61.45,
           64.14,
-          65.39,
-          null,
+          65.57,
+          57.59,
           null
         ]
       },
@@ -94342,7 +94342,8 @@
       "2026-07": 44.225,
       "2026-08": 46.605,
       "2026-09": 48.904,
-      "2026-10": 48.165
+      "2026-10": 48.165,
+      "2026-11": 42.632
     },
     "hedland_total_monthly_raw": {
       "2015-08": 39.176,
@@ -94479,7 +94480,8 @@
       "2026-07": 44.225,
       "2026-08": 46.605,
       "2026-09": 48.904,
-      "2026-10": 48.165
+      "2026-10": 48.165,
+      "2026-11": 42.632
     },
     "dampier_monthly_raw": {
       "2002-07": 8.219,
@@ -94773,7 +94775,8 @@
       "2026-07": 14.692,
       "2026-08": 14.849,
       "2026-09": 15.235,
-      "2026-10": 17.23
+      "2026-10": 17.407,
+      "2026-11": 14.958
     },
     "dampier_iron_ore_monthly_raw": {
       "2002-07": 6.765,
@@ -95067,7 +95070,8 @@
       "2026-07": 12.587,
       "2026-08": 12.8,
       "2026-09": 13.532,
-      "2026-10": 14.918
+      "2026-10": 15.078,
+      "2026-11": 12.748
     },
     "dampier_total_monthly_raw": {
       "2002-07": 8.219,
@@ -95361,7 +95365,8 @@
       "2026-07": 14.692,
       "2026-08": 14.849,
       "2026-09": 15.235,
-      "2026-10": 17.23
+      "2026-10": 17.407,
+      "2026-11": 14.958
     },
     "pilbara_iron_ore_monthly_raw": {
       "2002-07": 6.76,
@@ -95655,66 +95660,61 @@
       "2026-07": 56.81,
       "2026-08": 59.41,
       "2026-09": 62.44,
-      "2026-10": 63.08
+      "2026-10": 63.24,
+      "2026-11": 55.38
     },
     "latest_destinations": {
-      "date": "2026-10",
-      "china_share_pct": 84.02,
-      "total_reported_mt": 48.19,
+      "date": "2026-11",
+      "china_share_pct": 83.74,
+      "total_reported_mt": 42.63,
       "destinations": [
         {
           "destination": "China",
-          "tonnes": 40492021.0,
-          "tonnes_mt": 40.492,
-          "share_pct": 84.02
+          "tonnes": 35700207.0,
+          "tonnes_mt": 35.7,
+          "share_pct": 83.74
         },
         {
           "destination": "Korea, Republic of",
-          "tonnes": 3157077.0,
-          "tonnes_mt": 3.157,
-          "share_pct": 6.55
+          "tonnes": 2595417.0,
+          "tonnes_mt": 2.595,
+          "share_pct": 6.09
         },
         {
           "destination": "Japan",
-          "tonnes": 1852647.0,
-          "tonnes_mt": 1.853,
-          "share_pct": 3.84
-        },
-        {
-          "destination": "Indonesia",
-          "tonnes": 897781.0,
-          "tonnes_mt": 0.898,
-          "share_pct": 1.86
+          "tonnes": 1815750.0,
+          "tonnes_mt": 1.816,
+          "share_pct": 4.26
         },
         {
           "destination": "Vietnam",
-          "tonnes": 619757.0,
-          "tonnes_mt": 0.62,
-          "share_pct": 1.29
+          "tonnes": 864649.0,
+          "tonnes_mt": 0.865,
+          "share_pct": 2.03
         },
         {
           "destination": "India",
-          "tonnes": 569552.0,
-          "tonnes_mt": 0.57,
-          "share_pct": 1.18
+          "tonnes": 580092.0,
+          "tonnes_mt": 0.58,
+          "share_pct": 1.36
         },
         {
           "destination": "Taiwan, Province of China",
-          "tonnes": 472965.0,
-          "tonnes_mt": 0.473,
-          "share_pct": 0.98
+          "tonnes": 478321.0,
+          "tonnes_mt": 0.478,
+          "share_pct": 1.12
+        },
+        {
+          "destination": "Indonesia",
+          "tonnes": 335932.0,
+          "tonnes_mt": 0.336,
+          "share_pct": 0.79
         },
         {
           "destination": "Malaysia",
-          "tonnes": 103498.0,
-          "tonnes_mt": 0.103,
-          "share_pct": 0.21
-        },
-        {
-          "destination": "Australia",
-          "tonnes": 28914.3,
-          "tonnes_mt": 0.029,
-          "share_pct": 0.06
+          "tonnes": 261476.0,
+          "tonnes_mt": 0.261,
+          "share_pct": 0.61
         }
       ]
     }
@@ -96152,9 +96152,9 @@
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
       "span": "1991\u20132026",
       "min_date": "1991-02-08",
-      "max_date": "2026-11-27",
-      "as_of": "2026-11-27",
-      "row_count": 1869,
+      "max_date": "2026-12-04",
+      "as_of": "2026-12-04",
+      "row_count": 1870,
       "status": "LIVE",
       "unit": "Thousand Barrels/Day (kbpd)"
     },
@@ -98322,7 +98322,7 @@
           4488.0,
           3269.0,
           3722.0,
-          null,
+          3538.0,
           null,
           null,
           null
@@ -111178,15 +111178,15 @@
   },
   "who_feeds_china": {
     "provenance": {
-      "source": "China GACC customs statistics: chinadata.live HS series",
+      "source": "China GACC customs statistics: chinadata.live HS series, continued from 2026-11 by the GACC Monthly Bulletin (same-scope lines)",
       "publisher": "General Administration of Customs of the People's Republic of China",
       "method": "Monthly customs import value by HS code (USD)",
       "source_url": "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=1",
       "span": "2018\u20132026",
       "min_date": "2018-01",
-      "max_date": "2026-10",
-      "as_of": "2026-10",
-      "row_count": 1060,
+      "max_date": "2026-11",
+      "as_of": "2026-11",
+      "row_count": 1063,
       "status": "LIVE_USD_DISCLAIMER",
       "disclaimer": "USD value, not tonnage (tonnage for the bulletin lines is in china_customs_bulletin)",
       "unit": "USD Millions ($M/mo)"
@@ -112010,7 +112010,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "values_usd_m": [
           19141.18,
@@ -112118,9 +112119,10 @@
           23110.87,
           23082.68,
           24916.46,
-          34144.93
+          34144.93,
+          42821.7
         ],
-        "latest_value_usd_m": 34144.93,
+        "latest_value_usd_m": 42821.7,
         "top_partners": [
           {
             "country": "Russia",
@@ -112721,7 +112723,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "values_usd_m": [
           7245.72,
@@ -112829,9 +112832,10 @@
           10745.02,
           10339.52,
           10441.43,
-          9908.74
+          9908.74,
+          9948.5
         ],
-        "latest_value_usd_m": 9908.74,
+        "latest_value_usd_m": 9948.5,
         "top_partners": [
           {
             "country": "Australia",
@@ -113195,7 +113199,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "values_usd_m": [
           3552.33,
@@ -113303,9 +113308,10 @@
           5628.7,
           5894.76,
           5940.05,
-          3817.21
+          3817.21,
+          3366.2
         ],
-        "latest_value_usd_m": 3817.21,
+        "latest_value_usd_m": 3366.2,
         "top_partners": [
           {
             "country": "Brazil",
@@ -113572,9 +113578,9 @@
       "source_url": "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=1",
       "span": "2019\u20132026",
       "min_date": "2019-01",
-      "max_date": "2026-10",
-      "as_of": "2026-10",
-      "row_count": 5538,
+      "max_date": "2026-11",
+      "as_of": "2026-11",
+      "row_count": 5603,
       "status": "LIVE",
       "unit": "Mt and USD million per month"
     },
@@ -113662,6 +113668,7 @@
           "Iron ore and concentrates",
           "Iron ore and concentrates",
           "Iron ore and concentrates",
+          "Iron ores and concentrates",
           "Iron ores and concentrates",
           "Iron ores and concentrates",
           "Iron ores and concentrates",
@@ -113758,7 +113765,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           91.264,
@@ -113846,7 +113854,8 @@
           108.085,
           108.539,
           109.817,
-          105.658
+          105.658,
+          109.8
         ],
         "value_usd_m": [
           6769.9,
@@ -113934,7 +113943,8 @@
           10876.3,
           10363.5,
           10444.1,
-          9908.7
+          9908.7,
+          9948.5
         ],
         "jan_feb_combined": [
           false,
@@ -114022,6 +114032,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       },
@@ -114031,6 +114042,7 @@
         "line_printed": "Coal and lignite",
         "qty_unit_printed": "10,000 Tons",
         "lines_printed": [
+          "Coal and lignite",
           "Coal and lignite",
           "Coal and lignite",
           "Coal and lignite",
@@ -114204,7 +114216,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           33.503,
@@ -114292,7 +114305,8 @@
           42.728,
           42.092,
           43.369,
-          39.431
+          39.431,
+          40.274
         ],
         "value_usd_m": [
           2797.8,
@@ -114380,7 +114394,8 @@
           4354.5,
           4170.9,
           4542.9,
-          4767.1
+          4767.1,
+          4869.2
         ],
         "jan_feb_combined": [
           false,
@@ -114450,6 +114465,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -114562,6 +114578,7 @@
           "Crude petroleum oils",
           "Crude petroleum oils",
           "Crude petroleum oils",
+          "Crude petroleum oils",
           "Crude petroleum oils"
         ],
         "dates": [
@@ -114650,7 +114667,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           42.597,
@@ -114738,7 +114756,8 @@
           35.726,
           37.928,
           37.096,
-          41.938
+          41.938,
+          50.306
         ],
         "value_usd_m": [
           18678.8,
@@ -114826,7 +114845,8 @@
           22782.4,
           22723.6,
           24608.9,
-          34144.9
+          34144.9,
+          42821.7
         ],
         "jan_feb_combined": [
           false,
@@ -114896,6 +114916,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -115008,6 +115029,7 @@
           "Soya beans",
           "Soya beans",
           "Soya beans",
+          "Soya beans",
           "Soya beans"
         ],
         "dates": [
@@ -115096,7 +115118,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           7.377,
@@ -115184,7 +115207,8 @@
           11.477,
           12.141,
           11.88,
-          7.345
+          7.345,
+          6.101
         ],
         "value_usd_m": [
           3316.4,
@@ -115272,7 +115296,8 @@
           5499.9,
           5848.3,
           5915.0,
-          3817.2
+          3817.2,
+          3366.2
         ],
         "jan_feb_combined": [
           false,
@@ -115342,6 +115367,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -115454,6 +115480,7 @@
           "Grain food",
           "Grain food",
           "Grain food",
+          "Grain food",
           "Grain food"
         ],
         "dates": [
@@ -115542,7 +115569,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           2.447,
@@ -115630,7 +115658,8 @@
           14.935,
           15.235,
           15.481,
-          10.994
+          10.994,
+          9.022
         ],
         "value_usd_m": [
           774.4,
@@ -115718,7 +115747,8 @@
           6625.5,
           6864.4,
           7079.6,
-          4946.9
+          4946.9,
+          4300.2
         ],
         "jan_feb_combined": [
           false,
@@ -115788,6 +115818,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -115900,6 +115931,7 @@
           "Copper ores and concentrates",
           "Copper ores and concentrates",
           "Copper ores and concentrates",
+          "Copper ores and concentrates",
           "Copper ores and concentrates"
         ],
         "dates": [
@@ -115988,7 +116020,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           1.895,
@@ -116076,7 +116109,8 @@
           2.379,
           2.508,
           2.482,
-          2.167
+          2.167,
+          2.246
         ],
         "value_usd_m": [
           2903.9,
@@ -116164,7 +116198,8 @@
           8771.2,
           9359.0,
           9282.3,
-          8562.7
+          8562.7,
+          8834.6
         ],
         "jan_feb_combined": [
           false,
@@ -116234,6 +116269,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -116346,6 +116382,7 @@
           "Natural gases",
           "Natural gases",
           "Natural gases",
+          "Natural gases",
           "Natural gases"
         ],
         "dates": [
@@ -116434,7 +116471,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           9.809,
@@ -116522,7 +116560,8 @@
           10.54,
           10.327,
           10.863,
-          10.013
+          10.013,
+          10.983
         ],
         "value_usd_m": [
           4864.6,
@@ -116610,7 +116649,8 @@
           5699.6,
           5691.0,
           6346.4,
-          6238.0
+          6238.0,
+          7598.4
         ],
         "jan_feb_combined": [
           false,
@@ -116680,6 +116720,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -116792,6 +116833,7 @@
           "Paper pulp",
           "Paper pulp",
           "Paper pulp",
+          "Paper pulp",
           "Paper pulp"
         ],
         "dates": [
@@ -116880,7 +116922,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           2.274,
@@ -116968,7 +117011,8 @@
           2.73,
           2.731,
           2.927,
-          2.804
+          2.804,
+          3.123
         ],
         "value_usd_m": [
           1673.7,
@@ -117056,7 +117100,8 @@
           1643.1,
           1668.6,
           1746.0,
-          1678.4
+          1678.4,
+          1853.7
         ],
         "jan_feb_combined": [
           false,
@@ -117126,6 +117171,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -117238,6 +117284,7 @@
           "Fertilizers",
           "Fertilizers",
           "Fertilizers",
+          "Fertilizers",
           "Fertilizers"
         ],
         "dates": [
@@ -117326,7 +117373,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           1.281,
@@ -117414,7 +117462,8 @@
           1.402,
           1.473,
           1.506,
-          1.61
+          1.61,
+          1.173
         ],
         "value_usd_m": [
           403.3,
@@ -117502,7 +117551,8 @@
           531.2,
           553.0,
           576.0,
-          602.4
+          602.4,
+          443.9
         ],
         "jan_feb_combined": [
           false,
@@ -117572,6 +117622,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -117684,6 +117735,7 @@
           "Products, of steel or iron",
           "Products, of steel or iron",
           "Products, of steel or iron",
+          "Products, of steel or iron",
           "Products, of steel or iron"
         ],
         "dates": [
@@ -117772,7 +117824,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           6.188,
@@ -117860,7 +117913,8 @@
           10.121,
           10.155,
           10.492,
-          9.854
+          9.854,
+          10.722
         ],
         "value_usd_m": [
           5085.7,
@@ -117948,7 +118002,8 @@
           7243.3,
           7334.0,
           7718.9,
-          7151.8
+          7151.8,
+          7785.8
         ],
         "jan_feb_combined": [
           false,
@@ -118018,6 +118073,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -118130,6 +118186,7 @@
           "Products, of steel or iron",
           "Products, of steel or iron",
           "Products, of steel or iron",
+          "Products, of steel or iron",
           "Products, of steel or iron"
         ],
         "dates": [
@@ -118218,7 +118275,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           1.179,
@@ -118306,7 +118364,8 @@
           0.445,
           0.434,
           0.492,
-          0.395
+          0.395,
+          0.452
         ],
         "value_usd_m": [
           1400.7,
@@ -118394,7 +118453,8 @@
           868.8,
           869.0,
           930.8,
-          784.6
+          784.6,
+          858.4
         ],
         "jan_feb_combined": [
           false,
@@ -118464,6 +118524,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -118576,6 +118637,7 @@
           "Refined petroleum products",
           "Refined petroleum products",
           "Refined petroleum products",
+          "Refined petroleum products",
           "Refined petroleum products"
         ],
         "dates": [
@@ -118664,7 +118726,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           5.42,
@@ -118752,7 +118815,8 @@
           4.653,
           6.01,
           7.162,
-          5.18
+          5.18,
+          5.757
         ],
         "value_usd_m": [
           3005.4,
@@ -118840,7 +118904,8 @@
           4366.0,
           6496.6,
           7546.2,
-          5762.8
+          5762.8,
+          6869.1
         ],
         "jan_feb_combined": [
           false,
@@ -118928,6 +118993,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       },
@@ -118949,6 +119015,7 @@
           "Mineral Fertilizers and Chemical Fertilizers",
           "Mineral Fertilizers and Chemical Fertilizers",
           "Mineral Fertilizers and Chemical Fertilizers",
+          "Fertilizers",
           "Fertilizers",
           "Fertilizers",
           "Fertilizers",
@@ -119110,7 +119177,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           2.182,
@@ -119198,7 +119266,8 @@
           1.868,
           2.857,
           6.132,
-          3.741
+          3.741,
+          4.478
         ],
         "value_usd_m": [
           612.4,
@@ -119286,7 +119355,8 @@
           505.9,
           717.6,
           1685.6,
-          935.4
+          935.4,
+          1159.4
         ],
         "jan_feb_combined": [
           false,
@@ -119356,6 +119426,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
@@ -119456,6 +119527,7 @@
           "Grain food",
           "Grain food",
           "Grain food",
+          "Grain food",
           "Grain food"
         ],
         "dates": [
@@ -119532,7 +119604,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           0.444,
@@ -119608,7 +119681,8 @@
           0.196,
           0.271,
           0.297,
-          0.371
+          0.371,
+          0.454
         ],
         "value_usd_m": [
           246.3,
@@ -119684,7 +119758,8 @@
           98.7,
           118.5,
           140.1,
-          167.6
+          167.6,
+          220.8
         ],
         "jan_feb_combined": [
           false,
@@ -119760,6 +119835,7 @@
           false,
           false,
           false,
+          false,
           false
         ]
       },
@@ -119791,6 +119867,7 @@
           "Unwrought Aluminum and Aluminum Products",
           "Unwrought Aluminum and Aluminum Products",
           "Unwrought Aluminum and Aluminum Products",
+          "Unwrought aluminium and aluminium products",
           "Unwrought aluminium and aluminium products",
           "Unwrought aluminium and aluminium products",
           "Unwrought aluminium and aluminium products",
@@ -119942,7 +120019,8 @@
           "2026-07",
           "2026-08",
           "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-11"
         ],
         "quantity_mt": [
           0.552,
@@ -120030,7 +120108,8 @@
           0.643,
           0.626,
           0.656,
-          0.594
+          0.594,
+          0.609
         ],
         "value_usd_m": [
           1457.2,
@@ -120118,7 +120197,8 @@
           2659.5,
           2536.5,
           2661.2,
-          2437.8
+          2437.8,
+          2486.4
         ],
         "jan_feb_combined": [
           false,
@@ -120188,6 +120268,7 @@
           false,
           false,
           true,
+          false,
           false,
           false,
           false,
