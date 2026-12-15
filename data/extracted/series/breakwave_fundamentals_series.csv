@@ -3459,3 +3459,13 @@ issue_date,sector,category,metric,ytd_value,yoy_change,source_file
 2026-12-08,drybulk,Freight Rates,"Capesize Spot Rates, Average","34,122",64.8%,corpus/03-breakwave/drybulk/2026/2026-12-08_Breakwave_Dry_Bulk.pdf
 2026-12-08,drybulk,Freight Rates,"Panamax Spot rates, Average","18,621",39.7%,corpus/03-breakwave/drybulk/2026/2026-12-08_Breakwave_Dry_Bulk.pdf
 2026-12-08,drybulk,Supply,Dry Bulk Fleet,1101 mdwt,3.8%,corpus/03-breakwave/drybulk/2026/2026-12-08_Breakwave_Dry_Bulk.pdf
+2026-12-15,tankers,Demand,China Oil Imports,450.7 MMbls,-13.8%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Demand,Global Crude Oil On Water,1286.9 MMbls,-3.7%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Demand,OECD Total Crude Oil Stocks,1035.5 MMbls,0.6%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Demand,"Oil Supply, OPEC","23,240 kbpd",-19.8%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Demand,"Oil Supply, non-OPEC","79,676 kbpd",8.7%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Demand,US Crude Oil Exports,40.0 MMbls,13.4%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Demand,World Oil Demand,"105,527 kbpd",0.1%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Freight Rates,"Suezmax West Africa-Europe, USD/ton",54.76,194.0%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Freight Rates,"VLCC Middle East-Asia, USD/ton",117.02,643.9%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-15,tankers,Supply,Tanker Fleet,740.9 mdwt,4.7%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
