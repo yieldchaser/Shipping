@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 07:18:44Z",
+  "updated_at": "2026-12-15 13:22:34Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1901,7 +1901,7 @@
     {
       "file": "drewry_opinions_metadata.csv",
       "target_metric": "Drewry Opinions Metadata.Csv",
-      "rows": 577,
+      "rows": 578,
       "columns": [
         "issue_date",
         "year",
@@ -3179,7 +3179,7 @@
     {
       "file": "poten_opinions_metadata.csv",
       "target_metric": "Tanker Opinions 2004\u20132026 catalog and full essay metadata",
-      "rows": 1100,
+      "rows": 1101,
       "columns": [
         "issue_date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 718217,
+  "total_master_stacked_rows": 718219,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 718217,
+  "total_stacked_rows": 718219,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 718522,
+  "total_rows_extracted": 718524,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 612,
     "advanced_shipping_demolition_series.csv": 2088,
@@ -4012,7 +4012,7 @@
     "drewry_ais_lpg_fr_series.csv": 33,
     "drewry_ais_product_lr1_series.csv": 37,
     "drewry_ais_product_lr2_series.csv": 33,
-    "drewry_opinions_metadata.csv": 577,
+    "drewry_opinions_metadata.csv": 578,
     "drewry_wci_series.csv": 16,
     "fearnleys_drybulk_growth_series.csv": 214,
     "gibson_bunker_prices_series.csv": 1064,
@@ -4078,7 +4078,7 @@
     "poten_fixtures_series.csv": 82,
     "poten_fleet_delivery_schedule_series.csv": 0,
     "poten_fleet_statistics_series.csv": 8,
-    "poten_opinions_metadata.csv": 1100,
+    "poten_opinions_metadata.csv": 1101,
     "poten_tanker_orderbook_age_series.csv": 12,
     "poten_top_charterers_series.csv": 756,
     "poten_vlcc_historical_rates_series.csv": 0,
