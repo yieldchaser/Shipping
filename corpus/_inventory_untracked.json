@@ -17,8 +17,8 @@
     },
     {
       "path": "corpus/04-poten",
-      "untracked_files": 1087,
-      "untracked_bytes": 291222054
+      "untracked_files": 1085,
+      "untracked_bytes": 290831542
     },
     {
       "path": "corpus/05-seabrokers",
@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 289,
-      "untracked_bytes": 547685044
+      "untracked_files": 288,
+      "untracked_bytes": 547682493
     },
     {
       "path": "corpus/07-signal",
@@ -35408,11 +35408,6 @@
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
     },
     {
-      "path": "corpus/04-poten/2026/poten_2026-12-11_how_wrong_can_you_be.md",
-      "bytes": 1717,
-      "sha256": "590df90da4b27f265a0fe15a86646b5ff156d70fbf21354e3c4b52b46f2614b3"
-    },
-    {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
       "bytes": 101160,
       "sha256": "e5b57740021416658f4dc257269af8015b08548688b7282c7e12db11fd5c3e99"
@@ -40693,11 +40688,6 @@
       "sha256": "afeaae1de03727e77f48d7d67900815ff613396ed69e12d77667f673d16ef397"
     },
     {
-      "path": "corpus/04-poten/pdfs/2026/Weekly Opinion - 11 December 2026 - How Wrong Can You Be.pdf",
-      "bytes": 388795,
-      "sha256": "2778ea010b7a507680ea512af0195acfd7bfc5dc8fea9647d3041cf62d0cc388"
-    },
-    {
       "path": "corpus/04-poten/pdfs/2026/Weekly Opinion - 12 June 2026 - Has The U.S. Flipped The Script.pdf",
       "bytes": 270308,
       "sha256": "cd9ae186ae751292b61edd0d5feebb76fa58026bb27245741a8baaf184440b0d"
@@ -42286,11 +42276,6 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week39_2026.pdf",
       "bytes": 1692736,
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
-    },
-    {
-      "path": "corpus/06-drewry/opinions/2026/2026-12-15_drewry-maritime-equity-indices---15-december-2026.md",
-      "bytes": 2551,
-      "sha256": "d71c22203191d70bb6cfb81f7ff9ccc217f1d3707ac62358007900e1b8fbd580"
     },
     {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
