@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3006,
-      "untracked_bytes": 2297530007
+      "untracked_files": 3013,
+      "untracked_bytes": 2297539787
     },
     {
       "path": "corpus/02-hellenic",
@@ -7033,6 +7033,11 @@
       "sha256": "1e0ff3de8e0e5090c0dab46eeaa1d3a0ea6c21e6d6175b5c1cc1e39db951822a"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/aframax/2026/2026-12-16_aframax_b9622768.md",
+      "bytes": 1296,
+      "sha256": "d9ec3e76831929df6c4b260f40e3d20cd8957d299b65424bbb9f3fa4051d74fd"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/capesize/2026/2026-10-07_capesize_a7d21452.md",
       "bytes": 1805,
       "sha256": "aeaaf648c666f879fd095177f4982f4a4180521a0f6540ed8d7a47652e5e18a0"
@@ -7083,6 +7088,11 @@
       "sha256": "bf788b9ef400805c2bb1728cb195d54ccd08a27199841d6af721c221fe248883"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/capesize/2026/2026-12-16_capesize_7e726a87.md",
+      "bytes": 1763,
+      "sha256": "75a58893f4aeb768bb170ea9d527054acd8c3c1aa446e4f9edde5bf6aac74831"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/chartering/2026/2026-10-07_chartering_25575d2a.md",
       "bytes": 1049,
       "sha256": "5e15c7f6ed285350d0270ec4392a948675d53059f9c08916d369f9b0488294e5"
@@ -7131,6 +7141,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/chartering/2026/2026-12-09_chartering_8bf20b7f.md",
       "bytes": 1179,
       "sha256": "7b4c9a330d868db8f82386456b8cf77e1705dea06cdcdb74209e587bd9fc4f75"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/chartering/2026/2026-12-16_chartering_699a5715.md",
+      "bytes": 979,
+      "sha256": "a2cd6c5b51b54c36418a04314722cdde6bacb5c7ce1555ca408109a196099596"
     },
     {
       "path": "corpus/01-brokers/fearnleys/voice/lng/2026/2026-10-07_lng_c95e1439.md",
@@ -7233,6 +7248,11 @@
       "sha256": "9f4b886a903036b171773c827b9fcff2f356d86cefd5f29a4568b0543328159c"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/panamax/2026/2026-12-16_panamax_60ad72d9.md",
+      "bytes": 1295,
+      "sha256": "35cd46e9ffefa7111521f4b118d000306d14f621ffdd6052072ddd37516ad3b4"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/snp/2026/2026-10-16_snp_8435d822.md",
       "bytes": 1918,
       "sha256": "f9a99744d6ac3a35c03b087793b403d3fd09b72c54777a52d3682eea328897c0"
@@ -7328,6 +7348,11 @@
       "sha256": "5cad4c39c4b318a26f1098335c8dbc7c9d3d3e933e0a3483fe422491d6650b1e"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/suezmax/2026/2026-12-16_suezmax_923b6ebd.md",
+      "bytes": 1524,
+      "sha256": "ac81a22c4fdc9971d77f941ba14dee397bef8d051b2c346a7ad635d05e62759d"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/supramax/2026/2026-10-07_supramax_3b64a519.md",
       "bytes": 1250,
       "sha256": "38a97c50a9269d585eb6a76a72e6bf296ac6b4daa6a9f5e9155a17f14d824f05"
@@ -7378,6 +7403,11 @@
       "sha256": "6b2e09ce4afbf136a943ae0a25402ca6fdfb64b8059151ee6f15352236648e47"
     },
     {
+      "path": "corpus/01-brokers/fearnleys/voice/supramax/2026/2026-12-16_supramax_f9a66911.md",
+      "bytes": 1391,
+      "sha256": "416a3ed17e405d5b7c53710a210e8aa710eb48d7a35c3206e10e5f5865103393"
+    },
+    {
       "path": "corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-10-07_vlcc_b1f018bd.md",
       "bytes": 1452,
       "sha256": "9c4f58988470eda15867f2a463a7a91df5887334685c95e38ec05df64fba0fa0"
@@ -7426,6 +7456,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-09_vlcc_564d321a.md",
       "bytes": 1529,
       "sha256": "b3cc4fece1f03014a646e24fcb0d52d995d6bc68ff87a82877811d2b035653c4"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-16_vlcc_900c42ed.md",
+      "bytes": 1532,
+      "sha256": "efcc219e041c6148e8eeaa84b1a596169c2d919c4a6c9d1760c72d7bf5ac827b"
     },
     {
       "path": "corpus/01-brokers/gibson/2021/gibson_2021_2021-02-07-Oil-production-its-a-game-of-two-halves.pdf",
