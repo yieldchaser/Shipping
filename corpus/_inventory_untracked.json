@@ -7,13 +7,13 @@
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4057,
-      "untracked_bytes": 2389108169
+      "untracked_files": 4067,
+      "untracked_bytes": 2392333787
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 9,
-      "untracked_bytes": 2035986
+      "untracked_files": 19,
+      "untracked_bytes": 2939566
     },
     {
       "path": "corpus/04-poten",
@@ -20573,9 +20573,34 @@
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
     },
     {
+      "path": "corpus/02-hellenic/dry_charter/2026/2026-12-16_weekly-dry-time-charter-estimates-december-16-2026.html",
+      "bytes": 2647,
+      "sha256": "fd3381e563b62a64b9982f7f101a5c20c1eb31abba6f71f8edcc21beca7e808f"
+    },
+    {
+      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-16_weekly-dry-time-charter-estimates-december-16-2026_16122026dry.jpg",
+      "bytes": 58775,
+      "sha256": "bb76a62b4e28bb23ffc672558bce6819b0c5ea76b203b84c6844cb49fda34128"
+    },
+    {
+      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-16_weekly-dry-time-charter-estimates-december-16-2026_16122026dry_9ac3b4f9b3a6.jpg",
+      "bytes": 58775,
+      "sha256": "bb76a62b4e28bb23ffc672558bce6819b0c5ea76b203b84c6844cb49fda34128"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-16_mmi-daily-iron-ore-index-report-december-16-2026.html",
+      "bytes": 4377,
+      "sha256": "91b25bc37720713c06eb4f8df5e48ca821d03064ac8fa8fabc3cad18028a1724"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-16_mmi-daily-iron-ore-index-report-december-16-2026_16122026chinese335_e894f07c9c77.jpg",
+      "bytes": 185932,
+      "sha256": "02505a7a3661e5c33d78ca0816bc07c11417dc5470b2549b3b1dcf7a35e88a4e"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30573,6 +30598,11 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-16_mmi-daily-iron-ore-index-report-december-16-2026_io20261216-en_c07608cce3b3.pdf",
+      "bytes": 1363966,
+      "sha256": "513d9060f582e508cc69aac2a76183d07667bbe1f0eea57b2d949eff80467479"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -31961,6 +31991,11 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-16_mmi-daily-iron-ore-index-report-december_io20261216-en.pdf",
+      "bytes": 1363966,
+      "sha256": "513d9060f582e508cc69aac2a76183d07667bbe1f0eea57b2d949eff80467479"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35393,9 +35428,54 @@
       "sha256": "5c5179782527d5b5d012add55657c36a653c42ef6af6b1216b205122d751e410"
     },
     {
+      "path": "corpus/02-hellenic/tanker_charter/2026/2026-12-16_weekly-tanker-time-charter-estimates-december-16-2026.html",
+      "bytes": 2674,
+      "sha256": "b7ed7dd42d5bfe9c1985cf5b60058dc2975ed14302f996bc734955f568c636c3"
+    },
+    {
+      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-16_weekly-tanker-time-charter-estimates-december-16-2026_16122026tanker.jpg",
+      "bytes": 92253,
+      "sha256": "7f30345a0b209a1d1e16ccc3b327380ad5f3c81a8dab5db9d49b305b9afda64f"
+    },
+    {
+      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-16_weekly-tanker-time-charter-estimates-december-16-2026_16122026tanker_94b701ee8239.jpg",
+      "bytes": 92253,
+      "sha256": "7f30345a0b209a1d1e16ccc3b327380ad5f3c81a8dab5db9d49b305b9afda64f"
+    },
+    {
       "path": "corpus/02-hellenic/vessel_valuations/2022/assets/2022-02-15_weekly-vessel-valuations-report-february-15-2022_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-4_8c0794a8805a.jpg",
       "bytes": 52460,
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-16_tanker-fleet-outlook-accelerating-deliveries-meet-an-ageing-fleet.html",
+      "bytes": 7128,
+      "sha256": "90b7395540280088f3280067f2fe147e0f0d411122254ca6df592458d65325be"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-16_tanker-fleet-outlook-accelerating-deliveries-meet-an-ageing-fleet.md",
+      "bytes": 5457,
+      "sha256": "e86ef089cbef94405199705c39f2b6836663f6c2d651cf295c5c4d9b2e44f81d"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-16_the-apparent-paradox-between-modest-economic-expansion-and-markedly-stronger-fre.html",
+      "bytes": 13072,
+      "sha256": "ce9319dada369adffd7332a42925bf0b8343c74b54f6ac05e00bb115a6126fc9"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-16_the-apparent-paradox-between-modest-economic-expansion-and-markedly-stronger-fre.md",
+      "bytes": 11309,
+      "sha256": "6d50b12430cab72272fe5fdb638835e21cae81a62c3242b0693a4c0f9fc50afd"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-16_the-key-theme-for-dry-bulk-in-2027.html",
+      "bytes": 4204,
+      "sha256": "2a37d024941cde81fbc8c0d1a0a4c6b94c4838d8b90e6980c8fd7b81c35decf6"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-16_the-key-theme-for-dry-bulk-in-2027.md",
+      "bytes": 2661,
+      "sha256": "754165436bab4480527c450231cf234d518dd24c6d0631e64b3fc830e22faf8e"
     },
     {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
@@ -35441,6 +35521,26 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-16_tanker-fleet-outlook-accelerating-deliveries-meet-an-ageing-fleet_img_approach-2_c21fe5da4c04.jpg",
+      "bytes": 717795,
+      "sha256": "a2b238ee6613dd27b5a6a09b4b09011890f8b3903547e87614d1aa9ad8a60f92"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-16_the-key-theme-for-dry-bulk-in-2027_img_chart1_5cacc1165cb3.jpg",
+      "bytes": 49486,
+      "sha256": "1984611d007409817b9570c384759d99d01e3bd16bf6abb5f0829bb0d2da2032"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-16_the-key-theme-for-dry-bulk-in-2027_img_chart2_09725a5e13c8.jpg",
+      "bytes": 35530,
+      "sha256": "ef691dbf5f4ca41cb28b02459cc3a871285853c5959a0b59f66c34a332c432f9"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-16_the-key-theme-for-dry-bulk-in-2027_img_chart3_21f4918c60d0.jpg",
+      "bytes": 56938,
+      "sha256": "74fb5bbf3826a9554306f06d141537ce0bf85991ce0531f07977d1312e0ac0c3"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
