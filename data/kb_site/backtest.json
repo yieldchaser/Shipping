@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14 22:03:47.429676",
+ "generated_utc": "2026-12-16 01:00:13.559480",
  "method": "score vs forward rate returns since 2010; spearman rank corr; regime-bucket hit rates; score-quantile cut calibration; tilt read off sign of fwd13 rho",
  "horizons_weeks": [
   4,
@@ -423,19 +423,19 @@
    "playbook": "Historically, Expansion scores saw the best fwd 13w returns (4.1% avg, 50% positive), while Distress scores saw the worst (0.3% avg, 48% positive). Expansion: fwd13w avg 4.1% hit 50% (n=30); Firm: fwd13w avg 2.0% hit 50% (n=117); Neutral: fwd13w avg 1.4% hit 51% (n=193); Soft: fwd13w avg 2.7% hit 50% (n=205); Distress: fwd13w avg 0.3% hit 48% (n=297)"
   },
   "handysize": {
-   "n_weeks": 783,
+   "n_weeks": 784,
    "first": "2011-10-14",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": 0.018,
-    "fwd13": -0.153,
-    "fwd26": -0.257
+    "fwd4": 0.019,
+    "fwd13": -0.151,
+    "fwd26": -0.255
    },
    "tilt": "mean-reversion",
    "calibrated_cuts": {
     "cuts": [
-     29.3,
-     43.3,
+     29.4,
+     43.4,
      53.4,
      66.6
     ],
@@ -444,70 +444,70 @@
       "decile": 0,
       "score_min": 0.7,
       "score_max": 15.1,
-      "mean_fwd13": 16.49,
-      "n": 77
+      "mean_fwd13": 15.71,
+      "n": 78
      },
      {
       "decile": 1,
-      "score_min": 15.1,
-      "score_max": 29.1,
-      "mean_fwd13": 11.02,
+      "score_min": 15.7,
+      "score_max": 29.4,
+      "mean_fwd13": 12.03,
       "n": 77
      },
      {
       "decile": 2,
-      "score_min": 29.4,
-      "score_max": 37.9,
-      "mean_fwd13": 11.26,
+      "score_min": 29.5,
+      "score_max": 38.0,
+      "mean_fwd13": 10.96,
       "n": 77
      },
      {
       "decile": 3,
-      "score_min": 38.0,
-      "score_max": 43.2,
-      "mean_fwd13": 8.9,
+      "score_min": 38.1,
+      "score_max": 43.4,
+      "mean_fwd13": 9.17,
       "n": 77
      },
      {
       "decile": 4,
       "score_min": 43.4,
-      "score_max": 48.1,
-      "mean_fwd13": 4.56,
+      "score_max": 48.2,
+      "mean_fwd13": 4.12,
       "n": 77
      },
      {
       "decile": 5,
-      "score_min": 48.2,
+      "score_min": 48.3,
       "score_max": 53.4,
-      "mean_fwd13": -2.86,
+      "mean_fwd13": -2.37,
       "n": 77
      },
      {
       "decile": 6,
       "score_min": 53.4,
-      "score_max": 58.9,
-      "mean_fwd13": -5.0,
+      "score_max": 59.1,
+      "mean_fwd13": -5.25,
       "n": 77
      },
      {
       "decile": 7,
-      "score_min": 59.1,
+      "score_min": 59.2,
       "score_max": 66.6,
-      "mean_fwd13": 0.12,
+      "mean_fwd13": -0.5,
       "n": 77
      },
      {
       "decile": 8,
       "score_min": 66.6,
-      "score_max": 75.5,
-      "mean_fwd13": -0.11,
+      "score_max": 75.6,
+      "mean_fwd13": -0.07,
       "n": 77
      },
      {
       "decile": 9,
-      "score_min": 75.6,
+      "score_min": 75.9,
       "score_max": 99.5,
-      "mean_fwd13": 6.0,
+      "mean_fwd13": 6.62,
       "n": 77
      }
     ],
@@ -529,10 +529,10 @@
     },
     {
      "regime": "Firm",
-     "n": 128,
-     "mean_fwd": 0.8,
-     "median_fwd": -1.87,
-     "hit_rate": 48.4
+     "n": 129,
+     "mean_fwd": 0.94,
+     "median_fwd": -1.42,
+     "hit_rate": 48.8
     },
     {
      "regime": "Neutral",
@@ -556,16 +556,16 @@
      "hit_rate": 63.1
     }
    ],
-   "playbook": "Historically, Distress scores saw the best fwd 13w returns (13.3% avg, 63% positive), while Neutral scores saw the worst (-4.2% avg, 40% positive). Expansion: fwd13w avg 8.7% hit 56% (n=50); Firm: fwd13w avg 0.8% hit 48% (n=128); Neutral: fwd13w avg -4.2% hit 40% (n=179); Soft: fwd13w avg 6.5% hit 58% (n=207); Distress: fwd13w avg 13.3% hit 63% (n=206)"
+   "playbook": "Historically, Distress scores saw the best fwd 13w returns (13.3% avg, 63% positive), while Neutral scores saw the worst (-4.2% avg, 40% positive). Expansion: fwd13w avg 8.7% hit 56% (n=50); Firm: fwd13w avg 0.9% hit 49% (n=129); Neutral: fwd13w avg -4.2% hit 40% (n=179); Soft: fwd13w avg 6.5% hit 58% (n=207); Distress: fwd13w avg 13.3% hit 63% (n=206)"
   },
   "vlcc": {
-   "n_weeks": 448,
+   "n_weeks": 449,
    "first": "2018-05-18",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": -0.116,
-    "fwd13": -0.09,
-    "fwd26": -0.105
+    "fwd4": -0.119,
+    "fwd13": -0.096,
+    "fwd26": -0.102
    },
    "tilt": "weak",
    "calibrated_cuts": {
@@ -573,7 +573,7 @@
      47.0,
      55.8,
      64.8,
-     74.0
+     74.1
     ],
     "deciles": [
      {
@@ -601,15 +601,15 @@
       "decile": 3,
       "score_min": 51.9,
       "score_max": 55.8,
-      "mean_fwd13": 7.74,
-      "n": 43
+      "mean_fwd13": 8.35,
+      "n": 44
      },
      {
       "decile": 4,
-      "score_min": 55.8,
+      "score_min": 55.9,
       "score_max": 60.9,
-      "mean_fwd13": 10.71,
-      "n": 44
+      "mean_fwd13": 10.16,
+      "n": 43
      },
      {
       "decile": 5,
@@ -621,29 +621,29 @@
      {
       "decile": 6,
       "score_min": 64.8,
-      "score_max": 70.4,
-      "mean_fwd13": 11.97,
-      "n": 43
+      "score_max": 70.5,
+      "mean_fwd13": 12.22,
+      "n": 44
      },
      {
       "decile": 7,
       "score_min": 70.5,
-      "score_max": 73.8,
-      "mean_fwd13": 27.05,
+      "score_max": 74.0,
+      "mean_fwd13": 26.14,
       "n": 43
      },
      {
       "decile": 8,
-      "score_min": 74.0,
+      "score_min": 74.1,
       "score_max": 81.4,
-      "mean_fwd13": 41.44,
+      "mean_fwd13": 41.17,
       "n": 43
      },
      {
       "decile": 9,
-      "score_min": 81.4,
+      "score_min": 81.7,
       "score_max": 95.2,
-      "mean_fwd13": 29.39,
+      "mean_fwd13": 29.0,
       "n": 44
      }
     ],
@@ -658,10 +658,10 @@
    "buckets": [
     {
      "regime": "Expansion",
-     "n": 54,
-     "mean_fwd": 36.68,
-     "median_fwd": 13.17,
-     "hit_rate": 63.0
+     "n": 55,
+     "mean_fwd": 35.19,
+     "median_fwd": 12.5,
+     "hit_rate": 61.8
     },
     {
      "regime": "Firm",
@@ -692,23 +692,23 @@
      "hit_rate": 68.4
     }
    ],
-   "playbook": "Historically, Expansion scores saw the best fwd 13w returns (36.7% avg, 63% positive), while Neutral scores saw the worst (14.8% avg, 49% positive). Expansion: fwd13w avg 36.7% hit 63% (n=54); Firm: fwd13w avg 23.9% hit 50% (n=117); Neutral: fwd13w avg 14.8% hit 49% (n=144); Soft: fwd13w avg 34.8% hit 82% (n=99); Distress: fwd13w avg 17.3% hit 68% (n=19)"
+   "playbook": "Historically, Expansion scores saw the best fwd 13w returns (35.2% avg, 62% positive), while Neutral scores saw the worst (14.8% avg, 49% positive). Expansion: fwd13w avg 35.2% hit 62% (n=55); Firm: fwd13w avg 23.9% hit 50% (n=117); Neutral: fwd13w avg 14.8% hit 49% (n=144); Soft: fwd13w avg 34.8% hit 82% (n=99); Distress: fwd13w avg 17.3% hit 68% (n=19)"
   },
   "suezmax": {
-   "n_weeks": 448,
+   "n_weeks": 449,
    "first": "2018-05-18",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": -0.166,
-    "fwd13": -0.221,
-    "fwd26": -0.265
+    "fwd4": -0.165,
+    "fwd13": -0.223,
+    "fwd26": -0.263
    },
    "tilt": "mean-reversion",
    "calibrated_cuts": {
     "cuts": [
      47.4,
      58.6,
-     66.1,
+     66.2,
      76.0
     ],
     "deciles": [
@@ -723,63 +723,63 @@
       "decile": 1,
       "score_min": 42.0,
       "score_max": 47.4,
-      "mean_fwd13": 32.25,
-      "n": 43
+      "mean_fwd13": 32.65,
+      "n": 44
      },
      {
       "decile": 2,
       "score_min": 47.4,
       "score_max": 52.9,
-      "mean_fwd13": 15.28,
-      "n": 44
+      "mean_fwd13": 14.47,
+      "n": 43
      },
      {
       "decile": 3,
       "score_min": 52.9,
-      "score_max": 58.5,
-      "mean_fwd13": 4.68,
-      "n": 43
+      "score_max": 58.6,
+      "mean_fwd13": 3.79,
+      "n": 44
      },
      {
       "decile": 4,
-      "score_min": 58.6,
+      "score_min": 58.7,
       "score_max": 62.4,
-      "mean_fwd13": -0.18,
-      "n": 44
+      "mean_fwd13": 0.61,
+      "n": 43
      },
      {
       "decile": 5,
       "score_min": 62.5,
-      "score_max": 66.1,
-      "mean_fwd13": 10.55,
-      "n": 43
+      "score_max": 66.2,
+      "mean_fwd13": 9.98,
+      "n": 44
      },
      {
       "decile": 6,
-      "score_min": 66.2,
-      "score_max": 71.0,
-      "mean_fwd13": 20.4,
+      "score_min": 66.4,
+      "score_max": 71.3,
+      "mean_fwd13": 21.9,
       "n": 43
      },
      {
       "decile": 7,
       "score_min": 71.3,
       "score_max": 76.0,
-      "mean_fwd13": 25.4,
+      "mean_fwd13": 24.74,
       "n": 44
      },
      {
       "decile": 8,
       "score_min": 76.0,
-      "score_max": 81.9,
-      "mean_fwd13": 15.51,
+      "score_max": 82.1,
+      "mean_fwd13": 15.42,
       "n": 43
      },
      {
       "decile": 9,
-      "score_min": 82.1,
+      "score_min": 82.2,
       "score_max": 98.4,
-      "mean_fwd13": 1.96,
+      "mean_fwd13": 1.35,
       "n": 44
      }
     ],
@@ -794,10 +794,10 @@
    "buckets": [
     {
      "regime": "Expansion",
-     "n": 60,
-     "mean_fwd": 5.63,
-     "median_fwd": -17.88,
-     "hit_rate": 40.0
+     "n": 61,
+     "mean_fwd": 5.39,
+     "median_fwd": -17.65,
+     "hit_rate": 39.3
     },
     {
      "regime": "Firm",
@@ -828,23 +828,23 @@
      "hit_rate": 68.2
     }
    ],
-   "playbook": "Historically, Distress scores saw the best fwd 13w returns (38.9% avg, 68% positive), while Expansion scores saw the worst (5.6% avg, 40% positive). Expansion: fwd13w avg 5.6% hit 40% (n=60); Firm: fwd13w avg 18.5% hit 54% (n=126); Neutral: fwd13w avg 6.1% hit 46% (n=144); Soft: fwd13w avg 32.9% hit 80% (n=83); Distress: fwd13w avg 38.9% hit 68% (n=22)"
+   "playbook": "Historically, Distress scores saw the best fwd 13w returns (38.9% avg, 68% positive), while Expansion scores saw the worst (5.4% avg, 39% positive). Expansion: fwd13w avg 5.4% hit 39% (n=61); Firm: fwd13w avg 18.5% hit 54% (n=126); Neutral: fwd13w avg 6.1% hit 46% (n=144); Soft: fwd13w avg 32.9% hit 80% (n=83); Distress: fwd13w avg 38.9% hit 68% (n=22)"
   },
   "aframax": {
-   "n_weeks": 448,
+   "n_weeks": 449,
    "first": "2018-05-18",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
     "fwd4": -0.265,
-    "fwd13": -0.313,
+    "fwd13": -0.31,
     "fwd26": -0.407
    },
    "tilt": "mean-reversion",
    "calibrated_cuts": {
     "cuts": [
-     48.2,
-     58.3,
-     65.1,
+     48.3,
+     58.4,
+     65.2,
      76.2
     ],
     "deciles": [
@@ -858,64 +858,64 @@
      {
       "decile": 1,
       "score_min": 43.3,
-      "score_max": 47.8,
-      "mean_fwd13": 34.68,
-      "n": 43
+      "score_max": 48.3,
+      "mean_fwd13": 33.75,
+      "n": 44
      },
      {
       "decile": 2,
-      "score_min": 48.3,
+      "score_min": 48.5,
       "score_max": 54.5,
-      "mean_fwd13": 14.85,
-      "n": 44
+      "mean_fwd13": 15.34,
+      "n": 43
      },
      {
       "decile": 3,
       "score_min": 54.5,
-      "score_max": 58.3,
-      "mean_fwd13": 38.75,
-      "n": 43
+      "score_max": 58.4,
+      "mean_fwd13": 38.49,
+      "n": 44
      },
      {
       "decile": 4,
       "score_min": 58.4,
       "score_max": 62.0,
-      "mean_fwd13": 15.53,
-      "n": 44
+      "mean_fwd13": 15.26,
+      "n": 43
      },
      {
       "decile": 5,
       "score_min": 62.0,
-      "score_max": 65.1,
-      "mean_fwd13": 26.72,
-      "n": 43
+      "score_max": 65.2,
+      "mean_fwd13": 26.47,
+      "n": 44
      },
      {
       "decile": 6,
       "score_min": 65.2,
-      "score_max": 70.6,
-      "mean_fwd13": 15.54,
+      "score_max": 70.9,
+      "mean_fwd13": 16.49,
       "n": 43
      },
      {
       "decile": 7,
-      "score_min": 70.9,
+      "score_min": 71.1,
       "score_max": 76.2,
-      "mean_fwd13": 9.97,
+      "mean_fwd13": 10.2,
       "n": 44
      },
      {
       "decile": 8,
-      "score_min": 76.2,
-      "score_max": 83.1,
-      "mean_fwd13": 27.29,
+      "score_min": 76.4,
+      "score_max": 83.5,
+      "mean_fwd13": 25.25,
       "n": 43
      },
      {
       "decile": 9,
-      "score_min": 83.5,
+      "score_min": 83.8,
       "score_max": 95.9,
-      "mean_fwd13": -21.78,
+      "mean_fwd13": -20.37,
       "n": 44
      }
     ],
@@ -930,10 +930,10 @@
    "buckets": [
     {
      "regime": "Expansion",
-     "n": 65,
-     "mean_fwd": -9.23,
-     "median_fwd": -21.79,
-     "hit_rate": 33.8
+     "n": 66,
+     "mean_fwd": -8.48,
+     "median_fwd": -21.47,
+     "hit_rate": 34.8
     },
     {
      "regime": "Firm",
@@ -964,16 +964,16 @@
      "hit_rate": 77.8
     }
    ],
-   "playbook": "Historically, Soft scores saw the best fwd 13w returns (40.2% avg, 83% positive), while Expansion scores saw the worst (-9.2% avg, 34% positive). Expansion: fwd13w avg -9.2% hit 34% (n=65); Firm: fwd13w avg 20.5% hit 46% (n=112); Neutral: fwd13w avg 22.4% hit 53% (n=157); Soft: fwd13w avg 40.2% hit 83% (n=92); Distress: fwd13w avg 35.1% hit 78% (n=9)"
+   "playbook": "Historically, Soft scores saw the best fwd 13w returns (40.2% avg, 83% positive), while Expansion scores saw the worst (-8.5% avg, 35% positive). Expansion: fwd13w avg -8.5% hit 35% (n=66); Firm: fwd13w avg 20.5% hit 46% (n=112); Neutral: fwd13w avg 22.4% hit 53% (n=157); Soft: fwd13w avg 40.2% hit 83% (n=92); Distress: fwd13w avg 35.1% hit 78% (n=9)"
   },
   "mr_clean": {
-   "n_weeks": 834,
+   "n_weeks": 835,
    "first": "2010-02-05",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": -0.122,
-    "fwd13": -0.296,
-    "fwd26": -0.339
+    "fwd4": -0.121,
+    "fwd13": -0.292,
+    "fwd26": -0.337
    },
    "tilt": "mean-reversion",
    "calibrated_cuts": {
@@ -981,7 +981,7 @@
      33.1,
      45.7,
      57.8,
-     72.2
+     72.4
     ],
     "deciles": [
      {
@@ -1051,8 +1051,8 @@
       "decile": 9,
       "score_min": 80.7,
       "score_max": 96.7,
-      "mean_fwd13": -16.21,
-      "n": 82
+      "mean_fwd13": -15.43,
+      "n": 83
      }
     ],
     "note": "score-quantile calibration (20/40/60/80 percentile bands)"
@@ -1066,10 +1066,10 @@
    "buckets": [
     {
      "regime": "Expansion",
-     "n": 89,
-     "mean_fwd": -16.17,
-     "median_fwd": -18.83,
-     "hit_rate": 18.0
+     "n": 90,
+     "mean_fwd": -15.45,
+     "median_fwd": -18.77,
+     "hit_rate": 18.9
     },
     {
      "regime": "Firm",
@@ -1100,7 +1100,7 @@
      "hit_rate": 57.5
     }
    ],
-   "playbook": "Historically, Soft scores saw the best fwd 13w returns (12.2% avg, 54% positive), while Expansion scores saw the worst (-16.2% avg, 18% positive). Expansion: fwd13w avg -16.2% hit 18% (n=89); Firm: fwd13w avg 7.3% hit 40% (n=156); Neutral: fwd13w avg 8.3% hit 47% (n=179); Soft: fwd13w avg 12.2% hit 54% (n=211); Distress: fwd13w avg 11.4% hit 58% (n=186)"
+   "playbook": "Historically, Soft scores saw the best fwd 13w returns (12.2% avg, 54% positive), while Expansion scores saw the worst (-15.4% avg, 19% positive). Expansion: fwd13w avg -15.4% hit 19% (n=90); Firm: fwd13w avg 7.3% hit 40% (n=156); Neutral: fwd13w avg 8.3% hit 47% (n=179); Soft: fwd13w avg 12.2% hit 54% (n=211); Distress: fwd13w avg 11.4% hit 58% (n=186)"
   },
   "lng": {
    "n_weeks": 520,
@@ -1440,19 +1440,19 @@
    "playbook": "Historically, Distress scores saw the best fwd 13w returns (52.3% avg, 72% positive), while Expansion scores saw the worst (1.4% avg, 53% positive). Expansion: fwd13w avg 1.4% hit 53% (n=17); Firm: fwd13w avg 15.0% hit 46% (n=13); Neutral: fwd13w avg 37.8% hit 61% (n=23); Soft: fwd13w avg 16.6% hit 53% (n=19); Distress: fwd13w avg 52.3% hit 72% (n=25)"
   },
   "dry_bulk": {
-   "n_weeks": 884,
+   "n_weeks": 885,
    "first": "2010-01-01",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": 0.077,
-    "fwd13": 0.033,
+    "fwd4": 0.078,
+    "fwd13": 0.031,
     "fwd26": -0.035
    },
    "tilt": "weak",
    "calibrated_cuts": {
     "cuts": [
      30.5,
-     42.1,
+     42.2,
      53.1,
      64.3
     ],
@@ -1524,8 +1524,8 @@
       "decile": 9,
       "score_min": 70.0,
       "score_max": 86.9,
-      "mean_fwd13": -0.3,
-      "n": 87
+      "mean_fwd13": -0.42,
+      "n": 88
      }
     ],
     "note": "score-quantile calibration (20/40/60/80 percentile bands)"
@@ -1546,10 +1546,10 @@
     },
     {
      "regime": "Firm",
-     "n": 146,
-     "mean_fwd": -0.71,
+     "n": 147,
+     "mean_fwd": -0.77,
      "median_fwd": -1.87,
-     "hit_rate": 48.6
+     "hit_rate": 48.3
     },
     {
      "regime": "Neutral",
@@ -1573,22 +1573,22 @@
      "hit_rate": 41.4
     }
    ],
-   "playbook": "Historically, Expansion scores saw the best fwd 13w returns (9.2% avg, 81% positive), while Distress scores saw the worst (-1.1% avg, 41% positive). Expansion: fwd13w avg 9.2% hit 81% (n=16); Firm: fwd13w avg -0.7% hit 49% (n=146); Neutral: fwd13w avg 3.8% hit 59% (n=238); Soft: fwd13w avg 4.5% hit 59% (n=244); Distress: fwd13w avg -1.1% hit 41% (n=227)"
+   "playbook": "Historically, Expansion scores saw the best fwd 13w returns (9.2% avg, 81% positive), while Distress scores saw the worst (-1.1% avg, 41% positive). Expansion: fwd13w avg 9.2% hit 81% (n=16); Firm: fwd13w avg -0.8% hit 48% (n=147); Neutral: fwd13w avg 3.8% hit 59% (n=238); Soft: fwd13w avg 4.5% hit 59% (n=244); Distress: fwd13w avg -1.1% hit 41% (n=227)"
   },
   "tanker": {
-   "n_weeks": 838,
+   "n_weeks": 839,
    "first": "2010-02-05",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": -0.12,
-    "fwd13": -0.19,
-    "fwd26": -0.203
+    "fwd4": -0.122,
+    "fwd13": -0.192,
+    "fwd26": -0.201
    },
    "tilt": "mean-reversion",
    "calibrated_cuts": {
     "cuts": [
      37.3,
-     49.3,
+     49.4,
      58.9,
      70.3
     ],
@@ -1604,63 +1604,63 @@
       "decile": 1,
       "score_min": 28.6,
       "score_max": 37.3,
-      "mean_fwd13": 28.17,
-      "n": 82
+      "mean_fwd13": 28.93,
+      "n": 83
      },
      {
       "decile": 2,
-      "score_min": 37.3,
+      "score_min": 37.4,
       "score_max": 44.1,
-      "mean_fwd13": 43.42,
-      "n": 83
+      "mean_fwd13": 42.83,
+      "n": 82
      },
      {
       "decile": 3,
       "score_min": 44.1,
-      "score_max": 49.3,
-      "mean_fwd13": 16.86,
-      "n": 82
+      "score_max": 49.4,
+      "mean_fwd13": 16.92,
+      "n": 83
      },
      {
       "decile": 4,
       "score_min": 49.4,
       "score_max": 53.8,
-      "mean_fwd13": 12.99,
-      "n": 83
+      "mean_fwd13": 12.88,
+      "n": 82
      },
      {
       "decile": 5,
       "score_min": 53.8,
       "score_max": 58.9,
-      "mean_fwd13": 23.08,
-      "n": 82
+      "mean_fwd13": 22.66,
+      "n": 83
      },
      {
       "decile": 6,
-      "score_min": 58.9,
-      "score_max": 64.3,
-      "mean_fwd13": 20.46,
+      "score_min": 59.0,
+      "score_max": 64.4,
+      "mean_fwd13": 21.01,
       "n": 82
      },
      {
       "decile": 7,
-      "score_min": 64.4,
+      "score_min": 64.5,
       "score_max": 70.3,
-      "mean_fwd13": 17.72,
+      "mean_fwd13": 17.38,
       "n": 83
      },
      {
       "decile": 8,
-      "score_min": 70.3,
-      "score_max": 77.8,
-      "mean_fwd13": 13.08,
+      "score_min": 70.5,
+      "score_max": 77.9,
+      "mean_fwd13": 15.29,
       "n": 82
      },
      {
       "decile": 9,
-      "score_min": 77.9,
+      "score_min": 78.0,
       "score_max": 92.6,
-      "mean_fwd13": 2.36,
+      "mean_fwd13": -0.26,
       "n": 83
      }
     ],
@@ -1675,10 +1675,10 @@
    "buckets": [
     {
      "regime": "Expansion",
-     "n": 56,
-     "mean_fwd": -6.47,
-     "median_fwd": -14.29,
-     "hit_rate": 30.4
+     "n": 57,
+     "mean_fwd": -6.89,
+     "median_fwd": -15.33,
+     "hit_rate": 29.8
     },
     {
      "regime": "Firm",
@@ -1709,7 +1709,7 @@
      "hit_rate": 55.0
     }
    ],
-   "playbook": "Historically, Distress scores saw the best fwd 13w returns (38.7% avg, 55% positive), while Expansion scores saw the worst (-6.5% avg, 30% positive). Expansion: fwd13w avg -6.5% hit 30% (n=56); Firm: fwd13w avg 16.6% hit 44% (n=179); Neutral: fwd13w avg 19.1% hit 52% (n=249); Soft: fwd13w avg 30.2% hit 59% (n=201); Distress: fwd13w avg 38.7% hit 55% (n=140)"
+   "playbook": "Historically, Distress scores saw the best fwd 13w returns (38.7% avg, 55% positive), while Expansion scores saw the worst (-6.9% avg, 30% positive). Expansion: fwd13w avg -6.9% hit 30% (n=57); Firm: fwd13w avg 16.6% hit 44% (n=179); Neutral: fwd13w avg 19.1% hit 52% (n=249); Soft: fwd13w avg 30.2% hit 59% (n=201); Distress: fwd13w avg 38.7% hit 55% (n=140)"
   },
   "gas": {
    "n_weeks": 876,
@@ -1848,18 +1848,18 @@
    "playbook": "Historically, Distress scores saw the best fwd 13w returns (80.4% avg, 74% positive), while Expansion scores saw the worst (-18.2% avg, 35% positive). Expansion: fwd13w avg -18.2% hit 35% (n=107); Firm: fwd13w avg 0.4% hit 43% (n=204); Neutral: fwd13w avg 20.2% hit 51% (n=198); Soft: fwd13w avg 38.5% hit 61% (n=183); Distress: fwd13w avg 80.4% hit 74% (n=171)"
   },
   "all_shipping": {
-   "n_weeks": 885,
+   "n_weeks": 886,
    "first": "2010-01-01",
-   "last": "2026-12-11",
+   "last": "2026-12-18",
    "spearman_fwd": {
-    "fwd4": 0.034,
-    "fwd13": 0.01,
-    "fwd26": -0.018
+    "fwd4": 0.032,
+    "fwd13": 0.007,
+    "fwd26": -0.015
    },
    "tilt": "weak",
    "calibrated_cuts": {
     "cuts": [
-     39.8,
+     39.9,
      48.0,
      55.5,
      62.5
@@ -1896,43 +1896,43 @@
      {
       "decile": 4,
       "score_min": 48.0,
-      "score_max": 51.8,
-      "mean_fwd13": 5.73,
-      "n": 87
+      "score_max": 52.0,
+      "mean_fwd13": 6.06,
+      "n": 88
      },
      {
       "decile": 5,
       "score_min": 52.0,
       "score_max": 55.5,
-      "mean_fwd13": 0.03,
+      "mean_fwd13": -0.59,
       "n": 87
      },
      {
       "decile": 6,
-      "score_min": 55.5,
+      "score_min": 55.6,
       "score_max": 59.2,
-      "mean_fwd13": 3.1,
+      "mean_fwd13": 3.53,
       "n": 87
      },
      {
       "decile": 7,
       "score_min": 59.2,
-      "score_max": 62.4,
-      "mean_fwd13": 12.04,
+      "score_max": 62.5,
+      "mean_fwd13": 11.45,
       "n": 87
      },
      {
       "decile": 8,
       "score_min": 62.5,
       "score_max": 67.4,
-      "mean_fwd13": 10.27,
+      "mean_fwd13": 11.51,
       "n": 87
      },
      {
       "decile": 9,
-      "score_min": 67.4,
+      "score_min": 67.5,
       "score_max": 95.3,
-      "mean_fwd13": 8.03,
+      "mean_fwd13": 6.89,
       "n": 88
      }
     ],
@@ -1954,10 +1954,10 @@
     },
     {
      "regime": "Firm",
-     "n": 122,
-     "mean_fwd": 9.43,
-     "median_fwd": -4.76,
-     "hit_rate": 45.1
+     "n": 123,
+     "mean_fwd": 9.14,
+     "median_fwd": -5.13,
+     "hit_rate": 44.7
     },
     {
      "regime": "Neutral",
@@ -1981,7 +1981,7 @@
      "hit_rate": 54.9
     }
    ],
-   "playbook": "Historically, Firm scores saw the best fwd 13w returns (9.4% avg, 45% positive), while Expansion scores saw the worst (0.3% avg, 50% positive). Expansion: fwd13w avg 0.3% hit 50% (n=2); Firm: fwd13w avg 9.4% hit 45% (n=122); Neutral: fwd13w avg 5.7% hit 58% (n=345); Soft: fwd13w avg 4.5% hit 50% (n=301); Distress: fwd13w avg 1.2% hit 55% (n=102)"
+   "playbook": "Historically, Firm scores saw the best fwd 13w returns (9.1% avg, 45% positive), while Expansion scores saw the worst (0.3% avg, 50% positive). Expansion: fwd13w avg 0.3% hit 50% (n=2); Firm: fwd13w avg 9.1% hit 45% (n=123); Neutral: fwd13w avg 5.7% hit 58% (n=345); Soft: fwd13w avg 4.5% hit 50% (n=301); Distress: fwd13w avg 1.2% hit 55% (n=102)"
   }
  }
 }
