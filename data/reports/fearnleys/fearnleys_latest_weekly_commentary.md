@@ -4,13 +4,13 @@ source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 51
 date_range: "2026-12-16 to 2026-12-16"
-comments_count: 7
+comments_count: 8
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-16 18:10:21"
+generated_at: "2026-12-16 23:31:46"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 51, 2026
-*Coverage Period: 2026-12-16 to 2026-12-16 | Total Notes: 7*
+*Coverage Period: 2026-12-16 to 2026-12-16 | Total Notes: 8*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 51 (2026).
@@ -64,7 +64,12 @@ A correction was expected and it has happened with WS 475 done for a Ceyhan load
 ---
 
 ## 3. Gas & LNG Markets
-*No dedicated gas/LNG commentary published this week.*
+### LNG Market Report
+**Date:** 2026-12-16 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+Requirements continue to emerge across all basins, although rates remain under pressure with competition coming from FOB sales as well as other shipowners and subletters. As such, there are few signs of a recovery especially with LNG prices keeping the arbitrage closed. Weather-related demand has been a little lumpy in Europe, drawing down storage levels but not yet causing price spikes. The exception is still Middle East business, especially for voyages through the Strait of Hormuz - the premiums for older tonnage are increasingly appealing despite the risks. There has been more focus on multi-month periods this week, as owners see little respite in the spot market and charterers look to lock in competitive levels.
+
+---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
 ### Chartering Weekly Comment
