@@ -4999,3 +4999,23 @@ issue_date,report_week,category,indicator,latest_value,prior_value,wow_change_pc
 2026-12-08,49,Currencies,$ INDEX,104.9,105.04,0.8%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
 2026-12-08,49,Commodities,Brent,91.6,95.4,-4.0%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
 2026-12-08,49,Commodities,WTI,83.2,83.1,0.1%,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-15,50,Bonds,10year US Bond,4.883,4.929,-2.8%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,S&P 500,7066.17,7046.57,-3.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,Nasdaq,26312.85,25980.12,-2.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,Dow Jones,48993.88,49148.59,-3.5%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,FTSE 100,10790.92,10877.32,-1.7%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,FTSE All-Share UK,5807.02,5850.05,-1.6%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,CAC40,8230.29,8260.81,-1.4%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,Xetra Dax,25315.6,25605.05,-2.3%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,Nikkei,57564.61,59814.04,-4.0%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,Hang Seng,22227.41,22424.43,-0.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Stock Indices,DJ US Maritime,408.38,418.82,-9.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,€ / $,1.08,1.08,-0.4%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,£ / $,1.29,1.29,-0.5%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,$ / ¥,161.38,161.61,0.4%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,$ / NoK,9.94,9.92,0.3%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,Yuan / $,6.68,6.68,0.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,Won / $,1324.91,1328.65,0.5%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Currencies,$ INDEX,105.51,105.67,0.6%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Commodities,Brent,84.8,91.6,-7.4%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,Commodities,WTI,77.2,83.2,-7.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf

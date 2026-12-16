@@ -1652,5 +1652,13 @@
     "pages": 16,
     "md_size": 75602,
     "timestamp": "2026-12-09T22:03:52.403458"
+  },
+  "banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026": {
+    "status": "success",
+    "account": "main_active",
+    "parser": "llama",
+    "pages": 16,
+    "md_size": 71233,
+    "timestamp": "2026-12-16T02:54:44.856692"
   }
 }

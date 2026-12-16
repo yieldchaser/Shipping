@@ -8761,3 +8761,30 @@ issue_date,report_week,category,item,unit,price_current,price_previous,source_fi
 2026-12-07,49,AGRICULTURAL,Wheat CBoT,usc/bu,557.5,566.5,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
 2026-12-07,49,AGRICULTURAL,Sugar ICE N.11,usc/lb,18.08,18.77,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
 2026-12-07,49,AGRICULTURAL,Palm Oil Malaysia,usd/t,958.8,987.0,banchero_costa_09_12_2026_banchero_costa_weekly_market_report_week_49_2026.pdf
+2026-12-14,50,BUNKERS,Rotterdam,usd/t,519.8,557.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,BUNKERS,Fujairah,usd/t,525.8,554.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,BUNKERS,Singapore,usd/t,567.3,585.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Crude Oil ICE Brent,usd/bbl,84.8,91.6,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Crude Oil Nymex WTI,usd/bbl,77.2,83.2,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Crude Oil Russia Urals,usd/bbl,61.4,75.9,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Crude Oil Shanghai,rmb/bbl,585.3,606.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Gasoil ICE,usd/t,983.3,1049.8,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Gasoline Nymex,usd/gal,2.36,2.46,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Naphtha C\&F Japan,usd/t,796.2,804.3,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Jet Fuel Singapore,usd/bbl,121.6,131.2,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,Nat Gas Henry Hub,usd/mmbtu,3.97,3.58,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,LNG TTF Netherlands,usd/mmbtu,23.34,25.68,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,OIL & GAS,LNG North East Asia,usd/mmbtu,25.80,27.00,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,COAL,Steam Coal Richards Bay,usd/t,128.2,129.6,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,COAL,Steam Coal Newcastle,usd/t,156.3,149.4,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,COAL,Coking Coal Australia SGX,usd/t,255.0,253.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,IRON ORE & STEEL,Iron Ore SGX 62%,usd/t,89.7,92.3,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,IRON ORE & STEEL,Iron Ore Dalian CE,rmb/t,670.0,675.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,IRON ORE & STEEL,Rebar Steel in China,rmb/t,3065.0,3104.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,IRON ORE & STEEL,HRC Steel in China,rmb/t,3017.0,3140.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,IRON ORE & STEEL,HR Coil in China CISA,rmb/t,3017.0,3140.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,AGRICULTURAL,Soybeans CBoT,usc/bu,1264.2,1258.0,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,AGRICULTURAL,Corn CBoT,usc/bu,427.2,444.5,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,AGRICULTURAL,Wheat CBoT,usc/bu,534.7,557.5,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,AGRICULTURAL,Sugar ICE N.11,usc/lb,17.57,18.08,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-14,50,AGRICULTURAL,Palm Oil Malaysia,usd/t,957.3,958.8,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf

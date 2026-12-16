@@ -5313,3 +5313,25 @@ issue_date,report_week,record_type,sector,vessel_type,size,price_current_usd_m,p
 2026-12-08,49,reported_order,,Containership,"1,900 teu",,,,2,"Wuchang SB Group, China",2028-2029,,Chinese (Ningbo Ocean),$ 31.2m,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
 2026-12-08,49,reported_order,,Containership,"1,400 teu",,,,2,"Linhai Huipu Shipbuilding, China",2028-2029,,Malaysian (MTT Shipping),undisclosed,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
 2026-12-08,49,reported_order,,Gas Carrier,"174,000 cbm",,,,3,"HD Hyundai Samho, S. Korea",2029-2030,,Omani (Asyad Shipping),$ 248.7m,intermodal_09_12_2026_intermodal_weekly_market_report_week_49_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Bulkers,Newcastlemax,205k,80.0,80.0,0.0%,,,,,$80.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Bulkers,Capesize,180k,76.5,76.5,0.0%,,,,,$76.5m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Bulkers,Kamsarmax,82k,38.5,38.5,0.0%,,,,,$38.5m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Bulkers,Ultramax,63k,36.0,36.0,0.0%,,,,,$36.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Bulkers,Handysize,38k,31.0,31.0,0.0%,,,,,$31.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Tankers,VLCC,300k,132.0,132.0,0.0%,,,,,$132.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Tankers,Suezmax,160k,91.5,91.0,0.5%,,,,,$91.5m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Tankers,Aframax,115k,80.0,80.0,0.0%,,,,,$80.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Tankers,MR,50k,53.0,53.0,0.0%,,,,,$53.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Gas,LNG 174k cbm,,244.5,244.5,0.0%,,,,,$244.5m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Gas,MGC LPG 55k cbm,,86.0,86.0,0.0%,,,,,$86.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,indicative_price,Gas,SGC LPG 25k cbm,,62.0,62.0,0.0%,,,,,$62.0m,,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Bulker,"210,000 dwt",,,,4,"Qingdao Beihai, China",2030-2031,2030-2031,Taiwan based (CMT),$ 81.5m,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Bulker,"64,000 dwt",,,,2,"Imabari Shipbuilding, Japan",2030,2030,Norwegian (Belships),undisclosed,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Tanker,"157,000 dwt",,,,2,"DH Shipbuilding, S. Korea",2030,2030,Swiss (Swiss Maritime Capital),$ 95.0m,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Tanker,"13,900 dwt",,,,1+3,"Jiangxi New Xiangsheng Shipbuilding, China",2028,2028,Chinese (Dongzhan Shipping),undisclosed,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Containership,"11,900 teu",,,,3,"Hudong Zhonghua, China",2029,2029,Chinese (OOCL),$ 140.5m,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Containership,"3,200 teu",,,,2+2,"Hengli Shipbuilding, China",2029,2029,Greek (DryDel),undisclosed,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Containership,"3,000 teu",,,,4,"COSCO HI Zhoushan, China",2029,2029,Chinese (Cosco Shipping),$ 51.0m,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,Gas Carrier,"174,000 cbm",,,,10,"Hanwha Ocean, S. Korea",2031,2031,US based (Venture Global LNG),$ 245.0m,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,PCTC,"11,000 ceu",,,,2,"CMHI Jiangsu, China",2029,2029,Chinese (SAIC Anji),undisclosed,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-15,50,reported_order,,PCTC,"9,800 ceu",,,,5,"CMHI Weihai, China",2030-2031,2030-2031,Italian (Grimaldi Group),$ 120.0m,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
