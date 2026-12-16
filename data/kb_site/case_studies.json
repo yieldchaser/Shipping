@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16 01:00:35.417956",
+ "generated_utc": "2026-12-16 15:54:24.718606",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 108,
@@ -397,8 +397,8 @@
     "window": [
      {
       "date": "2023-02-03",
-      "P_trough": 0.501,
-      "P_peak": 0.499,
+      "P_trough": 0.5,
+      "P_peak": 0.5,
       "zone": "Hold"
      },
      {
@@ -457,8 +457,8 @@
      },
      {
       "date": "2023-06-23",
-      "P_trough": 0.49,
-      "P_peak": 0.51,
+      "P_trough": 0.491,
+      "P_peak": 0.509,
       "zone": "Hold"
      },
      {
@@ -667,8 +667,8 @@
      },
      {
       "date": "2024-08-16",
-      "P_trough": 0.597,
-      "P_peak": 0.403,
+      "P_trough": 0.598,
+      "P_peak": 0.402,
       "zone": "Hold"
      },
      {
@@ -697,8 +697,8 @@
      },
      {
       "date": "2024-10-25",
-      "P_trough": 0.527,
-      "P_peak": 0.473,
+      "P_trough": 0.528,
+      "P_peak": 0.472,
       "zone": "Hold"
      },
      {
@@ -1059,14 +1059,14 @@
      },
      {
       "date": "2023-01-20",
-      "P_trough": 0.45,
-      "P_peak": 0.55,
+      "P_trough": 0.451,
+      "P_peak": 0.549,
       "zone": "Hold"
      },
      {
       "date": "2023-02-03",
-      "P_trough": 0.501,
-      "P_peak": 0.499,
+      "P_trough": 0.5,
+      "P_peak": 0.5,
       "zone": "Hold"
      },
      {
@@ -1198,8 +1198,8 @@
      "last_dir": 0.0
     },
     "Fearnleys Research": {
-     "n_units": 8,
-     "first_bull": null,
+     "n_units": 28,
+     "first_bull": "2026-05-28",
      "first_bear": "2026-01-29",
      "last_dir": -0.25
     },
@@ -1964,14 +1964,14 @@
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.542,
-      "P_peak": 0.458,
+      "P_trough": 0.537,
+      "P_peak": 0.463,
       "zone": "Hold"
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.547,
-      "P_peak": 0.453,
+      "P_trough": 0.548,
+      "P_peak": 0.452,
       "zone": "Hold"
      },
      {
@@ -2127,8 +2127,8 @@
      "last_dir": 0.75
     },
     "Fearnleys Research": {
-     "n_units": 114,
-     "first_bull": "2024-11-07",
+     "n_units": 103,
+     "first_bull": "2024-12-10",
      "first_bear": "2024-11-06",
      "last_dir": 0.25
     },
@@ -2180,8 +2180,8 @@
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.478,
-      "P_peak": 0.522,
+      "P_trough": 0.473,
+      "P_peak": 0.527,
       "zone": "Hold"
      },
      {
@@ -3138,14 +3138,14 @@
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.475,
-      "P_peak": 0.525,
+      "P_trough": 0.469,
+      "P_peak": 0.531,
       "zone": "Hold"
      },
      {
       "date": "2023-01-06",
-      "P_trough": 0.474,
-      "P_peak": 0.526,
+      "P_trough": 0.475,
+      "P_peak": 0.525,
       "zone": "Hold"
      },
      {
@@ -3180,8 +3180,8 @@
      },
      {
       "date": "2023-03-31",
-      "P_trough": 0.44,
-      "P_peak": 0.56,
+      "P_trough": 0.441,
+      "P_peak": 0.559,
       "zone": "Hold"
      },
      {
@@ -3342,8 +3342,8 @@
      },
      {
       "date": "2024-12-20",
-      "P_trough": 0.472,
-      "P_peak": 0.528,
+      "P_trough": 0.473,
+      "P_peak": 0.527,
       "zone": "Hold"
      },
      {
@@ -3378,8 +3378,8 @@
      },
      {
       "date": "2025-03-14",
-      "P_trough": 0.463,
-      "P_peak": 0.537,
+      "P_trough": 0.464,
+      "P_peak": 0.536,
       "zone": "Hold"
      },
      {
@@ -3390,8 +3390,8 @@
      },
      {
       "date": "2025-04-11",
-      "P_trough": 0.511,
-      "P_peak": 0.489,
+      "P_trough": 0.512,
+      "P_peak": 0.488,
       "zone": "Hold"
      },
      {
@@ -3779,14 +3779,14 @@
      },
      {
       "date": "2025-12-12",
-      "P_trough": 0.414,
-      "P_peak": 0.586,
+      "P_trough": 0.412,
+      "P_peak": 0.588,
       "zone": "Hold"
      },
      {
       "date": "2025-12-26",
-      "P_trough": 0.459,
-      "P_peak": 0.541,
+      "P_trough": 0.46,
+      "P_peak": 0.54,
       "zone": "Hold"
      },
      {
@@ -4389,8 +4389,8 @@
      },
      {
       "date": "2023-06-16",
-      "P_trough": 0.534,
-      "P_peak": 0.466,
+      "P_trough": 0.533,
+      "P_peak": 0.467,
       "zone": "Hold"
      },
      {
@@ -4401,14 +4401,14 @@
      },
      {
       "date": "2023-07-14",
-      "P_trough": 0.561,
-      "P_peak": 0.439,
+      "P_trough": 0.56,
+      "P_peak": 0.44,
       "zone": "Hold"
      },
      {
       "date": "2023-07-28",
-      "P_trough": 0.552,
-      "P_peak": 0.448,
+      "P_trough": 0.551,
+      "P_peak": 0.449,
       "zone": "Hold"
      },
      {
@@ -4584,8 +4584,8 @@
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.604,
-      "P_peak": 0.396,
+      "P_trough": 0.607,
+      "P_peak": 0.393,
       "zone": "Accumulate"
      },
      {
@@ -4614,8 +4614,8 @@
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.633,
-      "P_peak": 0.367,
+      "P_trough": 0.634,
+      "P_peak": 0.366,
       "zone": "Accumulate"
      },
      {
@@ -5178,8 +5178,8 @@
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.377,
-      "P_peak": 0.623,
+      "P_trough": 0.378,
+      "P_peak": 0.622,
       "zone": "Distribute"
      },
      {
@@ -5340,8 +5340,8 @@
     "window": [
      {
       "date": "2025-09-05",
-      "P_trough": 0.6,
-      "P_peak": 0.4,
+      "P_trough": 0.599,
+      "P_peak": 0.401,
       "zone": "Hold"
      },
      {
@@ -5364,8 +5364,8 @@
      },
      {
       "date": "2025-10-31",
-      "P_trough": 0.569,
-      "P_peak": 0.431,
+      "P_trough": 0.568,
+      "P_peak": 0.432,
       "zone": "Hold"
      },
      {
@@ -5382,8 +5382,8 @@
      },
      {
       "date": "2025-12-12",
-      "P_trough": 0.523,
-      "P_peak": 0.477,
+      "P_trough": 0.524,
+      "P_peak": 0.476,
       "zone": "Hold"
      },
      {
@@ -6014,8 +6014,8 @@
      },
      {
       "date": "2023-04-07",
-      "P_trough": 0.413,
-      "P_peak": 0.587,
+      "P_trough": 0.414,
+      "P_peak": 0.586,
       "zone": "Hold"
      },
      {
@@ -6026,8 +6026,8 @@
      },
      {
       "date": "2023-05-05",
-      "P_trough": 0.522,
-      "P_peak": 0.478,
+      "P_trough": 0.523,
+      "P_peak": 0.477,
       "zone": "Hold"
      },
      {
@@ -6062,8 +6062,8 @@
      },
      {
       "date": "2023-07-28",
-      "P_trough": 0.424,
-      "P_peak": 0.576,
+      "P_trough": 0.425,
+      "P_peak": 0.575,
       "zone": "Hold"
      },
      {
@@ -6296,8 +6296,8 @@
      },
      {
       "date": "2025-01-17",
-      "P_trough": 0.479,
-      "P_peak": 0.521,
+      "P_trough": 0.48,
+      "P_peak": 0.52,
       "zone": "Hold"
      },
      {
@@ -6776,8 +6776,8 @@
      },
      {
       "date": "2022-10-28",
-      "P_trough": 0.373,
-      "P_peak": 0.627,
+      "P_trough": 0.374,
+      "P_peak": 0.626,
       "zone": "Distribute"
      },
      {
@@ -6788,8 +6788,8 @@
      },
      {
       "date": "2022-11-25",
-      "P_trough": 0.447,
-      "P_peak": 0.553,
+      "P_trough": 0.446,
+      "P_peak": 0.554,
       "zone": "Hold"
      },
      {
@@ -6812,8 +6812,8 @@
      },
      {
       "date": "2023-01-27",
-      "P_trough": 0.434,
-      "P_peak": 0.566,
+      "P_trough": 0.435,
+      "P_peak": 0.565,
       "zone": "Hold"
      },
      {
@@ -6998,14 +6998,14 @@
      },
      {
       "date": "2023-12-15",
-      "P_trough": 0.389,
-      "P_peak": 0.611,
+      "P_trough": 0.381,
+      "P_peak": 0.619,
       "zone": "Distribute"
      },
      {
       "date": "2024-01-05",
-      "P_trough": 0.392,
-      "P_peak": 0.608,
+      "P_trough": 0.393,
+      "P_peak": 0.607,
       "zone": "Distribute"
      },
      {
@@ -7028,8 +7028,8 @@
      },
      {
       "date": "2024-03-01",
-      "P_trough": 0.436,
-      "P_peak": 0.564,
+      "P_trough": 0.437,
+      "P_peak": 0.563,
       "zone": "Hold"
      },
      {
@@ -7691,8 +7691,8 @@
      },
      {
       "date": "2023-03-03",
-      "P_trough": 0.438,
-      "P_peak": 0.562,
+      "P_trough": 0.439,
+      "P_peak": 0.561,
       "zone": "Hold"
      },
      {
@@ -8346,8 +8346,8 @@
      },
      {
       "date": "2023-07-28",
-      "P_trough": 0.564,
-      "P_peak": 0.436,
+      "P_trough": 0.565,
+      "P_peak": 0.435,
       "zone": "Hold"
      },
      {
@@ -8480,7 +8480,7 @@
      "date": "2025-01-17",
      "source": "Gibson",
      "source_ref": "gibson/2025/gibson_2025-01-17_a-lot-can-happen-in-a-week.md",
-     "text": "On Suezmaxes, CPC has firmed this week with ws 90 paid, albeit on an early position where the charterer was limited for options. Prompt availability in the East Med has been cut down throughout the we"
+     "text": "Unquestionably, the latest OFAC sanctions target a significant share of Russian export capacity. For Suezmaxes and Aframaxes/LR2s, we are talking about 1.4 mbd of export capacity, assuming an Ust Luga"
     }
    ],
    "source_timeline": {
@@ -8521,10 +8521,10 @@
      "last_dir": 0.25
     },
     "Fearnleys Research": {
-     "n_units": 3,
-     "first_bull": null,
-     "first_bear": null,
-     "last_dir": 0.0
+     "n_units": 18,
+     "first_bull": "2025-03-28",
+     "first_bear": "2025-03-28",
+     "last_dir": 0.25
     },
     "Gibson": {
      "n_units": 64,
@@ -8592,8 +8592,8 @@
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.572,
-      "P_peak": 0.428,
+      "P_trough": 0.562,
+      "P_peak": 0.438,
       "zone": "Hold"
      },
      {
@@ -8924,8 +8924,8 @@
      },
      {
       "date": "2022-02-25",
-      "P_trough": 0.428,
-      "P_peak": 0.572,
+      "P_trough": 0.429,
+      "P_peak": 0.571,
       "zone": "Hold"
      },
      {
@@ -8960,8 +8960,8 @@
      },
      {
       "date": "2022-05-20",
-      "P_trough": 0.47,
-      "P_peak": 0.53,
+      "P_trough": 0.471,
+      "P_peak": 0.529,
       "zone": "Hold"
      },
      {
@@ -9111,10 +9111,10 @@
      "last_dir": -0.25
     },
     "Fearnleys Research": {
-     "n_units": 4,
-     "first_bull": null,
-     "first_bear": "2025-04-30",
-     "last_dir": -0.25
+     "n_units": 19,
+     "first_bull": "2025-03-28",
+     "first_bear": "2025-03-28",
+     "last_dir": 0.0
     },
     "Gibson": {
      "n_units": 66,
@@ -9206,8 +9206,8 @@
      },
      {
       "date": "2025-05-23",
-      "P_trough": 0.559,
-      "P_peak": 0.441,
+      "P_trough": 0.558,
+      "P_peak": 0.442,
       "zone": "Hold"
      },
      {
@@ -9513,8 +9513,8 @@
      },
      {
       "date": "2023-01-06",
-      "P_trough": 0.45,
-      "P_peak": 0.55,
+      "P_trough": 0.451,
+      "P_peak": 0.549,
       "zone": "Hold"
      },
      {
@@ -10109,8 +10109,8 @@
     "window": [
      {
       "date": "2022-10-07",
-      "P_trough": 0.454,
-      "P_peak": 0.546,
+      "P_trough": 0.453,
+      "P_peak": 0.547,
       "zone": "Hold"
      },
      {
@@ -10145,8 +10145,8 @@
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.599,
-      "P_peak": 0.401,
+      "P_trough": 0.598,
+      "P_peak": 0.402,
       "zone": "Hold"
      },
      {
@@ -10385,8 +10385,8 @@
      },
      {
       "date": "2024-11-15",
-      "P_trough": 0.542,
-      "P_peak": 0.458,
+      "P_trough": 0.543,
+      "P_peak": 0.457,
       "zone": "Hold"
      },
      {
@@ -10397,9 +10397,9 @@
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.607,
-      "P_peak": 0.393,
-      "zone": "Accumulate"
+      "P_trough": 0.597,
+      "P_peak": 0.403,
+      "zone": "Hold"
      },
      {
       "date": "2024-12-27",
@@ -10735,8 +10735,8 @@
      },
      {
       "date": "2022-10-07",
-      "P_trough": 0.454,
-      "P_peak": 0.546,
+      "P_trough": 0.453,
+      "P_peak": 0.547,
       "zone": "Hold"
      },
      {
@@ -10771,8 +10771,8 @@
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.599,
-      "P_peak": 0.401,
+      "P_trough": 0.598,
+      "P_peak": 0.402,
       "zone": "Hold"
      },
      {
@@ -10928,7 +10928,7 @@
      "last_dir": -0.25
     },
     "Fearnleys Research": {
-     "n_units": 103,
+     "n_units": 89,
      "first_bull": "2026-06-26",
      "first_bear": "2026-06-26",
      "last_dir": -0.25
@@ -10981,8 +10981,8 @@
      },
      {
       "date": "2026-07-10",
-      "P_trough": 0.284,
-      "P_peak": 0.716,
+      "P_trough": 0.285,
+      "P_peak": 0.715,
       "zone": "Distribute"
      },
      {
@@ -11005,8 +11005,8 @@
      },
      {
       "date": "2026-09-04",
-      "P_trough": 0.419,
-      "P_peak": 0.581,
+      "P_trough": 0.418,
+      "P_peak": 0.582,
       "zone": "Hold"
      },
      {
@@ -11017,8 +11017,8 @@
      },
      {
       "date": "2026-10-02",
-      "P_trough": 0.504,
-      "P_peak": 0.496,
+      "P_trough": 0.503,
+      "P_peak": 0.497,
       "zone": "Hold"
      },
      {
@@ -11047,8 +11047,8 @@
      },
      {
       "date": "2026-12-11",
-      "P_trough": 0.381,
-      "P_peak": 0.619,
+      "P_trough": 0.38,
+      "P_peak": 0.62,
       "zone": "Distribute"
      }
     ]
