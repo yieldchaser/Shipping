@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-16T19:58:12.243524+00:00",
+  "updated_at_utc": "2026-12-16T21:43:07.989784+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
-      "price": 14.16,
+      "price": 14.08,
       "previous_close": 13.66,
-      "change": 0.5,
-      "change_percent": 3.6603,
+      "change": 0.42,
+      "change_percent": 3.0747,
       "regular_market_day_high": 14.41,
       "regular_market_day_low": 13.89,
-      "regular_market_volume": 9766,
-      "market_time_utc": "2026-12-16T18:06:23+00:00",
+      "regular_market_volume": 16457,
+      "market_time_utc": "2026-12-16T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
@@ -19,40 +19,61 @@
       "netAssets": 28455194.66,
       "sharesOutstanding": 2050040,
       "extended": {
-        "session": "extended",
-        "session_label": "U.S. Trading Session",
-        "price": 14.1601,
-        "trade_time_et": "Dec 16, 2026 2:58 PM ET",
-        "trade_time_utc": "2026-12-16T19:58:00+00:00",
-        "volume": 9766,
-        "bid": 14.16,
-        "ask": 14.5,
-        "spread_pct": 2.37,
+        "session": "after_hours",
+        "session_label": "Global Trading Session",
+        "price": 14.08,
+        "trade_time_et": "Dec 16, 2026 4:43 PM ET",
+        "trade_time_utc": "2026-12-16T21:43:00+00:00",
+        "volume": 0,
+        "bid": 12.5,
+        "ask": 16.08,
+        "spread_pct": 25.05,
         "vs_regular_close_pct": 0.0,
-        "vs_nav_pct": 2.02,
+        "vs_nav_pct": 1.44,
         "quality": "thin",
         "quality_reasons": [
-          "bid/ask spread 2.4%"
+          "0 shares traded",
+          "bid/ask spread 25.1%"
         ],
         "source": "nasdaq"
       }
     },
     "BWET": {
       "symbol": "BWET",
-      "price": 625.0,
+      "price": 629.0,
       "previous_close": 563.0,
-      "change": 62.0,
-      "change_percent": 11.0124,
+      "change": 66.0,
+      "change_percent": 11.7229,
       "regular_market_day_high": 631.58,
       "regular_market_day_low": 585.0,
-      "regular_market_volume": 41843,
-      "market_time_utc": "2026-12-16T19:57:33+00:00",
+      "regular_market_volume": 47950,
+      "market_time_utc": "2026-12-16T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
       "navPrice": 566.1008,
       "netAssets": 62327701.78,
-      "sharesOutstanding": 110100
+      "sharesOutstanding": 110100,
+      "extended": {
+        "session": "after_hours",
+        "session_label": "Global Trading Session",
+        "price": 630.0,
+        "trade_time_et": "Dec 16, 2026 4:43 PM ET",
+        "trade_time_utc": "2026-12-16T21:43:00+00:00",
+        "volume": 17,
+        "bid": 630.0,
+        "ask": 780.68,
+        "spread_pct": 21.36,
+        "vs_regular_close_pct": 0.16,
+        "vs_nav_pct": 11.29,
+        "quality": "thin",
+        "quality_reasons": [
+          "17 shares traded",
+          "bid/ask spread 21.4%",
+          "+11.3% vs NAV"
+        ],
+        "source": "nasdaq"
+      }
     }
   }
 }
