@@ -1,0 +1,118 @@
+{
+  "node_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__root",
+  "doc_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026",
+  "parent_id": null,
+  "title": "MMI Daily Iron Ore Index Report December 15 2026",
+  "section_path": [
+    "MMI Daily Iron Ore Index Report December 15 2026"
+  ],
+  "section_path_text": "MMI Daily Iron Ore Index Report December 15 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nIron ore futures closed above Monday's level, but the rebound at Qingdao port was not uniform. The most-traded DCE I2705 contract closed at 622.5 yuan/mt, up 3.5 yuan/mt (0.57%) from the previous close of 619.0 yuan/mt. Seven of the eight Qingdao spot products rose 4 yuan/wmt each, while Brazilian Blend Fines (BRBF) fell 6 to 687 yuan/wmt.",
+  "keywords": [
+    "china",
+    "brazil",
+    "australia",
+    "iron_ore",
+    "coal",
+    "products",
+    "steel",
+    "ore",
+    "fines",
+    "port",
+    "daily",
+    "smm"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 4583,
+  "source_path": "reports/hellenic/iron_ore/2026/2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026.html",
+  "source_url": "https://www.hellenicshippingnews.com/mmi-daily-iron-ore-index-report-december-15-2026",
+  "children": [
+    {
+      "node_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__s01_main",
+      "doc_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Iron ore futures closed above Monday's level, but the rebound at Qingdao port was not uniform. The most-traded DCE I2705 contract closed at 622.5 yuan/mt, up 3.5 yuan/mt (0.57%) from the previous close of 619.0 yuan/mt.",
+      "keywords": [
+        "brazil",
+        "iron_ore",
+        "products",
+        "steel",
+        "port",
+        "prices",
+        "but",
+        "closed"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 311,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__s02_linked_asset_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026_15122026chines35_89aa1638efee_jpg",
+      "doc_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__root",
+      "title": "Linked asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_15122026chines35_89aa1638efee.jpg",
+      "section_path": [
+        "Linked asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_15122026chines35_89aa1638efee.jpg"
+      ],
+      "section_path_text": "Linked asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_15122026chines35_89aa1638efee.jpg",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/iron_ore/2026/assets/2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_15122026chines35_89aa1638efee.jpg\n\nLinked image asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_15122026chines35_89aa1638efee.jpg\n\nImage metadata: JPEG 1600x743 mode=RGB\n\nEmbedded info:\ndpi: (96, 96)\n\nOCR text:\n| us SMM Iron Ore Price Index Five MMi indices as of Dec 15\nMMi 61% Port Spot MMi 58% Port Spot MMi 65% Port Spot\nDaily Daily Daily\nyuan/wmt yuan/wmt yuan/wmt\nA+3 +0.47% Last 3 months A+1 +4+0.16% Last 3 months A+3 +0.39% Last 3 months\nMTD avg 646 MTD avg 611 MTD avg 792\nSMM Domestic Ore\nMMi 61% Seaborne MMi 65% Seaborne Composite Index\nIndex Daily Index Daily Weekly\n89.00 Nar, 103.85\" | \"4... 797.01 4\nUSD/dmt USD/dmt yuan/mt\n4+0.55 +0.62% Last 3 months 4+0.25 +0.24% Last 3 months 4+3.90 +0.49% Last 3 months\nMTD avg 90.73 MTD avg 106.05 MTD avg 795.06\nAs of Dec 11- vs Dec 4\nwww.mmiprices.com jarek@mmiprices.com",
+      "keywords": [
+        "iron_ore",
+        "avg",
+        "last",
+        "mmi",
+        "months",
+        "mtd",
+        "daily",
+        "dec"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 390,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__s03_linked_asset_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026_io20261215_en_61bc91377a51_pdf",
+      "doc_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-15_2026_12_15_mmi_daily_iron_ore_index_report_december_15_2026__root",
+      "title": "Linked asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_io20261215-en_61bc91377a51.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_io20261215-en_61bc91377a51.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_io20261215-en_61bc91377a51.pdf",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "Source asset: reports/hellenic/iron_ore/pdfs/2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_io20261215-en_61bc91377a51.pdf\n\nSMM IRON ORE D A I LY\n\n2026-12-15 Tuesday · Imported & Domestic Ore · Prices · Supply-Demand · Inventory · Commentary\n\nSource SMM / SGX\n\n# Futures ContractsSGX: latest price · DCE: close\n\n|SGX Iron Ore Current-month|DCE Iron Ore Most-traded I2705|\n|---|---|\n|Contract||\n|USD/dmt|yuan/mt|\n|FEFZ26 · 2026-12 · SGX|▲ +3.5 +0.57%|\n|As of preparation: 2026-12-15 17:49:53 (UTC+8)|MTD avg 642.6|\n|Quote time: 12-15 17:34:41 (UTC+8)|As of Dec 15 · vs Dec 14|\n\nLatest price Daily\n\n### 88.85 622.5\n\nLast 3 months Last 3 months\n\n# SMM Iron Ore Price IndexFive MMi indices as of Dec 15\n\nMMi 61% Port Spot MMi 58% Port Spot MMi 65% Port Spot Daily Daily Daily\n\nyuan/wmt yuan/wmt yuan/wmt\n\n|▲ +3|+0.47%|Last 3 months|▲ +1|+0.16%|Last 3 months|▲ +3|+0.39%|Last 3 months|\n|---|---|---|---|---|---|---|---|---|\n|MTD avg 646|||MTD avg 611|||MTD avg 792 SMM Domestic Ore|||\n|MMi 61% Seaborne|||MMi 65% Seaborne|||Composite Index|||\n|Index|||Index||||||\n|USD/dmt|||USD/dmt|||yuan/mt|||\n|▲ +0.55|+0.62%|Last 3 months|▲ +0.25|+0.24%|Last 3 months|▲ +3.90|+0.49%|Last 3 months|\n|MTD av",
+      "keywords": [
+        "china",
+        "brazil",
+        "australia",
+        "iron_ore",
+        "coal",
+        "products",
+        "steel",
+        "ore"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 3793,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

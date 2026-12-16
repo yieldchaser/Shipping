@@ -1,0 +1,174 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__root",
+  "doc_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch",
+  "parent_id": null,
+  "title": "Shipping in 2027: 10 Things to Watch",
+  "section_path": [
+    "Shipping in 2027: 10 Things to Watch"
+  ],
+  "section_path_text": "Shipping in 2027: 10 Things to Watch",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nA year ago, shipping looked overdue for a reality check. Asset values were lofty, orderbooks were swelling and much of the upside seemed priced in. Inefficiency became the most reliable driver of demand and trade patterns were redrawn.",
+  "keywords": [
+    "capesize",
+    "aframax",
+    "lng",
+    "lpg",
+    "container",
+    "china",
+    "atlantic",
+    "west_africa",
+    "europe",
+    "india",
+    "iron_ore",
+    "grain"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 3647,
+  "source_path": "reports/breakwave/2026/2026-12-15_shipping-in-2027-10-things-to-watch.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/14/shipping-in-2027-10-things-to-watch",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch",
+      "parent_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "A year ago, shipping looked overdue for a reality check. Asset values were lofty, orderbooks were swelling and much of the upside seemed priced in.",
+      "keywords": [
+        "capesize",
+        "lng",
+        "container",
+        "china",
+        "atlantic",
+        "west_africa",
+        "europe",
+        "india"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 2335,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__s02_linked_asset_2026_12_15_shipping_in_2027_10_things_to_watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_363b0c784112_png",
+      "doc_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch",
+      "parent_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__root",
+      "title": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_363b0c784112.png",
+      "section_path": [
+        "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_363b0c784112.png"
+      ],
+      "section_path_text": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_363b0c784112.png",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_363b0c784112.png\n\nLinked image asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_363b0c784112.png\n\nImage metadata: PNG 490x738 mode=RGBA\n\nEmbedded info:\ndpi: (119.9896, 119.9896)\n\nOCR text:\nStrait of Hormuz transits (no of ships)\n800 i\nActual transits are understated\n700 I i\" as vessels disable their AIS while\n600 sailing in high-risk waters. 500\n400\n300 '\n200 ill\n2 i\n000 WAM.",
+      "keywords": [
+        "lng",
+        "lpg",
+        "container",
+        "gas",
+        "transits",
+        "asset",
+        "bulker",
+        "image"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 304,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__s03_linked_asset_2026_12_15_shipping_in_2027_10_things_to_watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_03f207348c6b_png",
+      "doc_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch",
+      "parent_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__root",
+      "title": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_03f207348c6b.png",
+      "section_path": [
+        "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_03f207348c6b.png"
+      ],
+      "section_path_text": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_03f207348c6b.png",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_03f207348c6b.png\n\nLinked image asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_03f207348c6b.png\n\nImage metadata: PNG 467x336 mode=RGBA\n\nEmbedded info:\ndpi: (119.9896, 119.9896)\n\nOCR text:\nBlack Sea dry bulk & oil shipments\n22 4.0\n20\n48 35\n16\n\"4 3.0\n2 25\n10\n8 2.0\n6\n4 15\n2022 ©2023«« 2024-2025 = 2026\n- Dry bulk (mt) |~--Oil (mbpd, RHS)",
+      "keywords": [
+        "crude_oil",
+        "asset",
+        "image",
+        "oil",
+        "black",
+        "dpi",
+        "embedded",
+        "info"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 226,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__s04_linked_asset_2026_12_15_shipping_in_2027_10_things_to_watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_4011d0292831_png",
+      "doc_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch",
+      "parent_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__root",
+      "title": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_4011d0292831.png",
+      "section_path": [
+        "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_4011d0292831.png"
+      ],
+      "section_path_text": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_4011d0292831.png",
+      "level": 1,
+      "ordinal": 4,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_4011d0292831.png\n\nLinked image asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_4011d0292831.png\n\nImage metadata: PNG 448x342 mode=RGBA\n\nEmbedded info:\ndpi: (119.9896, 119.9896)\n\n[structured table]\n| Tanker fleet breakdown | by ownership | (% of total) | |\n|---|---|---|---|\n| 0% | 50% | 100% | |\n| Aframax/LR2 | | | |\n| ‘Shadow (Sanctioned + | Non-sanctioned) | ™ Mainstream | |\n\n[raw ocr]\nTanker fleet breakdown by ownership (% of total)\n0% 50% 100%\n@ Shadow (Sanctioned + Non-sanctioned) m™ Mainstream",
+      "keywords": [
+        "aframax",
+        "asset",
+        "breakdown",
+        "fleet",
+        "image",
+        "mainstream",
+        "non-sanctioned",
+        "ownership"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 258,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__s05_linked_asset_2026_12_15_shipping_in_2027_10_things_to_watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_5e123c8b7dbd_png",
+      "doc_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch",
+      "parent_id": "breakwave_insights_insights_2026-12-15_2026_12_15_shipping_in_2027_10_things_to_watch__root",
+      "title": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_5e123c8b7dbd.png",
+      "section_path": [
+        "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_5e123c8b7dbd.png"
+      ],
+      "section_path_text": "Linked asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_5e123c8b7dbd.png",
+      "level": 1,
+      "ordinal": 5,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_5e123c8b7dbd.png\n\nLinked image asset: 2026-12-15_shipping-in-2027-10-things-to-watch_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_5e123c8b7dbd.png\n\nImage metadata: PNG 460x340 mode=RGBA\n\nEmbedded info:\ndpi: (119.9896, 119.9896)\n\n[structured table]\n| | Orderbook-to-fleet ratio (in | capacity terms) |\n|---|---|---|\n| 60% | | |\n| 40% | | . |\n| 20% | | |\n| 10% | £ | |\n| 0% | | |\n| | 2010 2014 2018 | 2022 2026 |\n| -- | Bulker --Tanker | ---LPG |\n\n[raw ocr]\nOrderbook-to-fleet ratio (in capacity terms)\n60%\n40% .",
+      "keywords": [
+        "lng",
+        "lpg",
+        "container",
+        "gas",
+        "asset",
+        "bulker",
+        "capacity",
+        "image"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 312,
+      "section_type": "linked_image_asset",
+      "children": []
+    }
+  ]
+}
