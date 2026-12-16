@@ -7,8 +7,8 @@
 
 ## 1. Executive Summary
 
-- **Raw corpus:** 59,505 files across 32 sources: 12,317 PDF, 9,260 HTML, 23,753 images, 13,741 native MD.
-- **Parsed Markdown:** 21,231 MDs.
+- **Raw corpus:** 59,508 files across 32 sources: 12,320 PDF, 9,260 HTML, 23,753 images, 13,741 native MD.
+- **Parsed Markdown:** 21,234 MDs.
   - Broker reports: 8,370 MDs from 16 brokers.
   - SEC filings: 1,417 MDs.
   - Reference books: 12 MDs for 12 PDFs.
@@ -46,14 +46,14 @@
 | **Xclusiv Shipbrokers** | Weekly (Monday) | `2026-12-15` | `2026-12-14` | **CURRENT (1d)** | 284 PDF | 274 | 100.0% | 0 / 0 | [`data/extracted/md/xclusiv`](../data/extracted/md/xclusiv) | Yes (Pages 2-3 freight curves, Pages 8-9 bunker spreads) | `xclusiv_secondhand_series.csv (8,892 rows)` |
 | **Hellenic: Demolition Market** | Weekly (Saturday/Sunday) | `2026-12-15` | `2026-12-13` | **CURRENT (1d)** | 1,995 PDF, 841 HTML, 1,221 IMG | 779 | 0.0% | 0 / 0 | [`data/extracted/md/hellenic/demolition`](../data/extracted/md/hellenic/demolition) | Yes (Port position queue charts, cash buyer price matrices) | `athenian_indicative_demolition_series.csv (3,172 rows)` |
 | **Hellenic: Dry Bulk Charter (Alibra)** | Weekly (Wednesday) | `2026-12-09` | `2026-12-09` | **CURRENT (7d)** | 289 HTML, 778 IMG | 275 | 0.0% | 0 / 0 | [`data/extracted/md/hellenic/dry_charter`](../data/extracted/md/hellenic/dry_charter) | Yes (Alibra rate fixture comparison graphics) | `hellenic_alibra_dry_tc_series.csv (6,755 rows)` |
-| **Hellenic: Iron Ore (MMI & SMM Daily)** | Daily (Mon-Fri) | `2026-12-15` | `2026-12-15` | **CURRENT (1d)** | 3,624 PDF | 1,232 | 5.0% | 0 / 0 | [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf) | Yes (4 SMM driver vector charts + MMi inventory/margin curves) | `hellenic_iron_ore_pdf_brands_series.csv (33,222 rows)` |
+| **Hellenic: Iron Ore (MMI & SMM Daily)** | Daily (Mon-Fri) | `2026-12-15` | `2026-12-15` | **CURRENT (1d)** | 3,624 PDF | 1,232 | 0.0% | 0 / 0 | [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf) | Yes (4 SMM driver vector charts + MMi inventory/margin curves) | `hellenic_iron_ore_pdf_brands_series.csv (33,222 rows)` |
 | **Hellenic: Shipbuilding & Contracting** | Weekly (Friday) | `2026-12-11` | `2026-12-04` | **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))** | 1,058 PDF, 407 HTML, 180 IMG | 173 | 100.0% | 0 / 0 | [`data/extracted/md/clarksons`](../data/extracted/md/clarksons) | No (Shipyard contracting and orderbook tables) | `clarksons_snp_sales_series.csv (1,316 rows)` |
 | **Hellenic: Tanker Time Charter (Alibra)** | Weekly (Wednesday) | `2026-12-09` | `2026-12-09` | **CURRENT (7d)** | 289 HTML, 776 IMG | 275 | 0.0% | 0 / 0 | [`data/extracted/md/hellenic/tanker_charter`](../data/extracted/md/hellenic/tanker_charter) | Yes (Crude & clean period earnings comparison graphics) | `hellenic_alibra_tanker_tc_series.csv (7,700 rows)` |
 | **Hellenic: VesselsValue Valuations** | Weekly (Tuesday) | `2026-12-15` | `2026-12-15` | **CURRENT (1d)** | 286 HTML, 744 IMG | 266 | 0.0% | 0 / 0 | [`data/extracted/md/hellenic/vessel_valuations`](../data/extracted/md/hellenic/vessel_valuations) | Yes (VesselsValue fleet valuation index graphs) | `hellenic_vv_matrix_series.csv (20,491 rows)` |
 | **Breakwave Advisors** | Weekly (Tuesday) & Daily Insights | `2026-12-15` | `2026-12-15` | **CURRENT (1d)** | 317 PDF, 3,328 HTML, 15,272 IMG, 3,299 MD | 3,600 | 0.0% | 0 / 0 | [`data/extracted/md/breakwave`](../data/extracted/md/breakwave) | Yes (Dry bulk freight fundamentals, ETF trajectories, & localized Insights charts) | `breakwave_fundamentals_series.csv (3,470 rows)` |
 | **Poten & Partners (Tanker Opinions)** | Weekly (Friday) | `2026-12-11` | `2026-12-11` | **CURRENT (5d)** | 1,101 PDF, 2 IMG, 11 MD | 1,097 | 100.0% | 0 / 0 | [`data/extracted/md/poten`](../data/extracted/md/poten) | Yes (Top Charterers annual/biannual volume rankings) | `poten_opinions_metadata.csv (1,101 rows)` |
 | **Seabrokers (Seabreeze Monthly Offshore)** | Monthly (issue dated 1st of the month covered; published start of next month) | `2026-10-01` | `2026-10-01` | **CURRENT (45d)** | 100 PDF, 100 MD | 99 | 100.0% | 0 / 0 | [`data/extracted/md/seabrokers`](../data/extracted/md/seabrokers) | Yes (OSV utilisation curves, rig dayrates, offshore wind) | `seabrokers_osv_monthly_history_series.csv (6,981 rows)` |
-| **Drewry Maritime AIS Fleet Performance** | Weekly, irregular (3 of 10 classes per issue; W44 and W46-W48 2026 were not published, W49 came out 2026-12-08) | `2026-12-10` | `2026-12-10` | **CURRENT (6d)** | 306 PDF | 306 | 100.0% | 0 / 0 | [`data/extracted/md/drewry/ais`](../data/extracted/md/drewry/ais) | Yes (every left-axis chart line, read exactly from the vector paths; KPI tiles from the text layer) | `drewry_ais_chart_series.csv (84,586 rows)` |
+| **Drewry Maritime AIS Fleet Performance** | Weekly, irregular (3 of 10 classes per issue; W44 and W46-W48 2026 were not published, W49 came out 2026-12-08) | `2026-12-17` | `2026-12-17` | **CURRENT (0d)** | 309 PDF | 309 | 100.0% | 0 / 0 | [`data/extracted/md/drewry/ais`](../data/extracted/md/drewry/ais) | Yes (every left-axis chart line, read exactly from the vector paths; KPI tiles from the text layer) | `drewry_ais_chart_series.csv (85,312 rows)` |
 | **Drewry Opinions & World Container Index (WCI)** | Weekly (Thursday) | `n/a` | `2026-12-15` | **CURRENT (1d)** | 1,119 MD | 578 | 0.0% | 1 / 0 | [`data/extracted/md/drewry/opinions`](../data/extracted/md/drewry/opinions) | Yes (Global container freight rate time series) | `drewry_wci_historical.csv (146 rows)` |
 | **Signal Ocean (Fleet Telemetry & Monitors)** | Weekly (Friday) & Live Telemetry | `2026-12-11` | `2026-12-11` | **CURRENT (5d)** | 17 PDF, 547 HTML, 1,756 IMG, 473 MD | 473 | 0.8% | 0 / 0 | [`data/extracted/md/signal`](../data/extracted/md/signal) | Yes (Bauxite/Coal/Crude flow monitors, trade flow heatmaps) | `signal_reports_metadata.csv (472 rows)` |
 | **Baltic Exchange Weekly** | Weekly (Friday) | `2026-12-11` | `2026-12-11` | **CURRENT (5d)** | 3,099 HTML, 2,279 MD | 2,279 | 24.4% | 0 / 0 | [`data/extracted/md/baltic`](../data/extracted/md/baltic) | No (Detailed fixture narratives and route earnings) | `baltic_reports_metadata.csv (2,279 rows)` |
@@ -77,19 +77,19 @@ Drewry AIS reports are published across 10 specialized maritime vessel classes. 
 
 | Vessel Class / Sector | Report Count in Corpus | Typical Deadweight / CBM | Analytical Metrics Extracted | Master Series Target CSV | Extracted Data Volume | Processing Script |
 | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
-| **Capesize (180,000 DWT)** | `27 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Panamax / Kamsarmax (82,000 DWT)** | `23 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Supramax / Ultramax (64,000 DWT)** | `23 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Handysize (38,000 DWT)** | `25 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **VLCC (300,000 DWT)** | `32 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Suezmax (160,000 DWT)** | `30 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Aframax (115,000 DWT)** | `31 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Product LR2 (115,000 DWT)** | `31 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Product LR1 (75,000 DWT)** | `34 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **LPG Carrier (84,000 CBM VLGC)** | `32 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Regional Port Congestion (All Classes)** | `288 reports` | PDF vector curves | Laden and ballast tonnage at anchor by region, per week and year | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Deployment & Ballast Speeds (All Classes)** | `288 reports` | PDF vector curves | Global ballast and laden speed; ballast and laden speed East and West (knots) | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
-| **Capacity Utilisation Curves (All Classes)** | `288 reports` | PDF vector curves | Weekly utilisation % (2022 onward) and by year | `drewry_ais_chart_series.csv` | **84,586 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Capesize (180,000 DWT)** | `27 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Panamax / Kamsarmax (82,000 DWT)** | `23 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Supramax / Ultramax (64,000 DWT)** | `23 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Handysize (38,000 DWT)** | `25 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **VLCC (300,000 DWT)** | `32 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Suezmax (160,000 DWT)** | `30 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Aframax (115,000 DWT)** | `31 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Product LR2 (115,000 DWT)** | `31 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Product LR1 (75,000 DWT)** | `34 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **LPG Carrier (84,000 CBM VLGC)** | `32 weekly PDFs` | PDF vector | Utilisation %, tonne-miles index, speeds, tonnage underway/in port/at anchor (East, West), anchor congestion by region, % laden | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Regional Port Congestion (All Classes)** | `288 reports` | PDF vector curves | Laden and ballast tonnage at anchor by region, per week and year | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Deployment & Ballast Speeds (All Classes)** | `288 reports` | PDF vector curves | Global ballast and laden speed; ballast and laden speed East and West (knots) | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
+| **Capacity Utilisation Curves (All Classes)** | `288 reports` | PDF vector curves | Weekly utilisation % (2022 onward) and by year | `drewry_ais_chart_series.csv` | **85,312 rows** | [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py) |
 
 ### 3.2 Hellenic Shipping News Multi-Category Sub-Sources
 
@@ -389,7 +389,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/ssy`](../data/extracted/md/ssy)
 - **Publication Cadence:** Weekly (Monday) (Expected day: Monday)
 - **Coverage Span:** `2021-07-05` to `2026-12-14`
-- **Latest Ingested Document:** `ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.pdf` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.pdf` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf`](../corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md`](../data/extracted/md/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md)
 - **Raw Corpus Inventory:** 556 PDFs
@@ -469,11 +469,11 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-15`
-- **Latest Ingested Document:** `2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-15_mmi-daily-iron-ore-index-report-december-15-2026_io20261215-en_61bc91377a51.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.md)
 - **Raw Corpus Inventory:** 3,624 PDFs
-- **Extracted Markdown Dossiers:** 1,232 Markdown files + 62 .tables.json sidecars
+- **Extracted Markdown Dossiers:** 1,232 Markdown files
 - **Chart Extraction:** Yes (4 SMM driver vector charts + MMi inventory/margin curves)
 - **Chart Engine / Technique:** PyMuPDF 2D spatial coordinate parser + SMM vector chart clipper
 - **Stacked Series CSVs:** [`hellenic_iron_ore_pdf_brands_series.csv`](../data/extracted/series/hellenic_iron_ore_pdf_brands_series.csv) (33,222 rows)
@@ -533,7 +533,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/breakwave`](../data/extracted/md/breakwave)
 - **Publication Cadence:** Weekly (Tuesday) & Daily Insights (Expected day: Tuesday / Daily)
 - **Coverage Span:** `2018-07-03` to `2026-12-15`
-- **Latest Ingested Document:** `2026-12-15_12152026wetrepor776hhgt.html` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-15_shipping-in-2027-10-things-to-watch.html` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_Breakwave_Tankers.pdf`](../corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-15_Breakwave_Tankers.md`](../data/extracted/md/breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.md)
 - **Raw Corpus Inventory:** 317 PDFs, 3,328 HTML files, 15,272 Images, 3,299 Native Markdown files
@@ -580,15 +580,15 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Corpus Directory (Raw Source):** [`corpus/06-drewry/ais`](../corpus/06-drewry/ais)
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/drewry/ais`](../data/extracted/md/drewry/ais)
 - **Publication Cadence:** Weekly, irregular (3 of 10 classes per issue; W44 and W46-W48 2026 were not published, W49 came out 2026-12-08) (Expected day: Tuesday)
-- **Coverage Span:** `2024-01-09` to `2026-12-10`
-- **Latest Ingested Document:** `Drewry_AIS_Drybulk_Supramax_Week49_2026.pdf` (Status: **CURRENT (6d)**)
+- **Coverage Span:** `2024-01-09` to `2026-12-17`
+- **Latest Ingested Document:** `Drewry_AIS_Drybulk_Panamax_Week50_2026.pdf` (Status: **CURRENT (0d)**)
 - **Sample Ingested Report (Corpus):** [`Drewry_AIS_Product_LR2_Week45_2026.pdf`](../corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week45_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`Drewry_AIS_Product_LR2_Week45_2026.md`](../data/extracted/md/drewry/ais/Product_LR2/Drewry_AIS_Product_LR2_Week45_2026.md)
-- **Raw Corpus Inventory:** 306 PDFs
-- **Extracted Markdown Dossiers:** 306 Markdown files + 306 .tables.json sidecars
+- **Raw Corpus Inventory:** 309 PDFs
+- **Extracted Markdown Dossiers:** 309 Markdown files + 309 .tables.json sidecars
 - **Chart Extraction:** Yes (every left-axis chart line, read exactly from the vector paths; KPI tiles from the text layer)
 - **Chart Engine / Technique:** Vector path reader calibrated to each chart's own tick and axis labels (run_drewry_ais_charts.py); KPI tiles, commentary and glossary from the text layer (run_drewry_ais.py)
-- **Stacked Series CSVs:** [`drewry_ais_chart_series.csv`](../data/extracted/series/drewry_ais_chart_series.csv) (84,586 rows)
+- **Stacked Series CSVs:** [`drewry_ais_chart_series.csv`](../data/extracted/series/drewry_ais_chart_series.csv) (85,312 rows)
 - **Extraction Script:** [`run_drewry_ais_charts.py`](../scripts/extract/publishers/run_drewry_ais_charts.py)
 - **Notes & Rules Applied:** Free public weekly AIS Analytics PDFs ended after Week 45 (2026-11-12); Drewry incorporated AIS analysis into its paid Forecaster subscription service. Weekly scraper keeps polling for new public issues.
 
@@ -652,7 +652,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-11`
-- **Latest Ingested Document:** `2026-12-11_ningbo-containerised-freight-index-11122_ningbo.html` (Status: **CURRENT (5d)**)
+- **Latest Ingested Document:** `2026-12-11_W50_tanker-report-week-50_tanker.html` (Status: **CURRENT (5d)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,099 HTML files, 2,279 Native Markdown files
