@@ -230,19 +230,19 @@
       "publisher": "Drewry Maritime AIS Fleet Performance",
       "category_id": "drewry_ais",
       "frequency": "Weekly (irregular)",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
-      "latest_raw_date": "2026-12-10",
-      "latest_md_date": "2026-12-10",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-17",
+      "latest_md_date": "2026-12-17",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-10 (6d)",
+          "detail": "newest raw 2026-12-17 (-1d)",
           "extra": "cadence Weekly (irregular)"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-10 (6d)",
+          "detail": "newest MD 2026-12-17 (-1d)",
           "extra": "cadence Weekly (irregular)"
         },
         "tables": {
@@ -294,10 +294,10 @@
       "publisher": "Fearnleys Broker Voice (Hasura Desk Feeds)",
       "category_id": "broker_fearnleys_voice",
       "frequency": "Weekly",
-      "status": "CURRENT (5d)",
-      "days_ago": 5,
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
       "latest_raw_date": "",
-      "latest_md_date": "2026-12-11",
+      "latest_md_date": "2026-12-16",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -306,7 +306,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-11 (5d)",
+          "detail": "newest MD 2026-12-16 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -338,7 +338,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-11 (5d)",
+          "detail": "newest MD 2026-12-16 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
