@@ -18279,3 +18279,12 @@ date,year,indicator,contract,value,unit,change,change_pct,as_of,source_file
 2026-12-14,2026,MMi 65% Seaborne Index,,103.6,USD/dmt,-1.5,,,2026-12-14_mmi-daily-iron-ore-index-report-december_io20261214-en.pdf
 2026-12-14,2026,SGX Iron Ore Current-month FEFZ26,,88.7,USD/dmt,,,,2026-12-14_mmi-daily-iron-ore-index-report-december_io20261214-en.pdf
 2026-12-14,2026,hot_metal_daily_avg_mt_million,,2.3253,mt_m,,,,2026-12-14_mmi-daily-iron-ore-index-report-december_io20261214-en.pdf
+2026-12-15,2026,DCE Iron Ore Most-traded I2705,,622.5,yuan/mt,3.5,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,MMi 58% Port Spot,,610.0,yuan/wmt,1.0,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,MMi 61% Port Spot,,637.0,yuan/wmt,3.0,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,MMi 61% Seaborne Index,,89.0,USD/dmt,0.55,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,MMi 65% Port Spot,,779.0,yuan/wmt,3.0,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,MMi 65% Seaborne Index,,103.85,USD/dmt,0.25,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,SGX Iron Ore Current-month FEFZ26,,88.85,USD/dmt,,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,global_shipments_mt_million,,32.68,mt_m,,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
+2026-12-15,2026,hot_metal_daily_avg_mt_million,,2.3253,mt_m,,,,2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.pdf
