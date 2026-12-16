@@ -422,25 +422,25 @@
       "publisher": "Hellenic: Demolition Market",
       "category_id": "hellenic_demolition",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
-      "latest_raw_date": "2026-12-14",
-      "latest_md_date": "2026-12-12",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-15",
+      "latest_md_date": "2026-12-13",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-14 (2d)",
+          "detail": "newest raw 2026-12-15 (1d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-12 (4d)",
+          "detail": "newest MD 2026-12-15 (1d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-12_best-oasis-weekly-recycling-market-report-11-december-2026_weekly-ship-recycling-report-05-dece_312d3d2dbfa3.md, 40 recent MDs"
+          "extra": "2026-12-15_athenian-shipbrokers-s-a-demolition-quic_Week_50_Athenian_Demolition_Report_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
@@ -486,29 +486,29 @@
       "publisher": "Hellenic: Iron Ore (MMI & SMM Daily)",
       "category_id": "hellenic_iron_ore",
       "frequency": "Daily",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
-      "latest_raw_date": "2026-12-14",
-      "latest_md_date": "2026-12-14",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-15",
+      "latest_md_date": "2026-12-15",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-14 (2d)",
+          "detail": "newest raw 2026-12-15 (1d)",
           "extra": "cadence Daily"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-14 (2d)",
+          "detail": "newest MD 2026-12-15 (1d)",
           "extra": "cadence Daily"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-14_mmi-daily-iron-ore-index-report-december_io20261214-en.md, 40 recent MDs"
+          "extra": "2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-14; hellenic_iron_ore_daily_series: 2026-12-14; hellenic_iron_ore_pdf_averages_series: 2026-12-14; +17 more",
+          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-15; hellenic_iron_ore_daily_series: 2026-12-15; hellenic_iron_ore_pdf_averages_series: 2026-12-15; +17 more",
           "extra": "21 series ok"
         }
       },
@@ -582,29 +582,29 @@
       "publisher": "Hellenic: VesselsValue Valuations",
       "category_id": "hellenic_vessel_valuations",
       "frequency": "Weekly",
-      "status": "CURRENT (6d)",
-      "days_ago": 6,
-      "latest_raw_date": "2026-12-10",
-      "latest_md_date": "2026-12-10",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-15",
+      "latest_md_date": "2026-12-15",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-10 (6d)",
+          "detail": "newest raw 2026-12-15 (1d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-10 (6d)",
+          "detail": "newest MD 2026-12-15 (1d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "vv_2026-12-10.md, 40 recent MDs"
+          "extra": "vv_2026-12-15.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_vv_benchmark_sales_series: 2026-09-29; hellenic_vv_matrix_series: 2026-12-01; hellenic_vv_sales_series: 2026-12-10",
+          "detail": "hellenic_vv_benchmark_sales_series: 2026-09-29; hellenic_vv_matrix_series: 2026-12-15; hellenic_vv_sales_series: 2026-12-15",
           "extra": "3 series ok"
         }
       },
