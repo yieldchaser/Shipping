@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T05:17:04Z",
+ "generated_at": "2026-12-16T20:32:35Z",
  "compiler_version": 2,
  "count": 106,
  "files": [
@@ -134,7 +134,7 @@
    "path": "knowledge/chunks/breakwave_insights_insights_2026.jsonl",
    "stem": "breakwave_insights_insights_2026",
    "year": 2026,
-   "bytes": 6079972
+   "bytes": 6139548
   },
   {
    "file": "breakwave_tankers.jsonl",
@@ -323,7 +323,7 @@
    "path": "knowledge/chunks/hellenic_dry_charter_2026.jsonl",
    "stem": "hellenic_dry_charter_2026",
    "year": 2026,
-   "bytes": 193580
+   "bytes": 199760
   },
   {
    "file": "hellenic_iron_ore.jsonl",
@@ -386,7 +386,7 @@
    "path": "knowledge/chunks/hellenic_iron_ore_2026.jsonl",
    "stem": "hellenic_iron_ore_2026",
    "year": 2026,
-   "bytes": 17564193
+   "bytes": 17601366
   },
   {
    "file": "hellenic_shipbuilding.jsonl",
@@ -498,7 +498,7 @@
    "path": "knowledge/chunks/hellenic_tanker_charter_2026.jsonl",
    "stem": "hellenic_tanker_charter_2026",
    "year": 2026,
-   "bytes": 213930
+   "bytes": 220258
   },
   {
    "file": "hellenic_vessel_valuations.jsonl",

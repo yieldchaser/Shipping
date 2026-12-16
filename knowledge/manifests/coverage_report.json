@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16T05:14:00Z",
+  "generated_at": "2026-12-16T20:29:49Z",
   "current_date": "2026-12-16",
   "corpus": {
-    "document_count": 11608,
-    "chunk_count": 114793,
-    "section_count": 39587,
+    "document_count": 11614,
+    "chunk_count": 114830,
+    "section_count": 39601,
     "topic_count": 10,
     "topic_evidence_count": 2500,
     "wiki_page_count": 10
@@ -107,11 +107,11 @@
       "category": "insights",
       "status": "healthy",
       "cadence_days": 14,
-      "latest_date": "2026-12-15",
-      "age_days": 1,
+      "latest_date": "2026-12-16",
+      "age_days": 0,
       "latest_gap_days": 0,
-      "max_recent_gap_days": 4,
-      "dated_doc_count": 3299,
+      "max_recent_gap_days": 3,
+      "dated_doc_count": 3302,
       "undated_doc_count": 0
     },
     {
@@ -120,11 +120,11 @@
       "category": "dry_charter",
       "status": "healthy",
       "cadence_days": 14,
-      "latest_date": "2026-12-09",
-      "age_days": 7,
+      "latest_date": "2026-12-16",
+      "age_days": 0,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
-      "dated_doc_count": 289,
+      "dated_doc_count": 290,
       "undated_doc_count": 1
     },
     {
@@ -133,11 +133,11 @@
       "category": "tanker_charter",
       "status": "healthy",
       "cadence_days": 14,
-      "latest_date": "2026-12-09",
-      "age_days": 7,
+      "latest_date": "2026-12-16",
+      "age_days": 0,
       "latest_gap_days": 7,
       "max_recent_gap_days": 7,
-      "dated_doc_count": 288,
+      "dated_doc_count": 289,
       "undated_doc_count": 0
     },
     {
@@ -146,11 +146,11 @@
       "category": "iron_ore",
       "status": "healthy",
       "cadence_days": 14,
-      "latest_date": "2026-12-15",
-      "age_days": 1,
+      "latest_date": "2026-12-16",
+      "age_days": 0,
       "latest_gap_days": 1,
       "max_recent_gap_days": 3,
-      "dated_doc_count": 1259,
+      "dated_doc_count": 1260,
       "undated_doc_count": 0
     },
     {
@@ -212,26 +212,26 @@
       "title": "Dry Bulk Market",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 77,
+      "document_count": 79,
       "source_counts": {
-        "baltic": 16,
+        "baltic": 14,
         "breakwave": 4,
-        "breakwave_insights": 127,
+        "breakwave_insights": 129,
         "hellenic": 103
       },
       "category_counts": {
         "demolition": 30,
-        "dry": 16,
-        "dry_charter": 6,
+        "dry": 14,
+        "dry_charter": 8,
         "drybulk": 4,
-        "insights": 127,
+        "insights": 129,
         "iron_ore": 54,
-        "shipbuilding": 13
+        "shipbuilding": 11
       },
       "recent_sources_present": [
         "baltic",
@@ -241,9 +241,9 @@
       ],
       "missing_recent_sources": [],
       "tone_distribution": {
-        "cautiously_bearish": 9,
-        "constructive": 54,
-        "neutral": 14
+        "cautiously_bearish": 7,
+        "constructive": 56,
+        "neutral": 16
       }
     },
     {
@@ -251,24 +251,24 @@
       "title": "Tanker Market",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 75,
+      "document_count": 77,
       "source_counts": {
-        "baltic": 20,
+        "baltic": 18,
         "breakwave": 6,
-        "breakwave_insights": 164,
-        "hellenic": 60
+        "breakwave_insights": 165,
+        "hellenic": 61
       },
       "category_counts": {
         "demolition": 37,
-        "insights": 164,
-        "shipbuilding": 15,
-        "tanker": 20,
-        "tanker_charter": 8,
+        "insights": 165,
+        "shipbuilding": 14,
+        "tanker": 18,
+        "tanker_charter": 10,
         "tankers": 6
       },
       "recent_sources_present": [
@@ -281,7 +281,7 @@
       "tone_distribution": {
         "cautiously_bearish": 14,
         "constructive": 44,
-        "neutral": 17
+        "neutral": 19
       }
     },
     {
@@ -289,24 +289,24 @@
       "title": "Capesize",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 125,
+      "document_count": 127,
       "source_counts": {
         "baltic": 18,
-        "breakwave": 12,
-        "breakwave_insights": 70,
-        "hellenic": 150
+        "breakwave": 11,
+        "breakwave_insights": 68,
+        "hellenic": 153
       },
       "category_counts": {
         "dry": 18,
-        "dry_charter": 11,
-        "drybulk": 12,
-        "insights": 70,
-        "iron_ore": 139
+        "dry_charter": 12,
+        "drybulk": 11,
+        "insights": 68,
+        "iron_ore": 141
       },
       "recent_sources_present": [
         "baltic",
@@ -317,8 +317,8 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 17,
-        "constructive": 90,
-        "neutral": 18
+        "constructive": 91,
+        "neutral": 19
       }
     },
     {
@@ -326,24 +326,24 @@
       "title": "Panamax and Supramax",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-11",
-      "latest_evidence_age_days": 5,
-      "relevant_corpus_latest_date": "2026-12-15",
-      "lag_days": 4,
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
+      "lag_days": 0,
       "evidence_count": 250,
       "document_count": 119,
       "source_counts": {
         "baltic": 48,
-        "breakwave": 12,
-        "breakwave_insights": 169,
+        "breakwave": 11,
+        "breakwave_insights": 170,
         "hellenic": 21
       },
       "category_counts": {
         "dry": 48,
-        "dry_charter": 15,
-        "drybulk": 12,
-        "insights": 169,
-        "vessel_valuations": 6
+        "dry_charter": 16,
+        "drybulk": 11,
+        "insights": 170,
+        "vessel_valuations": 5
       },
       "recent_sources_present": [
         "baltic",
@@ -354,8 +354,8 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 15,
-        "constructive": 75,
-        "neutral": 29
+        "constructive": 74,
+        "neutral": 30
       }
     },
     {
@@ -363,24 +363,24 @@
       "title": "VLCC and Suezmax",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 103,
+      "document_count": 102,
       "source_counts": {
         "baltic": 52,
         "breakwave": 14,
-        "breakwave_insights": 174,
-        "hellenic": 10
+        "breakwave_insights": 175,
+        "hellenic": 9
       },
       "category_counts": {
-        "insights": 174,
+        "insights": 175,
         "tanker": 52,
         "tanker_charter": 7,
         "tankers": 14,
-        "vessel_valuations": 3
+        "vessel_valuations": 2
       },
       "recent_sources_present": [
         "baltic",
@@ -391,7 +391,7 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 24,
-        "constructive": 62,
+        "constructive": 61,
         "neutral": 17
       }
     },
@@ -400,23 +400,23 @@
       "title": "China Steel and Iron Ore",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 93,
+      "document_count": 96,
       "source_counts": {
         "baltic": 20,
         "breakwave": 6,
-        "breakwave_insights": 122,
-        "hellenic": 102
+        "breakwave_insights": 121,
+        "hellenic": 103
       },
       "category_counts": {
         "dry": 20,
-        "dry_charter": 6,
+        "dry_charter": 7,
         "drybulk": 6,
-        "insights": 122,
+        "insights": 121,
         "iron_ore": 96
       },
       "recent_sources_present": [
@@ -428,8 +428,8 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 14,
-        "constructive": 68,
-        "neutral": 11
+        "constructive": 70,
+        "neutral": 12
       }
     },
     {
@@ -437,23 +437,23 @@
       "title": "Coal and Grain Flows",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
-      "document_count": 110,
+      "document_count": 112,
       "source_counts": {
         "baltic": 48,
         "breakwave": 10,
-        "breakwave_insights": 181,
-        "hellenic": 11
+        "breakwave_insights": 180,
+        "hellenic": 12
       },
       "category_counts": {
         "dry": 48,
-        "dry_charter": 11,
+        "dry_charter": 12,
         "drybulk": 10,
-        "insights": 181
+        "insights": 180
       },
       "recent_sources_present": [
         "baltic",
@@ -465,7 +465,7 @@
       "tone_distribution": {
         "cautiously_bearish": 15,
         "constructive": 73,
-        "neutral": 22
+        "neutral": 24
       }
     },
     {
@@ -473,9 +473,9 @@
       "title": "Oil and OPEC",
       "status": "healthy",
       "cadence_days": 7,
-      "latest_evidence_date": "2026-12-15",
-      "latest_evidence_age_days": 1,
-      "relevant_corpus_latest_date": "2026-12-15",
+      "latest_evidence_date": "2026-12-16",
+      "latest_evidence_age_days": 0,
+      "relevant_corpus_latest_date": "2026-12-16",
       "lag_days": 0,
       "evidence_count": 250,
       "document_count": 99,
@@ -500,8 +500,8 @@
       "missing_recent_sources": [],
       "tone_distribution": {
         "cautiously_bearish": 22,
-        "constructive": 61,
-        "neutral": 16
+        "constructive": 60,
+        "neutral": 17
       }
     },
     {
@@ -572,7 +572,7 @@
       "topic_id": "tanker_market",
       "title": "Tanker Market",
       "severity": "high",
-      "score_diff": 1.04,
+      "score_diff": 1.12,
       "source_scores": [
         {
           "source": "baltic",
@@ -590,17 +590,17 @@
         },
         {
           "source": "hellenic",
-          "avg_tone_score": 0.5,
-          "dominant_tone": "constructive",
+          "avg_tone_score": 0.38,
+          "dominant_tone": "neutral",
           "doc_count": 6,
-          "latest_date": "2026-12-15"
+          "latest_date": "2026-12-16"
         },
         {
           "source": "breakwave_insights",
-          "avg_tone_score": 0.54,
+          "avg_tone_score": 0.62,
           "dominant_tone": "constructive",
           "doc_count": 6,
-          "latest_date": "2026-12-15"
+          "latest_date": "2026-12-16"
         }
       ],
       "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
@@ -616,14 +616,14 @@
           "avg_tone_score": 0.0,
           "dominant_tone": "neutral",
           "doc_count": 6,
-          "latest_date": "2026-12-09"
+          "latest_date": "2026-12-16"
         },
         {
           "source": "breakwave_insights",
-          "avg_tone_score": 0.54,
+          "avg_tone_score": 0.62,
           "dominant_tone": "constructive",
           "doc_count": 6,
-          "latest_date": "2026-12-11"
+          "latest_date": "2026-12-16"
         },
         {
           "source": "breakwave",
@@ -645,8 +645,8 @@
     {
       "topic_id": "vlcc_and_suezmax",
       "title": "VLCC and Suezmax",
-      "severity": "high",
-      "score_diff": 1.04,
+      "severity": "watch",
+      "score_diff": 0.92,
       "source_scores": [
         {
           "source": "baltic",
@@ -663,21 +663,21 @@
           "latest_date": "2026-12-09"
         },
         {
+          "source": "breakwave_insights",
+          "avg_tone_score": 0.42,
+          "dominant_tone": "constructive",
+          "doc_count": 6,
+          "latest_date": "2026-12-16"
+        },
+        {
           "source": "breakwave",
           "avg_tone_score": 0.42,
           "dominant_tone": "constructive",
           "doc_count": 6,
           "latest_date": "2026-12-15"
-        },
-        {
-          "source": "breakwave_insights",
-          "avg_tone_score": 0.54,
-          "dominant_tone": "constructive",
-          "doc_count": 6,
-          "latest_date": "2026-12-15"
         }
       ],
-      "message": "VLCC and Suezmax shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
+      "message": "VLCC and Suezmax shows recent tone divergence: breakwave reads cautiously_bullish while baltic reads cautiously_bearish."
     },
     {
       "topic_id": "coal_and_grain_flows",
@@ -690,14 +690,14 @@
           "avg_tone_score": 0.0,
           "dominant_tone": "neutral",
           "doc_count": 6,
-          "latest_date": "2026-12-09"
+          "latest_date": "2026-12-16"
         },
         {
           "source": "breakwave_insights",
-          "avg_tone_score": 0.54,
+          "avg_tone_score": 0.62,
           "dominant_tone": "constructive",
           "doc_count": 6,
-          "latest_date": "2026-12-15"
+          "latest_date": "2026-12-16"
         },
         {
           "source": "breakwave",
@@ -719,8 +719,8 @@
     {
       "topic_id": "oil_and_opec",
       "title": "Oil and OPEC",
-      "severity": "high",
-      "score_diff": 1.04,
+      "severity": "watch",
+      "score_diff": 0.92,
       "source_scores": [
         {
           "source": "baltic",
@@ -737,21 +737,21 @@
           "latest_date": "2026-12-09"
         },
         {
+          "source": "breakwave_insights",
+          "avg_tone_score": 0.42,
+          "dominant_tone": "constructive",
+          "doc_count": 6,
+          "latest_date": "2026-12-16"
+        },
+        {
           "source": "breakwave",
           "avg_tone_score": 0.42,
           "dominant_tone": "constructive",
           "doc_count": 6,
           "latest_date": "2026-12-15"
-        },
-        {
-          "source": "breakwave_insights",
-          "avg_tone_score": 0.54,
-          "dominant_tone": "constructive",
-          "doc_count": 6,
-          "latest_date": "2026-12-15"
         }
       ],
-      "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
+      "message": "Oil and OPEC shows recent tone divergence: breakwave reads cautiously_bullish while baltic reads cautiously_bearish."
     },
     {
       "topic_id": "lng_and_lpg_shipping",

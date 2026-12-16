@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T05:14:00Z",
+  "generated_at": "2026-12-16T20:29:49Z",
   "current_date": "2026-12-16",
   "warning_count": 8,
-  "high_severity_count": 4,
+  "high_severity_count": 2,
   "status_counts": {
     "sources": {
       "healthy": 13,
@@ -13,54 +13,11 @@
       "healthy": 10
     },
     "divergences": {
-      "high": 3,
-      "watch": 4
+      "high": 1,
+      "watch": 6
     }
   },
   "warnings": [
-    {
-      "severity": "high",
-      "kind": "topic_divergence",
-      "key": "oil_and_opec",
-      "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish.",
-      "details": {
-        "topic_id": "oil_and_opec",
-        "title": "Oil and OPEC",
-        "severity": "high",
-        "score_diff": 1.04,
-        "source_scores": [
-          {
-            "source": "baltic",
-            "avg_tone_score": -0.5,
-            "dominant_tone": "cautiously_bearish",
-            "doc_count": 6,
-            "latest_date": "2026-12-11"
-          },
-          {
-            "source": "hellenic",
-            "avg_tone_score": -0.08,
-            "dominant_tone": "neutral",
-            "doc_count": 6,
-            "latest_date": "2026-12-09"
-          },
-          {
-            "source": "breakwave",
-            "avg_tone_score": 0.42,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-15"
-          },
-          {
-            "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-15"
-          }
-        ],
-        "message": "Oil and OPEC shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
-      }
-    },
     {
       "severity": "high",
       "kind": "topic_divergence",
@@ -70,7 +27,7 @@
         "topic_id": "tanker_market",
         "title": "Tanker Market",
         "severity": "high",
-        "score_diff": 1.04,
+        "score_diff": 1.12,
         "source_scores": [
           {
             "source": "baltic",
@@ -88,63 +45,20 @@
           },
           {
             "source": "hellenic",
-            "avg_tone_score": 0.5,
-            "dominant_tone": "constructive",
+            "avg_tone_score": 0.38,
+            "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-15"
+            "latest_date": "2026-12-16"
           },
           {
             "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
+            "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-15"
+            "latest_date": "2026-12-16"
           }
         ],
         "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
-      }
-    },
-    {
-      "severity": "high",
-      "kind": "topic_divergence",
-      "key": "vlcc_and_suezmax",
-      "message": "VLCC and Suezmax shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish.",
-      "details": {
-        "topic_id": "vlcc_and_suezmax",
-        "title": "VLCC and Suezmax",
-        "severity": "high",
-        "score_diff": 1.04,
-        "source_scores": [
-          {
-            "source": "baltic",
-            "avg_tone_score": -0.5,
-            "dominant_tone": "cautiously_bearish",
-            "doc_count": 6,
-            "latest_date": "2026-12-11"
-          },
-          {
-            "source": "hellenic",
-            "avg_tone_score": -0.08,
-            "dominant_tone": "neutral",
-            "doc_count": 6,
-            "latest_date": "2026-12-09"
-          },
-          {
-            "source": "breakwave",
-            "avg_tone_score": 0.42,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-15"
-          },
-          {
-            "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
-            "dominant_tone": "constructive",
-            "doc_count": 6,
-            "latest_date": "2026-12-15"
-          }
-        ],
-        "message": "VLCC and Suezmax shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
       }
     },
     {
@@ -182,14 +96,14 @@
             "avg_tone_score": 0.0,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-09"
+            "latest_date": "2026-12-16"
           },
           {
             "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
+            "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-15"
+            "latest_date": "2026-12-16"
           },
           {
             "source": "breakwave",
@@ -270,6 +184,49 @@
     {
       "severity": "watch",
       "kind": "topic_divergence",
+      "key": "oil_and_opec",
+      "message": "Oil and OPEC shows recent tone divergence: breakwave reads cautiously_bullish while baltic reads cautiously_bearish.",
+      "details": {
+        "topic_id": "oil_and_opec",
+        "title": "Oil and OPEC",
+        "severity": "watch",
+        "score_diff": 0.92,
+        "source_scores": [
+          {
+            "source": "baltic",
+            "avg_tone_score": -0.5,
+            "dominant_tone": "cautiously_bearish",
+            "doc_count": 6,
+            "latest_date": "2026-12-11"
+          },
+          {
+            "source": "hellenic",
+            "avg_tone_score": -0.08,
+            "dominant_tone": "neutral",
+            "doc_count": 6,
+            "latest_date": "2026-12-09"
+          },
+          {
+            "source": "breakwave_insights",
+            "avg_tone_score": 0.42,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-16"
+          },
+          {
+            "source": "breakwave",
+            "avg_tone_score": 0.42,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-15"
+          }
+        ],
+        "message": "Oil and OPEC shows recent tone divergence: breakwave reads cautiously_bullish while baltic reads cautiously_bearish."
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "topic_divergence",
       "key": "panamax_and_supramax",
       "message": "Panamax and Supramax shows recent tone divergence: baltic reads constructive while hellenic reads neutral.",
       "details": {
@@ -283,14 +240,14 @@
             "avg_tone_score": 0.0,
             "dominant_tone": "neutral",
             "doc_count": 6,
-            "latest_date": "2026-12-09"
+            "latest_date": "2026-12-16"
           },
           {
             "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
+            "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-11"
+            "latest_date": "2026-12-16"
           },
           {
             "source": "breakwave",
@@ -308,6 +265,49 @@
           }
         ],
         "message": "Panamax and Supramax shows recent tone divergence: baltic reads constructive while hellenic reads neutral."
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "topic_divergence",
+      "key": "vlcc_and_suezmax",
+      "message": "VLCC and Suezmax shows recent tone divergence: breakwave reads cautiously_bullish while baltic reads cautiously_bearish.",
+      "details": {
+        "topic_id": "vlcc_and_suezmax",
+        "title": "VLCC and Suezmax",
+        "severity": "watch",
+        "score_diff": 0.92,
+        "source_scores": [
+          {
+            "source": "baltic",
+            "avg_tone_score": -0.5,
+            "dominant_tone": "cautiously_bearish",
+            "doc_count": 6,
+            "latest_date": "2026-12-11"
+          },
+          {
+            "source": "hellenic",
+            "avg_tone_score": -0.08,
+            "dominant_tone": "neutral",
+            "doc_count": 6,
+            "latest_date": "2026-12-09"
+          },
+          {
+            "source": "breakwave_insights",
+            "avg_tone_score": 0.42,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-16"
+          },
+          {
+            "source": "breakwave",
+            "avg_tone_score": 0.42,
+            "dominant_tone": "constructive",
+            "doc_count": 6,
+            "latest_date": "2026-12-15"
+          }
+        ],
+        "message": "VLCC and Suezmax shows recent tone divergence: breakwave reads cautiously_bullish while baltic reads cautiously_bearish."
       }
     }
   ]
