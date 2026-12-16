@@ -134,10 +134,10 @@
       "publisher": "Breakwave Advisors",
       "category_id": "breakwave",
       "frequency": "Daily / Bi-weekly",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-15",
-      "latest_md_date": "2026-12-15",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-16",
+      "latest_md_date": "2026-12-16",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -146,12 +146,12 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-15 (1d)",
+          "detail": "newest MD 2026-12-16 (0d)",
           "extra": "cadence Daily / Bi-weekly"
         },
         "tables": {
           "state": "GREEN",
-          "detail": "text-only source (12% of recent MDs print tables)",
+          "detail": "text-only source (10% of recent MDs print tables)",
           "extra": "40 recent MDs, not tables-gated"
         },
         "series": {
@@ -454,29 +454,29 @@
       "publisher": "Hellenic: Dry Bulk Charter (Alibra)",
       "category_id": "hellenic_dry_charter",
       "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
-      "latest_raw_date": "2026-12-09",
-      "latest_md_date": "2026-12-09",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-16",
+      "latest_md_date": "2026-12-16",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-09 (7d)",
+          "detail": "newest raw 2026-12-16 (0d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-09 (7d)",
+          "detail": "newest MD 2026-12-16 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "alibra_dry_2026-12-09.md, 40 recent MDs"
+          "extra": "alibra_dry_2026-12-16.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_alibra_dry_tc_series: 2026-12-09",
+          "detail": "hellenic_alibra_dry_tc_series: 2026-12-16",
           "extra": "1 series ok"
         }
       },
@@ -486,29 +486,29 @@
       "publisher": "Hellenic: Iron Ore (MMI & SMM Daily)",
       "category_id": "hellenic_iron_ore",
       "frequency": "Daily",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-15",
-      "latest_md_date": "2026-12-15",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-16",
+      "latest_md_date": "2026-12-16",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-15 (1d)",
+          "detail": "newest raw 2026-12-16 (0d)",
           "extra": "cadence Daily"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-15 (1d)",
+          "detail": "newest MD 2026-12-16 (0d)",
           "extra": "cadence Daily"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-15_mmi-daily-iron-ore-index-report-december_io20261215-en.md, 40 recent MDs"
+          "extra": "2026-12-16_mmi-daily-iron-ore-index-report-december_io20261216-en.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-15; hellenic_iron_ore_daily_series: 2026-12-15; hellenic_iron_ore_pdf_averages_series: 2026-12-15; +17 more",
+          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-16; hellenic_iron_ore_daily_series: 2026-12-16; hellenic_iron_ore_pdf_averages_series: 2026-12-16; +17 more",
           "extra": "21 series ok"
         }
       },
@@ -550,29 +550,29 @@
       "publisher": "Hellenic: Tanker Time Charter (Alibra)",
       "category_id": "hellenic_tanker_charter",
       "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
-      "latest_raw_date": "2026-12-09",
-      "latest_md_date": "2026-12-09",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-16",
+      "latest_md_date": "2026-12-16",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-09 (7d)",
+          "detail": "newest raw 2026-12-16 (0d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-09 (7d)",
+          "detail": "newest MD 2026-12-16 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "alibra_wet_2026-12-09.md, 40 recent MDs"
+          "extra": "alibra_wet_2026-12-16.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_alibra_tanker_tc_series: 2026-12-09",
+          "detail": "hellenic_alibra_tanker_tc_series: 2026-12-16",
           "extra": "1 series ok"
         }
       },
@@ -856,7 +856,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.md, 40 recent MDs"
+          "extra": "ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
