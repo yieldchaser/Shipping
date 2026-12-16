@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 291,
-      "untracked_bytes": 553115240
+      "untracked_files": 288,
+      "untracked_bytes": 547682493
     },
     {
       "path": "corpus/07-signal",
@@ -40883,11 +40883,6 @@
       "sha256": "d07cc4e2809630f804f77fe94a9945ce5cd8d8e68d5c51790f85f137523d9b95"
     },
     {
-      "path": "corpus/06-drewry/ais/Drewry_AIS_Crude_Suezmax_Week50_2026.pdf",
-      "bytes": 2195345,
-      "sha256": "208d43961d3de54e8b5d8e5b35432371a9a279e06dda75465dced50ec2b4b18b"
-    },
-    {
       "path": "corpus/06-drewry/ais/Drewry_AIS_Crude_VLCC_Week25_2026.pdf",
       "bytes": 2027611,
       "sha256": "2a3b45c8e1d304f072215f17233e2af7d8ad6e50b490b3cabe208e410cff9bcb"
@@ -40963,11 +40958,6 @@
       "sha256": "88160d172162865520664bf991fa57c4f844adaf24b90ec33358bd81450674e3"
     },
     {
-      "path": "corpus/06-drewry/ais/Drewry_AIS_Drybulk_Panamax_Week50_2026.pdf",
-      "bytes": 1678642,
-      "sha256": "95c93d7bd710b453703b5e5a2b5a5ac59dfb7d007fda06c3d34913d9e0c1cbff"
-    },
-    {
       "path": "corpus/06-drewry/ais/Drewry_AIS_Drybulk_Supramax_Week26_2026.pdf",
       "bytes": 1567923,
       "sha256": "0fabe8ee009a18c82300caa367300ce93af0caa249df3a2a17f5e9863c405304"
@@ -41006,11 +40996,6 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_LPG_FR_Week38_2026.pdf",
       "bytes": 1507164,
       "sha256": "af735474aab4579c98d42a8da88d3f9f0de163ae1d8486b138d2b5f00c8027c4"
-    },
-    {
-      "path": "corpus/06-drewry/ais/Drewry_AIS_LPG_FR_Week50_2026.pdf",
-      "bytes": 1558760,
-      "sha256": "547127505b2d98e34c8d74a3a297b7309b73ffde8d2146c568ebd7f70bba5f35"
     },
     {
       "path": "corpus/06-drewry/ais/Drewry_AIS_PDF_Crude_Aframax_Week01_20251.pdf",
