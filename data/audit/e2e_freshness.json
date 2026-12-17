@@ -262,29 +262,29 @@
       "publisher": "Drewry Opinions & World Container Index (WCI)",
       "category_id": "drewry_opinions",
       "frequency": "Weekly",
-      "status": "CURRENT (2d)",
-      "days_ago": 2,
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
       "latest_raw_date": "",
-      "latest_md_date": "2026-12-15",
+      "latest_md_date": "2026-12-17",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest MD (native-MD source) 2026-12-15 (2d)",
+          "detail": "newest MD (native-MD source) 2026-12-17 (0d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-15 (2d)",
+          "detail": "newest MD 2026-12-17 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
-          "detail": "text-only source (35% of recent MDs print tables)",
+          "detail": "text-only source (40% of recent MDs print tables)",
           "extra": "40 recent MDs, not tables-gated"
         },
         "series": {
           "state": "GREEN",
-          "detail": "drewry_wci_series: 2026-12-10",
+          "detail": "drewry_wci_series: 2026-12-17",
           "extra": "1 series ok"
         }
       },
