@@ -1,10 +1,10 @@
 {
-  "last_success_date": "2026-12-10",
+  "last_success_date": "2026-12-17",
   "last_values": {
-    "composite_index": 4358.0,
-    "shanghai_rotterdam": 4244.0,
-    "shanghai_genoa": 5793.0,
-    "shanghai_la": 6523.0,
-    "shanghai_ny": 7386.0
+    "composite_index": 4609.0,
+    "shanghai_rotterdam": 4869.0,
+    "shanghai_genoa": 6670.0,
+    "shanghai_la": 6316.0,
+    "shanghai_ny": 7660.0
   }
 }
