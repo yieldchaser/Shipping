@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T20:29:49Z",
-  "current_date": "2026-12-16",
+  "generated_at": "2026-12-17T16:44:27Z",
+  "current_date": "2026-12-17",
   "warning_count": 8,
   "high_severity_count": 2,
   "status_counts": {
@@ -33,7 +33,7 @@
             "source": "baltic",
             "avg_tone_score": -0.5,
             "dominant_tone": "cautiously_bearish",
-            "doc_count": 5,
+            "doc_count": 4,
             "latest_date": "2026-12-11"
           },
           {
@@ -55,7 +55,7 @@
             "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-16"
+            "latest_date": "2026-12-17"
           }
         ],
         "message": "Tanker Market shows recent tone divergence: breakwave_insights reads cautiously_bullish while baltic reads cautiously_bearish."
@@ -65,7 +65,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 78 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 79 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -73,7 +73,7 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 78,
+        "age_days": 79,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,
@@ -103,7 +103,7 @@
             "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-16"
+            "latest_date": "2026-12-17"
           },
           {
             "source": "breakwave",
@@ -211,7 +211,7 @@
             "avg_tone_score": 0.42,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-16"
+            "latest_date": "2026-12-17"
           },
           {
             "source": "breakwave",
@@ -247,7 +247,7 @@
             "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
-            "latest_date": "2026-12-16"
+            "latest_date": "2026-12-17"
           },
           {
             "source": "breakwave",

@@ -1,0 +1,146 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__root",
+  "doc_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter",
+  "parent_id": null,
+  "title": "Europe's Coal Comeback Meets a Mild Winter",
+  "section_path": [
+    "Europe's Coal Comeback Meets a Mild Winter"
+  ],
+  "section_path_text": "Europe's Coal Comeback Meets a Mild Winter",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nBy Ulf Bergman\nAs Europe moves deeper into winter, demand for energy and heating is rising. While recent cold snaps across Western Europe have been brief, most of the winter still lies ahead and the mercury can be expected to drop again. The drop in temperatures and weak winds in early December weighed on European efforts to rebuild natural gas inventories, which are significantly lower than at the same time in past years.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "lng",
+    "australia",
+    "atlantic",
+    "europe",
+    "coal",
+    "gas",
+    "european",
+    "per",
+    "thermal",
+    "year"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1286,
+  "source_path": "reports/breakwave/2026/2026-12-17_europes-coal-comeback-meets-a-mild-winter.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/17/europes-coal-comeback-meets-a-mild-winter",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter",
+      "parent_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "By Ulf Bergman\nAs Europe moves deeper into winter, demand for energy and heating is rising. While recent cold snaps across Western Europe have been brief, most of the winter still lies ahead and the mercury can be expected to drop again.",
+      "keywords": [
+        "europe",
+        "gas",
+        "winter",
+        "drop",
+        "european",
+        "milder",
+        "relief",
+        "still"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 147,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__s02_european_coal_prices_on_the_rise",
+      "doc_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter",
+      "parent_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__root",
+      "title": "European Coal Prices on the Rise",
+      "section_path": [
+        "European Coal Prices on the Rise"
+      ],
+      "section_path_text": "European Coal Prices on the Rise",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "A year ago, the API2 Rotterdam coal futures for delivery in January 2026 traded in the 95-100-dollar-per-tonne range. Fast forward a year and the current January contracts are trading nearly 30 per cent higher.",
+      "keywords": [
+        "lng",
+        "europe",
+        "coal",
+        "gas",
+        "january",
+        "year",
+        "around",
+        "per"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 228,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__s03_substitution_effects_fuel_higher_seaborne_volumes",
+      "doc_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter",
+      "parent_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__root",
+      "title": "Substitution Effects Fuel Higher Seaborne Volumes",
+      "section_path": [
+        "Substitution Effects Fuel Higher Seaborne Volumes"
+      ],
+      "section_path_text": "Substitution Effects Fuel Higher Seaborne Volumes",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "After years of appearing to be in terminal decline, seaborne thermal coal bound for Europe has revived since the beginning of the second quarter. The development has accelerated in recent months, and since September, export volumes heading for European ports have been consistently higher than during the same month in the previous three years.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "australia",
+        "atlantic",
+        "europe",
+        "coal",
+        "gas",
+        "thermal"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 535,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__s04_will_volumes_bound_for_europe_remain_robust",
+      "doc_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter",
+      "parent_id": "breakwave_insights_insights_2026-12-17_2026_12_17_europes_coal_comeback_meets_a_mild_winter__root",
+      "title": "Will Volumes Bound for Europe Remain Robust?",
+      "section_path": [
+        "Will Volumes Bound for Europe Remain Robust?"
+      ],
+      "section_path_text": "Will Volumes Bound for Europe Remain Robust?",
+      "level": 1,
+      "ordinal": 4,
+      "summary": "While thermal coal volumes bound for Europe have been stronger in recent months than in previous years, momentum in absolute levels has been negative since September, suggesting that buyers' interest may be waning. A rising inflow of LNG shipments may have calmed the most brittle nerves.",
+      "keywords": [
+        "capesize",
+        "lng",
+        "atlantic",
+        "europe",
+        "coal",
+        "gas",
+        "demand",
+        "european"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 346,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}
