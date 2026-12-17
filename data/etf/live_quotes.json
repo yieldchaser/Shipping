@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-17T02:02:30.789056+00:00",
+  "updated_at_utc": "2026-12-17T02:24:10.254346+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -53,26 +53,7 @@
       "source": "yahoo_finance",
       "navPrice": 566.1008,
       "netAssets": 62327701.78,
-      "sharesOutstanding": 110100,
-      "extended": {
-        "session": "extended",
-        "session_label": "Closed",
-        "price": 628.875,
-        "trade_time_et": "Dec 16, 2026",
-        "trade_time_utc": null,
-        "volume": 48323,
-        "bid": null,
-        "ask": null,
-        "spread_pct": null,
-        "vs_regular_close_pct": -0.02,
-        "vs_nav_pct": 11.09,
-        "quality": "thin",
-        "quality_reasons": [
-          "no two-sided quote",
-          "+11.1% vs NAV"
-        ],
-        "source": "nasdaq"
-      }
+      "sharesOutstanding": 110100
     }
   }
 }
