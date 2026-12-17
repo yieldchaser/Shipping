@@ -437,7 +437,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/demolition`](../data/extracted/md/hellenic/demolition)
 - **Publication Cadence:** Weekly (Saturday/Sunday) (Expected day: Saturday)
 - **Coverage Span:** `2021-07-02` to `2026-12-15`
-- **Latest Ingested Document:** `2026-12-15_athenian-shipbrokers-s-a-demolition-quic_Week_50_Athenian_Demolition_Report_2026.pdf` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-15_athenian-shipbrokers-s-a-demolition-quick-update-week-50-2026.html` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_athenian-shipbrokers-s-a-demolition-quick-update-week-50-2026.html`](../corpus/02-hellenic/demolition/2026/2026-12-15_athenian-shipbrokers-s-a-demolition-quick-update-week-50-2026.html)
 - **Sample Extracted Markdown (Digest):** [`gms_2026-12-11_week-50_the-market-needs-convincing.md`](../data/extracted/md/hellenic/demolition/gms/2026/gms_2026-12-11_week-50_the-market-needs-convincing.md)
 - **Raw Corpus Inventory:** 1,995 PDFs, 841 HTML files, 1,221 Images
@@ -485,7 +485,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/clarksons`](../data/extracted/md/clarksons)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2021-07-02` to `2026-12-11`
-- **Latest Ingested Document:** `2026-12-11_clarksons-hellas-snp-weekly-22.html` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
+- **Latest Ingested Document:** `2026-12-11_clarksons-hellas-snp-weekly-22_weekly-sales-11th-december-2026_b4fa254a7de2.pdf` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_breakwave-tanker-report-12-15-2026.html`](../corpus/02-hellenic/shipbuilding/2026/2026-12-15_breakwave-tanker-report-12-15-2026.html)
 - **Sample Extracted Markdown (Digest):** [`clarksons_23_10_2026_clarksons_hellas_snp_weekly.md`](../data/extracted/md/clarksons/2026/clarksons_23_10_2026_clarksons_hellas_snp_weekly.md)
 - **Raw Corpus Inventory:** 1,058 PDFs, 407 HTML files, 180 Images
