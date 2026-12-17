@@ -1,0 +1,1068 @@
+{
+  "title": "Seabreeze Monthly Offshore Market Report - November 2026",
+  "issue_date": "2026-11-01",
+  "year": 2026,
+  "month": 11,
+  "source_file": "corpus/05-seabrokers/pdfs/2026-11-01_market-report-november-december-2026.pdf",
+  "tables_count": 14,
+  "tables": [
+    {
+      "title": "PETROBRAS APPROVES 2027-2031 BUSINESS PLAN",
+      "columns": [
+        "Category",
+        "South and Southeast margins (US$ billion)",
+        "Equatorial Margin (US$ billion)",
+        "Others (US$ billion)",
+        "Total (US$ billion)"
+      ],
+      "row_count": 1,
+      "rows": [
+        {
+          "Category": "Exploration investment",
+          "South and Southeast margins (US$ billion)": "3.4",
+          "Equatorial Margin (US$ billion)": "3.3",
+          "Others (US$ billion)": "3.3",
+          "Total (US$ billion)": "10"
+        }
+      ]
+    },
+    {
+      "title": "NOVEMBER 2026 - DAILY NORTH SEA OSV AVAILABILITY",
+      "columns": [
+        "Date",
+        "PSV 2026",
+        "PSV 2025",
+        "AHTS 2026",
+        "AHTS 2025"
+      ],
+      "row_count": 30,
+      "rows": [
+        {
+          "Date": "1",
+          "PSV 2026": "6",
+          "PSV 2025": "17",
+          "AHTS 2026": "10",
+          "AHTS 2025": "10"
+        },
+        {
+          "Date": "2",
+          "PSV 2026": "8",
+          "PSV 2025": "15",
+          "AHTS 2026": "8",
+          "AHTS 2025": "10"
+        },
+        {
+          "Date": "3",
+          "PSV 2026": "9",
+          "PSV 2025": "14",
+          "AHTS 2026": "11",
+          "AHTS 2025": "10"
+        },
+        {
+          "Date": "4",
+          "PSV 2026": "8",
+          "PSV 2025": "11",
+          "AHTS 2026": "13",
+          "AHTS 2025": "10"
+        },
+        {
+          "Date": "5",
+          "PSV 2026": "6",
+          "PSV 2025": "11",
+          "AHTS 2026": "13",
+          "AHTS 2025": "7"
+        },
+        {
+          "Date": "6",
+          "PSV 2026": "6",
+          "PSV 2025": "12",
+          "AHTS 2026": "15",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "7",
+          "PSV 2026": "6",
+          "PSV 2025": "7",
+          "AHTS 2026": "15",
+          "AHTS 2025": "5"
+        },
+        {
+          "Date": "8",
+          "PSV 2026": "5",
+          "PSV 2025": "8",
+          "AHTS 2026": "16",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "9",
+          "PSV 2026": "5",
+          "PSV 2025": "8",
+          "AHTS 2026": "16",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "10",
+          "PSV 2026": "6",
+          "PSV 2025": "9",
+          "AHTS 2026": "17",
+          "AHTS 2025": "7"
+        },
+        {
+          "Date": "11",
+          "PSV 2026": "7",
+          "PSV 2025": "13",
+          "AHTS 2026": "18",
+          "AHTS 2025": "8"
+        },
+        {
+          "Date": "12",
+          "PSV 2026": "7",
+          "PSV 2025": "14",
+          "AHTS 2026": "20",
+          "AHTS 2025": "7"
+        },
+        {
+          "Date": "13",
+          "PSV 2026": "3",
+          "PSV 2025": "17",
+          "AHTS 2026": "18",
+          "AHTS 2025": "8"
+        },
+        {
+          "Date": "14",
+          "PSV 2026": "3",
+          "PSV 2025": "14",
+          "AHTS 2026": "18",
+          "AHTS 2025": "9"
+        },
+        {
+          "Date": "15",
+          "PSV 2026": "2",
+          "PSV 2025": "15",
+          "AHTS 2026": "17",
+          "AHTS 2025": "8"
+        },
+        {
+          "Date": "16",
+          "PSV 2026": "2",
+          "PSV 2025": "15",
+          "AHTS 2026": "17",
+          "AHTS 2025": "7"
+        },
+        {
+          "Date": "17",
+          "PSV 2026": "2",
+          "PSV 2025": "16",
+          "AHTS 2026": "14",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "18",
+          "PSV 2026": "1",
+          "PSV 2025": "17",
+          "AHTS 2026": "12",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "19",
+          "PSV 2026": "2",
+          "PSV 2025": "9",
+          "AHTS 2026": "12",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "20",
+          "PSV 2026": "2",
+          "PSV 2025": "8",
+          "AHTS 2026": "12",
+          "AHTS 2025": "5"
+        },
+        {
+          "Date": "21",
+          "PSV 2026": "2",
+          "PSV 2025": "9",
+          "AHTS 2026": "12",
+          "AHTS 2025": "5"
+        },
+        {
+          "Date": "22",
+          "PSV 2026": "1",
+          "PSV 2025": "10",
+          "AHTS 2026": "11",
+          "AHTS 2025": "5"
+        },
+        {
+          "Date": "23",
+          "PSV 2026": "1",
+          "PSV 2025": "11",
+          "AHTS 2026": "11",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "24",
+          "PSV 2026": "1",
+          "PSV 2025": "12",
+          "AHTS 2026": "10",
+          "AHTS 2025": "6"
+        },
+        {
+          "Date": "25",
+          "PSV 2026": "0",
+          "PSV 2025": "15",
+          "AHTS 2026": "10",
+          "AHTS 2025": "4"
+        },
+        {
+          "Date": "26",
+          "PSV 2026": "0",
+          "PSV 2025": "12",
+          "AHTS 2026": "11",
+          "AHTS 2025": "4"
+        },
+        {
+          "Date": "27",
+          "PSV 2026": "1",
+          "PSV 2025": "11",
+          "AHTS 2026": "11",
+          "AHTS 2025": "7"
+        },
+        {
+          "Date": "28",
+          "PSV 2026": "2",
+          "PSV 2025": "9",
+          "AHTS 2026": "12",
+          "AHTS 2025": "4"
+        },
+        {
+          "Date": "29",
+          "PSV 2026": "3",
+          "PSV 2025": "10",
+          "AHTS 2026": "13",
+          "AHTS 2025": "4"
+        },
+        {
+          "Date": "30",
+          "PSV 2026": "4",
+          "PSV 2025": "11",
+          "AHTS 2026": "13",
+          "AHTS 2025": "4"
+        }
+      ],
+      "value_source": "vector_chart_read"
+    },
+    {
+      "title": "NORTH SEA SPOT AVERAGE UTILISATION NOVEMBER 2026",
+      "columns": [
+        "TYPE",
+        "NOV 2026",
+        "OCT 2026",
+        "SEP 2026",
+        "AUG 2026",
+        "JUL 2026",
+        "JUN 2026"
+      ],
+      "row_count": 4,
+      "rows": [
+        {
+          "TYPE": "MED PSV (<900m\u00b2)",
+          "NOV 2026": "63%",
+          "OCT 2026": "78%",
+          "SEP 2026": "87%",
+          "AUG 2026": "82%",
+          "JUL 2026": "61%",
+          "JUN 2026": "50%"
+        },
+        {
+          "TYPE": "LARGE PSV (>900m\u00b2)",
+          "NOV 2026": "85%",
+          "OCT 2026": "82%",
+          "SEP 2026": "80%",
+          "AUG 2026": "79%",
+          "JUL 2026": "62%",
+          "JUN 2026": "65%"
+        },
+        {
+          "TYPE": "MED AHTS (<22,000 bhp)",
+          "NOV 2026": "38%",
+          "OCT 2026": "34%",
+          "SEP 2026": "52%",
+          "AUG 2026": "46%",
+          "JUL 2026": "41%",
+          "JUN 2026": "51%"
+        },
+        {
+          "TYPE": "LARGE AHTS (>22,000 bhp)",
+          "NOV 2026": "41%",
+          "OCT 2026": "42%",
+          "SEP 2026": "61%",
+          "AUG 2026": "73%",
+          "JUL 2026": "55%",
+          "JUN 2026": "80%"
+        }
+      ]
+    },
+    {
+      "title": "NORTH SEA AVERAGE RATES NOVEMBER 2026",
+      "columns": [
+        "CATEGORY",
+        "AVERAGE RATE NOV 2026",
+        "AVERAGE RATE NOV 2025",
+        "% CHANGE",
+        "MINIMUM",
+        "MAXIMUM"
+      ],
+      "row_count": 4,
+      "rows": [
+        {
+          "CATEGORY": "SUPPLY DUTIES PSVs < 900M\u00b2",
+          "AVERAGE RATE NOV 2026": "\u00a318,127",
+          "AVERAGE RATE NOV 2025": "\u00a35,452",
+          "% CHANGE": "+232.48%",
+          "MINIMUM": "\u00a38,250",
+          "MAXIMUM": "\u00a329,574"
+        },
+        {
+          "CATEGORY": "SUPPLY DUTIES PSVS > 900M\u00b2",
+          "AVERAGE RATE NOV 2026": "\u00a317,848",
+          "AVERAGE RATE NOV 2025": "\u00a37,964",
+          "% CHANGE": "+124.11%",
+          "MINIMUM": "\u00a38,000",
+          "MAXIMUM": "\u00a327,603"
+        },
+        {
+          "CATEGORY": "AHTS DUTIES AHTS < 22,000 BHP",
+          "AVERAGE RATE NOV 2026": "\u00a325,093",
+          "AVERAGE RATE NOV 2025": "\u00a358,240",
+          "% CHANGE": "-56.91%",
+          "MINIMUM": "\u00a319,000",
+          "MAXIMUM": "\u00a335,489"
+        },
+        {
+          "CATEGORY": "AHTS DUTIES AHTS > 22,000 BHP",
+          "AVERAGE RATE NOV 2026": "\u00a328,788",
+          "AVERAGE RATE NOV 2025": "\u00a380,726",
+          "% CHANGE": "-64.34%",
+          "MINIMUM": "\u00a313,407",
+          "MAXIMUM": "\u00a339,433"
+        }
+      ]
+    },
+    {
+      "title": "ARRIVALS NORTH SEA SPOT *",
+      "columns": [
+        "NORMAND SAPPHIRE",
+        "EX MEDITERRANEAN / BLACK SEA"
+      ],
+      "row_count": 1,
+      "rows": [
+        {
+          "NORMAND SAPPHIRE": "SKANDI CALEDONIA",
+          "EX MEDITERRANEAN / BLACK SEA": "EX MEDITERRANEAN / BLACK SEA"
+        }
+      ]
+    },
+    {
+      "title": "DEPARTURES NORTH SEA SPOT *",
+      "columns": [
+        "ATLANTICA SERVER",
+        "WEST AFRICA"
+      ],
+      "row_count": 2,
+      "rows": [
+        {
+          "ATLANTICA SERVER": "HM FLIPPER",
+          "WEST AFRICA": "MEDITERRANEAN / BLACK SEA"
+        },
+        {
+          "ATLANTICA SERVER": "SKANDI MINDER",
+          "WEST AFRICA": "MEDITERRANEAN / BLACK SEA"
+        }
+      ]
+    },
+    {
+      "title": "North Sea Average Spot Rates",
+      "columns": [
+        "Month",
+        "2025 (\u00a3-)",
+        "2026 (\u00a3-)"
+      ],
+      "row_count": 12,
+      "rows": [
+        {
+          "Month": "Jan",
+          "2025 (\u00a3-)": "5,770",
+          "2026 (\u00a3-)": "4,243"
+        },
+        {
+          "Month": "Feb",
+          "2025 (\u00a3-)": "6,431",
+          "2026 (\u00a3-)": "9,969"
+        },
+        {
+          "Month": "Mar",
+          "2025 (\u00a3-)": "6,568",
+          "2026 (\u00a3-)": "11,085"
+        },
+        {
+          "Month": "Apr",
+          "2025 (\u00a3-)": "12,480",
+          "2026 (\u00a3-)": "24,570"
+        },
+        {
+          "Month": "May",
+          "2025 (\u00a3-)": "21,299",
+          "2026 (\u00a3-)": "17,049"
+        },
+        {
+          "Month": "Jun",
+          "2025 (\u00a3-)": "19,364",
+          "2026 (\u00a3-)": "14,116"
+        },
+        {
+          "Month": "Jul",
+          "2025 (\u00a3-)": "4,280",
+          "2026 (\u00a3-)": "15,049"
+        },
+        {
+          "Month": "Aug",
+          "2025 (\u00a3-)": "4,737",
+          "2026 (\u00a3-)": "18,000"
+        },
+        {
+          "Month": "Sep",
+          "2025 (\u00a3-)": "6,889",
+          "2026 (\u00a3-)": "18,250"
+        },
+        {
+          "Month": "Oct",
+          "2025 (\u00a3-)": "8,202",
+          "2026 (\u00a3-)": "17,355"
+        },
+        {
+          "Month": "Nov",
+          "2025 (\u00a3-)": "5,452",
+          "2026 (\u00a3-)": "18,127"
+        },
+        {
+          "Month": "Dec",
+          "2025 (\u00a3-)": "5,958",
+          "2026 (\u00a3-)": ""
+        }
+      ]
+    },
+    {
+      "title": "North Sea Average Spot Rates",
+      "columns": [
+        "Month",
+        "2025 (\u00a3-)",
+        "2026 (\u00a3-)"
+      ],
+      "row_count": 12,
+      "rows": [
+        {
+          "Month": "Jan",
+          "2025 (\u00a3-)": "7,034",
+          "2026 (\u00a3-)": "5,691"
+        },
+        {
+          "Month": "Feb",
+          "2025 (\u00a3-)": "8,494",
+          "2026 (\u00a3-)": "12,221"
+        },
+        {
+          "Month": "Mar",
+          "2025 (\u00a3-)": "7,134",
+          "2026 (\u00a3-)": "13,625"
+        },
+        {
+          "Month": "Apr",
+          "2025 (\u00a3-)": "12,893",
+          "2026 (\u00a3-)": "25,392"
+        },
+        {
+          "Month": "May",
+          "2025 (\u00a3-)": "20,952",
+          "2026 (\u00a3-)": "20,040"
+        },
+        {
+          "Month": "Jun",
+          "2025 (\u00a3-)": "23,131",
+          "2026 (\u00a3-)": "19,970"
+        },
+        {
+          "Month": "Jul",
+          "2025 (\u00a3-)": "4,974",
+          "2026 (\u00a3-)": "15,278"
+        },
+        {
+          "Month": "Aug",
+          "2025 (\u00a3-)": "5,925",
+          "2026 (\u00a3-)": "21,445"
+        },
+        {
+          "Month": "Sep",
+          "2025 (\u00a3-)": "11,644",
+          "2026 (\u00a3-)": "22,275"
+        },
+        {
+          "Month": "Oct",
+          "2025 (\u00a3-)": "10,369",
+          "2026 (\u00a3-)": "19,519"
+        },
+        {
+          "Month": "Nov",
+          "2025 (\u00a3-)": "7,964",
+          "2026 (\u00a3-)": "17,848"
+        },
+        {
+          "Month": "Dec",
+          "2025 (\u00a3-)": "7,775",
+          "2026 (\u00a3-)": ""
+        }
+      ]
+    },
+    {
+      "title": "North Sea Average Spot Rates",
+      "columns": [
+        "Month",
+        "2025 (\u00a3)",
+        "2026 (\u00a3)"
+      ],
+      "row_count": 12,
+      "rows": [
+        {
+          "Month": "Jan",
+          "2025 (\u00a3)": "28,169",
+          "2026 (\u00a3)": "75,902"
+        },
+        {
+          "Month": "Feb",
+          "2025 (\u00a3)": "17,999",
+          "2026 (\u00a3)": "95,336"
+        },
+        {
+          "Month": "Mar",
+          "2025 (\u00a3)": "33,856",
+          "2026 (\u00a3)": "41,151"
+        },
+        {
+          "Month": "Apr",
+          "2025 (\u00a3)": "76,808",
+          "2026 (\u00a3)": "112,681"
+        },
+        {
+          "Month": "May",
+          "2025 (\u00a3)": "80,618",
+          "2026 (\u00a3)": "106,907"
+        },
+        {
+          "Month": "Jun",
+          "2025 (\u00a3)": "28,768",
+          "2026 (\u00a3)": "170,830"
+        },
+        {
+          "Month": "Jul",
+          "2025 (\u00a3)": "14,697",
+          "2026 (\u00a3)": "117,375"
+        },
+        {
+          "Month": "Aug",
+          "2025 (\u00a3)": "15,899",
+          "2026 (\u00a3)": "62,332"
+        },
+        {
+          "Month": "Sep",
+          "2025 (\u00a3)": "36,468",
+          "2026 (\u00a3)": "66,231"
+        },
+        {
+          "Month": "Oct",
+          "2025 (\u00a3)": "46,780",
+          "2026 (\u00a3)": "41,455"
+        },
+        {
+          "Month": "Nov",
+          "2025 (\u00a3)": "58,240",
+          "2026 (\u00a3)": "25,093"
+        },
+        {
+          "Month": "Dec",
+          "2025 (\u00a3)": "98,808",
+          "2026 (\u00a3)": ""
+        }
+      ]
+    },
+    {
+      "title": "North Sea Average Spot Rates",
+      "columns": [
+        "Month",
+        "2025 (\u00a3)",
+        "2026 (\u00a3)"
+      ],
+      "row_count": 12,
+      "rows": [
+        {
+          "Month": "Jan",
+          "2025 (\u00a3)": "28,294",
+          "2026 (\u00a3)": "90,283"
+        },
+        {
+          "Month": "Feb",
+          "2025 (\u00a3)": "26,428",
+          "2026 (\u00a3)": "127,966"
+        },
+        {
+          "Month": "Mar",
+          "2025 (\u00a3)": "56,798",
+          "2026 (\u00a3)": "91,116"
+        },
+        {
+          "Month": "Apr",
+          "2025 (\u00a3)": "39,962",
+          "2026 (\u00a3)": "117,150"
+        },
+        {
+          "Month": "May",
+          "2025 (\u00a3)": "91,363",
+          "2026 (\u00a3)": "131,234"
+        },
+        {
+          "Month": "Jun",
+          "2025 (\u00a3)": "32,138",
+          "2026 (\u00a3)": "155,875"
+        },
+        {
+          "Month": "Jul",
+          "2025 (\u00a3)": "14,664",
+          "2026 (\u00a3)": "102,188"
+        },
+        {
+          "Month": "Aug",
+          "2025 (\u00a3)": "16,024",
+          "2026 (\u00a3)": "96,015"
+        },
+        {
+          "Month": "Sep",
+          "2025 (\u00a3)": "37,599",
+          "2026 (\u00a3)": "110,702"
+        },
+        {
+          "Month": "Oct",
+          "2025 (\u00a3)": "75,462",
+          "2026 (\u00a3)": "43,794"
+        },
+        {
+          "Month": "Nov",
+          "2025 (\u00a3)": "80,726",
+          "2026 (\u00a3)": "28,788"
+        },
+        {
+          "Month": "Dec",
+          "2025 (\u00a3)": "98,383",
+          "2026 (\u00a3)": ""
+        }
+      ]
+    },
+    {
+      "title": "North Sea Average Spot Rates",
+      "columns": [
+        "Category",
+        "2025 (\u00a3)",
+        "2026 (\u00a3)"
+      ],
+      "row_count": 4,
+      "rows": [
+        {
+          "Category": "PSVs < 900m\u00b2",
+          "2025 (\u00a3)": "8,759",
+          "2026 (\u00a3)": "14,395"
+        },
+        {
+          "Category": "PSVs > 900m\u00b2",
+          "2025 (\u00a3)": "9,725",
+          "2026 (\u00a3)": "16,136"
+        },
+        {
+          "Category": "AHTS < 22,000 bhp",
+          "2025 (\u00a3)": "41,524",
+          "2026 (\u00a3)": "90,531"
+        },
+        {
+          "Category": "AHTS > 22,000 bhp",
+          "2025 (\u00a3)": "43,280",
+          "2026 (\u00a3)": "99,210"
+        }
+      ]
+    },
+    {
+      "title": "THREE MORE BOURBON PSVs SOLD AT AUCTION",
+      "columns": [
+        "VESSEL/S",
+        "TYPE",
+        "WINNING BID",
+        "BUYING ENTITY"
+      ],
+      "row_count": 33,
+      "rows": [
+        {
+          "VESSEL/S": "Bourbon Ampan (2012) & Bourbon Morrakot (2009)",
+          "TYPE": "AHTS x 2",
+          "WINNING BID": "USD 8.3 million",
+          "BUYING ENTITY": "Tan Cang Offshore Services"
+        },
+        {
+          "VESSEL/S": "Bourbon Calm (2012)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 20.24 million",
+          "BUYING ENTITY": "Bourbon"
+        },
+        {
+          "VESSEL/S": "Bourbon Clear (2012)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 19 million",
+          "BUYING ENTITY": "Bourbon"
+        },
+        {
+          "VESSEL/S": "Bourbon Evolution 801 (2011)",
+          "TYPE": "MPSV / CSV",
+          "WINNING BID": "USD 14.1 million",
+          "BUYING ENTITY": "Singtech Offshore"
+        },
+        {
+          "VESSEL/S": "Bourbon Evolution 803 (2013)",
+          "TYPE": "MPSV / CSV",
+          "WINNING BID": "USD 17 million",
+          "BUYING ENTITY": "Singtech Offshore"
+        },
+        {
+          "VESSEL/S": "Bourbon Evolution 805 (2014)",
+          "TYPE": "MPSV / CSV",
+          "WINNING BID": "USD 46.5 million",
+          "BUYING ENTITY": "ELPI"
+        },
+        {
+          "VESSEL/S": "Bourbon Evolution 806 (2014)",
+          "TYPE": "MPSV / CSV",
+          "WINNING BID": "USD 60.4 million",
+          "BUYING ENTITY": "PT Maritim Bahari Pratama"
+        },
+        {
+          "VESSEL/S": "Bourbon Evolution 807 (2014)",
+          "TYPE": "MPSV / CSV",
+          "WINNING BID": "USD 35 million",
+          "BUYING ENTITY": "Astro Offshore"
+        },
+        {
+          "VESSEL/S": "Bourbon Evolution 808 (2014)",
+          "TYPE": "MPSV / CSV",
+          "WINNING BID": "USD 52.06 million",
+          "BUYING ENTITY": "Asmaron Service Ltd"
+        },
+        {
+          "VESSEL/S": "Bourbon Explorer 502 (2014)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 16.7 million",
+          "BUYING ENTITY": "PT Wintermar"
+        },
+        {
+          "VESSEL/S": "Bourbon Explorer 506 (2014)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 19.3 million",
+          "BUYING ENTITY": "TBC"
+        },
+        {
+          "VESSEL/S": "Bourbon Front (2012)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 19 million",
+          "BUYING ENTITY": "Bourbon"
+        },
+        {
+          "VESSEL/S": "Bourbon Gomen (2012)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 9.54 million",
+          "BUYING ENTITY": "Britoil Offshore Services"
+        },
+        {
+          "VESSEL/S": "Bourbon Horus (2009)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 4.41 million",
+          "BUYING ENTITY": "Seahorse Marine & Energy"
+        },
+        {
+          "VESSEL/S": "Bourbon Jindamanee (2010)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 5.73 million",
+          "BUYING ENTITY": "Shenzhen Huawei Offshore"
+        },
+        {
+          "VESSEL/S": "Bourbon Kaimook (2012)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 8.32 million",
+          "BUYING ENTITY": "Tan Cang Offshore Services"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 152 (2013)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 5 million",
+          "BUYING ENTITY": "Safe & Sure Port & Shipyard"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 153 (2013)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 3.62 million",
+          "BUYING ENTITY": "Seahorse Marine & Energy"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 154 (2013)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 5 million",
+          "BUYING ENTITY": "Alphard Maritime"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 157, 162 and 163 (2013-2014)",
+          "TYPE": "PSV x 3",
+          "WINNING BID": "USD 9.7 million",
+          "BUYING ENTITY": "Zhoushan Runbang Shipping"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 160 (2013)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 5 million",
+          "BUYING ENTITY": "Bourbon"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 161 (2014)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 5 million",
+          "BUYING ENTITY": "Bourbon"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 202 and 203 (2009)",
+          "TYPE": "AHTS x 2",
+          "WINNING BID": "USD 4.86 million",
+          "BUYING ENTITY": "Glory Shipmanagement"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 206 (2009)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 2.53 million",
+          "BUYING ENTITY": "Excelessel Offshore"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 209 (2009)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 5.38 million",
+          "BUYING ENTITY": "Wellington Management"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 309 (2014)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 10.82 million",
+          "BUYING ENTITY": "Elde River Shipping"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 311 (2014)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 12.6 million",
+          "BUYING ENTITY": "Limtech Marine"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 318 (2013)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 9.62 million",
+          "BUYING ENTITY": "Britoil Offshore Services"
+        },
+        {
+          "VESSEL/S": "Bourbon Liberty 320 (2014)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 11.54 million",
+          "BUYING ENTITY": "Elde River Shipping"
+        },
+        {
+          "VESSEL/S": "Bourbon Nilgan (2013)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 9.72 million",
+          "BUYING ENTITY": "Britoil Offshore Services"
+        },
+        {
+          "VESSEL/S": "Bourbon Phet (2011)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 6.1 million",
+          "BUYING ENTITY": "Britoil Offshore Services"
+        },
+        {
+          "VESSEL/S": "Bourbon Rainbow (2013)",
+          "TYPE": "PSV",
+          "WINNING BID": "USD 23.58 million",
+          "BUYING ENTITY": "Southern Towing Ltd"
+        },
+        {
+          "VESSEL/S": "Bourbon Tong Kam (2009)",
+          "TYPE": "AHTS",
+          "WINNING BID": "USD 5.93 million",
+          "BUYING ENTITY": "PT Wintermar"
+        }
+      ]
+    },
+    {
+      "title": "OIL PRICE VS CONTRACTED RIG UTILISATION",
+      "columns": [
+        "Month",
+        "BRENT USD / Bbl ($, right axis)",
+        "Northwest Europe Rig Utilisation (%)",
+        "South America Rig Utilisation (%)",
+        "US Gulf Rig Utilisation (%)"
+      ],
+      "row_count": 13,
+      "rows": [
+        {
+          "Month": "Nov 25",
+          "BRENT USD / Bbl ($, right axis)": "63.61",
+          "Northwest Europe Rig Utilisation (%)": "74.6",
+          "South America Rig Utilisation (%)": "84.3",
+          "US Gulf Rig Utilisation (%)": "52.6"
+        },
+        {
+          "Month": "Dec 25",
+          "BRENT USD / Bbl ($, right axis)": "62.72",
+          "Northwest Europe Rig Utilisation (%)": "76.2",
+          "South America Rig Utilisation (%)": "86.2",
+          "US Gulf Rig Utilisation (%)": "55.1"
+        },
+        {
+          "Month": "Jan 26",
+          "BRENT USD / Bbl ($, right axis)": "66.77",
+          "Northwest Europe Rig Utilisation (%)": "75.0",
+          "South America Rig Utilisation (%)": "83.6",
+          "US Gulf Rig Utilisation (%)": "56.1"
+        },
+        {
+          "Month": "Feb 26",
+          "BRENT USD / Bbl ($, right axis)": "71.11",
+          "Northwest Europe Rig Utilisation (%)": "76.9",
+          "South America Rig Utilisation (%)": "79.5",
+          "US Gulf Rig Utilisation (%)": "55.0"
+        },
+        {
+          "Month": "Mar 26",
+          "BRENT USD / Bbl ($, right axis)": "103.69",
+          "Northwest Europe Rig Utilisation (%)": "79.6",
+          "South America Rig Utilisation (%)": "82.1",
+          "US Gulf Rig Utilisation (%)": "60.5"
+        },
+        {
+          "Month": "Apr 26",
+          "BRENT USD / Bbl ($, right axis)": "101.29",
+          "Northwest Europe Rig Utilisation (%)": "80.5",
+          "South America Rig Utilisation (%)": "86.3",
+          "US Gulf Rig Utilisation (%)": "60.5"
+        },
+        {
+          "Month": "May 26",
+          "BRENT USD / Bbl ($, right axis)": "103.26",
+          "Northwest Europe Rig Utilisation (%)": "83.0",
+          "South America Rig Utilisation (%)": "85.8",
+          "US Gulf Rig Utilisation (%)": "58.3"
+        },
+        {
+          "Month": "Jun 26",
+          "BRENT USD / Bbl ($, right axis)": "84.49",
+          "Northwest Europe Rig Utilisation (%)": "82.7",
+          "South America Rig Utilisation (%)": "85.0",
+          "US Gulf Rig Utilisation (%)": "58.3"
+        },
+        {
+          "Month": "Jul 26",
+          "BRENT USD / Bbl ($, right axis)": "84.01",
+          "Northwest Europe Rig Utilisation (%)": "82.0",
+          "South America Rig Utilisation (%)": "85.4",
+          "US Gulf Rig Utilisation (%)": "54.4"
+        },
+        {
+          "Month": "Aug 26",
+          "BRENT USD / Bbl ($, right axis)": "87.97",
+          "Northwest Europe Rig Utilisation (%)": "81.1",
+          "South America Rig Utilisation (%)": "84.1",
+          "US Gulf Rig Utilisation (%)": "52.9"
+        },
+        {
+          "Month": "Sep 26",
+          "BRENT USD / Bbl ($, right axis)": "101.58",
+          "Northwest Europe Rig Utilisation (%)": "83.9",
+          "South America Rig Utilisation (%)": "85.0",
+          "US Gulf Rig Utilisation (%)": "54.7"
+        },
+        {
+          "Month": "Oct 26",
+          "BRENT USD / Bbl ($, right axis)": "108.38",
+          "Northwest Europe Rig Utilisation (%)": "82.5",
+          "South America Rig Utilisation (%)": "82.8",
+          "US Gulf Rig Utilisation (%)": "61.1"
+        },
+        {
+          "Month": "Nov 26",
+          "BRENT USD / Bbl ($, right axis)": "94.53",
+          "Northwest Europe Rig Utilisation (%)": "81.5",
+          "South America Rig Utilisation (%)": "81.3",
+          "US Gulf Rig Utilisation (%)": "61.9"
+        }
+      ]
+    },
+    {
+      "title": "INACTIVE RIGS NORTHWEST EUROPE",
+      "columns": [
+        "NAME",
+        "TYPE",
+        "STATUS"
+      ],
+      "row_count": 9,
+      "rows": [
+        {
+          "NAME": "HERCULES",
+          "TYPE": "SS",
+          "STATUS": "WARM STACK"
+        },
+        {
+          "NAME": "NOBLE CLAUS BACHMANN",
+          "TYPE": "SS",
+          "STATUS": "SHIPYARD"
+        },
+        {
+          "NAME": "NOBLE ENDEAVOR",
+          "TYPE": "SS",
+          "STATUS": "SHIPYARD"
+        },
+        {
+          "NAME": "NOBLE INNOVATOR",
+          "TYPE": "JU",
+          "STATUS": "WARM STACK"
+        },
+        {
+          "NAME": "VALARIS VIKING",
+          "TYPE": "JU",
+          "STATUS": "COLD STACK"
+        },
+        {
+          "NAME": "WELL-SAFE DEFENDER",
+          "TYPE": "SS",
+          "STATUS": "WARM STACK"
+        },
+        {
+          "NAME": "WELL-SAFE PROTECTOR",
+          "TYPE": "JU",
+          "STATUS": "WARM STACK"
+        },
+        {
+          "NAME": "WEST AQUARIUS",
+          "TYPE": "SS",
+          "STATUS": "COLD STACK"
+        },
+        {
+          "NAME": "WEST PHOENIX",
+          "TYPE": "SS",
+          "STATUS": "COLD STACK"
+        }
+      ]
+    }
+  ]
+}

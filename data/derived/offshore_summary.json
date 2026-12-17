@@ -1,12 +1,12 @@
 {
   "metadata": {
     "source": "Seabrokers Chartering (Seabreeze Market Intelligence)",
-    "updated": "2026-10-01",
-    "latest_month": "Market Report October 2026",
-    "total_monthly_records": 383,
-    "total_reports": 99,
+    "updated": "2026-11-01",
+    "latest_month": "Market Report November/December 2026",
+    "total_monthly_records": 387,
+    "total_reports": 100,
     "currency": "GBP (\u00a3)",
-    "coverage": "May 2018 \u2013 October 2026 (96 Months)"
+    "coverage": "May 2018 \u2013 November 2026 (97 Months)"
   },
   "kpis": {
     "large_ahts": {
@@ -15,14 +15,14 @@
       "short": "Large AHTS",
       "type": "AHTS",
       "spec": "Deepwater Anchor Handling (>200t Bollard Pull)",
-      "latest_dayrate_gbp": 43794.0,
-      "prev_year_dayrate_gbp": 75462.0,
-      "yoy_change_pct": -41.97,
-      "min_dayrate_gbp": 21864.0,
-      "max_dayrate_gbp": 71555.0,
-      "utilization_pct": 42.0,
+      "latest_dayrate_gbp": 28788.0,
+      "prev_year_dayrate_gbp": 80726.0,
+      "yoy_change_pct": -64.34,
+      "min_dayrate_gbp": 13407.0,
+      "max_dayrate_gbp": 39433.0,
+      "utilization_pct": 41.0,
       "hi_52w": 155875.0,
-      "lo_52w": 43794.0,
+      "lo_52w": 28788.0,
       "all_time_hi": 299980.0,
       "all_time_lo": 4021.0,
       "series": [
@@ -975,6 +975,16 @@
           "prev_year_dayrate": 75462.0,
           "yoy_change_pct": -41.97,
           "utilization_pct": 42.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 28788.0,
+          "min_dayrate": 13407.0,
+          "max_dayrate": 39433.0,
+          "prev_year_dayrate": 80726.0,
+          "yoy_change_pct": -64.34,
+          "utilization_pct": 41.0
         }
       ]
     },
@@ -984,14 +994,14 @@
       "short": "Med AHTS",
       "type": "AHTS",
       "spec": "Midwater Anchor Handling (150\u2013200t Bollard Pull)",
-      "latest_dayrate_gbp": 41455.0,
-      "prev_year_dayrate_gbp": 46780.0,
-      "yoy_change_pct": -11.38,
-      "min_dayrate_gbp": 27500.0,
-      "max_dayrate_gbp": 59629.0,
-      "utilization_pct": 34.0,
+      "latest_dayrate_gbp": 25093.0,
+      "prev_year_dayrate_gbp": 58240.0,
+      "yoy_change_pct": -56.91,
+      "min_dayrate_gbp": 19000.0,
+      "max_dayrate_gbp": 35489.0,
+      "utilization_pct": 38.0,
       "hi_52w": 170830.0,
-      "lo_52w": 41151.0,
+      "lo_52w": 25093.0,
       "all_time_hi": 314196.0,
       "all_time_lo": 3000.0,
       "series": [
@@ -1954,6 +1964,16 @@
           "prev_year_dayrate": 46780.0,
           "yoy_change_pct": -11.38,
           "utilization_pct": 34.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 25093.0,
+          "min_dayrate": 19000.0,
+          "max_dayrate": 35489.0,
+          "prev_year_dayrate": 58240.0,
+          "yoy_change_pct": -56.91,
+          "utilization_pct": 38.0
         }
       ]
     },
@@ -1963,12 +1983,12 @@
       "short": "Large PSV",
       "type": "PSV",
       "spec": "Platform Supply Deepwater Deck (>900m\u00b2 clear deck)",
-      "latest_dayrate_gbp": 19519.0,
-      "prev_year_dayrate_gbp": 10369.0,
-      "yoy_change_pct": 88.24,
-      "min_dayrate_gbp": 11926.0,
-      "max_dayrate_gbp": 41337.0,
-      "utilization_pct": 82.0,
+      "latest_dayrate_gbp": 17848.0,
+      "prev_year_dayrate_gbp": 7964.0,
+      "yoy_change_pct": 124.11,
+      "min_dayrate_gbp": 8000.0,
+      "max_dayrate_gbp": 27603.0,
+      "utilization_pct": 85.0,
       "hi_52w": 25392.0,
       "lo_52w": 5691.0,
       "all_time_hi": 41337.0,
@@ -2933,6 +2953,16 @@
           "prev_year_dayrate": 10369.0,
           "yoy_change_pct": 88.24,
           "utilization_pct": 82.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 17848.0,
+          "min_dayrate": 8000.0,
+          "max_dayrate": 27603.0,
+          "prev_year_dayrate": 7964.0,
+          "yoy_change_pct": 124.11,
+          "utilization_pct": 85.0
         }
       ]
     },
@@ -2942,12 +2972,12 @@
       "short": "Med PSV",
       "type": "PSV",
       "spec": "Platform Supply Midwater Deck (<900m\u00b2 clear deck)",
-      "latest_dayrate_gbp": 17355.0,
-      "prev_year_dayrate_gbp": 8202.0,
-      "yoy_change_pct": 111.59,
-      "min_dayrate_gbp": 13000.0,
-      "max_dayrate_gbp": 22000.0,
-      "utilization_pct": 78.0,
+      "latest_dayrate_gbp": 18127.0,
+      "prev_year_dayrate_gbp": 5452.0,
+      "yoy_change_pct": 232.48,
+      "min_dayrate_gbp": 8250.0,
+      "max_dayrate_gbp": 29574.0,
+      "utilization_pct": 63.0,
       "hi_52w": 24570.0,
       "lo_52w": 4243.0,
       "all_time_hi": 35500.0,
@@ -3912,6 +3942,16 @@
           "prev_year_dayrate": 8202.0,
           "yoy_change_pct": 111.59,
           "utilization_pct": 78.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 18127.0,
+          "min_dayrate": 8250.0,
+          "max_dayrate": 29574.0,
+          "prev_year_dayrate": 5452.0,
+          "yoy_change_pct": 232.48,
+          "utilization_pct": 63.0
         }
       ]
     }
@@ -3923,14 +3963,14 @@
       "short": "Large AHTS",
       "type": "AHTS",
       "spec": "Deepwater Anchor Handling (>200t Bollard Pull)",
-      "latest_dayrate_gbp": 43794.0,
-      "prev_year_dayrate_gbp": 75462.0,
-      "yoy_change_pct": -41.97,
-      "min_dayrate_gbp": 21864.0,
-      "max_dayrate_gbp": 71555.0,
-      "utilization_pct": 42.0,
+      "latest_dayrate_gbp": 28788.0,
+      "prev_year_dayrate_gbp": 80726.0,
+      "yoy_change_pct": -64.34,
+      "min_dayrate_gbp": 13407.0,
+      "max_dayrate_gbp": 39433.0,
+      "utilization_pct": 41.0,
       "hi_52w": 155875.0,
-      "lo_52w": 43794.0,
+      "lo_52w": 28788.0,
       "all_time_hi": 299980.0,
       "all_time_lo": 4021.0,
       "series": [
@@ -4883,6 +4923,16 @@
           "prev_year_dayrate": 75462.0,
           "yoy_change_pct": -41.97,
           "utilization_pct": 42.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 28788.0,
+          "min_dayrate": 13407.0,
+          "max_dayrate": 39433.0,
+          "prev_year_dayrate": 80726.0,
+          "yoy_change_pct": -64.34,
+          "utilization_pct": 41.0
         }
       ]
     },
@@ -4892,14 +4942,14 @@
       "short": "Med AHTS",
       "type": "AHTS",
       "spec": "Midwater Anchor Handling (150\u2013200t Bollard Pull)",
-      "latest_dayrate_gbp": 41455.0,
-      "prev_year_dayrate_gbp": 46780.0,
-      "yoy_change_pct": -11.38,
-      "min_dayrate_gbp": 27500.0,
-      "max_dayrate_gbp": 59629.0,
-      "utilization_pct": 34.0,
+      "latest_dayrate_gbp": 25093.0,
+      "prev_year_dayrate_gbp": 58240.0,
+      "yoy_change_pct": -56.91,
+      "min_dayrate_gbp": 19000.0,
+      "max_dayrate_gbp": 35489.0,
+      "utilization_pct": 38.0,
       "hi_52w": 170830.0,
-      "lo_52w": 41151.0,
+      "lo_52w": 25093.0,
       "all_time_hi": 314196.0,
       "all_time_lo": 3000.0,
       "series": [
@@ -5862,6 +5912,16 @@
           "prev_year_dayrate": 46780.0,
           "yoy_change_pct": -11.38,
           "utilization_pct": 34.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 25093.0,
+          "min_dayrate": 19000.0,
+          "max_dayrate": 35489.0,
+          "prev_year_dayrate": 58240.0,
+          "yoy_change_pct": -56.91,
+          "utilization_pct": 38.0
         }
       ]
     },
@@ -5871,12 +5931,12 @@
       "short": "Large PSV",
       "type": "PSV",
       "spec": "Platform Supply Deepwater Deck (>900m\u00b2 clear deck)",
-      "latest_dayrate_gbp": 19519.0,
-      "prev_year_dayrate_gbp": 10369.0,
-      "yoy_change_pct": 88.24,
-      "min_dayrate_gbp": 11926.0,
-      "max_dayrate_gbp": 41337.0,
-      "utilization_pct": 82.0,
+      "latest_dayrate_gbp": 17848.0,
+      "prev_year_dayrate_gbp": 7964.0,
+      "yoy_change_pct": 124.11,
+      "min_dayrate_gbp": 8000.0,
+      "max_dayrate_gbp": 27603.0,
+      "utilization_pct": 85.0,
       "hi_52w": 25392.0,
       "lo_52w": 5691.0,
       "all_time_hi": 41337.0,
@@ -6841,6 +6901,16 @@
           "prev_year_dayrate": 10369.0,
           "yoy_change_pct": 88.24,
           "utilization_pct": 82.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 17848.0,
+          "min_dayrate": 8000.0,
+          "max_dayrate": 27603.0,
+          "prev_year_dayrate": 7964.0,
+          "yoy_change_pct": 124.11,
+          "utilization_pct": 85.0
         }
       ]
     },
@@ -6850,12 +6920,12 @@
       "short": "Med PSV",
       "type": "PSV",
       "spec": "Platform Supply Midwater Deck (<900m\u00b2 clear deck)",
-      "latest_dayrate_gbp": 17355.0,
-      "prev_year_dayrate_gbp": 8202.0,
-      "yoy_change_pct": 111.59,
-      "min_dayrate_gbp": 13000.0,
-      "max_dayrate_gbp": 22000.0,
-      "utilization_pct": 78.0,
+      "latest_dayrate_gbp": 18127.0,
+      "prev_year_dayrate_gbp": 5452.0,
+      "yoy_change_pct": 232.48,
+      "min_dayrate_gbp": 8250.0,
+      "max_dayrate_gbp": 29574.0,
+      "utilization_pct": 63.0,
       "hi_52w": 24570.0,
       "lo_52w": 4243.0,
       "all_time_hi": 35500.0,
@@ -7820,11 +7890,77 @@
           "prev_year_dayrate": 8202.0,
           "yoy_change_pct": 111.59,
           "utilization_pct": 78.0
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Nov 2026",
+          "avg_dayrate": 18127.0,
+          "min_dayrate": 8250.0,
+          "max_dayrate": 29574.0,
+          "prev_year_dayrate": 5452.0,
+          "yoy_change_pct": 232.48,
+          "utilization_pct": 63.0
         }
       ]
     }
   },
   "recent_ledger": [
+    {
+      "date": "2026-11-01",
+      "label": "Nov 2026",
+      "category_key": "med_psv",
+      "category_name": "Medium PSV (<900 m\u00b2)",
+      "short_name": "Med PSV",
+      "type": "PSV",
+      "avg_dayrate": 18127.0,
+      "min_dayrate": 8250.0,
+      "max_dayrate": 29574.0,
+      "prev_year_dayrate": 5452.0,
+      "yoy_change_pct": 232.48,
+      "utilization_pct": 63.0
+    },
+    {
+      "date": "2026-11-01",
+      "label": "Nov 2026",
+      "category_key": "med_ahts",
+      "category_name": "Medium AHTS (<22,000 BHP)",
+      "short_name": "Med AHTS",
+      "type": "AHTS",
+      "avg_dayrate": 25093.0,
+      "min_dayrate": 19000.0,
+      "max_dayrate": 35489.0,
+      "prev_year_dayrate": 58240.0,
+      "yoy_change_pct": -56.91,
+      "utilization_pct": 38.0
+    },
+    {
+      "date": "2026-11-01",
+      "label": "Nov 2026",
+      "category_key": "large_psv",
+      "category_name": "Large PSV (>900 m\u00b2)",
+      "short_name": "Large PSV",
+      "type": "PSV",
+      "avg_dayrate": 17848.0,
+      "min_dayrate": 8000.0,
+      "max_dayrate": 27603.0,
+      "prev_year_dayrate": 7964.0,
+      "yoy_change_pct": 124.11,
+      "utilization_pct": 85.0
+    },
+    {
+      "date": "2026-11-01",
+      "label": "Nov 2026",
+      "category_key": "large_ahts",
+      "category_name": "Large AHTS (>22,000 BHP)",
+      "short_name": "Large AHTS",
+      "type": "AHTS",
+      "avg_dayrate": 28788.0,
+      "min_dayrate": 13407.0,
+      "max_dayrate": 39433.0,
+      "prev_year_dayrate": 80726.0,
+      "yoy_change_pct": -64.34,
+      "utilization_pct": 41.0
+    },
     {
       "date": "2026-10-01",
       "label": "Oct 2026",
@@ -9448,65 +9584,65 @@
       "prev_year_dayrate": 31939.0,
       "yoy_change_pct": 100.94,
       "utilization_pct": 64.0
-    },
+    }
+  ],
+  "all_ledger": [
     {
-      "date": "2024-05-01",
-      "label": "May 2024",
+      "date": "2026-11-01",
+      "label": "Nov 2026",
       "category_key": "med_psv",
       "category_name": "Medium PSV (<900 m\u00b2)",
       "short_name": "Med PSV",
       "type": "PSV",
-      "avg_dayrate": 15948.0,
-      "min_dayrate": 7000.0,
-      "max_dayrate": 25000.0,
-      "prev_year_dayrate": 17629.0,
-      "yoy_change_pct": -9.54,
-      "utilization_pct": 53.0
+      "avg_dayrate": 18127.0,
+      "min_dayrate": 8250.0,
+      "max_dayrate": 29574.0,
+      "prev_year_dayrate": 5452.0,
+      "yoy_change_pct": 232.48,
+      "utilization_pct": 63.0
     },
     {
-      "date": "2024-05-01",
-      "label": "May 2024",
+      "date": "2026-11-01",
+      "label": "Nov 2026",
       "category_key": "med_ahts",
       "category_name": "Medium AHTS (<22,000 BHP)",
       "short_name": "Med AHTS",
       "type": "AHTS",
-      "avg_dayrate": 32032.0,
-      "min_dayrate": 18832.0,
-      "max_dayrate": 65000.0,
-      "prev_year_dayrate": 33744.0,
-      "yoy_change_pct": -5.07,
-      "utilization_pct": 57.0
+      "avg_dayrate": 25093.0,
+      "min_dayrate": 19000.0,
+      "max_dayrate": 35489.0,
+      "prev_year_dayrate": 58240.0,
+      "yoy_change_pct": -56.91,
+      "utilization_pct": 38.0
     },
     {
-      "date": "2024-05-01",
-      "label": "May 2024",
+      "date": "2026-11-01",
+      "label": "Nov 2026",
       "category_key": "large_psv",
       "category_name": "Large PSV (>900 m\u00b2)",
       "short_name": "Large PSV",
       "type": "PSV",
-      "avg_dayrate": 18071.0,
-      "min_dayrate": 11000.0,
-      "max_dayrate": 25252.0,
-      "prev_year_dayrate": 20482.0,
-      "yoy_change_pct": -11.77,
-      "utilization_pct": 73.0
+      "avg_dayrate": 17848.0,
+      "min_dayrate": 8000.0,
+      "max_dayrate": 27603.0,
+      "prev_year_dayrate": 7964.0,
+      "yoy_change_pct": 124.11,
+      "utilization_pct": 85.0
     },
     {
-      "date": "2024-05-01",
-      "label": "May 2024",
+      "date": "2026-11-01",
+      "label": "Nov 2026",
       "category_key": "large_ahts",
       "category_name": "Large AHTS (>22,000 BHP)",
       "short_name": "Large AHTS",
       "type": "AHTS",
-      "avg_dayrate": 38361.0,
-      "min_dayrate": 14715.0,
-      "max_dayrate": 80933.0,
-      "prev_year_dayrate": 51175.0,
-      "yoy_change_pct": -25.04,
-      "utilization_pct": 47.0
-    }
-  ],
-  "all_ledger": [
+      "avg_dayrate": 28788.0,
+      "min_dayrate": 13407.0,
+      "max_dayrate": 39433.0,
+      "prev_year_dayrate": 80726.0,
+      "yoy_change_pct": -64.34,
+      "utilization_pct": 41.0
+    },
     {
       "date": "2026-10-01",
       "label": "Oct 2026",
@@ -14871,6 +15007,19 @@
     }
   ],
   "reports": [
+    {
+      "title": "Market Report November/December 2026",
+      "slug": "market-report-november-december-2026",
+      "date": "2026-11-01",
+      "year": 2026,
+      "month": 11,
+      "card_url": "https://seabrokers.no/chartering/en/seabreeze/market-report-november-december-2026/",
+      "pdf_url": "https://seabrokers.no/chartering/wp-content/uploads/sites/8/2026/12/Seabreeze-November-December-1.pdf",
+      "file_size_bytes": 10061234,
+      "file_size_mb": 9.6,
+      "md_path": "data/extracted/md/seabrokers/2026/2026-11-01_market-report-november-december-2026.md",
+      "tables_path": "data/extracted/md/seabrokers/2026/2026-11-01_market-report-november-december-2026.tables.json"
+    },
     {
       "title": "Market Report October 2026",
       "slug": "market-report-october-2026",

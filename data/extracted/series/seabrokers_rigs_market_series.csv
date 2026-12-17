@@ -3145,3 +3145,10 @@ report_date,year,month,section,region,vessel_class,metric,value,value_text,unit,
 2026-10-01,2026,10,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-10,rig=WELL-SAFE PROTECTOR; type=JU; status=WARM STACK,seabrokers,13.0
 2026-10-01,2026,10,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-10,rig=WEST AQUARIUS; type=SS; status=COLD STACK,seabrokers,13.0
 2026-10-01,2026,10,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-10,rig=WEST PHOENIX; type=SS; status=COLD STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=HERCULES; type=SS; status=WARM STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=NOBLE INNOVATOR; type=JU; status=WARM STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=VALARIS VIKING; type=JU; status=COLD STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=WELL-SAFE DEFENDER; type=SS; status=WARM STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=WELL-SAFE PROTECTOR; type=JU; status=WARM STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=WEST AQUARIUS; type=SS; status=COLD STACK,seabrokers,13.0
+2026-11-01,2026,11,rigs_inactive,Northwest Europe,,inactive_rig,1.0,,count,2026-11,rig=WEST PHOENIX; type=SS; status=COLD STACK,seabrokers,13.0

@@ -1,5 +1,22 @@
 [
   {
+    "title": "Market Report November/December 2026",
+    "slug": "market-report-november-december-2026",
+    "date": "2026-11-01",
+    "year": 2026,
+    "month": 11,
+    "card_url": "https://seabrokers.no/chartering/en/seabreeze/market-report-november-december-2026/",
+    "thumbnail": "https://seabrokers.no/chartering/wp-content/uploads/sites/8/2026/12/Front-Page-Screenshot.png",
+    "pdf_url": "https://seabrokers.no/chartering/wp-content/uploads/sites/8/2026/12/Seabreeze-November-December-1.pdf",
+    "file_size_bytes": 10061234,
+    "status_code": 200,
+    "pages": 15,
+    "downloaded": true,
+    "digested": true,
+    "local_pdf": "/home/runner/work/Shipping/Shipping/corpus/05-seabrokers/pdfs/2026-11-01_market-report-november-december-2026.pdf",
+    "markdown_path": "corpus/05-seabrokers/2026/2026-11-01_market-report-november-december-2026.md"
+  },
+  {
     "title": "Market Report October 2026",
     "slug": "market-report-october-2026",
     "date": "2026-10-01",
