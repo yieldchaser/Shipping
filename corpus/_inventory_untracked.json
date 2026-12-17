@@ -22,8 +22,8 @@
     },
     {
       "path": "corpus/05-seabrokers",
-      "untracked_files": 3,
-      "untracked_bytes": 18325328
+      "untracked_files": 1,
+      "untracked_bytes": 8208648
     },
     {
       "path": "corpus/06-drewry",
@@ -40873,19 +40873,9 @@
       "sha256": "73e017e6f01aa7ac5e9ab2de5e1c16b6c7bb3e4a7b351154ecef88926bed9a11"
     },
     {
-      "path": "corpus/05-seabrokers/2026/2026-11-01_market-report-november-december-2026.md",
-      "bytes": 55446,
-      "sha256": "1ce2d6db86f06c656391c3758616afd447d999fce252932c2ca9b33d76602c23"
-    },
-    {
       "path": "corpus/05-seabrokers/pdfs/2026-09-01_market-report-september-2026.pdf",
       "bytes": 8208648,
       "sha256": "1e81904eaa453d2ac5b18de8bc2b336f77c00bbf46607a92f269820da515cf11"
-    },
-    {
-      "path": "corpus/05-seabrokers/pdfs/2026-11-01_market-report-november-december-2026.pdf",
-      "bytes": 10061234,
-      "sha256": "841c67d3ba18f5cfff785c7c2bf04b2d37781c7ced3b9cb3c8add4fa86f57c67"
     },
     {
       "path": "corpus/06-drewry/ais/Drewry_AIS_Crude_Aframax_Week27_2026.pdf",
