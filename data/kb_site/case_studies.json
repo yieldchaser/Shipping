@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16 15:54:24.718606",
+ "generated_utc": "2026-12-17 11:33:19.865236",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 108,
@@ -655,8 +655,8 @@
      },
      {
       "date": "2024-07-19",
-      "P_trough": 0.5,
-      "P_peak": 0.5,
+      "P_trough": 0.484,
+      "P_peak": 0.516,
       "zone": "Hold"
      },
      {
@@ -667,14 +667,14 @@
      },
      {
       "date": "2024-08-16",
-      "P_trough": 0.598,
-      "P_peak": 0.402,
+      "P_trough": 0.597,
+      "P_peak": 0.403,
       "zone": "Hold"
      },
      {
       "date": "2024-08-30",
-      "P_trough": 0.605,
-      "P_peak": 0.395,
+      "P_trough": 0.604,
+      "P_peak": 0.396,
       "zone": "Accumulate"
      },
      {
@@ -685,8 +685,8 @@
      },
      {
       "date": "2024-09-27",
-      "P_trough": 0.613,
-      "P_peak": 0.387,
+      "P_trough": 0.612,
+      "P_peak": 0.388,
       "zone": "Accumulate"
      },
      {
@@ -697,14 +697,14 @@
      },
      {
       "date": "2024-10-25",
-      "P_trough": 0.528,
-      "P_peak": 0.472,
+      "P_trough": 0.527,
+      "P_peak": 0.473,
       "zone": "Hold"
      },
      {
       "date": "2024-11-08",
-      "P_trough": 0.641,
-      "P_peak": 0.359,
+      "P_trough": 0.64,
+      "P_peak": 0.36,
       "zone": "Accumulate"
      },
      {
@@ -715,8 +715,8 @@
      },
      {
       "date": "2024-12-06",
-      "P_trough": 0.584,
-      "P_peak": 0.416,
+      "P_trough": 0.583,
+      "P_peak": 0.417,
       "zone": "Hold"
      },
      {
@@ -1198,8 +1198,8 @@
      "last_dir": 0.0
     },
     "Fearnleys Research": {
-     "n_units": 28,
-     "first_bull": "2026-05-28",
+     "n_units": 8,
+     "first_bull": null,
      "first_bear": "2026-01-29",
      "last_dir": -0.25
     },
@@ -2192,8 +2192,8 @@
      },
      {
       "date": "2025-01-24",
-      "P_trough": 0.463,
-      "P_peak": 0.537,
+      "P_trough": 0.462,
+      "P_peak": 0.538,
       "zone": "Hold"
      },
      {
@@ -2204,8 +2204,8 @@
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.478,
-      "P_peak": 0.522,
+      "P_trough": 0.477,
+      "P_peak": 0.523,
       "zone": "Hold"
      },
      {
@@ -2216,8 +2216,8 @@
      },
      {
       "date": "2025-03-21",
-      "P_trough": 0.416,
-      "P_peak": 0.584,
+      "P_trough": 0.415,
+      "P_peak": 0.585,
       "zone": "Hold"
      },
      {
@@ -2520,12 +2520,6 @@
    "cycle_compass": {
     "model_used": "z-blend",
     "window": [
-     {
-      "date": "2021-12-17",
-      "P_trough": 0.385,
-      "P_peak": 0.615,
-      "zone": "Distribute"
-     },
      {
       "date": "2021-12-24",
       "P_trough": 0.356,
@@ -3354,8 +3348,8 @@
      },
      {
       "date": "2025-01-17",
-      "P_trough": 0.533,
-      "P_peak": 0.467,
+      "P_trough": 0.532,
+      "P_peak": 0.468,
       "zone": "Hold"
      },
      {
@@ -3749,8 +3743,8 @@
      },
      {
       "date": "2025-10-03",
-      "P_trough": 0.435,
-      "P_peak": 0.565,
+      "P_trough": 0.436,
+      "P_peak": 0.564,
       "zone": "Hold"
      },
      {
@@ -3773,8 +3767,8 @@
      },
      {
       "date": "2025-11-28",
-      "P_trough": 0.439,
-      "P_peak": 0.561,
+      "P_trough": 0.44,
+      "P_peak": 0.56,
       "zone": "Hold"
      },
      {
@@ -4148,75 +4142,69 @@
     "model_used": "z-blend",
     "window": [
      {
-      "date": "2021-12-17",
-      "P_trough": 0.535,
-      "P_peak": 0.465,
+      "date": "2021-12-24",
+      "P_trough": 0.538,
+      "P_peak": 0.462,
       "zone": "Hold"
      },
      {
-      "date": "2021-12-31",
-      "P_trough": 0.532,
-      "P_peak": 0.468,
+      "date": "2022-01-07",
+      "P_trough": 0.512,
+      "P_peak": 0.488,
       "zone": "Hold"
      },
      {
-      "date": "2022-01-14",
-      "P_trough": 0.539,
-      "P_peak": 0.461,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-01-28",
-      "P_trough": 0.59,
-      "P_peak": 0.41,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-02-11",
-      "P_trough": 0.596,
-      "P_peak": 0.404,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-02-25",
-      "P_trough": 0.58,
-      "P_peak": 0.42,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-03-11",
-      "P_trough": 0.497,
-      "P_peak": 0.503,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-03-25",
-      "P_trough": 0.531,
-      "P_peak": 0.469,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-04-08",
-      "P_trough": 0.552,
-      "P_peak": 0.448,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-04-22",
-      "P_trough": 0.615,
-      "P_peak": 0.385,
+      "date": "2022-01-21",
+      "P_trough": 0.61,
+      "P_peak": 0.39,
       "zone": "Accumulate"
      },
      {
-      "date": "2022-05-06",
-      "P_trough": 0.629,
-      "P_peak": 0.371,
+      "date": "2022-02-04",
+      "P_trough": 0.598,
+      "P_peak": 0.402,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-02-18",
+      "P_trough": 0.582,
+      "P_peak": 0.418,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-03-04",
+      "P_trough": 0.512,
+      "P_peak": 0.488,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-03-18",
+      "P_trough": 0.505,
+      "P_peak": 0.495,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-04-01",
+      "P_trough": 0.53,
+      "P_peak": 0.47,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-04-15",
+      "P_trough": 0.57,
+      "P_peak": 0.43,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-04-29",
+      "P_trough": 0.612,
+      "P_peak": 0.388,
       "zone": "Accumulate"
      },
      {
-      "date": "2022-05-20",
-      "P_trough": 0.679,
-      "P_peak": 0.321,
+      "date": "2022-05-13",
+      "P_trough": 0.631,
+      "P_peak": 0.369,
       "zone": "Accumulate"
      }
     ]
@@ -5798,25 +5786,25 @@
      "date": "2020-11-13",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The Keystone XL pipeline is an expansion of the existing Keystone pipeline that brings heavy crude oil from the oil sand fields in Western Canada to the Mid-Western states and to the U.S. Gulf coast. "
+     "text": "During the campaign, Mr. Biden has indicated that he would revoke the permit for the Keystone XL pipeline. The Canadian government is trying to convince the incoming administration to let the project "
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "For Canadian crude oil producers, the Keystone XL is a critical export route that would allow them to increase production further. The country has tried to develop efficient export routes to various c"
+     "date": "2020-11-20",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-20_tanker-report-week-47_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, owners were able to maintain the firming trend of the previous week and rates gained around five to six points for 75,000mt to sit now in the low WS80s. It was a s"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "As the top graph shows, Canadian crude oil production expanded gradually over the last decade, until Covid-19 hit earlier this year. Due to pipeline capacity shortages, producers had to resort to more"
+     "date": "2020-11-27",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-27_tanker-report-week-48_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers held the upper hand and were able to squeeze down rates from low WS80s to mid WS70s. Similarly, in the LR1 trade, rates for 55,000mt to Japan drifted do"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The second graph shows that virtually all of Canadian exports are for the U.S. The majority of the exports are to PADD II (Midwest) and growing volumes are heading to PADD III (U.S. Gulf) to replace V"
+     "date": "2020-12-04",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-12-04_tanker-report-week-49_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers have managed to squeeze rates down further with the market for 75,000mt starting the week in the very low WS70s before Idemitsu covered at WS67.5. Today"
     }
    ],
    "source_timeline": {
@@ -5833,10 +5821,10 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 22,
+     "n_units": 18,
      "first_bull": "2020-10-09",
      "first_bear": "2020-10-09",
-     "last_dir": 0.0
+     "last_dir": 0.75
     },
     "Signal": {
      "n_units": 2,
@@ -6230,8 +6218,8 @@
     "window": [
      {
       "date": "2024-08-16",
-      "P_trough": 0.503,
-      "P_peak": 0.497,
+      "P_trough": 0.502,
+      "P_peak": 0.498,
       "zone": "Hold"
      },
      {
@@ -6278,14 +6266,14 @@
      },
      {
       "date": "2024-12-06",
-      "P_trough": 0.529,
-      "P_peak": 0.471,
+      "P_trough": 0.528,
+      "P_peak": 0.472,
       "zone": "Hold"
      },
      {
       "date": "2024-12-20",
-      "P_trough": 0.525,
-      "P_peak": 0.475,
+      "P_trough": 0.524,
+      "P_peak": 0.476,
       "zone": "Hold"
      },
      {
@@ -7268,8 +7256,8 @@
      },
      {
       "date": "2026-07-03",
-      "P_trough": 0.371,
-      "P_peak": 0.629,
+      "P_trough": 0.37,
+      "P_peak": 0.63,
       "zone": "Distribute"
      },
      {
@@ -8007,12 +7995,6 @@
     "model_used": "z-blend",
     "window": [
      {
-      "date": "2021-12-17",
-      "P_trough": 0.359,
-      "P_peak": 0.641,
-      "zone": "Distribute"
-     },
-     {
       "date": "2021-12-24",
       "P_trough": 0.352,
       "P_peak": 0.648,
@@ -8480,7 +8462,7 @@
      "date": "2025-01-17",
      "source": "Gibson",
      "source_ref": "gibson/2025/gibson_2025-01-17_a-lot-can-happen-in-a-week.md",
-     "text": "Unquestionably, the latest OFAC sanctions target a significant share of Russian export capacity. For Suezmaxes and Aframaxes/LR2s, we are talking about 1.4 mbd of export capacity, assuming an Ust Luga"
+     "text": "On Suezmaxes, CPC has firmed this week with ws 90 paid, albeit on an early position where the charterer was limited for options. Prompt availability in the East Med has been cut down throughout the we"
     }
    ],
    "source_timeline": {
@@ -8521,10 +8503,10 @@
      "last_dir": 0.25
     },
     "Fearnleys Research": {
-     "n_units": 18,
-     "first_bull": "2025-03-28",
-     "first_bear": "2025-03-28",
-     "last_dir": 0.25
+     "n_units": 3,
+     "first_bull": null,
+     "first_bear": null,
+     "last_dir": 0.0
     },
     "Gibson": {
      "n_units": 64,
@@ -8592,8 +8574,8 @@
      },
      {
       "date": "2024-12-13",
-      "P_trough": 0.562,
-      "P_peak": 0.438,
+      "P_trough": 0.561,
+      "P_peak": 0.439,
       "zone": "Hold"
      },
      {
@@ -8616,26 +8598,26 @@
      },
      {
       "date": "2025-02-07",
-      "P_trough": 0.529,
-      "P_peak": 0.471,
+      "P_trough": 0.528,
+      "P_peak": 0.472,
       "zone": "Hold"
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.518,
-      "P_peak": 0.482,
+      "P_trough": 0.517,
+      "P_peak": 0.483,
       "zone": "Hold"
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.546,
-      "P_peak": 0.454,
+      "P_trough": 0.545,
+      "P_peak": 0.455,
       "zone": "Hold"
      },
      {
       "date": "2025-03-21",
-      "P_trough": 0.544,
-      "P_peak": 0.456,
+      "P_trough": 0.543,
+      "P_peak": 0.457,
       "zone": "Hold"
      },
      {
@@ -9111,10 +9093,10 @@
      "last_dir": -0.25
     },
     "Fearnleys Research": {
-     "n_units": 19,
-     "first_bull": "2025-03-28",
-     "first_bear": "2025-03-28",
-     "last_dir": 0.0
+     "n_units": 4,
+     "first_bull": null,
+     "first_bear": "2025-04-30",
+     "last_dir": -0.25
     },
     "Gibson": {
      "n_units": 66,
@@ -9158,14 +9140,14 @@
     "window": [
      {
       "date": "2025-01-31",
-      "P_trough": 0.563,
-      "P_peak": 0.437,
+      "P_trough": 0.564,
+      "P_peak": 0.436,
       "zone": "Hold"
      },
      {
       "date": "2025-02-14",
-      "P_trough": 0.565,
-      "P_peak": 0.435,
+      "P_trough": 0.564,
+      "P_peak": 0.436,
       "zone": "Hold"
      },
      {
@@ -9176,14 +9158,14 @@
      },
      {
       "date": "2025-03-14",
-      "P_trough": 0.502,
-      "P_peak": 0.498,
+      "P_trough": 0.501,
+      "P_peak": 0.499,
       "zone": "Hold"
      },
      {
       "date": "2025-03-28",
-      "P_trough": 0.512,
-      "P_peak": 0.488,
+      "P_trough": 0.511,
+      "P_peak": 0.489,
       "zone": "Hold"
      },
      {
@@ -9194,14 +9176,14 @@
      },
      {
       "date": "2025-04-25",
-      "P_trough": 0.501,
-      "P_peak": 0.499,
+      "P_trough": 0.5,
+      "P_peak": 0.5,
       "zone": "Hold"
      },
      {
       "date": "2025-05-09",
-      "P_trough": 0.506,
-      "P_peak": 0.494,
+      "P_trough": 0.505,
+      "P_peak": 0.495,
       "zone": "Hold"
      },
      {
@@ -9212,8 +9194,8 @@
      },
      {
       "date": "2025-06-06",
-      "P_trough": 0.566,
-      "P_peak": 0.434,
+      "P_trough": 0.565,
+      "P_peak": 0.435,
       "zone": "Hold"
      },
      {
@@ -9224,8 +9206,8 @@
      },
      {
       "date": "2025-07-04",
-      "P_trough": 0.539,
-      "P_peak": 0.461,
+      "P_trough": 0.538,
+      "P_peak": 0.462,
       "zone": "Hold"
      },
      {
@@ -9912,15 +9894,15 @@
     },
     {
      "date": "2020-09-18",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "There are a few glimmers of hope for tanker owners in the BP outlook. Firstly, they expect that U.S. shale will rebound from Covid-19 and take market share from OPEC until the early 2030s, when shale "
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-09-18_tanker-report-week-38_tanker.md",
+     "text": "Another lacklustre week has seen a slight downturn in rates for most of the routes. The Middle East market has seen rates drop two to three points as 270,000mt AG/China is now W35, while 280,000mt to "
     },
     {
      "date": "2020-09-18",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "At first glance, the picture looks bleak for the crude oil tanker industry: lower oil demand, concentrated in Asia will reduce the need for tanker transportation. If oil producers start to compete for"
+     "text": "On Monday, 14 September, BP published its annual energy outlook for 2020. In this outlook, BP outlines three alternative energy scenarios looking ahead to 2050. BP stresses that they are not trying to"
     }
    ],
    "source_timeline": {
@@ -9937,7 +9919,7 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 36,
+     "n_units": 40,
      "first_bull": "2020-10-30",
      "first_bear": "2020-06-19",
      "last_dir": -0.25
@@ -10409,32 +10391,32 @@
      },
      {
       "date": "2025-01-10",
-      "P_trough": 0.549,
-      "P_peak": 0.451,
+      "P_trough": 0.55,
+      "P_peak": 0.45,
       "zone": "Hold"
      },
      {
       "date": "2025-01-24",
-      "P_trough": 0.493,
-      "P_peak": 0.507,
+      "P_trough": 0.492,
+      "P_peak": 0.508,
       "zone": "Hold"
      },
      {
       "date": "2025-02-07",
-      "P_trough": 0.42,
-      "P_peak": 0.58,
+      "P_trough": 0.418,
+      "P_peak": 0.582,
       "zone": "Hold"
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.419,
-      "P_peak": 0.581,
+      "P_trough": 0.418,
+      "P_peak": 0.582,
       "zone": "Hold"
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.547,
-      "P_peak": 0.453,
+      "P_trough": 0.546,
+      "P_peak": 0.454,
       "zone": "Hold"
      }
     ]
@@ -10805,8 +10787,8 @@
     "level_at_turn": 1140.0,
     "level_minus_13w": 450.0,
     "move_minus13_to_turn_pct": 153.3,
-    "level_plus_13w": 625.0,
-    "move_turn_to_plus13_pct": -45.2
+    "level_plus_13w": 650.0,
+    "move_turn_to_plus13_pct": -43.0
    },
    "brokers_before": [
     {
@@ -10928,7 +10910,7 @@
      "last_dir": -0.25
     },
     "Fearnleys Research": {
-     "n_units": 89,
+     "n_units": 103,
      "first_bull": "2026-06-26",
      "first_bear": "2026-06-26",
      "last_dir": -0.25
