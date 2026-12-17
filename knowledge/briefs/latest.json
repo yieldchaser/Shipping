@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T21:04:52.224008+00:00",
-  "brief_date": "2026-12-16",
+  "generated_at": "2026-12-17T17:00:59.003337+00:00",
+  "brief_date": "2026-12-17",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
@@ -75,67 +75,67 @@
   ],
   "market_snapshot": {
     "bdi": {
-      "value": 3193.0,
-      "z_score_252d": 1.08,
-      "pctl_5y": 0.966,
-      "regime": "DISTRIBUTION",
-      "regime_emoji": "FLAT",
-      "ma200": 2825.6,
-      "roc60": -6.91
-    },
-    "capesize": {
-      "value": 5033.0,
-      "z_score_252d": 0.903,
-      "pctl_5y": 0.953,
-      "regime": "DISTRIBUTION",
-      "regime_emoji": "FLAT",
-      "ma200": 4451.6,
-      "roc60": -14.13
-    },
-    "panamax": {
-      "value": 2333.0,
-      "z_score_252d": 0.895,
+      "value": 3173.0,
+      "z_score_252d": 1.032,
       "pctl_5y": 0.962,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 2174.9,
-      "roc60": 0.0
+      "ma200": 2830.7,
+      "roc60": -8.64
+    },
+    "capesize": {
+      "value": 5012.0,
+      "z_score_252d": 0.875,
+      "pctl_5y": 0.948,
+      "regime": "DISTRIBUTION",
+      "regime_emoji": "FLAT",
+      "ma200": 4461.9,
+      "roc60": -15.61
+    },
+    "panamax": {
+      "value": 2308.0,
+      "z_score_252d": 0.807,
+      "pctl_5y": 0.955,
+      "regime": "DISTRIBUTION",
+      "regime_emoji": "FLAT",
+      "ma200": 2176.5,
+      "roc60": -3.11
     },
     "supramax": {
-      "value": 1946.0,
-      "z_score_252d": 1.486,
-      "pctl_5y": 0.998,
+      "value": 1930.0,
+      "z_score_252d": 1.415,
+      "pctl_5y": 0.996,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1643.8,
-      "roc60": 9.45
+      "ma200": 1646.5,
+      "roc60": 8.31
     },
     "handysize": {
-      "value": 1161.0,
-      "z_score_252d": 2.064,
+      "value": 1156.0,
+      "z_score_252d": 2.004,
       "pctl_5y": 0.88,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 913.9,
-      "roc60": 15.87
+      "ma200": 915.6,
+      "roc60": 15.25
     },
     "clean_tanker": {
-      "value": 2870.0,
-      "z_score_252d": 1.84,
-      "pctl_5y": 0.994,
+      "value": 2823.0,
+      "z_score_252d": 1.751,
+      "pctl_5y": 0.989,
       "regime": "EXPANSION",
       "regime_emoji": "UP",
-      "ma200": 1887.8,
-      "roc60": 38.25
+      "ma200": 1893.6,
+      "roc60": 34.49
     },
     "dirty_tanker": {
-      "value": 4516.0,
-      "z_score_252d": 0.705,
-      "pctl_5y": 0.951,
+      "value": 4395.0,
+      "z_score_252d": 0.63,
+      "pctl_5y": 0.947,
       "regime": "DISTRIBUTION",
       "regime_emoji": "FLAT",
-      "ma200": 3712.1,
-      "roc60": -13.27
+      "ma200": 3718.7,
+      "roc60": -16.29
     }
   },
   "vessel_classes": {
@@ -145,11 +145,11 @@
       "positioning_bias": "NEUTRAL",
       "confidence_score": 0.45,
       "confluence_note": "No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
-      "summary": "Dry Bulk rates are high but stalling at 3,193, above their usual range, down 7% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
+      "summary": "Dry Bulk rates are high but stalling at 3,173, above their usual range, down 9% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). No clear direction for dry bulk; rates and analyst reports do not line up. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
       "key_signals": [
-        "Quant: BDI value=3193.0, z=+1.08sigma, 5Y percentile=96.6%.",
+        "Quant: BDI value=3173.0, z=+1.03sigma, 5Y percentile=96.2%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
-        "Cross-check: CAPESIZE value=5033.0, z=+0.90sigma.",
+        "Cross-check: CAPESIZE value=5012.0, z=+0.88sigma.",
         "Latest report 2026-12-08: momentum=neutral, fundamentals=neutral."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
@@ -172,11 +172,11 @@
       "positioning_bias": "LONG",
       "confidence_score": 0.8,
       "confluence_note": "Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
-      "summary": "Tanker rates are rising at 2,870, above their usual range, up 38% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
+      "summary": "Tanker rates are rising at 2,823, above their usual range, up 34% in three months. Recent analyst sentiment skews neutral (neutral:3, positive:3). Rates and analyst reports both point up for tanker. Of the last 6 Breakwave reports, 3 read positive and 0 negative.",
       "key_signals": [
-        "Quant: CLEAN_TANKER value=2870.0, z=+1.27sigma, 5Y percentile=99.4%.",
+        "Quant: CLEAN_TANKER value=2823.0, z=+1.19sigma, 5Y percentile=98.9%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
-        "Cross-check: DIRTY_TANKER value=4516.0, z=+0.70sigma.",
+        "Cross-check: DIRTY_TANKER value=4395.0, z=+0.63sigma.",
         "Latest report 2026-12-15: momentum=neutral, fundamentals=positive."
       ],
       "trade_idea": "Long DIRTY_TANKER vs CLEAN_TANKER spread to capture dirty tanker momentum outperformance.",
