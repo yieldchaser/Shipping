@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-17",
-  "red_publishers": 1,
+  "red_publishers": 2,
   "publishers": [
     {
       "publisher": "Advanced Shipping & Trading",
@@ -134,10 +134,10 @@
       "publisher": "Breakwave Advisors",
       "category_id": "breakwave",
       "frequency": "Daily / Bi-weekly",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-16",
-      "latest_md_date": "2026-12-16",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-17",
+      "latest_md_date": "2026-12-17",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -146,7 +146,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-16 (1d)",
+          "detail": "newest MD 2026-12-17 (0d)",
           "extra": "cadence Daily / Bi-weekly"
         },
         "tables": {
@@ -279,7 +279,7 @@
         },
         "tables": {
           "state": "GREEN",
-          "detail": "text-only source (38% of recent MDs print tables)",
+          "detail": "text-only source (35% of recent MDs print tables)",
           "extra": "40 recent MDs, not tables-gated"
         },
         "series": {
@@ -486,29 +486,29 @@
       "publisher": "Hellenic: Iron Ore (MMI & SMM Daily)",
       "category_id": "hellenic_iron_ore",
       "frequency": "Daily",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-16",
-      "latest_md_date": "2026-12-16",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-17",
+      "latest_md_date": "2026-12-17",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-16 (1d)",
+          "detail": "newest raw 2026-12-17 (0d)",
           "extra": "cadence Daily"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-16 (1d)",
+          "detail": "newest MD 2026-12-17 (0d)",
           "extra": "cadence Daily"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-16_mmi-daily-iron-ore-index-report-december_io20261216-en.md, 40 recent MDs"
+          "extra": "2026-12-17_mmi-daily-iron-ore-index-report-december_io20261217-en_.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-16; hellenic_iron_ore_daily_series: 2026-12-16; hellenic_iron_ore_pdf_averages_series: 2026-12-16; +17 more",
+          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-17; hellenic_iron_ore_daily_series: 2026-12-17; hellenic_iron_ore_pdf_averages_series: 2026-12-17; +17 more",
           "extra": "21 series ok"
         }
       },
@@ -856,44 +856,12 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.md, 40 recent MDs"
+          "extra": "ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
           "detail": "ssy_capesize_index_series: 2026-12-11; ssy_capesize_index_time_series: 2026-12-11; ssy_route_rates_series: 2026-12-11",
           "extra": "3 series ok"
-        }
-      },
-      "overall": "GREEN"
-    },
-    {
-      "publisher": "Seabrokers (Seabreeze Monthly Offshore)",
-      "category_id": "seabrokers",
-      "frequency": "Monthly",
-      "status": "DUE (46d, cadence monthly)",
-      "days_ago": 46,
-      "latest_raw_date": "2026-10-01",
-      "latest_md_date": "2026-10-01",
-      "stages": {
-        "fetched": {
-          "state": "GREEN",
-          "detail": "newest raw 2026-10-01 (77d, due)",
-          "extra": "cadence Monthly"
-        },
-        "parsed": {
-          "state": "GREEN",
-          "detail": "newest MD 2026-10-01 (77d)",
-          "extra": "cadence Monthly"
-        },
-        "tables": {
-          "state": "GREEN",
-          "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-10-01_market-report-october-2026.md, 40 recent MDs"
-        },
-        "series": {
-          "state": "GREEN",
-          "detail": "seabrokers_feature_vessels_series: 2026-10-01; seabrokers_fleet_moves_series: 2026-10-01; seabrokers_osv_monthly_history_series: 2026-10-01; seabrokers_osv_spot_rates_series: 2026-10-01; +5 more",
-          "extra": "9 series ok"
         }
       },
       "overall": "GREEN"
@@ -1022,6 +990,38 @@
           "state": "RED",
           "detail": "2 series lagging: bancosta_container_fixtures_series 16d behind; bancosta_demolition_series 16d behind",
           "extra": "10 series"
+        }
+      },
+      "overall": "RED"
+    },
+    {
+      "publisher": "Seabrokers (Seabreeze Monthly Offshore)",
+      "category_id": "seabrokers",
+      "frequency": "Monthly",
+      "status": "CURRENT (16d)",
+      "days_ago": 16,
+      "latest_raw_date": "2026-11-01",
+      "latest_md_date": "2026-11-01",
+      "stages": {
+        "fetched": {
+          "state": "GREEN",
+          "detail": "newest raw 2026-11-01 (46d, due)",
+          "extra": "cadence Monthly"
+        },
+        "parsed": {
+          "state": "GREEN",
+          "detail": "newest MD 2026-11-01 (46d)",
+          "extra": "cadence Monthly"
+        },
+        "tables": {
+          "state": "GREEN",
+          "detail": "newest MD prints its tables (100% recent)",
+          "extra": "2026-11-01_market-report-november-december-2026.md, 40 recent MDs"
+        },
+        "series": {
+          "state": "RED",
+          "detail": "2 series lagging: seabrokers_feature_vessels_series 31d behind; seabrokers_osv_monthly_history_series 31d behind",
+          "extra": "9 series"
         }
       },
       "overall": "RED"
