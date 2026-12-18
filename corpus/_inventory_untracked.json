@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3018,
-      "untracked_bytes": 2297998449
+      "untracked_files": 3015,
+      "untracked_bytes": 2297543152
     },
     {
       "path": "corpus/02-hellenic",
@@ -32,8 +32,8 @@
     },
     {
       "path": "corpus/07-signal",
-      "untracked_files": 298,
-      "untracked_bytes": 174706385
+      "untracked_files": 310,
+      "untracked_bytes": 176694005
     },
     {
       "path": "corpus/09-ppa",
@@ -47,11 +47,6 @@
     }
   ],
   "entries": [
-    {
-      "path": "corpus/01-brokers/_digests/agora/2026/agora_18_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.md",
-      "bytes": 10204,
-      "sha256": "25353fd2e1958aa44ea8a6d0907a35731c7906fc12004785114b97e3009e227e"
-    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -3541,11 +3536,6 @@
       "path": "corpus/01-brokers/agora/2026/agora_18_09_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
       "bytes": 1038976,
       "sha256": "2a5237430b0de007337eb82408fc94a750211196449b765feb464997a36ffd8c"
-    },
-    {
-      "path": "corpus/01-brokers/agora/2026/agora_18_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
-      "bytes": 276068,
-      "sha256": "4c36fd8e2b06363a9af9191982dd4adeaddeafe19b744e260e3a6771a48be662"
     },
     {
       "path": "corpus/01-brokers/agora/2026/agora_2026_W01_AGORA.-Week-01-2026.-Snapshot-of-Commercial-Indicators.pdf",
@@ -8026,11 +8016,6 @@
       "path": "corpus/01-brokers/gibson/2023/gibson_2023_Gibson-Shipbrokers_week-34.pdf",
       "bytes": 960664,
       "sha256": "98705825d2fed4e4dd41bb9f492a44d129f8eb0333a3d62047701191060f5f7e"
-    },
-    {
-      "path": "corpus/01-brokers/gibson/html/2026/2026-12-18_rewriting-the-record-books.html",
-      "bytes": 169025,
-      "sha256": "351426549989be99699531ef316bb3e856278f16d3727c7f72788f9337771fc4"
     },
     {
       "path": "corpus/01-brokers/intermodal/2021/intermodal_2021_W26_Intermodal-Report-Week-26-2021.pdf",
@@ -42338,6 +42323,16 @@
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
     },
     {
+      "path": "corpus/07-signal/html/fourteen-vlccs-and-246-capesizes-this-autumns-freight-spikes-set-against-years-of-vessel-supply.html",
+      "bytes": 231502,
+      "sha256": "6b1fe1307c65e344027f2ddfe25df7fdfb7a0d759a97fb944b9e8ab4d867b20a"
+    },
+    {
+      "path": "corpus/07-signal/html/weekly-tanker-market-monitor-weeks-49-51-2026.html",
+      "bytes": 231712,
+      "sha256": "c1d0374a7648d25b4d3bb265a896664d4b3013e6813161e6db323683e555d9ef"
+    },
+    {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
       "bytes": 298514,
       "sha256": "11bbc769a2164d34cbb31e7e4795412aeb91dc285fb7ee3376aa33bacc388c3b"
@@ -43826,6 +43821,56 @@
       "path": "corpus/07-signal/images/6aab9b1af1afff7802ecc95b_Weeklies (Tanker & Dry).png",
       "bytes": 1548138,
       "sha256": "85b4a55553187dc53bebf16853fd14f226ba445c55f28d3b698e48b7abf032de"
+    },
+    {
+      "path": "corpus/07-signal/images/6b213e3b6da312cc7705fbf4_73d21890.png",
+      "bytes": 388773,
+      "sha256": "6f9ec1d79db1bfae7962ed5d36f3f243e6b73317e38c739ed997247b57882d7c"
+    },
+    {
+      "path": "corpus/07-signal/images/6b213e7ddd1d3e97b4d2fb60_8e7f28d4.png",
+      "bytes": 361177,
+      "sha256": "bf20b1acb0a752d2168fab33292b18caf159d42decf3915d25334a26e86cb38a"
+    },
+    {
+      "path": "corpus/07-signal/images/6b23f77c94d7696649d15b0a_f9a20d89.png",
+      "bytes": 119811,
+      "sha256": "e522c2a5a08073efb541a6576b16afe1b5ef0dd2cc4e143f22e67e7007e0e10a"
+    },
+    {
+      "path": "corpus/07-signal/images/6b23f79ef53ddcc32c9d2035_80c83c0f.png",
+      "bytes": 123338,
+      "sha256": "9c97cb78a39a5f06eb01c9e3429840d029e6400489c072bfd3b01733c08dedf6"
+    },
+    {
+      "path": "corpus/07-signal/images/6b23f7f7cffbfa4b358a3f41_71dcf801.png",
+      "bytes": 146957,
+      "sha256": "c61b8096952a345fcaaca592e259b98c25536caaf64c7f45d5368b394377463f"
+    },
+    {
+      "path": "corpus/07-signal/images/6b23f81a3cd4af55943934a2_4b7fdaf1.png",
+      "bytes": 138501,
+      "sha256": "376fb24b322ecf4c548b8cdb40c962433d6538b8fd51cd787417574f3dca40e4"
+    },
+    {
+      "path": "corpus/07-signal/images/6b23f83fd3c97556d20d2253_36b4e814.png",
+      "bytes": 117786,
+      "sha256": "1f514a29b755ddd7370bddec30228b788690151f733e5d06a840a9750f40e252"
+    },
+    {
+      "path": "corpus/07-signal/images/6b2404e986be16576ec37275_76589de1.png",
+      "bytes": 109465,
+      "sha256": "1a2ea408a865da4330b9bb90ad8440d6c3e16dd365f7beeef43d5ea309e14256"
+    },
+    {
+      "path": "corpus/07-signal/monitors/2026/weekly-tanker-market-monitor-weeks-49-51-2026.md",
+      "bytes": 13361,
+      "sha256": "e87f32d5582e1757cd4e9fbcb056d9a84ff2690af27795113eb20157961d32a1"
+    },
+    {
+      "path": "corpus/07-signal/newsroom/2026/fourteen-vlccs-and-246-capesizes-this-autumns-freight-spikes-set-against-years-of-vessel-supply.md",
+      "bytes": 5237,
+      "sha256": "68a063a6c6e73164ffd19ad352c728226c8a48f687d54ae2cf8fa43da11c10ff"
     },
     {
       "path": "corpus/09-ppa/_root_pdfs/dampier_2026_june.pdf",
