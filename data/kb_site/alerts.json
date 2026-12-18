@@ -1,18 +1,17 @@
 {
- "generated_utc": "2026-12-17 11:33:01.800565",
+ "generated_utc": "2026-12-18 11:01:37.704112",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
-  "total": 12,
+  "total": 10,
   "by_type": {
-   "cycle_zone_change": 2,
-   "cycle_prob_cross": 2,
+   "cycle_zone_change": 1,
+   "cycle_prob_cross": 1,
    "wording_shift_mined": 4,
    "wording_shift": 2,
    "sentiment_extremity": 2
   },
   "by_segment": {
-   "container": 2,
    "mr_clean": 5,
    "capesize": 1,
    "vlcc": 1,
@@ -31,18 +30,18 @@
    "read": "tone leads/confirms forward 13w returns"
   },
   "panamax": {
-   "rho_tone_vs_fwd13w": -0.053,
-   "rho_tone_vs_cur13w": -0.055,
+   "rho_tone_vs_fwd13w": -0.054,
+   "rho_tone_vs_cur13w": -0.051,
    "best_lag_weeks": 4,
-   "best_rho": -0.097,
+   "best_rho": -0.093,
    "n_weeks": 574,
    "read": "weak / no clear lead-lag"
   },
   "supramax": {
-   "rho_tone_vs_fwd13w": 0.016,
-   "rho_tone_vs_cur13w": -0.079,
+   "rho_tone_vs_fwd13w": 0.013,
+   "rho_tone_vs_cur13w": -0.082,
    "best_lag_weeks": -4,
-   "best_rho": -0.062,
+   "best_rho": -0.063,
    "n_weeks": 559,
    "read": "weak / no clear lead-lag"
   },
@@ -63,7 +62,7 @@
    "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
   },
   "suezmax": {
-   "rho_tone_vs_fwd13w": -0.017,
+   "rho_tone_vs_fwd13w": -0.015,
    "rho_tone_vs_cur13w": -0.153,
    "best_lag_weeks": 4,
    "best_rho": -0.154,
@@ -74,15 +73,15 @@
    "rho_tone_vs_fwd13w": 0.141,
    "rho_tone_vs_cur13w": -0.231,
    "best_lag_weeks": -1,
-   "best_rho": 0.161,
+   "best_rho": 0.162,
    "n_weeks": 418,
    "read": "tone leads/confirms forward 13w returns"
   },
   "mr_clean": {
-   "rho_tone_vs_fwd13w": 0.051,
-   "rho_tone_vs_cur13w": -0.076,
+   "rho_tone_vs_fwd13w": 0.049,
+   "rho_tone_vs_cur13w": -0.075,
    "best_lag_weeks": -4,
-   "best_rho": 0.086,
+   "best_rho": 0.084,
    "n_weeks": 661,
    "read": "weak / no clear lead-lag"
   },
@@ -103,11 +102,11 @@
    "read": "tone leads/confirms forward 13w returns"
   },
   "container": {
-   "rho_tone_vs_fwd13w": 0.021,
-   "rho_tone_vs_cur13w": -0.091,
+   "rho_tone_vs_fwd13w": 0.019,
+   "rho_tone_vs_cur13w": -0.1,
    "best_lag_weeks": 4,
-   "best_rho": -0.181,
-   "n_weeks": 114,
+   "best_rho": -0.18,
+   "n_weeks": 115,
    "read": "weak / no clear lead-lag"
   }
  },
@@ -506,37 +505,37 @@
    "trough_phrases": [
     {
      "phrase": "positive sentiment",
-     "log_odds": 1.44,
+     "log_odds": 1.47,
      "n_trough": 4,
      "n_peak": 0
     },
     {
      "phrase": "upside potential",
-     "log_odds": 1.44,
+     "log_odds": 1.47,
      "n_trough": 4,
      "n_peak": 0
     },
     {
      "phrase": "possible upside",
-     "log_odds": 1.21,
+     "log_odds": 1.25,
      "n_trough": 3,
      "n_peak": 0
     },
     {
      "phrase": "steady enquiry",
-     "log_odds": 1.21,
+     "log_odds": 1.25,
      "n_trough": 7,
      "n_peak": 1
     },
     {
      "phrase": "some upside",
-     "log_odds": 1.21,
+     "log_odds": 1.25,
      "n_trough": 3,
      "n_peak": 0
     },
     {
      "phrase": "marginally improved",
-     "log_odds": 1.21,
+     "log_odds": 1.25,
      "n_trough": 3,
      "n_peak": 0
     }
@@ -544,37 +543,37 @@
    "peak_phrases": [
     {
      "phrase": "more balanced",
-     "log_odds": 1.96,
+     "log_odds": 1.93,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "aframax floor",
-     "log_odds": 1.96,
+     "log_odds": 1.93,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "will hold",
-     "log_odds": 1.56,
+     "log_odds": 1.53,
      "n_peak": 3,
      "n_trough": 0
     },
     {
      "phrase": "uncertain itineraries",
-     "log_odds": 1.56,
+     "log_odds": 1.53,
      "n_peak": 3,
      "n_trough": 0
     },
     {
      "phrase": "rates surge",
-     "log_odds": 1.56,
+     "log_odds": 1.53,
      "n_peak": 3,
      "n_trough": 0
     },
     {
      "phrase": "saw rates surge",
-     "log_odds": 1.56,
+     "log_odds": 1.53,
      "n_peak": 3,
      "n_trough": 0
     }
@@ -895,33 +894,6 @@
  },
  "alerts": [
   {
-   "id": "a-container-2026-12-11-zone",
-   "type": "cycle_zone_change",
-   "severity": "high",
-   "segment": "container",
-   "as_of": "2026-12-11",
-   "title": "Container Cycle Compass moved Hold -> Distribute",
-   "detail": "Zone changed from Hold to Distribute; P(trough)=0.399 P(peak)=0.601.",
-   "evidence": [
-    "P(trough) crossed to 0.399",
-    "P(peak) crossed to 0.601"
-   ],
-   "links": []
-  },
-  {
-   "id": "a-container-2026-12-11-peakcross",
-   "type": "cycle_prob_cross",
-   "severity": "medium",
-   "segment": "container",
-   "as_of": "2026-12-11",
-   "title": "Container P(peak) crossed 0.6",
-   "detail": "P(peak) 0.60 -> 0.60 (zone Distribute).",
-   "evidence": [
-    "P(peak) moved from 0.60 to 0.60"
-   ],
-   "links": []
-  },
-  {
    "id": "a-mr_clean-2026-12-18-zone",
    "type": "cycle_zone_change",
    "severity": "high",
@@ -949,11 +921,11 @@
    "links": []
   },
   {
-   "id": "b-capesize-2026-12-16-mined-peak",
+   "id": "b-capesize-2026-12-17-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "capesize",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "title": "Capesize units hit mined 'peak' phrases",
    "detail": "3 recent unit(s) contain a phrase the cycle model associates with peak turns: 'much firmer'; 'firmer more'; 'firmer more than'",
    "evidence": [
@@ -968,22 +940,22 @@
    ]
   },
   {
-   "id": "b-vlcc-2026-12-16-mined-peak",
+   "id": "b-vlcc-2026-12-17-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "vlcc",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "title": "VLCC units hit mined 'peak' phrases",
    "detail": "5 recent unit(s) contain a phrase the cycle model associates with peak turns: 'upward momentum'; 'firm footing'; 'softer note'",
    "evidence": [
     "[recent correction] ...could limit how far crude tanker rates can recover from the recent correction....",
-    "[support sentiment] ...ails of this week's deals that were slow to circulate could support sentiment....",
-    "[firm footing] ...the ag/red sea vlcc market opened the week on a relatively firm footing after tonnage came off the list late last week. owners resisted on rates while the front of the list stayed..."
+    "[firm footing] ...the ag/red sea vlcc market opened the week on a relatively firm footing after tonnage came off the list late last week. owners resisted on rates while the front of the list stayed...",
+    "[support sentiment] ...ails of this week's deals that were slow to circulate could support sentiment...."
    ],
    "links": [
     "gibson/2026/gibson_2026-11-20_cracks-are-showing.md",
-    "affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md",
-    "gibson/2026/gibson_2026-12-04_clearing-the-decks.md"
+    "gibson/2026/gibson_2026-12-04_clearing-the-decks.md",
+    "affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md"
    ]
   },
   {
@@ -1004,13 +976,13 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-14-bottom",
+   "id": "b-mr_clean-2026-12-16-bottom",
    "type": "wording_shift",
    "severity": "high",
    "segment": "mr_clean",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-16",
    "title": "MR/LR1 broker wording shifted toward 'bottom/floor/oversold' family",
-   "detail": "share of recent units (last 4w) 23% vs 8% in the prior 12w (n=57 recent).",
+   "detail": "share of recent units (last 4w) 22% vs 8% in the prior 12w (n=58 recent).",
    "evidence": [
     "ooked to the Aframaxes for guidance, and once Med Aframaxes rebounded mid-week, Panamaxes followed suit, with ideas moving up to WS250-260. By week's end, levels are assessed at WS",
     "rry of activity saw rates solidify, with owners hopeful new floors have been found. Eyes on how owners' ambitions develop next week with the USG softer, though it is thought we cou",
@@ -1023,17 +995,17 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-14-peak",
+   "id": "b-mr_clean-2026-12-16-peak",
    "type": "wording_shift",
    "severity": "high",
    "segment": "mr_clean",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-16",
    "title": "MR/LR1 broker wording shifted toward 'peak/top/overheated' family",
-   "detail": "share of recent units (last 4w) 21% vs 9% in the prior 12w (n=57 recent).",
+   "detail": "share of recent units (last 4w) 21% vs 9% in the prior 12w (n=58 recent).",
    "evidence": [
     " flood of activity over the last two days. Gradual downward corrections were seen throughout the week for Med Handies, as owners' appetite to challenge rates was held at bay. Enqui",
-    " looks more balanced heading into the weekend. Big negative corrections have been seen on rates, with 55 \u00d7 WS300 for TC5, and owners will be hoping the floor has been realised and ",
-    "Negative correction has been the theme for MRs plying their trade in the UKC, with owners pleased to see the back of this week. A lack of TC2 and WAF stems, partnered with falling "
+    "Negative correction has been the theme for MRs plying their trade in the UKC, with owners pleased to see the back of this week. A lack of TC2 and WAF stems, partnered with falling ",
+    " looks more balanced heading into the weekend. Big negative corrections have been seen on rates, with 55 \u00d7 WS300 for TC5, and owners will be hoping the floor has been realised and "
    ],
    "links": [
     "gibson/2026/gibson_2026-11-20_cracks-are-showing.md",
@@ -1042,11 +1014,11 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-14-mined-peak",
+   "id": "b-mr_clean-2026-12-16-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "mr_clean",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-16",
    "title": "MR/LR1 units hit mined 'peak' phrases",
    "detail": "2 recent unit(s) contain a phrase the cycle model associates with peak turns: 'softer sentiment'; 'remain tight'; 'remains firm'",
    "evidence": [
