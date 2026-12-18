@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3015,
-      "untracked_bytes": 2297543152
+      "untracked_files": 3018,
+      "untracked_bytes": 2297998449
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,11 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/agora/2026/agora_18_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.md",
+      "bytes": 10204,
+      "sha256": "25353fd2e1958aa44ea8a6d0907a35731c7906fc12004785114b97e3009e227e"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -3536,6 +3541,11 @@
       "path": "corpus/01-brokers/agora/2026/agora_18_09_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
       "bytes": 1038976,
       "sha256": "2a5237430b0de007337eb82408fc94a750211196449b765feb464997a36ffd8c"
+    },
+    {
+      "path": "corpus/01-brokers/agora/2026/agora_18_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.pdf",
+      "bytes": 276068,
+      "sha256": "4c36fd8e2b06363a9af9191982dd4adeaddeafe19b744e260e3a6771a48be662"
     },
     {
       "path": "corpus/01-brokers/agora/2026/agora_2026_W01_AGORA.-Week-01-2026.-Snapshot-of-Commercial-Indicators.pdf",
@@ -8016,6 +8026,11 @@
       "path": "corpus/01-brokers/gibson/2023/gibson_2023_Gibson-Shipbrokers_week-34.pdf",
       "bytes": 960664,
       "sha256": "98705825d2fed4e4dd41bb9f492a44d129f8eb0333a3d62047701191060f5f7e"
+    },
+    {
+      "path": "corpus/01-brokers/gibson/html/2026/2026-12-18_rewriting-the-record-books.html",
+      "bytes": 169025,
+      "sha256": "351426549989be99699531ef316bb3e856278f16d3727c7f72788f9337771fc4"
     },
     {
       "path": "corpus/01-brokers/intermodal/2021/intermodal_2021_W26_Intermodal-Report-Week-26-2021.pdf",

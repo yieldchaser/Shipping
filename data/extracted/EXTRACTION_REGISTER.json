@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 21:18:16Z",
+  "updated_at": "2026-12-18 21:37:30Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -816,7 +816,7 @@
     {
       "file": "agora_indicators_series.csv",
       "target_metric": "Commodities, FX, Bonds, Stocks, Bunkers",
-      "rows": 10378,
+      "rows": 10425,
       "columns": [
         "issue_date",
         "report_week",
@@ -1966,7 +1966,7 @@
     {
       "file": "gibson_spot_chart_daily.csv",
       "target_metric": "Gibson Spot Chart Daily.Csv",
-      "rows": 9645,
+      "rows": 9681,
       "columns": [
         "date",
         "chart",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 719896,
+  "total_master_stacked_rows": 719979,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 719896,
+  "total_stacked_rows": 719979,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720201,
+  "total_rows_extracted": 720284,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 612,
     "advanced_shipping_demolition_series.csv": 2088,
@@ -3961,7 +3961,7 @@
     "affinity_bda_series.csv": 774,
     "affinity_indices_series.csv": 516,
     "affinity_tce_series.csv": 4229,
-    "agora_indicators_series.csv": 10378,
+    "agora_indicators_series.csv": 10425,
     "athenian_historical_demolition_prices_series.csv": 240,
     "athenian_indicative_demolition_series.csv": 3172,
     "athenian_market_commentary_series.csv": 6,
@@ -4016,7 +4016,7 @@
     "drewry_wci_series.csv": 17,
     "fearnleys_drybulk_growth_series.csv": 214,
     "gibson_bunker_prices_series.csv": 1064,
-    "gibson_spot_chart_daily.csv": 9645,
+    "gibson_spot_chart_daily.csv": 9681,
     "gibson_tanker_spot_series.csv": 3724,
     "gms_demolition_rankings_series.csv": 1124,
     "gms_demolition_sales_series.csv": 161,
