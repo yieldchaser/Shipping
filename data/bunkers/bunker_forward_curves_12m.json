@@ -1,6 +1,36 @@
 [
   {
     "as_of_date":"2026-12-18",
+    "port":"Rotterdam",
+    "month_offset":1,
+    "contract_month":"2027-01",
+    "ifo380_usd":496.11,
+    "vlsfo_usd":593.47,
+    "mgo_usd":972.43,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Kaohsiung",
+    "month_offset":1,
+    "contract_month":"2027-01",
+    "ifo380_usd":700.11,
+    "vlsfo_usd":737.2,
+    "mgo_usd":1015.15,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Busan",
+    "month_offset":1,
+    "contract_month":"2027-01",
+    "ifo380_usd":528.56,
+    "vlsfo_usd":700.11,
+    "mgo_usd":954.85,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
     "port":"Hong Kong",
     "month_offset":1,
     "contract_month":"2027-01",
@@ -31,32 +61,22 @@
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Rotterdam",
-    "month_offset":1,
-    "contract_month":"2027-01",
-    "ifo380_usd":496.11,
-    "vlsfo_usd":593.47,
-    "mgo_usd":972.43,
+    "port":"Hong Kong",
+    "month_offset":2,
+    "contract_month":"2027-02",
+    "ifo380_usd":563.27,
+    "vlsfo_usd":708.63,
+    "mgo_usd":965.73,
     "source":"BunkerIndex_Forward"
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Kaohsiung",
-    "month_offset":1,
-    "contract_month":"2027-01",
-    "ifo380_usd":700.11,
-    "vlsfo_usd":737.2,
-    "mgo_usd":1015.15,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Busan",
-    "month_offset":1,
-    "contract_month":"2027-01",
-    "ifo380_usd":528.56,
-    "vlsfo_usd":700.11,
-    "mgo_usd":954.85,
+    "port":"Singapore",
+    "month_offset":2,
+    "contract_month":"2027-02",
+    "ifo380_usd":507.4,
+    "vlsfo_usd":705.0,
+    "mgo_usd":951.3,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -101,22 +121,22 @@
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Hong Kong",
-    "month_offset":2,
-    "contract_month":"2027-02",
-    "ifo380_usd":563.27,
-    "vlsfo_usd":708.63,
-    "mgo_usd":965.73,
+    "port":"Rotterdam",
+    "month_offset":3,
+    "contract_month":"2027-03",
+    "ifo380_usd":477.11,
+    "vlsfo_usd":570.75,
+    "mgo_usd":947.28,
     "source":"BunkerIndex_Forward"
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Singapore",
-    "month_offset":2,
-    "contract_month":"2027-02",
-    "ifo380_usd":507.4,
-    "vlsfo_usd":705.0,
-    "mgo_usd":951.3,
+    "port":"Kaohsiung",
+    "month_offset":3,
+    "contract_month":"2027-03",
+    "ifo380_usd":673.31,
+    "vlsfo_usd":708.98,
+    "mgo_usd":988.89,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -157,26 +177,6 @@
     "ifo380_usd":482.46,
     "vlsfo_usd":708.54,
     "mgo_usd":1308.57,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Rotterdam",
-    "month_offset":3,
-    "contract_month":"2027-03",
-    "ifo380_usd":477.11,
-    "vlsfo_usd":570.75,
-    "mgo_usd":947.28,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Kaohsiung",
-    "month_offset":3,
-    "contract_month":"2027-03",
-    "ifo380_usd":673.31,
-    "vlsfo_usd":708.98,
-    "mgo_usd":988.89,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -241,6 +241,16 @@
   },
   {
     "as_of_date":"2026-12-18",
+    "port":"Busan",
+    "month_offset":5,
+    "contract_month":"2027-05",
+    "ifo380_usd":491.91,
+    "vlsfo_usd":651.57,
+    "mgo_usd":884.07,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
     "port":"Hong Kong",
     "month_offset":5,
     "contract_month":"2027-05",
@@ -291,12 +301,22 @@
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Busan",
-    "month_offset":5,
-    "contract_month":"2027-05",
-    "ifo380_usd":491.91,
-    "vlsfo_usd":651.57,
-    "mgo_usd":884.07,
+    "port":"Rotterdam",
+    "month_offset":6,
+    "contract_month":"2027-06",
+    "ifo380_usd":455.34,
+    "vlsfo_usd":544.7,
+    "mgo_usd":879.17,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Kaohsiung",
+    "month_offset":6,
+    "contract_month":"2027-06",
+    "ifo380_usd":642.58,
+    "vlsfo_usd":676.62,
+    "mgo_usd":917.79,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -337,36 +357,6 @@
     "ifo380_usd":460.45,
     "vlsfo_usd":676.2,
     "mgo_usd":1214.48,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Rotterdam",
-    "month_offset":6,
-    "contract_month":"2027-06",
-    "ifo380_usd":455.34,
-    "vlsfo_usd":544.7,
-    "mgo_usd":879.17,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Kaohsiung",
-    "month_offset":6,
-    "contract_month":"2027-06",
-    "ifo380_usd":642.58,
-    "vlsfo_usd":676.62,
-    "mgo_usd":917.79,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Rotterdam",
-    "month_offset":7,
-    "contract_month":"2027-07",
-    "ifo380_usd":449.24,
-    "vlsfo_usd":537.41,
-    "mgo_usd":862.14,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -421,32 +411,12 @@
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Hong Kong",
-    "month_offset":8,
-    "contract_month":"2027-08",
-    "ifo380_usd":513.92,
-    "vlsfo_usd":646.54,
-    "mgo_usd":850.59,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Singapore",
-    "month_offset":8,
-    "contract_month":"2027-08",
-    "ifo380_usd":462.94,
-    "vlsfo_usd":643.23,
-    "mgo_usd":837.88,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Fujairah",
-    "month_offset":8,
-    "contract_month":"2027-08",
-    "ifo380_usd":448.43,
-    "vlsfo_usd":658.56,
-    "mgo_usd":1171.98,
+    "port":"Rotterdam",
+    "month_offset":7,
+    "contract_month":"2027-07",
+    "ifo380_usd":449.24,
+    "vlsfo_usd":537.41,
+    "mgo_usd":862.14,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -477,6 +447,36 @@
     "ifo380_usd":472.47,
     "vlsfo_usd":625.82,
     "mgo_usd":833.06,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Hong Kong",
+    "month_offset":8,
+    "contract_month":"2027-08",
+    "ifo380_usd":513.92,
+    "vlsfo_usd":646.54,
+    "mgo_usd":850.59,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Singapore",
+    "month_offset":8,
+    "contract_month":"2027-08",
+    "ifo380_usd":462.94,
+    "vlsfo_usd":643.23,
+    "mgo_usd":837.88,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Fujairah",
+    "month_offset":8,
+    "contract_month":"2027-08",
+    "ifo380_usd":448.43,
+    "vlsfo_usd":658.56,
+    "mgo_usd":1171.98,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -541,6 +541,26 @@
   },
   {
     "as_of_date":"2026-12-18",
+    "port":"Singapore",
+    "month_offset":10,
+    "contract_month":"2027-10",
+    "ifo380_usd":451.83,
+    "vlsfo_usd":627.78,
+    "mgo_usd":817.62,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Fujairah",
+    "month_offset":10,
+    "contract_month":"2027-10",
+    "ifo380_usd":437.67,
+    "vlsfo_usd":642.75,
+    "mgo_usd":1143.64,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
     "port":"Rotterdam",
     "month_offset":10,
     "contract_month":"2027-10",
@@ -581,22 +601,12 @@
   },
   {
     "as_of_date":"2026-12-18",
-    "port":"Singapore",
-    "month_offset":10,
-    "contract_month":"2027-10",
-    "ifo380_usd":451.83,
-    "vlsfo_usd":627.78,
-    "mgo_usd":817.62,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Fujairah",
-    "month_offset":10,
-    "contract_month":"2027-10",
-    "ifo380_usd":437.67,
-    "vlsfo_usd":642.75,
-    "mgo_usd":1143.64,
+    "port":"Rotterdam",
+    "month_offset":11,
+    "contract_month":"2027-11",
+    "ifo380_usd":428.11,
+    "vlsfo_usd":512.13,
+    "mgo_usd":813.38,
     "source":"BunkerIndex_Forward"
   },
   {
@@ -652,36 +662,6 @@
   {
     "as_of_date":"2026-12-18",
     "port":"Rotterdam",
-    "month_offset":11,
-    "contract_month":"2027-11",
-    "ifo380_usd":428.11,
-    "vlsfo_usd":512.13,
-    "mgo_usd":813.38,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Singapore",
-    "month_offset":12,
-    "contract_month":"2027-12",
-    "ifo380_usd":442.5,
-    "vlsfo_usd":614.82,
-    "mgo_usd":787.43,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Fujairah",
-    "month_offset":12,
-    "contract_month":"2027-12",
-    "ifo380_usd":428.63,
-    "vlsfo_usd":629.48,
-    "mgo_usd":1101.41,
-    "source":"BunkerIndex_Forward"
-  },
-  {
-    "as_of_date":"2026-12-18",
-    "port":"Rotterdam",
     "month_offset":12,
     "contract_month":"2027-12",
     "ifo380_usd":423.88,
@@ -717,6 +697,26 @@
     "ifo380_usd":491.23,
     "vlsfo_usd":617.99,
     "mgo_usd":799.38,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Singapore",
+    "month_offset":12,
+    "contract_month":"2027-12",
+    "ifo380_usd":442.5,
+    "vlsfo_usd":614.82,
+    "mgo_usd":787.43,
+    "source":"BunkerIndex_Forward"
+  },
+  {
+    "as_of_date":"2026-12-18",
+    "port":"Fujairah",
+    "month_offset":12,
+    "contract_month":"2027-12",
+    "ifo380_usd":428.63,
+    "vlsfo_usd":629.48,
+    "mgo_usd":1101.41,
     "source":"BunkerIndex_Forward"
   }
 ]

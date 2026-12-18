@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-18",
-  "red_publishers": 2,
+  "red_publishers": 3,
   "publishers": [
     {
       "publisher": "Advanced Shipping & Trading",
@@ -382,38 +382,6 @@
           "state": "GREEN",
           "detail": "fearnleys_drybulk_growth_series: 2026-11-18",
           "extra": "1 series ok"
-        }
-      },
-      "overall": "GREEN"
-    },
-    {
-      "publisher": "Gibson Shipbrokers",
-      "category_id": "broker_gibson",
-      "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
-      "latest_raw_date": "2026-12-11",
-      "latest_md_date": "2026-12-11",
-      "stages": {
-        "fetched": {
-          "state": "GREEN",
-          "detail": "newest raw 2026-12-11 (7d)",
-          "extra": "cadence Weekly"
-        },
-        "parsed": {
-          "state": "GREEN",
-          "detail": "newest MD 2026-12-11 (7d)",
-          "extra": "cadence Weekly"
-        },
-        "tables": {
-          "state": "GREEN",
-          "detail": "newest MD prints its tables (100% recent)",
-          "extra": "gibson_2026-12-11_vamos.md, 40 recent MDs"
-        },
-        "series": {
-          "state": "GREEN",
-          "detail": "gibson_bunker_prices_series: 2026-12-11; gibson_tanker_spot_series: 2026-12-11",
-          "extra": "2 series ok"
         }
       },
       "overall": "GREEN"
@@ -990,6 +958,38 @@
           "state": "RED",
           "detail": "2 series lagging: bancosta_container_fixtures_series 16d behind; bancosta_demolition_series 16d behind",
           "extra": "10 series"
+        }
+      },
+      "overall": "RED"
+    },
+    {
+      "publisher": "Gibson Shipbrokers",
+      "category_id": "broker_gibson",
+      "frequency": "Weekly",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-18",
+      "latest_md_date": "2026-12-18",
+      "stages": {
+        "fetched": {
+          "state": "GREEN",
+          "detail": "newest raw 2026-12-18 (0d)",
+          "extra": "cadence Weekly"
+        },
+        "parsed": {
+          "state": "GREEN",
+          "detail": "newest MD 2026-12-18 (0d)",
+          "extra": "cadence Weekly"
+        },
+        "tables": {
+          "state": "RED",
+          "detail": "newest MD has no table though 98% of recent MDs do",
+          "extra": "gibson_2026-12-18_rewriting-the-record-books.md"
+        },
+        "series": {
+          "state": "RED",
+          "detail": "2 series lagging: gibson_bunker_prices_series 7d behind; gibson_tanker_spot_series 7d behind",
+          "extra": "2 series"
         }
       },
       "overall": "RED"
