@@ -1,0 +1,146 @@
+{
+  "node_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__root",
+  "doc_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry",
+  "parent_id": null,
+  "title": "Bulk report - Week 51",
+  "section_path": [
+    "Bulk report - Week 51"
+  ],
+  "section_path_text": "Bulk report - Week 51",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Capesize\nA clear regional divide emerged in the Capesize market over the week, with the Pacific and South Atlantic providing the main sources of support, while continued weakness in the North Atlantic weighed on the overall index. The BCI 182 5TC, after opening at $46,087, drifted lower to $45,759 by Friday, despite improving conditions across two of the three main trading regions. The Pacific remained the most consistent source of activity, with all four miners remaining active throughout the week and volumes holding firm.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "supramax",
+    "handysize",
+    "china",
+    "brazil",
+    "australia",
+    "atlantic",
+    "pacific",
+    "west_africa",
+    "europe",
+    "india"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1175,
+  "source_path": "reports/baltic/dry/2026/2026-12-18_W51_bulk-report-week-51_dry.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__s01_capesize",
+      "doc_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry",
+      "parent_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__root",
+      "title": "Capesize",
+      "section_path": [
+        "Capesize"
+      ],
+      "section_path_text": "Capesize",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "A clear regional divide emerged in the Capesize market over the week, with the Pacific and South Atlantic providing the main sources of support, while continued weakness in the North Atlantic weighed on the overall index. The BCI 182 5TC, after opening at $46,087, drifted lower to $45,759 by Friday, despite improving conditions across two of the three main trading regions.",
+      "keywords": [
+        "capesize",
+        "china",
+        "brazil",
+        "atlantic",
+        "pacific",
+        "west_africa",
+        "support",
+        "activity"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 233,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__s02_panamax_kamsarmax",
+      "doc_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry",
+      "parent_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__root",
+      "title": "Panamax-Kamsarmax",
+      "section_path": [
+        "Panamax-Kamsarmax"
+      ],
+      "section_path_text": "Panamax-Kamsarmax",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "The Panamax market continued to lose momentum as the week progressed, with the P5TC retreating amid softer conditions in both basins. Atlantic sentiment remained subdued, with owners showing greater flexibility ahead of Christmas.",
+      "keywords": [
+        "panamax",
+        "china",
+        "brazil",
+        "australia",
+        "atlantic",
+        "pacific",
+        "europe",
+        "india"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 310,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__s03_ultramax_supramax",
+      "doc_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry",
+      "parent_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__root",
+      "title": "Ultramax/Supramax",
+      "section_path": [
+        "Ultramax/Supramax"
+      ],
+      "section_path_text": "Ultramax/Supramax",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "A generally subdued week, with rates coming under significant pressure in some areas towards the close. The only bright spot was the East Mediterranean, which witnessed increased demand to West Africa and backhauls, with a 62,000-dwt fixed to Barranquilla at $19,500.",
+      "keywords": [
+        "china",
+        "atlantic",
+        "pacific",
+        "west_africa",
+        "europe",
+        "india",
+        "us_gulf",
+        "singapore"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 330,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__s04_handysize",
+      "doc_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry",
+      "parent_id": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry__root",
+      "title": "Handysize",
+      "section_path": [
+        "Handysize"
+      ],
+      "section_path_text": "Handysize",
+      "level": 1,
+      "ordinal": 4,
+      "summary": "It has been a more subdued week, with market activity slowing as many participants wind down ahead of the festive period. Rates generally held around last-done levels or slightly below, although the US Gulf saw its recent bull run come to an end.",
+      "keywords": [
+        "china",
+        "pacific",
+        "europe",
+        "us_gulf",
+        "dwt",
+        "fixed",
+        "modern",
+        "open"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 280,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

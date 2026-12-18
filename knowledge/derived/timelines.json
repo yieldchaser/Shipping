@@ -5483,10 +5483,10 @@
   "2026-W51": {
     "breakwave_drybulk": null,
     "breakwave_tankers": "breakwave_tankers_2026-12-15",
-    "baltic_dry": null,
-    "baltic_tanker": null,
-    "baltic_gas": null,
-    "baltic_container": null,
-    "baltic_ningbo": null
+    "baltic_dry": "baltic_dry_2026-12-18_2026_12_18_w51_bulk_report_week_51_dry",
+    "baltic_tanker": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker",
+    "baltic_gas": "baltic_gas_2026-12-18_2026_12_18_w51_gas_report_week_51_gas",
+    "baltic_container": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container",
+    "baltic_ningbo": "baltic_ningbo_2026-12-18_2026_12_18_ningbo_containerised_freight_index_18122_ningbo"
   }
 }

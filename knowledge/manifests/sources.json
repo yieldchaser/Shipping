@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-17T16:38:05Z",
+  "generated_at": "2026-12-18T16:30:01Z",
   "counts": {
     "breakwave": {
       "drybulk": 216,
       "tankers": 86
     },
     "baltic": {
-      "dry": 654,
-      "tanker": 656,
-      "gas": 266,
-      "container": 146,
-      "ningbo": 557
+      "dry": 655,
+      "tanker": 657,
+      "gas": 267,
+      "container": 147,
+      "ningbo": 558
     },
     "breakwave_insights": {
-      "insights": 3303
+      "insights": 3304
     },
     "hellenic": {
       "dry_charter": 291,

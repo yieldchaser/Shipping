@@ -1,0 +1,62 @@
+{
+  "node_id": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container__root",
+  "doc_id": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container",
+  "parent_id": null,
+  "title": "Container Report - Week 51",
+  "section_path": [
+    "Container Report - Week 51"
+  ],
+  "section_path_text": "Container Report - Week 51",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Container\nLiner rates showed mixed movements over the past week, with some trade routes remaining flat while others recorded increases. The FBX Weighted Average rose by 196 points to 3,706 at the end of this week. The key transpacific trade lane from Asia to the US West Coast (FBX01) saw rates increase by USD624 to USD7,225 per FEU.",
+  "keywords": [
+    "container",
+    "pacific",
+    "europe",
+    "per",
+    "feu.",
+    "asia",
+    "coast",
+    "east",
+    "trade",
+    "end",
+    "flat",
+    "increase"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 231,
+  "source_path": "reports/baltic/container/2026/2026-12-18_W51_container-report-week-51_container.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container__s01_container",
+      "doc_id": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container",
+      "parent_id": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container__root",
+      "title": "Container",
+      "section_path": [
+        "Container"
+      ],
+      "section_path_text": "Container",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Liner rates showed mixed movements over the past week, with some trade routes remaining flat while others recorded increases. The FBX Weighted Average rose by 196 points to 3,706 at the end of this week.",
+      "keywords": [
+        "pacific",
+        "europe",
+        "per",
+        "feu.",
+        "asia",
+        "coast",
+        "east",
+        "trade"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 229,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

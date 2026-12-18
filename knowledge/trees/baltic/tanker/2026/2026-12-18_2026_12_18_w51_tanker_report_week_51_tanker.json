@@ -1,0 +1,146 @@
+{
+  "node_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__root",
+  "doc_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker",
+  "parent_id": null,
+  "title": "Tanker report - Week 51",
+  "section_path": [
+    "Tanker report - Week 51"
+  ],
+  "section_path_text": "Tanker report - Week 51",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Clean\nLR2\nThe TC1 75kt MEG/Japan index edged up by four points this week to WS1079, with the corresponding Baltic round-trip TCE gaining $2,800 to $319,400/day. For the TC20 90kt MEG/UK-Continent run, the index increased by $100,000 to $19.98 million, corresponding to $316,600/day on Baltic round trip. The TC15 80kt Mediterranean/East index climbed by $46,000 to $9.36 million, with the Baltic round-trip TCE rising by $2,100 to $85,300/day.",
+  "keywords": [
+    "handysize",
+    "vlcc",
+    "suezmax",
+    "aframax",
+    "china",
+    "atlantic",
+    "pacific",
+    "meg",
+    "west_africa",
+    "europe",
+    "us_gulf",
+    "japan"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1296,
+  "source_path": "reports/baltic/tanker/2026/2026-12-18_W51_tanker-report-week-51_tanker.html",
+  "source_url": null,
+  "children": [
+    {
+      "node_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__s01_clean",
+      "doc_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker",
+      "parent_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__root",
+      "title": "Clean",
+      "section_path": [
+        "Clean"
+      ],
+      "section_path_text": "Clean",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "LR2\nThe TC1 75kt MEG/Japan index edged up by four points this week to WS1079, with the corresponding Baltic round-trip TCE gaining $2,800 to $319,400/day. For the TC20 90kt MEG/UK-Continent run, the index increased by $100,000 to $19.98 million, corresponding to $316,600/day on Baltic round trip.",
+      "keywords": [
+        "handysize",
+        "atlantic",
+        "meg",
+        "europe",
+        "us_gulf",
+        "japan",
+        "day.",
+        "tce"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 532,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__s02_vlcc",
+      "doc_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker",
+      "parent_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__root",
+      "title": "VLCC",
+      "section_path": [
+        "VLCC"
+      ],
+      "section_path_text": "VLCC",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "VLCC rates on the Baltic Exchange routes continued to decline this week as limited activity resulted in a build-up of available tonnage across all regions. The TD3C route (270,000 mt Middle East Gulf/China) fell by 121.5 points over the week to WS685.63, producing a daily round-trip TCE of $717,338 for the standard Baltic VLCC.",
+      "keywords": [
+        "vlcc",
+        "china",
+        "atlantic",
+        "meg",
+        "west_africa",
+        "us_gulf",
+        "round-trip",
+        "tce"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 203,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__s03_suezmax",
+      "doc_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker",
+      "parent_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__root",
+      "title": "Suezmax",
+      "section_path": [
+        "Suezmax"
+      ],
+      "section_path_text": "Suezmax",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "Rates fell heavily across the Baltic Exchange routes this week, with the Black Sea being the exception. The rate for the 130,000 mt Nigeria/UK Continent voyage (TD20) lost 100 points to WS322.22, giving a daily round-trip TCE of about $165,000.",
+      "keywords": [
+        "europe",
+        "round-trip",
+        "tce",
+        "daily",
+        "fell",
+        "points",
+        "route",
+        "black"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 197,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__s04_aframax",
+      "doc_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker",
+      "parent_id": "baltic_tanker_2026-12-18_2026_12_18_w51_tanker_report_week_51_tanker__root",
+      "title": "Aframax",
+      "section_path": [
+        "Aframax"
+      ],
+      "section_path_text": "Aframax",
+      "level": 1,
+      "ordinal": 4,
+      "summary": "In the North Sea, the rate for the 80,000 mt Cross-UK Continent route (TD7) fell 27.5 points to just below WS371, giving a daily round-trip TCE of below $277,400, basis Hound Point/Wilhelmshaven. In the Mediterranean, the rate for the 80,000 mt Cross-Mediterranean route (TD19) lost another 56 points to WS465.89.",
+      "keywords": [
+        "china",
+        "pacific",
+        "europe",
+        "us_gulf",
+        "crude_oil",
+        "route",
+        "round-trip",
+        "tce"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 351,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}
