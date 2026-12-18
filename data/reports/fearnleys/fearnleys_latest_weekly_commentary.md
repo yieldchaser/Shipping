@@ -3,14 +3,14 @@ title: "Fearnleys Weekly Broker Commentary - Week 51, 2026"
 source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 51
-date_range: "2026-12-16 to 2026-12-16"
-comments_count: 8
+date_range: "2026-12-16 to 2026-12-18"
+comments_count: 9
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-18 14:03:06"
+generated_at: "2026-12-18 21:17:40"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 51, 2026
-*Coverage Period: 2026-12-16 to 2026-12-16 | Total Notes: 8*
+*Coverage Period: 2026-12-16 to 2026-12-18 | Total Notes: 9*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 51 (2026).
@@ -72,6 +72,15 @@ Requirements continue to emerge across all basins, although rates remain under p
 ---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
+### SnP Weekly Comment
+**Date:** 2026-12-18 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+Following a rollercoaster year, the tanker market is closing out 2026 in a subdued fashion. It was this time last year that MSC/Sinokor were executing the first wave of purchases that helped them corner the VLCC market, whilst being the catalyst to fundamentally reprice the sector ahead of this year's black swan event (US lead bombing campaign of Iran). Brokers on high alert for something similar this December will likely be disappointed, as crude buying interest has cooled in recent months, with many feeling we have seen the peak in values and earnings. There seems to be a healthy amount of interest on the product side still, with SEAWAYS MUSE/OAK (51k dwt STX 2009) selling for USD 56.4M en bloc, which will help price a number of candidates on the market in this age range. 
+
+Dry is keeping with recent times, with good liquidity and strong values. Given the majority of transactions are taking place around the 15-year-old range, it seems this is the cut off where owners are more open to realise profits and lock in these high prices. One could argue this cut off used to be closer to the 10-year-old mark, but recent high sustained markets and lack of available modern tonnage has pushed this closer to 15-year-old. Clearly though there is still plenty of confidence in this market, with plenty of competition on each unit. There were a reported 4 buyers on Kamsarmax SHANDONG FU YOU (81k dwt Jiangsu Jinling 2018) which sold for USD 27.52M via auction.
+
+---
+
 ### Chartering Weekly Comment
 **Date:** 2026-12-16 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
 

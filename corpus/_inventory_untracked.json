@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3014,
-      "untracked_bytes": 2297541071
+      "untracked_files": 3015,
+      "untracked_bytes": 2297543152
     },
     {
       "path": "corpus/02-hellenic",
@@ -7301,6 +7301,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/snp/2026/2026-12-11_snp_59916466.md",
       "bytes": 1814,
       "sha256": "f105e3e7628ff6699157820e3664da8eb6529aedd91886621091a960bb9cf159"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/snp/2026/2026-12-18_snp_94a73e75.md",
+      "bytes": 2081,
+      "sha256": "be909c1447dd356f4c01afb459978351a2bcedf6c4334bedbefcd6fd1cd0b2b7"
     },
     {
       "path": "corpus/01-brokers/fearnleys/voice/suezmax/2026/2026-10-07_suezmax_90cee00b.md",
