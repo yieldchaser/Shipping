@@ -12,8 +12,8 @@
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 15,
-      "untracked_bytes": 2301482
+      "untracked_files": 9,
+      "untracked_bytes": 2035986
     },
     {
       "path": "corpus/04-poten",
@@ -34,11 +34,6 @@
       "path": "corpus/07-signal",
       "untracked_files": 298,
       "untracked_bytes": 174706385
-    },
-    {
-      "path": "corpus/08-baltic",
-      "untracked_files": 10,
-      "untracked_bytes": 45074
     },
     {
       "path": "corpus/09-ppa",
@@ -35408,16 +35403,6 @@
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
     },
     {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-18_china-sees-crude-stockbuild-in-novemberis-it-sustainable.html",
-      "bytes": 10508,
-      "sha256": "2304de6756d1d339c86d975b76002702c7d906d940d695d97402b2a85b9fff81"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-18_china-sees-crude-stockbuild-in-novemberis-it-sustainable.md",
-      "bytes": 10963,
-      "sha256": "631a7fefba7d7e778fc18012dce61332d214909c56b7dc774709c69ae271b662"
-    },
-    {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
       "bytes": 69365,
       "sha256": "9848c9a3aaba37a9e84f8cd2263fff62c7771135c466216f51114381d1621e5f"
@@ -35461,26 +35446,6 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-18_china-sees-crude-stockbuild-in-novemberis-it-sustainable_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_1367cf2801ff.png",
-      "bytes": 77490,
-      "sha256": "90035bc8b57f68df8f97f51ab3311709f9d988dc9d786efd0542139a1b09509c"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-18_china-sees-crude-stockbuild-in-novemberis-it-sustainable_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_80632c41a5ea.png",
-      "bytes": 54100,
-      "sha256": "cb40b4e30040d656b67017aa33dc71f9929736f994407079b85fd776aaf50024"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-18_china-sees-crude-stockbuild-in-novemberis-it-sustainable_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_a0177b7fd052.png",
-      "bytes": 73627,
-      "sha256": "3a331199005c57e4703c5a1d83ccb336c8869034d05d1c81ccfd267bf875435a"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-18_china-sees-crude-stockbuild-in-novemberis-it-sustainable_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_a6f0dcac1ae1.png",
-      "bytes": 38808,
-      "sha256": "ed44ce140db4d10be35a0f490d1a0f064927253aebe49f291b8389fa7a2c52c1"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
@@ -43841,56 +43806,6 @@
       "path": "corpus/07-signal/images/6aab9b1af1afff7802ecc95b_Weeklies (Tanker & Dry).png",
       "bytes": 1548138,
       "sha256": "85b4a55553187dc53bebf16853fd14f226ba445c55f28d3b698e48b7abf032de"
-    },
-    {
-      "path": "corpus/08-baltic/container/2026/2026-12-18_W51_container-report-week-51_container.html",
-      "bytes": 2972,
-      "sha256": "74f1d961fe9f838312ccbae1d5ed1ec6e15922578eaa7a1c014c6df78dd93378"
-    },
-    {
-      "path": "corpus/08-baltic/container/2026/2026-12-18_W51_container-report-week-51_container.md",
-      "bytes": 1875,
-      "sha256": "9cd0ab703d22c246ab14641ca2b2b5dbc8fd13fb6fdcab047892b3a1aec5a2ca"
-    },
-    {
-      "path": "corpus/08-baltic/dry/2026/2026-12-18_W51_bulk-report-week-51_dry.html",
-      "bytes": 7296,
-      "sha256": "50d657562f40401c114481a81f4abf1718cd7c4f453375e99573cb5c57e28d63"
-    },
-    {
-      "path": "corpus/08-baltic/dry/2026/2026-12-18_W51_bulk-report-week-51_dry.md",
-      "bytes": 6171,
-      "sha256": "fc46fc137b9f95136527db62bb66fc35eb6788edc6a5966d0a818ee1e002b65a"
-    },
-    {
-      "path": "corpus/08-baltic/gas/2026/2026-12-18_W51_gas-report-week-51_gas.html",
-      "bytes": 3962,
-      "sha256": "1a263b3fdbdcef5c0c84363ea1dcb49883c26eb1c4892d49b8b7aeff903b7351"
-    },
-    {
-      "path": "corpus/08-baltic/gas/2026/2026-12-18_W51_gas-report-week-51_gas.md",
-      "bytes": 2815,
-      "sha256": "5d489db0b0dd5e598ee4157546e5d3b7ac1bebe54822ad1d84b8a027e04a0e02"
-    },
-    {
-      "path": "corpus/08-baltic/ningbo/2026/2026-12-18_ningbo-containerised-freight-index-18122_ningbo.html",
-      "bytes": 4951,
-      "sha256": "2ffc40a35943f75a56a0fb47a5292f0f7e515e62dbd14de622c8690750969184"
-    },
-    {
-      "path": "corpus/08-baltic/ningbo/2026/2026-12-18_ningbo-containerised-freight-index-18122_ningbo.md",
-      "bytes": 3134,
-      "sha256": "34581b91f2e1f1737a3bf36583a89c3a68879dbe9a7b5526cca81cf9a68187d2"
-    },
-    {
-      "path": "corpus/08-baltic/tanker/2026/2026-12-18_W51_tanker-report-week-51_tanker.html",
-      "bytes": 6547,
-      "sha256": "780c4d2d021875eb1c636ec43f20e6fbecff052f17d4ca69dff599394fe25094"
-    },
-    {
-      "path": "corpus/08-baltic/tanker/2026/2026-12-18_W51_tanker-report-week-51_tanker.md",
-      "bytes": 5351,
-      "sha256": "55c60d61c089a4f8016421bda76ae5cdfc9aa7de827caefb21e765bafe9004ca"
     },
     {
       "path": "corpus/09-ppa/_root_pdfs/dampier_2026_june.pdf",
