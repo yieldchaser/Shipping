@@ -6,7 +6,7 @@ week: 4
 date_range: "2021-01-25 to 2021-01-27"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-17 21:27:02"
+generated_at: "2026-12-18 14:03:00"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 04, 2021
