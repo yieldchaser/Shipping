@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 14:03:44Z",
+  "updated_at": "2026-12-18 16:22:12Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -894,7 +894,7 @@
     {
       "file": "baltic_ncfi_series.csv",
       "target_metric": "Ningbo Containerised Freight Index (NCFI) weekly route benchmark index values and WoW changes",
-      "rows": 2072,
+      "rows": 2076,
       "columns": [
         "issue_date",
         "year",
@@ -910,7 +910,7 @@
     {
       "file": "baltic_reports_metadata.csv",
       "target_metric": "Baltic Exchange market reports metadata and catalog across 5 sectors (2015-2026)",
-      "rows": 2279,
+      "rows": 2284,
       "columns": [
         "issue_date",
         "year",
@@ -1214,7 +1214,7 @@
     {
       "file": "breakwave_insights_metadata.csv",
       "target_metric": "Breakwave Insights articles catalog, image references, tags, and full text metadata",
-      "rows": 3303,
+      "rows": 3304,
       "columns": [
         "issue_date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 719886,
+  "total_master_stacked_rows": 719896,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 719886,
+  "total_stacked_rows": 719896,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720191,
+  "total_rows_extracted": 720201,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 612,
     "advanced_shipping_demolition_series.csv": 2088,
@@ -3966,8 +3966,8 @@
     "athenian_indicative_demolition_series.csv": 3172,
     "athenian_market_commentary_series.csv": 6,
     "athenian_yearly_demolition_volume_series.csv": 4218,
-    "baltic_ncfi_series.csv": 2072,
-    "baltic_reports_metadata.csv": 2279,
+    "baltic_ncfi_series.csv": 2076,
+    "baltic_reports_metadata.csv": 2284,
     "bancosta_commodities_series.csv": 8789,
     "bancosta_container_fixtures_series.csv": 973,
     "bancosta_demolition_series.csv": 1089,
@@ -3983,7 +3983,7 @@
     "best_oasis_exchange_rates_series.csv": 178,
     "best_oasis_market_commentary_series.csv": 1080,
     "breakwave_fundamentals_series.csv": 3470,
-    "breakwave_insights_metadata.csv": 3303,
+    "breakwave_insights_metadata.csv": 3304,
     "carriers_bda_series.csv": 423,
     "carriers_bspa_series.csv": 863,
     "carriers_demolition_series.csv": 175,

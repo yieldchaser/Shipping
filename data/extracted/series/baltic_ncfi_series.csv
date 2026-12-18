@@ -2071,3 +2071,7 @@ issue_date,year,week,route,index_current,index_prev,weekly_change_pct,source_fil
 2026-12-11,2026,50,Ningbo - Europe,1983.19,1739.04,14.04,corpus/08-baltic/ningbo/2026/2026-12-11_ningbo-containerised-freight-index-11122_ningbo.html
 2026-12-11,2026,50,Ningbo - Middle East,6130.14,6134.59,-0.51,corpus/08-baltic/ningbo/2026/2026-12-11_ningbo-containerised-freight-index-11122_ningbo.html
 2026-12-11,2026,50,Ningbo - West Mediterranean,3032.4,2659.63,14.02,corpus/08-baltic/ningbo/2026/2026-12-11_ningbo-containerised-freight-index-11122_ningbo.html
+2026-12-18,2026,51,Ningbo - East Mediterranean,2484.97,2480.7,0.17,corpus/08-baltic/ningbo/2026/2026-12-18_ningbo-containerised-freight-index-18122_ningbo.html
+2026-12-18,2026,51,Ningbo - Europe,2021.76,1983.19,1.94,corpus/08-baltic/ningbo/2026/2026-12-18_ningbo-containerised-freight-index-18122_ningbo.html
+2026-12-18,2026,51,Ningbo - Middle East,6249.8,6130.14,2.4,corpus/08-baltic/ningbo/2026/2026-12-18_ningbo-containerised-freight-index-18122_ningbo.html
+2026-12-18,2026,51,Ningbo - West Mediterranean,3041.7,3032.4,0.31,corpus/08-baltic/ningbo/2026/2026-12-18_ningbo-containerised-freight-index-18122_ningbo.html
