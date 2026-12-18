@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-18T21:55:24.515899+00:00",
+  "updated_at_utc": "2026-12-18T22:41:58.401441+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -10,7 +10,7 @@
       "change_percent": 0.8316,
       "regular_market_day_high": 14.55,
       "regular_market_day_low": 14.38,
-      "regular_market_volume": 43594,
+      "regular_market_volume": 43601,
       "market_time_utc": "2026-12-18T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",
@@ -27,7 +27,7 @@
       "change_percent": 3.2068,
       "regular_market_day_high": 655.06,
       "regular_market_day_low": 640.93,
-      "regular_market_volume": 34816,
+      "regular_market_volume": 34916,
       "market_time_utc": "2026-12-18T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",

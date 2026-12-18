@@ -70,29 +70,29 @@
       "publisher": "Agora Shipbroking",
       "category_id": "broker_agora",
       "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
-      "latest_raw_date": "2026-12-11",
-      "latest_md_date": "2026-12-10",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-18",
+      "latest_md_date": "2026-12-17",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-11 (7d)",
+          "detail": "newest raw 2026-12-18 (0d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-11 (7d)",
+          "detail": "newest MD 2026-12-18 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "agora_11_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.md, 40 recent MDs"
+          "extra": "agora_18_12_2026_agora_shipbroking_corporation_snapshot_of_commercial_indicator.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "agora_indicators_series: 2026-12-11",
+          "detail": "agora_indicators_series: 2026-12-18",
           "extra": "1 series ok"
         }
       },
@@ -838,19 +838,19 @@
       "publisher": "Signal Ocean (Fleet Telemetry & Monitors)",
       "category_id": "signal",
       "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
-      "latest_raw_date": "2026-12-11",
-      "latest_md_date": "2026-12-11",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-17",
+      "latest_md_date": "2026-12-17",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-11 (7d)",
+          "detail": "newest raw 2026-12-17 (1d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-11 (7d)",
+          "detail": "newest MD 2026-12-17 (1d)",
           "extra": "cadence Weekly"
         },
         "tables": {
