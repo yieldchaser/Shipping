@@ -1,0 +1,90 @@
+{
+  "node_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23__root",
+  "doc_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23",
+  "parent_id": null,
+  "title": "CLARKSONS HELLAS - SnP WEEKLY",
+  "section_path": [
+    "CLARKSONS HELLAS - SnP WEEKLY"
+  ],
+  "section_path_text": "CLARKSONS HELLAS - SnP WEEKLY",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nAs the year draws to a close, 2026 has proven exceptional for Greek owners on both sides of the S&P market. On the selling side, Greek ownershave raised around $7.3bn from more than 115 tanker sales so far this year. Much of this came from Sinokor/MSC's VLCC buying spree early in the year, followed by Middle Eastern buyers paying record prices for prompt tonnage to keep their exports moving.",
+  "keywords": [
+    "capesize",
+    "panamax",
+    "supramax",
+    "handysize",
+    "vlcc",
+    "suezmax",
+    "aframax",
+    "container",
+    "china",
+    "japan",
+    "iron_ore",
+    "grain"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 3723,
+  "source_path": "reports/hellenic/shipbuilding/2026/2026-12-18_clarksons-hellas-snp-weekly-23.html",
+  "source_url": "https://www.hellenicshippingnews.com/clarksons-hellas-snp-weekly-23",
+  "children": [
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23__s01_main",
+      "doc_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23",
+      "parent_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "As the year draws to a close, 2026 has proven exceptional for Greek owners on both sides of the S&P market. On the selling side, Greek ownershave raised around $7.3bn from more than 115 tanker sales so far this year.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "supramax",
+        "handysize",
+        "vlcc",
+        "suezmax",
+        "aframax",
+        "container"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 1167,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23__s02_linked_asset_2026_12_18_clarksons_hellas_snp_weekly_23_weekly_sales_18th_december_2026_805a62ab40cc_pdf",
+      "doc_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23",
+      "parent_id": "hellenic_shipbuilding_2026-12-18_2026_12_18_clarksons_hellas_snp_weekly_23__root",
+      "title": "Linked asset: 2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/shipbuilding/pdfs/2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf\n\n### Clarkson Hellas Ltd. # Desk Talk\n\nAs the year draws to a close, 2026 has proven exceptional for Greek owners on both sides of the S&P market.",
+      "keywords": [
+        "capesize",
+        "panamax",
+        "supramax",
+        "handysize",
+        "vlcc",
+        "suezmax",
+        "aframax",
+        "container"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 2511,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

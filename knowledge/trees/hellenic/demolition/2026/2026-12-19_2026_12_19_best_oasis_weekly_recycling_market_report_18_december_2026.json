@@ -1,0 +1,90 @@
+{
+  "node_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026__root",
+  "doc_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026",
+  "parent_id": null,
+  "title": "Best Oasis Weekly Recycling Market Report, 18 December 2026",
+  "section_path": [
+    "Best Oasis Weekly Recycling Market Report, 18 December 2026"
+  ],
+  "section_path_text": "Best Oasis Weekly Recycling Market Report, 18 December 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nThe Indian ship recycling market remains upbeat this week, supported by an improvement in exchange rate conditions and positive market\nSource: Best Oasis Limited\n\nLinked asset: 2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf\nSource asset: reports/hellenic/demolition/pdfs/2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf\n\n# WEEKLY SHIP RECYCLING REPORT\n\n## ( 12 DECEMBER - 18 DECEMBER ) 2026\n\n## OUR OFFICES\n\n**Scan to view the Tide Table**\n\n**Head Office:** 3201, Saba Tower 1, Cluster E, Jumeirah Lake Towers, Dubai, U.A.E **Contact**: +971 4575 4667 **Visit** : www.best-oasis.com **Email**: bol@bol.ae\n\n||MARKET SUMMARY INDIA|||\n|---|---|---|---|\n|||BANGLADESH|improvement in exchange rate conditions and positive market sentiment. A sanctioned VLCC has arrived in India for recycling.|\n|The|steel demand. domestic conditions.|increase TURKIYE steel demand,|infrastructure projects anticipated to commence.",
+  "keywords": [
+    "vlcc",
+    "china",
+    "europe",
+    "india",
+    "crude_oil",
+    "steel",
+    "recycling",
+    "ship",
+    "undisclosed",
+    "as-is",
+    "previous",
+    "remains"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1167,
+  "source_path": "reports/hellenic/demolition/2026/2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026.html",
+  "source_url": "https://www.hellenicshippingnews.com/best-oasis-weekly-recycling-market-report-18-december-2026",
+  "children": [
+    {
+      "node_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026__s01_main",
+      "doc_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026",
+      "parent_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "The Indian ship recycling market remains upbeat this week, supported by an improvement in exchange rate conditions and positive market\nSource: Best Oasis Limited",
+      "keywords": [
+        "india",
+        "best",
+        "conditions",
+        "improvement",
+        "indian",
+        "limited",
+        "oasis",
+        "positive"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 27,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026__s02_linked_asset_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026_weekly_ship_recycling_report_12_dece_d6ce9d482ebc_pdf",
+      "doc_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026",
+      "parent_id": "hellenic_demolition_2026-12-19_2026_12_19_best_oasis_weekly_recycling_market_report_18_december_2026__root",
+      "title": "Linked asset: 2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/demolition/pdfs/2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf\n\n# WEEKLY SHIP RECYCLING REPORT\n\n## ( 12 DECEMBER - 18 DECEMBER ) 2026\n\n## OUR OFFICES\n\n**Scan to view the Tide Table**\n\n**Head Office:** 3201, Saba Tower 1, Cluster E, Jumeirah Lake Towers, Dubai, U.A.E **Contact**: +971 4575 4667 **Visit** : www.best-oasis.com **Email**: bol@bol.ae\n\n||MARKET SUMMARY INDIA|||\n|---|---|---|---|\n|||BANGLADESH|improvement in exchange rate conditions and positive market sentiment. A sanctioned VLCC has arrived in India for recycling.|\n|The|steel demand.",
+      "keywords": [
+        "vlcc",
+        "china",
+        "europe",
+        "india",
+        "crude_oil",
+        "steel",
+        "recycling",
+        "ship"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 1089,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}
