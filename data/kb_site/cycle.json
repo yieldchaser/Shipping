@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18 11:01:37.070676",
+ "generated_utc": "2026-12-19 10:33:26.672882",
  "schema": "cycle_compass_v1",
  "method": "turning points: rolling 52w min/max + >=30% fwd 13w move, same-type >=52w apart; features point-in-time; primary signal is a rule-based z-score blend (expanding mean/std, direction-coded feature priors, sigmoid-calibrated); walk-forward logistic regression (annual retrain, train on past only) is blended 50/50 ONLY when the training sample has >=15 labelled troughs AND peaks (none do today), else pure z-blend; P(trough/peak within +/- 8 weeks); zone: Accumulate >=0.60, Distribute >=0.60, else Hold; zone_prob is the probability behind the call and borderline flags |P-0.60|<=0.05; lead_lag_weeks >0 means the signal led the turn",
  "turn_window_weeks": 8,
@@ -11,12 +11,12 @@
    "label": "Aframax",
    "model_used": "z-blend",
    "zone": "Distribute",
-   "zone_prob": 0.608,
+   "zone_prob": 0.607,
    "zone_signal": "peak",
-   "distance_to_cut": 0.008,
+   "distance_to_cut": 0.007,
    "borderline": true,
-   "P_trough": 0.392,
-   "P_peak": 0.608,
+   "P_trough": 0.393,
+   "P_peak": 0.607,
    "drivers": [
     "d2mom low",
     "mom26 high",
@@ -768,7 +768,7 @@
      0.564,
      0.579,
      0.374,
-     0.392
+     0.393
     ],
     "P_peak": [
      0.526,
@@ -1031,7 +1031,7 @@
      0.436,
      0.421,
      0.626,
-     0.608
+     0.607
     ],
     "zone": [
      "Hold",
@@ -1302,12 +1302,12 @@
    "label": "All Shipping",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.577,
+   "zone_prob": 0.585,
    "zone_signal": "peak",
-   "distance_to_cut": -0.023,
+   "distance_to_cut": -0.015,
    "borderline": true,
-   "P_trough": 0.423,
-   "P_peak": 0.577,
+   "P_trough": 0.415,
+   "P_peak": 0.585,
    "drivers": [
     "positioning low",
     "rate_level high",
@@ -2161,7 +2161,7 @@
      0.388,
      0.429,
      0.418,
-     0.423
+     0.415
     ],
     "P_peak": [
      0.629,
@@ -2424,7 +2424,7 @@
      0.612,
      0.571,
      0.582,
-     0.577
+     0.585
     ],
     "zone": [
      "Distribute",
@@ -2695,12 +2695,12 @@
    "label": "Capesize",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.59,
+   "zone_prob": 0.599,
    "zone_signal": "peak",
-   "distance_to_cut": -0.01,
+   "distance_to_cut": -0.001,
    "borderline": true,
-   "P_trough": 0.41,
-   "P_peak": 0.59,
+   "P_trough": 0.401,
+   "P_peak": 0.599,
    "drivers": [
     "rate_level high",
     "positioning low",
@@ -3665,7 +3665,7 @@
      0.371,
      0.388,
      0.403,
-     0.41
+     0.401
     ],
     "P_peak": [
      0.644,
@@ -3917,7 +3917,7 @@
      0.629,
      0.612,
      0.597,
-     0.59
+     0.599
     ],
     "zone": [
      "Distribute",
@@ -4834,16 +4834,16 @@
    "label": "Dry Bulk",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.588,
+   "zone_prob": 0.597,
    "zone_signal": "peak",
-   "distance_to_cut": -0.012,
+   "distance_to_cut": -0.003,
    "borderline": true,
-   "P_trough": 0.412,
-   "P_peak": 0.588,
+   "P_trough": 0.403,
+   "P_peak": 0.597,
    "drivers": [
     "positioning low",
     "term high",
-    "bdry_prem low"
+    "rate_level high"
    ],
    "turning_points": {
     "troughs": [
@@ -5887,7 +5887,7 @@
      0.398,
      0.413,
      0.417,
-     0.412
+     0.403
     ],
     "P_peak": [
      0.662,
@@ -6150,7 +6150,7 @@
      0.602,
      0.587,
      0.583,
-     0.588
+     0.597
     ],
     "zone": [
      "Distribute",
@@ -7789,16 +7789,16 @@
    "label": "Handysize",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.524,
+   "zone_prob": 0.534,
    "zone_signal": "peak",
-   "distance_to_cut": -0.076,
+   "distance_to_cut": -0.066,
    "borderline": false,
-   "P_trough": 0.476,
-   "P_peak": 0.524,
+   "P_trough": 0.466,
+   "P_peak": 0.534,
    "drivers": [
     "positioning low",
-    "bdry_prem low",
-    "rate_level high"
+    "rate_level high",
+    "score high"
    ],
    "turning_points": {
     "troughs": [
@@ -8599,7 +8599,7 @@
      0.427,
      0.471,
      0.481,
-     0.476
+     0.466
     ],
     "P_peak": [
      0.63,
@@ -8859,7 +8859,7 @@
      0.573,
      0.529,
      0.519,
-     0.524
+     0.534
     ],
     "zone": [
      "Distribute",
@@ -11907,16 +11907,16 @@
    "label": "Panamax",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.564,
+   "zone_prob": 0.573,
    "zone_signal": "peak",
-   "distance_to_cut": -0.036,
+   "distance_to_cut": -0.027,
    "borderline": true,
-   "P_trough": 0.436,
-   "P_peak": 0.564,
+   "P_trough": 0.427,
+   "P_peak": 0.573,
    "drivers": [
     "positioning low",
     "cargo low",
-    "bdry_prem low"
+    "term high"
    ],
    "turning_points": {
     "troughs": [
@@ -12774,7 +12774,7 @@
      0.458,
      0.449,
      0.46,
-     0.436
+     0.427
     ],
     "P_peak": [
      0.648,
@@ -13024,7 +13024,7 @@
      0.542,
      0.551,
      0.54,
-     0.564
+     0.573
     ],
     "zone": [
      "Distribute",
@@ -13282,16 +13282,16 @@
    "label": "Suezmax",
    "model_used": "z-blend",
    "zone": "Distribute",
-   "zone_prob": 0.65,
+   "zone_prob": 0.64,
    "zone_signal": "peak",
-   "distance_to_cut": 0.05,
-   "borderline": false,
-   "P_trough": 0.35,
-   "P_peak": 0.65,
+   "distance_to_cut": 0.04,
+   "borderline": true,
+   "P_trough": 0.36,
+   "P_peak": 0.64,
    "drivers": [
     "d2mom low",
-    "mom26 high",
-    "term high"
+    "term high",
+    "positioning low"
    ],
    "turning_points": {
     "troughs": [
@@ -13302,12 +13302,13 @@
     "peaks": [
      "2019-10-11",
      "2022-04-08",
-     "2025-04-25"
+     "2025-04-25",
+     "2026-09-18"
     ]
    },
    "backtest": {
     "n_troughs": 3,
-    "n_peaks": 3,
+    "n_peaks": 4,
     "signal_hits_trough": [
      {
       "signal": "2025-01-03",
@@ -13320,6 +13321,11 @@
       "signal": "2022-05-27",
       "turn": "2022-04-08",
       "lead_lag_weeks": -7.0
+     },
+     {
+      "signal": "2026-08-14",
+      "turn": "2026-09-18",
+      "lead_lag_weeks": 5.0
      }
     ],
     "pending_signals": [
@@ -13340,10 +13346,9 @@
      "2025-12-12",
      "2026-01-09",
      "2026-05-15",
-     "2026-06-05",
-     "2026-08-14"
+     "2026-06-05"
     ],
-    "false_alarms_per_year": 1.9,
+    "false_alarms_per_year": 1.7,
     "fwd_6m_after_accumulate_avg_pct": -7.1,
     "fwd_6m_after_distribute_avg_pct": 37.2,
     "accumulate_signals": [
@@ -13972,7 +13977,7 @@
      0.437,
      0.414,
      0.346,
-     0.35
+     0.36
     ],
     "P_peak": [
      0.51,
@@ -14235,7 +14240,7 @@
      0.563,
      0.586,
      0.654,
-     0.65
+     0.64
     ],
     "zone": [
      "Hold",
@@ -14506,12 +14511,12 @@
    "label": "Supramax",
    "model_used": "z-blend",
    "zone": "Hold",
-   "zone_prob": 0.565,
+   "zone_prob": 0.573,
    "zone_signal": "peak",
-   "distance_to_cut": -0.035,
+   "distance_to_cut": -0.027,
    "borderline": true,
-   "P_trough": 0.435,
-   "P_peak": 0.565,
+   "P_trough": 0.427,
+   "P_peak": 0.573,
    "drivers": [
     "cargo low",
     "term high",
@@ -14718,7 +14723,7 @@
       },
       {
        "date": "2026-06-19",
-       "fwd_6m": 21.694038851225493,
+       "fwd_6m": 24.719107050892752,
        "fwd_12m": null
       },
       {
@@ -15248,7 +15253,7 @@
      0.409,
      0.451,
      0.438,
-     0.435
+     0.427
     ],
     "P_peak": [
      0.684,
@@ -15498,7 +15503,7 @@
      0.591,
      0.549,
      0.562,
-     0.565
+     0.573
     ],
     "zone": [
      "Distribute",
@@ -15756,12 +15761,12 @@
    "label": "Tanker",
    "model_used": "z-blend",
    "zone": "Distribute",
-   "zone_prob": 0.628,
+   "zone_prob": 0.625,
    "zone_signal": "peak",
-   "distance_to_cut": 0.028,
+   "distance_to_cut": 0.025,
    "borderline": true,
-   "P_trough": 0.372,
-   "P_peak": 0.628,
+   "P_trough": 0.375,
+   "P_peak": 0.625,
    "drivers": [
     "rate_level high",
     "positioning low",
@@ -16590,7 +16595,7 @@
      0.409,
      0.408,
      0.366,
-     0.372
+     0.375
     ],
     "P_peak": [
      0.556,
@@ -16853,7 +16858,7 @@
      0.591,
      0.592,
      0.634,
-     0.628
+     0.625
     ],
     "zone": [
      "Hold",

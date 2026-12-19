@@ -1,8 +1,8 @@
 {
- "generated_utc": "2026-12-18 11:01:56.046182",
+ "generated_utc": "2026-12-19 10:33:45.606169",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
- "n_studies": 108,
+ "n_studies": 109,
  "studies": [
   {
    "segment": "aframax",
@@ -2127,8 +2127,8 @@
      "last_dir": 0.75
     },
     "Fearnleys Research": {
-     "n_units": 103,
-     "first_bull": "2024-12-10",
+     "n_units": 114,
+     "first_bull": "2024-11-07",
      "first_bear": "2024-11-06",
      "last_dir": 0.25
     },
@@ -5786,25 +5786,25 @@
      "date": "2020-11-13",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The Keystone XL pipeline is an expansion of the existing Keystone pipeline that brings heavy crude oil from the oil sand fields in Western Canada to the Mid-Western states and to the U.S. Gulf coast. "
+     "text": "During the campaign, Mr. Biden has indicated that he would revoke the permit for the Keystone XL pipeline. The Canadian government is trying to convince the incoming administration to let the project "
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "For Canadian crude oil producers, the Keystone XL is a critical export route that would allow them to increase production further. The country has tried to develop efficient export routes to various c"
+     "date": "2020-11-20",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-20_tanker-report-week-47_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, owners were able to maintain the firming trend of the previous week and rates gained around five to six points for 75,000mt to sit now in the low WS80s. It was a s"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "As the top graph shows, Canadian crude oil production expanded gradually over the last decade, until Covid-19 hit earlier this year. Due to pipeline capacity shortages, producers had to resort to more"
+     "date": "2020-11-27",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-27_tanker-report-week-48_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers held the upper hand and were able to squeeze down rates from low WS80s to mid WS70s. Similarly, in the LR1 trade, rates for 55,000mt to Japan drifted do"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The second graph shows that virtually all of Canadian exports are for the U.S. The majority of the exports are to PADD II (Midwest) and growing volumes are heading to PADD III (U.S. Gulf) to replace V"
+     "date": "2020-12-04",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-12-04_tanker-report-week-49_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers have managed to squeeze rates down further with the market for 75,000mt starting the week in the very low WS70s before Idemitsu covered at WS67.5. Today"
     }
    ],
    "source_timeline": {
@@ -5821,10 +5821,10 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 22,
+     "n_units": 18,
      "first_bull": "2020-10-09",
      "first_bear": "2020-10-09",
-     "last_dir": 0.0
+     "last_dir": 0.75
     },
     "Signal": {
      "n_units": 2,
@@ -8462,7 +8462,7 @@
      "date": "2025-01-17",
      "source": "Gibson",
      "source_ref": "gibson/2025/gibson_2025-01-17_a-lot-can-happen-in-a-week.md",
-     "text": "Unquestionably, the latest OFAC sanctions target a significant share of Russian export capacity. For Suezmaxes and Aframaxes/LR2s, we are talking about 1.4 mbd of export capacity, assuming an Ust Luga"
+     "text": "On Suezmaxes, CPC has firmed this week with ws 90 paid, albeit on an early position where the charterer was limited for options. Prompt availability in the East Med has been cut down throughout the we"
     }
    ],
    "source_timeline": {
@@ -8503,10 +8503,10 @@
      "last_dir": 0.25
     },
     "Fearnleys Research": {
-     "n_units": 18,
-     "first_bull": "2025-03-28",
-     "first_bear": "2025-03-28",
-     "last_dir": 0.25
+     "n_units": 3,
+     "first_bull": null,
+     "first_bear": null,
+     "last_dir": 0.0
     },
     "Gibson": {
      "n_units": 64,
@@ -9093,10 +9093,10 @@
      "last_dir": -0.25
     },
     "Fearnleys Research": {
-     "n_units": 19,
-     "first_bull": "2025-03-28",
-     "first_bear": "2025-03-28",
-     "last_dir": 0.0
+     "n_units": 4,
+     "first_bull": null,
+     "first_bear": "2025-04-30",
+     "last_dir": -0.25
     },
     "Gibson": {
      "n_units": 66,
@@ -9215,6 +9215,258 @@
       "P_trough": 0.562,
       "P_peak": 0.438,
       "zone": "Hold"
+     }
+    ]
+   }
+  },
+  {
+   "segment": "suezmax",
+   "segment_label": "Suezmax",
+   "type": "peak",
+   "date": "2026-09-18",
+   "rate_around": {
+    "level_at_turn": 460.0,
+    "level_minus_13w": 175.0,
+    "move_minus13_to_turn_pct": 162.9,
+    "level_plus_13w": 315.0,
+    "move_turn_to_plus13_pct": -31.5
+   },
+   "brokers_before": [
+    {
+     "date": "2026-09-18",
+     "source": "Star Asia",
+     "source_ref": "star_asia/2026/star_asia_2026_W38_Market-Report-Week-38.md",
+     "text": "**Suezmax:** West African rates skyrocketed in a single day to WS454 as charterers scrambled for tonnage amid surging Atlantic crude demand, escalating Middle East geopolitical risks, and a critical s"
+    },
+    {
+     "date": "2026-09-18",
+     "source": "Gibson",
+     "source_ref": "gibson/2026/gibson_2026-09-18_vlccs-rewrite-the-record-books.md",
+     "text": "The AG Suezmax market remains exceptionally active, led by a heavy volume of Fujairah enquiry and fixtures concluding at record levels. Tonnage availability remains limited against sustained demand, a"
+    },
+    {
+     "date": "2026-09-18",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2026/2026-09-18_W38_tanker-report-week-38_tanker.md",
+     "text": "The market was again firmer across all the Baltic routes. The rate for the 130,000 mt Nigeria/UK Continent voyage (TD20) rose three points to WS454.44, which translates into a daily round-trip TCE of "
+    },
+    {
+     "date": "2026-09-16",
+     "source": "Fearnleys PDF",
+     "source_ref": "fearnleys/2026/fearnleys_2026_W38_Fearnleys-Weekly-Report-_-Fearnpulse_-1.md",
+     "text": "Split Stems ex Brazil & West Africa along with an influx of USG/East serves to populate the Atlantic basin heavily with enquiry. Rates, whilst astronomical, did not price in the huge demand upside thi"
+    },
+    {
+     "date": "2026-09-16",
+     "source": "Fearnleys",
+     "source_ref": "fearnleys_api:2943568e-9f33-45cd-8db5-893031079cce",
+     "text": "Split Stems ex Brazil & West Africa along with an influx of USG/East serves to populate the Atlantic basin heavily with enquiry. Rates, whilst astronomical, did not price in the huge demand upside thi"
+    },
+    {
+     "date": "2026-09-14",
+     "source": "Xclusiv",
+     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_14.md",
+     "text": "Suezmax: average T/CE closed the week firmer by 150.2k/day at USD 301,719/day. West Africa to Continent trip is up by 122.9k/day at USD 238,297/day, Black Sea to Mediterranean is up by 177.6k/day at U"
+    }
+   ],
+   "brokers_after": [
+    {
+     "date": "2026-09-21",
+     "source": "Banchero Costa",
+     "source_ref": "banchero_costa/2026/banchero_costa_2026_W38_Bancosta-Weekly-2026-38.md",
+     "text": "**Suezmax** Rates were more stable in the West, closing at the WS 450 level for 130,000 mt West Africa/UKC- Mediterranean and at the WS 500 level for 135,000 mt CPC/Mediterranean, but up to the WS 390"
+    },
+    {
+     "date": "2026-09-21",
+     "source": "Xclusiv",
+     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_21.md",
+     "text": "average T/CE closed the week firmer by 2k/day at USD 303,674/day. West Africa to Conti- nent trip is up by 0.5k/day at USD 238,770/day, Black Sea to Mediterranean is up by 3.4k/day at USD 368,578/day,"
+    },
+    {
+     "date": "2026-09-21",
+     "source": "Xclusiv",
+     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_21.md",
+     "text": "Suezmax: average T/CE closed the week firmer by 2k/day at USD 303,674/day. West Africa to Conti- nent trip is up by 0.5k/day at USD 238,770/day, Black Sea to Mediterranean is up by 3.4k/day at USD 368"
+    },
+    {
+     "date": "2026-09-23",
+     "source": "Breakwave",
+     "source_ref": "breakwave/insights/2026/2026-09-23_top-that-what-todays-geopolitics-means-for-tankers.md",
+     "text": "Since the start of the war in Ukraine, tankers have been the main target of economic sanctions. Tanker markets were initially lifted by the mid-sized Aframaxes and Suezmaxes when Russian crude oil was"
+    },
+    {
+     "date": "2026-09-23",
+     "source": "Breakwave",
+     "source_ref": "breakwave/insights/2026/2026-09-23_top-that-what-todays-geopolitics-means-for-tankers.md",
+     "text": "Inelasticity also stems from the expansion of tanker capacity controlled by charterers - notably oil companies and traders. As a company's freight length increases relative to its oil length, it worri"
+    },
+    {
+     "date": "2026-09-23",
+     "source": "Fearnleys",
+     "source_ref": "fearnleys_api:0890f124-6c7d-4871-89e2-1c39f756fc0d",
+     "text": "A few mysteries have emerged east and west of Suez. The East remains tight on tonnage and rates red hot, whereas in the West supply continues to build. For West Africa supply, we have strong relet pre"
+    }
+   ],
+   "source_timeline": {
+    "Advanced Shipping": {
+     "n_units": 3,
+     "first_bull": null,
+     "first_bear": null,
+     "last_dir": 0.0
+    },
+    "Affinity": {
+     "n_units": 38,
+     "first_bull": "2026-06-26",
+     "first_bear": "2026-08-28",
+     "last_dir": 0.5
+    },
+    "Baltic Exchange": {
+     "n_units": 26,
+     "first_bull": "2026-06-26",
+     "first_bear": "2026-07-31",
+     "last_dir": 0.5
+    },
+    "Banchero Costa": {
+     "n_units": 25,
+     "first_bull": "2026-06-29",
+     "first_bear": "2026-07-14",
+     "last_dir": 0.0
+    },
+    "Breakwave": {
+     "n_units": 21,
+     "first_bull": null,
+     "first_bear": "2026-06-30",
+     "last_dir": 0.0
+    },
+    "Fearnleys": {
+     "n_units": 24,
+     "first_bull": "2026-11-04",
+     "first_bear": "2026-07-01",
+     "last_dir": -0.25
+    },
+    "Fearnleys PDF": {
+     "n_units": 9,
+     "first_bull": "2026-11-19",
+     "first_bear": "2026-09-16",
+     "last_dir": 0.25
+    },
+    "Gibson": {
+     "n_units": 62,
+     "first_bull": "2026-06-26",
+     "first_bear": "2026-07-31",
+     "last_dir": 0.25
+    },
+    "Intermodal": {
+     "n_units": 19,
+     "first_bull": "2026-07-21",
+     "first_bear": "2026-08-25",
+     "last_dir": 0.25
+    },
+    "Poten": {
+     "n_units": 2,
+     "first_bull": null,
+     "first_bear": "2026-07-10",
+     "last_dir": -1.0
+    },
+    "Signal": {
+     "n_units": 13,
+     "first_bull": null,
+     "first_bear": "2026-07-20",
+     "last_dir": -0.75
+    },
+    "Star Asia": {
+     "n_units": 22,
+     "first_bull": "2026-06-26",
+     "first_bear": "2026-08-01",
+     "last_dir": 1.0
+    },
+    "Xclusiv": {
+     "n_units": 49,
+     "first_bull": "2026-06-29",
+     "first_bear": null,
+     "last_dir": 0.75
+    }
+   },
+   "cycle_compass": {
+    "model_used": "z-blend",
+    "window": [
+     {
+      "date": "2026-06-26",
+      "P_trough": 0.33,
+      "P_peak": 0.67,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2026-07-10",
+      "P_trough": 0.307,
+      "P_peak": 0.693,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2026-07-24",
+      "P_trough": 0.367,
+      "P_peak": 0.633,
+      "zone": "Distribute"
+     },
+     {
+      "date": "2026-08-07",
+      "P_trough": 0.405,
+      "P_peak": 0.595,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-08-21",
+      "P_trough": 0.419,
+      "P_peak": 0.581,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-09-04",
+      "P_trough": 0.465,
+      "P_peak": 0.535,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-09-18",
+      "P_trough": 0.53,
+      "P_peak": 0.47,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-10-02",
+      "P_trough": 0.572,
+      "P_peak": 0.428,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-10-16",
+      "P_trough": 0.505,
+      "P_peak": 0.495,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-10-30",
+      "P_trough": 0.525,
+      "P_peak": 0.475,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-11-13",
+      "P_trough": 0.428,
+      "P_peak": 0.572,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-11-27",
+      "P_trough": 0.437,
+      "P_peak": 0.563,
+      "zone": "Hold"
+     },
+     {
+      "date": "2026-12-11",
+      "P_trough": 0.346,
+      "P_peak": 0.654,
+      "zone": "Distribute"
      }
     ]
    }
@@ -9894,15 +10146,15 @@
     },
     {
      "date": "2020-09-18",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "There are a few glimmers of hope for tanker owners in the BP outlook. Firstly, they expect that U.S. shale will rebound from Covid-19 and take market share from OPEC until the early 2030s, when shale "
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-09-18_tanker-report-week-38_tanker.md",
+     "text": "Another lacklustre week has seen a slight downturn in rates for most of the routes. The Middle East market has seen rates drop two to three points as 270,000mt AG/China is now W35, while 280,000mt to "
     },
     {
      "date": "2020-09-18",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "At first glance, the picture looks bleak for the crude oil tanker industry: lower oil demand, concentrated in Asia will reduce the need for tanker transportation. If oil producers start to compete for"
+     "text": "On Monday, 14 September, BP published its annual energy outlook for 2020. In this outlook, BP outlines three alternative energy scenarios looking ahead to 2050. BP stresses that they are not trying to"
     }
    ],
    "source_timeline": {
@@ -9919,7 +10171,7 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 36,
+     "n_units": 40,
      "first_bull": "2020-10-30",
      "first_bear": "2020-06-19",
      "last_dir": -0.25
@@ -10787,8 +11039,8 @@
     "level_at_turn": 1140.0,
     "level_minus_13w": 450.0,
     "move_minus13_to_turn_pct": 153.3,
-    "level_plus_13w": 650.0,
-    "move_turn_to_plus13_pct": -43.0
+    "level_plus_13w": 635.0,
+    "move_turn_to_plus13_pct": -44.3
    },
    "brokers_before": [
     {
