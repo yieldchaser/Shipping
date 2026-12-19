@@ -547,6 +547,8 @@ issue_date,report_week,vessel_name,vessel_type,dwt,ldt,yob,price_usd_per_ldt,cou
 2026-11-06,45,Oceanic Star,Bulker,69043.0,9807.0,1994,540.0,Bangladesh,Incl. 200T bunkers ROB,5,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-06,45,Sparrow,Bulker,24176.0,5618.0,1998,500.0,Pakistan,,5,advanced_shipping_07_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-10-16,42,LNG Kano,Gas,83961.0,38616.0,2007,530.0,India,,6,advanced_shipping_17_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Nicos I.V.,Tanker,45364.0,12700.0,2002,600.0,Undisclosed,"""As Is, Where Is"" Sri Lanka",6,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Ares1,Container,5956.0,2093.0,1989,565.0,Bangladesh,,6,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-01-09,2,Chang Ming Yang,Bulker,99761.0,19529.0,1993,380.0,Undisclosed,"""As Is"" China",6,advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf
 2026-01-09,2,Gold Origin,GC,8300.0,2485.0,2005,330.0,Bangladesh,"""As Is"" SE Asia",6,advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf
 2026-01-16,3,Sheng Lu,Bulker,28510.0,6300.0,1994,405.0,Undisclosed,,7,advanced_shipping_2026_W03_ADVANCED-MARKET-REPORT-WEEK-3.pdf

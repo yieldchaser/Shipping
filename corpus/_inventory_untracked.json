@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3015,
-      "untracked_bytes": 2297543152
+      "untracked_files": 3022,
+      "untracked_bytes": 2299340341
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,26 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/advanced_shipping/2026/advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.md",
+      "bytes": 19073,
+      "sha256": "eecfcd00b285005eafec80a6e3dbff53aec3c77e6ee68762f16e8bc8d879ccc4"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/affinity/2026/affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.md",
+      "bytes": 12836,
+      "sha256": "2ce73b9284b96b1b46df499fb8ec2302470fae055f889070429bc998b8c611cb"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/gibson/2026/gibson_19_12_2026_gibson_tanker_report_rewriting_the_record_books.md",
+      "bytes": 813,
+      "sha256": "b7df02026eed32fe68eae2cddec2d9aca733de85e457d33f9eb18d02b3c44a7f"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/lion/2026/lion_18_12_2026_lion_shipbrokers_weekly_market_report_week_51_2026.md",
+      "bytes": 14285,
+      "sha256": "a9119627172a8b4b4ca583b1c644f986918b9a135031852090e047ddefd73871"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -1126,6 +1146,11 @@
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_19_09_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
       "bytes": 1025915,
       "sha256": "74b975c25ac3b95bc94acdb10aec48c89e6beaa05e9336d021df1dce2a2b5117"
+    },
+    {
+      "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
+      "bytes": 1026269,
+      "sha256": "7e1d6aeb9f1be8641ff129979120f07b78062d3020829c66cb21a1a041807d54"
     },
     {
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf",
@@ -2406,6 +2431,11 @@
       "path": "corpus/01-brokers/affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.pdf",
       "bytes": 273471,
       "sha256": "b612166f74e9ed43c56ae424603e74fc730eb5a5d702c358bb313999965020e4"
+    },
+    {
+      "path": "corpus/01-brokers/affinity/2026/affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.pdf",
+      "bytes": 236989,
+      "sha256": "fcc500baae0577de0acad95d0fd16b64db1b3452517c9a410c280ba022027c8b"
     },
     {
       "path": "corpus/01-brokers/affinity/2026/affinity_2026_Affinity-Tanker-Weekly-01.05.2026-HSN.pdf",
@@ -9941,6 +9971,11 @@
       "path": "corpus/01-brokers/lion/2026/lion_02_10_2026_lion_shipbrokers_weekly_market_report_week_40_2026.pdf",
       "bytes": 1852449,
       "sha256": "f6f19434443cd370be0109bd415ee4c6c8063d2565c376703dcdcd5979194806"
+    },
+    {
+      "path": "corpus/01-brokers/lion/2026/lion_18_12_2026_lion_shipbrokers_weekly_market_report_week_51_2026.pdf",
+      "bytes": 486924,
+      "sha256": "089f0cc3a6e5fdac6e2ec073804d3a5c0888335e1c5eb816af2f48688af6044b"
     },
     {
       "path": "corpus/01-brokers/lion/2026/lion_2026_W02_Lion-Weekly-Report-09-January-2026-W02.pdf",

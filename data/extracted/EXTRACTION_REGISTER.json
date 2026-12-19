@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 13:25:29Z",
+  "updated_at": "2026-12-19 13:50:39Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -666,7 +666,7 @@
     {
       "file": "advanced_shipping_demo_sales_series.csv",
       "target_metric": "Reported demolition sales fixtures ($/LDT)",
-      "rows": 612,
+      "rows": 614,
       "columns": [
         "issue_date",
         "report_week",
@@ -686,7 +686,7 @@
     {
       "file": "advanced_shipping_demolition_series.csv",
       "target_metric": "Indicative demolition prices ($/LDT)",
-      "rows": 2088,
+      "rows": 2096,
       "columns": [
         "issue_date",
         "issue",
@@ -701,7 +701,7 @@
     {
       "file": "advanced_shipping_newbuilding_series.csv",
       "target_metric": "Newbuilding reported contracting orders",
-      "rows": 2017,
+      "rows": 2026,
       "columns": [
         "issue_date",
         "report_week",
@@ -724,7 +724,7 @@
     {
       "file": "advanced_shipping_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 7026,
+      "rows": 7052,
       "columns": [
         "issue_date",
         "issue",
@@ -753,7 +753,7 @@
     {
       "file": "advanced_shipping_secondhand_matrix_series.csv",
       "target_metric": "Indicative secondhand price matrices ()",
-      "rows": 8413,
+      "rows": 8445,
       "columns": [
         "issue_date",
         "report_week",
@@ -771,7 +771,7 @@
     {
       "file": "affinity_bda_series.csv",
       "target_metric": "Baltic Demolition Assessments ($/LDT)",
-      "rows": 774,
+      "rows": 777,
       "columns": [
         "issue_date",
         "report_week",
@@ -785,7 +785,7 @@
     {
       "file": "affinity_indices_series.csv",
       "target_metric": "Baltic Clean & Dirty freight benchmark indices",
-      "rows": 516,
+      "rows": 518,
       "columns": [
         "issue_date",
         "report_week",
@@ -799,7 +799,7 @@
     {
       "file": "affinity_tce_series.csv",
       "target_metric": "Baltic TCE Dirty & Clean route earnings ($/day)",
-      "rows": 4229,
+      "rows": 4248,
       "columns": [
         "issue_date",
         "report_week",
@@ -3011,7 +3011,7 @@
     {
       "file": "lion_deals_series.csv",
       "target_metric": "Secondhand sales transactions & demo deals",
-      "rows": 1596,
+      "rows": 1632,
       "columns": [
         "issue_date",
         "report_week",
@@ -3065,7 +3065,7 @@
     {
       "file": "lion_demolition_series.csv",
       "target_metric": "Indicative scrap price assessments ($/LDT)",
-      "rows": 684,
+      "rows": 696,
       "columns": [
         "report_date",
         "week",
@@ -3084,7 +3084,7 @@
     {
       "file": "lion_demometer_series.csv",
       "target_metric": "Lion's Demometer sentiment & price indices ($/LDT)",
-      "rows": 684,
+      "rows": 696,
       "columns": [
         "issue_date",
         "report_week",
@@ -3101,7 +3101,7 @@
     {
       "file": "lion_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 1473,
+      "rows": 1509,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,22 +3945,22 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 719981,
+  "total_master_stacked_rows": 720178,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 719981,
+  "total_stacked_rows": 720178,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720286,
+  "total_rows_extracted": 720483,
   "series_inventory": {
-    "advanced_shipping_demo_sales_series.csv": 612,
-    "advanced_shipping_demolition_series.csv": 2088,
-    "advanced_shipping_newbuilding_series.csv": 2017,
-    "advanced_shipping_sales_series.csv": 7026,
-    "advanced_shipping_secondhand_matrix_series.csv": 8413,
-    "affinity_bda_series.csv": 774,
-    "affinity_indices_series.csv": 516,
-    "affinity_tce_series.csv": 4229,
+    "advanced_shipping_demo_sales_series.csv": 614,
+    "advanced_shipping_demolition_series.csv": 2096,
+    "advanced_shipping_newbuilding_series.csv": 2026,
+    "advanced_shipping_sales_series.csv": 7052,
+    "advanced_shipping_secondhand_matrix_series.csv": 8445,
+    "affinity_bda_series.csv": 777,
+    "affinity_indices_series.csv": 518,
+    "affinity_tce_series.csv": 4248,
     "agora_indicators_series.csv": 10425,
     "athenian_historical_demolition_prices_series.csv": 240,
     "athenian_indicative_demolition_series.csv": 3172,
@@ -4070,11 +4070,11 @@
     "intermodal_tc_rates_series.csv": 5429,
     "ism_coaster_freight_series.csv": 13042,
     "ism_handy_freight_series.csv": 17928,
-    "lion_deals_series.csv": 1596,
+    "lion_deals_series.csv": 1632,
     "lion_demo_sales_series.csv": 123,
-    "lion_demolition_series.csv": 684,
-    "lion_demometer_series.csv": 684,
-    "lion_sales_series.csv": 1473,
+    "lion_demolition_series.csv": 696,
+    "lion_demometer_series.csv": 696,
+    "lion_sales_series.csv": 1509,
     "poten_fixtures_series.csv": 82,
     "poten_fleet_delivery_schedule_series.csv": 0,
     "poten_fleet_statistics_series.csv": 8,

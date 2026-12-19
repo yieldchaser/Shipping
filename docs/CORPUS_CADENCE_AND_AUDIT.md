@@ -7,9 +7,9 @@
 
 ## 1. Executive Summary
 
-- **Raw corpus:** 59,573 files across 32 sources: 12,327 PDF, 9,275 HTML, 23,773 images, 13,764 native MD.
-- **Parsed Markdown:** 21,264 MDs.
-  - Broker reports: 8,382 MDs from 16 brokers.
+- **Raw corpus:** 59,576 files across 32 sources: 12,330 PDF, 9,275 HTML, 23,773 images, 13,764 native MD.
+- **Parsed Markdown:** 21,266 MDs.
+  - Broker reports: 8,384 MDs from 16 brokers.
   - SEC filings: 1,417 MDs.
   - Reference books: 12 MDs for 12 PDFs.
 - **Status (2026-12-19)**, from each source's cadence (CURRENT within the allowed gap, DUE up to twice it, STALE beyond; PARSE BEHIND = a raw issue from the last 120 days has no MD near its date, or the newest MD is older than the newest issue):
@@ -28,19 +28,19 @@
 
 | Publisher / Source | Cadence | Latest Issue (raw) | Latest Parsed MD | Status (2026-12-19) | Raw Corpus | Parsed MDs | Tables sidecars | Tiny / Fallback MDs | Extracted MD Path | Charts Extracted | Primary Master Series CSV |
 | :--- | :---: | :---: | :---: | :---: | :--- | ---: | ---: | :---: | :--- | :--- | :--- |
-| **Advanced Shipping & Trading** | Weekly (Friday) | `2026-12-12` | `2026-12-11` | **CURRENT (7d)** | 267 PDF | 261 | 100.0% | 0 / 0 | [`data/extracted/md/advanced_shipping`](../data/extracted/md/advanced_shipping) | Yes (Secondhand valuation matrices & demo trends) | `advanced_shipping_sales_series.csv (7,026 rows)` |
-| **Affinity Shipbrokers** | Weekly (Friday) | `2026-12-12` | `2026-12-11` | **CURRENT (7d)** | 268 PDF | 258 | 100.0% | 0 / 0 | [`data/extracted/md/affinity`](../data/extracted/md/affinity) | Yes (Baltic Dirty & Clean TCE trajectory curves) | `affinity_tce_series.csv (4,229 rows)` |
+| **Advanced Shipping & Trading** | Weekly (Friday) | `2026-12-19` | `2026-12-18` | **CURRENT (0d)** | 268 PDF | 262 | 100.0% | 0 / 0 | [`data/extracted/md/advanced_shipping`](../data/extracted/md/advanced_shipping) | Yes (Secondhand valuation matrices & demo trends) | `advanced_shipping_sales_series.csv (7,052 rows)` |
+| **Affinity Shipbrokers** | Weekly (Friday) | `2026-12-19` | `2026-12-18` | **CURRENT (0d)** | 269 PDF | 259 | 100.0% | 0 / 0 | [`data/extracted/md/affinity`](../data/extracted/md/affinity) | Yes (Baltic Dirty & Clean TCE trajectory curves) | `affinity_tce_series.csv (4,248 rows)` |
 | **Agora Shipbroking** | Weekly (Wednesday/Thursday) | `2026-12-18` | `2026-12-17` | **CURRENT (1d)** | 227 PDF | 222 | 100.0% | 0 / 0 | [`data/extracted/md/agora`](../data/extracted/md/agora) | No (Dense indicator tables across 5 pages) | `agora_indicators_series.csv (10,425 rows)` |
 | **Banchero Costa (Bancosta)** | Weekly (Wednesday) | `2026-12-16` | `2026-12-14` | **CURRENT (3d)** | 261 PDF | 258 | 100.0% | 0 / 0 | [`data/extracted/md/banchero_costa`](../data/extracted/md/banchero_costa) | Yes (Freight rates, FFA forward curves, ConTex index) | `bancosta_freight_rates_series.csv (21,369 rows)` |
 | **Carriers Chartering (General Broker)** | Weekly (Monday) | `2026-12-14` | `2026-12-14` | **CURRENT (5d)** | 149 PDF | 143 | 100.0% | 0 / 0 | [`data/extracted/md/carriers`](../data/extracted/md/carriers) | No (Tabular S&P and Baltic BSPA/BDA indices) | `carriers_sales_series.csv (3,348 rows)` |
 | **Clarksons / Clarksons Hellas** | Weekly (Friday) | `2026-12-11` | `2026-12-11` | **CURRENT (8d)** | 21 PDF | 189 | 100.0% | 0 / 0 | [`data/extracted/md/clarksons`](../data/extracted/md/clarksons) | No (Bulker & Tanker reported sales transaction tables) | `clarksons_sales_series.csv (1,416 rows)` |
 | **Fearnleys Weekly** | Weekly (Wednesday/Thursday) | `2026-12-17` | `2026-12-17` | **CURRENT (2d)** | 276 PDF | 272 | 100.0% | 0 / 0 | [`data/extracted/md/fearnleys`](../data/extracted/md/fearnleys) | No (weekly MDs are commentary; rates come from the Fearnpulse API) | `fearnpulse_rates_full.csv (311,998 rows)` |
-| **Fearnleys Broker Voice (Hasura Desk Feeds)** | Weekly (Wednesday-Friday) | `n/a` | `2026-12-18` | **CURRENT (1d)** | 4,846 MD | 4,856 | 0.0% | 41 / 0 | [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice) | No (Dense narrative intelligence across 35 desks & routes) | `fearnleys_broker_comments.csv (11,849 rows), corpus/01-brokers/fearnleys/voice/ (4,748 files), data/extracted/md/fearnleys/voice/ (4,765 comment files)` |
+| **Fearnleys Broker Voice (Hasura Desk Feeds)** | Weekly (Wednesday-Friday) | `n/a` | `2026-12-16` | **CURRENT (3d)** | 4,846 MD | 4,855 | 0.0% | 41 / 0 | [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice) | No (Dense narrative intelligence across 35 desks & routes) | `fearnleys_broker_comments.csv (11,849 rows), corpus/01-brokers/fearnleys/voice/ (4,748 files), data/extracted/md/fearnleys/voice/ (4,765 comment files)` |
 | **Fearnleys-MD (Econometric Research)** | Monthly / Bespoke (Bi-weekly) | `2026-12-09` | `2026-12-09` | **CURRENT (10d)** | 193 PDF, 3,024 IMG, 194 MD | 193 | 100.0% | 0 / 0 | [`data/extracted/md/fearnleys-md`](../data/extracted/md/fearnleys-md) | No (raster PNG charts carry no data; chart titles and printed tables only) | `fearnleys-md .tables.json sidecars (56 exact API tables, 14 printed Cape composite-model tables, chart titles); earlier chart-calibrated series deleted` |
 | **Gibson Shipbrokers** | Weekly (Friday) | `2026-12-18` | `2026-12-18` | **CURRENT (1d)** | 109 PDF, 175 HTML | 272 | 100.0% | 0 / 0 | [`data/extracted/md/gibson`](../data/extracted/md/gibson) | Yes (wpDataCharts daily vector curves for all 155 HTML reports in .charts.json) | `gibson_tanker_spot_series.csv (3,724 rows)` |
 | **Intermodal Shipbrokers** | Weekly (Tuesday) | `2026-12-16` | `2026-12-15` | **CURRENT (3d)** | 270 PDF | 266 | 100.0% | 0 / 0 | [`data/extracted/md/intermodal`](../data/extracted/md/intermodal) | Yes (Baltic & Time Charter vector curves, Page 3) | `intermodal_tc_rates_series.csv (5,429 rows)` |
 | **ISM Coasters & Mini-Bulkers** | Bi-weekly (every other Monday, alternating Handy / coaster editions) | `2026-12-14` | `2026-12-14` | **CURRENT (5d)** | 120 PDF | 116 | 0.0% | 0 / 0 | [`data/extracted/md/ism`](../data/extracted/md/ism) | Yes (4 weekly freight indicator vector charts) | `ism_handy_freight_series.csv (17,928 rows)` |
-| **Lion Shipbrokers** | Weekly (Friday) | `2026-12-11` | `2026-12-11` | **CURRENT (8d)** | 60 PDF | 57 | 100.0% | 0 / 0 | [`data/extracted/md/lion`](../data/extracted/md/lion) | No (S&P deals, Demometer indicative ranges, Demo fixtures) | `lion_deals_series.csv (1,596 rows)` |
+| **Lion Shipbrokers** | Weekly (Friday) | `2026-12-18` | `2026-12-18` | **CURRENT (1d)** | 61 PDF | 58 | 100.0% | 0 / 0 | [`data/extracted/md/lion`](../data/extracted/md/lion) | No (S&P deals, Demometer indicative ranges, Demo fixtures) | `lion_deals_series.csv (1,632 rows)` |
 | **SSY (Simpson Spence Young)** | Weekly (Monday) | `2026-12-14` | `2026-12-11` | **CURRENT (5d)** | 556 PDF | 539 | 99.6% | 0 / 0 | [`data/extracted/md/ssy`](../data/extracted/md/ssy) | Yes (Atlantic & Pacific Capesize index vector curves) | `ssy_capesize_index_series.csv (938 rows)` |
 | **Star Asia Demolition** | Weekly (Friday) | `2026-12-14` | `2026-12-11` | **CURRENT (5d)** | 210 PDF | 206 | 100.0% | 0 / 0 | [`data/extracted/md/star_asia`](../data/extracted/md/star_asia) | Yes (Subcontinent scrap price trends $/LDT, metals/energy) | `star_asia_snp_sales_series.csv (3,843 rows)` |
 | **Xclusiv Shipbrokers** | Weekly (Monday) | `2026-12-15` | `2026-12-14` | **CURRENT (4d)** | 284 PDF | 274 | 100.0% | 0 / 0 | [`data/extracted/md/xclusiv`](../data/extracted/md/xclusiv) | Yes (Pages 2-3 freight curves, Pages 8-9 bunker spreads) | `xclusiv_secondhand_series.csv (8,892 rows)` |
@@ -118,7 +118,7 @@ Drewry AIS reports are published across 10 specialized maritime vessel classes. 
 | **Seabrokers Seascope** | Offshore Support Vessels, Rigs & Subsea | `97 reports` | PDF monthly | North Sea OSV dayrates, rig utilization %, subsea & offshore wind | `seabrokers_osv_monthly_history_series.csv` | **6,981 rows** | [`run_seabrokers_llamaparse.py`](../scripts/extract/publishers/run_seabrokers_llamaparse.py) |
 | **Signal Ocean** | Weekly Monitors, Research & Live Fleet | `515 reports` | HTML / Telemetry | Dry & tanker weekly monitors, trade flows, live fleet positions & queues | `signal_reports_metadata.csv` | **474 rows** | [`run_signal.py`](../scripts/extract/publishers/run_signal.py) |
 | **Xclusiv Shipbrokers** | Comprehensive Tabular Market Intelligence | `271 reports` | PDF tables (9 pages) | S&P sales, scrap deals, secondhand matrix, newbuilding orders | `xclusiv_sales_series.csv` | **5,884 rows** | [`run_xclusiv_tables.py`](../scripts/extract/publishers/run_xclusiv_tables.py) |
-| **Advanced Shipping** | S&P, Secondhand Matrices, Demo & NB | `253 reports` | PDF tables (10 pages) | S&P sales, demolition rates & deals, secondhand valuation matrix | `advanced_shipping_sales_series.csv` | **7,026 rows** | [`run_advanced_shipping_tables.py`](../scripts/extract/publishers/run_advanced_shipping_tables.py) |
+| **Advanced Shipping** | S&P, Secondhand Matrices, Demo & NB | `253 reports` | PDF tables (10 pages) | S&P sales, demolition rates & deals, secondhand valuation matrix | `advanced_shipping_sales_series.csv` | **7,052 rows** | [`run_advanced_shipping_tables.py`](../scripts/extract/publishers/run_advanced_shipping_tables.py) |
 | **Banchero Costa** | S&P Deals with IMO Numbers & Newbuilding | `243 reports` | PDF tables / LlamaParse | S&P deals with verified 7-digit IMO numbers, newbuilding orders & prices | `bancosta_sales_series.csv` | **3,441 rows** | [`run_banchero_costa_tables.py`](../scripts/extract/publishers/run_banchero_costa_tables.py) |
 | **Intermodal** | Secondhand S&P, Newbuilding, Scrap & Baltic | `256 reports` | PDF tables / Vector | Secondhand sales, newbuilding, scrap $/LDT | `intermodal_sales_series.csv` | **3,946 rows** | [`run_intermodal_full.py`](../scripts/extract/publishers/run_intermodal_full.py) |
 | **Drewry WCI** | World Container Index (WCI) Freight Benchmarks | `122 weekly rows` | HTML / Wayback CDX | 8 major east-west route benchmarks + composite index $/FEU | `drewry_wci_historical.csv` | **147 rows** | [`fetch_drewry_wci.py`](../scripts/scrapers/fetch_drewry_wci.py) |
@@ -180,15 +180,15 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Corpus Directory (Raw Source):** [`corpus/01-brokers/advanced_shipping`](../corpus/01-brokers/advanced_shipping)
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/advanced_shipping`](../data/extracted/md/advanced_shipping)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
-- **Coverage Span:** `2021-07-02` to `2026-12-12`
-- **Latest Ingested Document:** `advanced_shipping_12_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf` (Status: **CURRENT (7d)**)
+- **Coverage Span:** `2021-07-02` to `2026-12-19`
+- **Latest Ingested Document:** `advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf` (Status: **CURRENT (0d)**)
 - **Sample Ingested Report (Corpus):** [`advanced_shipping_31_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf`](../corpus/01-brokers/advanced_shipping/2026/advanced_shipping_31_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf)
 - **Sample Extracted Markdown (Digest):** [`advanced_shipping_31_10_2026_advanced_shipping_trading_weekly_shipping_marke.md`](../data/extracted/md/advanced_shipping/2026/advanced_shipping_31_10_2026_advanced_shipping_trading_weekly_shipping_marke.md)
-- **Raw Corpus Inventory:** 267 PDFs
-- **Extracted Markdown Dossiers:** 261 Markdown files + 261 .tables.json sidecars
+- **Raw Corpus Inventory:** 268 PDFs
+- **Extracted Markdown Dossiers:** 262 Markdown files + 262 .tables.json sidecars
 - **Chart Extraction:** Yes (Secondhand valuation matrices & demo trends)
 - **Chart Engine / Technique:** Native coordinate grid & affine scale parser
-- **Stacked Series CSVs:** [`advanced_shipping_sales_series.csv`](../data/extracted/series/advanced_shipping_sales_series.csv) (7,026 rows), [`advanced_shipping_demolition_series.csv`](../data/extracted/series/advanced_shipping_demolition_series.csv) (2,088 rows), [`advanced_shipping_secondhand_matrix_series.csv`](../data/extracted/series/advanced_shipping_secondhand_matrix_series.csv) (8,413 rows), [`advanced_shipping_newbuilding_series.csv`](../data/extracted/series/advanced_shipping_newbuilding_series.csv) (2,017 rows), [`advanced_shipping_demo_sales_series.csv`](../data/extracted/series/advanced_shipping_demo_sales_series.csv) (612 rows)
+- **Stacked Series CSVs:** [`advanced_shipping_sales_series.csv`](../data/extracted/series/advanced_shipping_sales_series.csv) (7,052 rows), [`advanced_shipping_demolition_series.csv`](../data/extracted/series/advanced_shipping_demolition_series.csv) (2,096 rows), [`advanced_shipping_secondhand_matrix_series.csv`](../data/extracted/series/advanced_shipping_secondhand_matrix_series.csv) (8,445 rows), [`advanced_shipping_newbuilding_series.csv`](../data/extracted/series/advanced_shipping_newbuilding_series.csv) (2,026 rows), [`advanced_shipping_demo_sales_series.csv`](../data/extracted/series/advanced_shipping_demo_sales_series.csv) (614 rows)
 - **Extraction Script:** [`run_advanced_shipping_tables.py`](../scripts/extract/publishers/run_advanced_shipping_tables.py)
 - **Notes & Rules Applied:** Last 3 pages discarded per parsing rules (currencies/stocks). European comma/dot decimals normalized.
 
@@ -196,15 +196,15 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Corpus Directory (Raw Source):** [`corpus/01-brokers/affinity`](../corpus/01-brokers/affinity)
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/affinity`](../data/extracted/md/affinity)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
-- **Coverage Span:** `2021-07-02` to `2026-12-12`
-- **Latest Ingested Document:** `affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf` (Status: **CURRENT (7d)**)
+- **Coverage Span:** `2021-07-02` to `2026-12-19`
+- **Latest Ingested Document:** `affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.pdf` (Status: **CURRENT (0d)**)
 - **Sample Ingested Report (Corpus):** [`affinity_31_10_2026_affinity_tanker_weekly_30_october_2026.pdf`](../corpus/01-brokers/affinity/2026/affinity_31_10_2026_affinity_tanker_weekly_30_october_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`affinity_31_10_2026_affinity_tanker_weekly_30_october_2026.md`](../data/extracted/md/affinity/2026/affinity_31_10_2026_affinity_tanker_weekly_30_october_2026.md)
-- **Raw Corpus Inventory:** 268 PDFs
-- **Extracted Markdown Dossiers:** 258 Markdown files + 258 .tables.json sidecars
+- **Raw Corpus Inventory:** 269 PDFs
+- **Extracted Markdown Dossiers:** 259 Markdown files + 259 .tables.json sidecars
 - **Chart Extraction:** Yes (Baltic Dirty & Clean TCE trajectory curves)
 - **Chart Engine / Technique:** Native PyMuPDF card layout geometry
-- **Stacked Series CSVs:** [`affinity_tce_series.csv`](../data/extracted/series/affinity_tce_series.csv) (4,229 rows), [`affinity_bda_series.csv`](../data/extracted/series/affinity_bda_series.csv) (774 rows), [`affinity_indices_series.csv`](../data/extracted/series/affinity_indices_series.csv) (516 rows)
+- **Stacked Series CSVs:** [`affinity_tce_series.csv`](../data/extracted/series/affinity_tce_series.csv) (4,248 rows), [`affinity_bda_series.csv`](../data/extracted/series/affinity_bda_series.csv) (777 rows), [`affinity_indices_series.csv`](../data/extracted/series/affinity_indices_series.csv) (518 rows)
 - **Extraction Script:** [`run_affinity_tables.py`](../scripts/extract/publishers/run_affinity_tables.py)
 - **Notes & Rules Applied:** Handles negative TCE rates (e.g. TC2 -$4,273). Full tanker commentary preserved.
 
@@ -292,12 +292,12 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Corpus Directory (Raw Source):** [`corpus/01-brokers/fearnleys/voice`](../corpus/01-brokers/fearnleys/voice)
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice)
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
-- **Coverage Span:** `2018-09-16` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_snp_94a73e75.md` (Status: **CURRENT (1d)**)
-- **Sample Ingested Report (Corpus):** [`2026-12-16_vlcc_900c42ed.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-16_vlcc_900c42ed.md)
+- **Coverage Span:** `2018-09-16` to `2026-12-16`
+- **Latest Ingested Document:** `2026-12-16_suezmax_923b6ebd.md` (Status: **CURRENT (3d)**)
+- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,846 Native Markdown files
-- **Extracted Markdown Dossiers:** 4,856 Markdown files
+- **Extracted Markdown Dossiers:** 4,855 Markdown files
 - **Chart Extraction:** No (Dense narrative intelligence across 35 desks & routes)
 - **Chart Engine / Technique:** Direct Hasura GraphQL feed parser with clean Markdown reformatting
 - **Stacked Series CSVs:** [`fearnleys_broker_comments.csv`](../data/derived/fearnleys_broker_comments.csv) (11,849 rows), corpus/01-brokers/fearnleys/voice/ (4,748 files), data/extracted/md/fearnleys/voice/ (4,765 comment files)
@@ -372,15 +372,15 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Corpus Directory (Raw Source):** [`corpus/01-brokers/lion`](../corpus/01-brokers/lion)
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/lion`](../data/extracted/md/lion)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
-- **Coverage Span:** `2025-10-03` to `2026-12-11`
-- **Latest Ingested Document:** `lion_11_12_2026_lion_shipbrokers_weekly_market_report_week_50_2026.pdf` (Status: **CURRENT (8d)**)
+- **Coverage Span:** `2025-10-03` to `2026-12-18`
+- **Latest Ingested Document:** `lion_18_12_2026_lion_shipbrokers_weekly_market_report_week_51_2026.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`lion_23_10_2026_lion_shipbrokers_weekly_market_report_week_43_2026.pdf`](../corpus/01-brokers/lion/2026/lion_23_10_2026_lion_shipbrokers_weekly_market_report_week_43_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`lion_23_10_2026_lion_shipbrokers_weekly_market_report_week_43_2026.md`](../data/extracted/md/lion/2026/lion_23_10_2026_lion_shipbrokers_weekly_market_report_week_43_2026.md)
-- **Raw Corpus Inventory:** 60 PDFs
-- **Extracted Markdown Dossiers:** 57 Markdown files + 57 .tables.json sidecars
+- **Raw Corpus Inventory:** 61 PDFs
+- **Extracted Markdown Dossiers:** 58 Markdown files + 58 .tables.json sidecars
 - **Chart Extraction:** No (S&P deals, Demometer indicative ranges, Demo fixtures)
 - **Chart Engine / Technique:** LiteParse in-process layout parser
-- **Stacked Series CSVs:** [`lion_deals_series.csv`](../data/extracted/series/lion_deals_series.csv) (1,596 rows), [`lion_sales_series.csv`](../data/extracted/series/lion_sales_series.csv) (1,473 rows), [`lion_demometer_series.csv`](../data/extracted/series/lion_demometer_series.csv) (684 rows), [`lion_demolition_series.csv`](../data/extracted/series/lion_demolition_series.csv) (684 rows), [`lion_demo_sales_series.csv`](../data/extracted/series/lion_demo_sales_series.csv) (123 rows)
+- **Stacked Series CSVs:** [`lion_deals_series.csv`](../data/extracted/series/lion_deals_series.csv) (1,632 rows), [`lion_sales_series.csv`](../data/extracted/series/lion_sales_series.csv) (1,509 rows), [`lion_demometer_series.csv`](../data/extracted/series/lion_demometer_series.csv) (696 rows), [`lion_demolition_series.csv`](../data/extracted/series/lion_demolition_series.csv) (696 rows), [`lion_demo_sales_series.csv`](../data/extracted/series/lion_demo_sales_series.csv) (123 rows)
 - **Extraction Script:** [`run_lion_tables.py`](../scripts/extract/publishers/run_lion_tables.py)
 - **Notes & Rules Applied:** Joke of the week, author commentary preserved. Week 40 tables stacked cleanly.
 
@@ -469,7 +469,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-17`
-- **Latest Ingested Document:** `2026-12-17_mmi-daily-iron-ore-index-report-december_io20261217-en_.pdf` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-17_mmi-daily-iron-ore-index-report-december-17-2026_io20261217-en_2be982c12719.pdf` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-17_mmi-daily-iron-ore-index-report-december_io20261217-en_.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-17_mmi-daily-iron-ore-index-report-december_io20261217-en_.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-17_mmi-daily-iron-ore-index-report-december_io20261217-en_.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-17_mmi-daily-iron-ore-index-report-december_io20261217-en_.md)
 - **Raw Corpus Inventory:** 3,628 PDFs
@@ -652,7 +652,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_W51_gas-report-week-51_gas.html` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-18_W51_bulk-report-week-51_dry.html` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,104 HTML files, 2,284 Native Markdown files

@@ -1507,6 +1507,15 @@ issue_date,report_week,section,units,capacity,capacity_raw,capacity_unit,yard,de
 2026-10-16,42,Containers,2,3200.0,3.200,teu,"Hengli, China",2028,$ 48m,48.0,Greek (Tsakos),Scrubber fitted,5,advanced_shipping_17_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-10-16,42,Gas,2,93000.0,93.000,cbm,"Hengli, China",2028,$ 108m,108.0,Norwegian (SFL Corp),Ammonia,5,advanced_shipping_17_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-10-16,42,Gas,4,93000.0,93.000,cbm,"Hyundai, Korea",2030,Undisclosed,,Turkish (BGN),LPG DF,5,advanced_shipping_17_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Bulk Carriers,4,210000.0,210.000,dwt,"Qingdao Beihai, China",2030/2031,"$ 81,5m",81.5,Taiwanese (CMT),"Scrubber fitted, LNG & Methanol ready",5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Bulk Carriers,1,82000.0,82.000,dwt,"Wuhu Nantong, China",2028,Undisclosed,,Chinese (Seacon Shipping),Against 5-years T/C,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Bulk Carriers,1,64000.0,64.000,dwt,"Imabari, Japan",2028,Undisclosed,,Greek (Alberta Shipmanagement),Old order,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Tankers,2,158000.0,158.000,dwt,"Hengli, China",2029,Undisclosed,,Greek (Andriaki Shipping),,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Tankers,6,74000.0,74.000,dwt,"Titan Wind Energy, China",2029/2030,Undisclosed,,Greek (Centrofin Management),,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Tankers,2,65000.0,65.000,dwt,"GSI, China",2029/2030,Undisclosed,,JV (Shanghai Beihai Shipping),LNG DF,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Containers,12,11900.0,11.900,teu,"Hudong-Zhonghua, China",2029,"$ 140,5m",140.5,Chinese (OOCL),"Scrubber fitted, LNG & Methanol ready",5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Containers,4,3000.0,3.000,teu,"Cosco Zhoushan, China",2029,$ 51m,51.0,Chinese (Cosco Shipping Development),Against 15-years T/C to OOCL,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-18,51,Containers,2,1900.0,1.900,teu,"Guangzhou Wenchong, China",2028,Undisclosed,,Greek (Alberta Shipmanagement),Options exercised,5,advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-01-09,2,Bulk Carriers,2+2,211000.0,211.000,dwt,"Nantong Xiangyu, China",2028,"$ 77,5m",77.5,Swiss (Mercuria Energy),,5,advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf
 2026-01-09,2,Bulk Carriers,4,180000.0,180.000,dwt,"Hengli, China",2027/2028,Undisclosed,,Greek (Capital),,5,advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf
 2026-01-09,2,Bulk Carriers,4,180000.0,180.000,dwt,"Hengli, China",2027,Undisclosed,,Singaporean (Eastern Pacific),,5,advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf

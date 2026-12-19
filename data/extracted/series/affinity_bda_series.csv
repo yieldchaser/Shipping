@@ -773,3 +773,6 @@ issue_date,report_week,segment,price_usd_per_ldt,change_wow,source_file
 2026-12-11,50,TKR/LRG,526.8,3.3,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
 2026-12-11,50,TKR/MED,533.4,2.1,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
 2026-12-11,50,TKR/SML,538.9,2.6,affinity_12_12_2026_affinity_tanker_weekly_11_december_2026.pdf
+2026-12-18,51,TKR/LRG,528.7,5.8,affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.pdf
+2026-12-18,51,TKR/MED,535.3,6.1,affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.pdf
+2026-12-18,51,TKR/SML,542.0,8.2,affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.pdf
