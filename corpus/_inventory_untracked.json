@@ -2,13 +2,13 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3022,
-      "untracked_bytes": 2299340341
+      "untracked_files": 3016,
+      "untracked_bytes": 2297772521
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4057,
-      "untracked_bytes": 2389108169
+      "untracked_files": 4070,
+      "untracked_bytes": 2398733445
     },
     {
       "path": "corpus/03-breakwave",
@@ -47,26 +47,6 @@
     }
   ],
   "entries": [
-    {
-      "path": "corpus/01-brokers/_digests/advanced_shipping/2026/advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.md",
-      "bytes": 19073,
-      "sha256": "eecfcd00b285005eafec80a6e3dbff53aec3c77e6ee68762f16e8bc8d879ccc4"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/affinity/2026/affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.md",
-      "bytes": 12836,
-      "sha256": "2ce73b9284b96b1b46df499fb8ec2302470fae055f889070429bc998b8c611cb"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/gibson/2026/gibson_19_12_2026_gibson_tanker_report_rewriting_the_record_books.md",
-      "bytes": 813,
-      "sha256": "b7df02026eed32fe68eae2cddec2d9aca733de85e457d33f9eb18d02b3c44a7f"
-    },
-    {
-      "path": "corpus/01-brokers/_digests/lion/2026/lion_18_12_2026_lion_shipbrokers_weekly_market_report_week_51_2026.md",
-      "bytes": 14285,
-      "sha256": "a9119627172a8b4b4ca583b1c644f986918b9a135031852090e047ddefd73871"
-    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -1146,11 +1126,6 @@
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_19_09_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
       "bytes": 1025915,
       "sha256": "74b975c25ac3b95bc94acdb10aec48c89e6beaa05e9336d021df1dce2a2b5117"
-    },
-    {
-      "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_19_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
-      "bytes": 1026269,
-      "sha256": "7e1d6aeb9f1be8641ff129979120f07b78062d3020829c66cb21a1a041807d54"
     },
     {
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_2026_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf",
@@ -2431,11 +2406,6 @@
       "path": "corpus/01-brokers/affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.pdf",
       "bytes": 273471,
       "sha256": "b612166f74e9ed43c56ae424603e74fc730eb5a5d702c358bb313999965020e4"
-    },
-    {
-      "path": "corpus/01-brokers/affinity/2026/affinity_19_12_2026_affinity_tanker_weekly_18_december_2026.pdf",
-      "bytes": 236989,
-      "sha256": "fcc500baae0577de0acad95d0fd16b64db1b3452517c9a410c280ba022027c8b"
     },
     {
       "path": "corpus/01-brokers/affinity/2026/affinity_2026_Affinity-Tanker-Weekly-01.05.2026-HSN.pdf",
@@ -5666,6 +5636,11 @@
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-14th-Aug-2026.pdf",
       "bytes": 229738,
       "sha256": "d6d2477d6458a10dbed138fdc3e96ae560740c632cca0e194389d4aebba9e1dd"
+    },
+    {
+      "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-18th-December-2026.pdf",
+      "bytes": 229369,
+      "sha256": "01fab3c0dfa0422574af99a04746ae4c54ee356678d9f21ad5025b12e44fbba2"
     },
     {
       "path": "corpus/01-brokers/clarksons/2026/clarksons_2026_Weekly-Sales-18th-Sept-2026.pdf",
@@ -9971,11 +9946,6 @@
       "path": "corpus/01-brokers/lion/2026/lion_02_10_2026_lion_shipbrokers_weekly_market_report_week_40_2026.pdf",
       "bytes": 1852449,
       "sha256": "f6f19434443cd370be0109bd415ee4c6c8063d2565c376703dcdcd5979194806"
-    },
-    {
-      "path": "corpus/01-brokers/lion/2026/lion_18_12_2026_lion_shipbrokers_weekly_market_report_week_51_2026.pdf",
-      "bytes": 486924,
-      "sha256": "089f0cc3a6e5fdac6e2ec073804d3a5c0888335e1c5eb816af2f48688af6044b"
     },
     {
       "path": "corpus/01-brokers/lion/2026/lion_2026_W02_Lion-Weekly-Report-09-January-2026-W02.pdf",
@@ -15173,6 +15143,21 @@
       "sha256": "0bba66ef4bd0790e891d2fa8957aff2678eaaf35df892acb039919ba36270d07"
     },
     {
+      "path": "corpus/02-hellenic/demolition/2026/2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026.html",
+      "bytes": 3186,
+      "sha256": "7439aa67362393a9165b79603ada3a793810c564887514945c596be1f6c5ece0"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/2026/2026-12-19_gms-week-51-a-new-door-opens.html",
+      "bytes": 6262,
+      "sha256": "3fac3fe1e76725a414fd7b2b39a600d03d12baf12d22c8f6538f8047ec9eb774"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/2026/assets/2026-12-19_gms-week-51-a-new-door-opens_1810303_2a170e767a55.jpg",
+      "bytes": 42542,
+      "sha256": "92564095171a2a35d9118adc3629dc859a914384e17dafaed050b931fe049cb2"
+    },
+    {
       "path": "corpus/02-hellenic/demolition/pdfs/2024-04-15_Ship-recycling-market-insight-week-15-2024-Ramadan_Resurgence\u2026Or_Not.pdf",
       "bytes": 653148,
       "sha256": "a79a268821e132d8cdeb7fcd037d30c80ded62b9953ad0804fd3f7244207ab74"
@@ -15196,6 +15181,16 @@
       "path": "corpus/02-hellenic/demolition/pdfs/2026-08-15_best-oasis-weekly-recycling-market-report-14-august-2026_weekly-ship-recycling-report-08-augu_4ca6a14ecc27.pdf",
       "bytes": 1526416,
       "sha256": "52b23f9d42d155925f97c66cebc616237a05be249ba46e4de12f1473f63b3c70"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-19_best-oasis-weekly-recycling-market-report-18-december-2026_weekly-ship-recycling-report-12-dece_d6ce9d482ebc.pdf",
+      "bytes": 1538020,
+      "sha256": "c50f38ac5fba47f191425809009140c790ab88777d8dcdf8a94c88149cf7b5ad"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/pdfs/2026-12-19_gms-week-51-a-new-door-opens_ship-recycling-market-insight-week-5_aeabe606a718.pdf",
+      "bytes": 963361,
+      "sha256": "c84caf23ee9fc80e143ca1f154224aa8736b360c617cf692db3b1b2db3cd8ebc"
     },
     {
       "path": "corpus/02-hellenic/demolition/pdfs/athenian/2021-07-07_athenian-shipbrokers-s-a-demolition-quick-update-week-26-2021_ship-recycling-weekly-26-2021-atheni_3c137c5215b0.pdf",
@@ -18108,6 +18103,11 @@
       "sha256": "7a526abe182eb3180698b293ecab270c9013bd392dab9c82c8d27534dac96b4e"
     },
     {
+      "path": "corpus/02-hellenic/demolition/pdfs/best_oasis/2026-12-19_best-oasis-weekly-recycling-market-repor_Weekly-Ship-Recycling-Report-12-December-18-December-2026.pdf",
+      "bytes": 1538020,
+      "sha256": "c50f38ac5fba47f191425809009140c790ab88777d8dcdf8a94c88149cf7b5ad"
+    },
+    {
       "path": "corpus/02-hellenic/demolition/pdfs/gms/2021-07-05_gms-week-27-double-trouble_web_818af89830b3.pdf",
       "bytes": 92695,
       "sha256": "7e926d7c780688c2730e09f8d3b78f1f80cfcc722d8d092b87398031a9b35d29"
@@ -20618,9 +20618,24 @@
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
     },
     {
+      "path": "corpus/02-hellenic/demolition/pdfs/gms/2026-12-19_gms-week-51-a-new-door-opens_Ship-recycling-market-insight-Week-51-12-18-2026-A-New-Door-Opens.pdf",
+      "bytes": 963361,
+      "sha256": "c84caf23ee9fc80e143ca1f154224aa8736b360c617cf692db3b1b2db3cd8ebc"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-18_mmi-daily-iron-ore-index-report-december-18-2026.html",
+      "bytes": 4204,
+      "sha256": "f5424693ffdc271f2f2232b4750433fcc2f4b4fa6bcc7dfa06b27d8378b864be"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-18_mmi-daily-iron-ore-index-report-december-18-2026_18122026bv_6b4dddb94f6d.jpg",
+      "bytes": 180686,
+      "sha256": "b0ec49f41ee95cc09b258c5c63b7a359d4af7c2bf3fb57891d0153b376f1fc66"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30618,6 +30633,11 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-18_mmi-daily-iron-ore-index-report-december-18-2026_io20261218-en_4577758a42d0.pdf",
+      "bytes": 2074338,
+      "sha256": "4c8cc6b750899bfb5f27d84092c059bdec55a2f9b1b765ae6e11893f31a0bfb8"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -32006,6 +32026,16 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-18_mmi-daily-iron-ore-index-report-december_io20261218-en.pdf",
+      "bytes": 2074338,
+      "sha256": "4c8cc6b750899bfb5f27d84092c059bdec55a2f9b1b765ae6e11893f31a0bfb8"
+    },
+    {
+      "path": "corpus/02-hellenic/shipbuilding/2026/2026-12-18_clarksons-hellas-snp-weekly-23.html",
+      "bytes": 7589,
+      "sha256": "e15755ee85da5c28c05be026afc86faa019c5ca0ff9ec15308db1201bdaf6d8a"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35251,6 +35281,11 @@
       "path": "corpus/02-hellenic/shipbuilding/pdfs/2026-07-24_clarksons-hellas-snp-weekly-2_weekly-sales-24th-july-2026_c976a6675bb2.pdf",
       "bytes": 211958,
       "sha256": "f9b17ac1d3d8345d08fa3e1dff456fbda1b177a8892fc18ae73fa9e8d055ee75"
+    },
+    {
+      "path": "corpus/02-hellenic/shipbuilding/pdfs/2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf",
+      "bytes": 229369,
+      "sha256": "01fab3c0dfa0422574af99a04746ae4c54ee356678d9f21ad5025b12e44fbba2"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/pdfs/2026/2026-01-09_Weekly-Sales-09th-Jan-2026.pdf",

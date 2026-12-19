@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 13:50:39Z",
+  "updated_at": "2026-12-19 15:18:20Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1132,7 +1132,7 @@
     {
       "file": "best_oasis_deals_series.csv",
       "target_metric": "Best Oasis Deals",
-      "rows": 944,
+      "rows": 951,
       "columns": [
         "issue_date",
         "vessel_name",
@@ -1153,7 +1153,7 @@
     {
       "file": "best_oasis_demolition_series.csv",
       "target_metric": "Best Oasis Demolition",
-      "rows": 898,
+      "rows": 902,
       "columns": [
         "issue_date",
         "location",
@@ -1170,7 +1170,7 @@
     {
       "file": "best_oasis_exchange_rates_series.csv",
       "target_metric": "Best Oasis Exchange Rates",
-      "rows": 178,
+      "rows": 179,
       "columns": [
         "issue_date",
         "usd_inr",
@@ -1186,7 +1186,7 @@
     {
       "file": "best_oasis_market_commentary_series.csv",
       "target_metric": "Best Oasis Market Commentary",
-      "rows": 1080,
+      "rows": 1084,
       "columns": [
         "issue_date",
         "section",
@@ -1469,7 +1469,7 @@
     {
       "file": "clarksons_sales_series.csv",
       "target_metric": "Clarksons Platou Hellas secondhand sales transactions ($M)",
-      "rows": 1416,
+      "rows": 1425,
       "columns": [
         "issue_date",
         "report_week",
@@ -1550,7 +1550,7 @@
     {
       "file": "compare_vs_clarksons_snp_sales_series.csv",
       "target_metric": "Compare Vs Clarksons Snp Sales",
-      "rows": 421,
+      "rows": 430,
       "columns": [
         "side",
         "issue_date",
@@ -2001,7 +2001,7 @@
     {
       "file": "gms_demolition_rankings_series.csv",
       "target_metric": "Gms Demolition Rankings",
-      "rows": 1124,
+      "rows": 1128,
       "columns": [
         "issue_date",
         "report_week",
@@ -2037,7 +2037,7 @@
     {
       "file": "gms_market_commentary_series.csv",
       "target_metric": "Gms Market Commentary",
-      "rows": 1316,
+      "rows": 1321,
       "columns": [
         "issue_date",
         "report_week",
@@ -2052,7 +2052,7 @@
     {
       "file": "gms_port_positions_series.csv",
       "target_metric": "Gms Port Positions",
-      "rows": 3059,
+      "rows": 3062,
       "columns": [
         "issue_date",
         "report_week",
@@ -2100,7 +2100,7 @@
     {
       "file": "hellenic_best_oasis_deals_series.csv",
       "target_metric": "Hellenic Best Oasis Deals",
-      "rows": 944,
+      "rows": 951,
       "columns": [
         "issue_date",
         "vessel_name",
@@ -2121,7 +2121,7 @@
     {
       "file": "hellenic_best_oasis_demolition_series.csv",
       "target_metric": "Hellenic Best Oasis Demolition",
-      "rows": 898,
+      "rows": 902,
       "columns": [
         "issue_date",
         "location",
@@ -2154,7 +2154,7 @@
     {
       "file": "hellenic_gms_demolition_series.csv",
       "target_metric": "Hellenic Gms Demolition",
-      "rows": 1124,
+      "rows": 1128,
       "columns": [
         "issue_date",
         "report_week",
@@ -2173,7 +2173,7 @@
     {
       "file": "hellenic_gms_port_positions_series.csv",
       "target_metric": "Hellenic Gms Port Positions",
-      "rows": 3059,
+      "rows": 3062,
       "columns": [
         "issue_date",
         "report_week",
@@ -2191,7 +2191,7 @@
     {
       "file": "hellenic_iron_ore_commentary_series.csv",
       "target_metric": "Hellenic Iron Ore Commentary",
-      "rows": 1240,
+      "rows": 1241,
       "columns": [
         "\ufeffissue_date",
         "commentary",
@@ -2202,7 +2202,7 @@
     {
       "file": "hellenic_iron_ore_daily_series.csv",
       "target_metric": "Daily iron ore spot, futures (DCE, SGX), steel benchmarks",
-      "rows": 1232,
+      "rows": 1233,
       "columns": [
         "date",
         "year",
@@ -2246,7 +2246,7 @@
     {
       "file": "hellenic_iron_ore_pdf_averages_series.csv",
       "target_metric": "MMi Daily Iron Ore weekly/monthly brand price averages & historical benchmarks",
-      "rows": 12019,
+      "rows": 12024,
       "columns": [
         "date",
         "year",
@@ -2286,7 +2286,7 @@
     {
       "file": "hellenic_iron_ore_pdf_brands_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Brands",
-      "rows": 33262,
+      "rows": 33282,
       "columns": [
         "date",
         "year",
@@ -2305,7 +2305,7 @@
     {
       "file": "hellenic_iron_ore_pdf_dashboard_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Dashboard",
-      "rows": 18306,
+      "rows": 18313,
       "columns": [
         "date",
         "year",
@@ -2361,7 +2361,7 @@
     {
       "file": "hellenic_iron_ore_pdf_futures_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Futures",
-      "rows": 2455,
+      "rows": 2457,
       "columns": [
         "date",
         "year",
@@ -2425,7 +2425,7 @@
     {
       "file": "hellenic_iron_ore_pdf_indices_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Indices",
-      "rows": 11848,
+      "rows": 11853,
       "columns": [
         "date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 720178,
+  "total_master_stacked_rows": 720283,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 720178,
+  "total_stacked_rows": 720283,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720483,
+  "total_rows_extracted": 720588,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -3978,10 +3978,10 @@
     "bancosta_sales_series.csv": 3441,
     "bancosta_secondhand_matrix_series.csv": 2001,
     "bancosta_vhss_series.csv": 700,
-    "best_oasis_deals_series.csv": 944,
-    "best_oasis_demolition_series.csv": 898,
-    "best_oasis_exchange_rates_series.csv": 178,
-    "best_oasis_market_commentary_series.csv": 1080,
+    "best_oasis_deals_series.csv": 951,
+    "best_oasis_demolition_series.csv": 902,
+    "best_oasis_exchange_rates_series.csv": 179,
+    "best_oasis_market_commentary_series.csv": 1084,
     "breakwave_fundamentals_series.csv": 3470,
     "breakwave_insights_metadata.csv": 3304,
     "carriers_bda_series.csv": 423,
@@ -3997,10 +3997,10 @@
     "clarksons_demolition_series.csv": 123,
     "clarksons_desk_talk_series.csv": 352,
     "clarksons_macro_series.csv": 165,
-    "clarksons_sales_series.csv": 1416,
+    "clarksons_sales_series.csv": 1425,
     "clarksons_snp_sales_series.csv": 1316,
     "compare_vs_clarksons_sales_series.csv": 0,
-    "compare_vs_clarksons_snp_sales_series.csv": 421,
+    "compare_vs_clarksons_snp_sales_series.csv": 430,
     "drewry_ais_chart_series.csv": 85312,
     "drewry_ais_crude_aframax_series.csv": 33,
     "drewry_ais_crude_suezmax_series.csv": 32,
@@ -4018,29 +4018,29 @@
     "gibson_bunker_prices_series.csv": 1064,
     "gibson_spot_chart_daily.csv": 9681,
     "gibson_tanker_spot_series.csv": 3724,
-    "gms_demolition_rankings_series.csv": 1124,
+    "gms_demolition_rankings_series.csv": 1128,
     "gms_demolition_sales_series.csv": 161,
-    "gms_market_commentary_series.csv": 1316,
-    "gms_port_positions_series.csv": 3059,
+    "gms_market_commentary_series.csv": 1321,
+    "gms_port_positions_series.csv": 3062,
     "hellenic_alibra_dry_tc_series.csv": 6779,
     "hellenic_alibra_tanker_tc_series.csv": 7728,
-    "hellenic_best_oasis_deals_series.csv": 944,
-    "hellenic_best_oasis_demolition_series.csv": 898,
+    "hellenic_best_oasis_deals_series.csv": 951,
+    "hellenic_best_oasis_demolition_series.csv": 902,
     "hellenic_capesize_c3_c5_series.csv": 1164,
-    "hellenic_gms_demolition_series.csv": 1124,
-    "hellenic_gms_port_positions_series.csv": 3059,
-    "hellenic_iron_ore_commentary_series.csv": 1240,
-    "hellenic_iron_ore_daily_series.csv": 1232,
-    "hellenic_iron_ore_pdf_averages_series.csv": 12019,
+    "hellenic_gms_demolition_series.csv": 1128,
+    "hellenic_gms_port_positions_series.csv": 3062,
+    "hellenic_iron_ore_commentary_series.csv": 1241,
+    "hellenic_iron_ore_daily_series.csv": 1233,
+    "hellenic_iron_ore_pdf_averages_series.csv": 12024,
     "hellenic_iron_ore_pdf_brand_specs_series.csv": 32564,
-    "hellenic_iron_ore_pdf_brands_series.csv": 33262,
-    "hellenic_iron_ore_pdf_dashboard_series.csv": 18306,
+    "hellenic_iron_ore_pdf_brands_series.csv": 33282,
+    "hellenic_iron_ore_pdf_dashboard_series.csv": 18313,
     "hellenic_iron_ore_pdf_domestic_concentrate_series.csv": 5820,
     "hellenic_iron_ore_pdf_freight_rates_series.csv": 22781,
-    "hellenic_iron_ore_pdf_futures_series.csv": 2455,
+    "hellenic_iron_ore_pdf_futures_series.csv": 2457,
     "hellenic_iron_ore_pdf_import_volumes_series.csv": 21561,
     "hellenic_iron_ore_pdf_index_comparisons_series.csv": 14826,
-    "hellenic_iron_ore_pdf_indices_series.csv": 11848,
+    "hellenic_iron_ore_pdf_indices_series.csv": 11853,
     "hellenic_iron_ore_pdf_normalisations_series.csv": 28990,
     "hellenic_iron_ore_pdf_port_differentials_series.csv": 18672,
     "hellenic_iron_ore_pdf_port_inventories_series.csv": 6984,
