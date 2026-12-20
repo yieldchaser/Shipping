@@ -8,8 +8,8 @@
 ## 1. Executive Summary
 
 - **Raw corpus:** 59,592 files across 32 sources: 12,338 PDF, 9,278 HTML, 23,774 images, 13,768 native MD.
-- **Parsed Markdown:** 21,275 MDs.
-  - Broker reports: 8,386 MDs from 16 brokers.
+- **Parsed Markdown:** 21,274 MDs.
+  - Broker reports: 8,385 MDs from 16 brokers.
   - SEC filings: 1,421 MDs.
   - Reference books: 12 MDs for 12 PDFs.
 - **Status (2026-12-20)**, from each source's cadence (CURRENT within the allowed gap, DUE up to twice it, STALE beyond; PARSE BEHIND = a raw issue from the last 120 days has no MD near its date, or the newest MD is older than the newest issue):
@@ -35,7 +35,7 @@
 | **Carriers Chartering (General Broker)** | Weekly (Monday) | `2026-12-14` | `2026-12-14` | **CURRENT (6d)** | 149 PDF | 143 | 100.0% | 0 / 0 | [`data/extracted/md/carriers`](../data/extracted/md/carriers) | No (Tabular S&P and Baltic BSPA/BDA indices) | `carriers_sales_series.csv (3,348 rows)` |
 | **Clarksons / Clarksons Hellas** | Weekly (Friday) | `2026-12-18` | `2026-12-18` | **CURRENT (2d)** | 22 PDF | 190 | 100.0% | 0 / 0 | [`data/extracted/md/clarksons`](../data/extracted/md/clarksons) | No (Bulker & Tanker reported sales transaction tables) | `clarksons_sales_series.csv (1,425 rows)` |
 | **Fearnleys Weekly** | Weekly (Wednesday/Thursday) | `2026-12-17` | `2026-12-17` | **CURRENT (3d)** | 276 PDF | 272 | 100.0% | 0 / 0 | [`data/extracted/md/fearnleys`](../data/extracted/md/fearnleys) | No (weekly MDs are commentary; rates come from the Fearnpulse API) | `fearnpulse_rates_full.csv (311,998 rows)` |
-| **Fearnleys Broker Voice (Hasura Desk Feeds)** | Weekly (Wednesday-Friday) | `n/a` | `2026-12-18` | **CURRENT (2d)** | 4,846 MD | 4,856 | 0.0% | 41 / 0 | [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice) | No (Dense narrative intelligence across 35 desks & routes) | `fearnleys_broker_comments.csv (11,849 rows), corpus/01-brokers/fearnleys/voice/ (4,748 files), data/extracted/md/fearnleys/voice/ (4,765 comment files)` |
+| **Fearnleys Broker Voice (Hasura Desk Feeds)** | Weekly (Wednesday-Friday) | `n/a` | `2026-12-16` | **CURRENT (4d)** | 4,846 MD | 4,855 | 0.0% | 41 / 0 | [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice) | No (Dense narrative intelligence across 35 desks & routes) | `fearnleys_broker_comments.csv (11,849 rows), corpus/01-brokers/fearnleys/voice/ (4,748 files), data/extracted/md/fearnleys/voice/ (4,765 comment files)` |
 | **Fearnleys-MD (Econometric Research)** | Monthly / Bespoke (Bi-weekly) | `2026-12-09` | `2026-12-09` | **CURRENT (11d)** | 193 PDF, 3,024 IMG, 194 MD | 193 | 100.0% | 0 / 0 | [`data/extracted/md/fearnleys-md`](../data/extracted/md/fearnleys-md) | No (raster PNG charts carry no data; chart titles and printed tables only) | `fearnleys-md .tables.json sidecars (56 exact API tables, 14 printed Cape composite-model tables, chart titles); earlier chart-calibrated series deleted` |
 | **Gibson Shipbrokers** | Weekly (Friday) | `2026-12-18` | `2026-12-18` | **CURRENT (2d)** | 109 PDF, 175 HTML | 272 | 100.0% | 0 / 0 | [`data/extracted/md/gibson`](../data/extracted/md/gibson) | Yes (wpDataCharts daily vector curves for all 155 HTML reports in .charts.json) | `gibson_tanker_spot_series.csv (3,738 rows)` |
 | **Intermodal Shipbrokers** | Weekly (Tuesday) | `2026-12-16` | `2026-12-15` | **CURRENT (4d)** | 270 PDF | 266 | 100.0% | 0 / 0 | [`data/extracted/md/intermodal`](../data/extracted/md/intermodal) | Yes (Baltic & Time Charter vector curves, Page 3) | `intermodal_tc_rates_series.csv (5,429 rows)` |
@@ -292,12 +292,12 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Corpus Directory (Raw Source):** [`corpus/01-brokers/fearnleys/voice`](../corpus/01-brokers/fearnleys/voice)
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice)
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
-- **Coverage Span:** `2018-09-16` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_snp_94a73e75.md` (Status: **CURRENT (2d)**)
-- **Sample Ingested Report (Corpus):** [`2026-12-16_vlcc_900c42ed.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-16_vlcc_900c42ed.md)
+- **Coverage Span:** `2018-09-16` to `2026-12-16`
+- **Latest Ingested Document:** `2026-12-16_suezmax_923b6ebd.md` (Status: **CURRENT (4d)**)
+- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,846 Native Markdown files
-- **Extracted Markdown Dossiers:** 4,856 Markdown files
+- **Extracted Markdown Dossiers:** 4,855 Markdown files
 - **Chart Extraction:** No (Dense narrative intelligence across 35 desks & routes)
 - **Chart Engine / Technique:** Direct Hasura GraphQL feed parser with clean Markdown reformatting
 - **Stacked Series CSVs:** [`fearnleys_broker_comments.csv`](../data/derived/fearnleys_broker_comments.csv) (11,849 rows), corpus/01-brokers/fearnleys/voice/ (4,748 files), data/extracted/md/fearnleys/voice/ (4,765 comment files)
@@ -437,7 +437,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/demolition`](../data/extracted/md/hellenic/demolition)
 - **Publication Cadence:** Weekly (Saturday/Sunday) (Expected day: Saturday)
 - **Coverage Span:** `2021-07-02` to `2026-12-19`
-- **Latest Ingested Document:** `2026-12-19_gms-week-51-a-new-door-opens_ship-recycling-market-insight-week-5_aeabe606a718.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-19_gms-week-51-a-new-door-opens_Ship-recycling-market-insight-Week-51-12-18-2026-A-New-Door-Opens.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-19_gms-week-51-a-new-door-opens.html`](../corpus/02-hellenic/demolition/2026/2026-12-19_gms-week-51-a-new-door-opens.html)
 - **Sample Extracted Markdown (Digest):** [`gms_2026-12-18_week-51_a-new-door-opens.md`](../data/extracted/md/hellenic/demolition/gms/2026/gms_2026-12-18_week-51_a-new-door-opens.md)
 - **Raw Corpus Inventory:** 1,999 PDFs, 843 HTML files, 1,222 Images
@@ -469,7 +469,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_mmi-daily-iron-ore-index-report-december-18-2026_io20261218-en_4577758a42d0.pdf` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-18_mmi-daily-iron-ore-index-report-december_io20261218-en.pdf` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-18_mmi-daily-iron-ore-index-report-december_io20261218-en.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-18_mmi-daily-iron-ore-index-report-december_io20261218-en.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-18_mmi-daily-iron-ore-index-report-december_io20261218-en.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-18_mmi-daily-iron-ore-index-report-december_io20261218-en.md)
 - **Raw Corpus Inventory:** 3,630 PDFs
@@ -485,7 +485,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/clarksons`](../data/extracted/md/clarksons)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2021-07-02` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
+- **Latest Ingested Document:** `2026-12-18_clarksons-hellas-snp-weekly-23.html` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
 - **Sample Ingested Report (Corpus):** [`2026-12-18_clarksons-hellas-snp-weekly-23.html`](../corpus/02-hellenic/shipbuilding/2026/2026-12-18_clarksons-hellas-snp-weekly-23.html)
 - **Sample Extracted Markdown (Digest):** [`clarksons_23_10_2026_clarksons_hellas_snp_weekly.md`](../data/extracted/md/clarksons/2026/clarksons_23_10_2026_clarksons_hellas_snp_weekly.md)
 - **Raw Corpus Inventory:** 1,059 PDFs, 408 HTML files, 180 Images
@@ -652,7 +652,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_W51_tanker-report-week-51_tanker.html` (Status: **CURRENT (2d)**)
+- **Latest Ingested Document:** `2026-12-18_W51_container-report-week-51_container.html` (Status: **CURRENT (2d)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,104 HTML files, 2,284 Native Markdown files
