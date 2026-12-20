@@ -653,6 +653,69 @@ def test_dashboard_overlay_range_widening(web_server):
             browser.close()
 
 
+def test_dashboard_overlay_blue_flux_envelope_and_sidebar(web_server):
+    """Multi-year envelope + right-axis Snapshot / Forward sidebar must stay live across presets, checkboxes, and Lines toggle."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_context(viewport={"width": 1440, "height": 900}).new_page()
+        page_errors = []
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        try:
+            _boot(page, web_server)
+            page.evaluate("() => window.switchTab('dashboard')")
+            page.wait_for_function(
+                "() => window.Chart && Chart.getChart(document.getElementById('overlayChart')) && document.querySelectorAll('#yearCheckboxes input').length >= 30",
+                timeout=15000,
+            )
+
+            def _read():
+                return page.evaluate("""() => {
+                    const ch = Chart.getChart(document.getElementById('overlayChart'));
+                    return {
+                        yPos: ch.options.scales.y.position,
+                        labels: ch.data.datasets.map(d => ({ label: d.label, hidden: !!d.hidden })),
+                        legend: (document.getElementById('overlayLegend') || {}).innerText || '',
+                        snapText: (document.getElementById('overlaySnapshotBody') || {}).innerText || '',
+                        fwdText: (document.getElementById('overlayForwardBody') || {}).innerText || '',
+                        fwdDds: Array.from(document.querySelectorAll('#overlayForwardBody dd')).map(e => e.textContent.trim()),
+                        checked: Array.from(document.querySelectorAll('#yearCheckboxes input:checked')).map(el => el.value),
+                    };
+                }""")
+
+            base = _read()
+            assert base["yPos"] == "right"
+            assert "Median" in base["legend"]
+            assert any("Range" in d["label"] for d in base["labels"])
+            assert "Last close" in base["snapText"] and "YTD change" in base["snapText"]
+            assert "Years compared" in base["fwdText"] and "Median move to year-end" in base["fwdText"]
+            assert len(base["checked"]) == 3
+
+            # Toggle Lines ON -> selected individual year datasets become visible
+            page.locator("#overlayLinesBtn").click()
+            page.wait_for_timeout(300)
+            with_lines = _read()
+            assert any(d["label"] in base["checked"] and not d["hidden"] for d in with_lines["labels"])
+
+            # Clear -> current-year-only dataset and 0 years compared
+            page.locator("#yearPresetButtons button", has_text="Clear").click()
+            page.wait_for_timeout(300)
+            cleared = _read()
+            assert len(cleared["checked"]) == 0
+            assert len(cleared["labels"]) == 1
+            assert cleared["fwdDds"][0] == "0"
+
+            # Manual checkbox selection of 1 year -> direct 2-line comparison
+            page.locator("#yearCheckboxes input[value='2021']").check(force=True)
+            page.wait_for_timeout(300)
+            single = _read()
+            assert single["checked"] == ["2021"]
+            assert [d["label"] for d in single["labels"]] == [single["labels"][0]["label"], "2021"]
+            assert single["fwdDds"][0] == "1"
+            assert not page_errors, f"Unexpected pageerror: {page_errors}"
+        finally:
+            browser.close()
+
+
 def _tracking_state(page):
     """HUD counters plus a pixel digest of the map canvas."""
     return page.evaluate("""() => {

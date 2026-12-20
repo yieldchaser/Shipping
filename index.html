@@ -723,38 +723,206 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-start;
-      gap: 6px 10px;
-      padding: 8px 12px;
+      gap: 5px 6px;
+      padding: 8px 10px;
       align-items: center;
-      max-height: 72px;
+      max-height: 102px;
       overflow-y: auto;
-      background: var(--bg-darker);
-      border: 1px solid var(--border);
+      background: #0a0e14;
+      border: 1px solid #1f2733;
       border-radius: 6px;
-      margin-bottom: 12px;
+      margin-top: 10px;
     }
 
     .year-checkbox-item {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 11px;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       cursor: pointer;
       user-select: none;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.06);
-      transition: border-color 0.15s ease;
+      padding: 2px 8px 2px 6px;
+      border-radius: 12px;
+      background: #141a23;
+      border: 1px solid #222b38;
+      color: #6f7a8a;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
     .year-checkbox-item:hover {
-      border-color: var(--accent);
+      border-color: #388bfd;
+      color: #c9d1d9;
+    }
+
+    .year-checkbox-item.is-on {
+      background: #18202c;
+      border-color: #313d4f;
+      color: #e6ebf2;
     }
 
     .year-checkbox-item input {
+      width: 11px;
+      height: 11px;
+      margin: 0;
       cursor: pointer;
       accent-color: var(--accent);
+    }
+
+    /* Blue Flux Multi-Year Envelope & Snapshot Split */
+    .overlay-bf-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+    .overlay-bf-split > .chart-container {
+      margin-bottom: 0 !important;
+      display: flex;
+      flex-direction: column;
+    }
+    .overlay-bf-split .chart-header {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px 14px;
+    }
+    .overlay-bf-head-copy {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+    .overlay-bf-head-controls {
+      flex-shrink: 0;
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .overlay-bf-sub {
+      color: #8b97a8;
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .overlay-bf-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 11.5px;
+      color: #a3aebd;
+      margin: 2px 0 10px;
+    }
+    .overlay-bf-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .overlay-bf-legend i.sw-line {
+      display: inline-block;
+      width: 13px;
+      height: 2px;
+      border-radius: 1px;
+    }
+    .overlay-bf-legend i.sw-box {
+      display: inline-block;
+      width: 12px;
+      height: 9px;
+      border-radius: 1px;
+    }
+    .overlay-bf-legend i.sw-dash {
+      display: inline-block;
+      width: 13px;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px);
+    }
+    .overlay-bf-canvas-wrap {
+      height: 360px !important;
+      min-height: 300px;
+      flex: 1 1 auto;
+    }
+    .overlay-bf-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .overlay-bf-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03), 0 4px 14px rgba(0,0,0,.2);
+    }
+    .overlay-bf-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e6ebf2;
+      margin-bottom: 4px;
+    }
+    .overlay-bf-card-sub {
+      font-size: 11.5px;
+      color: #6f7a8a;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .overlay-bf-stats {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
+      font-size: 12px;
+      margin: 0;
+    }
+    .overlay-bf-stats dt {
+      color: #7d8898;
+    }
+    .overlay-bf-stats dd {
+      margin: 0;
+      text-align: right;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: #e6ebf2;
+      white-space: nowrap;
+    }
+    .overlay-bf-stats dd .bf-muted {
+      color: #6f7a8a;
+      font-size: 11px;
+      margin-left: 4px;
+    }
+    .overlay-bf-stats dd.bf-pos { color: #3fb68b; }
+    .overlay-bf-stats dd.bf-neg { color: #ef5f6b; }
+    .overlay-bf-foot {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6f7a8a;
+      line-height: 1.4;
+    }
+    .overlay-bf-selhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #7d8898;
+    }
+    @media (max-width: 1100px) {
+      .overlay-bf-split {
+        grid-template-columns: 1fr;
+      }
+      .overlay-bf-side {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+    @media (max-width: 720px) {
+      .overlay-bf-side {
+        grid-template-columns: 1fr;
+      }
+      .overlay-bf-canvas-wrap {
+        height: 270px !important;
+        min-height: 240px;
+      }
     }
 
     .chart-canvas-wrap {
@@ -17510,21 +17678,46 @@ html.auth-locked body > *:not(#authGateModal) {
         <div class="chart-canvas-wrap" style="height:320px"><canvas id="yearlyHistChart"></canvas></div>
       </div>
 
-      <!-- Overlay Chart -->
-      <div class="chart-container mb-20">
-        <div class="chart-header">
-          <div class="chart-title" data-tooltip="Cumulative Return Stacking - tracks YTD performance by trading day. Used to identify 'Analog Years' where historical price action mirrors the current cycle path.">Current Year vs Historical Years</div>
-          <div class="flex-row" style="gap:4px;align-items:center;" id="yearPresetButtons">
-            <button class="toggle-btn" data-tooltip="Remove all historical-year overlays and show only the current year path." onclick="selectYearPreset('none')">Clear</button>
-            <button class="toggle-btn active" data-tooltip="Overlay the three most recent complete years — quick analog-year read." onclick="selectYearPreset(3)">3Y</button>
-            <button class="toggle-btn" data-tooltip="Overlay the five most recent complete years for the cycle comparison." onclick="selectYearPreset(5)">5Y</button>
-            <button class="toggle-btn" data-tooltip="Overlay the ten most recent complete years — widest quick analog view." onclick="selectYearPreset(10)">10Y</button>
-            <button class="toggle-btn" data-tooltip="Enable every historical year checkbox on the overlay at once." onclick="selectYearPreset('all')">All</button>
+      <!-- Overlay Chart (Blue Flux Seasonal Range + Multi-Year Selector + Snapshot) -->
+      <div class="overlay-bf-split" id="overlaySplitWrap">
+        <div class="chart-container">
+          <div class="chart-header">
+            <div class="overlay-bf-head-copy">
+              <div class="chart-title" id="overlayChartTitle" data-tooltip="Seasonal Envelope &amp; Multi-Year Selector - compares current year daily path against the min-max range, interquartile (25th-75th) band, and median of whichever historical years you select below.">Current Year vs Historical Years</div>
+              <div class="overlay-bf-sub" id="overlayChartSub">Shaded: range and interquartile band of selected historical years at the same trading day; dashed: their median.</div>
+            </div>
+            <div class="overlay-bf-head-controls">
+              <div class="flex-row" style="gap:4px;align-items:center;" id="yearPresetButtons">
+                <button class="toggle-btn" data-tooltip="Remove all historical-year selections and show only the current year path." onclick="selectYearPreset('none', this)">Clear</button>
+                <button class="toggle-btn active" data-tooltip="Select the three most recent complete years — quick analog-year envelope." onclick="selectYearPreset(3, this)">3Y</button>
+                <button class="toggle-btn" data-tooltip="Select the five most recent complete years for the cycle comparison." onclick="selectYearPreset(5, this)">5Y</button>
+                <button class="toggle-btn" data-tooltip="Select the ten most recent complete years — widest quick analog envelope." onclick="selectYearPreset(10, this)">10Y</button>
+                <button class="toggle-btn" data-tooltip="Select every available historical year in the envelope at once." onclick="selectYearPreset('all', this)">All</button>
+              </div>
+              <button class="toggle-btn" id="overlayLinesBtn" data-tooltip="Overlay individual selected historical year lines on top of the shaded interquartile band." onclick="toggleOverlayIndividualLines(this)" style="margin-left:4px;">Lines</button>
+            </div>
           </div>
+          <div class="overlay-bf-legend" id="overlayLegend"></div>
+          <div class="chart-canvas-wrap overlay-bf-canvas-wrap">
+            <canvas id="overlayChart"></canvas>
+          </div>
+          <div class="overlay-bf-selhead">
+            <span>Select comparison years</span>
+            <span id="overlaySelectedMeta"></span>
+          </div>
+          <div class="year-checkboxes" id="yearCheckboxes"></div>
         </div>
-        <div class="year-checkboxes" id="yearCheckboxes"></div>
-        <div class="chart-canvas-wrap">
-          <canvas id="overlayChart"></canvas>
+        <div class="overlay-bf-side">
+          <div class="overlay-bf-card" id="overlaySnapshotCard">
+            <div class="overlay-bf-card-title">Snapshot</div>
+            <dl class="overlay-bf-stats" id="overlaySnapshotBody"></dl>
+          </div>
+          <div class="overlay-bf-card" id="overlayForwardCard">
+            <div class="overlay-bf-card-title">From this point to year-end</div>
+            <div class="overlay-bf-card-sub" id="overlayForwardSub">Selected prior years, from this trading day to year-end close.</div>
+            <dl class="overlay-bf-stats" id="overlayForwardBody"></dl>
+            <div class="overlay-bf-foot">Distribution of realised outcomes across selected years, not a forecast: sample sizes and freight regimes differ.</div>
+          </div>
         </div>
       </div>
 
@@ -25893,23 +26086,86 @@ function buildMaster() {
     }
     window.loadProductFullHistory = loadProductFullHistory;
 
+    let _overlayActivePreset = 3;
+    let _overlayShowLines = false;
+
+    function getOverlayCurrentYear(prodByYear) {
+      const years = Object.keys(prodByYear || {}).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+      const calYear = new Date().getFullYear();
+      if (prodByYear && prodByYear[calYear] && prodByYear[calYear].length) return calYear;
+      return years.length ? years[years.length - 1] : calYear;
+    }
+
+    function overlayQuantileSorted(sorted, q) {
+      if (!sorted || !sorted.length) return null;
+      if (sorted.length === 1) return sorted[0];
+      const pos = (sorted.length - 1) * q;
+      const lo = Math.floor(pos), hi = Math.ceil(pos);
+      return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+    }
+
+    function overlayOrdinal(n) {
+      if (n == null || isNaN(n)) return '—';
+      const v = Math.round(n);
+      const mod100 = v % 100;
+      if (mod100 >= 11 && mod100 <= 13) return v + 'th';
+      const suf = { 1: 'st', 2: 'nd', 3: 'rd' }[v % 10] || 'th';
+      return v + suf;
+    }
+
+    function overlaySignedPct(v) {
+      if (v == null || !Number.isFinite(v)) return '—';
+      return (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+    }
+
+    function overlayShortDate(val) {
+      if (!val) return '';
+      const d = (val instanceof Date) ? val : parseDate(val);
+      if (!d || isNaN(d.getTime())) return String(val);
+      return `${MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
+    }
+
+    function syncOverlayCheckboxPills() {
+      const items = document.querySelectorAll('#yearCheckboxes .year-checkbox-item');
+      let count = 0;
+      items.forEach(item => {
+        const cb = item.querySelector('input[type=checkbox]');
+        const on = !!(cb && cb.checked);
+        if (on) count++;
+        item.classList.toggle('is-on', on);
+      });
+      const metaEl = document.getElementById('overlaySelectedMeta');
+      if (metaEl) metaEl.textContent = count ? `${count} year${count === 1 ? '' : 's'} selected` : 'No prior years selected';
+    }
+
+    function toggleOverlayIndividualLines(btn) {
+      window.toggleOverlayIndividualLines = toggleOverlayIndividualLines;
+      _overlayShowLines = !_overlayShowLines;
+      const target = btn || document.getElementById('overlayLinesBtn');
+      if (target) target.classList.toggle('active', _overlayShowLines);
+      buildOverlayChart(currentProduct);
+    }
+    window.toggleOverlayIndividualLines = toggleOverlayIndividualLines;
+
     function selectYearPreset(n, targetBtn) {
       window.selectYearPreset = selectYearPreset;
-      const currentYear = new Date().getFullYear();
+      _overlayActivePreset = n;
+      const prodByYear = (DATA.byYearProduct && DATA.byYearProduct[currentProduct]) || DATA.byYear || {};
+      const currentYear = getOverlayCurrentYear(prodByYear);
 
       const presetBtns = document.querySelectorAll('#yearPresetButtons .toggle-btn');
       presetBtns.forEach(btn => btn.classList.remove('active'));
 
       if (targetBtn) {
         targetBtn.classList.add('active');
-      } else if (event && event.target && event.target.tagName === 'BUTTON') {
+      } else if (typeof event !== 'undefined' && event && event.target && event.target.tagName === 'BUTTON') {
         event.target.classList.add('active');
       }
 
       function applyPresetSelection() {
         const checkboxes = document.querySelectorAll('#yearCheckboxes input[type=checkbox]');
         checkboxes.forEach(cb => {
-          const y = parseInt(cb.value);
+          const y = parseInt(cb.value, 10);
           if (n === 'none') {
             cb.checked = false;
           } else if (n === 'all') {
@@ -25918,10 +26174,12 @@ function buildMaster() {
             cb.checked = (y >= currentYear - n && y < currentYear);
           }
         });
+        syncOverlayCheckboxPills();
         buildOverlayChart(currentProduct);
+        const cbBox = document.getElementById('yearCheckboxes');
+        if (cbBox && n !== 'none') cbBox.scrollTop = cbBox.scrollHeight;
       }
 
-      const prodByYear = (DATA.byYearProduct && DATA.byYearProduct[currentProduct]) || DATA.byYear || {};
       const years = Object.keys(prodByYear).map(Number).sort((a, b) => a - b);
       const minYear = years[0] || currentYear;
 
@@ -25939,47 +26197,159 @@ function buildMaster() {
 
     function renderOverlayChart(productKey) {
       const prodByYear = (DATA.byYearProduct && DATA.byYearProduct[productKey]) || DATA.byYear || {};
-      const years = Object.keys(prodByYear).map(Number).sort((a, b) => a - b);
-      const currentYear = new Date().getFullYear();
+      const years = Object.keys(prodByYear).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+      const currentYear = getOverlayCurrentYear(prodByYear);
+      const priorYears = years.filter(y => y < currentYear);
 
-      const defaultCompare = years
-        .filter(y => y < currentYear)
-        .slice(-3)
-        .reverse()
-        .slice(0, 3);
+      let defaultSet;
+      if (_overlayActivePreset === 'none') {
+        defaultSet = new Set();
+      } else if (_overlayActivePreset === 'all') {
+        defaultSet = new Set(priorYears);
+      } else if (typeof _overlayActivePreset === 'number') {
+        defaultSet = new Set(priorYears.filter(y => y >= currentYear - _overlayActivePreset));
+      } else {
+        defaultSet = new Set(priorYears.slice(-3));
+      }
 
       const checkboxContainer = document.getElementById('yearCheckboxes');
       if (!checkboxContainer) return;
       checkboxContainer.innerHTML = '';
 
-      const priorYears = years.filter(y => y < currentYear);
-
       for (const y of priorYears) {
-        const checked = defaultCompare.includes(y) ? 'checked' : '';
+        const isChecked = defaultSet.has(y);
+        const checkedAttr = isChecked ? 'checked' : '';
         const color = YEAR_COLORS[priorYears.indexOf(y) % YEAR_COLORS.length];
         const item = document.createElement('label');
-        item.className = 'year-checkbox-item';
-        item.setAttribute('data-tooltip', 'Overlay the calendar year ' + y + ' daily-performance path on the analog-years chart. Toggling re-stacks the cumulative comparison from the master cache.');
-        item.innerHTML = `<input type="checkbox" value="${y}" ${checked} style="accent-color:${color}"> <span style="color:${color}">${y}</span>`;
-        item.querySelector('input').addEventListener('change', () => buildOverlayChart(productKey));
+        item.className = 'year-checkbox-item' + (isChecked ? ' is-on' : '');
+        item.setAttribute('data-tooltip', 'Include or exclude calendar year ' + y + ' from the seasonal range band, interquartile spread, median, and snapshot statistics.');
+        item.innerHTML = `<input type="checkbox" value="${y}" ${checkedAttr} style="accent-color:${color}"> <span>${y}</span>`;
+        item.querySelector('input').addEventListener('change', () => {
+          _overlayActivePreset = 'custom';
+          document.querySelectorAll('#yearPresetButtons .toggle-btn').forEach(btn => btn.classList.remove('active'));
+          syncOverlayCheckboxPills();
+          buildOverlayChart(productKey);
+        });
         checkboxContainer.appendChild(item);
       }
 
+      syncOverlayCheckboxPills();
       buildOverlayChart(productKey);
+      checkboxContainer.scrollTop = checkboxContainer.scrollHeight;
+    }
+
+    function renderOverlaySideCards(productKey, currentYear, curYearRows, selectedYears, prodByYear, dp) {
+      const snapEl = document.getElementById('overlaySnapshotBody');
+      const fwdSubEl = document.getElementById('overlayForwardSub');
+      const fwdEl = document.getElementById('overlayForwardBody');
+      if (!snapEl || !fwdEl) return;
+
+      const curVals = curYearRows
+        .map((r, i) => ({ idx: i, v: r[productKey], dateVal: r.dateStr || r.date }))
+        .filter(x => x.v != null && Number.isFinite(x.v));
+      if (!curVals.length) {
+        snapEl.innerHTML = '<dt>Status</dt><dd>No current-year data</dd>';
+        fwdEl.innerHTML = '<dt>Status</dt><dd>—</dd>';
+        return;
+      }
+
+      const lastPt = curVals[curVals.length - 1];
+      const firstPt = curVals[0];
+      const ytdChg = firstPt.v > 0 ? ((lastPt.v / firstPt.v) - 1) * 100 : null;
+      const ytdHigh = Math.max(...curVals.map(x => x.v));
+      const ytdLow = Math.min(...curVals.map(x => x.v));
+      const curDayNum = lastPt.idx + 1;
+
+      const estYearDays = Math.max(
+        curYearRows.length,
+        Math.round(mean(selectedYears.map(y => (prodByYear[y] || []).length).filter(len => len > 0)) || 252)
+      );
+
+      // Compute distribution at current trading day index (falling back within +/-2 sessions for calendar alignment)
+      const atDayVals = [];
+      const outcomes = [];
+      for (const y of selectedYears) {
+        const rows = prodByYear[y] || [];
+        if (!rows.length) continue;
+        let matchVal = null;
+        for (const offset of [0, -1, 1, -2, 2]) {
+          const row = rows[lastPt.idx + offset];
+          if (row && row[productKey] != null && Number.isFinite(row[productKey])) {
+            matchVal = row[productKey];
+            break;
+          }
+        }
+        if (matchVal == null) continue;
+        atDayVals.push(matchVal);
+        // End-of-year value for forward outcome distribution
+        let lastYVal = null;
+        for (let k = rows.length - 1; k >= lastPt.idx; k--) {
+          if (rows[k] && rows[k][productKey] != null && Number.isFinite(rows[k][productKey])) {
+            lastYVal = rows[k][productKey];
+            break;
+          }
+        }
+        if (lastYVal != null && matchVal > 0 && rows.length > lastPt.idx + 2) {
+          outcomes.push(((lastYVal / matchVal) - 1) * 100);
+        }
+      }
+
+      const pctl = atDayVals.length ? Math.round(percentileRank(atDayVals, lastPt.v) * 100) : null;
+      const selMean = atDayVals.length ? mean(atDayVals) : null;
+      const vsMeanPct = (selMean && selMean > 0) ? ((lastPt.v / selMean) - 1) * 100 : null;
+      const selStd = atDayVals.length >= 3 ? stddev(atDayVals) : null;
+      const zScore = (selMean != null && selStd != null && selStd > 0) ? (lastPt.v - selMean) / selStd : null;
+
+      const ytdCls = ytdChg == null ? '' : (ytdChg >= 0 ? 'bf-pos' : 'bf-neg');
+      const meanCls = vsMeanPct == null ? '' : (vsMeanPct >= 0 ? 'bf-pos' : 'bf-neg');
+      const yrLabel = selectedYears.length ? `${selectedYears.length} yr${selectedYears.length === 1 ? '' : 's'}` : 'selected';
+
+      snapEl.innerHTML = `
+        <dt>Last close</dt><dd>${fmt(lastPt.v, dp)}<span class="bf-muted">${overlayShortDate(lastPt.dateVal)}</span></dd>
+        <dt>Trading day</dt><dd>Day ${curDayNum}<span class="bf-muted">/ ~${estYearDays}d</span></dd>
+        <dt>YTD change</dt><dd class="${ytdCls}">${overlaySignedPct(ytdChg)}</dd>
+        <dt>YTD high</dt><dd>${fmt(ytdHigh, dp)}</dd>
+        <dt>YTD low</dt><dd>${fmt(ytdLow, dp)}</dd>
+        <dt>Percentile (${yrLabel})</dt><dd>${pctl == null ? '—' : overlayOrdinal(pctl)}${atDayVals.length ? `<span class="bf-muted">(${atDayVals.length})</span>` : ''}</dd>
+        <dt>vs selected mean (Day ${curDayNum})</dt><dd class="${meanCls}">${overlaySignedPct(vsMeanPct)}</dd>
+        <dt>z-score (Day ${curDayNum})</dt><dd>${zScore == null ? '—' : ((zScore >= 0 ? '+' : '') + zScore.toFixed(2))}</dd>
+      `;
+
+      if (fwdSubEl) {
+        fwdSubEl.textContent = selectedYears.length
+          ? `Selected historical years, from trading day ${curDayNum} to year-end close.`
+          : 'Select comparison years below to view year-end outcome distribution.';
+      }
+
+      if (!outcomes.length) {
+        fwdEl.innerHTML = `<dt>Years compared</dt><dd>${selectedYears.length}</dd><dt>Forward outcomes</dt><dd>—</dd>`;
+      } else {
+        const sortedOut = outcomes.slice().sort((a, b) => a - b);
+        const medMove = overlayQuantileSorted(sortedOut, 0.5);
+        const p10Move = overlayQuantileSorted(sortedOut, 0.1);
+        const p90Move = overlayQuantileSorted(sortedOut, 0.9);
+        const upCount = sortedOut.filter(x => x > 0).length;
+        const medCls = medMove == null ? '' : (medMove >= 0 ? 'bf-pos' : 'bf-neg');
+        fwdEl.innerHTML = `
+          <dt>Years compared</dt><dd>${sortedOut.length}</dd>
+          <dt>Median move to year-end</dt><dd class="${medCls}">${overlaySignedPct(medMove)}</dd>
+          <dt>10th – 90th percentile</dt><dd>${overlaySignedPct(p10Move)} to ${overlaySignedPct(p90Move)}</dd>
+          <dt>Finished higher</dt><dd>${upCount} of ${sortedOut.length}</dd>
+        `;
+      }
     }
 
     function buildOverlayChart(productKey) {
-      const currentYear = new Date().getFullYear();
-      const years = Object.keys(DATA.byYear).map(Number).sort((a, b) => a - b);
+      const prod = PRODUCTS[productKey];
+      const dp = prod && prod.precision != null ? prod.precision : 0;
+      // Use per-product rows so x-axis = this product's own trading days, not master union calendar
+      const prodByYear = (DATA.byYearProduct && DATA.byYearProduct[productKey]) || DATA.byYear || {};
+      const currentYear = getOverlayCurrentYear(prodByYear);
 
       const checkboxes = document.querySelectorAll('#yearCheckboxes input[type=checkbox]:checked');
-      const selectedYears = Array.from(checkboxes).map(cb => parseInt(cb.value));
-
-      const datasets = [];
-      const prod = PRODUCTS[productKey];
-
-      // Use per-product rows so x-axis = this product's own trading days, not master union calendar
-      const prodByYear = (DATA.byYearProduct && DATA.byYearProduct[productKey]) || DATA.byYear;
+      const selectedYears = Array.from(checkboxes).map(cb => parseInt(cb.value, 10)).filter(Number.isFinite);
+      const sortedSelAsc = selectedYears.slice().sort((a, b) => a - b);
+      const sortedSelDesc = selectedYears.slice().sort((a, b) => b - a);
 
       let maxDays = 0;
       for (const y of [...selectedYears, currentYear]) {
@@ -25991,23 +26361,142 @@ function buildMaster() {
       const curYearRows = prodByYear[currentYear] || [];
       const curYearData = curYearRows.map(r => r[productKey] ?? null);
       while (curYearData.length < maxDays) curYearData.push(null);
+
+      // Build envelope stats across selected historical years at each trading day
+      const loArr = [], hiArr = [], p25Arr = [], p75Arr = [], medArr = [];
+      const hasEnvelope = sortedSelAsc.length >= 2;
+      if (hasEnvelope) {
+        const minCohort = sortedSelAsc.length <= 2 ? sortedSelAsc.length : Math.max(2, Math.ceil(sortedSelAsc.length * 0.55));
+        for (let idx = 0; idx < maxDays; idx++) {
+          const vals = [];
+          for (const y of sortedSelAsc) {
+            const row = (prodByYear[y] || [])[idx];
+            if (row && row[productKey] != null && Number.isFinite(row[productKey])) {
+              vals.push(row[productKey]);
+            }
+          }
+          if (vals.length >= minCohort) {
+            vals.sort((a, b) => a - b);
+            loArr.push(vals[0]);
+            hiArr.push(vals[vals.length - 1]);
+            p25Arr.push(overlayQuantileSorted(vals, 0.25));
+            medArr.push(overlayQuantileSorted(vals, 0.5));
+            p75Arr.push(overlayQuantileSorted(vals, 0.75));
+          } else {
+            loArr.push(null);
+            hiArr.push(null);
+            p25Arr.push(null);
+            medArr.push(null);
+            p75Arr.push(null);
+          }
+        }
+      }
+
+      const datasets = [];
+      // [0] Current Year (bold crisp white foreground path)
       datasets.push({
         label: String(currentYear),
         data: curYearData,
-        borderColor: prod.color,
+        borderColor: '#e8edf4',
         backgroundColor: 'transparent',
-        borderWidth: 3,
+        borderWidth: 2.3,
         pointRadius: 0,
-        tension: 0.2,
+        pointHoverRadius: 4,
+        pointHoverBackgroundColor: '#e8edf4',
+        tension: 0.12,
         spanGaps: true,
         order: 0,
+        _visibleInTip: true,
       });
 
       const checkboxEls = document.querySelectorAll('#yearCheckboxes input[type=checkbox]');
 
-      selectedYears.sort((a, b) => b - a).forEach((y, idx) => {
+      if (hasEnvelope) {
+        // Outer min-max range envelope
+        datasets.push({
+          label: 'Range min',
+          data: loArr,
+          borderColor: 'transparent',
+          backgroundColor: 'transparent',
+          borderWidth: 0,
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          fill: false,
+          tension: 0.12,
+          spanGaps: false,
+          order: 10,
+          _isBandBase: true,
+          _visibleInTip: false,
+        });
+        datasets.push({
+          label: 'Range (Min–Max)',
+          data: hiArr,
+          borderColor: 'rgba(148, 163, 184, 0.18)',
+          backgroundColor: 'rgba(148, 163, 184, 0.10)',
+          borderWidth: 0.75,
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          fill: '-1',
+          tension: 0.12,
+          spanGaps: false,
+          order: 9,
+          _bandLowVals: loArr,
+          _visibleInTip: true,
+        });
+        // Inner interquartile (25th-75th) envelope
+        datasets.push({
+          label: 'IQR p25',
+          data: p25Arr,
+          borderColor: 'transparent',
+          backgroundColor: 'transparent',
+          borderWidth: 0,
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          fill: false,
+          tension: 0.12,
+          spanGaps: false,
+          order: 8,
+          _isBandBase: true,
+          _visibleInTip: false,
+        });
+        datasets.push({
+          label: 'IQR (25th–75th)',
+          data: p75Arr,
+          borderColor: 'rgba(148, 163, 184, 0.25)',
+          backgroundColor: 'rgba(148, 163, 184, 0.21)',
+          borderWidth: 0.75,
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          fill: '-1',
+          tension: 0.12,
+          spanGaps: false,
+          order: 7,
+          _bandLowVals: p25Arr,
+          _visibleInTip: true,
+        });
+        // Dashed median line
+        datasets.push({
+          label: 'Median',
+          data: medArr,
+          borderColor: '#9aa6b8',
+          backgroundColor: 'transparent',
+          borderWidth: 1.25,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          pointHoverRadius: 3,
+          fill: false,
+          tension: 0.12,
+          spanGaps: false,
+          order: 2,
+          _visibleInTip: true,
+        });
+      }
+
+      // Preserve per-year datasets at tail (shown when 1 year checked or user toggles "Lines")
+      const showPerYearLines = sortedSelAsc.length === 1 || _overlayShowLines;
+      sortedSelDesc.forEach((y, idx) => {
         const rows = prodByYear[y] || [];
-        const checkEl = Array.from(checkboxEls).find(cb => parseInt(cb.value) === y);
+        const checkEl = Array.from(checkboxEls).find(cb => parseInt(cb.value, 10) === y);
         const colorIdx = checkEl ? Array.from(checkboxEls).indexOf(checkEl) : idx;
         const color = YEAR_COLORS[colorIdx % YEAR_COLORS.length];
         const yData = rows.map(r => r[productKey] ?? null);
@@ -26015,45 +26504,161 @@ function buildMaster() {
         datasets.push({
           label: String(y),
           data: yData,
-          borderColor: color,
+          borderColor: showPerYearLines
+            ? (sortedSelAsc.length === 1 ? color : color + 'aa')
+            : 'transparent',
           backgroundColor: 'transparent',
-          borderWidth: 1.5,
+          borderWidth: sortedSelAsc.length === 1 ? 1.8 : 1.15,
           pointRadius: 0,
-          tension: 0.2,
+          pointHoverRadius: showPerYearLines ? 3 : 0,
+          tension: 0.15,
           spanGaps: true,
-          order: idx + 1,
+          hidden: !showPerYearLines,
+          order: 3 + idx,
+          _visibleInTip: showPerYearLines && sortedSelAsc.length <= 10,
         });
       });
+
+      // Update descriptive subtitle + Blue Flux clean legend
+      const subEl = document.getElementById('overlayChartSub');
+      const legEl = document.getElementById('overlayLegend');
+      const spanTxt = sortedSelAsc.length
+        ? (sortedSelAsc[0] === sortedSelAsc[sortedSelAsc.length - 1]
+          ? String(sortedSelAsc[0])
+          : `${sortedSelAsc[0]}–${sortedSelAsc[sortedSelAsc.length - 1]}`)
+        : '';
+
+      if (subEl) {
+        if (!sortedSelAsc.length) {
+          subEl.textContent = `${prod.label}. No prior years selected — choose presets or click years below to compare.`;
+        } else if (sortedSelAsc.length === 1) {
+          subEl.textContent = `${prod.label}. Direct daily comparison of ${currentYear} against selected year ${sortedSelAsc[0]}.`;
+        } else {
+          subEl.textContent = `${prod.label}. Shaded: range and interquartile band of ${sortedSelAsc.length} selected years (${spanTxt}) at the same trading day; dashed: their median.`;
+        }
+      }
+      if (legEl) {
+        let html = `<span><i class="sw-line" style="background:#e8edf4"></i>${currentYear}</span>`;
+        if (hasEnvelope) {
+          html += `<span><i class="sw-box" style="background:rgba(148,163,184,0.24);border:1px solid rgba(148,163,184,0.34)"></i>Selected range &middot; IQR (${sortedSelAsc.length} yr${sortedSelAsc.length === 1 ? '' : 's'}, ${spanTxt})</span>`;
+          html += `<span style="color:#9aa6b8"><i class="sw-dash"></i>Median</span>`;
+        } else if (sortedSelAsc.length === 1) {
+          const singleColor = datasets[datasets.length - 1].borderColor;
+          html += `<span><i class="sw-line" style="background:${singleColor}"></i>${sortedSelAsc[0]}</span>`;
+        }
+        if (_overlayShowLines && hasEnvelope) {
+          html += `<span style="color:#6f7a8a">&middot; Individual years overlaid</span>`;
+        }
+        legEl.innerHTML = html;
+      }
+
+      renderOverlaySideCards(productKey, currentYear, curYearRows, sortedSelAsc, prodByYear, dp);
+
+      // Find latest non-null point on current year for right-axis reference guide & badge
+      let lastCurVal = null;
+      for (let i = curYearData.length - 1; i >= 0; i--) {
+        if (curYearData[i] != null && Number.isFinite(curYearData[i])) {
+          lastCurVal = curYearData[i];
+          break;
+        }
+      }
+
+      const lastValuePlugin = {
+        id: 'overlayLastValueBadge',
+        afterDatasetsDraw(chart) {
+          if (lastCurVal == null) return;
+          const yScale = chart.scales && chart.scales.y;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+          const yPx = yScale.getPixelForValue(lastCurVal);
+          if (!Number.isFinite(yPx)) return;
+          const c = chart.ctx;
+          c.save();
+          // Subtle dashed horizontal price line across plot
+          c.strokeStyle = 'rgba(232, 237, 244, 0.20)';
+          c.lineWidth = 1;
+          c.setLineDash([3, 3]);
+          c.beginPath();
+          c.moveTo(area.left, yPx);
+          c.lineTo(area.right, yPx);
+          c.stroke();
+          c.setLineDash([]);
+
+          // Crisp right-axis current value badge pill (Blue Flux TradingView look)
+          const txt = fmt(lastCurVal, dp);
+          c.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+          const tw = c.measureText(txt).width;
+          const bw = Math.min(yScale.width - 6, Math.max(42, Math.ceil(tw + 10)));
+          const bh = 18;
+          const bx = Math.round(area.right + 4);
+          const by = Math.round(Math.min(area.bottom - bh, Math.max(area.top, yPx - bh / 2)));
+          c.fillStyle = '#e8edf4';
+          if (c.roundRect) {
+            c.beginPath();
+            c.roundRect(bx, by, bw, bh, 3);
+            c.fill();
+          } else {
+            c.fillRect(bx, by, bw, bh);
+          }
+          c.fillStyle = '#0a0d12';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(txt, bx + bw / 2, by + bh / 2 + 0.5);
+          c.restore();
+        },
+      };
 
       destroyChart('overlayChart');
       const ctx = document.getElementById('overlayChart').getContext('2d');
       chartRegistry['overlayChart'] = new Chart(ctx, {
         type: 'line',
         data: { labels, datasets },
+        plugins: [lastValuePlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 6, right: 6, bottom: 2, left: 4 } },
           clip: true,
           interaction: { mode: 'index', intersect: false },
           plugins: {
-            legend: { position: 'top', labels: { usePointStyle: true } },
+            legend: { display: false },
             tooltip: {
+              backgroundColor: 'rgba(15, 20, 27, 0.96)',
+              borderColor: '#2a3442',
+              borderWidth: 1,
+              titleColor: '#e6ebf2',
+              bodyColor: '#a3aebd',
+              titleFont: { family: '"IBM Plex Mono", monospace', size: 11, weight: '600' },
+              bodyFont: { family: '"IBM Plex Mono", monospace', size: 11 },
+              filter: item => !item.dataset._isBandBase && !!item.dataset._visibleInTip,
               callbacks: {
-                title: ctx => `Trading Day ${ctx[0].label}`,
-                label: ctx => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.y)}`,
+                title: items => (items && items.length ? `Trading Day ${items[0].label}` : ''),
+                label: item => {
+                  const ds = item.dataset;
+                  if (ds._bandLowVals) {
+                    const loVal = ds._bandLowVals[item.dataIndex];
+                    const hiVal = item.parsed.y;
+                    if (loVal == null || hiVal == null) return null;
+                    return ` ${ds.label}: ${fmt(loVal, dp)} – ${fmt(hiVal, dp)}`;
+                  }
+                  return ` ${ds.label}: ${fmt(item.parsed.y, dp)}`;
+                },
               },
             },
           },
           scales: {
             x: {
-              grid: { color: '#151a22' },
-              ticks: { maxTicksLimit: 13, font: { size: 11 } },
-              title: { display: true, text: 'Trading Day of Year', color: '#8b949e', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.06)', drawTicks: false },
+              border: { color: '#1f2733' },
+              ticks: { maxTicksLimit: 10, color: '#6f7a8a', font: { family: '"IBM Plex Mono", monospace', size: 10.5 }, padding: 6 },
+              title: { display: true, text: 'Trading Day of Year', color: '#6f7a8a', font: { size: 11 } },
             },
             y: {
-              grid: { color: '#151a22' },
-              ticks: { font: { size: 11 }, callback: v => fmt(v) },
-              title: { display: true, text: PRODUCTS[productKey].label, color: '#8b949e', font: { size: 11 } },
+              position: 'right',
+              grid: { color: 'rgba(148, 163, 184, 0.06)', drawTicks: false },
+              border: { color: '#1f2733' },
+              afterFit: scale => { scale.width = Math.max(scale.width, 62); },
+              ticks: { color: '#8b97a8', font: { family: '"IBM Plex Mono", monospace', size: 10.5 }, padding: 8, callback: v => fmt(v, dp) },
             },
           },
         },
