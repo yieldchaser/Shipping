@@ -619982,3 +619982,31 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 918109,2026-12-19,Spark,,,,,,,Supramax,BULK,,,,,LAWFUL CARGO IN BULK; ABOUT 10-20DAYS WOG
 918110,2026-12-19,,,,,,,,Panamax,BULK,Logs,,,,"SF: ABT 2.2-2.3, LENGTH: 4-20 Meter, Dia: 60-150 cm, Density: 1.2-1.25 MT per cbm, All WOG"
 918111,2026-12-19,,,,,,,,Handysize,BULK,Rice,,,,in 50 kg bags
+918115,2026-12-20,Spark,,,,,,,Supramax,BULK,,,,,About 10/20 days wog
+918116,2026-12-20,,Blue Marine Navigation,F-LINE,,,,,Handysize,BULK,grain,,,,"VOYAGE SEEKER, PREFER DIRECTION BALTICS / WAF/ WMED / NWE OK"
+918117,2026-12-20,,,,,,,,Panamax,BULK,Rice,,,,chopt
+918118,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,"bgd, chopt, 1-2sp"
+918119,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Sand,,,,8.5 m draft
+918120,2026-12-20,,,,,,,,Panamax,BULK,Rice,,,,"1sp, load 125/draft 7.4 m, n.cl bss 2 hooks"
+918121,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,1sp
+918122,2026-12-20,,,,,,,,Panamax,BULK,PTA,,,,CHOPT
+918123,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,chopt
+918124,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,bss 2 hooks
+918125,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,"bgd, chopt, 1-2sp"
+918126,2026-12-20,Fcc,,,,,,,Panamax,BULK,PTA,,,,chopt
+918127,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,chopt
+918128,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Sand,,,,8.5 m draft
+918129,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,PTA,,,,chopt
+918130,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,bgd; try vsl dates
+918131,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,"chopt, 1sp, bss 4 hooks; try first week jan"
+918132,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,"load 125/draft 7.4 m, n.cl bss 2 hooks"
+918133,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Steel Billets,,,,
+918134,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,try first week jan
+918135,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,chopt
+918136,2026-12-20,,,,,,,,Panamax,BULK,PTA,,,,"in jumbo bags, chopt"
+918137,2026-12-20,Fcc/shippers/traders,,,,,,,Panamax,BULK,Rice,,,,chopt
+918138,2026-12-20,Niavigrains Trading,,,,,,,Panamax,BULK,Rapeseed Meal,,,,
+918139,2026-12-20,,,,,,,,Panamax,BULK,Cement,,,,geared tonnage only – min 4x25 mtons – max age 21y; No tier limitation on bag stowage; can fix CoA for 11 to 13 shipments between Jan / July 2027
+918140,2026-12-20,,Y.M.Y. Global Navigation,AN HAI 88,,,,,Handysize,BULK,CORN IN BULK / SUGAR IN BULK / STEEL PRODUCTS / SODA ASH,,,,"LAST FIVE CARGOES: CORN IN BULK / SUGAR IN BULK / STEEL PRODUCTS / SUGAR IN BULK / SODA ASH. PREFER VOY OR TCT WITH DIRECTION TO NCSA – ECSA OR SINGAPORE – JAPAN RANGE. TRADING AREA: W.W. – (REA SEA, GOA, EAST AFRICA – OMAN – UAE, PG, BLACKSEA, ISAREL, N. KOREA, RUSSIAN CIS, HRA & SANCTIONED COUNTRIES ARE EXCLUDED). CARGO EXCLUSION: DIRTY CARGOS, DANGEROUS CARGOS, SALT, NICKEL ORE, HBI, SCRAP, RICE"
+918141,2026-12-20,,VAMVASHIP MARITIME,AGIA FEVRONIA,,,,,Ultramax,BULK,coils,,,,WCUP??????
+918142,2026-12-20,,Y.M.Y. Global Navigation,AN HAI STAR,,,,,Handysize,BULK,"GENERAL DRY CARGO, BULK CARGO",,,,"PERSIAN GULF / FAR EAST RANGE TRADING, INCLDING INDIA, BANGLADESH, MYANAMAR, EXCLUDE IRAN, IRAQ, N.KOREA, RUSSIA"

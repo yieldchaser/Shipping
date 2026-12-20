@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 20:25:22Z",
+  "updated_at": "2026-12-20 13:34:37Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -945,7 +945,7 @@
     {
       "file": "bancosta_container_fixtures_series.csv",
       "target_metric": "Containership reported charter fixtures ($/day)",
-      "rows": 973,
+      "rows": 976,
       "columns": [
         "issue_date",
         "report_week",
@@ -965,7 +965,7 @@
     {
       "file": "bancosta_demolition_series.csv",
       "target_metric": "Indicative demolition assessments ($/LDT)",
-      "rows": 1089,
+      "rows": 1101,
       "columns": [
         "issue_date",
         "report_week",
@@ -1045,7 +1045,7 @@
     {
       "file": "bancosta_newbuilding_series.csv",
       "target_metric": "Indicative newbuilding prices ($/m)",
-      "rows": 2645,
+      "rows": 2661,
       "columns": [
         "issue_date",
         "report_week",
@@ -1949,7 +1949,7 @@
     {
       "file": "gibson_bunker_prices_series.csv",
       "target_metric": "Gibson Bunker Prices",
-      "rows": 1064,
+      "rows": 1068,
       "columns": [
         "issue_date",
         "report_week",
@@ -1979,7 +1979,7 @@
     {
       "file": "gibson_tanker_spot_series.csv",
       "target_metric": "Gibson Tanker Spot",
-      "rows": 3724,
+      "rows": 3738,
       "columns": [
         "issue_date",
         "report_week",
@@ -3274,7 +3274,7 @@
     {
       "file": "seabrokers_feature_vessels_series.csv",
       "target_metric": "Seabrokers Feature Vessels",
-      "rows": 87,
+      "rows": 96,
       "columns": [
         "report_date",
         "year",
@@ -3310,7 +3310,7 @@
     {
       "file": "seabrokers_osv_monthly_history_series.csv",
       "target_metric": "Seabrokers Osv Monthly History",
-      "rows": 6981,
+      "rows": 7073,
       "columns": [
         "report_date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 720283,
+  "total_master_stacked_rows": 720433,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 720283,
+  "total_stacked_rows": 720433,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720588,
+  "total_rows_extracted": 720738,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -3969,12 +3969,12 @@
     "baltic_ncfi_series.csv": 2076,
     "baltic_reports_metadata.csv": 2284,
     "bancosta_commodities_series.csv": 8789,
-    "bancosta_container_fixtures_series.csv": 973,
-    "bancosta_demolition_series.csv": 1089,
+    "bancosta_container_fixtures_series.csv": 976,
+    "bancosta_demolition_series.csv": 1101,
     "bancosta_ffa_series.csv": 8050,
     "bancosta_freight_rates_series.csv": 21369,
     "bancosta_fx_series.csv": 372,
-    "bancosta_newbuilding_series.csv": 2645,
+    "bancosta_newbuilding_series.csv": 2661,
     "bancosta_sales_series.csv": 3441,
     "bancosta_secondhand_matrix_series.csv": 2001,
     "bancosta_vhss_series.csv": 700,
@@ -4015,9 +4015,9 @@
     "drewry_opinions_metadata.csv": 579,
     "drewry_wci_series.csv": 17,
     "fearnleys_drybulk_growth_series.csv": 214,
-    "gibson_bunker_prices_series.csv": 1064,
+    "gibson_bunker_prices_series.csv": 1068,
     "gibson_spot_chart_daily.csv": 9681,
-    "gibson_tanker_spot_series.csv": 3724,
+    "gibson_tanker_spot_series.csv": 3738,
     "gms_demolition_rankings_series.csv": 1128,
     "gms_demolition_sales_series.csv": 161,
     "gms_market_commentary_series.csv": 1321,
@@ -4083,9 +4083,9 @@
     "poten_top_charterers_series.csv": 756,
     "poten_vlcc_historical_rates_series.csv": 0,
     "seabrokers_catalog_metadata.csv": 100,
-    "seabrokers_feature_vessels_series.csv": 87,
+    "seabrokers_feature_vessels_series.csv": 96,
     "seabrokers_fleet_moves_series.csv": 207,
-    "seabrokers_osv_monthly_history_series.csv": 6981,
+    "seabrokers_osv_monthly_history_series.csv": 7073,
     "seabrokers_osv_spot_rates_series.csv": 1960,
     "seabrokers_osv_utilisation_series.csv": 2400,
     "seabrokers_renewables_and_ets_series.csv": 16,
