@@ -84,7 +84,8 @@ def pick(tabs, change_col: str, unit_rx: str):
     """The table with a <change_col> column whose rows are priced in <unit_rx> (headers vary: "Vessel Class",
     "Category", "Segment", "Commodity / Fuel"; several tables share a header, so the rows decide)."""
     for hdr, rows in tabs:
-        if len(hdr) >= 6 and any(x.upper() == change_col for x in hdr)                 and any(len(r) > 1 and re.fullmatch(unit_rx, r[1].strip(), re.I) for r in rows):
+        if len(hdr) >= 6 and any(strip_label(x).upper() == change_col for x in hdr) \
+                and any(len(r) > 1 and re.fullmatch(unit_rx, r[1].strip(), re.I) for r in rows):
             return hdr, rows
     return None, []
 
@@ -225,7 +226,7 @@ def build(md: Path) -> tuple[int, int, dict[str, list[dict]]] | None:
         out["newbuilding"].append({
             "issue_date": fm.get("issue_date", ""), "report_week": week, "record_type": "indicative_price",
             "vessel_type": strip_label(r[0]), "unit": r[1], "price_current": fnum(r[2]),
-            "price_previous": fnum(r[3]), "period_current": h[2], "period_previous": h[3],
+            "price_previous": fnum(r[3]), "period_current": strip_label(h[2]), "period_previous": strip_label(h[3]),
             "m_o_m": pct(r[4]), "y_o_y": pct(r[5]), "source_file": src})
     h, rows = pick(tabs, "W-O-W", r"usd/l[i]?dt")
     for r in rows:
@@ -235,7 +236,7 @@ def build(md: Path) -> tuple[int, int, dict[str, list[dict]]] | None:
             "issue_date": fm.get("issue_date", ""), "report_week": week, "record_type": "recycling_assessment",
             # "usd/lidt" in some 2021 issues is a printed slip for usd/ldt
             "segment_location": strip_label(r[0]), "unit": r[1].lower().replace("lidt", "ldt"), "price_current": fnum(r[2]),
-            "price_previous": fnum(r[3]), "period_current": h[2], "period_previous": h[3],
+            "price_previous": fnum(r[3]), "period_current": strip_label(h[2]), "period_previous": strip_label(h[3]),
             "w_o_w": pct(r[4]), "y_o_y": pct(r[5]), "source_file": src})
     out["orders"] = [{"issue_date": fm.get("issue_date", ""), "report_week": week, "record_type": "order",
                       "unit": "usd mln", **o, "source_file": src} for o in nb_orders(nb_section(text.splitlines()))]

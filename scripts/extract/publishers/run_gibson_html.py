@@ -437,11 +437,23 @@ def run_gibson_html_pipeline(limit=None):
             continue
             
         md_content, tables_sidecar, charts_sidecar, spot_rows, bunker_rows = parse_html_report(html, iso_date, slug, link)
-        
+
         out_year_dir.mkdir(parents=True, exist_ok=True)
-        
-        md_file.write_text(md_content, encoding="utf-8", newline="\n")
-        tables_file.write_text(json.dumps(tables_sidecar, indent=2), encoding="utf-8", newline="\n")
+
+        # Preserve curated/image-transcribed tables when HTML contains no <table> elements (e.g., PNG rate tables).
+        preserved_curated = False
+        if (len(spot_rows) + len(bunker_rows)) == 0 and tables_file.exists() and md_file.exists():
+            try:
+                existing_sidecar = json.loads(tables_file.read_text(encoding="utf-8"))
+                if existing_sidecar.get("spot_rates") or existing_sidecar.get("bunker_prices"):
+                    preserved_curated = True
+                    print(f"[preserve] Keeping existing tables in {md_file.name} (HTML had 0 <table> elements)")
+            except Exception:
+                pass
+
+        if not preserved_curated:
+            md_file.write_text(md_content, encoding="utf-8", newline="\n")
+            tables_file.write_text(json.dumps(tables_sidecar, indent=2), encoding="utf-8", newline="\n")
         charts_file.write_text(json.dumps(charts_sidecar, indent=2), encoding="utf-8", newline="\n")
         
         all_new_spot.extend(spot_rows)

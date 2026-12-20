@@ -169,9 +169,13 @@ def parse_fixtures_prose(lines):
     # carry "fixed/extends" verbs, but the fixtures marker text never appears elsewhere anyway.
     m = re.search(r"^#+\s*\*{0,2}CONTAINERSHIP MARKET", text, re.M | re.I)
     if m:
-        # the fixtures marker can itself be a heading ("## Reported fixtures", 2026 W49): not the section end
-        nxt = re.search(r"^#+(?!#)(?!\s*\*{0,2}(?:some\s+)?reported\s+fixture)", text[m.end():], re.M | re.I)
-        text = text[m.end():m.end() + (nxt.start() if nxt else 0)]
+        # Stop only at the next major market section, not CONTAINERSHIP sub-sections
+        # (in 2026 W50, ## VHSS and ## FREIGHTOS appear before ## Reported fixtures).
+        nxt = re.search(
+            r"^#+\s*\*{0,2}(?:NEWBUILDING|INDICATIVE NEWBUILDING|SECONDHAND|DEMOLITION|DRY BULK|FFA|EXCHANGE|COMMODITY|CRUDE|PRODUCT|CAPESIZE|PANAMAX|SUPRAMAX|HANDYSIZE)",
+            text[m.end():], re.M | re.I,
+        )
+        text = text[m.end(): m.end() + nxt.start()] if nxt else text[m.end():]
     out = []
     for ln in text.splitlines():
         s = re.sub(r"[*_]", "", ln).strip()

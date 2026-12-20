@@ -9,7 +9,7 @@ category: "tankers"
 format: "html"
 source_url: "https://www.gibsons.co.uk/report/rewriting-the-record-books/"
 source_file: "corpus/01-brokers/gibson/html/2026/2026-12-18_rewriting-the-record-books.html"
-tables_count: 0
+tables_count: 18
 charts_count: 3
 ---
 
@@ -180,6 +180,31 @@ CBS-USG started the week steady at WS725-730 now the parties have ended, with to
 
 #### Clean and Dirty Tanker Spot Market Developments – Spot WS and $/day TCE (a)
 
+|  | wk on wk change | Dec 17th | Dec 10th | Last Month* | FFA Q4 |
+|---|---|---|---|---|---|
+| TD3C VLCC AG-China WS | -289 | 686 | 975 | 1,016 | 1,056 |
+| TD3C VLCC AG-China TCE $/day | -333,500 | 751,500 | 1,085,000 | 1,130,000 | 1,172,250 |
+| TD20 Suezmax WAF-UKC WS | -97 | 322 | 419 | 331 | 541 |
+| TD20 Suezmax WAF-UKC TCE $/day | -62,500 | 174,750 | 237,250 | 177,250 | 306,750 |
+| TD25 Aframax USG-UKC WS | -131 | 544 | 675 | 597 | 616 |
+| TD25 Aframax USG-UKC TCE $/day | -49,750 | 175,000 | 224,750 | 192,250 | 195,750 |
+| TC1 LR2 AG-Japan WS | 2 | 1,079 | 1,077 | 1,049 |  |
+| TC1 LR2 AG-Japan TCE $/day | 24,250 | 358,500 | 334,250 | 323,750 |  |
+| TC18 MR USG-Brazil WS | 47 | 683 | 636 | 296 | 466 |
+| TC18 MR USG-Brazil TCE $/day | 9,000 | 106,250 | 97,250 | 35,250 | 64,250 |
+| TC5 LR1 AG-Japan WS | 65 | 1,078 | 1,013 | 993 | 1,009 |
+| TC5 LR1 AG-Japan TCE $/day | 16,750 | 242,750 | 226,000 | 220,000 | 222,500 |
+| TC7 MR Singapore-EC Aus WS | 63 | 449 | 386 | 392 | 465 |
+| TC7 MR Singapore-EC Aus TCE $/day | 11,500 | 58,250 | 46,750 | 46,750 | 59,500 |
+
 (a) based on round voyage economics at ‘market’ speed, eco, non-scrubber basis
 
 #### Bunker Prices ($/tonne)
+
+|  | wk on wk change | Dec 17th | Dec 10th | Last Month* |
+|---|---|---|---|---|
+| Rotterdam VLSFO | -2 | 626 | 628 | 688 |
+| Fujairah VLSFO | -25 | 784 | 809 | 808 |
+| Singapore VLSFO | -43 | 762 | 805 | 839 |
+| Rotterdam LSMGO | -2 | 973 | 975 | 1,126 |
+

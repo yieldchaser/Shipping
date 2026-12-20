@@ -43,9 +43,10 @@ MONTHS = {m: i for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", 
 CLASSES = ("PSVs < 900m2", "PSVs > 900m2", "AHTS < 22,000 bhp", "AHTS > 22,000 bhp")
 # fact-box label -> (metric, unit); numeric units take the number, "text" keeps the printed value
 FACTS = {"length": ("length", "m"), "breadth": ("breadth", "m"), "deck area": ("deck_area", "m2"),
-         "deadweight": ("deadweight", "tonnes"), "accommodation": ("accommodation", "persons"),
-         "main crane": ("main_crane", "tonnes"), "installed power": ("installed_power", "kW"),
-         "delivery": ("delivery_year", "year"), "owner": ("owner", "text"), "manager": ("manager", "text"),
+         "clear deck area": ("deck_area", "m2"), "deadweight": ("deadweight", "tonnes"),
+         "accommodation": ("accommodation", "persons"), "main crane": ("main_crane", "tonnes"),
+         "installed power": ("installed_power", "kW"), "delivery": ("delivery_year", "year"),
+         "year built": ("delivery_year", "year"), "owner": ("owner", "text"), "manager": ("manager", "text"),
          "design": ("design", "text"), "designer": ("designer", "text"),
          "dynamic positioning": ("dynamic_positioning", "text"), "helideck": ("helideck", "text"),
          "moonpool": ("moonpool", "text"), "rovs": ("rovs", "text")}
@@ -116,6 +117,12 @@ def fnum(tok: str) -> float | None:
         return float(t)
     except ValueError:
         return None
+
+
+def _col_year(c: str) -> int | None:
+    """Match '2025' as well as unit-suffixed column headers like '2025 (£-)' or '2026 (£)'."""
+    m = re.match(r"^(\d{4})(?:\s*\([^)]*\))?$", c.strip())
+    return int(m.group(1)) if m else None
 
 
 def period(tok: str) -> str | None:
@@ -299,6 +306,22 @@ def build(side: Path) -> tuple[str, dict[str, list[dict]]] | None:
                                                "source": "seabrokers", "source_page": pg})
     if pdf.is_file():
         out["rig_utilisation_monthly"] = [{**base, **r} for r in rig_utilisation_pdf(pdf, year, month)]
+    if not out["feature_vessels"]:
+        md = side.with_name(side.name[: -len(".tables.json")] + ".md")
+        if md.is_file():
+            fv_lines, in_fv = [], False
+            for ln in md.read_text(encoding="utf-8").splitlines():
+                if re.match(r"^##\s+Feature\s+vessel\b", ln, re.I):
+                    in_fv = True
+                    continue
+                if in_fv and re.match(r"^##(?!#)\s", ln):
+                    break
+                if in_fv and ":" in ln:
+                    fv_lines.append(ln)
+            fv = feature_rows(base, [], [[ln] for ln in fv_lines], "")
+            if fv:
+                pg = pages.of(fv[0]["vessel_class"])
+                out["feature_vessels"] = [{**r, "source_page": pg} for r in fv]
     if not out["fleet_moves"]:
         # the issue printed its ARRIVALS/DEPARTURES list as plain text, not a table (see text_moves)
         md = side.with_name(side.name[: -len(".tables.json")] + ".md")
@@ -320,7 +343,7 @@ def build(side: Path) -> tuple[str, dict[str, list[dict]]] | None:
         pg = pages.of(title, vals)
         anchor = None
         if ci is None:
-            yc = {int(c): j for j, c in enumerate(cols) if re.fullmatch(r"\d{4}", c.strip())}
+            yc = {yr: j for j, c in enumerate(cols) if (yr := _col_year(c)) is not None}
             now = next((v for v in vals if MONTHS.get(v[mi].strip()[:3].upper()) == month), None)
             if now and year in yc and year - 1 in yc:
                 hit = [vc for vc, m in rate.items() if (m.get("avg_dayrate"), m.get("prev_year_dayrate"))
@@ -332,10 +355,11 @@ def build(side: Path) -> tuple[str, dict[str, list[dict]]] | None:
             if not vc or not mo:
                 continue
             for j, c in enumerate(cols):
-                if re.fullmatch(r"\d{4}", c.strip()):
+                yr = _col_year(c)
+                if yr is not None:
                     x = fnum(v[j])
-                    if x is not None and (int(c), mo) <= (year, month):
-                        out["osv_monthly_history"].append({**base, "period": f"{c.strip()}-{mo:02d}",
+                    if x is not None and (yr, mo) <= (year, month):
+                        out["osv_monthly_history"].append({**base, "period": f"{yr}-{mo:02d}",
                                                            "vessel_class": vc, "metric": "monthly_avg_spot_dayrate",
                                                            "value": str(x), "unit": "GBP/day", "source": "seabrokers",
                                                            "source_page": pg})
@@ -360,15 +384,17 @@ def facts(cols: list[str], vals: list[list[str]]) -> list[tuple[str, str]]:
         out += [(r[0].strip(), r[1].strip()) for r in vals if len(r) >= 2 and r[0].strip()
                 and (r[0].strip().lower() in FACTS or r[0].strip().lower() == "vessel name")]
         return out
-    cells = cols + [c for v in vals for c in v]
+    cells = [c.replace("**", "").strip() for c in (cols + [c for v in vals for c in v])]
     return [(m.group(1).strip(), m.group(2).strip()) for c in cells
-            if (m := re.match(r"([A-Za-z][A-Za-z /]{1,40}):\s*(.+)", c.strip()))]
+            if (m := re.match(r"([A-Za-z][A-Za-z /]{1,40}):\s*(.+)", c))]
 
 
 def feature_rows(base: dict, cols: list[str], vals: list[list[str]], pg: str) -> list[dict]:
     kv = facts(cols, vals)
-    if not kv or kv[0][0].lower() != "vessel name":
+    idx = next((i for i, (k, _) in enumerate(kv) if k.lower() == "vessel name"), None)
+    if idx is None:
         return []
+    kv = kv[idx:]
     name, rows = kv[0][1], []
     rows.append({**base, "vessel_class": name, "metric": "featured", "value": "1.0", "value_text": "",
                  "unit": "count", "note": "", "source": "seabrokers", "source_page": pg})
