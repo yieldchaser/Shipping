@@ -326,10 +326,10 @@
       "publisher": "Fearnleys Broker Voice (Hasura Desk Feeds)",
       "category_id": "broker_fearnleys_voice",
       "frequency": "Weekly",
-      "status": "CURRENT (4d)",
-      "days_ago": 4,
+      "status": "CURRENT (2d)",
+      "days_ago": 2,
       "latest_raw_date": "",
-      "latest_md_date": "2026-12-16",
+      "latest_md_date": "2026-12-18",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -338,7 +338,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-16 (4d)",
+          "detail": "newest MD 2026-12-18 (2d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -370,7 +370,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-17 (3d)",
+          "detail": "newest MD 2026-12-18 (2d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -838,10 +838,10 @@
       "publisher": "SEC EDGAR: Listed Shipping & Dry Bulk Corporates (26 Issuers)",
       "category_id": "companies_sec_filings",
       "frequency": "Continuous / Periodic",
-      "status": "CURRENT (9d)",
-      "days_ago": 9,
-      "latest_raw_date": "2026-12-11",
-      "latest_md_date": "2026-12-11",
+      "status": "CURRENT (2d)",
+      "days_ago": 2,
+      "latest_raw_date": "2026-12-18",
+      "latest_md_date": "2026-12-18",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -850,12 +850,12 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-11 (9d)",
+          "detail": "newest MD 2026-12-18 (2d)",
           "extra": "cadence Continuous / Periodic"
         },
         "tables": {
           "state": "GREEN",
-          "detail": "text-only source (50% of recent MDs print tables)",
+          "detail": "text-only source (52% of recent MDs print tables)",
           "extra": "40 recent MDs, not tables-gated"
         },
         "series": {
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_14_12_2026_ssy_atlantic_capesize_index_14_december_2026.md, 40 recent MDs"
+          "extra": "ssy_14_12_2026_ssy_pacific_capesize_index_14_december_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
