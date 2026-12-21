@@ -32,8 +32,8 @@
     },
     {
       "path": "corpus/07-signal",
-      "untracked_files": 298,
-      "untracked_bytes": 174706385
+      "untracked_files": 311,
+      "untracked_bytes": 176056838
     },
     {
       "path": "corpus/09-ppa",
@@ -42323,6 +42323,11 @@
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
     },
     {
+      "path": "corpus/07-signal/html/weekly-dry-market-monitor-weeks-50-51-2026.html",
+      "bytes": 234259,
+      "sha256": "6bc6edf216ef43bc9951d48d0be141c35c0dba2ad84dac14608cd3d0756aa87a"
+    },
+    {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
       "bytes": 298514,
       "sha256": "11bbc769a2164d34cbb31e7e4795412aeb91dc285fb7ee3376aa33bacc388c3b"
@@ -43811,6 +43816,66 @@
       "path": "corpus/07-signal/images/6aab9b1af1afff7802ecc95b_Weeklies (Tanker & Dry).png",
       "bytes": 1548138,
       "sha256": "85b4a55553187dc53bebf16853fd14f226ba445c55f28d3b698e48b7abf032de"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd40_00022516.png",
+      "bytes": 37456,
+      "sha256": "f826cd144ffa63322dc445be75c3cfc2b6bc0ebf6e327d2eb0015b52ea95eb27"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd43_af874351.png",
+      "bytes": 249050,
+      "sha256": "7b317e81eba2fffea22be4789b43cda0cde1a140ef7b07e0ec1f629c837d5502"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd46_ac0b34c8.png",
+      "bytes": 29852,
+      "sha256": "f2cade9eb3e845604abc6acdc4c7fd0391dd524af612f37391955beb1b07ac38"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd49_51ea8415.png",
+      "bytes": 69400,
+      "sha256": "68e5e0e17b04099d2f3bacbe5de07b06f86d46c1985efa8946724db3d65ed9bc"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd4c_ad78b616.png",
+      "bytes": 65371,
+      "sha256": "8a485ca08cf5fcd12ce8121a9a6a52cf764595c0dde67e58bf7f40e7ffbb1564"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd4f_26d171ae.png",
+      "bytes": 76219,
+      "sha256": "55754241c0d9537848782ad0fbed933541cb6646a3b6f8d125196a7725b4a0a1"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd52_3ac377dd.png",
+      "bytes": 243165,
+      "sha256": "dad2d37d1381ab7d37ac33e0fde2f333fe6a5a80a11a03590dea1e4b936c46e3"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd55_56efd6dc.png",
+      "bytes": 71481,
+      "sha256": "d5f05b8af5ed85dd6ad911c39e7e8d8c739a2025736d7b0a0cbb288a597b01e4"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd58_1255ade2.png",
+      "bytes": 56202,
+      "sha256": "f76f483a6b0bbb12d8c6725142637c001475c6ead46d5c9c4c3f68b16bb94ee2"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d278546afc1e25bfd5b_9f5b142a.png",
+      "bytes": 41454,
+      "sha256": "b03ace4fed84c6df0371fb56b444dbb98707c91db61e81d8961a3e13dd76d9f4"
+    },
+    {
+      "path": "corpus/07-signal/images/6b290d4a823d3e78ab42e552_ef17e6a7.png",
+      "bytes": 160164,
+      "sha256": "99076047be21cae2e749b0085aac5d85798313cfdff17b7b4353bdf1f822bce6"
+    },
+    {
+      "path": "corpus/07-signal/monitors/2026/weekly-dry-market-monitor-weeks-50-51-2026.md",
+      "bytes": 16380,
+      "sha256": "d1ffdd436e5a773eefe2563c9d11182aa71824220d5c26b15c5e15d536216d63"
     },
     {
       "path": "corpus/09-ppa/_root_pdfs/dampier_2026_june.pdf",
