@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3017,
-      "untracked_bytes": 2298254501
+      "untracked_files": 3015,
+      "untracked_bytes": 2297543152
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,11 +47,6 @@
     }
   ],
   "entries": [
-    {
-      "path": "corpus/01-brokers/_digests/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.md",
-      "bytes": 32660,
-      "sha256": "1702502e711060d805085074c44ea4da9610dbe4e5f8ad0499a048319cb1c5a6"
-    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -13766,11 +13761,6 @@
       "path": "corpus/01-brokers/star_asia/2026/star_asia_21_09_2026_star_asia_shipbroking_weekly_market_report_week_38.pdf",
       "bytes": 656620,
       "sha256": "452212f4aa22aac105034f38ae5fd048aed262721ec883794e40c7a73b30a7ea"
-    },
-    {
-      "path": "corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf",
-      "bytes": 678689,
-      "sha256": "242af88e09e922a9a5e199315446de6d2022d4fa58f9d2db08928a692557170e"
     },
     {
       "path": "corpus/01-brokers/star_asia/2026/star_asia_28_09_2026_star_asia_shipbroking_weekly_market_report_week_39.pdf",
