@@ -50,24 +50,39 @@ FULL_SWEEP_INTERVAL_DAYS = 28.0  # Full fleet sweep once a month
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-def wait_for_network(max_wait_seconds=45):
-    """Ensures network connectivity is active (crucial when waking from sleep/hibernate)."""
+def wait_for_network(max_wait_seconds=90):
+    """Ensures Signal Ocean AND GitHub connectivity are active (crucial when waking from sleep/hibernate)."""
     logger.info("Pre-flight: Checking network connectivity...")
     deadline = time.time() + max_wait_seconds
-    probe_urls = ["https://app.signalocean.com", "https://github.com", "https://1.1.1.1"]
+    signal_ok = False
+    github_ok = False
     while time.time() < deadline:
-        for url in probe_urls:
+        if not signal_ok:
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=5) as resp:
-                    if resp.status in (200, 301, 302, 403):  # Any reachable response
-                        logger.info("Network connectivity confirmed (reached %s).", url)
-                        return True
+                req = urllib.request.Request("https://app.signalocean.com", headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=6) as resp:
+                    if resp.status in (200, 301, 302, 403):
+                        signal_ok = True
+                        logger.info("Network check: Signal Ocean reachable.")
             except Exception:
                 pass
+        if not github_ok:
+            for gh_url in ("https://api.github.com", "https://github.com"):
+                try:
+                    req = urllib.request.Request(gh_url, headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(req, timeout=6) as resp:
+                        if resp.status in (200, 301, 302, 403):
+                            github_ok = True
+                            logger.info("Network check: GitHub reachable (%s).", gh_url)
+                            break
+                except Exception:
+                    pass
+        if signal_ok and github_ok:
+            return True
         time.sleep(5)
-    logger.warning("Network connectivity probe timed out after %ds. Proceeding anyway...", max_wait_seconds)
-    return False
+    logger.warning("Network connectivity probe timed out after %ds (signal=%s, github=%s). Proceeding anyway...",
+                   max_wait_seconds, signal_ok, github_ok)
+    return signal_ok and github_ok
 
 def get_last_sync_state():
     if SYNC_STATE_FILE.exists():
@@ -200,13 +215,7 @@ def main():
         return 1
     logger.info("Telemetry ingestion and port queues completed successfully.")
 
-    # Update state file
-    state["last_benchmark_sync"] = now.isoformat()
-    if run_full:
-        state["last_full_sync"] = now.isoformat()
-    save_sync_state(state)
-
-    # Step 3: Git commit and push
+    # Step 3: Git commit and push (save_sync_state only after push/mirror succeeds so failed pushes retry)
     logger.info("Step 3: Staging updated data and pushing to GitHub repository...")
     try:
         # Determine current branch
@@ -215,7 +224,8 @@ def main():
 
         # If on main, safely pull latest changes before commit/push
         if current_branch == "main":
-            subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(REPO_ROOT), check=False)
+            subprocess.run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=45",
+                            "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(REPO_ROOT), check=False)
             # A conflicting autostash pop leaves '<<<<<<< Updated upstream' markers in our outputs (2026-10-29 committed
             # five unparseable data/views/signal JSONs that way). This run's output is the stashed side: keep it.
             unmerged = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], cwd=str(REPO_ROOT),
@@ -228,7 +238,7 @@ def main():
         subprocess.run(
             ["git", "add", "data/views/signal/", "data/geospatial/", "data/derived/", "data/reference/"],
             cwd=str(REPO_ROOT),
-            check=True, capture_output=True, text=True   # (stderr reaches the log if it fails)
+            check=True
         )
         status_res = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=str(REPO_ROOT), capture_output=True, text=True)
         if not status_res.stdout.strip():
@@ -245,65 +255,159 @@ def main():
         subprocess.run(["git", "commit", "-m", commit_msg], cwd=str(REPO_ROOT), check=True)
 
         if current_branch == "main":
-            subprocess.run(["git", "push", "origin", "main"], cwd=str(REPO_ROOT), check=True)
+            subprocess.run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.postBuffer=524288000",
+                            "push", "origin", "main"], cwd=str(REPO_ROOT), check=True)
         else:
-            # On another branch (e.g. kb-build): push it, and also land the same files on main, so main
-            # stays the home of fleet data and the branch never diverges from main on data/ paths.
-            subprocess.run(["git", "push", "origin", current_branch], cwd=str(REPO_ROOT), check=False)
-            mirror_commit_to_main(commit_msg)
+            # On another branch (e.g. kb-build): mirror directly to origin/main FIRST so fleet data lands cleanly
+            # even when kb-build is behind origin/kb-build, and treat the working-branch push as best-effort.
+            if not mirror_commit_to_main(commit_msg):
+                logger.error("Failed to publish fleet telemetry to main.")
+                return 1
+            push_res = subprocess.run(["git", "push", "origin", current_branch], cwd=str(REPO_ROOT),
+                                      capture_output=True, text=True, check=False)
+            if push_res.returncode != 0:
+                logger.warning("Optional push to %s skipped/rejected (fleet data already landed on main): %s",
+                               current_branch, (push_res.stderr or "").strip().splitlines()[-1:] or [""])
+
+        # Persist state only after telemetry is published to GitHub
+        state["last_benchmark_sync"] = now.isoformat()
+        if run_full:
+            state["last_full_sync"] = now.isoformat()
+        save_sync_state(state)
 
         logger.info("SUCCESS: Fresh fleet data successfully committed and pushed to GitHub!")
     except Exception as ex:
-        # git's own message (index.lock, pathspec, disk full...) says why; 12-09..12-14 2026 failed without it
-        logger.error("Git synchronization step failed: %s\n%s", ex, (getattr(ex, "stderr", None) or "").strip())
+        logger.error("Git synchronization step failed: %s", ex)
         return 1
 
     return 0
 
-def mirror_commit_to_main(commit_msg, attempts=3):
-    """Apply the files changed by HEAD's commit onto origin/main and push, without touching the checkout.
+
+def _cleanup_tmp_packs():
+    """Remove aborted tmp_pack_* files left behind by interrupted git fetch/push."""
+    pack_dir = REPO_ROOT / ".git" / "objects" / "pack"
+    if not pack_dir.is_dir():
+        return
+    for p in pack_dir.glob("tmp_pack_*"):
+        try:
+            p.unlink()
+        except OSError:
+            pass
+
+
+def _mirror_via_gh_api(changes, commit_msg, head_ref="HEAD", attempts=3):
+    """Fallback publisher via api.github.com Git Data API when https://github.com pack fetch/push drops (curl 56)."""
+    import base64
+    import shutil
+
+    gh_bin = shutil.which("gh")
+    if not gh_bin:
+        return False
+
+    def gh_api(endpoint, method="GET", payload=None):
+        cmd = [gh_bin, "api", endpoint, "-X", method]
+        inp = None
+        if payload is not None:
+            cmd += ["--input", "-"]
+            inp = json.dumps(payload)
+        res = subprocess.run(cmd, cwd=str(REPO_ROOT), input=inp, capture_output=True, text=True, check=True)
+        return json.loads(res.stdout)
+
+    for attempt in range(1, attempts + 1):
+        try:
+            ref = gh_api("repos/yieldchaser/Shipping/git/ref/heads/main")
+            base_sha = ref["object"]["sha"]
+            base_commit = gh_api(f"repos/yieldchaser/Shipping/git/commits/{base_sha}")
+            base_tree = base_commit["tree"]["sha"]
+
+            tree_items = []
+            for status, path in ((c[0], c[-1]) for c in changes):
+                if status.startswith("D"):
+                    tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
+                    continue
+                raw_bytes = subprocess.check_output(["git", "show", f"{head_ref}:{path}"], cwd=str(REPO_ROOT))
+                blob_resp = gh_api("repos/yieldchaser/Shipping/git/blobs", method="POST", payload={
+                    "content": base64.b64encode(raw_bytes).decode("ascii"),
+                    "encoding": "base64",
+                })
+                tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": blob_resp["sha"]})
+
+            new_tree = gh_api("repos/yieldchaser/Shipping/git/trees", method="POST", payload={
+                "base_tree": base_tree,
+                "tree": tree_items,
+            })
+            new_commit = gh_api("repos/yieldchaser/Shipping/git/commits", method="POST", payload={
+                "message": commit_msg,
+                "tree": new_tree["sha"],
+                "parents": [base_sha],
+            })
+            gh_api("repos/yieldchaser/Shipping/git/refs/heads/main", method="PATCH", payload={
+                "sha": new_commit["sha"],
+                "force": False,
+            })
+            logger.info("Fleet data mirrored to main via GitHub API as %s", new_commit["sha"][:10])
+            return True
+        except Exception as ex:
+            logger.warning("GitHub API mirror fallback attempt %d failed: %s %s",
+                           attempt, ex, (getattr(ex, "stderr", "") or "").strip())
+            if attempt < attempts:
+                time.sleep(5 * attempt)
+    return False
+
+
+def mirror_commit_to_main(commit_msg, attempts=3, head_ref="HEAD"):
+    """Apply the files changed by head_ref's commit onto origin/main and push, without touching the checkout.
 
     Uses a temporary index so the current branch, index and working tree are left as they are.
-    Only the files that HEAD changed are written; everything else on main stays as main has it.
+    Only the files that head_ref changed are written; everything else on main stays as main has it.
+    Falls back to api.github.com Git Data API if git HTTPS pack fetch/push drops (curl 56).
     """
-    import os
     import tempfile
 
     def g(*args, env=None, inp=None):
-        return subprocess.run(["git", *args], cwd=str(REPO_ROOT), capture_output=True, text=True,
-                              env=env, input=inp, check=True).stdout
+        return subprocess.run(
+            ["git", "-c", "http.version=HTTP/1.1", "-c", "http.postBuffer=524288000",
+             "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=45", *args],
+            cwd=str(REPO_ROOT), capture_output=True, text=True, env=env, input=inp, check=True,
+        ).stdout
 
-    changes = [ln.split("\t") for ln in g("diff-tree", "--no-commit-id", "-r", "--name-status", "HEAD").splitlines()]
+    changes = [ln.split("\t") for ln in g("diff-tree", "--no-commit-id", "-r", "--name-status", head_ref).splitlines()]
     if not changes:
-        return
+        return True
     for attempt in range(1, attempts + 1):
         fd, idx = tempfile.mkstemp(prefix="fleet_idx_")
         os.close(fd)
         os.unlink(idx)
         env = {**os.environ, "GIT_INDEX_FILE": idx}
         try:
-            g("fetch", "-q", "origin", "main")
+            g("fetch", "--no-tags", "-q", "origin", "main")
             g("read-tree", "origin/main", env=env)
             for status, path in ((c[0], c[-1]) for c in changes):
                 if status.startswith("D"):
                     g("update-index", "--force-remove", "--", path, env=env)
                 else:
-                    mode, _, sha = g("ls-tree", "HEAD", "--", path).split("\t")[0].split()
+                    mode, _, sha = g("ls-tree", head_ref, "--", path).split("\t")[0].split()
                     g("update-index", "--add", "--cacheinfo", f"{mode},{sha},{path}", env=env)
             tree = g("write-tree", env=env).strip()
             if tree == g("rev-parse", "origin/main^{tree}").strip():
                 logger.info("main already has this fleet data")
-                return
+                return True
             commit = g("commit-tree", tree, "-p", "origin/main", "-m", commit_msg).strip()
             g("push", "origin", f"{commit}:refs/heads/main")
             logger.info("Fleet data mirrored to main as %s", commit[:10])
-            return
+            return True
         except subprocess.CalledProcessError as ex:
             logger.warning("Mirror to main attempt %d failed: %s", attempt, (ex.stderr or "").strip())
+            _cleanup_tmp_packs()
+            if attempt < attempts:
+                time.sleep(10 * attempt)
         finally:
             if os.path.exists(idx):
                 os.unlink(idx)
+    if _mirror_via_gh_api(changes, commit_msg, head_ref=head_ref):
+        return True
     logger.error("Could not mirror fleet data to main; it is only on the current branch")
+    return False
 
 
 if __name__ == "__main__":
