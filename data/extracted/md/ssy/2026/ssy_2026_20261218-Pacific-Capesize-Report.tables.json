@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "publisher": "SSY",
+    "title": "SSY Pacific Capesize Index",
+    "basin": "Pacific",
+    "issue_date": "2026-12-18",
+    "report_week": 51,
+    "year": 2026,
+    "rates_date_curr": "2026-12-18",
+    "rates_date_prev": "2026-12-11",
+    "publication_date_text": "2026-12-21"
+  },
+  "commentary": {
+    "market_commentary": null,
+    "index_notes": "The Pacific Capesize Index started at 5,000 points on 27 December 1995 and has since been subject to periodic updating to reflect changing trade patterns. The latest update was on 17 July 2015.",
+    "contact_info": "For more information please contact Ben Dudman/Roar Adland"
+  },
+  "calculated_index": {
+    "value_prev": 10577.0,
+    "value_curr": 10617.0,
+    "previous_index": {
+      "prev": -451.0,
+      "curr": 40.0
+    },
+    "four_weeks": {
+      "prev": -141.0,
+      "curr": 225.0
+    },
+    "previous_year": {
+      "prev": 3330.0,
+      "curr": 3437.0
+    },
+    "two_years": {
+      "prev": 5829.0,
+      "curr": 6414.0
+    }
+  },
+  "trade_rates": [
+    {
+      "route": "RICHARDS BAY/MUNDRA",
+      "cargo_size": "150,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 17.05,
+      "rate_curr": 17.2,
+      "change_usd_t": 0.15
+    },
+    {
+      "route": "DAMPIER/QINGDAO",
+      "cargo_size": "170,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 14.5,
+      "rate_curr": 15.1,
+      "change_usd_t": 0.6
+    },
+    {
+      "route": "SALDAHNA BAY/QINGDAO",
+      "cargo_size": "170,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 26.0,
+      "rate_curr": 26.15,
+      "change_usd_t": 0.15
+    },
+    {
+      "route": "RICHARDS BAY/FANGCHENG",
+      "cargo_size": "150,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 25.6,
+      "rate_curr": 25.75,
+      "change_usd_t": 0.15
+    },
+    {
+      "route": "CAPE LAMBERT/ROTTERDAM",
+      "cargo_size": "160,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 21.7,
+      "rate_curr": 20.8,
+      "change_usd_t": -0.9
+    },
+    {
+      "route": "QUEENSLAND/JAPAN",
+      "cargo_size": "150,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 18.5,
+      "rate_curr": 19.1,
+      "change_usd_t": 0.6
+    },
+    {
+      "route": "QUEENSLAND/ROTTERDAM",
+      "cargo_size": "150,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 27.25,
+      "rate_curr": 25.8,
+      "change_usd_t": -1.45
+    },
+    {
+      "route": "NSW/ZHOUSHAN",
+      "cargo_size": "130,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 19.35,
+      "rate_curr": 19.95,
+      "change_usd_t": 0.6
+    },
+    {
+      "route": "T/C TRIP FAR EAST/CONT",
+      "cargo_size": "180,000 DWT",
+      "weight_pct": "10%",
+      "rate_prev": 3.74,
+      "rate_curr": 3.38,
+      "change_usd_t": -0.36
+    },
+    {
+      "route": "T/C TRANSPACIFIC ROUND",
+      "cargo_size": "180,000 DWT",
+      "weight_pct": "10%",
+      "rate_prev": 7.29,
+      "rate_curr": 7.77,
+      "change_usd_t": 0.48
+    }
+  ],
+  "timecharter_day_rates": [
+    {
+      "route": "T/C TRIP FAR EAST/CONT",
+      "cargo_size": "180,000 DWT",
+      "day_rate_prev": 22150.0,
+      "day_rate_curr": 20000.0,
+      "change_usd_day": -2150.0,
+      "source": "table"
+    },
+    {
+      "route": "T/C TRANSPACIFIC ROUND",
+      "cargo_size": "180,000 DWT",
+      "day_rate_prev": 43150.0,
+      "day_rate_curr": 46000.0,
+      "change_usd_day": 2850.0,
+      "source": "table"
+    }
+  ],
+  "chart_series": {
+    "available": false
+  },
+  "n_trade_routes": 10,
+  "n_tc_routes": 2
+}

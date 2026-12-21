@@ -2,18 +2,18 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3015,
-      "untracked_bytes": 2297543152
+      "untracked_files": 3018,
+      "untracked_bytes": 2298261585
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4057,
-      "untracked_bytes": 2389108169
+      "untracked_files": 4062,
+      "untracked_bytes": 2393447836
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 9,
-      "untracked_bytes": 2035986
+      "untracked_files": 15,
+      "untracked_bytes": 2370949
     },
     {
       "path": "corpus/04-poten",
@@ -5606,6 +5606,11 @@
       "path": "corpus/01-brokers/carriers/2026/carriers_2026_W39_WK-39-26-CARRIERS_SP-MARKET-REPORT.pdf",
       "bytes": 322974,
       "sha256": "d15bafa10bd54633a7b5285d9e264caae96f172e69648994576a3cc5b6f0a774"
+    },
+    {
+      "path": "corpus/01-brokers/carriers/2026/carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf",
+      "bytes": 329334,
+      "sha256": "9db7d9a4578001e77c3ab83439fb4978d9332eade23d3b329f08dd22639d1c88"
     },
     {
       "path": "corpus/01-brokers/carriers/2026/general_broker_28_09_2026_carriers_sales_purchase_market_report_week_39.pdf",
@@ -12708,6 +12713,16 @@
       "sha256": "f0fbb8ae76960171fa1d93a79aa36fe31e920cf1f262194c7d5e7c3efc7e9e8c"
     },
     {
+      "path": "corpus/01-brokers/ssy/2026/ssy_2026_20261218-Atlantic-Capesize-Report.pdf",
+      "bytes": 194728,
+      "sha256": "1a9588eedf65792d7a70f0537ea6c8b98999835397c91105a9cf89f75a2f2121"
+    },
+    {
+      "path": "corpus/01-brokers/ssy/2026/ssy_2026_20261218-Pacific-Capesize-Report.pdf",
+      "bytes": 194371,
+      "sha256": "ba2cbc7144bd00ae89907eb02fc55a14d414f61abccf1667414e09d3efdd3b3c"
+    },
+    {
       "path": "corpus/01-brokers/ssy/2026/ssy_2026_nan_20260807-Atlantic-Capesize-Report.pdf",
       "bytes": 173935,
       "sha256": "3421fc3642620b2dbba9cb4c27334d6060cfb13fa2360c3ad31d312c33a30010"
@@ -15136,6 +15151,11 @@
       "path": "corpus/02-hellenic/demolition/2022/assets/2022-05-23_gms-week-20-what-goes-up-must-come-down_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-3_bff5dbd1bc1e.jpg",
       "bytes": 39365,
       "sha256": "0bba66ef4bd0790e891d2fa8957aff2678eaaf35df892acb039919ba36270d07"
+    },
+    {
+      "path": "corpus/02-hellenic/demolition/2026/2026-12-21_wirana-market-outlook-december-21-2026.html",
+      "bytes": 2780,
+      "sha256": "057d2ead8840df26dee69933791190827ccef31b550e02698c1338fa2aca9278"
     },
     {
       "path": "corpus/02-hellenic/demolition/pdfs/2024-04-15_Ship-recycling-market-insight-week-15-2024-Ramadan_Resurgence\u2026Or_Not.pdf",
@@ -20586,6 +20606,16 @@
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-21_mmi-daily-iron-ore-index-report-december-21-2026.html",
+      "bytes": 4211,
+      "sha256": "492c1271db13a0494c2082c9a25e941612271b3b3d44c2671d4c417f6f5c4831"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-21_mmi-daily-iron-ore-index-report-december-21-2026_21122026chinedwe_d947440325f2.jpg",
+      "bytes": 179504,
+      "sha256": "557754de93cdfeae03d791d91deae664a0c3ccf966ace90521381e03583e8a39"
     },
     {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
@@ -30583,6 +30613,11 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-21_mmi-daily-iron-ore-index-report-december-21-2026_io20261221-en_b10557d6febe.pdf",
+      "bytes": 2076586,
+      "sha256": "26f43c52ba135afa410217f78cf2688111b20604afc23a09a0bc131778cf034d"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -31971,6 +32006,11 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
+    },
+    {
+      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.pdf",
+      "bytes": 2076586,
+      "sha256": "26f43c52ba135afa410217f78cf2688111b20604afc23a09a0bc131778cf034d"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
@@ -35408,6 +35448,16 @@
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
     },
     {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-21_japan-crude-imports-rebound-as-stockpiling-demand-looms.html",
+      "bytes": 14412,
+      "sha256": "8e52b8f94cafa3d083775cb171b259d91242d9277cb62ee5b3683828a179b068"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-21_japan-crude-imports-rebound-as-stockpiling-demand-looms.md",
+      "bytes": 17168,
+      "sha256": "99ebef273e019ed108144afec5b242251bdd6e83975888ca41861c08efdb6a99"
+    },
+    {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
       "bytes": 69365,
       "sha256": "9848c9a3aaba37a9e84f8cd2263fff62c7771135c466216f51114381d1621e5f"
@@ -35451,6 +35501,26 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-21_japan-crude-imports-rebound-as-stockpiling-demand-looms_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_246836d42749.png",
+      "bytes": 52176,
+      "sha256": "c0ebdbc08bda9f0c34faddc3275a706652a80875a434fb82df1bbfac66f8b8a3"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-21_japan-crude-imports-rebound-as-stockpiling-demand-looms_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_34fe214b660b.png",
+      "bytes": 53241,
+      "sha256": "b647ecfd123117520f62418d8f181ddc52ad60615fa02a51f38c8abd5ce915af"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-21_japan-crude-imports-rebound-as-stockpiling-demand-looms_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_3af60d6dd0d5.png",
+      "bytes": 91028,
+      "sha256": "f0137a080472f3870a046e732f38e241709792170e9fa90c94b7f9fd20a06e71"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-21_japan-crude-imports-rebound-as-stockpiling-demand-looms_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_3e743ff68dd5.png",
+      "bytes": 106938,
+      "sha256": "a9243d02f02b330cfe0f5a78d1d2eed41ca5f4ce81174dff4ecfa525e560f2ba"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",

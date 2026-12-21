@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "publisher": "SSY",
+    "title": "SSY Atlantic Capesize Index",
+    "basin": "Atlantic",
+    "issue_date": "2026-12-18",
+    "report_week": 51,
+    "year": 2026,
+    "rates_date_curr": "2026-12-18",
+    "rates_date_prev": "2026-12-11",
+    "publication_date_text": "2026-12-21"
+  },
+  "commentary": {
+    "market_commentary": null,
+    "index_notes": "The Atlantic Capesize Index started at 5,000 points on 2 October 1989 and has since been subject to periodic updating to reflect changing trade patterns. The latest update was on 26 June 2023.",
+    "contact_info": "For more information please contact Ben Dudman/Roar Adland"
+  },
+  "calculated_index": {
+    "value_prev": 16983.0,
+    "value_curr": 16232.0,
+    "previous_index": {
+      "prev": 262.0,
+      "curr": -751.0
+    },
+    "four_weeks": {
+      "prev": 1158.0,
+      "curr": 1055.0
+    },
+    "previous_year": {
+      "prev": 5951.0,
+      "curr": 5038.0
+    },
+    "two_years": {
+      "prev": 9678.0,
+      "curr": 9185.0
+    }
+  },
+  "trade_rates": [
+    {
+      "route": "NARVIK/ROTTERDAM",
+      "cargo_size": "150,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 11.25,
+      "rate_curr": 11.1,
+      "change_usd_t": -0.15
+    },
+    {
+      "route": "TUBARAO/ROTTERDAM",
+      "cargo_size": "170,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 20.3,
+      "rate_curr": 19.4,
+      "change_usd_t": -0.9
+    },
+    {
+      "route": "RICHARDS BAY/ROTTERDAM",
+      "cargo_size": "150,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 20.75,
+      "rate_curr": 19.85,
+      "change_usd_t": -0.9
+    },
+    {
+      "route": "SEVEN ISLANDS/ROTTERDAM",
+      "cargo_size": "170,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 20.3,
+      "rate_curr": 17.35,
+      "change_usd_t": -2.95
+    },
+    {
+      "route": "PUERTO BOLIVAR/ROTTERDAM",
+      "cargo_size": "160,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 24.1,
+      "rate_curr": 21.15,
+      "change_usd_t": -2.95
+    },
+    {
+      "route": "NOUADHIBOU/QINGDAO",
+      "cargo_size": "170,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 35.9,
+      "rate_curr": 36.6,
+      "change_usd_t": 0.7
+    },
+    {
+      "route": "TUBARAO/JAPAN",
+      "cargo_size": "160,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 34.3,
+      "rate_curr": 35.0,
+      "change_usd_t": 0.7
+    },
+    {
+      "route": "TUBARAO/QINGDAO",
+      "cargo_size": "160,000/10%",
+      "weight_pct": "10%",
+      "rate_prev": 34.6,
+      "rate_curr": 35.3,
+      "change_usd_t": 0.7
+    },
+    {
+      "route": "T/C TRIP CONT/FAR EAST",
+      "cargo_size": "180,000 DWT",
+      "weight_pct": "10%",
+      "rate_prev": 13.93,
+      "rate_curr": 13.22,
+      "change_usd_t": -0.71
+    },
+    {
+      "route": "T/C TRANSATLANTIC ROUND",
+      "cargo_size": "180,000 DWT",
+      "weight_pct": "10%",
+      "rate_prev": 9.88,
+      "rate_curr": 8.19,
+      "change_usd_t": -1.69
+    }
+  ],
+  "timecharter_day_rates": [
+    {
+      "route": "T/C TRIP CONT/FAR EAST",
+      "cargo_size": "180,000 DWT",
+      "day_rate_prev": 82500.0,
+      "day_rate_curr": 78250.0,
+      "change_usd_day": -4250.0,
+      "source": "table"
+    },
+    {
+      "route": "T/C TRANSATLANTIC ROUND",
+      "cargo_size": "180,000 DWT",
+      "day_rate_prev": 58500.0,
+      "day_rate_curr": 48500.0,
+      "change_usd_day": -10000.0,
+      "source": "table"
+    }
+  ],
+  "chart_series": {
+    "available": false
+  },
+  "n_trade_routes": 10,
+  "n_tc_routes": 2
+}

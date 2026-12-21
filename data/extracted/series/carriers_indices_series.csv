@@ -1973,3 +1973,17 @@ issue_date,report_week,index_category,index_name,current_value,change_val,prev_v
 2026-12-14,50,Baltic Dry Indices,BPI,2430.0,-83.0,2513.0,,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
 2026-12-14,50,Baltic Dry Indices,BSI,1951.0,79.0,1872.0,,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
 2026-12-14,50,Baltic Dry Indices,BHSI,1167.0,39.0,1128.0,,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-21,51,Sale and Purchase Index,DSPA,4.758,,,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Sale and Purchase Index,BSPA,,,,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Sale and Purchase Index,TSPA,12.881,,,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Recycling Index,DSRA,7.267,,,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Recycling Index,TSRA,13.048,,,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Recycling Index,BSRA,,,,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Newbuilding Index,BNBI,,,,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Newbuilding Index,DNBI,5.203,,,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Newbuilding Index,TNBI,8.219,,,DOWN,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Baltic Dry Indices,BDI,3251.0,12.0,3239.0,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Baltic Dry Indices,BCI,5298.0,216.0,5082.0,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Baltic Dry Indices,BPI,2274.0,-156.0,2430.0,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Baltic Dry Indices,BSI,1885.0,-66.0,1951.0,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Baltic Dry Indices,BHSI,1140.0,-27.0,1167.0,,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf

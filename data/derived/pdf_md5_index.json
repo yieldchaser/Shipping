@@ -3699,6 +3699,7 @@
 "774fb7c260356399e380db25fa040b2b": "corpus/09-ppa/ppa_pdf/7f65884009d2.pdf",
 "775cdbff93f157e97d6d56c26755a8d4": "corpus/01-brokers/xclusiv/2024/xclusiv_2024_xclusiv-2024_05_27.pdf",
 "7765a18e04a0753d5de35bd41482a322": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W32_ADVANCED-MARKET-REPORT-WEEK-32.pdf",
+"777d14bbe3396901320282a82c122608": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.pdf",
 "7781495573e0ffe4b105b5f818588903": "corpus/archive/golden_destiny/2021/golden_destiny_2021_W38_Special-Edition-Weekly-SP-Market-Trends-Week-ending-September-24th-2021-Week-38-Report-No-38.21.pdf",
 "7785d0433dd6b23aa5a953446f73d9e4": "corpus/01-brokers/carriers/2024/carriers_2024_W42_WK-42-24-CARRIERS_SP-MARKET-REPORT.pdf",
 "779a43e437fdc9bce5d68edca866a3dc": "corpus/01-brokers/advanced_shipping/2025/advanced_shipping_2025_W02_ADVANCED-MARKET-REPORT-WEEK-2.pdf",
@@ -3968,6 +3969,7 @@
 "8036a72fcebc5a99b8147fb592622a21": "corpus/archive/golden_destiny/2023/golden_destiny_2023_W30_Weekly-SP-Market-Report-Week-ending-July-28th-2023-Week-30-Report-No-30.23.pdf",
 "80379edb458c83657991d7e0716ebb9a": "corpus/02-hellenic/iron_ore/pdfs/2026-05-29_mmi-daily-iron-ore-index-report-may-29-2026_mmi-daily-iron-ore-report-for-29th-m_3c3fe5ed0338.pdf",
 "803f022331b968263f1d60b9b0b06a95": "corpus/01-brokers/fearnleys/2025/fearnleys_2025_W14_Fearnleys-Weekly-Report-_-Fearnpulse_compressed.pdf",
+"8042bfa256c7eb0d2b10de673df83659": "corpus/01-brokers/ssy/2026/ssy_2026_20261218-Atlantic-Capesize-Report.pdf",
 "8061126c2607b5f89b883841f219b8f4": "corpus/09-ppa/ppa_pdf/6d98c840d833.pdf",
 "806b1b28a6d052adff3054add9a63bd6": "corpus/03-breakwave/drybulk/2020/2020-10-27_Breakwave_Dry_Bulk.pdf",
 "8073c676f2d91a7c5f9b8e810aaf81c1": "corpus/01-brokers/ssy/2023/ssy_2023_20231215-Atlantic-Capesize-Report.pdf",
@@ -4165,6 +4167,7 @@
 "86bde96a4eb4c54bf54573cb0a27290c": "corpus/02-hellenic/demolition/pdfs/2026-05-04_gms-week-18-blockade-becomes-structure_ship-recycling-market-insight-week-1_e1d1c86c257d.pdf",
 "86c6b765975c40c9aded464adeff7e43": "corpus/02-hellenic/iron_ore/pdfs/2023-12-04_mmi-daily-iron-ore-index-report-december-04-2023_mmi-daily-iron-ore-report-for-4th-de_0ca26823f6da.pdf",
 "86d28667c17086450132c72cc7820382": "corpus/04-poten/pdfs/2011/Tanker_Opinion_20111209.pdf",
+"86d2d861a076c9eabaa7255882286eae": "corpus/01-brokers/carriers/2026/carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf",
 "86da92ec4b2c80e473c98b5f09f9e56d": "corpus/02-hellenic/iron_ore/pdfs/2022-10-03_mmi-daily-iron-ore-index-report-october-03-2022_mmi-daily-iron-ore-report-for-3th-oc_c2810946dc3a.pdf",
 "86dcc7205abafe465647d84b690d58d5": "corpus/01-brokers/fearnleys-md/pdfs/2026/2026-04-08_fearnleys-dry-bulk-weekly-8th-april-2026-4.pdf",
 "86e5401e51dfada39139124172e0821f": "corpus/09-ppa/ppa_pdf/272c90f73133.pdf",
@@ -8019,5 +8022,6 @@
 "ffb95721a92b2dde20c12cf2762200c6": "corpus/02-hellenic/iron_ore/pdfs/2025-03-12_mmi-daily-iron-ore-index-report-march-12-2025_mmi-daily-iron-ore-report-for-12th-m_378fe66ba007.pdf",
 "ffbf49f09e52a412117a75936e1c1bfb": "corpus/01-brokers/xclusiv/2023/xclusiv_2023_xclusiv_weekly_2023_08_14.pdf",
 "ffdb68ed6920474b40ecc71248f6fe69": "corpus/01-brokers/gibson/2021/gibson_2021_2021-10-22-All-Eyes-on-Glasgow.pdf",
-"ffdf63f9f1df985c3eb1419a56bc1b68": "corpus/04-poten/pdfs/2008/Tanker_Opinion_20080822.pdf"
+"ffdf63f9f1df985c3eb1419a56bc1b68": "corpus/04-poten/pdfs/2008/Tanker_Opinion_20080822.pdf",
+"ffe9f64b97265005d09f07bb31048bb1": "corpus/01-brokers/ssy/2026/ssy_2026_20261218-Pacific-Capesize-Report.pdf"
 }

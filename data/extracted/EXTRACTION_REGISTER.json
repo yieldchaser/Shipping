@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 18:11:14Z",
+  "updated_at": "2026-12-21 19:18:01Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1214,7 +1214,7 @@
     {
       "file": "breakwave_insights_metadata.csv",
       "target_metric": "Breakwave Insights articles catalog, image references, tags, and full text metadata",
-      "rows": 3304,
+      "rows": 3305,
       "columns": [
         "issue_date",
         "year",
@@ -1231,7 +1231,7 @@
     {
       "file": "carriers_bda_series.csv",
       "target_metric": "Subcontinent scrap price assessments ($/LDT)",
-      "rows": 423,
+      "rows": 426,
       "columns": [
         "issue_date",
         "report_week",
@@ -1247,7 +1247,7 @@
     {
       "file": "carriers_bspa_series.csv",
       "target_metric": "Secondhand 5Y price assessments () with visual sentiment",
-      "rows": 863,
+      "rows": 871,
       "columns": [
         "issue_date",
         "report_week",
@@ -1284,7 +1284,7 @@
     {
       "file": "carriers_dry_tc_period_series.csv",
       "target_metric": "Dry bulk time charter period indicative ideas ($/day)",
-      "rows": 3384,
+      "rows": 3408,
       "columns": [
         "issue_date",
         "report_week",
@@ -1301,7 +1301,7 @@
     {
       "file": "carriers_dry_weighted_routes_series.csv",
       "target_metric": "Dry BC Baltic TC weighted average routes ($/day)",
-      "rows": 705,
+      "rows": 710,
       "columns": [
         "issue_date",
         "report_week",
@@ -1316,7 +1316,7 @@
     {
       "file": "carriers_indices_series.csv",
       "target_metric": "DSPA, BSPA, TSPA, DSRA, TSRA, BSRA, BNBI, DNBI, TNBI & Baltic Dry indices",
-      "rows": 1974,
+      "rows": 1988,
       "columns": [
         "issue_date",
         "report_week",
@@ -1333,7 +1333,7 @@
     {
       "file": "carriers_newbuilding_series.csv",
       "target_metric": "Newbuilding reported contracting orders",
-      "rows": 321,
+      "rows": 322,
       "columns": [
         "issue_date",
         "report_week",
@@ -1354,7 +1354,7 @@
     {
       "file": "carriers_sales_series.csv",
       "target_metric": "Secondhand sales transactions () with sister-ship en bloc",
-      "rows": 3348,
+      "rows": 3374,
       "columns": [
         "issue_date",
         "report_week",
@@ -1376,7 +1376,7 @@
     {
       "file": "carriers_tanker_tce_series.csv",
       "target_metric": "Baltic dirty/clean tanker indices & VLCC/Suez/Afra TCE ($/day)",
-      "rows": 861,
+      "rows": 867,
       "columns": [
         "issue_date",
         "report_week",
@@ -2191,7 +2191,7 @@
     {
       "file": "hellenic_iron_ore_commentary_series.csv",
       "target_metric": "Hellenic Iron Ore Commentary",
-      "rows": 1241,
+      "rows": 1242,
       "columns": [
         "\ufeffissue_date",
         "commentary",
@@ -2202,7 +2202,7 @@
     {
       "file": "hellenic_iron_ore_daily_series.csv",
       "target_metric": "Daily iron ore spot, futures (DCE, SGX), steel benchmarks",
-      "rows": 1233,
+      "rows": 1234,
       "columns": [
         "date",
         "year",
@@ -2246,7 +2246,7 @@
     {
       "file": "hellenic_iron_ore_pdf_averages_series.csv",
       "target_metric": "MMi Daily Iron Ore weekly/monthly brand price averages & historical benchmarks",
-      "rows": 12024,
+      "rows": 12029,
       "columns": [
         "date",
         "year",
@@ -2286,7 +2286,7 @@
     {
       "file": "hellenic_iron_ore_pdf_brands_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Brands",
-      "rows": 33282,
+      "rows": 33302,
       "columns": [
         "date",
         "year",
@@ -2305,7 +2305,7 @@
     {
       "file": "hellenic_iron_ore_pdf_dashboard_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Dashboard",
-      "rows": 18313,
+      "rows": 18320,
       "columns": [
         "date",
         "year",
@@ -2361,7 +2361,7 @@
     {
       "file": "hellenic_iron_ore_pdf_futures_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Futures",
-      "rows": 2457,
+      "rows": 2459,
       "columns": [
         "date",
         "year",
@@ -2425,7 +2425,7 @@
     {
       "file": "hellenic_iron_ore_pdf_indices_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Indices",
-      "rows": 11853,
+      "rows": 11858,
       "columns": [
         "date",
         "year",
@@ -3440,7 +3440,7 @@
     {
       "file": "signal_reports_metadata.csv",
       "target_metric": "The Signal Group weekly monitors, market reviews, commodity radars, and newsletters metadata (2019\u20132026)",
-      "rows": 475,
+      "rows": 474,
       "columns": [
         "issue_date",
         "year",
@@ -3516,7 +3516,7 @@
     {
       "file": "ssy_capesize_index_time_series.csv",
       "target_metric": "SSY Capesize Index, historical changes, and T/C day rates",
-      "rows": 539,
+      "rows": 541,
       "columns": [
         "issue_date",
         "report_week",
@@ -3541,7 +3541,7 @@
     {
       "file": "ssy_route_rates_series.csv",
       "target_metric": "SSY assessed route freight rates ($/t) across Atlantic & Pacific",
-      "rows": 5390,
+      "rows": 5410,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 720532,
+  "total_master_stacked_rows": 720682,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 720532,
+  "total_stacked_rows": 720682,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720837,
+  "total_rows_extracted": 720987,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -3983,16 +3983,16 @@
     "best_oasis_exchange_rates_series.csv": 179,
     "best_oasis_market_commentary_series.csv": 1084,
     "breakwave_fundamentals_series.csv": 3470,
-    "breakwave_insights_metadata.csv": 3304,
-    "carriers_bda_series.csv": 423,
-    "carriers_bspa_series.csv": 863,
+    "breakwave_insights_metadata.csv": 3305,
+    "carriers_bda_series.csv": 426,
+    "carriers_bspa_series.csv": 871,
     "carriers_demolition_series.csv": 175,
-    "carriers_dry_tc_period_series.csv": 3384,
-    "carriers_dry_weighted_routes_series.csv": 705,
-    "carriers_indices_series.csv": 1974,
-    "carriers_newbuilding_series.csv": 321,
-    "carriers_sales_series.csv": 3348,
-    "carriers_tanker_tce_series.csv": 861,
+    "carriers_dry_tc_period_series.csv": 3408,
+    "carriers_dry_weighted_routes_series.csv": 710,
+    "carriers_indices_series.csv": 1988,
+    "carriers_newbuilding_series.csv": 322,
+    "carriers_sales_series.csv": 3374,
+    "carriers_tanker_tce_series.csv": 867,
     "clarksons_demolition_sales_series.csv": 70,
     "clarksons_demolition_series.csv": 123,
     "clarksons_desk_talk_series.csv": 352,
@@ -4029,18 +4029,18 @@
     "hellenic_capesize_c3_c5_series.csv": 1164,
     "hellenic_gms_demolition_series.csv": 1128,
     "hellenic_gms_port_positions_series.csv": 3062,
-    "hellenic_iron_ore_commentary_series.csv": 1241,
-    "hellenic_iron_ore_daily_series.csv": 1233,
-    "hellenic_iron_ore_pdf_averages_series.csv": 12024,
+    "hellenic_iron_ore_commentary_series.csv": 1242,
+    "hellenic_iron_ore_daily_series.csv": 1234,
+    "hellenic_iron_ore_pdf_averages_series.csv": 12029,
     "hellenic_iron_ore_pdf_brand_specs_series.csv": 32564,
-    "hellenic_iron_ore_pdf_brands_series.csv": 33282,
-    "hellenic_iron_ore_pdf_dashboard_series.csv": 18313,
+    "hellenic_iron_ore_pdf_brands_series.csv": 33302,
+    "hellenic_iron_ore_pdf_dashboard_series.csv": 18320,
     "hellenic_iron_ore_pdf_domestic_concentrate_series.csv": 5820,
     "hellenic_iron_ore_pdf_freight_rates_series.csv": 22781,
-    "hellenic_iron_ore_pdf_futures_series.csv": 2457,
+    "hellenic_iron_ore_pdf_futures_series.csv": 2459,
     "hellenic_iron_ore_pdf_import_volumes_series.csv": 21561,
     "hellenic_iron_ore_pdf_index_comparisons_series.csv": 14826,
-    "hellenic_iron_ore_pdf_indices_series.csv": 11853,
+    "hellenic_iron_ore_pdf_indices_series.csv": 11858,
     "hellenic_iron_ore_pdf_normalisations_series.csv": 28990,
     "hellenic_iron_ore_pdf_port_differentials_series.csv": 18672,
     "hellenic_iron_ore_pdf_port_inventories_series.csv": 6984,
@@ -4092,12 +4092,12 @@
     "seabrokers_rig_utilisation_monthly_series.csv": 4924,
     "seabrokers_rigs_market_series.csv": 3153,
     "seabrokers_snp_auctions_series.csv": 344,
-    "signal_reports_metadata.csv": 475,
+    "signal_reports_metadata.csv": 474,
     "signal_vessel_counts_series.csv": 120,
     "singletons_sales_series.csv": 46,
     "ssy_capesize_index_series.csv": 938,
-    "ssy_capesize_index_time_series.csv": 539,
-    "ssy_route_rates_series.csv": 5390,
+    "ssy_capesize_index_time_series.csv": 541,
+    "ssy_route_rates_series.csv": 5410,
     "star_asia_5y_history_series.csv": 820,
     "star_asia_bunker_series.csv": 3089,
     "star_asia_deals_series.csv": 3647,

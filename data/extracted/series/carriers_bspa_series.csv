@@ -862,3 +862,11 @@ issue_date,report_week,sector,vessel_class,size_dwt,price_usd_m,sentiment_arrow,
 2026-12-14,50,Bulkers,Panamax,82500,42.214,UP,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
 2026-12-14,50,Bulkers,Ultramax,63500,39.537,DOWN,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
 2026-12-14,50,Bulkers,Handysize,38200,31.338,DOWN,carriers_14_12_2026_carriers_sales_purchase_market_report_week_50.pdf
+2026-12-21,51,Tankers,Vlcc,305000,217.44,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Tankers,Suezmax,158000,142.706,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Tankers,Aframax,115000,101.313,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Tankers,Mr Product,51000,53.764,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Bulkers,Capesize,180000,77.288,UP,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Bulkers,Panamax,82500,42.201,DOWN,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Bulkers,Ultramax,63500,39.534,DOWN,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
+2026-12-21,51,Bulkers,Handysize,38200,31.31,DOWN,carriers_2026_W51_WK-51-26-CARRIERS_SP-MARKET-REPORT.pdf
