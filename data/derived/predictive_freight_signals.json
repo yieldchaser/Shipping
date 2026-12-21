@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "Port Stress Matrix x Baltic Exchange spot indices",
-    "as_of": "2026-12-17 11:59:39 UTC",
+    "as_of": "2026-12-21 13:33:20 UTC",
     "total_signals": 4,
     "methodology": "Port-call z-score anomaly (port stress matrix) paired with the Baltic index of the hub trade; no correlation or lead time is estimated"
   },
@@ -49,7 +49,7 @@
       "bias": "BULLISH",
       "correlated_ticker": "BLNG",
       "ticker_name": "Baltic LNG Index",
-      "current_index_value": 2457.0,
+      "current_index_value": 2417.0,
       "projected_impact": "Severe vessel queuing and berthing delays at Darwin (Ichthys LNG) (Z-Score +1.76\u03c3). Concentrated tonnage detention constrains prompt fleet supply across the LNG basin, creating acute upward spot charter rate pressure on BLNG (Baltic LNG Index).",
       "recommendation": "Watch BLNG for spot rate pressure."
     },
@@ -67,7 +67,7 @@
       "bias": "BULLISH",
       "correlated_ticker": "BDTI",
       "ticker_name": "Baltic Dirty Tanker Index",
-      "current_index_value": 4516.0,
+      "current_index_value": 4351.0,
       "projected_impact": "Severe vessel queuing and berthing delays at Sikka / Jamnagar (Z-Score +1.65\u03c3). Concentrated tonnage detention constrains prompt fleet supply across the Tankers basin, creating acute upward spot charter rate pressure on BDTI (Baltic Dirty Tanker Index).",
       "recommendation": "Watch BDTI for spot rate pressure."
     },
@@ -85,7 +85,7 @@
       "bias": "BULLISH",
       "correlated_ticker": "BCI",
       "ticker_name": "Baltic Capesize Index",
-      "current_index_value": 5012.0,
+      "current_index_value": 5298.0,
       "projected_impact": "Severe vessel queuing and berthing delays at Kamsar (Z-Score +1.45\u03c3). Concentrated tonnage detention constrains prompt fleet supply across the Dry Bulk basin, creating acute upward spot charter rate pressure on BCI (Baltic Capesize Index).",
       "recommendation": "Watch BCI for spot rate pressure."
     }

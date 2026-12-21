@@ -6,7 +6,7 @@ week: 1
 date_range: "2020-01-01 to 2020-01-01"
 comments_count: 1
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-20 20:40:23"
+generated_at: "2026-12-21 13:32:06"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 01, 2020
