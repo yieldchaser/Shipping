@@ -1,7 +1,7 @@
 {
   "dataset_name": "Seaborne Minor Bulks Monthly Trade Flows",
-  "generated_utc": "2026-12-15T01:35:13.120828+00:00",
-  "total_rows": 681,
+  "generated_utc": "2026-12-21T15:12:58.301334+00:00",
+  "total_rows": 683,
   "date_span": "2013-01-01 to 2026-11-01",
   "commodities_covered": [
     "Alumina",
@@ -14,12 +14,12 @@
   ],
   "commodity_summaries": {
     "Alumina": {
-      "total_records": 58,
+      "total_records": 59,
       "min_date": "2022-01-01",
-      "max_date": "2026-10-01",
-      "mean_monthly_tonnes": 169013.6,
+      "max_date": "2026-11-01",
+      "mean_monthly_tonnes": 170030.3,
       "max_monthly_tonnes": 611107.5,
-      "total_volume_tonnes": 9802787.2,
+      "total_volume_tonnes": 10031787.2,
       "total_fob_usd": 4730259578.0,
       "vessel_class": "Handymax / Supramax",
       "reporter": "China",
@@ -86,13 +86,13 @@
       "flow": "Export"
     },
     "Urea / Fertiliser": {
-      "total_records": 57,
+      "total_records": 58,
       "min_date": "2022-01-01",
-      "max_date": "2026-09-01",
-      "mean_monthly_tonnes": 874436.4,
+      "max_date": "2026-10-01",
+      "mean_monthly_tonnes": 894126.7,
       "max_monthly_tonnes": 2305891.9,
-      "total_volume_tonnes": 49842876.9,
-      "total_fob_usd": 24453490000.0,
+      "total_volume_tonnes": 51859348.7,
+      "total_fob_usd": 25214790000.0,
       "vessel_class": "Handysize / Supramax",
       "reporter": "India",
       "flow": "Imports"

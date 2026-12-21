@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-21T14:11:44Z",
+    "generated_at": "2026-12-21T15:20:12Z",
     "as_of": "2026-12-21",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-21T14:11:44Z",
+      "generated_at": "2026-12-21T15:20:12Z",
       "as_of": "2026-12-21",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -50,9 +50,9 @@
         "source_url": "https://opendata.transport.nsw.gov.au/",
         "span": "2018\u20132026",
         "min_date": "2018-01-01",
-        "max_date": "2026-10-01",
-        "as_of": "2026-10",
-        "row_count": 106,
+        "max_date": "2026-11-01",
+        "as_of": "2026-11",
+        "row_count": 107,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -63,9 +63,9 @@
         "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
         "span": "1991\u20132026",
         "min_date": "1991-02-08",
-        "max_date": "2026-12-04",
-        "as_of": "2026-12-04",
-        "row_count": 1870,
+        "max_date": "2026-12-11",
+        "as_of": "2026-12-11",
+        "row_count": 1871,
         "status": "LIVE",
         "unit": "Thousand Barrels/Day (kbpd)"
       },
@@ -198,9 +198,9 @@
         "source_url": "https://www.argentina.gob.ar/agricultura",
         "span": "2022\u20132026",
         "min_date": "2022-01",
-        "max_date": "2026-10",
-        "as_of": "2026-10",
-        "row_count": 58,
+        "max_date": "2026-11",
+        "as_of": "2026-11",
+        "row_count": 59,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -227,7 +227,7 @@
         "min_date": "2013-01-01",
         "max_date": "2026-11-01",
         "as_of": "2026-11",
-        "row_count": 681,
+        "row_count": 683,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -90541,7 +90541,7 @@
         12.6738,
         11.2769,
         14.2734,
-        null,
+        13.2748,
         null
       ],
       "freight_label": "Newcastle\u2013Qingdao Coal Freight ($/MT)",
@@ -96259,9 +96259,9 @@
       "source_url": "https://opendata.transport.nsw.gov.au/",
       "span": "2018\u20132026",
       "min_date": "2018-01-01",
-      "max_date": "2026-10-01",
-      "as_of": "2026-10",
-      "row_count": 106,
+      "max_date": "2026-11-01",
+      "as_of": "2026-11",
+      "row_count": 107,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -96371,7 +96371,8 @@
       "2026-07": 12.6345,
       "2026-08": 12.6738,
       "2026-09": 11.2769,
-      "2026-10": 14.2734
+      "2026-10": 14.2734,
+      "2026-11": 13.2748
     },
     "vessels_raw": {
       "2018-01": 139,
@@ -96479,7 +96480,8 @@
       "2026-07": 148,
       "2026-08": 150,
       "2026-09": 133,
-      "2026-10": 172
+      "2026-10": 172,
+      "2026-11": 1
     },
     "envelope": {
       "months": [
@@ -96669,7 +96671,7 @@
           12.67,
           11.28,
           14.27,
-          null,
+          13.27,
           null
         ]
       },
@@ -96684,9 +96686,9 @@
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
       "span": "1991\u20132026",
       "min_date": "1991-02-08",
-      "max_date": "2026-12-04",
-      "as_of": "2026-12-04",
-      "row_count": 1870,
+      "max_date": "2026-12-11",
+      "as_of": "2026-12-11",
+      "row_count": 1871,
       "status": "LIVE",
       "unit": "Thousand Barrels/Day (kbpd)"
     },
@@ -98855,7 +98857,7 @@
           3269.0,
           3722.0,
           3538.0,
-          null,
+          4284.0,
           null,
           null
         ]
@@ -134389,9 +134391,9 @@
       "source_url": "https://www.argentina.gob.ar/agricultura",
       "span": "2022\u20132026",
       "min_date": "2022-01",
-      "max_date": "2026-10",
-      "as_of": "2026-10",
-      "row_count": 58,
+      "max_date": "2026-11",
+      "as_of": "2026-11",
+      "row_count": 59,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -134453,7 +134455,8 @@
       "2026-07",
       "2026-08",
       "2026-09",
-      "2026-10"
+      "2026-10",
+      "2026-11"
     ],
     "totals_mt": [
       6.796,
@@ -134513,7 +134516,8 @@
       8.101,
       7.14,
       8.529,
-      8.338
+      8.338,
+      7.091
     ],
     "stacked_grains": {
       "corn": [
@@ -134574,7 +134578,8 @@
         4.531,
         3.229,
         3.804,
-        3.525
+        3.525,
+        2.64
       ],
       "wheat": [
         2.722,
@@ -134634,7 +134639,8 @@
         0.671,
         0.553,
         1.001,
-        0.992
+        0.992,
+        1.375
       ],
       "soybeans": [
         0.0,
@@ -134694,7 +134700,8 @@
         0.281,
         0.296,
         0.835,
-        1.163
+        1.163,
+        0.574
       ],
       "soymeal_pellets": [
         1.598,
@@ -134754,7 +134761,8 @@
         2.031,
         2.689,
         2.404,
-        2.314
+        2.314,
+        2.281
       ],
       "barley": [
         0.653,
@@ -134814,7 +134822,8 @@
         0.062,
         0.103,
         0.227,
-        0.031
+        0.031,
+        0.045
       ],
       "sorghum": [
         0.039,
@@ -134874,7 +134883,8 @@
         0.21,
         0.038,
         0.067,
-        0.112
+        0.112,
+        0.028
       ],
       "sunflower": [
         0.0,
@@ -134933,6 +134943,7 @@
         0.078,
         0.057,
         0.033,
+        0.0,
         0.0,
         0.0
       ],
@@ -134994,7 +135005,8 @@
         0.257,
         0.199,
         0.19,
-        0.202
+        0.202,
+        0.148
       ]
     },
     "up_river_share_pct": [
@@ -135055,53 +135067,54 @@
       82.01,
       79.75,
       78.69,
-      77.07
+      77.07,
+      81.6
     ],
     "latest_ports_breakdown": [
       {
         "port": "SAN LORENZO",
         "basin": "Up-River Parana",
-        "tonnes": 4504355.0,
-        "share_pct": 54.02
+        "tonnes": 4011839.0,
+        "share_pct": 56.58
       },
       {
         "port": "ROSARIO",
         "basin": "Up-River Parana",
-        "tonnes": 1585755.0,
-        "share_pct": 19.02
+        "tonnes": 1642145.0,
+        "share_pct": 23.16
       },
       {
         "port": "BAHIA BLANCA",
         "basin": "Ocean Deepwater",
-        "tonnes": 1303709.0,
-        "share_pct": 15.64
+        "tonnes": 823530.0,
+        "share_pct": 11.61
       },
       {
         "port": "NECOCHEA",
         "basin": "Ocean Deepwater",
-        "tonnes": 608395.0,
-        "share_pct": 7.3
-      },
-      {
-        "port": "RAMALLO",
-        "basin": "Up-River Parana",
-        "tonnes": 127540.0,
-        "share_pct": 1.53
+        "tonnes": 481260.0,
+        "share_pct": 6.79
       },
       {
         "port": "ZARATE",
         "basin": "Up-River Parana",
-        "tonnes": 106600.0,
-        "share_pct": 1.28
+        "tonnes": 73930.0,
+        "share_pct": 1.04
       },
       {
-        "port": "SAN PEDRO",
+        "port": "RAMALLO",
         "basin": "Up-River Parana",
-        "tonnes": 101250.0,
-        "share_pct": 1.21
+        "tonnes": 36710.0,
+        "share_pct": 0.52
+      },
+      {
+        "port": "VILLA CONSTITUCION",
+        "basin": "Up-River Parana",
+        "tonnes": 21210.0,
+        "share_pct": 0.3
       }
     ],
-    "latest_up_river_share": 77.07,
+    "latest_up_river_share": 81.6,
     "freight_note": "Up-river Paran\u00e1 draft restrictions (~32-34 ft at Rosario/San Lorenzo) dictate smaller parcels and require Handysize or Supramax/Panamax top-off at deepwater Necochea/Bah\u00eda Blanca."
   },
   "world_steel": {
@@ -135305,7 +135318,7 @@
       "min_date": "2013-01-01",
       "max_date": "2026-11-01",
       "as_of": "2026-11",
-      "row_count": 681,
+      "row_count": 683,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -135313,7 +135326,7 @@
       "Alumina": {
         "vessel_class": "Handymax / Supramax",
         "trade_flow": "China Imports",
-        "source": "China GACC (HS 28182000) as published by SMM: On a monthly basis, China imported 136,900 tons of alumina and exported 245,700 tons in October, for net exports of 108,800 tons; China's alumina market has now maintained a net export pattern for three consecutive months",
+        "source": "China GACC (HS 28182000) as published by SMM: Imports: In November 2026, China imported 229,000 mt of alumina, down 1.3% YoY and up 67.5% MoM",
         "envelope": {
           "months": [
             "Jan",
@@ -135445,7 +135458,7 @@
               0.35,
               0.07,
               0.14,
-              null,
+              0.23,
               null
             ]
           },
@@ -135509,9 +135522,10 @@
           "2026-07": 0.3666,
           "2026-08": 0.3495,
           "2026-09": 0.0698,
-          "2026-10": 0.1369
+          "2026-10": 0.1369,
+          "2026-11": 0.229
         },
-        "latest_mt": 0.1369
+        "latest_mt": 0.229
       },
       "Cement / Clinker": {
         "vessel_class": "Handysize",
@@ -137263,7 +137277,7 @@
               1.82,
               1.31,
               0.88,
-              null,
+              2.02,
               null,
               null
             ]
@@ -137327,9 +137341,10 @@
           "2026-06": 1.8193,
           "2026-07": 1.8216,
           "2026-08": 1.3127,
-          "2026-09": 0.8776
+          "2026-09": 0.8776,
+          "2026-10": 2.0165
         },
-        "latest_mt": 0.8776
+        "latest_mt": 2.0165
       }
     }
   },

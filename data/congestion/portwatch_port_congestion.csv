@@ -2887,6 +2887,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1020,Primorsk,Russian Federation,port1020,2,0,2,0,0.0,0.0,0.0,0.0
 2026-12-03,port1020,Primorsk,Russian Federation,port1020,1,0,1,0,0.0,0.0,0.0,84.94
 2026-12-04,port1020,Primorsk,Russian Federation,port1020,1,0,1,0,0.0,0.0,0.0,101.67
+2026-12-05,port1020,Primorsk,Russian Federation,port1020,1,0,1,0,0.0,0.0,0.0,139.21
+2026-12-06,port1020,Primorsk,Russian Federation,port1020,1,0,1,0,0.0,0.0,0.0,28.17
+2026-12-07,port1020,Primorsk,Russian Federation,port1020,1,0,1,0,0.0,0.0,0.0,84.87
+2026-12-08,port1020,Primorsk,Russian Federation,port1020,2,0,2,0,0.0,0.0,0.0,128.24
+2026-12-09,port1020,Primorsk,Russian Federation,port1020,2,0,2,0,0.0,0.0,0.0,35.97
+2026-12-10,port1020,Primorsk,Russian Federation,port1020,2,0,2,0,0.0,0.0,0.0,189.2
+2026-12-11,port1020,Primorsk,Russian Federation,port1020,1,0,1,0,0.0,0.0,0.0,101.08
 2019-01-01,port1069,Qingdao Port,China,port1069,23,4,1,13,182.76,2.46,0.0,3.65
 2019-01-02,port1069,Qingdao Port,China,port1069,25,4,3,16,442.22,1.36,0.0,24.38
 2019-01-03,port1069,Qingdao Port,China,port1069,34,5,5,19,134.04,4.51,543.77,46.39
@@ -5782,6 +5789,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1069,Qingdao Port,China,port1069,33,2,2,24,285.94,0.0,0.03,11.84
 2026-12-03,port1069,Qingdao Port,China,port1069,26,1,2,20,0.0,0.0,9.86,13.97
 2026-12-04,port1069,Qingdao Port,China,port1069,28,3,0,22,105.51,0.0,0.0,0.0
+2026-12-05,port1069,Qingdao Port,China,port1069,29,1,4,17,55.17,4.47,111.25,22.59
+2026-12-06,port1069,Qingdao Port,China,port1069,26,2,2,18,130.9,0.0,9.86,13.76
+2026-12-07,port1069,Qingdao Port,China,port1069,1,0,1,0,0.0,0.0,97.1,0.0
+2026-12-08,port1069,Qingdao Port,China,port1069,4,1,0,3,28.96,0.0,0.0,0.0
+2026-12-09,port1069,Qingdao Port,China,port1069,35,3,8,20,239.96,0.0,189.73,62.19
+2026-12-10,port1069,Qingdao Port,China,port1069,33,3,3,23,165.5,13.42,277.8,14.4
+2026-12-11,port1069,Qingdao Port,China,port1069,39,5,6,27,304.69,60.48,160.76,29.71
 2019-01-01,port1072,Qinhuangdao,China,port1072,9,8,0,1,0.0,279.64,0.0,0.0
 2019-01-02,port1072,Qinhuangdao,China,port1072,9,9,0,0,0.0,341.78,0.0,0.0
 2019-01-03,port1072,Qinhuangdao,China,port1072,15,13,1,1,0.0,567.14,4.58,0.0
@@ -8677,6 +8691,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1072,Qinhuangdao,China,port1072,7,6,0,1,0.0,215.9,0.0,0.0
 2026-12-03,port1072,Qinhuangdao,China,port1072,3,3,0,0,0.0,90.65,0.0,0.0
 2026-12-04,port1072,Qinhuangdao,China,port1072,5,4,1,0,0.0,154.93,4.93,0.0
+2026-12-05,port1072,Qinhuangdao,China,port1072,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port1072,Qinhuangdao,China,port1072,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port1072,Qinhuangdao,China,port1072,4,4,0,0,0.0,107.14,0.0,0.0
+2026-12-08,port1072,Qinhuangdao,China,port1072,6,4,2,0,0.0,198.26,3.38,5.77
+2026-12-09,port1072,Qinhuangdao,China,port1072,5,4,0,1,0.0,128.16,0.0,0.0
+2026-12-10,port1072,Qinhuangdao,China,port1072,10,7,2,0,0.0,278.12,4.32,37.77
+2026-12-11,port1072,Qinhuangdao,China,port1072,8,8,0,0,0.0,254.76,0.0,0.0
 2019-01-01,port1090,Ras Laffan,Qatar,port1090,3,0,2,0,0.0,0.0,0.0,0.0
 2019-01-02,port1090,Ras Laffan,Qatar,port1090,7,1,6,0,0.0,40.26,0.0,336.66
 2019-01-03,port1090,Ras Laffan,Qatar,port1090,3,0,3,0,0.0,0.0,0.0,133.19
@@ -11562,6 +11583,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1090,Ras Laffan,Qatar,port1090,1,0,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port1090,Ras Laffan,Qatar,port1090,1,0,1,0,0.0,0.0,0.0,39.73
 2026-12-04,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port1090,Ras Laffan,Qatar,port1090,1,0,1,0,0.0,0.0,0.0,4.29
+2026-12-08,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port1090,Ras Laffan,Qatar,port1090,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port1091,Ras Tanura,Saudi Arabia,port1091,1,0,1,0,0.0,0.0,66.9,0.0
 2019-01-02,port1091,Ras Tanura,Saudi Arabia,port1091,2,0,2,0,0.0,0.0,0.0,31.78
 2019-01-03,port1091,Ras Tanura,Saudi Arabia,port1091,1,0,1,0,0.0,0.0,0.0,247.53
@@ -14450,6 +14478,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1091,Ras Tanura,Saudi Arabia,port1091,1,0,1,0,0.0,0.0,33.51,0.0
 2026-12-03,port1091,Ras Tanura,Saudi Arabia,port1091,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port1091,Ras Tanura,Saudi Arabia,port1091,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port1091,Ras Tanura,Saudi Arabia,port1091,2,0,2,0,0.0,0.0,4.68,176.27
+2026-12-06,port1091,Ras Tanura,Saudi Arabia,port1091,1,0,1,0,0.0,0.0,22.76,17.22
+2026-12-07,port1091,Ras Tanura,Saudi Arabia,port1091,1,0,1,0,0.0,0.0,0.0,144.8
+2026-12-08,port1091,Ras Tanura,Saudi Arabia,port1091,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port1091,Ras Tanura,Saudi Arabia,port1091,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port1091,Ras Tanura,Saudi Arabia,port1091,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port1091,Ras Tanura,Saudi Arabia,port1091,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port1099,Richards Bay,South Africa,port1099,1,1,0,0,0.0,0.0,0.0,0.0
 2019-01-02,port1099,Richards Bay,South Africa,port1099,2,2,0,0,0.0,164.68,0.0,0.0
 2019-01-03,port1099,Richards Bay,South Africa,port1099,6,6,0,0,0.0,296.06,0.0,0.0
@@ -17335,6 +17370,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1099,Richards Bay,South Africa,port1099,5,4,1,0,0.0,250.96,4.31,7.03
 2026-12-03,port1099,Richards Bay,South Africa,port1099,4,4,0,0,0.0,391.46,0.0,0.0
 2026-12-04,port1099,Richards Bay,South Africa,port1099,2,2,0,0,0.0,120.44,0.0,0.0
+2026-12-05,port1099,Richards Bay,South Africa,port1099,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port1099,Richards Bay,South Africa,port1099,4,2,2,0,0.0,15.11,28.65,18.26
+2026-12-07,port1099,Richards Bay,South Africa,port1099,18,17,0,0,0.0,972.77,0.0,0.0
+2026-12-08,port1099,Richards Bay,South Africa,port1099,4,4,0,0,0.0,238.1,0.0,0.0
+2026-12-09,port1099,Richards Bay,South Africa,port1099,4,3,1,0,0.0,274.32,4.33,7.03
+2026-12-10,port1099,Richards Bay,South Africa,port1099,3,2,1,0,0.0,177.09,0.0,0.0
+2026-12-11,port1099,Richards Bay,South Africa,port1099,1,1,0,0,0.0,78.78,0.0,0.0
 2019-01-01,port1105,Rizhao,China,port1105,6,2,0,1,277.1,0.0,0.0,0.0
 2019-01-02,port1105,Rizhao,China,port1105,9,3,2,3,189.28,7.95,1.43,0.0
 2019-01-03,port1105,Rizhao,China,port1105,8,4,2,1,221.19,4.09,0.68,0.1
@@ -20230,6 +20272,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1105,Rizhao,China,port1105,12,7,1,2,407.06,26.28,0.23,0.0
 2026-12-03,port1105,Rizhao,China,port1105,7,2,1,3,202.54,0.0,0.0,0.0
 2026-12-04,port1105,Rizhao,China,port1105,11,3,2,3,183.1,13.54,22.11,0.0
+2026-12-05,port1105,Rizhao,China,port1105,11,7,1,3,741.32,21.72,0.56,0.0
+2026-12-06,port1105,Rizhao,China,port1105,5,3,0,2,280.12,16.49,0.0,0.0
+2026-12-07,port1105,Rizhao,China,port1105,1,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port1105,Rizhao,China,port1105,11,8,0,1,481.78,47.5,0.0,0.0
+2026-12-09,port1105,Rizhao,China,port1105,4,0,1,2,0.0,0.0,0.82,0.0
+2026-12-10,port1105,Rizhao,China,port1105,4,2,0,2,73.51,0.0,0.0,0.0
+2026-12-11,port1105,Rizhao,China,port1105,11,6,0,2,300.07,58.74,0.0,0.0
 2019-01-01,port1114,Rotterdam,The Netherlands,port1114,81,1,45,19,0.0,0.0,446.91,57.92
 2019-01-02,port1114,Rotterdam,The Netherlands,port1114,77,0,42,12,0.0,0.0,362.04,57.84
 2019-01-03,port1114,Rotterdam,The Netherlands,port1114,98,1,49,27,29.76,0.0,647.08,92.19
@@ -23118,6 +23167,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1114,Rotterdam,The Netherlands,port1114,81,4,42,23,94.39,113.36,322.83,165.25
 2026-12-03,port1114,Rotterdam,The Netherlands,port1114,98,1,56,18,48.13,3.15,232.39,78.12
 2026-12-04,port1114,Rotterdam,The Netherlands,port1114,89,1,55,18,48.13,3.15,457.98,151.66
+2026-12-05,port1114,Rotterdam,The Netherlands,port1114,78,3,39,16,134.68,0.0,272.1,54.28
+2026-12-06,port1114,Rotterdam,The Netherlands,port1114,75,6,37,14,113.01,39.81,422.35,104.41
+2026-12-07,port1114,Rotterdam,The Netherlands,port1114,92,1,55,15,48.13,3.16,711.83,101.01
+2026-12-08,port1114,Rotterdam,The Netherlands,port1114,95,5,45,24,261.08,12.55,253.64,126.45
+2026-12-09,port1114,Rotterdam,The Netherlands,port1114,73,3,40,14,96.26,18.4,435.94,121.6
+2026-12-10,port1114,Rotterdam,The Netherlands,port1114,91,2,43,20,88.47,6.24,134.76,124.38
+2026-12-11,port1114,Rotterdam,The Netherlands,port1114,73,3,38,18,69.48,6.14,561.9,61.24
 2019-01-01,port1133,Saldanha Bay,South Africa,port1133,1,1,0,0,0.0,177.8,0.0,0.0
 2019-01-02,port1133,Saldanha Bay,South Africa,port1133,1,1,0,0,0.0,45.8,0.0,0.0
 2019-01-03,port1133,Saldanha Bay,South Africa,port1133,1,1,0,0,0.0,197.58,0.0,0.0
@@ -26003,6 +26059,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1133,Saldanha Bay,South Africa,port1133,2,2,0,0,0.0,220.14,0.0,0.0
 2026-12-03,port1133,Saldanha Bay,South Africa,port1133,1,1,0,0,0.0,75.52,0.0,0.0
 2026-12-04,port1133,Saldanha Bay,South Africa,port1133,2,2,0,0,0.0,384.64,0.0,0.0
+2026-12-05,port1133,Saldanha Bay,South Africa,port1133,3,2,1,0,0.0,118.37,0.65,0.0
+2026-12-06,port1133,Saldanha Bay,South Africa,port1133,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port1133,Saldanha Bay,South Africa,port1133,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port1133,Saldanha Bay,South Africa,port1133,2,2,0,0,0.0,234.19,0.0,0.0
+2026-12-09,port1133,Saldanha Bay,South Africa,port1133,2,2,0,0,0.0,268.76,0.0,0.0
+2026-12-10,port1133,Saldanha Bay,South Africa,port1133,4,4,0,0,0.0,278.0,0.0,0.0
+2026-12-11,port1133,Saldanha Bay,South Africa,port1133,1,0,1,0,0.0,0.0,123.81,0.0
 2019-01-01,port1160,Santos,Brazil,port1160,10,5,0,4,37.08,39.62,0.0,0.0
 2019-01-02,port1160,Santos,Brazil,port1160,16,6,2,7,26.56,95.76,37.55,0.0
 2019-01-03,port1160,Santos,Brazil,port1160,12,6,0,5,59.26,71.12,0.0,0.0
@@ -28891,6 +28954,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1160,Santos,Brazil,port1160,16,7,1,5,21.92,279.31,0.0,19.91
 2026-12-03,port1160,Santos,Brazil,port1160,15,5,4,4,6.53,189.58,22.11,18.71
 2026-12-04,port1160,Santos,Brazil,port1160,13,5,2,5,19.59,156.51,34.91,6.24
+2026-12-05,port1160,Santos,Brazil,port1160,12,6,2,4,0.0,352.74,0.0,39.66
+2026-12-06,port1160,Santos,Brazil,port1160,13,2,3,7,7.97,37.01,3.71,61.44
+2026-12-07,port1160,Santos,Brazil,port1160,20,7,3,6,19.59,379.1,0.0,32.68
+2026-12-08,port1160,Santos,Brazil,port1160,18,7,2,7,6.53,278.26,0.0,17.82
+2026-12-09,port1160,Santos,Brazil,port1160,14,4,1,8,6.53,238.18,0.0,0.0
+2026-12-10,port1160,Santos,Brazil,port1160,17,8,1,7,33.21,236.09,6.99,6.24
+2026-12-11,port1160,Santos,Brazil,port1160,17,7,3,6,38.66,223.37,13.97,41.39
 2019-01-01,port1199,Sikka,India,port1199,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-02,port1199,Sikka,India,port1199,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-03,port1199,Sikka,India,port1199,2,0,2,0,0.0,0.0,4.27,63.43
@@ -31776,6 +31846,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1199,Sikka,India,port1199,3,0,3,0,0.0,0.0,13.08,81.4
 2026-12-03,port1199,Sikka,India,port1199,4,0,4,0,0.0,0.0,3.16,129.71
 2026-12-04,port1199,Sikka,India,port1199,3,0,2,1,0.0,0.0,0.0,62.3
+2026-12-05,port1199,Sikka,India,port1199,1,0,1,0,0.0,0.0,0.0,26.04
+2026-12-06,port1199,Sikka,India,port1199,3,0,3,0,0.0,0.0,0.0,91.13
+2026-12-07,port1199,Sikka,India,port1199,3,0,3,0,0.0,0.0,5.06,145.21
+2026-12-08,port1199,Sikka,India,port1199,2,0,2,0,0.0,0.0,0.0,79.82
+2026-12-09,port1199,Sikka,India,port1199,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port1199,Sikka,India,port1199,1,0,1,0,0.0,0.0,0.0,39.32
+2026-12-11,port1199,Sikka,India,port1199,3,0,3,0,0.0,0.0,0.0,94.86
 2019-01-01,port1201,Singapore,Singapore,port1201,134,5,67,52,57.24,5.93,337.43,346.76
 2019-01-02,port1201,Singapore,Singapore,port1201,117,2,64,40,13.29,8.9,337.66,489.54
 2019-01-03,port1201,Singapore,Singapore,port1201,116,1,69,39,0.0,4.59,803.16,369.08
@@ -34661,6 +34738,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1201,Singapore,Singapore,port1201,106,3,68,27,44.08,2.96,454.72,299.25
 2026-12-03,port1201,Singapore,Singapore,port1201,121,3,81,32,13.4,2.96,589.01,324.5
 2026-12-04,port1201,Singapore,Singapore,port1201,95,3,52,32,26.8,7.54,249.78,282.59
+2026-12-05,port1201,Singapore,Singapore,port1201,114,5,69,36,58.17,18.11,757.15,300.75
+2026-12-06,port1201,Singapore,Singapore,port1201,97,4,57,32,13.62,9.77,215.7,345.86
+2026-12-07,port1201,Singapore,Singapore,port1201,151,3,99,39,26.8,5.92,461.86,390.93
+2026-12-08,port1201,Singapore,Singapore,port1201,108,1,72,28,13.4,2.96,309.81,301.13
+2026-12-09,port1201,Singapore,Singapore,port1201,111,2,66,31,69.51,2.96,398.47,339.76
+2026-12-10,port1201,Singapore,Singapore,port1201,116,6,73,31,30.92,19.1,811.06,375.33
+2026-12-11,port1201,Singapore,Singapore,port1201,113,2,68,37,23.95,6.12,389.11,238.52
 2019-01-01,port1266,Tangshan (Jingtang),China,port1266,7,7,0,0,261.47,163.46,0.0,0.0
 2019-01-02,port1266,Tangshan (Jingtang),China,port1266,11,9,0,1,340.39,207.95,0.0,0.0
 2019-01-03,port1266,Tangshan (Jingtang),China,port1266,14,10,1,3,424.89,197.0,0.0,7.01
@@ -37549,6 +37633,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1266,Tangshan (Jingtang),China,port1266,9,7,1,0,331.99,121.98,0.0,2.96
 2026-12-03,port1266,Tangshan (Jingtang),China,port1266,14,9,0,1,227.58,257.57,0.0,0.0
 2026-12-04,port1266,Tangshan (Jingtang),China,port1266,8,5,0,3,177.44,81.32,0.0,0.0
+2026-12-05,port1266,Tangshan (Jingtang),China,port1266,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port1266,Tangshan (Jingtang),China,port1266,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port1266,Tangshan (Jingtang),China,port1266,8,6,0,1,212.95,132.02,0.0,0.0
+2026-12-08,port1266,Tangshan (Jingtang),China,port1266,7,7,0,0,727.54,42.75,0.0,0.0
+2026-12-09,port1266,Tangshan (Jingtang),China,port1266,8,8,0,0,291.01,250.51,0.0,0.0
+2026-12-10,port1266,Tangshan (Jingtang),China,port1266,17,10,2,2,548.88,178.79,1.99,1.41
+2026-12-11,port1266,Tangshan (Jingtang),China,port1266,5,4,1,0,353.49,72.74,2.71,1.07
 2019-01-01,port1328,Tubarao,Brazil,port1328,4,4,0,0,35.31,272.09,0.0,0.0
 2019-01-02,port1328,Tubarao,Brazil,port1328,3,3,0,0,0.0,307.46,0.0,0.0
 2019-01-03,port1328,Tubarao,Brazil,port1328,5,5,0,0,178.08,180.32,0.0,0.0
@@ -40437,6 +40528,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1328,Tubarao,Brazil,port1328,2,1,1,0,0.0,169.95,0.0,6.76
 2026-12-03,port1328,Tubarao,Brazil,port1328,3,3,0,0,31.2,314.47,0.0,0.0
 2026-12-04,port1328,Tubarao,Brazil,port1328,1,0,1,0,0.0,0.0,24.38,0.0
+2026-12-05,port1328,Tubarao,Brazil,port1328,2,2,0,0,0.0,337.39,0.0,0.0
+2026-12-06,port1328,Tubarao,Brazil,port1328,1,1,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port1328,Tubarao,Brazil,port1328,1,1,0,0,33.79,0.0,0.0,0.0
+2026-12-08,port1328,Tubarao,Brazil,port1328,5,5,0,0,15.61,509.06,0.0,0.0
+2026-12-09,port1328,Tubarao,Brazil,port1328,2,2,0,0,31.23,92.58,0.0,0.0
+2026-12-10,port1328,Tubarao,Brazil,port1328,4,3,0,0,0.0,505.82,0.0,0.0
+2026-12-11,port1328,Tubarao,Brazil,port1328,2,2,0,0,15.61,74.65,0.0,0.0
 2019-01-01,port1338,Ulsan,Korea,port1338,39,2,27,5,12.97,2.92,451.91,179.72
 2019-01-02,port1338,Ulsan,Korea,port1338,35,3,25,1,22.09,0.98,618.74,101.66
 2019-01-03,port1338,Ulsan,Korea,port1338,42,1,32,4,0.0,2.02,153.54,206.44
@@ -43322,6 +43420,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1338,Ulsan,Korea,port1338,30,1,19,3,14.96,0.34,71.73,83.03
 2026-12-03,port1338,Ulsan,Korea,port1338,38,2,31,3,26.19,5.81,541.73,141.43
 2026-12-04,port1338,Ulsan,Korea,port1338,34,0,24,3,0.0,0.0,138.9,79.83
+2026-12-05,port1338,Ulsan,Korea,port1338,26,0,20,1,0.0,0.0,101.38,141.27
+2026-12-06,port1338,Ulsan,Korea,port1338,23,0,13,3,0.0,0.0,20.66,28.03
+2026-12-07,port1338,Ulsan,Korea,port1338,30,0,23,2,0.0,0.0,133.46,109.27
+2026-12-08,port1338,Ulsan,Korea,port1338,30,2,22,2,26.17,5.8,169.24,89.97
+2026-12-09,port1338,Ulsan,Korea,port1338,7,0,6,0,0.0,0.0,33.29,30.45
+2026-12-10,port1338,Ulsan,Korea,port1338,36,4,27,3,16.89,3.37,201.95,88.58
+2026-12-11,port1338,Ulsan,Korea,port1338,79,3,65,3,28.46,0.0,739.76,462.28
 2019-01-01,port134,Beaumont,United States,port134,1,0,1,0,0.0,0.0,0.0,51.5
 2019-01-02,port134,Beaumont,United States,port134,8,0,6,0,0.0,0.0,0.97,144.36
 2019-01-03,port134,Beaumont,United States,port134,2,1,1,0,0.0,20.57,0.97,25.46
@@ -46210,6 +46315,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port134,Beaumont,United States,port134,5,0,3,0,0.0,0.0,0.0,90.12
 2026-12-03,port134,Beaumont,United States,port134,6,1,5,0,2.76,22.35,14.88,79.0
 2026-12-04,port134,Beaumont,United States,port134,6,0,6,0,0.0,0.0,26.47,117.9
+2026-12-05,port134,Beaumont,United States,port134,1,0,1,0,0.0,0.0,0.0,40.12
+2026-12-06,port134,Beaumont,United States,port134,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port134,Beaumont,United States,port134,4,0,4,0,0.0,0.0,0.0,100.19
+2026-12-08,port134,Beaumont,United States,port134,8,0,8,0,0.0,0.0,0.0,193.74
+2026-12-09,port134,Beaumont,United States,port134,4,0,4,0,0.0,0.0,22.66,105.71
+2026-12-10,port134,Beaumont,United States,port134,6,0,6,0,0.0,0.0,0.0,187.21
+2026-12-11,port134,Beaumont,United States,port134,3,1,2,0,2.75,22.38,0.0,44.92
 2019-01-01,port1417,Yokohama,Japan,port1417,17,1,5,7,2.34,0.08,0.53,1.8
 2019-01-02,port1417,Yokohama,Japan,port1417,21,3,6,10,4.12,0.0,4.4,5.6
 2019-01-03,port1417,Yokohama,Japan,port1417,18,2,3,9,42.71,0.0,0.0,0.0
@@ -49105,6 +49217,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1417,Yokohama,Japan,port1417,43,5,11,13,5.8,0.68,78.73,5.25
 2026-12-03,port1417,Yokohama,Japan,port1417,39,4,12,8,1.26,2.16,23.7,1.45
 2026-12-04,port1417,Yokohama,Japan,port1417,41,3,8,14,16.24,1.76,8.23,12.32
+2026-12-05,port1417,Yokohama,Japan,port1417,35,1,9,13,3.18,0.0,15.06,1.42
+2026-12-06,port1417,Yokohama,Japan,port1417,39,2,11,12,2.85,0.0,159.8,2.84
+2026-12-07,port1417,Yokohama,Japan,port1417,47,2,13,13,1.81,0.17,83.59,8.2
+2026-12-08,port1417,Yokohama,Japan,port1417,43,5,8,18,96.67,1.68,1.39,1.04
+2026-12-09,port1417,Yokohama,Japan,port1417,28,2,10,8,4.08,0.08,9.48,5.06
+2026-12-10,port1417,Yokohama,Japan,port1417,42,2,7,15,4.7,0.08,5.12,6.32
+2026-12-11,port1417,Yokohama,Japan,port1417,39,3,13,10,17.68,1.5,10.97,7.05
 2019-01-01,port1426,Zhanjiang,China,port1426,8,2,3,1,247.16,0.0,44.2,14.02
 2019-01-02,port1426,Zhanjiang,China,port1426,6,3,3,0,44.76,24.28,270.33,4.08
 2019-01-03,port1426,Zhanjiang,China,port1426,15,7,6,2,228.34,44.84,308.92,8.95
@@ -51993,6 +52112,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port1426,Zhanjiang,China,port1426,10,3,5,0,113.32,15.05,111.95,4.13
 2026-12-03,port1426,Zhanjiang,China,port1426,4,1,2,0,0.0,24.66,0.0,21.66
 2026-12-04,port1426,Zhanjiang,China,port1426,6,0,3,2,0.0,0.0,22.32,6.09
+2026-12-05,port1426,Zhanjiang,China,port1426,8,3,5,0,328.86,0.0,4.93,14.86
+2026-12-06,port1426,Zhanjiang,China,port1426,7,2,5,0,32.62,4.89,37.24,11.52
+2026-12-07,port1426,Zhanjiang,China,port1426,8,2,2,2,324.34,0.0,15.05,3.39
+2026-12-08,port1426,Zhanjiang,China,port1426,2,1,1,0,0.0,15.29,0.0,2.08
+2026-12-09,port1426,Zhanjiang,China,port1426,6,3,2,1,266.17,22.48,2.23,1.33
+2026-12-10,port1426,Zhanjiang,China,port1426,8,3,3,0,196.39,7.52,0.0,13.5
+2026-12-11,port1426,Zhanjiang,China,port1426,3,1,2,0,49.46,7.52,4.66,10.32
 2019-01-01,port149,Bintulu,Malaysia,port149,1,1,0,0,9.43,6.87,0.0,0.0
 2019-01-02,port149,Bintulu,Malaysia,port149,1,0,0,1,0.0,0.0,0.0,0.0
 2019-01-03,port149,Bintulu,Malaysia,port149,1,0,0,1,0.0,0.0,0.0,0.0
@@ -54878,6 +55004,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port149,Bintulu,Malaysia,port149,3,0,2,1,0.0,0.0,0.0,38.29
 2026-12-03,port149,Bintulu,Malaysia,port149,4,1,0,1,9.95,6.71,0.0,0.0
 2026-12-04,port149,Bintulu,Malaysia,port149,2,0,1,1,0.0,0.0,0.0,11.47
+2026-12-05,port149,Bintulu,Malaysia,port149,5,0,2,3,0.0,0.0,0.0,8.27
+2026-12-06,port149,Bintulu,Malaysia,port149,7,0,4,2,0.0,0.0,2.32,139.46
+2026-12-07,port149,Bintulu,Malaysia,port149,6,0,4,1,0.0,0.0,12.64,102.2
+2026-12-08,port149,Bintulu,Malaysia,port149,5,0,2,2,0.0,0.0,1.75,15.56
+2026-12-09,port149,Bintulu,Malaysia,port149,4,0,4,0,0.0,0.0,4.36,95.3
+2026-12-10,port149,Bintulu,Malaysia,port149,5,0,2,2,0.0,0.0,0.47,111.75
+2026-12-11,port149,Bintulu,Malaysia,port149,5,0,3,2,0.0,0.0,5.74,11.17
 2019-01-01,port155,Bonny,Nigeria,port155,2,0,2,0,0.0,0.0,0.0,101.26
 2019-01-02,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,73.83
 2019-01-03,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,0.0
@@ -57763,6 +57896,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,79.07
 2026-12-03,port155,Bonny,Nigeria,port155,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,26.92
+2026-12-05,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,37.72
+2026-12-06,port155,Bonny,Nigeria,port155,2,0,1,0,0.0,0.0,0.0,90.5
+2026-12-07,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,76.86
+2026-12-08,port155,Bonny,Nigeria,port155,2,0,2,0,0.0,0.0,0.0,30.14
+2026-12-09,port155,Bonny,Nigeria,port155,1,0,1,0,0.0,0.0,0.0,29.44
+2026-12-10,port155,Bonny,Nigeria,port155,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port155,Bonny,Nigeria,port155,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-02,port2379,Dominion Cove Point,United States,port2379,1,0,1,0,0.0,0.0,0.0,0.0
 2019-01-03,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
@@ -60648,6 +60788,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port2379,Dominion Cove Point,United States,port2379,1,0,1,0,0.0,0.0,0.0,42.93
+2026-12-05,port2379,Dominion Cove Point,United States,port2379,1,0,1,0,0.0,0.0,0.0,0.0
+2026-12-06,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port2379,Dominion Cove Point,United States,port2379,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port2379,Dominion Cove Point,United States,port2379,1,0,1,0,0.0,0.0,0.0,73.47
 2019-01-01,port2388,Sabine Pass,United States,port2388,1,0,1,0,0.0,0.0,0.0,77.0
 2019-01-02,port2388,Sabine Pass,United States,port2388,3,0,3,0,0.0,0.0,0.0,95.64
 2019-01-03,port2388,Sabine Pass,United States,port2388,2,0,2,0,0.0,0.0,0.0,116.44
@@ -63533,6 +63680,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port2388,Sabine Pass,United States,port2388,1,0,1,0,0.0,0.0,0.0,39.42
 2026-12-03,port2388,Sabine Pass,United States,port2388,2,0,2,0,0.0,0.0,0.0,39.42
 2026-12-04,port2388,Sabine Pass,United States,port2388,1,0,1,0,0.0,0.0,0.0,39.42
+2026-12-05,port2388,Sabine Pass,United States,port2388,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port2388,Sabine Pass,United States,port2388,1,0,1,0,0.0,0.0,0.0,0.0
+2026-12-07,port2388,Sabine Pass,United States,port2388,6,0,5,0,0.0,0.0,0.0,171.42
+2026-12-08,port2388,Sabine Pass,United States,port2388,3,0,2,0,0.0,0.0,0.0,106.08
+2026-12-09,port2388,Sabine Pass,United States,port2388,1,0,1,0,0.0,0.0,0.0,0.0
+2026-12-10,port2388,Sabine Pass,United States,port2388,2,0,2,0,0.0,0.0,0.0,117.87
+2026-12-11,port2388,Sabine Pass,United States,port2388,2,0,2,0,0.0,0.0,0.0,163.19
 2019-01-01,port239,Chiba,Japan,port239,18,0,16,0,0.0,0.0,10.9,13.77
 2019-01-02,port239,Chiba,Japan,port239,32,1,26,0,51.0,0.0,22.42,25.16
 2019-01-03,port239,Chiba,Japan,port239,32,3,21,1,44.38,0.0,61.33,26.42
@@ -66421,6 +66575,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port239,Chiba,Japan,port239,34,2,23,0,22.88,3.0,79.13,20.43
 2026-12-03,port239,Chiba,Japan,port239,39,2,23,0,46.42,4.77,39.59,59.55
 2026-12-04,port239,Chiba,Japan,port239,44,2,34,0,23.21,2.38,23.66,59.53
+2026-12-05,port239,Chiba,Japan,port239,35,2,23,1,19.16,0.0,13.87,28.62
+2026-12-06,port239,Chiba,Japan,port239,25,3,13,1,96.94,2.38,8.58,54.04
+2026-12-07,port239,Chiba,Japan,port239,48,4,32,0,9.01,0.08,77.62,82.9
+2026-12-08,port239,Chiba,Japan,port239,37,5,24,0,16.12,1.32,12.47,29.39
+2026-12-09,port239,Chiba,Japan,port239,31,1,23,0,0.0,0.0,17.27,29.86
+2026-12-10,port239,Chiba,Japan,port239,40,1,31,0,77.19,0.0,64.0,76.82
+2026-12-11,port239,Chiba,Japan,port239,39,4,26,0,43.28,2.38,21.61,50.43
 2019-01-01,port264,Corpus Christi,United States,port264,5,0,5,0,0.0,0.0,0.0,94.06
 2019-01-02,port264,Corpus Christi,United States,port264,3,1,2,0,25.93,0.0,0.0,69.5
 2019-01-03,port264,Corpus Christi,United States,port264,7,1,6,0,18.78,20.31,232.96,19.73
@@ -69307,6 +69468,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port264,Corpus Christi,United States,port264,6,1,5,0,18.99,20.24,63.01,11.98
 2026-12-03,port264,Corpus Christi,United States,port264,6,1,5,0,18.99,20.24,16.18,251.84
 2026-12-04,port264,Corpus Christi,United States,port264,4,0,3,0,0.0,0.0,0.0,232.04
+2026-12-05,port264,Corpus Christi,United States,port264,5,0,5,0,0.0,0.0,1.25,148.68
+2026-12-06,port264,Corpus Christi,United States,port264,8,1,5,0,106.86,0.0,1.25,252.1
+2026-12-07,port264,Corpus Christi,United States,port264,4,0,4,0,0.0,0.0,0.0,109.87
+2026-12-08,port264,Corpus Christi,United States,port264,3,0,3,0,0.0,0.0,0.0,106.77
+2026-12-09,port264,Corpus Christi,United States,port264,6,0,6,0,0.0,0.0,1.25,170.14
+2026-12-10,port264,Corpus Christi,United States,port264,5,1,4,0,19.09,20.19,92.6,146.18
+2026-12-11,port264,Corpus Christi,United States,port264,5,0,4,0,0.0,0.0,83.0,103.59
 2019-01-01,port276,Dampier,Australia,port276,3,1,1,0,0.0,167.61,0.0,60.86
 2019-01-02,port276,Dampier,Australia,port276,6,4,2,0,0.0,708.27,0.0,156.5
 2019-01-03,port276,Dampier,Australia,port276,3,1,2,0,0.0,165.43,0.14,114.74
@@ -72195,6 +72363,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port276,Dampier,Australia,port276,5,3,1,0,0.08,485.44,0.0,77.48
 2026-12-03,port276,Dampier,Australia,port276,7,5,1,0,0.0,681.6,0.0,80.72
 2026-12-04,port276,Dampier,Australia,port276,4,3,0,0,0.0,404.8,0.0,0.0
+2026-12-05,port276,Dampier,Australia,port276,3,2,1,0,0.0,342.31,0.0,0.0
+2026-12-06,port276,Dampier,Australia,port276,3,3,0,0,0.0,559.46,0.0,0.0
+2026-12-07,port276,Dampier,Australia,port276,5,3,1,0,0.08,520.29,0.0,67.25
+2026-12-08,port276,Dampier,Australia,port276,6,4,2,0,0.0,545.2,42.19,0.0
+2026-12-09,port276,Dampier,Australia,port276,4,3,0,0,0.0,280.87,0.0,0.0
+2026-12-10,port276,Dampier,Australia,port276,5,3,0,0,0.0,394.61,0.0,0.0
+2026-12-11,port276,Dampier,Australia,port276,4,3,1,0,0.0,427.63,0.0,73.24
 2019-01-01,port280,Darwin,Australia,port280,1,0,0,1,0.0,0.0,0.0,0.0
 2019-01-02,port280,Darwin,Australia,port280,3,0,1,0,0.0,0.0,0.0,68.37
 2019-01-03,port280,Darwin,Australia,port280,3,0,1,0,0.0,0.0,7.69,0.0
@@ -75083,6 +75258,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port280,Darwin,Australia,port280,4,0,2,0,0.0,0.0,0.35,40.52
 2026-12-03,port280,Darwin,Australia,port280,2,0,1,0,0.0,0.0,0.35,40.52
 2026-12-04,port280,Darwin,Australia,port280,5,0,2,0,0.0,0.0,14.87,96.81
+2026-12-05,port280,Darwin,Australia,port280,3,0,1,0,0.0,0.0,41.19,0.0
+2026-12-06,port280,Darwin,Australia,port280,1,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port280,Darwin,Australia,port280,5,0,1,1,0.0,0.0,0.0,68.57
+2026-12-08,port280,Darwin,Australia,port280,1,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port280,Darwin,Australia,port280,2,0,1,0,0.0,0.0,0.22,49.25
+2026-12-10,port280,Darwin,Australia,port280,3,0,1,0,0.0,0.0,0.0,78.03
+2026-12-11,port280,Darwin,Australia,port280,1,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port362,Fujairah,United Arab Emirates,port362,10,2,8,0,0.0,163.8,22.79,122.68
 2019-01-02,port362,Fujairah,United Arab Emirates,port362,7,0,7,0,0.0,0.0,179.18,37.18
 2019-01-03,port362,Fujairah,United Arab Emirates,port362,5,2,3,0,0.0,103.99,15.48,30.73
@@ -77971,6 +78153,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port362,Fujairah,United Arab Emirates,port362,7,0,7,0,0.0,0.0,46.92,63.86
 2026-12-03,port362,Fujairah,United Arab Emirates,port362,10,1,5,2,13.25,29.07,41.78,105.93
 2026-12-04,port362,Fujairah,United Arab Emirates,port362,6,0,5,1,0.0,0.0,49.45,52.11
+2026-12-05,port362,Fujairah,United Arab Emirates,port362,5,1,3,0,59.9,0.0,43.3,103.14
+2026-12-06,port362,Fujairah,United Arab Emirates,port362,2,0,0,1,0.0,0.0,0.0,0.0
+2026-12-07,port362,Fujairah,United Arab Emirates,port362,3,0,3,0,0.0,0.0,34.9,42.09
+2026-12-08,port362,Fujairah,United Arab Emirates,port362,1,0,0,1,0.0,0.0,0.0,0.0
+2026-12-09,port362,Fujairah,United Arab Emirates,port362,2,1,1,0,13.96,28.57,7.72,9.45
+2026-12-10,port362,Fujairah,United Arab Emirates,port362,16,5,10,0,41.67,208.14,82.66,103.72
+2026-12-11,port362,Fujairah,United Arab Emirates,port362,7,0,5,2,0.0,0.0,49.76,56.86
 2019-01-01,port386,General Santos,Philippines,port386,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-02,port386,General Santos,Philippines,port386,2,0,0,1,0.0,0.0,0.0,0.0
 2019-01-03,port386,General Santos,Philippines,port386,0,0,0,0,0.0,0.0,0.0,0.0
@@ -80859,6 +81048,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port386,General Santos,Philippines,port386,2,0,0,2,0.0,0.0,0.0,0.0
 2026-12-03,port386,General Santos,Philippines,port386,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port386,General Santos,Philippines,port386,2,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port386,General Santos,Philippines,port386,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port386,General Santos,Philippines,port386,1,0,0,1,0.0,0.0,0.0,0.0
+2026-12-07,port386,General Santos,Philippines,port386,2,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port386,General Santos,Philippines,port386,3,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port386,General Santos,Philippines,port386,1,1,0,0,15.06,1.19,0.0,0.0
+2026-12-10,port386,General Santos,Philippines,port386,2,0,0,1,0.0,0.0,0.0,0.0
+2026-12-11,port386,General Santos,Philippines,port386,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port398,Gladstone,Australia,port398,7,3,3,0,0.0,264.15,7.68,84.41
 2019-01-02,port398,Gladstone,Australia,port398,6,4,1,0,196.14,107.59,0.0,0.19
 2019-01-03,port398,Gladstone,Australia,port398,6,4,1,1,30.1,248.84,0.0,0.0
@@ -83747,6 +83943,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port398,Gladstone,Australia,port398,6,3,3,0,39.85,78.9,0.0,0.59
 2026-12-03,port398,Gladstone,Australia,port398,8,7,1,0,81.82,352.97,0.0,0.0
 2026-12-04,port398,Gladstone,Australia,port398,3,2,1,0,0.0,176.96,0.12,34.5
+2026-12-05,port398,Gladstone,Australia,port398,7,6,1,0,83.51,296.25,0.0,0.0
+2026-12-06,port398,Gladstone,Australia,port398,3,2,1,0,0.0,62.24,0.0,84.44
+2026-12-07,port398,Gladstone,Australia,port398,4,3,0,0,25.45,196.48,0.0,0.0
+2026-12-08,port398,Gladstone,Australia,port398,2,2,0,0,0.0,52.32,0.0,0.0
+2026-12-09,port398,Gladstone,Australia,port398,6,3,3,0,47.25,137.84,38.72,62.09
+2026-12-10,port398,Gladstone,Australia,port398,5,4,1,0,12.88,277.21,0.0,84.88
+2026-12-11,port398,Gladstone,Australia,port398,5,2,2,0,0.0,208.07,5.55,0.19
 2019-01-01,port449,Hammerfest,Norway,port449,2,0,1,0,0.0,0.0,0.0,22.25
 2019-01-02,port449,Hammerfest,Norway,port449,2,0,1,0,0.0,0.0,0.0,0.58
 2019-01-03,port449,Hammerfest,Norway,port449,2,0,0,1,0.0,0.0,0.0,0.0
@@ -86635,6 +86838,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port449,Hammerfest,Norway,port449,1,0,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port449,Hammerfest,Norway,port449,2,0,0,1,0.0,0.0,0.0,0.0
 2026-12-04,port449,Hammerfest,Norway,port449,2,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port449,Hammerfest,Norway,port449,2,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port449,Hammerfest,Norway,port449,1,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port449,Hammerfest,Norway,port449,1,0,0,1,0.0,0.0,0.0,0.0
+2026-12-08,port449,Hammerfest,Norway,port449,1,0,1,0,0.0,0.0,0.0,0.0
+2026-12-09,port449,Hammerfest,Norway,port449,1,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port449,Hammerfest,Norway,port449,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port449,Hammerfest,Norway,port449,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port458,Hay Point,Australia,port458,3,3,0,0,0.0,191.35,0.0,0.0
 2019-01-02,port458,Hay Point,Australia,port458,4,3,1,0,0.0,199.78,0.0,0.0
 2019-01-03,port458,Hay Point,Australia,port458,5,5,0,0,0.0,454.32,0.0,0.0
@@ -89530,6 +89740,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port458,Hay Point,Australia,port458,1,1,0,0,0.0,65.54,0.0,0.0
 2026-12-03,port458,Hay Point,Australia,port458,3,3,0,0,0.0,305.95,0.0,0.0
 2026-12-04,port458,Hay Point,Australia,port458,1,1,0,0,0.0,31.7,0.0,0.0
+2026-12-05,port458,Hay Point,Australia,port458,4,4,0,0,0.0,324.86,0.0,0.0
+2026-12-06,port458,Hay Point,Australia,port458,1,1,0,0,0.0,160.88,0.0,0.0
+2026-12-07,port458,Hay Point,Australia,port458,3,3,0,0,0.0,168.93,0.0,0.0
+2026-12-08,port458,Hay Point,Australia,port458,2,2,0,0,0.0,112.56,0.0,0.0
+2026-12-09,port458,Hay Point,Australia,port458,3,3,0,0,0.0,172.89,0.0,0.0
+2026-12-10,port458,Hay Point,Australia,port458,2,2,0,0,0.0,163.15,0.0,0.0
+2026-12-11,port458,Hay Point,Australia,port458,4,4,0,0,0.0,376.46,0.0,0.0
 2019-01-01,port481,Houston (US-TX),United States,port481,22,1,16,3,31.32,0.0,72.19,299.8
 2019-01-02,port481,Houston (US-TX),United States,port481,22,2,11,4,0.0,54.1,79.09,151.2
 2019-01-03,port481,Houston (US-TX),United States,port481,19,0,13,5,0.0,0.0,5.57,236.8
@@ -92416,6 +92633,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port481,Houston (US-TX),United States,port481,23,2,16,3,1.52,50.23,18.05,451.27
 2026-12-03,port481,Houston (US-TX),United States,port481,20,1,14,4,0.0,50.96,12.98,360.18
 2026-12-04,port481,Houston (US-TX),United States,port481,18,3,13,1,26.54,27.27,21.59,268.32
+2026-12-05,port481,Houston (US-TX),United States,port481,3,0,3,0,0.0,0.0,0.0,132.35
+2026-12-06,port481,Houston (US-TX),United States,port481,15,0,10,4,0.0,0.0,0.0,325.79
+2026-12-07,port481,Houston (US-TX),United States,port481,36,8,22,3,81.36,99.92,155.2,417.42
+2026-12-08,port481,Houston (US-TX),United States,port481,23,4,13,4,21.86,56.68,99.29,311.66
+2026-12-09,port481,Houston (US-TX),United States,port481,19,1,14,2,10.93,13.63,24.54,536.24
+2026-12-10,port481,Houston (US-TX),United States,port481,18,2,12,2,21.86,27.27,0.0,413.87
+2026-12-11,port481,Houston (US-TX),United States,port481,27,1,17,6,0.0,34.19,44.33,320.76
 2019-01-01,port506,Itaqui,Brazil,port506,8,5,2,0,0.0,907.85,9.64,36.23
 2019-01-02,port506,Itaqui,Brazil,port506,3,3,0,0,0.0,164.2,0.0,0.0
 2019-01-03,port506,Itaqui,Brazil,port506,5,4,1,0,0.0,898.21,5.29,0.0
@@ -95304,6 +95528,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port506,Itaqui,Brazil,port506,4,2,2,0,0.0,246.11,0.0,71.99
 2026-12-03,port506,Itaqui,Brazil,port506,2,1,1,0,0.0,72.39,40.69,0.0
 2026-12-04,port506,Itaqui,Brazil,port506,2,1,1,0,0.0,30.29,17.38,3.27
+2026-12-05,port506,Itaqui,Brazil,port506,5,3,2,0,0.0,406.01,17.36,3.28
+2026-12-06,port506,Itaqui,Brazil,port506,3,3,0,0,0.0,605.45,0.0,0.0
+2026-12-07,port506,Itaqui,Brazil,port506,4,3,1,0,0.0,446.32,37.67,0.0
+2026-12-08,port506,Itaqui,Brazil,port506,6,3,3,0,0.0,155.48,25.23,39.06
+2026-12-09,port506,Itaqui,Brazil,port506,9,7,1,0,0.0,725.08,0.0,0.0
+2026-12-10,port506,Itaqui,Brazil,port506,7,5,2,0,0.0,623.13,39.25,0.52
+2026-12-11,port506,Itaqui,Brazil,port506,5,3,2,0,0.0,264.18,21.11,6.14
 2019-01-01,port526,Juaymah,Saudi Arabia,port526,1,0,1,0,0.0,0.0,0.0,299.84
 2019-01-02,port526,Juaymah,Saudi Arabia,port526,2,0,2,0,0.0,0.0,0.0,0.0
 2019-01-03,port526,Juaymah,Saudi Arabia,port526,1,0,1,0,0.0,0.0,0.0,259.3
@@ -98192,6 +98423,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port526,Juaymah,Saudi Arabia,port526,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port536,Kamsar,Guinea,port536,1,1,0,0,0.0,65.7,0.0,0.0
 2019-01-02,port536,Kamsar,Guinea,port536,1,0,0,0,0.0,0.0,0.0,0.0
 2019-01-03,port536,Kamsar,Guinea,port536,0,0,0,0,0.0,0.0,0.0,0.0
@@ -101077,6 +101315,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port536,Kamsar,Guinea,port536,2,2,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port536,Kamsar,Guinea,port536,1,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port536,Kamsar,Guinea,port536,2,2,0,0,1.49,105.14,0.0,0.0
+2026-12-05,port536,Kamsar,Guinea,port536,1,1,0,0,0.0,61.8,0.0,0.0
+2026-12-06,port536,Kamsar,Guinea,port536,1,1,0,0,0.0,68.55,0.0,0.0
+2026-12-07,port536,Kamsar,Guinea,port536,1,1,0,0,0.0,61.01,0.0,0.0
+2026-12-08,port536,Kamsar,Guinea,port536,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port536,Kamsar,Guinea,port536,1,1,0,0,0.74,52.59,0.0,0.0
+2026-12-10,port536,Kamsar,Guinea,port536,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port536,Kamsar,Guinea,port536,1,1,0,0,0.74,52.59,0.0,0.0
 2019-01-01,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,3,0,3,0,0.0,0.0,0.0,46.15
 2019-01-02,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,5,1,4,0,73.08,0.0,0.0,146.74
 2019-01-03,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,3,0,3,0,0.0,0.0,13.26,0.0
@@ -103965,6 +104210,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port570,Yanbu (King Fahd Port),Saudi Arabia,port570,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port629,Lake Charles,United States,port629,4,2,2,0,0.0,31.71,9.18,17.5
 2019-01-02,port629,Lake Charles,United States,port629,1,0,1,0,0.0,0.0,72.66,0.0
 2019-01-03,port629,Lake Charles,United States,port629,3,0,3,0,0.0,0.0,75.82,25.05
@@ -106853,6 +107105,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port629,Lake Charles,United States,port629,2,1,1,0,11.7,12.21,0.0,42.49
 2026-12-03,port629,Lake Charles,United States,port629,3,0,3,0,0.0,0.0,0.0,106.03
 2026-12-04,port629,Lake Charles,United States,port629,1,0,1,0,0.0,0.0,0.0,83.75
+2026-12-05,port629,Lake Charles,United States,port629,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port629,Lake Charles,United States,port629,2,0,2,0,0.0,0.0,0.0,20.57
+2026-12-07,port629,Lake Charles,United States,port629,1,0,1,0,0.0,0.0,0.74,20.45
+2026-12-08,port629,Lake Charles,United States,port629,4,2,2,0,23.48,24.38,0.0,119.35
+2026-12-09,port629,Lake Charles,United States,port629,2,0,1,0,0.0,0.0,0.0,48.67
+2026-12-10,port629,Lake Charles,United States,port629,3,0,3,0,0.0,0.0,0.0,41.61
+2026-12-11,port629,Lake Charles,United States,port629,1,0,1,0,0.0,0.0,0.74,20.45
 2019-01-01,port70,Arzew,Algeria,port70,4,1,2,0,0.0,0.82,0.0,214.81
 2019-01-02,port70,Arzew,Algeria,port70,3,0,2,1,0.0,0.0,0.2,66.71
 2019-01-03,port70,Arzew,Algeria,port70,2,0,1,1,0.0,0.0,0.0,89.39
@@ -109741,6 +110000,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port70,Arzew,Algeria,port70,3,0,3,0,0.0,0.0,0.0,76.17
 2026-12-03,port70,Arzew,Algeria,port70,4,0,3,0,0.0,0.0,8.05,97.25
 2026-12-04,port70,Arzew,Algeria,port70,3,0,3,0,0.0,0.0,0.19,104.54
+2026-12-05,port70,Arzew,Algeria,port70,4,1,2,0,22.62,19.35,0.19,97.67
+2026-12-06,port70,Arzew,Algeria,port70,4,0,4,0,0.0,0.0,8.47,49.6
+2026-12-07,port70,Arzew,Algeria,port70,5,0,3,0,0.0,0.0,8.27,45.09
+2026-12-08,port70,Arzew,Algeria,port70,2,0,1,0,0.0,0.0,0.0,19.88
+2026-12-09,port70,Arzew,Algeria,port70,3,0,2,0,0.0,0.0,8.08,79.24
+2026-12-10,port70,Arzew,Algeria,port70,5,1,4,0,22.62,19.35,0.6,118.24
+2026-12-11,port70,Arzew,Algeria,port70,5,1,4,0,22.62,19.35,1.44,115.64
 2019-01-01,port743,Mina Al Ahmadi,Kuwait,port743,1,0,1,0,0.0,0.0,0.0,0.0
 2019-01-02,port743,Mina Al Ahmadi,Kuwait,port743,2,0,2,0,0.0,0.0,0.0,122.61
 2019-01-03,port743,Mina Al Ahmadi,Kuwait,port743,1,0,1,0,0.0,0.0,0.0,34.68
@@ -112636,6 +112902,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-03,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
 2026-12-04,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-05,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-07,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-08,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-09,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-10,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-11,port743,Mina Al Ahmadi,Kuwait,port743,0,0,0,0,0.0,0.0,0.0,0.0
 2019-01-01,port816,Newcastle,Australia,port816,7,4,1,0,0.0,318.46,41.25,0.0
 2019-01-02,port816,Newcastle,Australia,port816,3,3,0,0,0.0,214.95,0.0,0.0
 2019-01-03,port816,Newcastle,Australia,port816,10,8,1,0,0.0,316.62,7.33,0.0
@@ -115524,6 +115797,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port816,Newcastle,Australia,port816,5,5,0,0,0.0,447.19,0.0,0.0
 2026-12-03,port816,Newcastle,Australia,port816,6,3,3,0,0.0,244.01,0.0,10.99
 2026-12-04,port816,Newcastle,Australia,port816,6,5,1,0,0.0,440.86,0.0,0.24
+2026-12-05,port816,Newcastle,Australia,port816,8,8,0,0,0.0,628.02,0.0,0.0
+2026-12-06,port816,Newcastle,Australia,port816,4,4,0,0,0.0,306.65,0.0,0.0
+2026-12-07,port816,Newcastle,Australia,port816,2,2,0,0,0.0,213.64,0.0,0.0
+2026-12-08,port816,Newcastle,Australia,port816,7,7,0,0,0.0,354.81,0.0,0.0
+2026-12-09,port816,Newcastle,Australia,port816,4,4,0,0,0.0,368.96,0.0,0.0
+2026-12-10,port816,Newcastle,Australia,port816,6,6,0,0,0.0,427.82,0.0,0.0
+2026-12-11,port816,Newcastle,Australia,port816,5,4,0,0,0.0,298.2,0.0,0.0
 2019-01-01,port824,Ningbo,China,port824,48,8,8,31,165.77,159.33,150.79,24.89
 2019-01-02,port824,Ningbo,China,port824,44,4,8,27,153.19,26.85,65.7,14.98
 2019-01-03,port824,Ningbo,China,port824,53,5,14,30,352.38,6.42,230.14,64.6
@@ -118412,6 +118692,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port824,Ningbo,China,port824,56,5,12,34,374.07,6.37,360.66,3.44
 2026-12-03,port824,Ningbo,China,port824,42,6,7,28,82.96,52.92,20.07,7.48
 2026-12-04,port824,Ningbo,China,port824,59,6,18,31,148.76,27.92,493.65,34.71
+2026-12-05,port824,Ningbo,China,port824,47,9,6,31,499.19,125.84,18.41,11.69
+2026-12-06,port824,Ningbo,China,port824,45,4,10,30,115.72,1.29,249.4,18.76
+2026-12-07,port824,Ningbo,China,port824,51,4,11,31,306.78,0.0,52.66,17.99
+2026-12-08,port824,Ningbo,China,port824,46,6,8,29,172.41,21.14,300.48,13.26
+2026-12-09,port824,Ningbo,China,port824,46,3,11,28,182.6,46.63,177.12,60.55
+2026-12-10,port824,Ningbo,China,port824,48,5,11,30,313.68,20.75,315.26,48.77
+2026-12-11,port824,Ningbo,China,port824,40,5,9,24,296.9,19.1,257.0,2.47
 2019-01-01,port933,Port Arthur,United States,port933,5,2,3,0,0.0,75.64,64.34,43.58
 2019-01-02,port933,Port Arthur,United States,port933,2,0,2,0,0.0,0.0,2.15,23.1
 2019-01-03,port933,Port Arthur,United States,port933,2,0,2,0,0.0,0.0,0.0,79.34
@@ -121300,6 +121587,13 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port933,Port Arthur,United States,port933,2,0,2,0,0.0,0.0,84.04,12.55
 2026-12-03,port933,Port Arthur,United States,port933,2,0,2,0,0.0,0.0,18.53,34.9
 2026-12-04,port933,Port Arthur,United States,port933,3,0,3,0,0.0,0.0,2.17,68.71
+2026-12-05,port933,Port Arthur,United States,port933,0,0,0,0,0.0,0.0,0.0,0.0
+2026-12-06,port933,Port Arthur,United States,port933,1,0,1,0,0.0,0.0,0.0,22.78
+2026-12-07,port933,Port Arthur,United States,port933,5,0,3,0,0.0,0.0,27.94,64.24
+2026-12-08,port933,Port Arthur,United States,port933,4,0,3,0,0.0,0.0,0.0,51.52
+2026-12-09,port933,Port Arthur,United States,port933,2,0,2,0,0.0,0.0,2.07,21.9
+2026-12-10,port933,Port Arthur,United States,port933,3,0,2,0,0.0,0.0,22.78,13.32
+2026-12-11,port933,Port Arthur,United States,port933,4,2,2,0,3.38,56.29,14.32,46.81
 2019-01-01,port955,Port Hedland,Australia,port955,6,6,0,0,0.0,943.99,0.0,0.0
 2019-01-02,port955,Port Hedland,Australia,port955,9,8,0,0,0.0,1461.14,0.0,0.0
 2019-01-03,port955,Port Hedland,Australia,port955,8,8,0,0,0.0,1199.02,0.0,0.0
@@ -124188,3 +124482,10 @@ date,portid,portname,country,hub_code,daily_port_calls_total,daily_port_calls_dr
 2026-12-02,port955,Port Hedland,Australia,port955,5,5,0,0,0.0,1027.14,0.0,0.0
 2026-12-03,port955,Port Hedland,Australia,port955,8,8,0,0,0.0,1146.63,0.0,0.0
 2026-12-04,port955,Port Hedland,Australia,port955,7,6,1,0,0.0,1071.67,39.09,0.0
+2026-12-05,port955,Port Hedland,Australia,port955,9,8,0,0,0.0,1305.09,0.0,0.0
+2026-12-06,port955,Port Hedland,Australia,port955,10,10,0,0,0.0,1518.97,0.0,0.0
+2026-12-07,port955,Port Hedland,Australia,port955,8,6,1,0,0.0,991.5,41.16,0.0
+2026-12-08,port955,Port Hedland,Australia,port955,6,6,0,0,0.0,981.39,0.0,0.0
+2026-12-09,port955,Port Hedland,Australia,port955,9,9,0,0,0.0,1417.61,0.0,0.0
+2026-12-10,port955,Port Hedland,Australia,port955,6,6,0,0,0.0,1034.71,0.0,0.0
+2026-12-11,port955,Port Hedland,Australia,port955,9,9,0,0,0.0,1408.24,0.0,0.0

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-21T12:43:20Z",
+    "generated_at": "2026-12-21T15:20:12Z",
     "as_of": "2026-12-21",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-21T12:43:20Z",
+      "generated_at": "2026-12-21T15:20:12Z",
       "as_of": "2026-12-21",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -50,9 +50,9 @@
         "source_url": "https://opendata.transport.nsw.gov.au/",
         "span": "2018\u20132026",
         "min_date": "2018-01-01",
-        "max_date": "2026-10-01",
-        "as_of": "2026-10",
-        "row_count": 106,
+        "max_date": "2026-11-01",
+        "as_of": "2026-11",
+        "row_count": 107,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -63,9 +63,9 @@
         "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
         "span": "1991\u20132026",
         "min_date": "1991-02-08",
-        "max_date": "2026-12-04",
-        "as_of": "2026-12-04",
-        "row_count": 1870,
+        "max_date": "2026-12-11",
+        "as_of": "2026-12-11",
+        "row_count": 1871,
         "status": "LIVE",
         "unit": "Thousand Barrels/Day (kbpd)"
       },
@@ -198,9 +198,9 @@
         "source_url": "https://www.argentina.gob.ar/agricultura",
         "span": "2022\u20132026",
         "min_date": "2022-01",
-        "max_date": "2026-10",
-        "as_of": "2026-10",
-        "row_count": 58,
+        "max_date": "2026-11",
+        "as_of": "2026-11",
+        "row_count": 59,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -227,7 +227,7 @@
         "min_date": "2013-01-01",
         "max_date": "2026-11-01",
         "as_of": "2026-11",
-        "row_count": 681,
+        "row_count": 683,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -253,10 +253,10 @@
         "min_date": "2024-01",
         "max_date": "2026-09",
         "as_of": "2026-09",
-        "row_count": 619983,
-        "total_fixtures": 619983,
-        "classified_fixtures": 459532,
-        "unclassified_fixtures": 160451,
+        "row_count": 620016,
+        "total_fixtures": 620016,
+        "classified_fixtures": 459564,
+        "unclassified_fixtures": 160452,
         "unclassified_pct": 25.88,
         "fixtures_with_parsed_qty": 28561,
         "parsed_qty_pct": 4.61,
@@ -283,9 +283,9 @@
   "commodity_flow_matrix": {
     "metadata": {
       "source": "Fearnleys Fixtures Ledger (data/derived/fearnleys_fixtures_full.csv)",
-      "total_fixtures": 619983,
-      "classified_fixtures": 459532,
-      "unclassified_fixtures": 160451,
+      "total_fixtures": 620016,
+      "classified_fixtures": 459564,
+      "unclassified_fixtures": 160452,
       "unclassified_pct": 25.88,
       "fixtures_with_parsed_qty": 28561,
       "parsed_qty_pct": 4.61,
@@ -335,7 +335,7 @@
         "2023": 6998,
         "2024": 19052,
         "2025": 287342,
-        "2026": 276364
+        "2026": 276397
       },
       "recent_months": [
         "2024-01",
@@ -377,15 +377,15 @@
     "groups": {
       "Unclassified": {
         "group": "Unclassified",
-        "fixture_count": 160451,
+        "fixture_count": 160452,
         "parsed_qty_count": 2801,
         "parsed_qty_pct": 1.75,
-        "coverage_label": "2,801 / 160,451 fixtures (1.75% volume coverage)",
+        "coverage_label": "2,801 / 160,452 fixtures (1.75% volume coverage)",
         "total_qty_mt": 133929417.1,
         "top_commodities": [
           {
             "name": "Unclassified / General Fixture",
-            "count": 160451
+            "count": 160452
           }
         ],
         "top_trade_lanes": [
@@ -579,15 +579,15 @@
       },
       "Agricultural Products": {
         "group": "Agricultural Products",
-        "fixture_count": 92968,
+        "fixture_count": 92985,
         "parsed_qty_count": 11732,
         "parsed_qty_pct": 12.62,
-        "coverage_label": "11,732 / 92,968 fixtures (12.62% volume coverage)",
+        "coverage_label": "11,732 / 92,985 fixtures (12.62% volume coverage)",
         "total_qty_mt": 473645207.3,
         "top_commodities": [
           {
             "name": "Grain (Clean/General)",
-            "count": 67388
+            "count": 67389
           },
           {
             "name": "Wheat",
@@ -595,11 +595,11 @@
           },
           {
             "name": "Corn",
-            "count": 5108
+            "count": 5109
           },
           {
             "name": "Rice",
-            "count": 4557
+            "count": 4572
           },
           {
             "name": "Sugar",
@@ -694,15 +694,15 @@
       },
       "General & Breakbulk": {
         "group": "General & Breakbulk",
-        "fixture_count": 78131,
+        "fixture_count": 78133,
         "parsed_qty_count": 4393,
         "parsed_qty_pct": 5.62,
-        "coverage_label": "4,393 / 78,131 fixtures (5.62% volume coverage)",
+        "coverage_label": "4,393 / 78,133 fixtures (5.62% volume coverage)",
         "total_qty_mt": 218780520.8,
         "top_commodities": [
           {
             "name": "Bulk Unspecified",
-            "count": 52867
+            "count": 52869
           },
           {
             "name": "General Cargo / Breakbulk",
@@ -789,10 +789,10 @@
       },
       "Other Classified Cargo": {
         "group": "Other Classified Cargo",
-        "fixture_count": 64439,
+        "fixture_count": 64448,
         "parsed_qty_count": 2497,
         "parsed_qty_pct": 3.87,
-        "coverage_label": "2,497 / 64,439 fixtures (3.87% volume coverage)",
+        "coverage_label": "2,497 / 64,448 fixtures (3.87% volume coverage)",
         "total_qty_mt": 158796077.5,
         "top_commodities": [
           {
@@ -904,15 +904,15 @@
       },
       "Energy": {
         "group": "Energy",
-        "fixture_count": 35148,
+        "fixture_count": 35149,
         "parsed_qty_count": 738,
         "parsed_qty_pct": 2.1,
-        "coverage_label": "738 / 35,148 fixtures (2.1% volume coverage)",
+        "coverage_label": "738 / 35,149 fixtures (2.1% volume coverage)",
         "total_qty_mt": 40855472.9,
         "top_commodities": [
           {
             "name": "Coal",
-            "count": 30013
+            "count": 30014
           },
           {
             "name": "Petcoke",
@@ -1114,15 +1114,15 @@
       },
       "Minerals and Metals": {
         "group": "Minerals and Metals",
-        "fixture_count": 22166,
+        "fixture_count": 22167,
         "parsed_qty_count": 1590,
         "parsed_qty_pct": 7.17,
-        "coverage_label": "1,590 / 22,166 fixtures (7.17% volume coverage)",
+        "coverage_label": "1,590 / 22,167 fixtures (7.17% volume coverage)",
         "total_qty_mt": 48267369.4,
         "top_commodities": [
           {
             "name": "Steel Products",
-            "count": 18875
+            "count": 18876
           },
           {
             "name": "Scrap Metal",
@@ -1213,10 +1213,10 @@
       },
       "Cement and Other Solids": {
         "group": "Cement and Other Solids",
-        "fixture_count": 10110,
+        "fixture_count": 10112,
         "parsed_qty_count": 165,
         "parsed_qty_pct": 1.63,
-        "coverage_label": "165 / 10,110 fixtures (1.63% volume coverage)",
+        "coverage_label": "165 / 10,112 fixtures (1.63% volume coverage)",
         "total_qty_mt": 7629629.5,
         "top_commodities": [
           {
@@ -1225,7 +1225,7 @@
           },
           {
             "name": "Cement",
-            "count": 4101
+            "count": 4103
           },
           {
             "name": "Slag",
@@ -1498,15 +1498,15 @@
         "canonical": "Unclassified / General Fixture",
         "group": "Unclassified",
         "subgroup": "Unclassified / General Fixture",
-        "fixture_count": 160451,
+        "fixture_count": 160452,
         "parsed_qty_count": 2801,
         "parsed_qty_pct": 1.75,
-        "coverage_label": "2,801 / 160,451 fixtures (1.75% volume coverage)",
+        "coverage_label": "2,801 / 160,452 fixtures (1.75% volume coverage)",
         "total_qty_mt": 133929417.1,
         "avg_cargo_size_mt": 47814.9,
         "periods": {
           "all_time": {
-            "fixtures": 160451,
+            "fixtures": 160452,
             "qty_mt": 133929417.1
           },
           "last_12m": {
@@ -1531,7 +1531,7 @@
             "qty_mt": 5564442.9
           },
           "Supramax": {
-            "fixtures": 39922,
+            "fixtures": 39923,
             "qty_mt": 25322995.1
           },
           "Panamax": {
@@ -1599,7 +1599,7 @@
           },
           {
             "class": "Supramax",
-            "count": 39922
+            "count": 39923
           },
           {
             "class": "Capesize",
@@ -1646,15 +1646,15 @@
         "canonical": "Grain (Clean/General)",
         "group": "Agricultural Products",
         "subgroup": "Grains",
-        "fixture_count": 67388,
+        "fixture_count": 67389,
         "parsed_qty_count": 10871,
         "parsed_qty_pct": 16.13,
-        "coverage_label": "10,871 / 67,388 fixtures (16.13% volume coverage)",
+        "coverage_label": "10,871 / 67,389 fixtures (16.13% volume coverage)",
         "total_qty_mt": 444756065.5,
         "avg_cargo_size_mt": 40912.2,
         "periods": {
           "all_time": {
-            "fixtures": 67388,
+            "fixtures": 67389,
             "qty_mt": 444756065.5
           },
           "last_12m": {
@@ -1687,7 +1687,7 @@
             "qty_mt": 216219575.2
           },
           "Handysize": {
-            "fixtures": 16066,
+            "fixtures": 16067,
             "qty_mt": 78933332.4
           },
           "Tankers & Gas": {
@@ -1747,7 +1747,7 @@
           },
           {
             "class": "Handysize",
-            "count": 16066
+            "count": 16067
           },
           {
             "class": "Capesize",
@@ -1794,15 +1794,15 @@
         "canonical": "Bulk Unspecified",
         "group": "General & Breakbulk",
         "subgroup": "Dry Bulk",
-        "fixture_count": 52867,
+        "fixture_count": 52869,
         "parsed_qty_count": 2932,
         "parsed_qty_pct": 5.55,
-        "coverage_label": "2,932 / 52,867 fixtures (5.55% volume coverage)",
+        "coverage_label": "2,932 / 52,869 fixtures (5.55% volume coverage)",
         "total_qty_mt": 130244307.2,
         "avg_cargo_size_mt": 44421.7,
         "periods": {
           "all_time": {
-            "fixtures": 52867,
+            "fixtures": 52869,
             "qty_mt": 130244307.2
           },
           "last_12m": {
@@ -1835,7 +1835,7 @@
             "qty_mt": 30921928.7
           },
           "Handysize": {
-            "fixtures": 14817,
+            "fixtures": 14819,
             "qty_mt": 52766168.8
           },
           "Tankers & Gas": {
@@ -1895,7 +1895,7 @@
           },
           {
             "class": "Handysize",
-            "count": 14817
+            "count": 14819
           },
           {
             "class": "Capesize",
@@ -2238,15 +2238,15 @@
         "canonical": "Coal",
         "group": "Energy",
         "subgroup": "Coal",
-        "fixture_count": 30013,
+        "fixture_count": 30014,
         "parsed_qty_count": 554,
         "parsed_qty_pct": 1.85,
-        "coverage_label": "554 / 30,013 fixtures (1.85% volume coverage)",
+        "coverage_label": "554 / 30,014 fixtures (1.85% volume coverage)",
         "total_qty_mt": 28993137.5,
         "avg_cargo_size_mt": 52334.2,
         "periods": {
           "all_time": {
-            "fixtures": 30013,
+            "fixtures": 30014,
             "qty_mt": 28993137.5
           },
           "last_12m": {
@@ -2267,7 +2267,7 @@
         },
         "vessel_breakdown": {
           "Panamax": {
-            "fixtures": 25912,
+            "fixtures": 25913,
             "qty_mt": 21645093.5
           },
           "Supramax": {
@@ -2331,7 +2331,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 25912
+            "count": 25913
           },
           {
             "class": "Supramax",
@@ -2534,15 +2534,15 @@
         "canonical": "Steel Products",
         "group": "Minerals and Metals",
         "subgroup": "Steel",
-        "fixture_count": 18875,
+        "fixture_count": 18876,
         "parsed_qty_count": 1487,
         "parsed_qty_pct": 7.88,
-        "coverage_label": "1,487 / 18,875 fixtures (7.88% volume coverage)",
+        "coverage_label": "1,487 / 18,876 fixtures (7.88% volume coverage)",
         "total_qty_mt": 45503652.1,
         "avg_cargo_size_mt": 30601.0,
         "periods": {
           "all_time": {
-            "fixtures": 18875,
+            "fixtures": 18876,
             "qty_mt": 45503652.1
           },
           "last_12m": {
@@ -2575,7 +2575,7 @@
             "qty_mt": 0.0
           },
           "Panamax": {
-            "fixtures": 12164,
+            "fixtures": 12165,
             "qty_mt": 8294155.0
           },
           "Tankers & Gas": {
@@ -2627,7 +2627,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 12164
+            "count": 12165
           },
           {
             "class": "Supramax",
@@ -3230,15 +3230,15 @@
         "canonical": "Corn",
         "group": "Agricultural Products",
         "subgroup": "Grains",
-        "fixture_count": 5108,
+        "fixture_count": 5109,
         "parsed_qty_count": 97,
         "parsed_qty_pct": 1.9,
-        "coverage_label": "97 / 5,108 fixtures (1.9% volume coverage)",
+        "coverage_label": "97 / 5,109 fixtures (1.9% volume coverage)",
         "total_qty_mt": 4210126.8,
         "avg_cargo_size_mt": 43403.4,
         "periods": {
           "all_time": {
-            "fixtures": 5108,
+            "fixtures": 5109,
             "qty_mt": 4210126.8
           },
           "last_12m": {
@@ -3263,7 +3263,7 @@
             "qty_mt": 540654.4
           },
           "Handysize": {
-            "fixtures": 302,
+            "fixtures": 303,
             "qty_mt": 660166.0
           },
           "Panamax": {
@@ -3319,7 +3319,7 @@
           },
           {
             "class": "Handysize",
-            "count": 302
+            "count": 303
           }
         ],
         "recent_monthly_fixtures": [
@@ -3362,15 +3362,15 @@
         "canonical": "Rice",
         "group": "Agricultural Products",
         "subgroup": "Grains",
-        "fixture_count": 4557,
+        "fixture_count": 4572,
         "parsed_qty_count": 57,
         "parsed_qty_pct": 1.25,
-        "coverage_label": "57 / 4,557 fixtures (1.25% volume coverage)",
+        "coverage_label": "57 / 4,572 fixtures (1.25% volume coverage)",
         "total_qty_mt": 3004607.4,
         "avg_cargo_size_mt": 52712.4,
         "periods": {
           "all_time": {
-            "fixtures": 4557,
+            "fixtures": 4572,
             "qty_mt": 3004607.4
           },
           "last_12m": {
@@ -3407,7 +3407,7 @@
             "qty_mt": 0.0
           },
           "Panamax": {
-            "fixtures": 3542,
+            "fixtures": 3557,
             "qty_mt": 1696701.8
           }
         },
@@ -3451,7 +3451,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 3542
+            "count": 3557
           },
           {
             "class": "Supramax",
@@ -3802,15 +3802,15 @@
         "canonical": "Cement",
         "group": "Cement and Other Solids",
         "subgroup": "Cement and Aggregates",
-        "fixture_count": 4101,
+        "fixture_count": 4103,
         "parsed_qty_count": 125,
         "parsed_qty_pct": 3.05,
-        "coverage_label": "125 / 4,101 fixtures (3.05% volume coverage)",
+        "coverage_label": "125 / 4,103 fixtures (3.05% volume coverage)",
         "total_qty_mt": 5108589.8,
         "avg_cargo_size_mt": 40868.7,
         "periods": {
           "all_time": {
-            "fixtures": 4101,
+            "fixtures": 4103,
             "qty_mt": 5108589.8
           },
           "last_12m": {
@@ -3839,7 +3839,7 @@
             "qty_mt": 3151736.0
           },
           "Panamax": {
-            "fixtures": 2666,
+            "fixtures": 2668,
             "qty_mt": 1074738.2
           },
           "Capesize": {
@@ -3877,7 +3877,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 2666
+            "count": 2668
           },
           {
             "class": "Handysize",
@@ -11314,15 +11314,15 @@
         "canonical": "Cgo",
         "group": "Other Classified Cargo",
         "subgroup": "Specialized / Niche",
-        "fixture_count": 246,
+        "fixture_count": 247,
         "parsed_qty_count": 3,
-        "parsed_qty_pct": 1.22,
-        "coverage_label": "3 / 246 fixtures (1.22% volume coverage)",
+        "parsed_qty_pct": 1.21,
+        "coverage_label": "3 / 247 fixtures (1.21% volume coverage)",
         "total_qty_mt": 90000.0,
         "avg_cargo_size_mt": 30000.0,
         "periods": {
           "all_time": {
-            "fixtures": 246,
+            "fixtures": 247,
             "qty_mt": 90000.0
           },
           "last_12m": {
@@ -11343,7 +11343,7 @@
         },
         "vessel_breakdown": {
           "Panamax": {
-            "fixtures": 241,
+            "fixtures": 242,
             "qty_mt": 0.0
           },
           "Handysize": {
@@ -11359,7 +11359,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 241
+            "count": 242
           },
           {
             "class": "Supramax",
@@ -13025,6 +13025,102 @@
           3
         ]
       },
+      "coils": {
+        "canonical": "coils",
+        "group": "Other Classified Cargo",
+        "subgroup": "Specialized / Niche",
+        "fixture_count": 170,
+        "parsed_qty_count": 48,
+        "parsed_qty_pct": 28.24,
+        "coverage_label": "48 / 170 fixtures (28.24% volume coverage)",
+        "total_qty_mt": 1286609.5,
+        "avg_cargo_size_mt": 26804.4,
+        "periods": {
+          "all_time": {
+            "fixtures": 170,
+            "qty_mt": 1286609.5
+          },
+          "last_12m": {
+            "fixtures": 133,
+            "qty_mt": 1161609.5
+          },
+          "last_4w": {
+            "fixtures": 20,
+            "qty_mt": 75000.0
+          },
+          "prior_12m": {
+            "fixtures": 2,
+            "qty_mt": 0.0
+          },
+          "yoy_pct": 6550.0,
+          "prior_comparable": false,
+          "coverage_affected": true
+        },
+        "vessel_breakdown": {
+          "Supramax": {
+            "fixtures": 143,
+            "qty_mt": 986609.5
+          },
+          "Panamax": {
+            "fixtures": 7,
+            "qty_mt": 0.0
+          },
+          "Handysize": {
+            "fixtures": 20,
+            "qty_mt": 300000.0
+          }
+        },
+        "top_trade_lanes": [],
+        "top_vessel_classes": [
+          {
+            "class": "Supramax",
+            "count": 143
+          },
+          {
+            "class": "Handysize",
+            "count": 20
+          },
+          {
+            "class": "Panamax",
+            "count": 7
+          }
+        ],
+        "recent_monthly_fixtures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          9,
+          16,
+          14,
+          7,
+          4,
+          9,
+          5,
+          7,
+          21,
+          21,
+          20
+        ]
+      },
       "Canola": {
         "canonical": "Canola",
         "group": "Agricultural Products",
@@ -13223,102 +13319,6 @@
           0,
           0,
           0
-        ]
-      },
-      "coils": {
-        "canonical": "coils",
-        "group": "Other Classified Cargo",
-        "subgroup": "Specialized / Niche",
-        "fixture_count": 169,
-        "parsed_qty_count": 48,
-        "parsed_qty_pct": 28.4,
-        "coverage_label": "48 / 169 fixtures (28.4% volume coverage)",
-        "total_qty_mt": 1286609.5,
-        "avg_cargo_size_mt": 26804.4,
-        "periods": {
-          "all_time": {
-            "fixtures": 169,
-            "qty_mt": 1286609.5
-          },
-          "last_12m": {
-            "fixtures": 133,
-            "qty_mt": 1161609.5
-          },
-          "last_4w": {
-            "fixtures": 20,
-            "qty_mt": 75000.0
-          },
-          "prior_12m": {
-            "fixtures": 2,
-            "qty_mt": 0.0
-          },
-          "yoy_pct": 6550.0,
-          "prior_comparable": false,
-          "coverage_affected": true
-        },
-        "vessel_breakdown": {
-          "Supramax": {
-            "fixtures": 142,
-            "qty_mt": 986609.5
-          },
-          "Panamax": {
-            "fixtures": 7,
-            "qty_mt": 0.0
-          },
-          "Handysize": {
-            "fixtures": 20,
-            "qty_mt": 300000.0
-          }
-        },
-        "top_trade_lanes": [],
-        "top_vessel_classes": [
-          {
-            "class": "Supramax",
-            "count": 142
-          },
-          {
-            "class": "Handysize",
-            "count": 20
-          },
-          {
-            "class": "Panamax",
-            "count": 7
-          }
-        ],
-        "recent_monthly_fixtures": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          0,
-          0,
-          0,
-          9,
-          16,
-          14,
-          7,
-          4,
-          9,
-          5,
-          7,
-          21,
-          21,
-          20
         ]
       },
       "Granite blocks": {
@@ -14041,6 +14041,102 @@
           6
         ]
       },
+      "PTA": {
+        "canonical": "PTA",
+        "group": "Other Classified Cargo",
+        "subgroup": "Specialized / Niche",
+        "fixture_count": 164,
+        "parsed_qty_count": 0,
+        "parsed_qty_pct": 0.0,
+        "coverage_label": "0 / 164 fixtures (0.0% volume coverage)",
+        "total_qty_mt": 0.0,
+        "avg_cargo_size_mt": null,
+        "periods": {
+          "all_time": {
+            "fixtures": 164,
+            "qty_mt": 0.0
+          },
+          "last_12m": {
+            "fixtures": 88,
+            "qty_mt": 0.0
+          },
+          "last_4w": {
+            "fixtures": 7,
+            "qty_mt": 0.0
+          },
+          "prior_12m": {
+            "fixtures": 31,
+            "qty_mt": 0.0
+          },
+          "yoy_pct": 183.9,
+          "prior_comparable": false,
+          "coverage_affected": true
+        },
+        "vessel_breakdown": {
+          "Panamax": {
+            "fixtures": 155,
+            "qty_mt": 0.0
+          },
+          "Handysize": {
+            "fixtures": 2,
+            "qty_mt": 0.0
+          },
+          "Supramax": {
+            "fixtures": 7,
+            "qty_mt": 0.0
+          }
+        },
+        "top_trade_lanes": [],
+        "top_vessel_classes": [
+          {
+            "class": "Panamax",
+            "count": 155
+          },
+          {
+            "class": "Supramax",
+            "count": 7
+          },
+          {
+            "class": "Handysize",
+            "count": 2
+          }
+        ],
+        "recent_monthly_fixtures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          6,
+          7,
+          2,
+          9,
+          4,
+          8,
+          11,
+          3,
+          1,
+          2,
+          8,
+          7,
+          12,
+          20,
+          5,
+          7
+        ]
+      },
       "GBFS": {
         "canonical": "GBFS",
         "group": "Other Classified Cargo",
@@ -14231,102 +14327,6 @@
           0,
           0,
           3
-        ]
-      },
-      "PTA": {
-        "canonical": "PTA",
-        "group": "Other Classified Cargo",
-        "subgroup": "Specialized / Niche",
-        "fixture_count": 160,
-        "parsed_qty_count": 0,
-        "parsed_qty_pct": 0.0,
-        "coverage_label": "0 / 160 fixtures (0.0% volume coverage)",
-        "total_qty_mt": 0.0,
-        "avg_cargo_size_mt": null,
-        "periods": {
-          "all_time": {
-            "fixtures": 160,
-            "qty_mt": 0.0
-          },
-          "last_12m": {
-            "fixtures": 88,
-            "qty_mt": 0.0
-          },
-          "last_4w": {
-            "fixtures": 7,
-            "qty_mt": 0.0
-          },
-          "prior_12m": {
-            "fixtures": 31,
-            "qty_mt": 0.0
-          },
-          "yoy_pct": 183.9,
-          "prior_comparable": false,
-          "coverage_affected": true
-        },
-        "vessel_breakdown": {
-          "Panamax": {
-            "fixtures": 151,
-            "qty_mt": 0.0
-          },
-          "Handysize": {
-            "fixtures": 2,
-            "qty_mt": 0.0
-          },
-          "Supramax": {
-            "fixtures": 7,
-            "qty_mt": 0.0
-          }
-        },
-        "top_trade_lanes": [],
-        "top_vessel_classes": [
-          {
-            "class": "Panamax",
-            "count": 151
-          },
-          {
-            "class": "Supramax",
-            "count": 7
-          },
-          {
-            "class": "Handysize",
-            "count": 2
-          }
-        ],
-        "recent_monthly_fixtures": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          7,
-          6,
-          7,
-          2,
-          9,
-          4,
-          8,
-          11,
-          3,
-          1,
-          2,
-          8,
-          7,
-          12,
-          20,
-          5,
-          7
         ]
       },
       "dangerous cargo": {
@@ -17783,15 +17783,15 @@
         "canonical": "Sand",
         "group": "Other Classified Cargo",
         "subgroup": "Specialized / Niche",
-        "fixture_count": 107,
+        "fixture_count": 109,
         "parsed_qty_count": 0,
         "parsed_qty_pct": 0.0,
-        "coverage_label": "0 / 107 fixtures (0.0% volume coverage)",
+        "coverage_label": "0 / 109 fixtures (0.0% volume coverage)",
         "total_qty_mt": 0.0,
         "avg_cargo_size_mt": null,
         "periods": {
           "all_time": {
-            "fixtures": 107,
+            "fixtures": 109,
             "qty_mt": 0.0
           },
           "last_12m": {
@@ -17812,7 +17812,7 @@
         },
         "vessel_breakdown": {
           "Panamax": {
-            "fixtures": 102,
+            "fixtures": 104,
             "qty_mt": 0.0
           },
           "Supramax": {
@@ -17828,7 +17828,7 @@
         "top_vessel_classes": [
           {
             "class": "Panamax",
-            "count": 102
+            "count": 104
           },
           {
             "class": "Supramax",
@@ -37392,6 +37392,94 @@
           0
         ]
       },
+      "Rapeseed Meal": {
+        "canonical": "Rapeseed Meal",
+        "group": "Other Classified Cargo",
+        "subgroup": "Specialized / Niche",
+        "fixture_count": 32,
+        "parsed_qty_count": 0,
+        "parsed_qty_pct": 0.0,
+        "coverage_label": "0 / 32 fixtures (0.0% volume coverage)",
+        "total_qty_mt": 0.0,
+        "avg_cargo_size_mt": null,
+        "periods": {
+          "all_time": {
+            "fixtures": 32,
+            "qty_mt": 0.0
+          },
+          "last_12m": {
+            "fixtures": 23,
+            "qty_mt": 0.0
+          },
+          "last_4w": {
+            "fixtures": 1,
+            "qty_mt": 0.0
+          },
+          "prior_12m": {
+            "fixtures": 1,
+            "qty_mt": 0.0
+          },
+          "yoy_pct": 2200.0,
+          "prior_comparable": false,
+          "coverage_affected": true
+        },
+        "vessel_breakdown": {
+          "Panamax": {
+            "fixtures": 31,
+            "qty_mt": 0.0
+          },
+          "Handysize": {
+            "fixtures": 1,
+            "qty_mt": 0.0
+          }
+        },
+        "top_trade_lanes": [],
+        "top_vessel_classes": [
+          {
+            "class": "Panamax",
+            "count": 31
+          },
+          {
+            "class": "Handysize",
+            "count": 1
+          }
+        ],
+        "recent_monthly_fixtures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          14,
+          3,
+          0,
+          1
+        ]
+      },
       "CO2": {
         "canonical": "CO2",
         "group": "Other Classified Cargo",
@@ -38706,94 +38794,6 @@
           1,
           2,
           2
-        ]
-      },
-      "Rapeseed Meal": {
-        "canonical": "Rapeseed Meal",
-        "group": "Other Classified Cargo",
-        "subgroup": "Specialized / Niche",
-        "fixture_count": 31,
-        "parsed_qty_count": 0,
-        "parsed_qty_pct": 0.0,
-        "coverage_label": "0 / 31 fixtures (0.0% volume coverage)",
-        "total_qty_mt": 0.0,
-        "avg_cargo_size_mt": null,
-        "periods": {
-          "all_time": {
-            "fixtures": 31,
-            "qty_mt": 0.0
-          },
-          "last_12m": {
-            "fixtures": 23,
-            "qty_mt": 0.0
-          },
-          "last_4w": {
-            "fixtures": 1,
-            "qty_mt": 0.0
-          },
-          "prior_12m": {
-            "fixtures": 1,
-            "qty_mt": 0.0
-          },
-          "yoy_pct": 2200.0,
-          "prior_comparable": false,
-          "coverage_affected": true
-        },
-        "vessel_breakdown": {
-          "Panamax": {
-            "fixtures": 30,
-            "qty_mt": 0.0
-          },
-          "Handysize": {
-            "fixtures": 1,
-            "qty_mt": 0.0
-          }
-        },
-        "top_trade_lanes": [],
-        "top_vessel_classes": [
-          {
-            "class": "Panamax",
-            "count": 30
-          },
-          {
-            "class": "Handysize",
-            "count": 1
-          }
-        ],
-        "recent_monthly_fixtures": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          3,
-          14,
-          3,
-          0,
-          1
         ]
       },
       "Marble Chips": {
@@ -88508,7 +88508,7 @@
         "group": "Agricultural Products",
         "status": "LIVE_NATIONAL",
         "source": "USDA FAS Commitments, USDA FGIS Inspections, Argentina MAGyP & MDIC ComexStat",
-        "fixtures": 83946,
+        "fixtures": 83948,
         "has_national": true
       },
       {
@@ -88516,7 +88516,7 @@
         "group": "Energy",
         "status": "LIVE_NATIONAL",
         "source": "Port of Newcastle Coal Terminal, Australia DISR REQ & Indonesia BPS Coal Series",
-        "fixtures": 30013,
+        "fixtures": 30014,
         "has_national": true
       },
       {
@@ -88540,7 +88540,7 @@
         "group": "Minerals and Metals",
         "status": "LIVE_NATIONAL",
         "source": "World Steel Association & TurkStat General Trade (Scrap)",
-        "fixtures": 20442,
+        "fixtures": 20443,
         "has_national": true
       },
       {
@@ -88548,7 +88548,7 @@
         "group": "Cement and Other Solids",
         "status": "LIVE_NATIONAL",
         "source": "TurkStat General Trade System (Turkey Exports)",
-        "fixtures": 8231,
+        "fixtures": 8233,
         "has_national": true
       },
       {
@@ -88959,7 +88959,7 @@
         41.65,
         34.02,
         35.68,
-        34.84
+        34.96
       ],
       "freight_note": null,
       "provenance": {
@@ -89396,7 +89396,7 @@
         16.61,
         13.72,
         14.51,
-        15.07
+        15.13
       ],
       "freight_note": null,
       "provenance": {
@@ -90304,7 +90304,7 @@
         16.61,
         13.72,
         14.51,
-        15.07
+        15.13
       ],
       "freight_note": null,
       "provenance": {
@@ -90541,7 +90541,7 @@
         12.6738,
         11.2769,
         14.2734,
-        null,
+        13.2748,
         null
       ],
       "freight_label": "Newcastle\u2013Qingdao Coal Freight ($/MT)",
@@ -90654,7 +90654,7 @@
         23.49,
         18.8,
         19.65,
-        22.61
+        22.54
       ],
       "freight_note": null,
       "provenance": {
@@ -90824,7 +90824,7 @@
         32.9,
         31.02,
         31.33,
-        32.9
+        32.72
       ],
       "freight_note": null,
       "provenance": {
@@ -96259,9 +96259,9 @@
       "source_url": "https://opendata.transport.nsw.gov.au/",
       "span": "2018\u20132026",
       "min_date": "2018-01-01",
-      "max_date": "2026-10-01",
-      "as_of": "2026-10",
-      "row_count": 106,
+      "max_date": "2026-11-01",
+      "as_of": "2026-11",
+      "row_count": 107,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -96371,7 +96371,8 @@
       "2026-07": 12.6345,
       "2026-08": 12.6738,
       "2026-09": 11.2769,
-      "2026-10": 14.2734
+      "2026-10": 14.2734,
+      "2026-11": 13.2748
     },
     "vessels_raw": {
       "2018-01": 139,
@@ -96479,7 +96480,8 @@
       "2026-07": 148,
       "2026-08": 150,
       "2026-09": 133,
-      "2026-10": 172
+      "2026-10": 172,
+      "2026-11": 1
     },
     "envelope": {
       "months": [
@@ -96669,7 +96671,7 @@
           12.67,
           11.28,
           14.27,
-          null,
+          13.27,
           null
         ]
       },
@@ -96684,9 +96686,9 @@
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
       "span": "1991\u20132026",
       "min_date": "1991-02-08",
-      "max_date": "2026-12-04",
-      "as_of": "2026-12-04",
-      "row_count": 1870,
+      "max_date": "2026-12-11",
+      "as_of": "2026-12-11",
+      "row_count": 1871,
       "status": "LIVE",
       "unit": "Thousand Barrels/Day (kbpd)"
     },
@@ -98855,7 +98857,7 @@
           3269.0,
           3722.0,
           3538.0,
-          null,
+          4284.0,
           null,
           null
         ]
@@ -134389,9 +134391,9 @@
       "source_url": "https://www.argentina.gob.ar/agricultura",
       "span": "2022\u20132026",
       "min_date": "2022-01",
-      "max_date": "2026-10",
-      "as_of": "2026-10",
-      "row_count": 58,
+      "max_date": "2026-11",
+      "as_of": "2026-11",
+      "row_count": 59,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -134453,7 +134455,8 @@
       "2026-07",
       "2026-08",
       "2026-09",
-      "2026-10"
+      "2026-10",
+      "2026-11"
     ],
     "totals_mt": [
       6.796,
@@ -134513,7 +134516,8 @@
       8.101,
       7.14,
       8.529,
-      8.338
+      8.338,
+      7.091
     ],
     "stacked_grains": {
       "corn": [
@@ -134574,7 +134578,8 @@
         4.531,
         3.229,
         3.804,
-        3.525
+        3.525,
+        2.64
       ],
       "wheat": [
         2.722,
@@ -134634,7 +134639,8 @@
         0.671,
         0.553,
         1.001,
-        0.992
+        0.992,
+        1.375
       ],
       "soybeans": [
         0.0,
@@ -134694,7 +134700,8 @@
         0.281,
         0.296,
         0.835,
-        1.163
+        1.163,
+        0.574
       ],
       "soymeal_pellets": [
         1.598,
@@ -134754,7 +134761,8 @@
         2.031,
         2.689,
         2.404,
-        2.314
+        2.314,
+        2.281
       ],
       "barley": [
         0.653,
@@ -134814,7 +134822,8 @@
         0.062,
         0.103,
         0.227,
-        0.031
+        0.031,
+        0.045
       ],
       "sorghum": [
         0.039,
@@ -134874,7 +134883,8 @@
         0.21,
         0.038,
         0.067,
-        0.112
+        0.112,
+        0.028
       ],
       "sunflower": [
         0.0,
@@ -134933,6 +134943,7 @@
         0.078,
         0.057,
         0.033,
+        0.0,
         0.0,
         0.0
       ],
@@ -134994,7 +135005,8 @@
         0.257,
         0.199,
         0.19,
-        0.202
+        0.202,
+        0.148
       ]
     },
     "up_river_share_pct": [
@@ -135055,53 +135067,54 @@
       82.01,
       79.75,
       78.69,
-      77.07
+      77.07,
+      81.6
     ],
     "latest_ports_breakdown": [
       {
         "port": "SAN LORENZO",
         "basin": "Up-River Parana",
-        "tonnes": 4504355.0,
-        "share_pct": 54.02
+        "tonnes": 4011839.0,
+        "share_pct": 56.58
       },
       {
         "port": "ROSARIO",
         "basin": "Up-River Parana",
-        "tonnes": 1585755.0,
-        "share_pct": 19.02
+        "tonnes": 1642145.0,
+        "share_pct": 23.16
       },
       {
         "port": "BAHIA BLANCA",
         "basin": "Ocean Deepwater",
-        "tonnes": 1303709.0,
-        "share_pct": 15.64
+        "tonnes": 823530.0,
+        "share_pct": 11.61
       },
       {
         "port": "NECOCHEA",
         "basin": "Ocean Deepwater",
-        "tonnes": 608395.0,
-        "share_pct": 7.3
-      },
-      {
-        "port": "RAMALLO",
-        "basin": "Up-River Parana",
-        "tonnes": 127540.0,
-        "share_pct": 1.53
+        "tonnes": 481260.0,
+        "share_pct": 6.79
       },
       {
         "port": "ZARATE",
         "basin": "Up-River Parana",
-        "tonnes": 106600.0,
-        "share_pct": 1.28
+        "tonnes": 73930.0,
+        "share_pct": 1.04
       },
       {
-        "port": "SAN PEDRO",
+        "port": "RAMALLO",
         "basin": "Up-River Parana",
-        "tonnes": 101250.0,
-        "share_pct": 1.21
+        "tonnes": 36710.0,
+        "share_pct": 0.52
+      },
+      {
+        "port": "VILLA CONSTITUCION",
+        "basin": "Up-River Parana",
+        "tonnes": 21210.0,
+        "share_pct": 0.3
       }
     ],
-    "latest_up_river_share": 77.07,
+    "latest_up_river_share": 81.6,
     "freight_note": "Up-river Paran\u00e1 draft restrictions (~32-34 ft at Rosario/San Lorenzo) dictate smaller parcels and require Handysize or Supramax/Panamax top-off at deepwater Necochea/Bah\u00eda Blanca."
   },
   "world_steel": {
@@ -135305,7 +135318,7 @@
       "min_date": "2013-01-01",
       "max_date": "2026-11-01",
       "as_of": "2026-11",
-      "row_count": 681,
+      "row_count": 683,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -135313,7 +135326,7 @@
       "Alumina": {
         "vessel_class": "Handymax / Supramax",
         "trade_flow": "China Imports",
-        "source": "China GACC (HS 28182000) as published by SMM: On a monthly basis, China imported 136,900 tons of alumina and exported 245,700 tons in October, for net exports of 108,800 tons; China's alumina market has now maintained a net export pattern for three consecutive months",
+        "source": "China GACC (HS 28182000) as published by SMM: Imports: In November 2026, China imported 229,000 mt of alumina, down 1.3% YoY and up 67.5% MoM",
         "envelope": {
           "months": [
             "Jan",
@@ -135445,7 +135458,7 @@
               0.35,
               0.07,
               0.14,
-              null,
+              0.23,
               null
             ]
           },
@@ -135509,9 +135522,10 @@
           "2026-07": 0.3666,
           "2026-08": 0.3495,
           "2026-09": 0.0698,
-          "2026-10": 0.1369
+          "2026-10": 0.1369,
+          "2026-11": 0.229
         },
-        "latest_mt": 0.1369
+        "latest_mt": 0.229
       },
       "Cement / Clinker": {
         "vessel_class": "Handysize",
@@ -137263,7 +137277,7 @@
               1.82,
               1.31,
               0.88,
-              null,
+              2.02,
               null,
               null
             ]
@@ -137327,9 +137341,10 @@
           "2026-06": 1.8193,
           "2026-07": 1.8216,
           "2026-08": 1.3127,
-          "2026-09": 0.8776
+          "2026-09": 0.8776,
+          "2026-10": 2.0165
         },
-        "latest_mt": 0.8776
+        "latest_mt": 2.0165
       }
     }
   },

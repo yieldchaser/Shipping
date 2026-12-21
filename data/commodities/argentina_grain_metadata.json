@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-15T01:36:34.717653+00:00",
+  "generated_at": "2026-12-21T15:14:13.173150+00:00",
   "publisher": "Secretar\u00eda de Agricultura, Ganader\u00eda y Pesca (MAGyP) / Subsecretar\u00eda de Mercados Agropecuarios",
   "portal_url": "https://www.magyp.gob.ar/sitio/areas/ss_mercados_agropecuarios/exportaciones/",
-  "total_monthly_points": 58,
+  "total_monthly_points": 59,
   "date_span": [
     "2022-01-01",
-    "2026-10-01"
+    "2026-11-01"
   ],
-  "latest_data_through": "2026-10-01",
+  "latest_data_through": "2026-11-01",
   "ports_tracked": [
     "BAHIA BLANCA",
     "NECOCHEA",
@@ -33,10 +33,10 @@
     ]
   },
   "latest_observation": {
-    "date": "2026-10-01",
-    "total_exports_mt": 8.338,
-    "up_river_parana_mt": 6.426,
-    "ocean_deepwater_mt": 1.912,
-    "up_river_share_pct": 77.07
+    "date": "2026-11-01",
+    "total_exports_mt": 7.091,
+    "up_river_parana_mt": 5.786,
+    "ocean_deepwater_mt": 1.305,
+    "up_river_share_pct": 81.6
   }
 }
