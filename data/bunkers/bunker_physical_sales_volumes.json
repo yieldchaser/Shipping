@@ -1,24 +1,6 @@
 [
   {
     "indicator_id":2,
-    "period":"2024-10",
-    "port":"Singapore",
-    "metric":"Sales_Monthly_MT",
-    "volume_mt":4877667.0,
-    "frequency":"Monthly",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
-    "indicator_id":2,
-    "period":"2024-11",
-    "port":"Singapore",
-    "metric":"Sales_Monthly_MT",
-    "volume_mt":4462224.0,
-    "frequency":"Monthly",
-    "source":"BunkerIndex_Indicators"
-  },
-  {
-    "indicator_id":2,
     "period":"2024-12",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
@@ -148,7 +130,7 @@
     "period":"2026-02",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4681470.0,
+    "volume_mt":4678170.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
@@ -157,7 +139,7 @@
     "period":"2026-03",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4766830.0,
+    "volume_mt":4765670.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
@@ -166,7 +148,7 @@
     "period":"2026-04",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4355070.0,
+    "volume_mt":4353700.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
@@ -175,7 +157,7 @@
     "period":"2026-05",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4553660.0,
+    "volume_mt":4549690.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
@@ -193,7 +175,7 @@
     "period":"2026-07",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4740140.0,
+    "volume_mt":4744500.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
@@ -202,7 +184,7 @@
     "period":"2026-08",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4772680.0,
+    "volume_mt":4788610.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
@@ -211,26 +193,26 @@
     "period":"2026-09",
     "port":"Singapore",
     "metric":"Sales_Monthly_MT",
-    "volume_mt":4726390.0,
+    "volume_mt":4726890.0,
     "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
   {
-    "indicator_id":44,
-    "period":"2024-10",
+    "indicator_id":2,
+    "period":"2026-10",
     "port":"Singapore",
-    "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":13820172.0,
-    "frequency":"T3M",
+    "metric":"Sales_Monthly_MT",
+    "volume_mt":5318410.0,
+    "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
   {
-    "indicator_id":44,
-    "period":"2024-11",
+    "indicator_id":2,
+    "period":"2026-11",
     "port":"Singapore",
-    "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":13722944.0,
-    "frequency":"T3M",
+    "metric":"Sales_Monthly_MT",
+    "volume_mt":4970470.0,
+    "frequency":"Monthly",
     "source":"BunkerIndex_Indicators"
   },
   {
@@ -364,7 +346,7 @@
     "period":"2026-02",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":15418170.0,
+    "volume_mt":15414870.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -373,7 +355,7 @@
     "period":"2026-03",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":14673070.0,
+    "volume_mt":14671910.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -382,7 +364,7 @@
     "period":"2026-04",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":13800070.0,
+    "volume_mt":13797540.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -391,7 +373,7 @@
     "period":"2026-05",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":13675560.0,
+    "volume_mt":13669060.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -400,7 +382,7 @@
     "period":"2026-06",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":13581220.0,
+    "volume_mt":13575880.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -409,7 +391,7 @@
     "period":"2026-07",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":13966290.0,
+    "volume_mt":13966680.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -418,7 +400,7 @@
     "period":"2026-08",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":14185310.0,
+    "volume_mt":14205600.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
@@ -427,26 +409,26 @@
     "period":"2026-09",
     "port":"Singapore",
     "metric":"Sales_Trailing_3M_MT",
-    "volume_mt":14239210.0,
+    "volume_mt":14260000.0,
     "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
   {
-    "indicator_id":4,
-    "period":"2024-10",
+    "indicator_id":44,
+    "period":"2026-10",
     "port":"Singapore",
-    "metric":"Sales_TTM_MT",
-    "volume_mt":54984444.0,
-    "frequency":"TTM",
+    "metric":"Sales_Trailing_3M_MT",
+    "volume_mt":14833910.0,
+    "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
   {
-    "indicator_id":4,
-    "period":"2024-11",
+    "indicator_id":44,
+    "period":"2026-11",
     "port":"Singapore",
-    "metric":"Sales_TTM_MT",
-    "volume_mt":55181208.0,
-    "frequency":"TTM",
+    "metric":"Sales_Trailing_3M_MT",
+    "volume_mt":15015770.0,
+    "frequency":"T3M",
     "source":"BunkerIndex_Indicators"
   },
   {
@@ -580,7 +562,7 @@
     "period":"2026-02",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":58051404.0,
+    "volume_mt":58048104.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -589,7 +571,7 @@
     "period":"2026-03",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":58345766.0,
+    "volume_mt":58344606.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -598,7 +580,7 @@
     "period":"2026-04",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":58296406.0,
+    "volume_mt":58293876.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -607,7 +589,7 @@
     "period":"2026-05",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":57971926.0,
+    "volume_mt":57965426.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -616,7 +598,7 @@
     "period":"2026-06",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":58049706.0,
+    "volume_mt":58043206.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -625,7 +607,7 @@
     "period":"2026-07",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":57871826.0,
+    "volume_mt":57869686.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -634,7 +616,7 @@
     "period":"2026-08",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":57679246.0,
+    "volume_mt":57693036.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
@@ -643,7 +625,25 @@
     "period":"2026-09",
     "port":"Singapore",
     "metric":"Sales_TTM_MT",
-    "volume_mt":57643846.0,
+    "volume_mt":57654836.0,
+    "frequency":"TTM",
+    "source":"BunkerIndex_Indicators"
+  },
+  {
+    "indicator_id":4,
+    "period":"2026-10",
+    "port":"Singapore",
+    "metric":"Sales_TTM_MT",
+    "volume_mt":58155510.0,
+    "frequency":"TTM",
+    "source":"BunkerIndex_Indicators"
+  },
+  {
+    "indicator_id":4,
+    "period":"2026-11",
+    "port":"Singapore",
+    "metric":"Sales_TTM_MT",
+    "volume_mt":58305300.0,
     "frequency":"TTM",
     "source":"BunkerIndex_Indicators"
   },
