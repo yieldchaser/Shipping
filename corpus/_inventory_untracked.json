@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 290,
-      "untracked_bytes": 547691337
+      "untracked_files": 288,
+      "untracked_bytes": 547682493
     },
     {
       "path": "corpus/07-signal",
@@ -42321,16 +42321,6 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week39_2026.pdf",
       "bytes": 1692736,
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
-    },
-    {
-      "path": "corpus/06-drewry/opinions/2026/2026-12-21_bauxite-and-iron-ore-propel-guinea-to-the-top-five-dry-bulk-loading-countries-for-the-first-time.md",
-      "bytes": 4183,
-      "sha256": "bc8993f73c2ed5aca5a40f84326e282a25408388b3a4c84e7fcdc2257d0589c8"
-    },
-    {
-      "path": "corpus/06-drewry/opinions/2026/2026-12-21_india-us-trade-agreement-could-make-the-shift-in-lpg-trade-flows-more-permanent.md",
-      "bytes": 4661,
-      "sha256": "e14cebb34a50536edf7ce177ebd3e19257aa11c5391c775a3e2b1ddac399eac3"
     },
     {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
