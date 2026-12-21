@@ -3073,3 +3073,18 @@ issue_date,report_week,port,grade,price_usd_t,source_file
 2026-12-11,50,Houston,VLSFO (0.5%),757.0,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
 2026-12-11,50,Houston,HSFO (3.5%),495.0,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
 2026-12-11,50,Houston,MGO (0.1%),1097.0,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-18,51,Singapore,VLSFO (0.5%),836.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Singapore,HSFO (3.5%),581.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Singapore,MGO (0.1%),1034.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Hong Kong,VLSFO (0.5%),806.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Hong Kong,HSFO (3.5%),656.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Hong Kong,MGO (0.1%),1015.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Fujairah,VLSFO (0.5%),814.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Fujairah,HSFO (3.5%),558.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Fujairah,MGO (0.1%),1383.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Rotterdam,VLSFO (0.5%),678.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Rotterdam,HSFO (3.5%),551.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Rotterdam,MGO (0.1%),1035.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Houston,VLSFO (0.5%),757.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Houston,HSFO (3.5%),495.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,Houston,MGO (0.1%),1097.0,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf

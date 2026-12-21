@@ -1019,3 +1019,7 @@ issue_date,report_week,currency_pair,country,rate,rate_prev_week,wow_pct_printed
 2026-12-11,50,USD/BDT,Bangladesh,124.43,124.7,+0.22%,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
 2026-12-11,50,USD/INR,India,92.75,92.96,+0.23%,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
 2026-12-11,50,USD/PKR,Pakistan,276.33,276.39,+0.02%,corpus/01-brokers/star_asia/2026/star_asia_14_12_2026_star_asia_shipbroking_weekly_market_report_week_50.pdf
+2026-12-18,51,USD/CNY,China,6.7,6.67,-0.45%,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,USD/BDT,Bangladesh,124.51,124.43,-0.06%,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,USD/INR,India,92.39,92.75,+0.39%,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-18,51,USD/PKR,Pakistan,276.68,276.33,-0.13%,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
