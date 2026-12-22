@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "last_updated_utc": "2026-12-22T12:30:48.833468+00:00",
+  "last_updated_utc": "2026-12-22T20:27:38.392458+00:00",
   "records": {
     "BDRY": {
       "2026-08-13": {
@@ -3183,6 +3183,33 @@
           }
         },
         "active_archive_sha256": "72880373b830c27b9f113b5e714dd3c8b79ea60ff48b9a166d6e7366fe3117cd"
+      },
+      "2026-12-22": {
+        "versions": {
+          "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18": {
+            "retrieval_id": "ret:BDRY:2026-12-22:de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+            "fund": "BDRY",
+            "holdings_as_of_date": "2026-12-22",
+            "is_official_as_of_date": true,
+            "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
+            "retrieval_timestamp_utc": "2026-12-22T20:27:36.795329+00:00",
+            "official_source_url": "https://amplifyetfs.com/bdry-holdings/",
+            "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-22.csv",
+            "raw_source_sha256": "fd54a63d57df54179eaba4861221f8b4adb42736cf940dbd23c4ca402c3542ff",
+            "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-22.csv",
+            "archive_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+            "parser_version": "2026.08.14-V2",
+            "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
+            "status": "VERIFIED_OFFICIAL_ARCHIVE",
+            "record_id": "pub:BDRY:2026-12-22:de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+            "snapshot_content_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
+            "snapshot_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
+            "manifest_snapshot_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
+            "expected_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+            "local_archive_path": "data/etf/raw_holdings/BDRY/2026-12-22.csv"
+          }
+        },
+        "active_archive_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18"
       }
     },
     "BWET": {
@@ -6386,6 +6413,33 @@
           }
         },
         "active_archive_sha256": "5a02c66ccf20a3c9691b1b14eac6a5b679f904d1923743232fc6d248ec3abc49"
+      },
+      "2026-12-22": {
+        "versions": {
+          "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1": {
+            "retrieval_id": "ret:BWET:2026-12-22:c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+            "fund": "BWET",
+            "holdings_as_of_date": "2026-12-22",
+            "is_official_as_of_date": true,
+            "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
+            "retrieval_timestamp_utc": "2026-12-22T20:27:37.093355+00:00",
+            "official_source_url": "https://amplifyetfs.com/bwet-holdings/",
+            "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-22.csv",
+            "raw_source_sha256": "fd54a63d57df54179eaba4861221f8b4adb42736cf940dbd23c4ca402c3542ff",
+            "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-22.csv",
+            "archive_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+            "parser_version": "2026.08.14-V2",
+            "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
+            "status": "VERIFIED_OFFICIAL_ARCHIVE",
+            "record_id": "pub:BWET:2026-12-22:c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+            "snapshot_content_sha256": "38219852d6b3a5d99ab9c5bb40848ff58a354e1c93190f54224e4cd5bd1bca19",
+            "snapshot_sha256": "38219852d6b3a5d99ab9c5bb40848ff58a354e1c93190f54224e4cd5bd1bca19",
+            "manifest_snapshot_sha256": "38219852d6b3a5d99ab9c5bb40848ff58a354e1c93190f54224e4cd5bd1bca19",
+            "expected_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+            "local_archive_path": "data/etf/raw_holdings/BWET/2026-12-22.csv"
+          }
+        },
+        "active_archive_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1"
       }
     }
   },
@@ -14456,11 +14510,29 @@
       "archive_sha256": "5a02c66ccf20a3c9691b1b14eac6a5b679f904d1923743232fc6d248ec3abc49",
       "snapshot_content_sha256": "48a4ed408e87549b767b2e0a7764b488a1e8633606b0145f8f2a22484cf503a4",
       "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
+    },
+    {
+      "record_id": "pub:BDRY:2026-12-22:de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+      "timestamp_utc": "2026-12-22T20:27:36.795329+00:00",
+      "fund": "BDRY",
+      "as_of_date": "2026-12-22",
+      "archive_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+      "snapshot_content_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
+      "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
+    },
+    {
+      "record_id": "pub:BWET:2026-12-22:c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+      "timestamp_utc": "2026-12-22T20:27:37.093355+00:00",
+      "fund": "BWET",
+      "as_of_date": "2026-12-22",
+      "archive_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+      "snapshot_content_sha256": "38219852d6b3a5d99ab9c5bb40848ff58a354e1c93190f54224e4cd5bd1bca19",
+      "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
     }
   ],
   "active_snapshot_record_ids": {
-    "BDRY": "pub:BDRY:2026-12-21:72880373b830c27b9f113b5e714dd3c8b79ea60ff48b9a166d6e7366fe3117cd",
-    "BWET": "pub:BWET:2026-12-21:5a02c66ccf20a3c9691b1b14eac6a5b679f904d1923743232fc6d248ec3abc49"
+    "BDRY": "pub:BDRY:2026-12-22:de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+    "BWET": "pub:BWET:2026-12-22:c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1"
   },
   "retrieval_records": {
     "BDRY": {
@@ -16351,6 +16423,22 @@
         "parser_version": "2026.08.14-V2",
         "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
         "status": "VERIFIED_OFFICIAL_ARCHIVE"
+      },
+      "ret:BDRY:2026-12-22:de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18": {
+        "retrieval_id": "ret:BDRY:2026-12-22:de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+        "fund": "BDRY",
+        "holdings_as_of_date": "2026-12-22",
+        "is_official_as_of_date": true,
+        "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
+        "retrieval_timestamp_utc": "2026-12-22T20:27:36.795329+00:00",
+        "official_source_url": "https://amplifyetfs.com/bdry-holdings/",
+        "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-22.csv",
+        "raw_source_sha256": "fd54a63d57df54179eaba4861221f8b4adb42736cf940dbd23c4ca402c3542ff",
+        "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-22.csv",
+        "archive_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
+        "parser_version": "2026.08.14-V2",
+        "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
+        "status": "VERIFIED_OFFICIAL_ARCHIVE"
       }
     },
     "BWET": {
@@ -18238,6 +18326,22 @@
         "raw_source_sha256": "7be45ec365ce591758f79d9ba7477b2868f0d37c17257889927e1d65bff672ca",
         "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-21.csv",
         "archive_sha256": "5a02c66ccf20a3c9691b1b14eac6a5b679f904d1923743232fc6d248ec3abc49",
+        "parser_version": "2026.08.14-V2",
+        "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
+        "status": "VERIFIED_OFFICIAL_ARCHIVE"
+      },
+      "ret:BWET:2026-12-22:c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1": {
+        "retrieval_id": "ret:BWET:2026-12-22:c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
+        "fund": "BWET",
+        "holdings_as_of_date": "2026-12-22",
+        "is_official_as_of_date": true,
+        "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
+        "retrieval_timestamp_utc": "2026-12-22T20:27:37.093355+00:00",
+        "official_source_url": "https://amplifyetfs.com/bwet-holdings/",
+        "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-22.csv",
+        "raw_source_sha256": "fd54a63d57df54179eaba4861221f8b4adb42736cf940dbd23c4ca402c3542ff",
+        "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-22.csv",
+        "archive_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
         "parser_version": "2026.08.14-V2",
         "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
         "status": "VERIFIED_OFFICIAL_ARCHIVE"
