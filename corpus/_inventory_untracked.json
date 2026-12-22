@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 288,
-      "untracked_bytes": 547682493
+      "untracked_files": 290,
+      "untracked_bytes": 547698735
     },
     {
       "path": "corpus/07-signal",
@@ -42321,6 +42321,16 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week39_2026.pdf",
       "bytes": 1692736,
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
+    },
+    {
+      "path": "corpus/06-drewry/opinions/2026/2026-12-22_bio-lng-accelerating-the-transition-towards-sustainable-shipping.md",
+      "bytes": 13903,
+      "sha256": "4b95c25f58ccc1e6318aba9e93e11263f75426347759480557e30122a5b1a375"
+    },
+    {
+      "path": "corpus/06-drewry/opinions/2026/2026-12-22_drewry-maritime-equity-indices---22-december-2026.md",
+      "bytes": 2339,
+      "sha256": "95c8e9a69d4d2d6fb79d6d334056ef1ad23a9fdccb2bb0ab380a3e7de11e6d78"
     },
     {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
