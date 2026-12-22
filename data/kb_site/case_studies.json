@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21 12:44:40.974526",
+ "generated_utc": "2026-12-22 12:31:36.677744",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 109,
@@ -2127,8 +2127,8 @@
      "last_dir": 0.75
     },
     "Fearnleys Research": {
-     "n_units": 103,
-     "first_bull": "2024-12-10",
+     "n_units": 114,
+     "first_bull": "2024-11-07",
      "first_bear": "2024-11-06",
      "last_dir": 0.25
     },
@@ -3549,12 +3549,6 @@
    "cycle_compass": {
     "model_used": "z-blend",
     "window": [
-     {
-      "date": "2021-12-24",
-      "P_trough": 0.37,
-      "P_peak": 0.63,
-      "zone": "Distribute"
-     },
      {
       "date": "2022-01-07",
       "P_trough": 0.373,
@@ -5786,25 +5780,25 @@
      "date": "2020-11-13",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The Keystone XL pipeline is an expansion of the existing Keystone pipeline that brings heavy crude oil from the oil sand fields in Western Canada to the Mid-Western states and to the U.S. Gulf coast. "
+     "text": "During the campaign, Mr. Biden has indicated that he would revoke the permit for the Keystone XL pipeline. The Canadian government is trying to convince the incoming administration to let the project "
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "For Canadian crude oil producers, the Keystone XL is a critical export route that would allow them to increase production further. The country has tried to develop efficient export routes to various c"
+     "date": "2020-11-20",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-20_tanker-report-week-47_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, owners were able to maintain the firming trend of the previous week and rates gained around five to six points for 75,000mt to sit now in the low WS80s. It was a s"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "As the top graph shows, Canadian crude oil production expanded gradually over the last decade, until Covid-19 hit earlier this year. Due to pipeline capacity shortages, producers had to resort to more"
+     "date": "2020-11-27",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-11-27_tanker-report-week-48_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers held the upper hand and were able to squeeze down rates from low WS80s to mid WS70s. Similarly, in the LR1 trade, rates for 55,000mt to Japan drifted do"
     },
     {
-     "date": "2020-11-13",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "The second graph shows that virtually all of Canadian exports are for the U.S. The majority of the exports are to PADD II (Midwest) and growing volumes are heading to PADD III (U.S. Gulf) to replace V"
+     "date": "2020-12-04",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-12-04_tanker-report-week-49_tanker.md",
+     "text": "In the Middle East Gulf/Japan trade, charterers have managed to squeeze rates down further with the market for 75,000mt starting the week in the very low WS70s before Idemitsu covered at WS67.5. Today"
     }
    ],
    "source_timeline": {
@@ -5821,10 +5815,10 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 22,
+     "n_units": 18,
      "first_bull": "2020-10-09",
      "first_bear": "2020-10-09",
-     "last_dir": 0.0
+     "last_dir": 0.75
     },
     "Signal": {
      "n_units": 2,
@@ -10146,15 +10140,15 @@
     },
     {
      "date": "2020-09-18",
-     "source": "Poten",
-     "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "There are a few glimmers of hope for tanker owners in the BP outlook. Firstly, they expect that U.S. shale will rebound from Covid-19 and take market share from OPEC until the early 2030s, when shale "
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2020/2020-09-18_tanker-report-week-38_tanker.md",
+     "text": "Another lacklustre week has seen a slight downturn in rates for most of the routes. The Middle East market has seen rates drop two to three points as 270,000mt AG/China is now W35, while 280,000mt to "
     },
     {
      "date": "2020-09-18",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "At first glance, the picture looks bleak for the crude oil tanker industry: lower oil demand, concentrated in Asia will reduce the need for tanker transportation. If oil producers start to compete for"
+     "text": "On Monday, 14 September, BP published its annual energy outlook for 2020. In this outlook, BP outlines three alternative energy scenarios looking ahead to 2050. BP stresses that they are not trying to"
     }
    ],
    "source_timeline": {
@@ -10171,7 +10165,7 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 36,
+     "n_units": 40,
      "first_bull": "2020-10-30",
      "first_bear": "2020-06-19",
      "last_dir": -0.25
@@ -11034,88 +11028,88 @@
    "segment": "vlcc",
    "segment_label": "Vlcc",
    "type": "peak",
-   "date": "2026-09-18",
+   "date": "2026-09-25",
    "rate_around": {
-    "level_at_turn": 1140.0,
-    "level_minus_13w": 450.0,
-    "move_minus13_to_turn_pct": 153.3,
-    "level_plus_13w": 635.0,
-    "move_turn_to_plus13_pct": -44.3
+    "level_at_turn": 1150.0,
+    "level_minus_13w": 295.0,
+    "move_minus13_to_turn_pct": 289.8,
+    "level_plus_13w": 650.0,
+    "move_turn_to_plus13_pct": -43.5
    },
    "brokers_before": [
     {
-     "date": "2026-09-18",
+     "date": "2026-09-25",
      "source": "Star Asia",
-     "source_ref": "star_asia/2026/star_asia_2026_W38_Market-Report-Week-38.md",
-     "text": "**VLCC:** MEG rates surged as Chinese refiners aggressively competed for late September barrels, pushing Fujairah/East runs towards astronomical WS1,000 levels to bypass the Strait of Hormuz. With ves"
+     "source_ref": "star_asia/2026/star_asia_2026_W39_Market-Report-Week-39-1.md",
+     "text": "**VLCC:** MEG rates ease slightly this week though still remaining above WS1,000, propelled by expanded STS shuttle operations off Oman following disruptions to Saudi pipeline capacity and robust Chin"
     },
     {
-     "date": "2026-09-18",
+     "date": "2026-09-25",
      "source": "Affinity",
-     "source_ref": "affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.md",
-     "text": "VLCC rates have surged across the board this week. The escalating Middle East war has restricted Strait of Hormuz transits, which fell to just three ships on Wednesday, far below the 10-day average of"
+     "source_ref": "affinity/2026/affinity_2026_Affinity-Tanker-Weekly-25.09.2026-HSN.md",
+     "text": "This week, the VLCC market has quietened considerably from last week's exceptional activity and record rates. East of Suez has seen the biggest slowdown; charterers have taken a step back, and there h"
     },
     {
-     "date": "2026-09-18",
+     "date": "2026-09-25",
      "source": "Affinity",
-     "source_ref": "affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.md",
-     "text": "East of Suez has seen the strongest activity. A Fujairah-Southeast Asia voyage is reported on subs at WS 830, while Fujairah-Far East is reported at WS 800, up from WS 700. With even fewer owners will"
+     "source_ref": "affinity/2026/affinity_2026_Affinity-Tanker-Weekly-25.09.2026-HSN.md",
+     "text": "Uncertainty around the Strait of Hormuz remains a key variable for both crude flows and freight. In the Atlantic, VLCC activity has all but ground to a halt as charterers continue to find better value"
     },
     {
-     "date": "2026-09-18",
-     "source": "Affinity",
-     "source_ref": "affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.md",
-     "text": "The Atlantic has been quieter, and tight tonnage and rising rates have led some VLCC stems to be split onto Suezmaxes. Recent fixtures reflect the wider sentiment: there is a reported USG-East fixture"
+     "date": "2026-09-25",
+     "source": "Baltic Exchange",
+     "source_ref": "baltic/tanker/2026/2026-09-25_W39_tanker-report-week-39_tanker.md",
+     "text": "This week has seen the rates soften slightly in the Middle East market for the VLCCs. The TD3C route (270,000 mt Middle East Gulf to China) eased from WS1,165 last Friday to WS1,157.5 on Thursday. Thi"
     },
     {
-     "date": "2026-09-18",
-     "source": "Affinity",
-     "source_ref": "affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.md",
-     "text": "The Suezmax market remains at unprecedented highs as geopolitical uncertainty and very tight VLCC supply still boost rates. WAFR rates continued to reach new heights, with WAFR-East paying WS 530 on t"
+     "date": "2026-09-25",
+     "source": "Fearnleys Research",
+     "source_ref": "fearnleys-md/2026/2026-09-25_fearnleys-tanker-market-wrap-up-sep-2026.md",
+     "text": "In line with rising volumes and persistent inefficiencies, tonne-day demand has risen again over the last month. Here too, crude leads the way with the biggest m/m gains, but products slowly catching "
     },
     {
-     "date": "2026-09-18",
-     "source": "Affinity",
-     "source_ref": "affinity/2026/affinity_19_09_2026_affinity_tanker_weekly_18_september_2026.md",
-     "text": "TD6 has also firmed to WS 500, but charterers have managed to get several repeats at these levels, so it seems that more gains in the Atlantic will need to be made before rates firm any further. USG l"
+     "date": "2026-09-25",
+     "source": "Star Asia",
+     "source_ref": "star_asia/2026/star_asia_2026_W39_Market-Report-Week-39-1.md",
+     "text": "Oil benchmark prices eased sharply earlier this week following announcements that Saudi Arabia had resumed operations along its critical East-West pipeline after strikes forced a temporary shutdown, t"
     }
    ],
    "brokers_after": [
     {
-     "date": "2026-09-21",
+     "date": "2026-09-28",
      "source": "Banchero Costa",
-     "source_ref": "banchero_costa/2026/banchero_costa_2026_W38_Bancosta-Weekly-2026-38.md",
-     "text": "The Eastern market kept rising dramatically, up to the WS 800 level for 270,000 mt Oman/China, whilst rates for 260,000 mt West Africa/China jumped to the WS 530 level and rates for US Gulf/China move"
+     "source_ref": "banchero_costa/2026/banchero_costa_2026_W39_Bancosta-Weekly-2026-39.md",
+     "text": "The market stabilised and rates eased slightly, towards the WS 795 level for 270,000 mt Oman/China and towards the WS 510 level for 260,000 mt West Africa/China."
     },
     {
-     "date": "2026-09-21",
-     "source": "Banchero Costa",
-     "source_ref": "banchero_costa/2026/banchero_costa_2026_W38_Bancosta-Weekly-2026-38.md",
-     "text": "In Jan-Dec 2025, imports into China declined marginally by -0.3% y-o-y to 506.5 mln tonnes. In Jan-Aug 2026, crude import volumes into China fell sharply by -20.0% y-o-y to 261.7 mln tonnes. About 76."
+     "date": "2026-09-28",
+     "source": "Xclusiv",
+     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_28.md",
+     "text": "average T/CE ended the week down by 8.8k/day at USD 714,143/day. Middle East Gulf to China trip is down by 6.4k/day at USD 1,234,685/ day. West Africa to China trip is down by 20.8k/ day at USD 506,64"
     },
     {
-     "date": "2026-09-21",
+     "date": "2026-09-28",
+     "source": "Xclusiv",
+     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_28.md",
+     "text": "VLCC: average T/CE ended the week down by 8.8k/day at USD 714,143/day. Middle East Gulf to China trip is down by 6.4k/day at USD 1,234,685/ day. West Africa to China trip is down by 20.8k/ day at USD "
+    },
+    {
+     "date": "2026-09-29",
+     "source": "Intermodal",
+     "source_ref": "intermodal/2026/intermodal_2026_W39_Intermodal-Report-Week-39-2026.md",
+     "text": "The VLCC segment remains exceptionally strong, although rates retreated marginally amid reduced activity in some regions. In the Arabian Gulf, firm cargo flows, STS activity and constrained tonnage co"
+    },
+    {
+     "date": "2026-09-29",
+     "source": "Intermodal",
+     "source_ref": "intermodal/2026/intermodal_2026_W39_Intermodal-Report-Week-39-2026.md",
+     "text": "The Suezmax market remained resilient despite more muted activity across some regions, with the Middle East providing solid support, as healthy demand and firm VLCC earnings continued to generate spli"
+    },
+    {
+     "date": "2026-09-30",
      "source": "Breakwave",
-     "source_ref": "breakwave/insights/2026/2026-09-21_vlccs-rewrite-the-record-books.md",
-     "text": "Available mainstream VLCC supply has been somewhat eroded further by attacks on vessels. The list of attacked vessels continues to grow, and any damage will require time for repairs to take place. The"
-    },
-    {
-     "date": "2026-09-21",
-     "source": "Xclusiv",
-     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_21.md",
-     "text": "average T/CE ended the week up by 168.8k/ day at USD 722,946/day. Middle East Gulf to China trip is up by 259.k/day at USD 1,241,097/day. West Africa to China trip is up by 116.7k/day at USD 527,477/d"
-    },
-    {
-     "date": "2026-09-21",
-     "source": "Xclusiv",
-     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_21.md",
-     "text": "The VLCC market has experienced a sharp repricing dur- ing 2026, with the most significant acceleration taking place since late July as exceptionally strong freight earn- ings have fed directly into s"
-    },
-    {
-     "date": "2026-09-21",
-     "source": "Xclusiv",
-     "source_ref": "xclusiv/2026/xclusiv_2026_xclusiv-2026_09_21.md",
-     "text": "The Baltic VLCC TC Average rose from around USD 198,000/day in July to approximately USD 272,000/day in August, before averaging close to USD 449,000/day dur- ing the first half of September. By 18 Se"
+     "source_ref": "breakwave/insights/2026/2026-09-30_us-diesel-ban-would-reshape-clean-tanker-trade.md",
+     "text": "The Middle East Gulf appears to be the more promising Mideast source of replacement diesel barrels, but this depends on the security situation. Reports are emerging of another VLCC attacked in the ear"
     }
    ],
    "source_timeline": {
@@ -11126,16 +11120,16 @@
      "last_dir": 0.0
     },
     "Affinity": {
-     "n_units": 58,
-     "first_bull": "2026-06-26",
+     "n_units": 57,
+     "first_bull": "2026-07-03",
      "first_bear": "2026-07-17",
-     "last_dir": 0.5
+     "last_dir": 0.0
     },
     "Baltic Exchange": {
      "n_units": 25,
      "first_bull": "2026-07-31",
      "first_bear": "2026-09-04",
-     "last_dir": -0.25
+     "last_dir": 0.0
     },
     "Banchero Costa": {
      "n_units": 37,
@@ -11144,40 +11138,40 @@
      "last_dir": 0.0
     },
     "Breakwave": {
-     "n_units": 164,
+     "n_units": 160,
      "first_bull": "2026-07-06",
-     "first_bear": "2026-06-30",
-     "last_dir": 0.0
+     "first_bear": "2026-07-14",
+     "last_dir": 0.25
     },
     "Fearnleys": {
      "n_units": 24,
-     "first_bull": "2026-07-01",
-     "first_bear": "2026-07-29",
-     "last_dir": 0.0
+     "first_bull": null,
+     "first_bear": "2026-07-08",
+     "last_dir": -0.5
     },
     "Fearnleys PDF": {
-     "n_units": 16,
+     "n_units": 17,
      "first_bull": "2026-10-29",
      "first_bear": "2026-07-08",
-     "last_dir": -0.25
+     "last_dir": -0.5
     },
     "Fearnleys Research": {
-     "n_units": 103,
-     "first_bull": "2026-06-26",
-     "first_bear": "2026-06-26",
+     "n_units": 81,
+     "first_bull": "2026-07-31",
+     "first_bear": "2026-07-31",
      "last_dir": -0.25
     },
     "Gibson": {
-     "n_units": 107,
+     "n_units": 110,
      "first_bull": "2026-07-03",
-     "first_bear": "2026-06-26",
-     "last_dir": -0.75
+     "first_bear": "2026-07-03",
+     "last_dir": -0.5
     },
     "Intermodal": {
-     "n_units": 46,
-     "first_bull": "2026-06-30",
+     "n_units": 45,
+     "first_bull": "2026-07-21",
      "first_bear": "2026-07-07",
-     "last_dir": -0.5
+     "last_dir": -0.25
     },
     "Poten": {
      "n_units": 54,
@@ -11186,21 +11180,21 @@
      "last_dir": -0.25
     },
     "Signal": {
-     "n_units": 89,
+     "n_units": 92,
      "first_bull": "2026-07-20",
      "first_bear": "2026-07-03",
-     "last_dir": -0.25
+     "last_dir": -0.75
     },
     "Star Asia": {
      "n_units": 36,
      "first_bull": "2026-07-17",
      "first_bear": "2026-10-02",
-     "last_dir": -0.5
+     "last_dir": -0.25
     },
     "Xclusiv": {
-     "n_units": 65,
+     "n_units": 64,
      "first_bull": null,
-     "first_bear": "2026-06-29",
+     "first_bear": "2026-07-13",
      "last_dir": 0.0
     }
    },
@@ -11208,81 +11202,81 @@
     "model_used": "z-blend",
     "window": [
      {
-      "date": "2026-06-26",
-      "P_trough": 0.299,
-      "P_peak": 0.701,
+      "date": "2026-07-03",
+      "P_trough": 0.262,
+      "P_peak": 0.738,
       "zone": "Distribute"
      },
      {
-      "date": "2026-07-10",
-      "P_trough": 0.285,
-      "P_peak": 0.715,
+      "date": "2026-07-17",
+      "P_trough": 0.349,
+      "P_peak": 0.651,
       "zone": "Distribute"
      },
      {
-      "date": "2026-07-24",
-      "P_trough": 0.331,
-      "P_peak": 0.669,
+      "date": "2026-07-31",
+      "P_trough": 0.324,
+      "P_peak": 0.676,
       "zone": "Distribute"
      },
      {
-      "date": "2026-08-07",
-      "P_trough": 0.36,
-      "P_peak": 0.64,
+      "date": "2026-08-14",
+      "P_trough": 0.33,
+      "P_peak": 0.67,
       "zone": "Distribute"
      },
      {
-      "date": "2026-08-21",
-      "P_trough": 0.355,
-      "P_peak": 0.645,
+      "date": "2026-08-28",
+      "P_trough": 0.38,
+      "P_peak": 0.62,
       "zone": "Distribute"
      },
      {
-      "date": "2026-09-04",
+      "date": "2026-09-11",
       "P_trough": 0.418,
       "P_peak": 0.582,
       "zone": "Hold"
      },
      {
-      "date": "2026-09-18",
-      "P_trough": 0.433,
-      "P_peak": 0.567,
+      "date": "2026-09-25",
+      "P_trough": 0.514,
+      "P_peak": 0.486,
       "zone": "Hold"
      },
      {
-      "date": "2026-10-02",
-      "P_trough": 0.503,
-      "P_peak": 0.497,
+      "date": "2026-10-09",
+      "P_trough": 0.518,
+      "P_peak": 0.482,
       "zone": "Hold"
      },
      {
-      "date": "2026-10-16",
-      "P_trough": 0.479,
-      "P_peak": 0.521,
+      "date": "2026-10-23",
+      "P_trough": 0.471,
+      "P_peak": 0.529,
       "zone": "Hold"
      },
      {
-      "date": "2026-10-30",
-      "P_trough": 0.472,
-      "P_peak": 0.528,
+      "date": "2026-11-06",
+      "P_trough": 0.457,
+      "P_peak": 0.543,
       "zone": "Hold"
      },
      {
-      "date": "2026-11-13",
-      "P_trough": 0.43,
-      "P_peak": 0.57,
-      "zone": "Hold"
+      "date": "2026-11-20",
+      "P_trough": 0.393,
+      "P_peak": 0.607,
+      "zone": "Distribute"
      },
      {
-      "date": "2026-11-27",
+      "date": "2026-12-04",
       "P_trough": 0.412,
       "P_peak": 0.588,
       "zone": "Hold"
      },
      {
-      "date": "2026-12-11",
-      "P_trough": 0.38,
-      "P_peak": 0.62,
+      "date": "2026-12-18",
+      "P_trough": 0.393,
+      "P_peak": 0.607,
       "zone": "Distribute"
      }
     ]
