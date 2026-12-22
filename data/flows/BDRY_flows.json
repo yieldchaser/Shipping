@@ -30661,6 +30661,20 @@
       "flow_20d": -660000.0,
       "regime": "BALANCED",
       "pressure": 6.4549
+    },
+    {
+      "date": "2026-12-21",
+      "usd_flow": 0.0,
+      "nav": 14.88,
+      "perf_pct": 0.0277,
+      "cumulative_flow": -42407000.0,
+      "daily_inflow": 0.0,
+      "daily_outflow": 0.0,
+      "flow_zscore": 0.2582,
+      "flow_5d": 0.0,
+      "flow_20d": -660000.0,
+      "regime": "BALANCED",
+      "pressure": 6.4549
     }
   ]
 }

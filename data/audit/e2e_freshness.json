@@ -166,10 +166,10 @@
       "publisher": "Breakwave Advisors",
       "category_id": "breakwave",
       "frequency": "Daily / Bi-weekly",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-21",
-      "latest_md_date": "2026-12-21",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-22",
+      "latest_md_date": "2026-12-22",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -178,17 +178,17 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-21 (1d)",
+          "detail": "newest MD 2026-12-22 (0d)",
           "extra": "cadence Daily / Bi-weekly"
         },
         "tables": {
           "state": "GREEN",
-          "detail": "text-only source (10% of recent MDs print tables)",
+          "detail": "text-only source (12% of recent MDs print tables)",
           "extra": "40 recent MDs, not tables-gated"
         },
         "series": {
           "state": "GREEN",
-          "detail": "breakwave_fundamentals_series: 2026-12-15",
+          "detail": "breakwave_fundamentals_series: 2026-12-22",
           "extra": "1 series ok"
         }
       },
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_2026_20261218-Atlantic-Capesize-Report.md, 40 recent MDs"
+          "extra": "ssy_2026_20261218-Pacific-Capesize-Report.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
