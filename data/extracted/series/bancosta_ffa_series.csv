@@ -8049,3 +8049,39 @@ issue_date,report_week,vessel_class,tenor,unit,rate_current,rate_previous,change
 2026-12-14,50,Handysize,Q3 27,usd/day,"14,470","14,740",-1.8%,-31.1%,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
 2026-12-14,50,Handysize,Q4 27,usd/day,"13,780","14,030",-1.8%,-34.4%,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
 2026-12-14,50,Handysize,Q1 28,usd/day,"13,100","13,055",+0.3%,-37.6%,banchero_costa_16_12_2026_banchero_costa_weekly_market_report_week_50_2026.pdf
+2026-12-21,51,Capesize,Dec-26,usd/day,"46,603","44,953",+3.7%,-3.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Jan-27,usd/day,"38,035","33,460",+13.7%,-20.8%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Feb-27,usd/day,"31,746","29,003",+9.5%,-33.9%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Mar-27,usd/day,"35,407","33,296",+6.3%,-26.3%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Apr-27,usd/day,"38,053","36,885",+3.2%,-20.8%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Q2 27,usd/day,"37,899","36,829",+2.9%,-21.1%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Q3 27,usd/day,"35,453","35,057",+1.1%,-26.2%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Q4 27,usd/day,"35,467","35,114",+1.0%,-26.2%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Capesize,Q1 28,usd/day,"27,528","27,117",+1.5%,-42.7%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Dec-26,usd/day,"21,636","21,607",+0.1%,+5.7%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Jan-27,usd/day,"18,929","18,214",+3.9%,-7.5%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Feb-27,usd/day,"17,746","17,350",+2.3%,-13.3%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Mar-27,usd/day,"19,929","19,075",+4.5%,-2.6%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Apr-27,usd/day,"20,657","19,893",+3.8%,+1.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Q2 27,usd/day,"20,602","19,852",+3.8%,+0.7%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Q3 27,usd/day,"18,421","17,857",+3.2%,-10.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Q4 27,usd/day,"16,904","16,671",+1.4%,-17.4%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Panamax,Q1 28,usd/day,"15,354","15,218",+0.9%,-25.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Dec-26,usd/day,"23,903","23,869",+0.1%,+0.3%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Jan-27,usd/day,"20,768","20,714",+0.3%,-12.9%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Feb-27,usd/day,"18,913","18,732",+1.0%,-20.6%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Mar-27,usd/day,"20,547","20,055",+2.5%,-13.8%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Apr-27,usd/day,"21,676","20,621",+5.1%,-9.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Q2 27,usd/day,"21,426","20,402",+5.0%,-10.1%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Q3 27,usd/day,"19,216","18,809",+2.2%,-19.4%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Q4 27,usd/day,"18,387","18,116",+1.5%,-22.8%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Supramax,Q1 28,usd/day,"16,966","16,763",+1.2%,-28.8%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Dec-26,usd/day,"20,505","20,320",+0.9%,-0.1%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Jan-27,usd/day,"18,540","18,170",+2.0%,-9.7%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Feb-27,usd/day,"16,590","16,100",+3.0%,-19.2%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Mar-27,usd/day,"17,420","17,120",+1.8%,-15.1%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Apr-27,usd/day,"17,380","16,770",+3.6%,-15.3%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Q2 27,usd/day,"16,970","16,400",+3.5%,-17.3%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Q3 27,usd/day,"14,780","14,470",+2.1%,-28.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Q4 27,usd/day,"13,970","13,780",+1.4%,-31.9%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf
+2026-12-21,51,Handysize,Q1 28,usd/day,"13,130","13,100",+0.2%,-36.0%,banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf

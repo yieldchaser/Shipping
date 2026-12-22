@@ -5428,3 +5428,23 @@ issue_date,report_week,sector,vessel_class,tenor,rate_usd_day_current,rate_usd_d
 2026-12-15,50,Dry Bulk,Supramax 58K,3YR TC,15000.0,15000.0,0.0%,0.0,12327.0,12692.0,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
 2026-12-15,50,Dry Bulk,Handysize 32K,1YR TC,14000.0,14000.0,0.0%,0.0,10543.0,12385.0,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
 2026-12-15,50,Dry Bulk,Handysize 32K,3YR TC,12000.0,12000.0,0.0%,0.0,10394.0,9740.0,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-22,51,Tanker,VLCC 300k,1YR TC,190000.0,215000.0,-11.6%,-25000.0,50615.0,50365.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,VLCC 300k,3YR TC,85000.0,107500.0,-20.9%,-22500.0,44931.0,47339.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Suezmax 150k,1YR TC,132500.0,132500.0,0.0%,0.0,38144.0,45394.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Suezmax 150k,3YR TC,77000.0,77000.0,0.0%,0.0,33479.0,38412.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Aframax 110k,1YR TC,93250.0,93250.0,0.0%,0.0,33870.0,45168.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Aframax 110k,3YR TC,50000.0,50000.0,0.0%,0.0,29763.0,39748.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Panamax 75k,1YR TC,60000.0,60000.0,0.0%,0.0,25226.0,37750.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Panamax 75k,3YR TC,39250.0,39250.0,0.0%,0.0,21258.0,31787.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,MR 52k,1YR TC,37000.0,37000.0,0.0%,0.0,21909.0,30764.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,MR 52k,3YR TC,27250.0,27250.0,0.0%,0.0,19782.0,26402.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Handy 36k,1YR TC,32000.0,32000.0,0.0%,0.0,18519.0,26606.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Tanker,Handy 36k,3YR TC,20500.0,20500.0,0.0%,0.0,16902.0,19993.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Handysize Capesize 180K,1YR TC,39500.0,40500.0,-2.5%,-1000.0,25238.0,27014.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Handysize 180K,3YR TC,27250.0,28000.0,-2.7%,-750.0,21438.0,22572.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Panamax 76K,1YR TC,19500.0,19000.0,2.6%,500.0,13226.0,15024.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Panamax 76K,3YR TC,15500.0,15250.0,1.6%,250.0,11048.0,12567.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Supramax 58K,1YR TC,18000.0,18000.0,0.0%,0.0,12798.0,15529.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Supramax 58K,3YR TC,15000.0,15000.0,0.0%,0.0,12327.0,12692.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Supramax 32K,1YR TC,14000.0,14000.0,0.0%,0.0,10543.0,12385.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Dry Bulk,Supramax 32K,3YR TC,12000.0,12000.0,0.0%,0.0,10394.0,9740.0,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
