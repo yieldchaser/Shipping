@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-21T20:07:05.374420+00:00",
-  "brief_date": "2026-12-21",
+  "generated_at": "2026-12-22T17:36:13.629356+00:00",
+  "brief_date": "2026-12-22",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
         "name": "Capesize 5TC FFA 180kt Timecharter Average M Dec 26",
         "ticker": "C5TCM Z26 INDEX",
         "lots": 135.0,
-        "price": 42886.0,
-        "market_value": 5789610.0,
-        "weight": 19.41
+        "price": 42814.0,
+        "market_value": 5779890.0,
+        "weight": 19.47
       },
       "next_contract": {
         "name": "Capesize 5TC 180kt Timecharter Average M Jan 27",
         "ticker": "C5TCM F27 FISF INDEX",
         "lots": 145.0,
-        "price": 32839.0,
-        "market_value": 4761655.0,
-        "weight": 15.97
+        "price": 33018.0,
+        "market_value": 4787610.0,
+        "weight": 16.13
       },
-      "implied_roll_yield_pct": 23.43,
+      "implied_roll_yield_pct": 22.88,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $42,886/day (23.4% monthly backwardation carry between the nearest same-class expiries).",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 23.4% per month, if the curve stays unchanged.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC FFA 180kt Timecharter Average M Dec 26 settling above $42,814/day (22.9% monthly backwardation carry between the nearest same-class expiries).",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 22.9% per month, if the curve stays unchanged.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap 3.50%/yr per the SEC prospectus).",
       "total_active_contracts": 12
     },
@@ -31,22 +31,22 @@
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26",
         "ticker": "DD3CM Z26 INDEX",
         "lots": 137.0,
-        "price": 168.32,
-        "market_value": 23059840.0,
-        "weight": 29.31
+        "price": 168.112,
+        "market_value": 23031344.0,
+        "weight": 28.47
       },
       "next_contract": {
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
         "ticker": "DD3CM F27 INDEX",
         "lots": 170.0,
-        "price": 129.5,
-        "market_value": 22015000.0,
-        "weight": 27.99
+        "price": 136.748,
+        "market_value": 23247160.0,
+        "weight": 28.74
       },
-      "implied_roll_yield_pct": 23.06,
+      "implied_roll_yield_pct": 18.66,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26 settling above 168.320 USD/MT (23.1% monthly backwardation carry between the nearest same-class expiries).",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 23.1% per month, if the curve stays unchanged.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Dec 26 settling above 168.112 USD/MT (18.7% monthly backwardation carry between the nearest same-class expiries).",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 18.7% per month, if the curve stays unchanged.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap 3.50%/yr per the SEC prospectus).",
       "total_active_contracts": 8
     }
@@ -150,7 +150,7 @@
         "Quant: BDI value=3251.0, z=+1.17sigma, 5Y percentile=97.6%.",
         "Qual: last 6 reports sentiment mix -> neutral:3, positive:3.",
         "Cross-check: CAPESIZE value=5298.0, z=+1.16sigma.",
-        "Latest report 2026-12-08: momentum=neutral, fundamentals=neutral."
+        "Latest report 2026-12-22: momentum=neutral, fundamentals=negative."
       ],
       "trade_idea": "No high-conviction setup: Maintain neutral book positioning and await decisive alignment between momentum and freight fundamentals.",
       "outlook": "Expect dry bulk to move sideways until rates or analyst tone break out.",
@@ -158,12 +158,12 @@
       "watch": "Next weekly Baltic Exchange index revisions and Breakwave fundamental assessment.",
       "risk_note": "A sharp move out of the current range, up or down, would end the sideways market.",
       "report_dates": [
+        "2026-12-22",
         "2026-12-08",
         "2026-11-24",
         "2026-11-10",
         "2026-10-27",
-        "2026-10-13",
-        "2026-09-29"
+        "2026-10-13"
       ]
     },
     "tanker": {
@@ -202,12 +202,12 @@
     "tactical_note": "Overweight Dry Bulk (BDI/Capesize) relative to Tanker assets on favorable commodity restocking momentum."
   },
   "sources": [
+    "breakwave_drybulk_2026-12-22",
     "breakwave_drybulk_2026-12-08",
     "breakwave_drybulk_2026-11-24",
     "breakwave_drybulk_2026-11-10",
     "breakwave_drybulk_2026-10-27",
     "breakwave_drybulk_2026-10-13",
-    "breakwave_drybulk_2026-09-29",
     "breakwave_tankers_2026-12-15",
     "breakwave_tankers_2026-12-01",
     "breakwave_tankers_2026-11-17",
