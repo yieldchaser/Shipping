@@ -5488,5 +5488,14 @@
     "baltic_gas": "baltic_gas_2026-12-18_2026_12_18_w51_gas_report_week_51_gas",
     "baltic_container": "baltic_container_2026-12-18_2026_12_18_w51_container_report_week_51_container",
     "baltic_ningbo": "baltic_ningbo_2026-12-18_2026_12_18_ningbo_containerised_freight_index_18122_ningbo"
+  },
+  "2026-W52": {
+    "breakwave_drybulk": "breakwave_drybulk_2026-12-22",
+    "breakwave_tankers": null,
+    "baltic_dry": null,
+    "baltic_tanker": null,
+    "baltic_gas": null,
+    "baltic_container": null,
+    "baltic_ningbo": null
   }
 }

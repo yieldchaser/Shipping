@@ -1,0 +1,62 @@
+{
+  "node_id": "hellenic_shipbuilding_2026-12-22_2026_12_22_dassault_systemes_and_hanwha_ocean_to_develop_ai_for_shipbuilding__root",
+  "doc_id": "hellenic_shipbuilding_2026-12-22_2026_12_22_dassault_systemes_and_hanwha_ocean_to_develop_ai_for_shipbuilding",
+  "parent_id": null,
+  "title": "Dassault Systèmes and Hanwha Ocean to develop AI for shipbuilding",
+  "section_path": [
+    "Dassault Systèmes and Hanwha Ocean to develop AI for shipbuilding"
+  ],
+  "section_path_text": "Dassault Systèmes and Hanwha Ocean to develop AI for shipbuilding",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nDassault Systèmes and Hanwha Ocean are teaming up to develop artificial intelligence (AI) technology tailored to the shipbuilding industry. Dassault Systèmes said on the 21st that it had signed a strategic memorandum of understanding (MOU) with Hanwha Ocean at the Dassault Systèmes Busan Techno Center to develop AI technology for the shipbuilding industry. The companies plan to work with the research and development (R&D) team at Dassault Systèmes headquarters to jointly develop AI services tailored to shipbuilding, drawing on industrial data, scientific models and operational processes.",
+  "keywords": [
+    "dassault",
+    "mes",
+    "shipbuilding",
+    "syst",
+    "hanwha",
+    "ocean",
+    "technology",
+    "design",
+    "development",
+    "tailored",
+    "companies",
+    "develop"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 407,
+  "source_path": "reports/hellenic/shipbuilding/2026/2026-12-22_dassault-systemes-and-hanwha-ocean-to-develop-ai-for-shipbuilding.html",
+  "source_url": "https://www.hellenicshippingnews.com/dassault-systemes-and-hanwha-ocean-to-develop-ai-for-shipbuilding",
+  "children": [
+    {
+      "node_id": "hellenic_shipbuilding_2026-12-22_2026_12_22_dassault_systemes_and_hanwha_ocean_to_develop_ai_for_shipbuilding__s01_main",
+      "doc_id": "hellenic_shipbuilding_2026-12-22_2026_12_22_dassault_systemes_and_hanwha_ocean_to_develop_ai_for_shipbuilding",
+      "parent_id": "hellenic_shipbuilding_2026-12-22_2026_12_22_dassault_systemes_and_hanwha_ocean_to_develop_ai_for_shipbuilding__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Dassault Systèmes and Hanwha Ocean are teaming up to develop artificial intelligence (AI) technology tailored to the shipbuilding industry. Dassault Systèmes said on the 21st that it had signed a strategic memorandum of understanding (MOU) with Hanwha Ocean at the Dassault Systèmes Busan Techno Center to develop AI technology for the shipbuilding industry.",
+      "keywords": [
+        "dassault",
+        "mes",
+        "shipbuilding",
+        "syst",
+        "hanwha",
+        "ocean",
+        "technology",
+        "design"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 405,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

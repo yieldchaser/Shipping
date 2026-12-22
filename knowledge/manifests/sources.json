@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-21T19:23:48Z",
+  "generated_at": "2026-12-22T17:16:11Z",
   "counts": {
     "breakwave": {
-      "drybulk": 216,
+      "drybulk": 217,
       "tankers": 86
     },
     "baltic": {
@@ -13,7 +13,7 @@
       "ningbo": 558
     },
     "breakwave_insights": {
-      "insights": 3305
+      "insights": 3307
     },
     "hellenic": {
       "dry_charter": 291,
@@ -21,10 +21,10 @@
       "iron_ore": 1263,
       "vessel_valuations": 275,
       "demolition": 845,
-      "shipbuilding": 408
+      "shipbuilding": 409
     },
     "broker_reports": {
-      "broker_report": 334
+      "broker_report": 338
     },
     "poten": {
       "tankers": 11

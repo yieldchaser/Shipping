@@ -1,0 +1,90 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity__root",
+  "doc_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity",
+  "parent_id": null,
+  "title": "Big Picture: A Festive Poem 2026 - The year freight defied gravity",
+  "section_path": [
+    "Big Picture: A Festive Poem 2026 - The year freight defied gravity"
+  ],
+  "section_path_text": "Big Picture: A Festive Poem 2026 - The year freight defied gravity",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nWe entered the year with a spring in our step,\nAnd tanker owners in clover,\nBut few could have guessed what lay in store\nBefore twenty-six was over. The year had barely got underway\nWhen charterers felt the squeeze,\nAs a buyer with seemingly bottomless pockets\nHoovered up VLCCs. Sinokor's appetite for second-hand ships\nLeft brokers rubbing their hands,\nAs the concentration of commercial control\nChanged the balance of supply and demand.",
+  "keywords": [
+    "vlcc",
+    "china",
+    "atlantic",
+    "crude_oil",
+    "but",
+    "oil",
+    "had",
+    "owners",
+    "ships",
+    "year",
+    "eee",
+    "when"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1564,
+  "source_path": "reports/breakwave/2026/2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/22/big-picture-a-festive-poem-2026-the-year-freight-defied-gravity",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity",
+      "parent_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "We entered the year with a spring in our step,\nAnd tanker owners in clover,\nBut few could have guessed what lay in store\nBefore twenty-six was over. The year had barely got underway\nWhen charterers felt the squeeze,\nAs a buyer with seemingly bottomless pockets\nHoovered up VLCCs.",
+      "keywords": [
+        "vlcc",
+        "china",
+        "atlantic",
+        "crude_oil",
+        "but",
+        "oil",
+        "had",
+        "owners"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 1000,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity__s02_linked_asset_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity_img_b322_image_0_1797614218676_fe6b0032cd96_jpeg",
+      "doc_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity",
+      "parent_id": "breakwave_insights_insights_2026-12-22_2026_12_22_big_picture_a_festive_poem_2026_the_year_freight_defied_gravity__root",
+      "title": "Linked asset: 2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity_img_b322-image-0-1797614218676_fe6b0032cd96.jpeg",
+      "section_path": [
+        "Linked asset: 2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity_img_b322-image-0-1797614218676_fe6b0032cd96.jpeg"
+      ],
+      "section_path_text": "Linked asset: 2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity_img_b322-image-0-1797614218676_fe6b0032cd96.jpeg",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity_img_b322-image-0-1797614218676_fe6b0032cd96.jpeg\n\nLinked image asset: 2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity_img_b322-image-0-1797614218676_fe6b0032cd96.jpeg\n\nImage metadata: JPEG 2361x1913 mode=RGB\n\nOCR text:\n'\n'\n©\nrs ae\npo. ¥\nina ty\noe / - KS 4 ie ay Ke ey\nay.",
+      "keywords": [
+        "eee",
+        "asset",
+        "image",
+        "aera",
+        "aes",
+        "als",
+        "ans",
+        "ay."
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 510,
+      "section_type": "linked_image_asset",
+      "children": []
+    }
+  ]
+}
