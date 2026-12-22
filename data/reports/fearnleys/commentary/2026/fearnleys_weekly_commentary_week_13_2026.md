@@ -6,7 +6,7 @@ week: 13
 date_range: "2026-03-25 to 2026-03-27"
 comments_count: 10
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-21 23:44:00"
+generated_at: "2026-12-22 13:03:16"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 13, 2026
