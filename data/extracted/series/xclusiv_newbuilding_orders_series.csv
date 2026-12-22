@@ -1436,3 +1436,14 @@ issue_date,report_week,type,units,size,yard,buyer,price,delivery,comments,page,s
 2026-12-14,50,TANKER,1+3,"13,900 DWT",NEW XIANGSHENG,DONGZHAN SHIPPING,N/A,2028,STST,4,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
 2026-12-14,50,LNG,10,"174,000 CBM",HANWHA OCEAN,VENTURE GLOBAL,250 EACH,2030-31,LNG DF,4,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
 2026-12-14,50,FSRU,1,"174,000 CBM",HANWHA OCEAN,HOEGH EVI,N/A,2029,,4,xclusiv_15_12_2026_xclusiv_shipbrokers_weekly_14th_december_2026.pdf
+2026-12-21,51,BC,2,"64,000 DWT",IMABARI,BELSHIPS,N/A,2030,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,TANKER,2,"158,000 DWT",HENGLI,NJ GOULANDRIS,N/A,Q4 2029,SCRUBBERS,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,TANKER,2,"65,000 DWT",GSI,SHANGHAI BEIHAI,77 EACH,2029-30,LNG DF,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,TANKER,2,"7,000 DWT",QIDONG JISHENG,SEACON,21 EACH,2028,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,CONTAINER,12,"11,900 TEU",HUDONG ZHONGHUA,OOCL,140 EACH,H2 2029,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,CONTAINER,4,"3,200 TEU",HENGLI,TARGET MARINE,48.5 EACH,2029,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,CONTAINER,6,"2,500 TEU",HUANGPU WENCHONG,WAN HAI LINES,45.5 EACH,2029-30,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,CONTAINER,2,"1,900 TEU",HUANGPU WENCHONG,ALBERTA,N/A,2028,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,LNGBV,2,"12,500 CBM",NANTONG CIMC,AVENIR,N/A,Q1 2029 1,VESSEL 9Y TC TO AXPO,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,LPG,2,"45,000 CBM",HANWHA OCEAN,EPS,80 EACH,H1 2029,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-21,51,MPP,2+2+2,"17,400 DWT",QINSHI JIAMEI,NINGBO HIFAR,N/A,2029,,4,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf

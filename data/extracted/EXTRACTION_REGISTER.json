@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 23:44:39Z",
+  "updated_at": "2026-12-22 00:04:37Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -3499,7 +3499,7 @@
     {
       "file": "ssy_capesize_index_series.csv",
       "target_metric": "SSY Capesize Index, spot routes, 1Y T/C",
-      "rows": 938,
+      "rows": 940,
       "columns": [
         "route",
         "basis",
@@ -3791,7 +3791,7 @@
     {
       "file": "xclusiv_baltic_indices_series.csv",
       "target_metric": "Xclusiv Baltic Indices",
-      "rows": 1918,
+      "rows": 1925,
       "columns": [
         "issue_date",
         "report_week",
@@ -3810,7 +3810,7 @@
     {
       "file": "xclusiv_demo_sales_series.csv",
       "target_metric": "Reported demolition sales fixtures ($/LDT)",
-      "rows": 637,
+      "rows": 638,
       "columns": [
         "issue_date",
         "report_week",
@@ -3830,7 +3830,7 @@
     {
       "file": "xclusiv_demolition_series.csv",
       "target_metric": "Indicative demolition prices ($/LDT)",
-      "rows": 2192,
+      "rows": 2200,
       "columns": [
         "issue_date",
         "report_week",
@@ -3844,7 +3844,7 @@
     {
       "file": "xclusiv_freight_benchmarks_series.csv",
       "target_metric": "Freight spot earnings & 1Y TC benchmarks ($/day)",
-      "rows": 3829,
+      "rows": 3838,
       "columns": [
         "issue_date",
         "report_week",
@@ -3859,7 +3859,7 @@
     {
       "file": "xclusiv_macro_bunkers_series.csv",
       "target_metric": "Macro commodity prices & bunker spreads ($/t)",
-      "rows": 1096,
+      "rows": 1100,
       "columns": [
         "issue_date",
         "report_week",
@@ -3875,7 +3875,7 @@
     {
       "file": "xclusiv_newbuilding_orders_series.csv",
       "target_metric": "Newbuilding reported contracts & orders",
-      "rows": 1437,
+      "rows": 1448,
       "columns": [
         "issue_date",
         "report_week",
@@ -3895,7 +3895,7 @@
     {
       "file": "xclusiv_newbuilding_prices_series.csv",
       "target_metric": "Indicative newbuilding prices ()",
-      "rows": 2466,
+      "rows": 2475,
       "columns": [
         "issue_date",
         "report_week",
@@ -3909,7 +3909,7 @@
     {
       "file": "xclusiv_sales_series.csv",
       "target_metric": "Secondhand sales transactions ()",
-      "rows": 5884,
+      "rows": 5903,
       "columns": [
         "issue_date",
         "report_week",
@@ -3932,7 +3932,7 @@
     {
       "file": "xclusiv_secondhand_series.csv",
       "target_metric": "Dry bulk & tanker secondhand price matrix ()",
-      "rows": 8892,
+      "rows": 8924,
       "columns": [
         "issue_date",
         "report_week",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 720685,
+  "total_master_stacked_rows": 720787,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 720685,
+  "total_stacked_rows": 720787,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 720990,
+  "total_rows_extracted": 721092,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -4095,7 +4095,7 @@
     "signal_reports_metadata.csv": 475,
     "signal_vessel_counts_series.csv": 120,
     "singletons_sales_series.csv": 46,
-    "ssy_capesize_index_series.csv": 938,
+    "ssy_capesize_index_series.csv": 940,
     "ssy_capesize_index_time_series.csv": 541,
     "ssy_route_rates_series.csv": 5410,
     "star_asia_5y_history_series.csv": 820,
@@ -4110,14 +4110,14 @@
     "star_asia_snp_sales_series.csv": 3854,
     "star_asia_tc_rates_series.csv": 999,
     "star_asia_valuation_matrix_series.csv": 2640,
-    "xclusiv_baltic_indices_series.csv": 1918,
-    "xclusiv_demo_sales_series.csv": 637,
-    "xclusiv_demolition_series.csv": 2192,
-    "xclusiv_freight_benchmarks_series.csv": 3829,
-    "xclusiv_macro_bunkers_series.csv": 1096,
-    "xclusiv_newbuilding_orders_series.csv": 1437,
-    "xclusiv_newbuilding_prices_series.csv": 2466,
-    "xclusiv_sales_series.csv": 5884,
-    "xclusiv_secondhand_series.csv": 8892
+    "xclusiv_baltic_indices_series.csv": 1925,
+    "xclusiv_demo_sales_series.csv": 638,
+    "xclusiv_demolition_series.csv": 2200,
+    "xclusiv_freight_benchmarks_series.csv": 3838,
+    "xclusiv_macro_bunkers_series.csv": 1100,
+    "xclusiv_newbuilding_orders_series.csv": 1448,
+    "xclusiv_newbuilding_prices_series.csv": 2475,
+    "xclusiv_sales_series.csv": 5903,
+    "xclusiv_secondhand_series.csv": 8924
   }
 }

@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3015,
-      "untracked_bytes": 2297543152
+      "untracked_files": 3020,
+      "untracked_bytes": 2298708863
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,26 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/carriers/2026/carriers_21_12_2026_carriers_sales_purchase_market_report_week_51.md",
+      "bytes": 8935,
+      "sha256": "bbec3e7585167aea5a057e54eb1659f0dd3d38f202aa82ae2c24b75216e63b3c"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ssy/2026/ssy_21_12_2026_ssy_atlantic_capesize_index_21_december_2026.md",
+      "bytes": 3137,
+      "sha256": "e7b9b1d205f7ea3bc6202feafbad5924a3ed4e91e4a88c67d83d9ae76ef1e671"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/ssy/2026/ssy_21_12_2026_ssy_pacific_capesize_index_21_december_2026.md",
+      "bytes": 3117,
+      "sha256": "c1bb9e7b7840f49eb77d4178351e277bb082c1e1e2c254e5cf94a6dafb2f014e"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/xclusiv/2026/xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.md",
+      "bytes": 24081,
+      "sha256": "c6fa4c6d912c13305a2f703a38b157a4f41badc0ffac05acf8a2b0fd26035172"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -15116,6 +15136,11 @@
       "path": "corpus/01-brokers/xclusiv/2026/xclusiv_22_09_2026_xclusiv_shipbrokers_weekly_21st_september_2026.pdf",
       "bytes": 1825129,
       "sha256": "ef0c8095f666657b720f699dff28ea2e7849f0e4419cac64265ad61b0e91dd9f"
+    },
+    {
+      "path": "corpus/01-brokers/xclusiv/2026/xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf",
+      "bytes": 1126441,
+      "sha256": "0fd3ebb3faaf5317b3dfb62b6acadeac9beea403e5a8c428fd558f26ba9841c9"
     },
     {
       "path": "corpus/01-brokers/xclusiv/2026/xclusiv_29_09_2026_xclusiv_shipbrokers_weekly_28th_september_2026.pdf",
