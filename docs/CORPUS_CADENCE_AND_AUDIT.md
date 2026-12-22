@@ -470,7 +470,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-21`
-- **Latest Ingested Document:** `2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-21_mmi-daily-iron-ore-index-report-december-21-2026_io20261221-en_b10557d6febe.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-21_mmi-daily-iron-ore-index-report-december_io20261221-en.md)
 - **Raw Corpus Inventory:** 3,632 PDFs
@@ -486,7 +486,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/clarksons`](../data/extracted/md/clarksons)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2021-07-02` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_clarksons-hellas-snp-weekly-23_weekly-sales-18th-december-2026_805a62ab40cc.pdf` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
+- **Latest Ingested Document:** `2026-12-18_clarksons-hellas-snp-weekly-23.html` (Status: **SUPERSEDED (new issues arrive via corpus/01-brokers/clarksons (since 2026-08; last issue on this channel 2026-07-31))**)
 - **Sample Ingested Report (Corpus):** [`2026-12-22_dassault-systemes-and-hanwha-ocean-to-develop-ai-for-shipbuilding.html`](../corpus/02-hellenic/shipbuilding/2026/2026-12-22_dassault-systemes-and-hanwha-ocean-to-develop-ai-for-shipbuilding.html)
 - **Sample Extracted Markdown (Digest):** [`clarksons_23_10_2026_clarksons_hellas_snp_weekly.md`](../data/extracted/md/clarksons/2026/clarksons_23_10_2026_clarksons_hellas_snp_weekly.md)
 - **Raw Corpus Inventory:** 1,059 PDFs, 409 HTML files, 180 Images
@@ -534,7 +534,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/breakwave`](../data/extracted/md/breakwave)
 - **Publication Cadence:** Weekly (Tuesday) & Daily Insights (Expected day: Tuesday / Daily)
 - **Coverage Span:** `2018-07-03` to `2026-12-22`
-- **Latest Ingested Document:** `2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity.html` (Status: **CURRENT (0d)**)
+- **Latest Ingested Document:** `2026-12-22_Breakwave_Dry_Bulk.pdf` (Status: **CURRENT (0d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_Breakwave_Tankers.pdf`](../corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-15_Breakwave_Tankers.md`](../data/extracted/md/breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.md)
 - **Raw Corpus Inventory:** 318 PDFs, 3,336 HTML files, 15,288 Images, 3,307 Native Markdown files
@@ -653,7 +653,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_W51_bulk-report-week-51_dry.html` (Status: **CURRENT (4d)**)
+- **Latest Ingested Document:** `2026-12-18_W51_tanker-report-week-51_tanker.html` (Status: **CURRENT (4d)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,104 HTML files, 2,284 Native Markdown files

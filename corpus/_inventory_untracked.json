@@ -7,13 +7,13 @@
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4058,
-      "untracked_bytes": 2389112823
+      "untracked_files": 4057,
+      "untracked_bytes": 2389108169
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 18,
-      "untracked_bytes": 3009704
+      "untracked_files": 9,
+      "untracked_bytes": 2035986
     },
     {
       "path": "corpus/04-poten",
@@ -31973,11 +31973,6 @@
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
     },
     {
-      "path": "corpus/02-hellenic/shipbuilding/2026/2026-12-22_dassault-systemes-and-hanwha-ocean-to-develop-ai-for-shipbuilding.html",
-      "bytes": 4654,
-      "sha256": "89a6fa0dad9f29c0999e9b8c357995762c046b0f44962b667d024ea64933a4fe"
-    },
-    {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
       "bytes": 281932,
       "sha256": "0db2cd828fc5c85fb04441500539139dbb97119240edcf5805064b8fd2d3ef9c"
@@ -35413,31 +35408,6 @@
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
     },
     {
-      "path": "corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf",
-      "bytes": 516411,
-      "sha256": "28827f4c80f9d8e11132c7e8ba9902599b2f34a99e02e64937a4f7bcadabcb96"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-22_12222026db-reportj88uy.html",
-      "bytes": 6260,
-      "sha256": "3cae03f8f0d50d1807fe18778e28c5283c020d42c96f6c656d3ba1243bba10a1"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-22_12222026db-reportj88uy.md",
-      "bytes": 4736,
-      "sha256": "6e59f442de39c26e696072eae05791e89b1715c8f50d4d2ff2b08352e5ac7232"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity.html",
-      "bytes": 7979,
-      "sha256": "c9215f458f19a39497c2797ef806a4183ed6bea3fc4990540126a854f9d5aa67"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity.md",
-      "bytes": 5839,
-      "sha256": "2bf26eec96184a961b039d0c13b4ae034ff36623fbe38aed2adbacbd653bbcd7"
-    },
-    {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
       "bytes": 69365,
       "sha256": "9848c9a3aaba37a9e84f8cd2263fff62c7771135c466216f51114381d1621e5f"
@@ -35481,26 +35451,6 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-22_12222026db-reportj88uy_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_007188f95f4d.png",
-      "bytes": 77437,
-      "sha256": "6abf9bf0e25830740bb72a61cead130c44678fbae3f7acbd92960a0db52c91ce"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-22_12222026db-reportj88uy_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_621886203ac6.png",
-      "bytes": 31467,
-      "sha256": "1ce2042364391e7973f9404a89677feb7fc6d2708225e475870faf2b29007fcc"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-22_12222026db-reportj88uy_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8e152837e293.png",
-      "bytes": 167178,
-      "sha256": "903defa6796ffe485538af80ba57d2f928d06f23914bb6701ff40b14fdcf7b0a"
-    },
-    {
-      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity_img_b322-image-0-1797614218676_fe6b0032cd96.jpeg",
-      "bytes": 156411,
-      "sha256": "d3ee3c694bf2473c3dbdd51119e238447cee39d50f7304d968d664ec58d88883"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",
