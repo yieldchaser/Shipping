@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 15:09:56Z",
+  "updated_at": "2026-12-22 17:08:53Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1199,7 +1199,7 @@
     {
       "file": "breakwave_fundamentals_series.csv",
       "target_metric": "Dry Bulk and Tanker supply/demand fundamentals, vessel orders, and freight rate indicators",
-      "rows": 3470,
+      "rows": 3482,
       "columns": [
         "issue_date",
         "sector",
@@ -1214,7 +1214,7 @@
     {
       "file": "breakwave_insights_metadata.csv",
       "target_metric": "Breakwave Insights articles catalog, image references, tags, and full text metadata",
-      "rows": 3305,
+      "rows": 3307,
       "columns": [
         "issue_date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 720787,
+  "total_master_stacked_rows": 720801,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 720787,
+  "total_stacked_rows": 720801,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 721092,
+  "total_rows_extracted": 721106,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -3982,8 +3982,8 @@
     "best_oasis_demolition_series.csv": 902,
     "best_oasis_exchange_rates_series.csv": 179,
     "best_oasis_market_commentary_series.csv": 1084,
-    "breakwave_fundamentals_series.csv": 3470,
-    "breakwave_insights_metadata.csv": 3305,
+    "breakwave_fundamentals_series.csv": 3482,
+    "breakwave_insights_metadata.csv": 3307,
     "carriers_bda_series.csv": 426,
     "carriers_bspa_series.csv": 871,
     "carriers_demolition_series.csv": 175,

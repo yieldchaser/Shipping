@@ -3469,3 +3469,15 @@ issue_date,sector,category,metric,ytd_value,yoy_change,source_file
 2026-12-15,tankers,Freight Rates,"Suezmax West Africa-Europe, USD/ton",54.76,194.0%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
 2026-12-15,tankers,Freight Rates,"VLCC Middle East-Asia, USD/ton",117.02,643.9%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
 2026-12-15,tankers,Supply,Tanker Fleet,740.9 mdwt,4.7%,corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf
+2026-12-22,drybulk,Demand,Australia Iron Ore Exports,785mt,2.5%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,Brazil Iron Ore Exports,334mt,-2.2%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,China Coal Imports,433mt,0.3%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,China Iron Ore Imports,1171mt,2.7%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,China Iron Ore Inventories,157mt,8.2%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,China Soybean Imports,100mt,-4.0%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,China Steel Inventories,3.0mt,-4.4%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Demand,China Steel Production,864mt,-3.1%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Freight Rates,"Baltic Dry Index, Average","2,670",59.1%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Freight Rates,"Capesize Spot Rates, Average","34,486",62.6%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Freight Rates,"Panamax Spot rates, Average","18,745",40.1%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
+2026-12-22,drybulk,Supply,Dry Bulk Fleet,1109 mdwt,4.1%,corpus/03-breakwave/drybulk/2026/2026-12-22_Breakwave_Dry_Bulk.pdf
