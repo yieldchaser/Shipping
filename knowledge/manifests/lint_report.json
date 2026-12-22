@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:22:57Z",
+  "generated_at": "2026-12-22T22:59:26Z",
   "current_date": "2026-12-22",
   "warning_count": 7,
   "high_severity_count": 1,
@@ -213,15 +213,15 @@
             "latest_date": "2026-12-18"
           },
           {
-            "source": "hellenic",
-            "avg_tone_score": 0.5,
+            "source": "breakwave_insights",
+            "avg_tone_score": 0.54,
             "dominant_tone": "constructive",
             "doc_count": 6,
             "latest_date": "2026-12-22"
           },
           {
-            "source": "breakwave_insights",
-            "avg_tone_score": 0.54,
+            "source": "hellenic",
+            "avg_tone_score": 0.62,
             "dominant_tone": "constructive",
             "doc_count": 6,
             "latest_date": "2026-12-22"

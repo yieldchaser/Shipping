@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T17:27:26Z",
+ "generated_at": "2026-12-22T23:02:13Z",
  "compiler_version": 2,
  "count": 106,
  "files": [
@@ -386,7 +386,7 @@
    "path": "knowledge/chunks/hellenic_iron_ore_2026.jsonl",
    "stem": "hellenic_iron_ore_2026",
    "year": 2026,
-   "bytes": 17711104
+   "bytes": 17745847
   },
   {
    "file": "hellenic_shipbuilding.jsonl",
@@ -442,7 +442,7 @@
    "path": "knowledge/chunks/hellenic_shipbuilding_2026.jsonl",
    "stem": "hellenic_shipbuilding_2026",
    "year": 2026,
-   "bytes": 1615253
+   "bytes": 1616567
   },
   {
    "file": "hellenic_tanker_charter.jsonl",
