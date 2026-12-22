@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-21T22:01:50.592071+00:00",
+  "updated_at_utc": "2026-12-22T03:01:14.245445+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -15,8 +15,8 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 14.5471,
-      "netAssets": 29822145.24,
+      "navPrice": 14.4817,
+      "netAssets": 29688089.15,
       "sharesOutstanding": 2050040
     },
     "BWET": {
@@ -32,9 +32,9 @@
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 628.8323,
-      "netAssets": 75522758.32,
-      "sharesOutstanding": 120100
+      "navPrice": 646.5783,
+      "netAssets": 80886945.79,
+      "sharesOutstanding": 125100
     }
   }
 }
