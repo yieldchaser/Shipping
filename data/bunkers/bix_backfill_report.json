@@ -1,55 +1,55 @@
 {
   "archive": {
-    "date_max": "2026-12-21",
+    "date_max": "2026-12-22",
     "date_min": "2025-09-09",
-    "distinct_obs_dates": 331,
-    "new_keys_added": 0,
+    "distinct_obs_dates": 332,
+    "new_keys_added": 12,
     "prior_history_rows": 4965,
-    "total_rows": 4965
+    "total_rows": 4977
   },
   "pages": [
     {
-      "date_max": "2026-12-21",
-      "date_min": "2025-12-23",
+      "date_max": null,
+      "date_min": null,
       "index_code": "BIX_World",
-      "obs_days": 256,
-      "rows": 768,
+      "obs_days": 0,
+      "rows": 0,
       "url": "https://www.bunkerindex.com/indices/world.php"
     },
     {
-      "date_max": "2026-12-21",
-      "date_min": "2025-12-23",
+      "date_max": "2026-12-22",
+      "date_min": "2025-12-24",
       "index_code": "BIX_World3",
       "obs_days": 256,
       "rows": 768,
       "url": "https://www.bunkerindex.com/indices/world-3.php"
     },
     {
-      "date_max": "2026-12-21",
-      "date_min": "2025-12-23",
+      "date_max": "2026-12-22",
+      "date_min": "2025-12-24",
       "index_code": "BIX_Americas",
       "obs_days": 256,
       "rows": 768,
       "url": "https://www.bunkerindex.com/indices/region.php?r=21&n=americas"
     },
     {
-      "date_max": "2026-12-21",
-      "date_min": "2025-12-23",
+      "date_max": "2026-12-22",
+      "date_min": "2025-12-24",
       "index_code": "BIX_APAC",
       "obs_days": 256,
       "rows": 768,
       "url": "https://www.bunkerindex.com/indices/region.php?r=7&n=apac"
     },
     {
-      "date_max": "2026-12-21",
-      "date_min": "2025-12-23",
+      "date_max": "2026-12-22",
+      "date_min": "2025-12-24",
       "index_code": "BIX_EMEA",
       "obs_days": 256,
       "rows": 768,
       "url": "https://www.bunkerindex.com/indices/region.php?r=11&n=emea"
     }
   ],
-  "rows": 3840,
+  "rows": 3072,
   "status": "ok",
   "written": true
 }

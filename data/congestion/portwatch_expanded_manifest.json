@@ -16,19 +16,19 @@
       "bytes": 54234
     },
     "port_calls_daily_expanded.csv": {
-      "rows": 672749,
-      "bytes": 76538340
+      "rows": 687246,
+      "bytes": 78207973
     },
     "port_calls_daily_expanded.parquet": {
-      "rows": 672749,
-      "bytes": 11013329
+      "rows": 687246,
+      "bytes": 11238214
     }
   },
-  "rows": 0,
+  "rows": 14497,
   "ports_ingested": 2071,
-  "max_date": "2026-12-11",
+  "max_date": "2026-12-18",
   "min_date": "2026-01-01",
   "mode": "refresh",
-  "elapsed_s": 16.1,
-  "generated_utc": "2026-12-17 11:59 UTC"
+  "elapsed_s": 21.2,
+  "generated_utc": "2026-12-23 12:47 UTC"
 }
