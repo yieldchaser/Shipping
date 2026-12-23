@@ -6,7 +6,7 @@ categories:
 - insights
 document_count: 110
 evidence_count: 250
-generated_at: '2026-12-22T22:55:58Z'
+generated_at: '2026-12-23T17:19:41Z'
 latest_evidence_date: '2026-12-22'
 page_type: topic_wiki
 related_topics:

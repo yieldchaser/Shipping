@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:55:16Z",
+  "generated_at": "2026-12-23T17:18:33Z",
   "counts": {
     "breakwave": {
       "drybulk": 217,
@@ -18,13 +18,13 @@
     "hellenic": {
       "dry_charter": 291,
       "tanker_charter": 289,
-      "iron_ore": 1264,
+      "iron_ore": 1265,
       "vessel_valuations": 275,
-      "demolition": 845,
+      "demolition": 846,
       "shipbuilding": 410
     },
     "broker_reports": {
-      "broker_report": 338
+      "broker_report": 340
     },
     "poten": {
       "tankers": 11

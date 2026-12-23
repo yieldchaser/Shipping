@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T22:59:26Z",
-  "current_date": "2026-12-22",
+  "generated_at": "2026-12-23T17:24:32Z",
+  "current_date": "2026-12-23",
   "warning_count": 7,
   "high_severity_count": 1,
   "status_counts": {
@@ -21,7 +21,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 84 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 85 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -29,7 +29,7 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 84,
+        "age_days": 85,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,
