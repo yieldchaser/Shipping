@@ -5019,3 +5019,23 @@ issue_date,report_week,category,indicator,latest_value,prior_value,wow_change_pc
 2026-12-15,50,Currencies,$ INDEX,105.51,105.67,0.6%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
 2026-12-15,50,Commodities,Brent,84.8,91.6,-7.4%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
 2026-12-15,50,Commodities,WTI,77.2,83.2,-7.2%,intermodal_16_12_2026_intermodal_weekly_market_report_week_50_2026_broker_s_insi.pdf
+2026-12-22,51,Bonds,10year US Bond,4.979,4.971,2.0%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,S&P 500,7301.33,7196.6,3.3%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,Nasdaq,27826.76,27406.3,5.8%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,Dow Jones,49574.63,48973.79,1.2%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,FTSE 100,10684.84,10596.25,-1.0%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,FTSE All-Share UK,5759.8,5712.31,-0.8%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,CAC40,8154.31,8074.45,-0.9%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,Xetra Dax,25464.88,25175.51,0.6%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,Nikkei,60482.35,59765.96,5.1%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,Hang Seng,22006.64,21872.67,-1.0%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Stock Indices,DJ US Maritime,409.66,406.74,0.3%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,€ / $,1.07,1.07,-1.1%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,£ / $,1.28,1.28,-1.2%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,$ / ¥,161.78,161.51,0.2%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,$ / NoK,9.99,10.02,0.4%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,Yuan / $,6.7,6.71,0.3%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,Won / $,1343.03,1339.85,1.4%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Currencies,$ INDEX,106.29,106.05,0.7%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Commodities,Brent,90.0,84.8,6.1%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf
+2026-12-22,51,Commodities,WTI,81.3,77.2,5.3%,intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf

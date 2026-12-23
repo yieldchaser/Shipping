@@ -3,12 +3,12 @@
     {
       "path": "corpus/01-brokers",
       "untracked_files": 3017,
-      "untracked_bytes": 2299655727
+      "untracked_bytes": 2297667685
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4062,
-      "untracked_bytes": 2393447177
+      "untracked_files": 4057,
+      "untracked_bytes": 2389108169
     },
     {
       "path": "corpus/03-breakwave",
@@ -47,6 +47,16 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/banchero_costa/2026/banchero_costa_23_12_2026_banchero_costa_weekly_market_report_week_51_2026.md",
+      "bytes": 98198,
+      "sha256": "e5e1056d85802514443b7620b0de6149e6499c81ecb90797243d3aa937d08ef9"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/intermodal/2026/intermodal_23_12_2026_intermodal_weekly_market_report_week_51_2026_broker_s_insi.md",
+      "bytes": 26335,
+      "sha256": "18ee7f8a5bc1bd8af0f7655fade8fc041d0817e00e944bc9ae889fa89853feaf"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -4928,11 +4938,6 @@
       "sha256": "9a74ca876decbce3ddf24b3c93750fcce021120acf744cee31cb6c40ec30fcf0"
     },
     {
-      "path": "corpus/01-brokers/banchero_costa/2026/banchero_costa_2026_W51_Bancosta-Weekly-2026-51.pdf",
-      "bytes": 923943,
-      "sha256": "60545ef8ed65e81119cd411f21af1375b77ffff4d9d07c768fd1275837b2e82f"
-    },
-    {
       "path": "corpus/01-brokers/banchero_costa/2026/bancosta_30_09_2026_banchero_costa_weekly_market_report_week_39_2026.pdf",
       "bytes": 993374,
       "sha256": "0dbbac20e4046b218997739ca53aab2378103d23210e2626f5042fe7f1501fd9"
@@ -9296,11 +9301,6 @@
       "path": "corpus/01-brokers/intermodal/2026/intermodal_2026_W39_Intermodal-Report-Week-39-2026.pdf",
       "bytes": 1161262,
       "sha256": "e07199afa132b266e6e5b98421d9eca1d140489247e44c1f79a1df2619bb74e9"
-    },
-    {
-      "path": "corpus/01-brokers/intermodal/2026/intermodal_2026_W51_Intermodal-Report-Week-51-2026.pdf",
-      "bytes": 1188632,
-      "sha256": "ecf58c329d1d85f6321454f18a90112b3c6fcf49968d539ee6017315a6746675"
     },
     {
       "path": "corpus/01-brokers/intermodal/2026/intermodal_23_09_2026_intermodal_weekly_market_report_week_38_2026_broker_s_insi.pdf",
@@ -20598,16 +20598,6 @@
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/2026/2026-12-22_mmi-daily-iron-ore-index-report-december-22-2026.html",
-      "bytes": 4181,
-      "sha256": "4c8b9cf00f7a0598e46ad28109f8673942233c0aa69b582d3d72f46700ee35b4"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/2026/assets/2026-12-22_mmi-daily-iron-ore-index-report-december-22-2026_22122026chinese324_f9eba5aff8c5.jpg",
-      "bytes": 187008,
-      "sha256": "7d5b285ad8b099657dd2e51e4eb1110ba167f2ed67a2dc8b5c715510d3cc41f3"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2021/2021-07-14_MMi-Daily-Iron-Ore-Report-for-July-14th-2021_compressed.pdf",
       "bytes": 1106014,
       "sha256": "b82a5abf0415bdb8da87e942ca7a69caa92b9e22ff1373ec591775898b1b0aa3"
@@ -30603,11 +30593,6 @@
       "sha256": "085783c8c669fb306d0af2d31c697d8b9dffadec1da9d3e6822025ac6cbfda11"
     },
     {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026-12-22_mmi-daily-iron-ore-index-report-december-22-2026_io20261222-en_4d585a4d9986.pdf",
-      "bytes": 2072544,
-      "sha256": "998215d165e16adebdd6aadfb7b984da4b85bcd16f11086961ba91640c4cf87f"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-01-05_MMi-Daily-Iron-Ore-Report-for-5th-January-2026.pdf",
       "bytes": 339968,
       "sha256": "1a82662470772a13b5d44b34fe680717d9d0088aa09350a3bee101e1e4ef4223"
@@ -31996,16 +31981,6 @@
       "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-10-02_mmi-daily-iron-ore-index-report-october-_iron_ore_daily_20261002_en.pdf",
       "bytes": 1163474,
       "sha256": "ff8b0cf9c998338c0c353efa18b29ea97dafe5742813937e73ef1c0b357a924a"
-    },
-    {
-      "path": "corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-22_mmi-daily-iron-ore-index-report-december_io20261222-en..pdf",
-      "bytes": 2072544,
-      "sha256": "998215d165e16adebdd6aadfb7b984da4b85bcd16f11086961ba91640c4cf87f"
-    },
-    {
-      "path": "corpus/02-hellenic/shipbuilding/2026/2026-12-22_breakwave-dry-bulk-shipping-report-12-22-2026.html",
-      "bytes": 2731,
-      "sha256": "2f2a39d3c6e15c3447e1befbd123fa7e65c63dabd581bf9bf636f2c6085d09d6"
     },
     {
       "path": "corpus/02-hellenic/shipbuilding/breakwave_pdfs/2021-07-07_BreakwaveJuly62021Report.pdf",
