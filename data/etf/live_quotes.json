@@ -1,40 +1,40 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-23T19:57:38.628420+00:00",
+  "updated_at_utc": "2026-12-23T23:56:05.289412+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
-      "price": 14.92,
+      "price": 14.83,
       "previous_close": 14.85,
-      "change": 0.07,
-      "change_percent": 0.4714,
+      "change": -0.02,
+      "change_percent": -0.1347,
       "regular_market_day_high": 15.0,
       "regular_market_day_low": 14.43,
-      "regular_market_volume": 21265,
-      "market_time_utc": "2026-12-23T19:40:31+00:00",
+      "regular_market_volume": 22981,
+      "market_time_utc": "2026-12-23T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 14.8833,
-      "netAssets": 30511290.24,
+      "navPrice": 14.8829,
+      "netAssets": 30510533.82,
       "sharesOutstanding": 2050040
     },
     "BWET": {
       "symbol": "BWET",
-      "price": 726.7,
+      "price": 725.32,
       "previous_close": 718.76,
-      "change": 7.94,
-      "change_percent": 1.1047,
+      "change": 6.56,
+      "change_percent": 0.9127,
       "regular_market_day_high": 741.29,
       "regular_market_day_low": 719.05,
-      "regular_market_volume": 54680,
-      "market_time_utc": "2026-12-23T19:37:50+00:00",
+      "regular_market_volume": 58258,
+      "market_time_utc": "2026-12-23T21:00:00+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",
-      "navPrice": 653.7339,
-      "netAssets": 81782104.67,
-      "sharesOutstanding": 125100
+      "navPrice": 707.2986,
+      "netAssets": 84946564.02,
+      "sharesOutstanding": 120100
     }
   }
 }
