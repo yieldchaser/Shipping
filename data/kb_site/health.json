@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22 12:30:55.234904",
+ "generated_utc": "2026-12-23 12:05:53.345433",
  "schema": "market_health_v2",
  "as_of": {
   "segments": {
@@ -94,11 +94,11 @@
     "capesize": "2026-12-16",
     "panamax": "2026-12-16",
     "supramax": "2026-12-16",
-    "handysize": "2026-12-21",
+    "handysize": "2026-12-22",
     "vlcc": "2026-12-21",
     "suezmax": "2026-12-21",
-    "aframax": "2026-12-21",
-    "mr_clean": "2026-12-21",
+    "aframax": "2026-12-22",
+    "mr_clean": "2026-12-22",
     "lng": "2026-12-16",
     "vlgc": "2026-12-16",
     "container": "2026-12-17"
@@ -107,11 +107,11 @@
     "capesize": "2026-12-16",
     "panamax": "2026-12-16",
     "supramax": "2026-12-16",
-    "handysize": "2026-12-21",
+    "handysize": "2026-12-22",
     "vlcc": "2026-12-21",
     "suezmax": "2026-12-21",
-    "aframax": "2026-12-21",
-    "mr_clean": "2026-12-21",
+    "aframax": "2026-12-22",
+    "mr_clean": "2026-12-22",
     "lng": "2026-12-16",
     "vlgc": "2026-12-16",
     "container": "2026-12-17"
@@ -127,14 +127,14 @@
     "mr_clean": "2026-12-16"
    },
    "asset_values": {
-    "capesize": "2026-12-16",
-    "panamax": "2026-12-16",
-    "supramax": "2026-12-16",
-    "handysize": "2026-12-16",
-    "vlcc": "2026-12-16",
-    "suezmax": "2026-12-16",
-    "aframax": "2026-12-16",
-    "mr_clean": "2026-12-16"
+    "capesize": "2026-12-23",
+    "panamax": "2026-12-23",
+    "supramax": "2026-12-23",
+    "handysize": "2026-12-23",
+    "vlcc": "2026-12-23",
+    "suezmax": "2026-12-23",
+    "aframax": "2026-12-23",
+    "mr_clean": "2026-12-23"
    },
    "demand_flow": {
     "capesize": "2026-11",
@@ -166,16 +166,16 @@
     "container": "2026-12-04"
    },
    "supply": {
-    "capesize": "2026-12-22",
-    "panamax": "2026-12-22",
-    "supramax": "2026-12-22",
-    "handysize": "2026-12-22",
-    "vlcc": "2026-12-22",
-    "suezmax": "2026-12-22",
-    "aframax": "2026-12-22",
-    "mr_clean": "2026-12-22",
-    "lng": "2026-12-22",
-    "vlgc": "2026-12-22"
+    "capesize": "2026-12-23",
+    "panamax": "2026-12-23",
+    "supramax": "2026-12-23",
+    "handysize": "2026-12-23",
+    "vlcc": "2026-12-23",
+    "suezmax": "2026-12-23",
+    "aframax": "2026-12-23",
+    "mr_clean": "2026-12-23",
+    "lng": "2026-12-23",
+    "vlgc": "2026-12-23"
    }
   }
  },
@@ -214,7 +214,7 @@
     "orderbook_to_fleet_pct": 13.1,
     "active_vessel_count": 1703,
     "vessel_class": "Capesize",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -258,7 +258,7 @@
     "asset_values": {
      "value": 99.4,
      "week": "2026-12-18",
-     "as_of": "2026-12-16",
+     "as_of": "2026-12-23",
      "source_path": "data/derived/vessel_valuations.csv",
      "series": "category S&P, tenor DRY-5, class Capesize + Capesize (Japanese) (tenor DRY-5-JP) after 2026-02-04",
      "method": "5y-old secondhand value USD m; weekly last obs; legacy series chained to the Japanese-built quote because both are identical on the overlap date 2026-02-04 (value 65.0)",
@@ -2863,7 +2863,7 @@
     "orderbook_to_fleet_pct": 6.5,
     "active_vessel_count": 2992,
     "vessel_class": "Panamax / Kamsarmax",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -2907,7 +2907,7 @@
     "asset_values": {
      "value": 99.4,
      "week": "2026-12-18",
-     "as_of": "2026-12-16",
+     "as_of": "2026-12-23",
      "source_path": "data/derived/vessel_valuations.csv",
      "series": "category S&P, tenor DRY-5, class Kamsarmax + Kamsarmax (Japanese) (tenor DRY-5-JP) after 2026-02-04",
      "method": "5y-old secondhand value USD m; weekly last obs; legacy series chained to the Japanese-built quote because both are identical on the overlap date 2026-02-04 (value 32.5)",
@@ -5496,7 +5496,7 @@
     "orderbook_to_fleet_pct": 7.7,
     "active_vessel_count": 4133,
     "vessel_class": "Supramax / Ultramax",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -5540,7 +5540,7 @@
     "asset_values": {
      "value": 99.6,
      "week": "2026-12-18",
-     "as_of": "2026-12-16",
+     "as_of": "2026-12-23",
      "source_path": "data/derived/vessel_valuations.csv",
      "series": "category S&P, tenor DRY-5, class Ultramax + Ultramax (Japanese) (tenor DRY-5-JP) after 2026-02-04",
      "method": "5y-old secondhand value USD m; weekly last obs; legacy series chained to the Japanese-built quote because both are identical on the overlap date 2026-02-04 (value 32.5)",
@@ -8093,14 +8093,14 @@
   },
   "handysize": {
    "label": "Handysize",
-   "score": 65.9,
+   "score": 70.2,
    "regime": "Firm",
-   "score_4w_chg": -10.4,
+   "score_4w_chg": -6.1,
    "pillars": {
-    "spot_momentum": 60.3,
-    "rate_level": 87.1,
+    "spot_momentum": 57.1,
+    "rate_level": 86.5,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 88.1,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -8116,24 +8116,24 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "supply_snapshot": {
     "orderbook_to_fleet_pct": 2.3,
     "active_vessel_count": 3404,
     "vessel_class": "Handysize",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 60.3,
+     "value": 57.1,
      "week": "2026-12-25",
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source_path": "data/indices/handysize_historical.csv",
      "series": "BHSI index (col Index)",
      "method": "mean of two percentiles: 4-week and 13-week % rate change, each ranked vs the preceding 520 weekly values (current excluded)",
@@ -8145,9 +8145,9 @@
      }
     },
     "rate_level": {
-     "value": 87.1,
+     "value": 86.5,
      "week": "2026-12-25",
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source_path": "data/indices/handysize_historical.csv",
      "series": "BHSI index (col Index)",
      "method": "percentile of the latest weekly (Friday, last obs) value vs the preceding 520 weekly values (current excluded; strict less-than rank; min min(156, max(52, n/2)) obs); weekly = last obs of each Friday-ending week",
@@ -8163,8 +8163,13 @@
      "note": "No value at the as-of week (source series missing, stale or history too short)."
     },
     "asset_values": {
-     "value": null,
-     "note": "No value at the as-of week (source series missing, stale or history too short)."
+     "value": 88.1,
+     "week": "2026-12-25",
+     "as_of": "2026-12-23",
+     "source_path": "data/derived/vessel_valuations.csv",
+     "series": "category S&P, tenor DRY-5, class Handysize + Handysize (Japanese) (tenor DRY-5-JP) after 2026-02-04",
+     "method": "5y-old secondhand value USD m; weekly last obs; legacy series chained to the Japanese-built quote because both are identical on the overlap date 2026-02-04 (value 27.0)",
+     "spliced_at": "2026-02-04"
     },
     "supply": {
      "value": null,
@@ -8189,7 +8194,6 @@
    },
    "pillar_notes": {
     "term_structure": "No value at the as-of week (source series missing, stale or history too short).",
-    "asset_values": "No value at the as-of week (source series missing, stale or history too short).",
     "supply": "No orderbook/fleet time series exists in data/ (only point-in-time registry snapshots), so no own-history percentile can be computed and no threshold is invented; see supply_snapshot for the orderbook/fleet % as reported.",
     "demand_flow": "No handysize-specific monthly cargo flow in data/cargo (minor-bulk and Argentina grain series are too short or not mapped to a size); not scored.",
     "broker_sentiment": "No broker sentiment rows for this segment in data/kb_site/sentiment.json."
@@ -8713,7 +8717,7 @@
      74.7,
      73.1,
      70.4,
-     65.9
+     70.2
     ],
     "pillars": {
      "spot_momentum": [
@@ -8974,7 +8978,7 @@
       72.4,
       73.4,
       64.3,
-      60.3
+      57.1
      ],
      "rate_level": [
       93.6,
@@ -9234,7 +9238,7 @@
       87.1,
       87.7,
       87.5,
-      87.1
+      86.5
      ],
      "term_structure": [
       null,
@@ -9754,7 +9758,7 @@
       89.8,
       89.2,
       88.7,
-      null
+      88.1
      ],
      "supply": [
       null,
@@ -10801,14 +10805,14 @@
   },
   "vlcc": {
    "label": "Vlcc",
-   "score": 45.9,
-   "regime": "Soft",
-   "score_4w_chg": -29.0,
+   "score": 59.1,
+   "regime": "Neutral",
+   "score_4w_chg": -15.7,
    "pillars": {
     "spot_momentum": 6.1,
     "rate_level": 96.7,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 98.8,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -10824,16 +10828,16 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "supply_snapshot": {
     "orderbook_to_fleet_pct": 23.6,
     "active_vessel_count": 1070,
     "vessel_class": "VLCC",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -10871,8 +10875,12 @@
      "note": "No value at the as-of week (source series missing, stale or history too short)."
     },
     "asset_values": {
-     "value": null,
-     "note": "No value at the as-of week (source series missing, stale or history too short)."
+     "value": 98.8,
+     "week": "2026-12-25",
+     "as_of": "2026-12-23",
+     "source_path": "data/derived/vessel_valuations.csv",
+     "series": "category S&P, tenor WET-5, class VLCC",
+     "method": "5y-old secondhand value USD m; weekly last obs"
     },
     "supply": {
      "value": null,
@@ -10897,7 +10905,6 @@
    },
    "pillar_notes": {
     "term_structure": "No value at the as-of week (source series missing, stale or history too short).",
-    "asset_values": "No value at the as-of week (source series missing, stale or history too short).",
     "supply": "No orderbook/fleet time series exists in data/ (only point-in-time registry snapshots), so no own-history percentile can be computed and no threshold is invented; see supply_snapshot for the orderbook/fleet % as reported.",
     "demand_flow": "Only partial crude flows exist (Brazil crude monthly, US crude weekly EIA); a one- or two-exporter proxy is not a defensible VLCC demand measure; not scored.",
     "broker_sentiment": "No broker sentiment rows for this segment in data/kb_site/sentiment.json."
@@ -11427,7 +11434,7 @@
      71.8,
      76.5,
      65.0,
-     45.9
+     59.1
     ],
     "pillars": {
      "spot_momentum": [
@@ -12480,7 +12487,7 @@
       99.4,
       99.2,
       99.0,
-      null
+      98.8
      ],
      "supply": [
       null,
@@ -13539,14 +13546,14 @@
   },
   "suezmax": {
    "label": "Suezmax",
-   "score": 50.9,
+   "score": 63.0,
    "regime": "Neutral",
-   "score_4w_chg": -19.9,
+   "score_4w_chg": -7.8,
    "pillars": {
     "spot_momentum": 18.1,
     "rate_level": 96.0,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 99.2,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -13562,16 +13569,16 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "supply_snapshot": {
     "orderbook_to_fleet_pct": 21.8,
     "active_vessel_count": 783,
     "vessel_class": "Suezmax",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -13609,8 +13616,12 @@
      "note": "No value at the as-of week (source series missing, stale or history too short)."
     },
     "asset_values": {
-     "value": null,
-     "note": "No value at the as-of week (source series missing, stale or history too short)."
+     "value": 99.2,
+     "week": "2026-12-25",
+     "as_of": "2026-12-23",
+     "source_path": "data/derived/vessel_valuations.csv",
+     "series": "category S&P, tenor WET-5, class Suezmax",
+     "method": "5y-old secondhand value USD m; weekly last obs"
     },
     "supply": {
      "value": null,
@@ -13635,7 +13646,6 @@
    },
    "pillar_notes": {
     "term_structure": "No value at the as-of week (source series missing, stale or history too short).",
-    "asset_values": "No value at the as-of week (source series missing, stale or history too short).",
     "supply": "No orderbook/fleet time series exists in data/ (only point-in-time registry snapshots), so no own-history percentile can be computed and no threshold is invented; see supply_snapshot for the orderbook/fleet % as reported.",
     "demand_flow": "Only partial crude flows exist (Brazil crude monthly, US crude weekly EIA); a one- or two-exporter proxy is not a defensible Suezmax demand measure; not scored.",
     "broker_sentiment": "No broker sentiment rows for this segment in data/kb_site/sentiment.json."
@@ -14165,7 +14175,7 @@
      73.8,
      85.5,
      69.7,
-     50.9
+     63.0
     ],
     "pillars": {
      "spot_momentum": [
@@ -15218,7 +15228,7 @@
       99.8,
       99.6,
       99.4,
-      null
+      99.2
      ],
      "supply": [
       null,
@@ -16277,14 +16287,14 @@
   },
   "aframax": {
    "label": "Aframax",
-   "score": 55.3,
-   "regime": "Neutral",
-   "score_4w_chg": -25.1,
+   "score": 65.2,
+   "regime": "Firm",
+   "score_4w_chg": -15.2,
    "pillars": {
-    "spot_momentum": 27.2,
-    "rate_level": 96.9,
+    "spot_momentum": 24.5,
+    "rate_level": 96.4,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 99.2,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -16300,24 +16310,24 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "supply_snapshot": {
     "orderbook_to_fleet_pct": 12.4,
     "active_vessel_count": 1375,
     "vessel_class": "Aframax / LR2",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 27.2,
+     "value": 24.5,
      "week": "2026-12-25",
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source_path": "data/derived/fearnleys_tanker_routes_daily.json",
      "series": "TANK_AFRAMAX_CBS_USG (Worldscale)",
      "method": "mean of two percentiles: 4-week and 13-week % rate change, each ranked vs the preceding 520 weekly values (current excluded)",
@@ -16329,9 +16339,9 @@
      }
     },
     "rate_level": {
-     "value": 96.9,
+     "value": 96.4,
      "week": "2026-12-25",
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source_path": "data/derived/fearnleys_tanker_routes_daily.json",
      "series": "TANK_AFRAMAX_CBS_USG (Worldscale)",
      "method": "percentile of the latest weekly (Friday, last obs) value vs the preceding 520 weekly values (current excluded; strict less-than rank; min min(156, max(52, n/2)) obs); weekly = last obs of each Friday-ending week",
@@ -16347,8 +16357,12 @@
      "note": "No value at the as-of week (source series missing, stale or history too short)."
     },
     "asset_values": {
-     "value": null,
-     "note": "No value at the as-of week (source series missing, stale or history too short)."
+     "value": 99.2,
+     "week": "2026-12-25",
+     "as_of": "2026-12-23",
+     "source_path": "data/derived/vessel_valuations.csv",
+     "series": "category S&P, tenor WET-5, class Aframax / LR2",
+     "method": "5y-old secondhand value USD m; weekly last obs"
     },
     "supply": {
      "value": null,
@@ -16373,7 +16387,6 @@
    },
    "pillar_notes": {
     "term_structure": "No value at the as-of week (source series missing, stale or history too short).",
-    "asset_values": "No value at the as-of week (source series missing, stale or history too short).",
     "supply": "No orderbook/fleet time series exists in data/ (only point-in-time registry snapshots), so no own-history percentile can be computed and no threshold is invented; see supply_snapshot for the orderbook/fleet % as reported.",
     "demand_flow": "Only partial crude flows exist (Brazil crude monthly, US crude weekly EIA); a one- or two-exporter proxy is not a defensible Aframax demand measure; not scored.",
     "broker_sentiment": "No broker sentiment rows for this segment in data/kb_site/sentiment.json."
@@ -16903,7 +16916,7 @@
      82.2,
      87.2,
      78.4,
-     55.3
+     65.2
     ],
     "pillars": {
      "spot_momentum": [
@@ -17167,7 +17180,7 @@
       97.9,
       87.0,
       55.6,
-      27.2
+      24.5
      ],
      "rate_level": [
       45.5,
@@ -17430,7 +17443,7 @@
       98.7,
       98.2,
       97.1,
-      96.9
+      96.4
      ],
      "term_structure": [
       null,
@@ -17956,7 +17969,7 @@
       99.8,
       99.6,
       99.4,
-      null
+      99.2
      ],
      "supply": [
       null,
@@ -19015,14 +19028,14 @@
   },
   "mr_clean": {
    "label": "Mr Clean",
-   "score": 75.1,
+   "score": 79.9,
    "regime": "Firm",
-   "score_4w_chg": -1.1,
+   "score_4w_chg": 3.7,
    "pillars": {
-    "spot_momentum": 69.4,
-    "rate_level": 99.2,
+    "spot_momentum": 66.0,
+    "rate_level": 98.8,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 99.2,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -19038,24 +19051,24 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "supply_snapshot": {
     "orderbook_to_fleet_pct": 10.5,
     "active_vessel_count": 2097,
     "vessel_class": "MR2 Product Tanker",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 69.4,
+     "value": 66.0,
      "week": "2026-12-25",
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source_path": "data/indices/cleantanker_historical.csv",
      "series": "Baltic clean tanker index (col Index)",
      "method": "mean of two percentiles: 4-week and 13-week % rate change, each ranked vs the preceding 520 weekly values (current excluded)",
@@ -19067,9 +19080,9 @@
      }
     },
     "rate_level": {
-     "value": 99.2,
+     "value": 98.8,
      "week": "2026-12-25",
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source_path": "data/indices/cleantanker_historical.csv",
      "series": "Baltic clean tanker index (col Index)",
      "method": "percentile of the latest weekly (Friday, last obs) value vs the preceding 520 weekly values (current excluded; strict less-than rank; min min(156, max(52, n/2)) obs); weekly = last obs of each Friday-ending week",
@@ -19085,8 +19098,12 @@
      "note": "No value at the as-of week (source series missing, stale or history too short)."
     },
     "asset_values": {
-     "value": null,
-     "note": "No value at the as-of week (source series missing, stale or history too short)."
+     "value": 99.2,
+     "week": "2026-12-25",
+     "as_of": "2026-12-23",
+     "source_path": "data/derived/vessel_valuations.csv",
+     "series": "category S&P, tenor WET-5, class MR",
+     "method": "5y-old secondhand value USD m; weekly last obs"
     },
     "supply": {
      "value": null,
@@ -19111,7 +19128,6 @@
    },
    "pillar_notes": {
     "term_structure": "No value at the as-of week (source series missing, stale or history too short).",
-    "asset_values": "No value at the as-of week (source series missing, stale or history too short).",
     "supply": "No orderbook/fleet time series exists in data/ (only point-in-time registry snapshots), so no own-history percentile can be computed and no threshold is invented; see supply_snapshot for the orderbook/fleet % as reported.",
     "demand_flow": "No clean product flow series in data/cargo; not scored.",
     "broker_sentiment": "No broker sentiment rows for this segment in data/kb_site/sentiment.json."
@@ -19635,7 +19651,7 @@
      81.9,
      85.8,
      83.6,
-     75.1
+     79.9
     ],
     "pillars": {
      "spot_momentum": [
@@ -19896,7 +19912,7 @@
       69.0,
       79.3,
       71.9,
-      69.4
+      66.0
      ],
      "rate_level": [
       68.4,
@@ -20156,7 +20172,7 @@
       99.4,
       99.8,
       99.4,
-      99.2
+      98.8
      ],
      "term_structure": [
       null,
@@ -20676,7 +20692,7 @@
       99.8,
       99.6,
       99.4,
-      null
+      99.2
      ],
      "supply": [
       null,
@@ -21755,7 +21771,7 @@
     "orderbook_to_fleet_pct": 27.2,
     "active_vessel_count": 983,
     "vessel_class": "LNG Carrier",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -24493,7 +24509,7 @@
     "orderbook_to_fleet_pct": 35.5,
     "active_vessel_count": 495,
     "vessel_class": "VLGC (Very Large Gas Carrier)",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_path": "data/supply/merchant_fleet_summary.json",
     "note": "snapshot, not scored (no history to rank against)"
    },
@@ -28383,14 +28399,14 @@
   },
   "dry_bulk": {
    "label": "Dry Bulk",
-   "score": 65.9,
+   "score": 70.2,
    "regime": "Firm",
-   "score_4w_chg": 2.2,
+   "score_4w_chg": 6.5,
    "pillars": {
-    "spot_momentum": 60.3,
-    "rate_level": 87.1,
+    "spot_momentum": 57.1,
+    "rate_level": 86.5,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 88.1,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -28406,10 +28422,10 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "aggregate": {
     "method": "score = weighted mean of member segment scores (weights renormalised over members with a score); pillars shown are the same weighted mean of member pillar percentiles, descriptive only - the score is not recomputed from them because members cover different pillars",
@@ -28418,41 +28434,47 @@
       "segment": "handysize",
       "weight": 0.1,
       "effective_weight": 1.0,
-      "score": 65.9,
-      "n_pillars": 3
+      "score": 70.2,
+      "n_pillars": 4
      }
     ],
-    "recomputed_score": 65.9,
-    "member_pillars_weighted_mean": 3.0
+    "recomputed_score": 70.2,
+    "member_pillars_weighted_mean": 4.0
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 60.3,
+     "value": 57.1,
      "week": "2026-12-25",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
      "members": [
       "handysize"
      ],
-     "as_of": "2026-12-21"
+     "as_of": "2026-12-22"
     },
     "rate_level": {
-     "value": 87.1,
+     "value": 86.5,
      "week": "2026-12-25",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
      "members": [
       "handysize"
      ],
-     "as_of": "2026-12-21"
+     "as_of": "2026-12-22"
     },
     "term_structure": {
      "value": null,
      "note": "No member segment has this pillar."
     },
     "asset_values": {
-     "value": null,
-     "note": "No member segment has this pillar."
+     "value": 88.1,
+     "week": "2026-12-25",
+     "method": "weighted mean of member pillar percentiles (members with this pillar)",
+     "source_path": "member segments (see their pillar_info)",
+     "members": [
+      "handysize"
+     ],
+     "as_of": "2026-12-23"
     },
     "supply": {
      "value": null,
@@ -28479,7 +28501,6 @@
    },
    "pillar_notes": {
     "term_structure": "No member segment has this pillar.",
-    "asset_values": "No member segment has this pillar.",
     "supply": "No member segment has this pillar.",
     "demand_flow": "No member segment has this pillar.",
     "broker_sentiment": "No member segment has this pillar."
@@ -29009,7 +29030,7 @@
      63.8,
      63.0,
      64.1,
-     65.9
+     70.2
     ],
     "pillars": {
      "spot_momentum": [
@@ -29273,7 +29294,7 @@
       34.4,
       38.2,
       39.5,
-      60.3
+      57.1
      ],
      "rate_level": [
       90.8,
@@ -29536,7 +29557,7 @@
       87.7,
       88.4,
       87.5,
-      87.1
+      86.5
      ],
      "term_structure": [
       null,
@@ -30062,7 +30083,7 @@
       98.8,
       98.6,
       98.4,
-      null
+      88.1
      ],
      "demand_flow": [
       76.3,
@@ -30858,14 +30879,14 @@
   },
   "tanker": {
    "label": "Tanker",
-   "score": 55.3,
-   "regime": "Neutral",
-   "score_4w_chg": -20.2,
+   "score": 65.8,
+   "regime": "Firm",
+   "score_4w_chg": -9.7,
    "pillars": {
-    "spot_momentum": 27.0,
-    "rate_level": 97.1,
+    "spot_momentum": 25.7,
+    "rate_level": 96.9,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 99.1,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -30881,10 +30902,10 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "aggregate": {
     "method": "score = weighted mean of member segment scores (weights renormalised over members with a score); pillars shown are the same weighted mean of member pillar percentiles, descriptive only - the score is not recomputed from them because members cover different pillars",
@@ -30893,37 +30914,37 @@
       "segment": "vlcc",
       "weight": 0.3,
       "effective_weight": 0.3,
-      "score": 45.9,
-      "n_pillars": 3
+      "score": 59.1,
+      "n_pillars": 4
      },
      {
       "segment": "suezmax",
       "weight": 0.25,
       "effective_weight": 0.25,
-      "score": 50.9,
-      "n_pillars": 3
+      "score": 63.0,
+      "n_pillars": 4
      },
      {
       "segment": "aframax",
       "weight": 0.25,
       "effective_weight": 0.25,
-      "score": 55.3,
-      "n_pillars": 3
+      "score": 65.2,
+      "n_pillars": 4
      },
      {
       "segment": "mr_clean",
       "weight": 0.2,
       "effective_weight": 0.2,
-      "score": 75.1,
-      "n_pillars": 3
+      "score": 79.9,
+      "n_pillars": 4
      }
     ],
-    "recomputed_score": 55.3,
-    "member_pillars_weighted_mean": 3.0
+    "recomputed_score": 65.8,
+    "member_pillars_weighted_mean": 4.0
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 27.0,
+     "value": 25.7,
      "week": "2026-12-25",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
@@ -30936,7 +30957,7 @@
      "as_of": "2026-12-21"
     },
     "rate_level": {
-     "value": 97.1,
+     "value": 96.9,
      "week": "2026-12-25",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
@@ -30953,8 +30974,17 @@
      "note": "No member segment has this pillar."
     },
     "asset_values": {
-     "value": null,
-     "note": "No member segment has this pillar."
+     "value": 99.1,
+     "week": "2026-12-25",
+     "method": "weighted mean of member pillar percentiles (members with this pillar)",
+     "source_path": "member segments (see their pillar_info)",
+     "members": [
+      "vlcc",
+      "suezmax",
+      "aframax",
+      "mr_clean"
+     ],
+     "as_of": "2026-12-23"
     },
     "supply": {
      "value": null,
@@ -30984,7 +31014,6 @@
    },
    "pillar_notes": {
     "term_structure": "No member segment has this pillar.",
-    "asset_values": "No member segment has this pillar.",
     "supply": "No member segment has this pillar.",
     "demand_flow": "No member segment has this pillar.",
     "broker_sentiment": "No member segment has this pillar."
@@ -31514,7 +31543,7 @@
      76.9,
      83.3,
      73.3,
-     55.3
+     65.8
     ],
     "pillars": {
      "spot_momentum": [
@@ -31778,7 +31807,7 @@
       66.4,
       71.1,
       34.2,
-      27.0
+      25.7
      ],
      "rate_level": [
       42.1,
@@ -32041,7 +32070,7 @@
       98.2,
       98.3,
       97.3,
-      97.1
+      96.9
      ],
      "term_structure": [
       null,
@@ -32567,7 +32596,7 @@
       99.7,
       99.5,
       99.3,
-      null
+      99.1
      ],
      "broker_sentiment": [
       57.7,
@@ -34795,14 +34824,14 @@
   },
   "all_shipping": {
    "label": "All Shipping",
-   "score": 60.6,
-   "regime": "Neutral",
-   "score_4w_chg": -4.0,
+   "score": 68.0,
+   "regime": "Firm",
+   "score_4w_chg": 3.3,
    "pillars": {
-    "spot_momentum": 43.7,
-    "rate_level": 92.1,
+    "spot_momentum": 41.4,
+    "rate_level": 91.7,
     "term_structure": null,
-    "asset_values": null,
+    "asset_values": 93.6,
     "supply": null,
     "demand_flow": null,
     "broker_sentiment": null,
@@ -34818,10 +34847,10 @@
     "broker_sentiment": 0.05,
     "positioning": 0.05
    },
-   "n_pillars": 3,
+   "n_pillars": 4,
    "n_pillars_total": 8,
-   "coverage": "low",
-   "n_missing_pillars": 5,
+   "coverage": "ok",
+   "n_missing_pillars": 4,
    "week": "2026-12-25",
    "aggregate": {
     "method": "score = weighted mean of member segment scores (weights renormalised over members with a score); pillars shown are the same weighted mean of member pillar percentiles, descriptive only - the score is not recomputed from them because members cover different pillars",
@@ -34830,23 +34859,23 @@
       "segment": "dry_bulk",
       "weight": 4,
       "effective_weight": 0.5,
-      "score": 65.9,
-      "n_pillars": 3
+      "score": 70.2,
+      "n_pillars": 4
      },
      {
       "segment": "tanker",
       "weight": 4,
       "effective_weight": 0.5,
-      "score": 55.3,
-      "n_pillars": 3
+      "score": 65.8,
+      "n_pillars": 4
      }
     ],
-    "recomputed_score": 60.6,
-    "member_pillars_weighted_mean": 3.0
+    "recomputed_score": 68.0,
+    "member_pillars_weighted_mean": 4.0
    },
    "pillar_info": {
     "spot_momentum": {
-     "value": 43.7,
+     "value": 41.4,
      "week": "2026-12-25",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
@@ -34857,7 +34886,7 @@
      "as_of": "2026-12-21"
     },
     "rate_level": {
-     "value": 92.1,
+     "value": 91.7,
      "week": "2026-12-25",
      "method": "weighted mean of member pillar percentiles (members with this pillar)",
      "source_path": "member segments (see their pillar_info)",
@@ -34872,8 +34901,15 @@
      "note": "No member segment has this pillar."
     },
     "asset_values": {
-     "value": null,
-     "note": "No member segment has this pillar."
+     "value": 93.6,
+     "week": "2026-12-25",
+     "method": "weighted mean of member pillar percentiles (members with this pillar)",
+     "source_path": "member segments (see their pillar_info)",
+     "members": [
+      "dry_bulk",
+      "tanker"
+     ],
+     "as_of": "2026-12-23"
     },
     "supply": {
      "value": null,
@@ -34901,7 +34937,6 @@
    },
    "pillar_notes": {
     "term_structure": "No member segment has this pillar.",
-    "asset_values": "No member segment has this pillar.",
     "supply": "No member segment has this pillar.",
     "demand_flow": "No member segment has this pillar.",
     "broker_sentiment": "No member segment has this pillar."
@@ -35431,7 +35466,7 @@
      64.1,
      67.2,
      64.1,
-     60.6
+     68.0
     ],
     "pillars": {
      "spot_momentum": [
@@ -35695,7 +35730,7 @@
       47.1,
       51.4,
       38.1,
-      43.7
+      41.4
      ],
      "rate_level": [
       66.8,
@@ -35958,7 +35993,7 @@
       83.1,
       83.6,
       83.6,
-      92.1
+      91.7
      ],
      "term_structure": [
       null,
@@ -36484,7 +36519,7 @@
       99.3,
       99.1,
       98.8,
-      null
+      93.6
      ],
      "demand_flow": [
       76.3,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-22T20:27:36.138863+00:00",
+  "generation_timestamp_utc": "2026-12-23T12:05:46.914091+00:00",
   "fund_symbol": "BDRY",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
   "holdings_snapshot_as_of_date": "2026-12-22",
@@ -20,16 +20,16 @@
     "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-22.csv",
     "expected_registry_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
     "computed_archive_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
-    "snapshot_content_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
-    "manifest_snapshot_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
+    "snapshot_content_sha256": "e595eb837fb653321450905a5e322c82f2e785283af35aaf1073ab22268ed510",
+    "manifest_snapshot_sha256": "e595eb837fb653321450905a5e322c82f2e785283af35aaf1073ab22268ed510",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 0,
+    "business_day_age": 1,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-22T20:27:36.138863+00:00"
+    "reference_time_utc": "2026-12-23T12:05:46.914091+00:00"
   },
   "baseline": {
     "as_of_date": "2026-12-22",

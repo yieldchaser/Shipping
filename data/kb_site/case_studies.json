@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22 12:31:36.677744",
+ "generated_utc": "2026-12-23 12:06:33.088957",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 109,
@@ -1198,8 +1198,8 @@
      "last_dir": 0.0
     },
     "Fearnleys Research": {
-     "n_units": 8,
-     "first_bull": null,
+     "n_units": 28,
+     "first_bull": "2026-05-28",
      "first_bear": "2026-01-29",
      "last_dir": -0.25
     },
@@ -2127,8 +2127,8 @@
      "last_dir": 0.75
     },
     "Fearnleys Research": {
-     "n_units": 114,
-     "first_bull": "2024-11-07",
+     "n_units": 103,
+     "first_bull": "2024-12-10",
      "first_bear": "2024-11-06",
      "last_dir": 0.25
     },
@@ -11156,9 +11156,9 @@
      "last_dir": -0.5
     },
     "Fearnleys Research": {
-     "n_units": 81,
-     "first_bull": "2026-07-31",
-     "first_bear": "2026-07-31",
+     "n_units": 67,
+     "first_bull": "2026-08-28",
+     "first_bear": "2026-08-28",
      "last_dir": -0.25
     },
     "Gibson": {

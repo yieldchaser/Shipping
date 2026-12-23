@@ -2,7 +2,7 @@
 window.SCENARIO_SNAPSHOTS = {
   bdry: {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-22T20:27:36.138863+00:00",
+  "generation_timestamp_utc": "2026-12-23T12:05:46.914091+00:00",
   "fund_symbol": "BDRY",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
   "holdings_snapshot_as_of_date": "2026-12-22",
@@ -22,16 +22,16 @@ window.SCENARIO_SNAPSHOTS = {
     "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-22.csv",
     "expected_registry_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
     "computed_archive_sha256": "de96654447cc878b384977961368b6e5f299a33b3ad935342ff720d861619a18",
-    "snapshot_content_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
-    "manifest_snapshot_sha256": "9a09c6ad2418e204f20629c9615584f511573fc4ba4d2157323ed06f81ae8633",
+    "snapshot_content_sha256": "e595eb837fb653321450905a5e322c82f2e785283af35aaf1073ab22268ed510",
+    "manifest_snapshot_sha256": "e595eb837fb653321450905a5e322c82f2e785283af35aaf1073ab22268ed510",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 0,
+    "business_day_age": 1,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-22T20:27:36.138863+00:00"
+    "reference_time_utc": "2026-12-23T12:05:46.914091+00:00"
   },
   "baseline": {
     "as_of_date": "2026-12-22",
@@ -215,7 +215,7 @@ window.SCENARIO_SNAPSHOTS = {
 },
   bwet: {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-22T20:27:36.138863+00:00",
+  "generation_timestamp_utc": "2026-12-23T12:05:46.983034+00:00",
   "fund_symbol": "BWET",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
   "holdings_snapshot_as_of_date": "2026-12-22",
@@ -235,16 +235,16 @@ window.SCENARIO_SNAPSHOTS = {
     "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-22.csv",
     "expected_registry_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
     "computed_archive_sha256": "c0c5dea6ad35bc5e378c152bf7d806e81949cd2d681e739be867fb42078fc5b1",
-    "snapshot_content_sha256": "38219852d6b3a5d99ab9c5bb40848ff58a354e1c93190f54224e4cd5bd1bca19",
-    "manifest_snapshot_sha256": "38219852d6b3a5d99ab9c5bb40848ff58a354e1c93190f54224e4cd5bd1bca19",
+    "snapshot_content_sha256": "54924f3c2bc617c349b2c8c10e8476f276040a0072cf4cda80e9b8b5962a7b80",
+    "manifest_snapshot_sha256": "54924f3c2bc617c349b2c8c10e8476f276040a0072cf4cda80e9b8b5962a7b80",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 0,
+    "business_day_age": 1,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-22T20:27:36.138863+00:00"
+    "reference_time_utc": "2026-12-23T12:05:46.983034+00:00"
   },
   "baseline": {
     "as_of_date": "2026-12-22",

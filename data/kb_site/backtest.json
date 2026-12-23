@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22 12:31:00.109477",
+ "generated_utc": "2026-12-23 12:05:58.079109",
  "method": "score vs forward rate returns since 2010; spearman rank corr; regime-bucket hit rates; score-quantile cut calibration; tilt read off sign of fwd13 rho",
  "horizons_weeks": [
   4,
@@ -427,7 +427,7 @@
    "first": "2011-10-14",
    "last": "2026-12-25",
    "spearman_fwd": {
-    "fwd4": 0.019,
+    "fwd4": 0.018,
     "fwd13": -0.15,
     "fwd26": -0.253
    },
@@ -507,7 +507,7 @@
       "decile": 9,
       "score_min": 75.9,
       "score_max": 99.5,
-      "mean_fwd13": 6.68,
+      "mean_fwd13": 6.65,
       "n": 78
      }
     ],
@@ -530,7 +530,7 @@
     {
      "regime": "Firm",
      "n": 130,
-     "mean_fwd": 1.02,
+     "mean_fwd": 1.0,
      "median_fwd": -0.85,
      "hit_rate": 49.2
     },
@@ -835,7 +835,7 @@
    "first": "2018-05-18",
    "last": "2026-12-25",
    "spearman_fwd": {
-    "fwd4": -0.267,
+    "fwd4": -0.268,
     "fwd13": -0.312,
     "fwd26": -0.404
    },
@@ -915,7 +915,7 @@
       "decile": 9,
       "score_min": 83.9,
       "score_max": 95.9,
-      "mean_fwd13": -20.2,
+      "mean_fwd13": -20.27,
       "n": 44
      }
     ],
@@ -931,7 +931,7 @@
     {
      "regime": "Expansion",
      "n": 66,
-     "mean_fwd": -7.93,
+     "mean_fwd": -7.97,
      "median_fwd": -20.83,
      "hit_rate": 34.8
     },
@@ -964,7 +964,7 @@
      "hit_rate": 77.8
     }
    ],
-   "playbook": "Historically, Soft scores saw the best fwd 13w returns (40.2% avg, 83% positive), while Expansion scores saw the worst (-7.9% avg, 35% positive). Expansion: fwd13w avg -7.9% hit 35% (n=66); Firm: fwd13w avg 19.8% hit 45% (n=113); Neutral: fwd13w avg 22.4% hit 53% (n=157); Soft: fwd13w avg 40.2% hit 83% (n=92); Distress: fwd13w avg 35.1% hit 78% (n=9)"
+   "playbook": "Historically, Soft scores saw the best fwd 13w returns (40.2% avg, 83% positive), while Expansion scores saw the worst (-8.0% avg, 35% positive). Expansion: fwd13w avg -8.0% hit 35% (n=66); Firm: fwd13w avg 19.8% hit 45% (n=113); Neutral: fwd13w avg 22.4% hit 53% (n=157); Soft: fwd13w avg 40.2% hit 83% (n=92); Distress: fwd13w avg 35.1% hit 78% (n=9)"
   },
   "mr_clean": {
    "n_weeks": 836,
@@ -972,7 +972,7 @@
    "last": "2026-12-25",
    "spearman_fwd": {
     "fwd4": -0.12,
-    "fwd13": -0.289,
+    "fwd13": -0.29,
     "fwd26": -0.336
    },
    "tilt": "mean-reversion",
@@ -1051,7 +1051,7 @@
       "decile": 9,
       "score_min": 80.8,
       "score_max": 96.7,
-      "mean_fwd13": -14.59,
+      "mean_fwd13": -14.63,
       "n": 83
      }
     ],
@@ -1067,7 +1067,7 @@
     {
      "regime": "Expansion",
      "n": 91,
-     "mean_fwd": -15.09,
+     "mean_fwd": -15.13,
      "median_fwd": -18.71,
      "hit_rate": 19.8
     },
@@ -1660,7 +1660,7 @@
       "decile": 9,
       "score_min": 78.1,
       "score_max": 92.6,
-      "mean_fwd13": -0.63,
+      "mean_fwd13": -0.64,
       "n": 83
      }
     ],
@@ -1676,7 +1676,7 @@
     {
      "regime": "Expansion",
      "n": 58,
-     "mean_fwd": -7.44,
+     "mean_fwd": -7.45,
      "median_fwd": -15.44,
      "hit_rate": 29.3
     },
@@ -1709,7 +1709,7 @@
      "hit_rate": 55.0
     }
    ],
-   "playbook": "Historically, Distress scores saw the best fwd 13w returns (38.7% avg, 55% positive), while Expansion scores saw the worst (-7.4% avg, 29% positive). Expansion: fwd13w avg -7.4% hit 29% (n=58); Firm: fwd13w avg 16.6% hit 44% (n=179); Neutral: fwd13w avg 18.7% hit 52% (n=248); Soft: fwd13w avg 30.6% hit 59% (n=202); Distress: fwd13w avg 38.7% hit 55% (n=140)"
+   "playbook": "Historically, Distress scores saw the best fwd 13w returns (38.7% avg, 55% positive), while Expansion scores saw the worst (-7.5% avg, 29% positive). Expansion: fwd13w avg -7.5% hit 29% (n=58); Firm: fwd13w avg 16.6% hit 44% (n=179); Neutral: fwd13w avg 18.7% hit 52% (n=248); Soft: fwd13w avg 30.6% hit 59% (n=202); Distress: fwd13w avg 38.7% hit 55% (n=140)"
   },
   "gas": {
    "n_weeks": 877,
@@ -1853,7 +1853,7 @@
    "last": "2026-12-25",
    "spearman_fwd": {
     "fwd4": 0.029,
-    "fwd13": 0.004,
+    "fwd13": 0.003,
     "fwd26": -0.013
    },
    "tilt": "weak",
