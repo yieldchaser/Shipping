@@ -4,13 +4,13 @@ source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 52
 date_range: "2026-12-23 to 2026-12-23"
-comments_count: 4
+comments_count: 7
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-23 12:45:06"
+generated_at: "2026-12-23 15:01:08"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 52, 2026
-*Coverage Period: 2026-12-23 to 2026-12-23 | Total Notes: 4*
+*Coverage Period: 2026-12-23 to 2026-12-23 | Total Notes: 7*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 52 (2026).
@@ -20,6 +20,20 @@ Institutional desk intelligence harvested directly from the Fearnleys Hasura Gra
 **Date:** 2026-12-23 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
 
 As we near the end of 2026, spot market sentiment remains strong in all regions with spot levels close to 50k/day on average. Australia sees a full house of miners with C5 West Australia at yesterday's levels in the high USD 15.9s and low USD 16s. Yesterday saw at least 12 fixtures from West Australia and today the Pacific is fixing at similar levels and a touch softer, with latest rumors saying that Rio took a Newcastlemax at mid USD 15s and a standard Cape at USD 15.7s for 1H January dates. In the Atlantic, similar bullish levels continue today after a handful of fixtures concluded on C3 Brazil/Qingdao in the low/mid USD 37s to mid 37s levels for mid January dates. Owners today seen offering in the USD 37-38.5 levels for Brazil end January and first half February dates, while charterers bid in the mid USD 36 levels. So far, we have seen one late January fixture this morning with Classic covering their 22-26 C3 stem around USD 37.6. In the North we saw a series of transatlantic fixtures conclude yesterday with an end December Narvik/Erdemir tender from Erdemir fixing around USD 21.25, and Mercuria covered ArcelorMittal's Port Cartier fronthaul to Qingdao around USD 50.75. FFAs are balanced this morning, predicting fairly flat levels going forward for the time being.
+
+---
+
+### Panamax Weekly Comment
+**Date:** 2026-12-23 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+
+The Panamax market eased into the holiday week, with the BPI drifting lower in most sessions as charterers stepped back and tonnage lengthened in both basins, even as the Capesize market moved the other way. In the Atlantic, the North remains the weakest area, with ample prompt tonnage against thin transatlantic demand and fronthaul cover leaning largely on US Gulf grain, whereas the South Atlantic is steadier for January arrivals on a leaner ballaster list, although narrower bid/offer spreads have yet to translate into firmer fixtures. The Pacific is broadly sideways: North Pacific grain continues to support early-January positions, Australia has flattened after a busy run of coal and grain cover, and Indonesia remains the soft spot as loadings slow and ballasters build. Our desks expect the index to hold broadly flat through the final pre-holiday prints, with early-January direction hinging on how quickly fresh cargo returns; the ECSA soybean season and port congestion offer support, but heavy Kamsarmax deliveries and a modestly backwardated forward curve argue for a cautious start to the year.
+
+---
+
+### Supramax Weekly Comment
+**Date:** 2026-12-23 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+
+The Handy market has been relatively stable despite the lack of fresh orders in the market. Owners have eased off their rates slightly but still tend to ballast west, towards USEC and NCSA rather than giving in to the charterers' lower bids. The Supra- and Ultramax has been broadly steady, and quite a few fixtures across both basins got concluded prior to the up coming festivities. The Indian Ocean remains very active but with a softer sentiment in all directions, including the MEG. The “hunt” for next year's period tonnages has started across all the segments, but the gap has remained between owners and charterers with limited fixtures.
 
 ---
 
@@ -50,7 +64,15 @@ A Christmas fixing spree as expected in the market with a bunch of fixtures done
 ---
 
 ## 3. Gas & LNG Markets
-*No dedicated gas/LNG commentary published this week.*
+### LNG Market Report
+**Date:** 2026-12-23 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+Those leaving their Christmas shopping to the last minute have been spared any great turmoil this week, with plentiful availability East and West offering easy pickings for those still active in the spot market ahead of the festive break.
+Returning Hormuz flows, Asia's ability to meet their need by other means and the EU's ban on Russian imports have left the Atlantic freight market somewhat one-dimensional. With limited fresh opportunities to absorb prompt tonnage, oversupply persists and rates remain under pressure, continuing the softer trend seen since early November. 
+
+East of Suez presents a contrasting picture, with rates holding for conventional trade amid tighter availability for Strait of Hormuz transits and renewed focus on regional risk premiums. These considerations are increasingly extending beyond traditional HRA boundaries, particularly where Gulf-loaded cargoes are transshipped further afield. While further incidents involving LNG carriers have been reported in recent days, the broader freight market has so far shown limited reaction, with trading activity continuing largely uninterrupted.
+
+---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
 *No dedicated S&P commentary published this week.*
