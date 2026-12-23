@@ -6,7 +6,7 @@ week: 47
 date_range: "2026-11-18 to 2026-11-20"
 comments_count: 9
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-23 15:01:08"
+generated_at: "2026-12-23 22:04:46"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 47, 2026

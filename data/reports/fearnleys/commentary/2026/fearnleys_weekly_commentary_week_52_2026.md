@@ -4,13 +4,13 @@ source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 52
 date_range: "2026-12-23 to 2026-12-23"
-comments_count: 7
+comments_count: 8
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-23 15:01:08"
+generated_at: "2026-12-23 22:04:46"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 52, 2026
-*Coverage Period: 2026-12-23 to 2026-12-23 | Total Notes: 7*
+*Coverage Period: 2026-12-23 to 2026-12-23 | Total Notes: 8*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 52 (2026).
@@ -75,4 +75,9 @@ East of Suez presents a contrasting picture, with rates holding for conventional
 ---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
-*No dedicated S&P commentary published this week.*
+### Chartering Weekly Comment
+**Date:** 2026-12-23 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+Following a significant decline in arbitrage economics, freight rates have come off substantially since last week, with the latest fixture concluded at around USD 210 H-C equivalent. We still have a relatively large amount of open tonnage for the 20-30 January window in the US, where we have seen about 5 spot fixtures concluded so far. At the time of writing a handful of live enquiries are circulating. However, with the festive period approaching, some owners may hold off on fixing given current low rate levels and uncertainty around market direction.
+
+---
