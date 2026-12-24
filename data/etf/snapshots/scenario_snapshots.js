@@ -2,44 +2,44 @@
 window.SCENARIO_SNAPSHOTS = {
   bdry: {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-24T12:13:26.952364+00:00",
+  "generation_timestamp_utc": "2026-12-24T20:04:49.067898+00:00",
   "fund_symbol": "BDRY",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
-  "holdings_snapshot_as_of_date": "2026-12-23",
+  "holdings_snapshot_as_of_date": "2026-12-24",
   "is_official_as_of_date": true,
   "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
   "source_urls": [
     "https://amplifyetfs.com/bdry-holdings/"
   ],
   "source_hashes": {
-    "expected_registry_sha256": "c466fb1d0cd5607ea601bef13ff9ce86862cbacccc44c977b42158c57dc8dea1",
-    "computed_archive_sha256": "c466fb1d0cd5607ea601bef13ff9ce86862cbacccc44c977b42158c57dc8dea1"
+    "expected_registry_sha256": "4495cef750f26bd710b4b162bc1870122504f8c3c49445011f071b43b93b4186",
+    "computed_archive_sha256": "4495cef750f26bd710b4b162bc1870122504f8c3c49445011f071b43b93b4186"
   },
   "provenance": {
     "official_source_url": "https://amplifyetfs.com/bdry-holdings/",
-    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-23.csv",
-    "raw_source_sha256": "cda87b2c2ef9028fb2903a5965198c5255da18af87a65c2af8b3da3b401a1d03",
-    "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-23.csv",
-    "expected_registry_sha256": "c466fb1d0cd5607ea601bef13ff9ce86862cbacccc44c977b42158c57dc8dea1",
-    "computed_archive_sha256": "c466fb1d0cd5607ea601bef13ff9ce86862cbacccc44c977b42158c57dc8dea1",
-    "snapshot_content_sha256": "a5f150d0d107f7f9d8ac22387f8c22378ee7253392625ce22bff8629a0fa9f94",
-    "manifest_snapshot_sha256": "a5f150d0d107f7f9d8ac22387f8c22378ee7253392625ce22bff8629a0fa9f94",
+    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-24.csv",
+    "raw_source_sha256": "ee33c4d184d99660ced33f6668a952468134237bfc886ff937a0566a91c8106d",
+    "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-24.csv",
+    "expected_registry_sha256": "4495cef750f26bd710b4b162bc1870122504f8c3c49445011f071b43b93b4186",
+    "computed_archive_sha256": "4495cef750f26bd710b4b162bc1870122504f8c3c49445011f071b43b93b4186",
+    "snapshot_content_sha256": "4c3d795e4de333df37eec1ab22a1b8026db82ef20b4cf61ad9ab66fcb5785306",
+    "manifest_snapshot_sha256": "4c3d795e4de333df37eec1ab22a1b8026db82ef20b4cf61ad9ab66fcb5785306",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 1,
+    "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-24T12:13:26.952364+00:00"
+    "reference_time_utc": "2026-12-24T20:04:49.067898+00:00"
   },
   "baseline": {
-    "as_of_date": "2026-12-23",
+    "as_of_date": "2026-12-24",
     "is_contemporaneous": true,
-    "total_nav_dollars": 30510533.82,
+    "total_nav_dollars": 30869624.03,
     "shares_outstanding": 2050040,
-    "nav_per_share": 14.8829,
-    "market_price": 14.85,
+    "nav_per_share": 15.0581,
+    "market_price": 14.83,
     "source_description": "Official Amplified Disclosures & CFTC Statements"
   },
   "positions": [
@@ -50,12 +50,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 135.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 43261.0,
+      "price": 43329.0,
       "product_code": "CWF / C5T (SGX), C5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 680",
       "route_class": "Capesize",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 5840235.0
+      "position_notional": 5849415.0
     },
     {
       "contract_name": "Capesize 5TC 180kt Timecharter Average M Jan 27",
@@ -64,12 +64,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 160.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 34571.0,
+      "price": 34836.0,
       "product_code": "CWF / C5T (SGX), C5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 680",
       "route_class": "Capesize",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 5531360.0
+      "position_notional": 5573760.0
     },
     {
       "contract_name": "Capesize 5TC 180kt Timecharter Average M Feb 27",
@@ -78,12 +78,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 160.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 28282.0,
+      "price": 28793.0,
       "product_code": "CWF / C5T (SGX), C5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 680",
       "route_class": "Capesize",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 4525120.0
+      "position_notional": 4606880.0
     },
     {
       "contract_name": "Capesize 5TC 180kt Timecharter Average M Mar 27",
@@ -92,12 +92,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 160.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 31896.0,
+      "price": 32154.0,
       "product_code": "CWF / C5T (SGX), C5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 680",
       "route_class": "Capesize",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 5103360.0
+      "position_notional": 5144640.0
     },
     {
       "contract_name": "Panamax 5TC FFA 82kt Timecharter Average M Dec 26",
@@ -106,54 +106,54 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 200.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 21646.0,
+      "price": 21650.0,
       "product_code": "P4T / P5T (SGX), P5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 681",
       "route_class": "Panamax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 4329200.0
+      "position_notional": 4330000.0
     },
     {
       "contract_name": "Panamax 5TC FFA 82kt Timecharter Average M Jan 27",
       "ticker": "P5TCM F27 FISF INDEX",
       "cusip": "P5TCM F27",
-      "lots": 210.0,
+      "lots": 215.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 18764.0,
+      "price": 19079.0,
       "product_code": "P4T / P5T (SGX), P5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 681",
       "route_class": "Panamax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 3940440.0
+      "position_notional": 4101985.0
     },
     {
       "contract_name": "Panamax 5TC FFA 82kt Timecharter Average M Feb 27",
       "ticker": "P5TCM G27 COMT INDEX",
       "cusip": "P5TCM G27",
-      "lots": 210.0,
+      "lots": 215.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 17596.0,
+      "price": 17921.0,
       "product_code": "P4T / P5T (SGX), P5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 681",
       "route_class": "Panamax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 3695160.0
+      "position_notional": 3853015.0
     },
     {
       "contract_name": "Panamax 5TC FFA 82kt Timecharter Average M Mar 27",
       "ticker": "P5TCM H27 GFII INDEX",
       "cusip": "P5TCM H27",
-      "lots": 210.0,
+      "lots": 215.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 19982.0,
+      "price": 20111.0,
       "product_code": "P4T / P5T (SGX), P5 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 681",
       "route_class": "Panamax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 4196220.0
+      "position_notional": 4323865.0
     },
     {
       "contract_name": "Supramax 58 TC FFA 58kt Timecharter Average M Dec 26",
@@ -162,97 +162,97 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 55.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 21871.0,
+      "price": 21857.0,
       "product_code": "S10 / S5T (SGX), S1 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 682",
       "route_class": "Supramax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 1202905.0
+      "position_notional": 1202135.0
     },
     {
       "contract_name": "Supramax 58 TC FFA 58kt Timecharter Average M Jan 27",
       "ticker": "S58FM F27 FISF INDEX",
       "cusip": "S58FM F27",
-      "lots": 45.0,
+      "lots": 50.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 18631.0,
+      "price": 18665.0,
       "product_code": "S10 / S5T (SGX), S1 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 682",
       "route_class": "Supramax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 838395.0
+      "position_notional": 933250.0
     },
     {
       "contract_name": "Supramax 58 TC FFA 58kt Timecharter Average M Feb 27",
       "ticker": "S58FM G27 GFII INDEX",
       "cusip": "S58FM G27",
-      "lots": 45.0,
+      "lots": 50.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 17147.0,
+      "price": 17583.0,
       "product_code": "S10 / S5T (SGX), S1 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 682",
       "route_class": "Supramax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 771615.0
+      "position_notional": 879150.0
     },
     {
       "contract_name": "Supramax 58 TC FFA 58kt Timecharter Average M Mar 27",
       "ticker": "S58FM H27 GFII INDEX",
       "cusip": "S58FM H27",
-      "lots": 45.0,
+      "lots": 50.0,
       "multiplier": 1.0,
       "multiplier_unit": "Calendar Day of Time Charter (1 USD/day)",
-      "price": 18633.0,
+      "price": 18754.0,
       "product_code": "S10 / S5T (SGX), S1 (CME)",
       "rulebook_ref": "SGX-DC Clearing Rules Chapter 8 / SGX Freight Product Manual; CME NYMEX Chapter 682",
       "route_class": "Supramax",
       "exchange": "SGX-DC (Singapore Exchange) / CME ClearPort / ICE Clear Europe",
-      "position_notional": 838485.0
+      "position_notional": 937700.0
     }
   ]
 },
   bwet: {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-24T12:13:26.999395+00:00",
+  "generation_timestamp_utc": "2026-12-24T20:04:49.067898+00:00",
   "fund_symbol": "BWET",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
-  "holdings_snapshot_as_of_date": "2026-12-23",
+  "holdings_snapshot_as_of_date": "2026-12-24",
   "is_official_as_of_date": true,
   "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
   "source_urls": [
     "https://amplifyetfs.com/bwet-holdings/"
   ],
   "source_hashes": {
-    "expected_registry_sha256": "575dd2d4251c23244183fed435bdd8a1bea70331d91caab17ed5f76f54f9bfde",
-    "computed_archive_sha256": "575dd2d4251c23244183fed435bdd8a1bea70331d91caab17ed5f76f54f9bfde"
+    "expected_registry_sha256": "11facdb4fff43f8c62133589f81569543bb6d00ba2fccd5ae21f20f02f885c71",
+    "computed_archive_sha256": "11facdb4fff43f8c62133589f81569543bb6d00ba2fccd5ae21f20f02f885c71"
   },
   "provenance": {
     "official_source_url": "https://amplifyetfs.com/bwet-holdings/",
-    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-23.csv",
-    "raw_source_sha256": "cda87b2c2ef9028fb2903a5965198c5255da18af87a65c2af8b3da3b401a1d03",
-    "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-23.csv",
-    "expected_registry_sha256": "575dd2d4251c23244183fed435bdd8a1bea70331d91caab17ed5f76f54f9bfde",
-    "computed_archive_sha256": "575dd2d4251c23244183fed435bdd8a1bea70331d91caab17ed5f76f54f9bfde",
-    "snapshot_content_sha256": "2784e4f39fa8fe912ff502f3086b7f942ab6fabe8afc6d37e8d065d5ab36edad",
-    "manifest_snapshot_sha256": "2784e4f39fa8fe912ff502f3086b7f942ab6fabe8afc6d37e8d065d5ab36edad",
+    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-24.csv",
+    "raw_source_sha256": "ee33c4d184d99660ced33f6668a952468134237bfc886ff937a0566a91c8106d",
+    "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-24.csv",
+    "expected_registry_sha256": "11facdb4fff43f8c62133589f81569543bb6d00ba2fccd5ae21f20f02f885c71",
+    "computed_archive_sha256": "11facdb4fff43f8c62133589f81569543bb6d00ba2fccd5ae21f20f02f885c71",
+    "snapshot_content_sha256": "40b6147a5d4f3ffeafb62a10e2ad8b217e483dc160c8766cc1a613ecdddc9404",
+    "manifest_snapshot_sha256": "40b6147a5d4f3ffeafb62a10e2ad8b217e483dc160c8766cc1a613ecdddc9404",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 1,
+    "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-24T12:13:26.999395+00:00"
+    "reference_time_utc": "2026-12-24T20:04:49.067898+00:00"
   },
   "baseline": {
-    "as_of_date": "2026-12-23",
+    "as_of_date": "2026-12-24",
     "is_contemporaneous": true,
-    "total_nav_dollars": 84946564.02,
-    "shares_outstanding": 120100,
-    "nav_per_share": 707.2986,
-    "market_price": 718.76,
+    "total_nav_dollars": 80409304.8,
+    "shares_outstanding": 110100,
+    "nav_per_share": 730.3297,
+    "market_price": 725.32,
     "source_description": "Official Amplified Disclosures & CFTC Statements"
   },
   "positions": [
@@ -263,12 +263,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 137.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 168.487,
+      "price": 168.88,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 23082719.0
+      "position_notional": 23136559.999999996
     },
     {
       "contract_name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
@@ -277,12 +277,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 170.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 146.505,
+      "price": 151.213,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 24905850.0
+      "position_notional": 25706210.0
     },
     {
       "contract_name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Feb 27",
@@ -291,12 +291,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 180.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 135.345,
+      "price": 139.051,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 24362100.0
+      "position_notional": 25029179.999999996
     },
     {
       "contract_name": "TD3C FFA 270kt Middle East Gulf to China USD/MT Mar 27",
@@ -305,12 +305,12 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 180.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 119.3,
+      "price": 120.475,
       "product_code": "TL (Monthly Futures), TLB (BALMO)",
       "rulebook_ref": "NYMEX Rulebook Chapter 684 (\"Freight Route TD3C (Baltic) Futures\")",
       "route_class": "VLCC",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 21474000.0
+      "position_notional": 21685500.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Dec 26",
@@ -319,54 +319,54 @@ window.SCENARIO_SNAPSHOTS = {
       "lots": 25.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 65.539,
+      "price": 65.209,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 1638475.0000000002
+      "position_notional": 1630225.0000000002
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Jan 27",
       "ticker": "DD20M F27 INDEX",
       "cusip": "DD20M F27",
-      "lots": 60.0,
+      "lots": 80.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 51.444,
+      "price": 55.444,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 3086640.0000000005
+      "position_notional": 4435520.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Feb 27",
       "ticker": "DD20M G27 INDEX",
       "cusip": "DD20M G27",
-      "lots": 55.0,
+      "lots": 90.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 41.709,
+      "price": 48.63,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 2293995.0000000005
+      "position_notional": 4376700.0
     },
     {
       "contract_name": "TD20 FFA 130kt West Africa to Continent USD/MT M Mar 27",
       "ticker": "DD20M H27 INDEX",
       "cusip": "DD20M H27",
-      "lots": 50.0,
+      "lots": 90.0,
       "multiplier": 1000.0,
       "multiplier_unit": "1,000 Metric Tons (MT) of Crude Oil Cargo",
-      "price": 35.336,
+      "price": 39.285,
       "product_code": "T2D (Monthly Futures), T2B (BALMO), T2M (Mini)",
       "rulebook_ref": "NYMEX Rulebook Chapter 944 (\"Freight Route TD20 (Baltic) Futures\")",
       "route_class": "Suezmax",
       "exchange": "NYMEX (New York Mercantile Exchange) / CME ClearPort",
-      "position_notional": 1766800.0
+      "position_notional": 3535649.9999999995
     }
   ]
 }
