@@ -1,73 +1,73 @@
 as_of_date,port,month_offset,contract_month,ifo380_usd,vlsfo_usd,mgo_usd,source
-2026-12-23,Rotterdam,1,2027-01,520.08,601.13,976.02,BunkerIndex_Forward
-2026-12-23,Busan,1,2027-01,588.59,752.62,983.04,BunkerIndex_Forward
-2026-12-23,Kaohsiung,1,2027-01,736.22,774.81,1048.24,BunkerIndex_Forward
-2026-12-23,Hong Kong,1,2027-01,622.36,771.92,988.05,BunkerIndex_Forward
-2026-12-23,Singapore,1,2027-01,543.72,744.9,981.03,BunkerIndex_Forward
-2026-12-23,Fujairah,1,2027-01,534.55,758.41,1315.57,BunkerIndex_Forward
-2026-12-23,Kaohsiung,2,2027-02,717.68,755.3,1042.81,BunkerIndex_Forward
-2026-12-23,Hong Kong,2,2027-02,606.69,752.48,982.93,BunkerIndex_Forward
-2026-12-23,Singapore,2,2027-02,530.03,726.14,975.95,BunkerIndex_Forward
-2026-12-23,Fujairah,2,2027-02,521.09,739.31,1308.75,BunkerIndex_Forward
-2026-12-23,Rotterdam,2,2027-02,506.98,585.99,970.96,BunkerIndex_Forward
-2026-12-23,Busan,2,2027-02,573.77,733.67,977.94,BunkerIndex_Forward
-2026-12-23,Rotterdam,3,2027-03,495.66,572.91,957.92,BunkerIndex_Forward
-2026-12-23,Busan,3,2027-03,560.96,717.29,964.81,BunkerIndex_Forward
-2026-12-23,Kaohsiung,3,2027-03,701.65,738.44,1028.8,BunkerIndex_Forward
-2026-12-23,Hong Kong,3,2027-03,593.14,735.68,969.73,BunkerIndex_Forward
-2026-12-23,Singapore,3,2027-03,518.19,709.93,962.84,BunkerIndex_Forward
-2026-12-23,Fujairah,3,2027-03,509.46,722.81,1291.17,BunkerIndex_Forward
-2026-12-23,Busan,4,2027-04,549.37,702.47,941.78,BunkerIndex_Forward
-2026-12-23,Kaohsiung,4,2027-04,687.16,723.18,1004.25,BunkerIndex_Forward
-2026-12-23,Hong Kong,4,2027-04,580.89,720.48,946.59,BunkerIndex_Forward
-2026-12-23,Singapore,4,2027-04,507.49,695.26,939.86,BunkerIndex_Forward
-2026-12-23,Fujairah,4,2027-04,498.93,707.87,1260.35,BunkerIndex_Forward
-2026-12-23,Rotterdam,4,2027-04,485.42,561.07,935.05,BunkerIndex_Forward
-2026-12-23,Rotterdam,5,2027-05,476.85,551.17,912.19,BunkerIndex_Forward
-2026-12-23,Busan,5,2027-05,539.67,690.07,918.75,BunkerIndex_Forward
-2026-12-23,Kaohsiung,5,2027-05,675.03,710.41,979.69,BunkerIndex_Forward
-2026-12-23,Hong Kong,5,2027-05,570.63,707.76,923.44,BunkerIndex_Forward
-2026-12-23,Singapore,5,2027-05,498.53,682.99,916.88,BunkerIndex_Forward
-2026-12-23,Fujairah,5,2027-05,490.12,695.37,1229.53,BunkerIndex_Forward
-2026-12-23,Hong Kong,6,2027-06,561.15,696.0,900.98,BunkerIndex_Forward
-2026-12-23,Singapore,6,2027-06,490.25,671.64,894.58,BunkerIndex_Forward
-2026-12-23,Fujairah,6,2027-06,481.98,683.82,1199.63,BunkerIndex_Forward
-2026-12-23,Rotterdam,6,2027-06,468.93,542.01,890.0,BunkerIndex_Forward
-2026-12-23,Busan,6,2027-06,530.7,678.6,896.41,BunkerIndex_Forward
-2026-12-23,Kaohsiung,6,2027-06,663.81,698.61,955.86,BunkerIndex_Forward
-2026-12-23,Kaohsiung,7,2027-07,653.05,687.29,936.22,BunkerIndex_Forward
-2026-12-23,Hong Kong,7,2027-07,552.06,684.72,882.46,BunkerIndex_Forward
-2026-12-23,Singapore,7,2027-07,482.3,660.75,876.19,BunkerIndex_Forward
-2026-12-23,Fujairah,7,2027-07,474.17,672.74,1174.97,BunkerIndex_Forward
-2026-12-23,Rotterdam,7,2027-07,461.33,533.23,871.71,BunkerIndex_Forward
-2026-12-23,Busan,7,2027-07,522.1,667.6,877.98,BunkerIndex_Forward
-2026-12-23,Fujairah,8,2027-08,466.69,662.13,1155.17,BunkerIndex_Forward
-2026-12-23,Rotterdam,8,2027-08,454.05,524.82,857.02,BunkerIndex_Forward
-2026-12-23,Busan,8,2027-08,513.86,657.07,863.18,BunkerIndex_Forward
-2026-12-23,Kaohsiung,8,2027-08,642.75,676.45,920.44,BunkerIndex_Forward
-2026-12-23,Hong Kong,8,2027-08,543.35,673.92,867.59,BunkerIndex_Forward
-2026-12-23,Singapore,8,2027-08,474.69,650.33,861.42,BunkerIndex_Forward
-2026-12-23,Fujairah,9,2027-09,459.6,652.07,1139.56,BunkerIndex_Forward
-2026-12-23,Rotterdam,9,2027-09,447.15,516.84,845.44,BunkerIndex_Forward
-2026-12-23,Busan,9,2027-09,506.06,647.09,851.52,BunkerIndex_Forward
-2026-12-23,Kaohsiung,9,2027-09,632.98,666.17,908.0,BunkerIndex_Forward
-2026-12-23,Hong Kong,9,2027-09,535.09,663.68,855.87,BunkerIndex_Forward
-2026-12-23,Singapore,9,2027-09,467.48,640.45,849.78,BunkerIndex_Forward
-2026-12-23,Rotterdam,10,2027-10,440.74,509.43,835.32,BunkerIndex_Forward
-2026-12-23,Busan,10,2027-10,498.8,637.81,841.33,BunkerIndex_Forward
-2026-12-23,Kaohsiung,10,2027-10,623.91,656.61,897.13,BunkerIndex_Forward
-2026-12-23,Hong Kong,10,2027-10,527.42,654.16,845.62,BunkerIndex_Forward
-2026-12-23,Singapore,10,2027-10,460.77,631.26,839.61,BunkerIndex_Forward
-2026-12-23,Fujairah,10,2027-10,453.01,642.71,1125.92,BunkerIndex_Forward
-2026-12-23,Busan,11,2027-11,492.15,629.3,825.36,BunkerIndex_Forward
-2026-12-23,Kaohsiung,11,2027-11,615.59,647.86,880.1,BunkerIndex_Forward
-2026-12-23,Hong Kong,11,2027-11,520.39,645.44,829.57,BunkerIndex_Forward
-2026-12-23,Singapore,11,2027-11,454.63,622.85,823.67,BunkerIndex_Forward
-2026-12-23,Fujairah,11,2027-11,446.97,634.14,1104.55,BunkerIndex_Forward
-2026-12-23,Rotterdam,11,2027-11,434.87,502.64,819.46,BunkerIndex_Forward
-2026-12-23,Kaohsiung,12,2027-12,607.88,639.75,861.18,BunkerIndex_Forward
-2026-12-23,Hong Kong,12,2027-12,513.87,637.36,811.74,BunkerIndex_Forward
-2026-12-23,Singapore,12,2027-12,448.94,615.05,805.97,BunkerIndex_Forward
-2026-12-23,Fujairah,12,2027-12,441.37,626.21,1080.81,BunkerIndex_Forward
-2026-12-23,Rotterdam,12,2027-12,429.42,496.34,801.85,BunkerIndex_Forward
-2026-12-23,Busan,12,2027-12,485.99,621.43,807.62,BunkerIndex_Forward
+2026-12-24,Rotterdam,1,2027-01,543.61,652.04,998.79,BunkerIndex_Forward
+2026-12-24,Busan,1,2027-01,611.13,778.7,993.27,BunkerIndex_Forward
+2026-12-24,Kaohsiung,1,2027-01,757.02,796.45,1053.47,BunkerIndex_Forward
+2026-12-24,Singapore,1,2027-01,565.3,768.35,987.75,BunkerIndex_Forward
+2026-12-24,Hong Kong,1,2027-01,640.71,793.49,988.25,BunkerIndex_Forward
+2026-12-24,Fujairah,1,2027-01,561.36,787.08,1328.87,BunkerIndex_Forward
+2026-12-24,Singapore,2,2027-02,549.24,746.53,982.33,BunkerIndex_Forward
+2026-12-24,Hong Kong,2,2027-02,622.51,770.95,982.83,BunkerIndex_Forward
+2026-12-24,Fujairah,2,2027-02,545.41,764.72,1321.59,BunkerIndex_Forward
+2026-12-24,Rotterdam,2,2027-02,528.17,633.52,993.31,BunkerIndex_Forward
+2026-12-24,Busan,2,2027-02,593.77,756.58,987.82,BunkerIndex_Forward
+2026-12-24,Kaohsiung,2,2027-02,735.51,773.82,1047.69,BunkerIndex_Forward
+2026-12-24,Rotterdam,3,2027-03,513.78,616.25,979.67,BunkerIndex_Forward
+2026-12-24,Busan,3,2027-03,577.59,735.96,974.26,BunkerIndex_Forward
+2026-12-24,Kaohsiung,3,2027-03,715.47,752.73,1033.31,BunkerIndex_Forward
+2026-12-24,Singapore,3,2027-03,534.27,726.18,968.85,BunkerIndex_Forward
+2026-12-24,Hong Kong,3,2027-03,605.54,749.94,969.34,BunkerIndex_Forward
+2026-12-24,Fujairah,3,2027-03,530.55,743.88,1303.44,BunkerIndex_Forward
+2026-12-24,Rotterdam,4,2027-04,501.04,600.97,955.78,BunkerIndex_Forward
+2026-12-24,Busan,4,2027-04,563.27,717.72,950.5,BunkerIndex_Forward
+2026-12-24,Kaohsiung,4,2027-04,697.73,734.07,1008.11,BunkerIndex_Forward
+2026-12-24,Singapore,4,2027-04,521.02,708.18,945.22,BunkerIndex_Forward
+2026-12-24,Hong Kong,4,2027-04,590.53,731.34,945.7,BunkerIndex_Forward
+2026-12-24,Fujairah,4,2027-04,517.39,725.44,1271.65,BunkerIndex_Forward
+2026-12-24,Rotterdam,5,2027-05,490.61,588.47,932.39,BunkerIndex_Forward
+2026-12-24,Busan,5,2027-05,551.55,702.78,927.23,BunkerIndex_Forward
+2026-12-24,Kaohsiung,5,2027-05,683.21,718.8,983.43,BunkerIndex_Forward
+2026-12-24,Singapore,5,2027-05,510.19,693.44,922.08,BunkerIndex_Forward
+2026-12-24,Hong Kong,5,2027-05,578.24,716.13,922.55,BunkerIndex_Forward
+2026-12-24,Fujairah,5,2027-05,506.63,710.35,1240.53,BunkerIndex_Forward
+2026-12-24,Rotterdam,6,2027-06,481.18,577.16,909.69,BunkerIndex_Forward
+2026-12-24,Busan,6,2027-06,540.95,689.28,904.66,BunkerIndex_Forward
+2026-12-24,Kaohsiung,6,2027-06,670.08,704.98,959.49,BunkerIndex_Forward
+2026-12-24,Singapore,6,2027-06,500.38,680.11,899.64,BunkerIndex_Forward
+2026-12-24,Hong Kong,6,2027-06,567.13,702.36,900.09,BunkerIndex_Forward
+2026-12-24,Fujairah,6,2027-06,496.89,696.69,1210.33,BunkerIndex_Forward
+2026-12-24,Rotterdam,7,2027-07,472.36,566.57,890.67,BunkerIndex_Forward
+2026-12-24,Busan,7,2027-07,531.03,676.64,885.75,BunkerIndex_Forward
+2026-12-24,Kaohsiung,7,2027-07,657.79,692.05,939.44,BunkerIndex_Forward
+2026-12-24,Singapore,7,2027-07,491.2,667.64,880.83,BunkerIndex_Forward
+2026-12-24,Hong Kong,7,2027-07,556.73,689.48,881.28,BunkerIndex_Forward
+2026-12-24,Fujairah,7,2027-07,487.78,683.92,1185.03,BunkerIndex_Forward
+2026-12-24,Rotterdam,8,2027-08,464.03,556.59,875.14,BunkerIndex_Forward
+2026-12-24,Busan,8,2027-08,521.67,664.71,870.31,BunkerIndex_Forward
+2026-12-24,Kaohsiung,8,2027-08,646.2,679.85,923.06,BunkerIndex_Forward
+2026-12-24,Singapore,8,2027-08,482.54,655.87,865.47,BunkerIndex_Forward
+2026-12-24,Hong Kong,8,2027-08,546.91,677.33,865.91,BunkerIndex_Forward
+2026-12-24,Fujairah,8,2027-08,479.18,671.86,1164.37,BunkerIndex_Forward
+2026-12-24,Rotterdam,9,2027-09,456.2,547.19,862.9,BunkerIndex_Forward
+2026-12-24,Busan,9,2027-09,512.86,653.49,858.13,BunkerIndex_Forward
+2026-12-24,Kaohsiung,9,2027-09,635.29,668.38,910.14,BunkerIndex_Forward
+2026-12-24,Singapore,9,2027-09,474.4,644.8,853.36,BunkerIndex_Forward
+2026-12-24,Hong Kong,9,2027-09,537.68,665.9,853.8,BunkerIndex_Forward
+2026-12-24,Fujairah,9,2027-09,471.09,660.52,1148.08,BunkerIndex_Forward
+2026-12-24,Fujairah,10,2027-10,463.63,650.06,1134.17,BunkerIndex_Forward
+2026-12-24,Rotterdam,10,2027-10,448.98,538.53,852.45,BunkerIndex_Forward
+2026-12-24,Busan,10,2027-10,504.74,643.14,847.74,BunkerIndex_Forward
+2026-12-24,Kaohsiung,10,2027-10,625.23,657.79,899.12,BunkerIndex_Forward
+2026-12-24,Singapore,10,2027-10,466.89,634.59,843.03,BunkerIndex_Forward
+2026-12-24,Hong Kong,10,2027-10,529.17,655.35,843.46,BunkerIndex_Forward
+2026-12-24,Fujairah,11,2027-11,456.8,640.48,1112.58,BunkerIndex_Forward
+2026-12-24,Rotterdam,11,2027-11,442.36,530.59,836.22,BunkerIndex_Forward
+2026-12-24,Busan,11,2027-11,497.3,633.66,831.6,BunkerIndex_Forward
+2026-12-24,Kaohsiung,11,2027-11,616.01,648.1,882.0,BunkerIndex_Forward
+2026-12-24,Singapore,11,2027-11,460.0,625.24,826.98,BunkerIndex_Forward
+2026-12-24,Hong Kong,11,2027-11,521.37,645.69,827.4,BunkerIndex_Forward
+2026-12-24,Kaohsiung,12,2027-12,607.49,639.13,862.58,BunkerIndex_Forward
+2026-12-24,Singapore,12,2027-12,453.64,616.58,808.77,BunkerIndex_Forward
+2026-12-24,Hong Kong,12,2027-12,514.15,636.76,809.18,BunkerIndex_Forward
+2026-12-24,Fujairah,12,2027-12,450.47,631.61,1088.08,BunkerIndex_Forward
+2026-12-24,Rotterdam,12,2027-12,436.24,523.25,817.8,BunkerIndex_Forward
+2026-12-24,Busan,12,2027-12,490.42,624.89,813.29,BunkerIndex_Forward
