@@ -324,7 +324,7 @@
       "mom_1y": 66.7,
       "high_52w": 45000.0,
       "low_52w": 22500.0,
-      "pctile_10y": 95.6,
+      "pctile_10y": 95.7,
       "median_10y": 17125,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -405,8 +405,8 @@
       "mom_1y": 67.5,
       "high_52w": 40000.0,
       "low_52w": 20000.0,
-      "pctile_10y": 97.1,
-      "median_10y": 22250,
+      "pctile_10y": 96.7,
+      "median_10y": 22500,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
     },
@@ -484,7 +484,7 @@
       "mom_1y": 44.4,
       "high_52w": 45000.0,
       "low_52w": 22000.0,
-      "pctile_10y": 93.1,
+      "pctile_10y": 92.8,
       "median_10y": 25000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -563,7 +563,7 @@
       "mom_1y": 134.0,
       "high_52w": 70000.0,
       "low_52w": 23500.0,
-      "pctile_10y": 96.4,
+      "pctile_10y": 96.0,
       "median_10y": 30000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -642,7 +642,7 @@
       "mom_1y": 93.3,
       "high_52w": 125000.0,
       "low_52w": 37500.0,
-      "pctile_10y": 96.7,
+      "pctile_10y": 96.4,
       "median_10y": 37500,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -721,7 +721,7 @@
       "mom_1y": 102.6,
       "high_52w": 125000.0,
       "low_52w": 39000.0,
-      "pctile_10y": 98.3,
+      "pctile_10y": 98.0,
       "median_10y": 30000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -800,7 +800,7 @@
       "mom_1y": 182.4,
       "high_52w": 195000.0,
       "low_52w": 42500.0,
-      "pctile_10y": 97.5,
+      "pctile_10y": 97.3,
       "median_10y": 35000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
@@ -879,7 +879,7 @@
       "mom_1y": 219.0,
       "high_52w": 300000.0,
       "low_52w": 52500.0,
-      "pctile_10y": 97.0,
+      "pctile_10y": 96.8,
       "median_10y": 44000,
       "cycle_label": "Super Bullish (Top 10%)",
       "cycle_badge": "bull-top"
