@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 15:13:29Z",
+  "updated_at": "2026-12-24 17:02:57Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -2070,7 +2070,7 @@
     {
       "file": "hellenic_alibra_dry_tc_series.csv",
       "target_metric": "Hellenic Alibra Dry Tc",
-      "rows": 6779,
+      "rows": 6803,
       "columns": [
         "issue_date",
         "vessel_class",
@@ -2085,7 +2085,7 @@
     {
       "file": "hellenic_alibra_tanker_tc_series.csv",
       "target_metric": "Hellenic Alibra Tanker Tc",
-      "rows": 7728,
+      "rows": 7756,
       "columns": [
         "issue_date",
         "vessel_class",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 721406,
+  "total_master_stacked_rows": 721458,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 721406,
+  "total_stacked_rows": 721458,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 721711,
+  "total_rows_extracted": 721763,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -4022,8 +4022,8 @@
     "gms_demolition_sales_series.csv": 161,
     "gms_market_commentary_series.csv": 1321,
     "gms_port_positions_series.csv": 3062,
-    "hellenic_alibra_dry_tc_series.csv": 6779,
-    "hellenic_alibra_tanker_tc_series.csv": 7728,
+    "hellenic_alibra_dry_tc_series.csv": 6803,
+    "hellenic_alibra_tanker_tc_series.csv": 7756,
     "hellenic_best_oasis_deals_series.csv": 951,
     "hellenic_best_oasis_demolition_series.csv": 902,
     "hellenic_capesize_c3_c5_series.csv": 1164,
