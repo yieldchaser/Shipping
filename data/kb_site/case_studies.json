@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23 12:06:33.088957",
+ "generated_utc": "2026-12-24 12:13:53.391119",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 109,
@@ -1198,8 +1198,8 @@
      "last_dir": 0.0
     },
     "Fearnleys Research": {
-     "n_units": 28,
-     "first_bull": "2026-05-28",
+     "n_units": 8,
+     "first_bull": null,
      "first_bear": "2026-01-29",
      "last_dir": -0.25
     },
@@ -2520,12 +2520,6 @@
    "cycle_compass": {
     "model_used": "z-blend",
     "window": [
-     {
-      "date": "2021-12-24",
-      "P_trough": 0.356,
-      "P_peak": 0.644,
-      "zone": "Distribute"
-     },
      {
       "date": "2021-12-31",
       "P_trough": 0.378,
@@ -4136,69 +4130,69 @@
     "model_used": "z-blend",
     "window": [
      {
-      "date": "2021-12-24",
-      "P_trough": 0.538,
-      "P_peak": 0.462,
+      "date": "2021-12-31",
+      "P_trough": 0.532,
+      "P_peak": 0.468,
       "zone": "Hold"
      },
      {
-      "date": "2022-01-07",
-      "P_trough": 0.512,
-      "P_peak": 0.488,
+      "date": "2022-01-14",
+      "P_trough": 0.539,
+      "P_peak": 0.461,
       "zone": "Hold"
      },
      {
-      "date": "2022-01-21",
-      "P_trough": 0.61,
-      "P_peak": 0.39,
+      "date": "2022-01-28",
+      "P_trough": 0.59,
+      "P_peak": 0.41,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-02-11",
+      "P_trough": 0.596,
+      "P_peak": 0.404,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-02-25",
+      "P_trough": 0.58,
+      "P_peak": 0.42,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-03-11",
+      "P_trough": 0.497,
+      "P_peak": 0.503,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-03-25",
+      "P_trough": 0.531,
+      "P_peak": 0.469,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-04-08",
+      "P_trough": 0.552,
+      "P_peak": 0.448,
+      "zone": "Hold"
+     },
+     {
+      "date": "2022-04-22",
+      "P_trough": 0.615,
+      "P_peak": 0.385,
       "zone": "Accumulate"
      },
      {
-      "date": "2022-02-04",
-      "P_trough": 0.598,
-      "P_peak": 0.402,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-02-18",
-      "P_trough": 0.582,
-      "P_peak": 0.418,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-03-04",
-      "P_trough": 0.512,
-      "P_peak": 0.488,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-03-18",
-      "P_trough": 0.505,
-      "P_peak": 0.495,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-04-01",
-      "P_trough": 0.53,
-      "P_peak": 0.47,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-04-15",
-      "P_trough": 0.57,
-      "P_peak": 0.43,
-      "zone": "Hold"
-     },
-     {
-      "date": "2022-04-29",
-      "P_trough": 0.612,
-      "P_peak": 0.388,
+      "date": "2022-05-06",
+      "P_trough": 0.629,
+      "P_peak": 0.371,
       "zone": "Accumulate"
      },
      {
-      "date": "2022-05-13",
-      "P_trough": 0.631,
-      "P_peak": 0.369,
+      "date": "2022-05-20",
+      "P_trough": 0.679,
+      "P_peak": 0.321,
       "zone": "Accumulate"
      }
     ]
@@ -7989,12 +7983,6 @@
     "model_used": "z-blend",
     "window": [
      {
-      "date": "2021-12-24",
-      "P_trough": 0.352,
-      "P_peak": 0.648,
-      "zone": "Distribute"
-     },
-     {
       "date": "2021-12-31",
       "P_trough": 0.375,
       "P_peak": 0.625,
@@ -11033,8 +11021,8 @@
     "level_at_turn": 1150.0,
     "level_minus_13w": 295.0,
     "move_minus13_to_turn_pct": 289.8,
-    "level_plus_13w": 650.0,
-    "move_turn_to_plus13_pct": -43.5
+    "level_plus_13w": 665.0,
+    "move_turn_to_plus13_pct": -42.2
    },
    "brokers_before": [
     {
@@ -11156,9 +11144,9 @@
      "last_dir": -0.5
     },
     "Fearnleys Research": {
-     "n_units": 67,
-     "first_bull": "2026-08-28",
-     "first_bear": "2026-08-28",
+     "n_units": 81,
+     "first_bull": "2026-07-31",
+     "first_bear": "2026-07-31",
      "last_dir": -0.25
     },
     "Gibson": {
