@@ -144,6 +144,9 @@ jobs:
 
       - name: Append embeddings
         if: steps.embed.outputs.have_key == 'true'
+        # NVIDIA NIM outages (e.g. 2026-12-21 "DEGRADED function cannot be invoked") must not block
+        # the Library/site refresh. vec_v35_append is idempotent: the next run embeds what is still unlinked.
+        continue-on-error: true
         run: |
           # Old index (nemotron-3-embed-1b): the model is retired (HTTP 410), so this step skips itself.
           python -m kb.ingest_weekly --vec-append --no-pin
