@@ -561172,7 +561172,7 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-21,IN SIK,Sikka,VLSFO,Prompt,845.0,,845.0,845.0,,USD/MT,Bulugo
 2026-12-21,IT AUG,Augusta,IFO380,Prompt,775.5,,776.0,740.0,,USD/MT,Bulugo
 2026-12-21,IT AUG,Augusta,MGO,Prompt,1380.75,,1381.0,1329.0,,USD/MT,Bulugo
-2026-12-21,IT AUG,Augusta,VLSFO,Prompt,790.0,,,,,USD/MT,BunkerFuelPrices_Weekly
+2026-12-21,IT AUG,Augusta,VLSFO,Prompt,786.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-21,IT GOA,Genoa,VLSFO,Estimated,703.5,,794.0,613.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-21,JM KIN,Kingston,LSMGO,Prompt,1177.0,,1177.0,1177.0,,USD/MT,Bulugo
 2026-12-21,JM KIN,Kingston,MGO,Prompt,1242.0,,,,,USD/MT,BunkerFuelPrices_Weekly
@@ -561197,7 +561197,7 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-21,MT MLA,Valletta (Malta),IFO380,Prompt,540.0,,564.0,540.0,,USD/MT,Bulugo
 2026-12-21,MT MLA,Valletta (Malta),LSMGO,Prompt,1095.5,,1098.0,1011.0,,USD/MT,Bulugo
 2026-12-21,MT MLA,Valletta (Malta),MGO,Prompt,1070.0,,,,,USD/MT,BunkerFuelPrices_Weekly
-2026-12-21,MT MLA,Valletta (Malta),VLSFO,Prompt,730.0,,,,,USD/MT,BunkerFuelPrices_Weekly
+2026-12-21,MT MLA,Valletta (Malta),VLSFO,Prompt,728.0,,,,,USD/MT,BunkerFuelPrices_Weekly
 2026-12-21,MU PLU,Port Louis,VLSFO,Prompt,866.0,,887.0,866.0,,USD/MT,Bulugo
 2026-12-21,NL AMS,Amsterdam,VLSFO,Estimated,727.0,,808.0,646.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-21,NL FLU,Flushing,VLSFO,Estimated,726.0,,808.0,644.0,,USD/MT,BunkerFuelPrices_Estimate
@@ -561921,16 +561921,16 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,AR BHI,Bahia Blanca,VLSFO,Prompt,922.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,AR ZCM,Zona Comun,LSMGO,Prompt,1707.0,,1707.0,1522.0,,USD/MT,Bulugo
 2026-12-24,AR ZCM,Zona Comun,VLSFO,Prompt,885.0,,952.0,885.0,,USD/MT,Bulugo
-2026-12-24,BG VAR,Varna,VLSFO,Estimated,821.0,,916.0,726.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,BG VAR,Varna,VLSFO,Estimated,827.0,,925.0,729.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,BR MAO,Manaus,VLSFO,Estimated,970.5,,1070.0,871.0,,USD/MT,BunkerFuelPrices_Estimate
-2026-12-24,BR RIG,Rio Grande,VLSFO,Estimated,830.5,,904.0,757.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,BR RIG,Rio Grande,VLSFO,Estimated,831.5,,904.0,759.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,BR RIO,Rio de Janeiro,IFO380,Prompt,530.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,BR RIO,Rio de Janeiro,MGO,Prompt,1387.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,BR RIO,Rio de Janeiro,VLSFO,Prompt,785.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CA MTR,Montreal,IFO380,Prompt,827.0,,827.0,827.0,,USD/MT,Bulugo
 2026-12-24,CA MTR,Montreal,MGO,Prompt,1162.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CA MTR,Montreal,VLSFO,Prompt,971.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,CA QUE,Quebec,VLSFO,Estimated,861.5,,965.0,758.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,CA QUE,Quebec,VLSFO,Estimated,866.0,,963.0,769.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,CA VAN,Vancouver,IFO380,Prompt,675.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CA VAN,Vancouver,LSMGO,Prompt,981.0,,1007.0,981.0,,USD/MT,Bulugo
 2026-12-24,CA VAN,Vancouver,MGO,Prompt,981.0,,,,,USD/MT,BunkerFuelPrices_Spot
@@ -561940,17 +561940,20 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,CL VAP,Valparaiso,IFO380,Prompt,799.0,,799.0,799.0,,USD/MT,Bulugo
 2026-12-24,CL VAP,Valparaiso,MGO,Prompt,1797.0,,1865.0,1797.0,,USD/MT,Bulugo
 2026-12-24,CL VAP,Valparaiso,VLSFO,Prompt,1140.0,,1140.0,1120.0,,USD/MT,Bulugo
+2026-12-24,CN CAN,Guangzhou,IFO380,WP XW,623.0,,,,,USD/MT,MABUX_Free
+2026-12-24,CN CAN,Guangzhou,LSMGO,WP XW,1082.0,,,,,USD/MT,MABUX_Free
+2026-12-24,CN CAN,Guangzhou,VLSFO,WP XW,807.0,,,,,USD/MT,MABUX_Free
 2026-12-24,CN DLC,Dalian,VLSFO,Estimated,833.5,,867.0,800.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,CN NGB,Ningbo,VLSFO,Estimated,821.0,,854.0,788.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,CN SHA,Shanghai,IFO380,Prompt,742.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,CN SHA,Shanghai,LSMGO,Prompt,1034.0,,1034.0,1034.0,,USD/MT,Bulugo
+2026-12-24,CN SHA,Shanghai,LSMGO,Prompt,1004.0,,1004.0,1004.0,,USD/MT,Bulugo
 2026-12-24,CN SHA,Shanghai,MGO,Prompt,1363.5,,1381.0,1363.5,,USD/MT,Bulugo
 2026-12-24,CN SHA,Shanghai,VLSFO,Prompt,825.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CN TAO,Qingdao,IFO380,Prompt,736.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CN TAO,Qingdao,MGO,Prompt,1374.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CN TAO,Qingdao,VLSFO,Prompt,869.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CN TSN,Tianjin,VLSFO,Estimated,833.5,,867.0,800.0,,USD/MT,BunkerFuelPrices_Estimate
-2026-12-24,CN XMN,Xiamen,VLSFO,Estimated,838.5,,923.0,754.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,CN XMN,Xiamen,VLSFO,Estimated,840.0,,924.0,756.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,CN ZOS,Zhoushan,IFO380,Prompt,611.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,CN ZOS,Zhoushan,LSMGO,Prompt,1043.0,,1118.0,1030.0,,USD/MT,Bulugo
 2026-12-24,CN ZOS,Zhoushan,MGO,Prompt,1043.0,,,,,USD/MT,BunkerFuelPrices_Spot
@@ -561964,6 +561967,7 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,DE EME,Emden,MGO,Prompt,1342.0,,1349.0,1342.0,,USD/MT,Bulugo
 2026-12-24,DE EME,Emden,VLSFO,Prompt,837.5,,838.0,814.0,,USD/MT,Bulugo
 2026-12-24,DE HAM,Hamburg,IFO380,Prompt,649.0,,652.0,629.0,,USD/MT,Bulugo
+2026-12-24,DE HAM,Hamburg,LSMGO,Prompt,1037.0,,,,,USD/MT,MABUX_Free
 2026-12-24,DE HAM,Hamburg,MGO,Prompt,1326.5,,1336.0,1326.5,,USD/MT,Bulugo
 2026-12-24,DE HAM,Hamburg,VLSFO,Prompt,740.0,,743.0,719.0,,USD/MT,Bulugo
 2026-12-24,DK SKW,Skaw,IFO380,Prompt,621.5,,627.0,599.0,,USD/MT,Bulugo
@@ -561984,10 +561988,13 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,ES ALG,Algeciras,IFO380,Prompt,679.75,,680.0,659.0,,USD/MT,Bulugo
 2026-12-24,ES ALG,Algeciras,MGO,Prompt,1255.25,,1265.0,1255.0,,USD/MT,Bulugo
 2026-12-24,ES ALG,Algeciras,VLSFO,Prompt,777.75,,778.0,753.0,,USD/MT,Bulugo
+2026-12-24,ES BCN,Barcelona,VLSFO,Estimated,708.0,,764.0,652.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,ES CEU,Ceuta,VLSFO,Estimated,739.0,,799.0,679.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,ES LPA,Las Palmas,IFO380,Prompt,681.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,ES LPA,Las Palmas,LSMGO,Prompt,1138.5,,1154.0,1103.0,,USD/MT,Bulugo
-2026-12-24,ES LPA,Las Palmas,MGO,Prompt,1346.25,,1359.0,1346.0,,USD/MT,Bulugo
-2026-12-24,ES LPA,Las Palmas,VLSFO,Prompt,763.88,,829.0,698.0,,USD/MT,Bulugo
+2026-12-24,ES LPA,Las Palmas,LSMGO,Prompt,1115.5,,1123.0,1103.0,,USD/MT,Bulugo
+2026-12-24,ES LPA,Las Palmas,MGO,Prompt,1116.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-24,ES LPA,Las Palmas,VLSFO,Prompt,863.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-24,ES SCT,Tenerife,VLSFO,Estimated,815.0,,884.0,746.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,ES VLC,Valencia,IFO380,Prompt,697.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,ES VLC,Valencia,MGO,Prompt,1351.75,,1360.0,1351.75,,USD/MT,Bulugo
 2026-12-24,IN COK,Cochin (Kochi),IFO380,Prompt,588.0,,588.0,588.0,,USD/MT,Bulugo
@@ -562005,31 +562012,39 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,IN SIK,Sikka,VLSFO,Prompt,845.0,,845.0,845.0,,USD/MT,Bulugo
 2026-12-24,IT AUG,Augusta,IFO380,Prompt,781.75,,782.0,763.0,,USD/MT,Bulugo
 2026-12-24,IT AUG,Augusta,MGO,Prompt,1372.0,,1381.0,1372.0,,USD/MT,Bulugo
-2026-12-24,IT AUG,Augusta,VLSFO,Prompt,782.0,,782.0,756.0,,USD/MT,Bulugo
+2026-12-24,IT AUG,Augusta,VLSFO,Prompt,782.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-24,IT GOA,Genoa,VLSFO,Estimated,742.5,,824.0,661.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,JM KIN,Kingston,LSMGO,Prompt,1307.0,,1307.0,1177.0,,USD/MT,Bulugo
 2026-12-24,JM KIN,Kingston,MGO,Prompt,1307.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,JM KIN,Kingston,VLSFO,Prompt,807.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,JP OSA,Osaka,VLSFO,Estimated,822.0,,855.0,789.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,JP TYO,Tokyo,IFO380,Prompt,730.0,,736.0,712.0,,USD/MT,Bulugo
-2026-12-24,JP TYO,Tokyo,LSMGO,Prompt,1525.0,,1525.0,1525.0,,USD/MT,Bulugo
+2026-12-24,JP TYO,Tokyo,LSMGO,Prompt,1155.0,,1155.0,1155.0,,USD/MT,Bulugo
 2026-12-24,JP TYO,Tokyo,MGO,Prompt,1503.75,,1521.0,1503.75,,USD/MT,Bulugo
-2026-12-24,JP TYO,Tokyo,VLSFO,Prompt,844.38,,860.0,805.0,,USD/MT,Bulugo
+2026-12-24,JP TYO,Tokyo,VLSFO,Prompt,861.88,,895.0,805.0,,USD/MT,Bulugo
 2026-12-24,KR INC,Inchon,IFO380,Prompt,769.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,KR INC,Inchon,MGO,Prompt,1338.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,KR INC,Inchon,VLSFO,Prompt,835.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,KR PUS,Busan,IFO380,Prompt,610.0,,610.0,575.0,,USD/MT,Bulugo
 2026-12-24,KR PUS,Busan,LSMGO,Prompt,973.0,,973.0,973.0,,USD/MT,Bulugo
-2026-12-24,KR PUS,Busan,MGO,Prompt,986.5,,990.0,935.0,,USD/MT,Bulugo
-2026-12-24,KR PUS,Busan,VLSFO,Prompt,777.67,,790.0,760.0,,USD/MT,Bulugo
+2026-12-24,KR PUS,Busan,MGO,Prompt,984.0,,990.0,935.0,,USD/MT,Bulugo
+2026-12-24,KR PUS,Busan,VLSFO,Prompt,778.33,,790.0,760.0,,USD/MT,Bulugo
+2026-12-24,LK HAM,Hambantota,IFO180,XB,680.0,,,,,USD/MT,MABUX_Free
+2026-12-24,LK HAM,Hambantota,LSMGO,XB,1425.0,,,,,USD/MT,MABUX_Free
+2026-12-24,LK HAM,Hambantota,VLSFO,XB,865.0,,,,,USD/MT,MABUX_Free
 2026-12-24,LV RIX,Riga,IFO380,Prompt,619.0,,619.0,619.0,,USD/MT,Bulugo
 2026-12-24,LV RIX,Riga,MGO,Prompt,1359.5,,1374.0,1359.5,,USD/MT,Bulugo
 2026-12-24,LV RIX,Riga,VLSFO,Prompt,623.0,,623.0,623.0,,USD/MT,Bulugo
 2026-12-24,MT MLA,Valletta (Malta),IFO380,Prompt,598.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,MT MLA,Valletta (Malta),LSMGO,Prompt,1087.0,,1098.0,1028.0,,USD/MT,Bulugo
-2026-12-24,MT MLA,Valletta (Malta),MGO,Prompt,1095.0,,1095.0,1005.0,,USD/MT,Bulugo
-2026-12-24,MT MLA,Valletta (Malta),VLSFO,Prompt,736.5,,738.0,695.0,,USD/MT,Bulugo
+2026-12-24,MT MLA,Valletta (Malta),LSMGO,Prompt,1058.0,,1098.0,1021.0,,USD/MT,Bulugo
+2026-12-24,MT MLA,Valletta (Malta),MGO,Prompt,1085.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-24,MT MLA,Valletta (Malta),VLSFO,Prompt,720.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,MU PLU,Port Louis,VLSFO,Prompt,927.0,,927.0,866.0,,USD/MT,Bulugo
+2026-12-24,NL AMS,Amsterdam,VLSFO,Estimated,740.5,,819.0,662.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,NL FLU,Flushing,VLSFO,Estimated,740.0,,820.0,660.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,NL TER,Terneuzen,VLSFO,Estimated,740.5,,820.0,661.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,PA BLB,"Balboa, Panama",IFO380,Prompt,666.0,,721.0,632.0,,USD/MT,Bulugo
+2026-12-24,PA BLB,"Balboa, Panama",LSMGO,XW,1123.0,,,,,USD/MT,MABUX_Free
 2026-12-24,PA BLB,"Balboa, Panama",VLSFO,Prompt,876.0,,1045.0,842.0,,USD/MT,Bulugo
 2026-12-24,PA CTB,"Cristobal, Panama",VLSFO,Estimated,856.0,,890.0,822.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,PE CLL,Callao,LSMGO,Prompt,1545.0,,1545.0,1540.0,,USD/MT,Bulugo
@@ -562038,10 +562053,15 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,PH MNL,Manila,IFO380,Prompt,1040.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,PH MNL,Manila,MGO,Prompt,2005.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,PH MNL,Manila,VLSFO,Prompt,1090.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,RO CND,Constanta,VLSFO,Estimated,823.0,,917.0,729.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,PT SIE,Sines,VLSFO,Estimated,729.5,,794.0,665.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,RO CND,Constanta,VLSFO,Estimated,829.0,,927.0,731.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,RU LED,St Petersburg,IFO380,XP,560.0,,,,,USD/MT,MABUX_Free
+2026-12-24,RU LED,St Petersburg,LSMGO,XP,1150.0,,,,,USD/MT,MABUX_Free
 2026-12-24,RU LED,St Petersburg,MGO,Prompt,1303.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-24,RU LED,St Petersburg,ULSFO,XP,1100.0,,,,,USD/MT,MABUX_Free
 2026-12-24,RU LED,St Petersburg,VLSFO,Prompt,761.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,RU NVS,Novorossiysk,IFO380,Prompt,632.0,,,,,USD/MT,BunkerFuelPrices_Spot
+2026-12-24,RU NVS,Novorossiysk,LSMGO,WP XB,1105.0,,,,,USD/MT,MABUX_Free
 2026-12-24,RU NVS,Novorossiysk,MGO,Prompt,1328.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,RU NVS,Novorossiysk,VLSFO,Prompt,731.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,RU UST,Ust-Luga,IFO380,Prompt,589.25,,595.0,578.0,,USD/MT,Bulugo
@@ -562050,7 +562070,7 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,SE GOT,Gothenburg,IFO380,Prompt,697.0,,698.0,675.0,,USD/MT,Bulugo
 2026-12-24,SE GOT,Gothenburg,MGO,Prompt,1219.5,,1229.0,1219.5,,USD/MT,Bulugo
 2026-12-24,SE GOT,Gothenburg,VLSFO,Prompt,779.25,,782.0,755.0,,USD/MT,Bulugo
-2026-12-24,TH BKK,Bangkok,VLSFO,Estimated,862.0,,998.0,726.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,TH BKK,Bangkok,VLSFO,Estimated,867.5,,1000.0,735.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,TT POS,Port of Spain,LSMGO,Prompt,1287.0,,1287.0,1257.0,,USD/MT,Bulugo
 2026-12-24,TT POS,Port of Spain,VLSFO,Prompt,857.0,,857.0,842.0,,USD/MT,Bulugo
 2026-12-24,TW HUN,Hualien,MGO,Prompt,1045.0,,,,,USD/MT,CPC_Taiwan_XML
@@ -562070,20 +562090,22 @@ observation_date,port_code,port_name,grade,delivery_term,price_usd,change_usd,hi
 2026-12-24,US ORF,Norfolk VA,LSMGO,Prompt,1152.0,,1152.0,1083.0,,USD/MT,Bulugo
 2026-12-24,US ORF,Norfolk VA,MGO,Prompt,1152.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US ORF,Norfolk VA,VLSFO,Prompt,829.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,US PDX,Portland,VLSFO,Estimated,824.5,,864.0,785.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,US PDX,Portland,VLSFO,Estimated,829.5,,870.0,789.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,US PHL,Philadelphia,IFO380,Prompt,673.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US PHL,Philadelphia,MGO,Prompt,1118.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US PHL,Philadelphia,VLSFO,Prompt,802.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,US SAV,Savannah,VLSFO,Estimated,796.0,,851.0,741.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,US SAV,Savannah,VLSFO,Estimated,801.0,,850.0,752.0,,USD/MT,BunkerFuelPrices_Estimate
 2026-12-24,US SEA,Seattle,IFO380,Prompt,667.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US SEA,Seattle,MGO,Prompt,1097.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,US SEA,Seattle,VLSFO,Prompt,807.0,,819.0,790.0,,USD/MT,Bulugo
+2026-12-24,US SEA,Seattle,VLSFO,Prompt,807.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US SFO,San Francisco,IFO380,Prompt,523.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US SFO,San Francisco,MGO,Prompt,1164.0,,,,,USD/MT,BunkerFuelPrices_Spot
 2026-12-24,US SFO,San Francisco,VLSFO,Prompt,861.0,,,,,USD/MT,BunkerFuelPrices_Spot
-2026-12-24,UY MVD,Montevideo,VLSFO,Estimated,881.5,,990.0,773.0,,USD/MT,BunkerFuelPrices_Estimate
-2026-12-24,VN HPH,Haiphong,VLSFO,Estimated,853.5,,954.0,753.0,,USD/MT,BunkerFuelPrices_Estimate
-2026-12-24,VN SGN,Ho Chi Minh City,VLSFO,Estimated,857.0,,985.0,729.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,UY MVD,Montevideo,VLSFO,Estimated,882.0,,990.0,774.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,VN HPH,Haiphong,VLSFO,Estimated,855.5,,955.0,756.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,VN SGN,Ho Chi Minh City,VLSFO,Estimated,861.5,,987.0,736.0,,USD/MT,BunkerFuelPrices_Estimate
+2026-12-24,ZA CPT,Cape Town,LSMGO,Prompt,2230.0,,,,,USD/MT,MABUX_Free
+2026-12-24,ZA CPT,Cape Town,VLSFO,Prompt,915.0,,,,,USD/MT,MABUX_Free
 2026-12-24,ZA DUR,Durban,IFO380,Prompt,758.0,,758.0,719.0,,USD/MT,Bulugo
-2026-12-24,ZA DUR,Durban,LSMGO,Prompt,2319.5,,2326.0,2205.0,,USD/MT,Bulugo
+2026-12-24,ZA DUR,Durban,LSMGO,Prompt,2326.0,,2326.0,2205.0,,USD/MT,Bulugo
 2026-12-24,ZA DUR,Durban,VLSFO,Prompt,904.0,,974.0,904.0,,USD/MT,Bulugo

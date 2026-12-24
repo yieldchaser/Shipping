@@ -24,11 +24,11 @@
       "bytes": 11238214
     }
   },
-  "rows": 14497,
+  "rows": 0,
   "ports_ingested": 2071,
   "max_date": "2026-12-18",
   "min_date": "2026-01-01",
   "mode": "refresh",
-  "elapsed_s": 21.2,
-  "generated_utc": "2026-12-23 12:47 UTC"
+  "elapsed_s": 17.7,
+  "generated_utc": "2026-12-24 12:52 UTC"
 }

@@ -6,7 +6,7 @@ week: 21
 date_range: "2023-05-24 to 2023-05-26"
 comments_count: 11
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-23 22:04:44"
+generated_at: "2026-12-24 12:50:57"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 21, 2023
