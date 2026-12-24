@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-24T17:17:57.993683+00:00",
+  "updated_at_utc": "2026-12-24T17:36:44.288939+00:00",
   "quotes": {
     "BDRY": {
       "symbol": "BDRY",
@@ -21,14 +21,14 @@
     },
     "BWET": {
       "symbol": "BWET",
-      "price": 763.0,
+      "price": 759.925,
       "previous_close": 725.32,
-      "change": 37.68,
-      "change_percent": 5.1949,
+      "change": 34.605,
+      "change_percent": 4.771,
       "regular_market_day_high": 772.61,
       "regular_market_day_low": 756.84,
-      "regular_market_volume": 31587,
-      "market_time_utc": "2026-12-24T17:17:24+00:00",
+      "regular_market_volume": 32161,
+      "market_time_utc": "2026-12-24T17:30:39+00:00",
       "currency": "USD",
       "exchange": "PCX",
       "source": "yahoo_finance",

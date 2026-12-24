@@ -624025,3 +624025,12 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 922221,2026-12-24,PWSL,,,,,,,Panamax,BULK,GBFS,,,,Duration 30/40 Days WOG
 922222,2026-12-24,,,,,,,,Panamax,BULK,Aluminium,,,,try vssl dates
 922223,2026-12-24,,,,,,,,Panamax,BULK,Mins,,,,swt/dwt
+922224,2026-12-24,Niavigrains,,,,,,,Panamax,BULK,RDF,,,,"(C.E.R. 19.12.12) bales dims : Squared bales: dimension (BxHxL) B=1,1m – H=1,1m – L=1,4÷1,8 m weight= 1,60 tns/each about/wog (wrapped 8 times each bale)"
+922225,2026-12-24,,,,,,,,Panamax,BULK,,,,,
+922226,2026-12-24,,,,,,,,Panamax,BULK,Sulphur,,,,
+922227,2026-12-24,,,,,,,,Panamax,BULK,,,,,
+922228,2026-12-24,,,,,,,,Panamax,BULK,Steel Welded/Seamless Pipes,,,,"Part cargo acceptable; CHOPT; IN CHOPT MAX DIA = 406,4 MM WITH MAX LENGTH = 13600 MM; SF: 1.3 – 1.6 cbm/mt; No transshipment allowed; No other cargo to be loaded above Interpipe pipes; Only vessels with Box Type or Open Hatch configuration will be considered"
+922229,2026-12-24,Grain Compass,,,,,,,Panamax,BULK,Grains,,,,dur abt 45 days wog
+922230,2026-12-24,,,,,,,,Panamax,BULK,,,,,
+922231,2026-12-24,,,,,,,,Panamax,BULK,Bulk Mins,,,,swt/dwt
+922232,2026-12-24,,,Star Fairfield,,,,,Ultramax,BULK,,,,,IN PORTS WHERE SCRUBBERS ARE ALLOWED / NOT ALLOWED

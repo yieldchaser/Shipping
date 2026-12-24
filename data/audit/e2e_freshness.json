@@ -486,29 +486,29 @@
       "publisher": "Hellenic: Dry Bulk Charter (Alibra)",
       "category_id": "hellenic_dry_charter",
       "frequency": "Weekly",
-      "status": "CURRENT (8d)",
-      "days_ago": 8,
-      "latest_raw_date": "2026-12-16",
-      "latest_md_date": "2026-12-16",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-23",
+      "latest_md_date": "2026-12-23",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-16 (8d)",
+          "detail": "newest raw 2026-12-23 (1d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-16 (8d)",
+          "detail": "newest MD 2026-12-23 (1d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "alibra_dry_2026-12-16.md, 40 recent MDs"
+          "extra": "alibra_dry_2026-12-23.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_alibra_dry_tc_series: 2026-12-16",
+          "detail": "hellenic_alibra_dry_tc_series: 2026-12-23",
           "extra": "1 series ok"
         }
       },
@@ -582,29 +582,29 @@
       "publisher": "Hellenic: Tanker Time Charter (Alibra)",
       "category_id": "hellenic_tanker_charter",
       "frequency": "Weekly",
-      "status": "CURRENT (8d)",
-      "days_ago": 8,
-      "latest_raw_date": "2026-12-16",
-      "latest_md_date": "2026-12-16",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-23",
+      "latest_md_date": "2026-12-23",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-16 (8d)",
+          "detail": "newest raw 2026-12-23 (1d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-16 (8d)",
+          "detail": "newest MD 2026-12-23 (1d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "alibra_wet_2026-12-16.md, 40 recent MDs"
+          "extra": "alibra_wet_2026-12-23.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_alibra_tanker_tc_series: 2026-12-16",
+          "detail": "hellenic_alibra_tanker_tc_series: 2026-12-23",
           "extra": "1 series ok"
         }
       },
@@ -888,7 +888,7 @@
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "ssy_2026_20261218-Atlantic-Capesize-Report.md, 40 recent MDs"
+          "extra": "ssy_2026_20261218-Pacific-Capesize-Report.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
