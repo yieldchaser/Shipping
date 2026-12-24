@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 17:32:01Z",
+  "updated_at": "2026-12-24 22:00:00Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1901,7 +1901,7 @@
     {
       "file": "drewry_opinions_metadata.csv",
       "target_metric": "Drewry Opinions Metadata.Csv",
-      "rows": 583,
+      "rows": 584,
       "columns": [
         "issue_date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 721458,
+  "total_master_stacked_rows": 721459,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 721458,
+  "total_stacked_rows": 721459,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 721763,
+  "total_rows_extracted": 721764,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 614,
     "advanced_shipping_demolition_series.csv": 2096,
@@ -4012,7 +4012,7 @@
     "drewry_ais_lpg_fr_series.csv": 34,
     "drewry_ais_product_lr1_series.csv": 37,
     "drewry_ais_product_lr2_series.csv": 33,
-    "drewry_opinions_metadata.csv": 583,
+    "drewry_opinions_metadata.csv": 584,
     "drewry_wci_series.csv": 17,
     "fearnleys_drybulk_growth_series.csv": 214,
     "gibson_bunker_prices_series.csv": 1068,
