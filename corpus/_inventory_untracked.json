@@ -7,8 +7,8 @@
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4063,
-      "untracked_bytes": 2389382838
+      "untracked_files": 4057,
+      "untracked_bytes": 2389108169
     },
     {
       "path": "corpus/03-breakwave",
@@ -20623,21 +20623,6 @@
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
     },
     {
-      "path": "corpus/02-hellenic/dry_charter/2026/2026-12-23_weekly-dry-time-charter-estimates-december-23-2026.html",
-      "bytes": 2647,
-      "sha256": "a307172865111dec8d09ab0f7396b57c0f07bba92df64e9036dd1e45691b9a34"
-    },
-    {
-      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-23_weekly-dry-time-charter-estimates-december-23-2026_23122026dry.jpg",
-      "bytes": 59053,
-      "sha256": "eb236c807bfb645ccff9d1b9502ec25247167f45c0743189fb5e0e864cd60563"
-    },
-    {
-      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-23_weekly-dry-time-charter-estimates-december-23-2026_23122026dry_cb7045b91f92.jpg",
-      "bytes": 59053,
-      "sha256": "eb236c807bfb645ccff9d1b9502ec25247167f45c0743189fb5e0e864cd60563"
-    },
-    {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
@@ -35456,21 +35441,6 @@
       "path": "corpus/02-hellenic/tanker_charter/2026/2026-03-25_weekly-tanker-time-charter-estimates-march-25-2026.html",
       "bytes": 2466,
       "sha256": "5c5179782527d5b5d012add55657c36a653c42ef6af6b1216b205122d751e410"
-    },
-    {
-      "path": "corpus/02-hellenic/tanker_charter/2026/2026-12-23_weekly-tanker-time-charter-estimates-december-23-2026.html",
-      "bytes": 2674,
-      "sha256": "f6968869f1aea2d2f8a285675b85a4c36e25ed0a514566a2eb89f8476917cb7d"
-    },
-    {
-      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-23_weekly-tanker-time-charter-estimates-december-23-2026_23122026tanker.jpg",
-      "bytes": 75621,
-      "sha256": "4c40bfb13aa2a24b64bbc0ade5ae13e3d9cc523d4ccf264640774abc8dc30297"
-    },
-    {
-      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-23_weekly-tanker-time-charter-estimates-december-23-2026_23122026tanker_d102f7680b19.jpg",
-      "bytes": 75621,
-      "sha256": "4c40bfb13aa2a24b64bbc0ade5ae13e3d9cc523d4ccf264640774abc8dc30297"
     },
     {
       "path": "corpus/02-hellenic/vessel_valuations/2022/assets/2022-02-15_weekly-vessel-valuations-report-february-15-2022_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-4_8c0794a8805a.jpg",
