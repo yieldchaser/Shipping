@@ -6,7 +6,7 @@ week: 28
 date_range: "2025-07-09 to 2025-07-11"
 comments_count: 11
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-24 14:58:21"
+generated_at: "2026-12-24 22:07:07"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 28, 2025
