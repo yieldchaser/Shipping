@@ -1,15 +1,15 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24T20:36:26Z",
-    "as_of": "2026-12-24",
+    "generated_at": "2026-12-25T12:01:42Z",
+    "as_of": "2026-12-25",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
   },
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-24T20:36:26Z",
-      "as_of": "2026-12-24",
+      "generated_at": "2026-12-25T12:01:42Z",
+      "as_of": "2026-12-25",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
     },
@@ -90916,7 +90916,7 @@
         10.03,
         12.74,
         14.68,
-        13.27,
+        13.28,
         14.46,
         16.16,
         21.57,

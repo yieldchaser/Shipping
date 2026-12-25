@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24 12:13:53.391119",
+ "generated_utc": "2026-12-25 12:02:41.654576",
  "schema": "case_studies_v1",
  "method": "One study per labelled turning point from cycle.json; broker quotes from sentiment units +-12 weeks; source_timeline = per-source smoothed lexicon direction vs the turn; cycle_compass = point-in-time walk-forward P/zone history around the turn.",
  "n_studies": 109,
@@ -415,8 +415,8 @@
      },
      {
       "date": "2023-03-17",
-      "P_trough": 0.455,
-      "P_peak": 0.545,
+      "P_trough": 0.456,
+      "P_peak": 0.544,
       "zone": "Hold"
      },
      {
@@ -433,8 +433,8 @@
      },
      {
       "date": "2023-04-28",
-      "P_trough": 0.621,
-      "P_peak": 0.379,
+      "P_trough": 0.622,
+      "P_peak": 0.378,
       "zone": "Accumulate"
      },
      {
@@ -655,8 +655,8 @@
      },
      {
       "date": "2024-07-19",
-      "P_trough": 0.484,
-      "P_peak": 0.516,
+      "P_trough": 0.485,
+      "P_peak": 0.515,
       "zone": "Hold"
      },
      {
@@ -1047,8 +1047,8 @@
      },
      {
       "date": "2022-12-23",
-      "P_trough": 0.458,
-      "P_peak": 0.542,
+      "P_trough": 0.446,
+      "P_peak": 0.554,
       "zone": "Hold"
      },
      {
@@ -1257,8 +1257,8 @@
      },
      {
       "date": "2026-01-30",
-      "P_trough": 0.426,
-      "P_peak": 0.574,
+      "P_trough": 0.427,
+      "P_peak": 0.573,
       "zone": "Hold"
      },
      {
@@ -1305,8 +1305,8 @@
      },
      {
       "date": "2026-05-22",
-      "P_trough": 0.418,
-      "P_peak": 0.582,
+      "P_trough": 0.419,
+      "P_peak": 0.581,
       "zone": "Hold"
      },
      {
@@ -3126,8 +3126,8 @@
      },
      {
       "date": "2022-12-16",
-      "P_trough": 0.469,
-      "P_peak": 0.531,
+      "P_trough": 0.47,
+      "P_peak": 0.53,
       "zone": "Hold"
      },
      {
@@ -3156,8 +3156,8 @@
      },
      {
       "date": "2023-03-03",
-      "P_trough": 0.43,
-      "P_peak": 0.57,
+      "P_trough": 0.431,
+      "P_peak": 0.569,
       "zone": "Hold"
      },
      {
@@ -3330,8 +3330,8 @@
      },
      {
       "date": "2024-12-20",
-      "P_trough": 0.473,
-      "P_peak": 0.527,
+      "P_trough": 0.47,
+      "P_peak": 0.53,
       "zone": "Hold"
      },
      {
@@ -4770,8 +4770,8 @@
      },
      {
       "date": "2026-06-19",
-      "P_trough": 0.438,
-      "P_peak": 0.562,
+      "P_trough": 0.439,
+      "P_peak": 0.561,
       "zone": "Hold"
      },
      {
@@ -5774,25 +5774,25 @@
      "date": "2020-11-13",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
-     "text": "During the campaign, Mr. Biden has indicated that he would revoke the permit for the Keystone XL pipeline. The Canadian government is trying to convince the incoming administration to let the project "
+     "text": "The Keystone XL pipeline is an expansion of the existing Keystone pipeline that brings heavy crude oil from the oil sand fields in Western Canada to the Mid-Western states and to the U.S. Gulf coast. "
     },
     {
-     "date": "2020-11-20",
-     "source": "Baltic Exchange",
-     "source_ref": "baltic/tanker/2020/2020-11-20_tanker-report-week-47_tanker.md",
-     "text": "In the Middle East Gulf/Japan trade, owners were able to maintain the firming trend of the previous week and rates gained around five to six points for 75,000mt to sit now in the low WS80s. It was a s"
+     "date": "2020-11-13",
+     "source": "Poten",
+     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
+     "text": "For Canadian crude oil producers, the Keystone XL is a critical export route that would allow them to increase production further. The country has tried to develop efficient export routes to various c"
     },
     {
-     "date": "2020-11-27",
-     "source": "Baltic Exchange",
-     "source_ref": "baltic/tanker/2020/2020-11-27_tanker-report-week-48_tanker.md",
-     "text": "In the Middle East Gulf/Japan trade, charterers held the upper hand and were able to squeeze down rates from low WS80s to mid WS70s. Similarly, in the LR1 trade, rates for 55,000mt to Japan drifted do"
+     "date": "2020-11-13",
+     "source": "Poten",
+     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
+     "text": "As the top graph shows, Canadian crude oil production expanded gradually over the last decade, until Covid-19 hit earlier this year. Due to pipeline capacity shortages, producers had to resort to more"
     },
     {
-     "date": "2020-12-04",
-     "source": "Baltic Exchange",
-     "source_ref": "baltic/tanker/2020/2020-12-04_tanker-report-week-49_tanker.md",
-     "text": "In the Middle East Gulf/Japan trade, charterers have managed to squeeze rates down further with the market for 75,000mt starting the week in the very low WS70s before Idemitsu covered at WS67.5. Today"
+     "date": "2020-11-13",
+     "source": "Poten",
+     "source_ref": "poten/2020/poten_2020-11-13_canadas-pipe-dream.md",
+     "text": "The second graph shows that virtually all of Canadian exports are for the U.S. The majority of the exports are to PADD II (Midwest) and growing volumes are heading to PADD III (U.S. Gulf) to replace V"
     }
    ],
    "source_timeline": {
@@ -5809,10 +5809,10 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 18,
+     "n_units": 22,
      "first_bull": "2020-10-09",
      "first_bear": "2020-10-09",
-     "last_dir": 0.75
+     "last_dir": 0.0
     },
     "Signal": {
      "n_units": 2,
@@ -6260,8 +6260,8 @@
      },
      {
       "date": "2024-12-20",
-      "P_trough": 0.524,
-      "P_peak": 0.476,
+      "P_trough": 0.525,
+      "P_peak": 0.475,
       "zone": "Hold"
      },
      {
@@ -6740,8 +6740,8 @@
     "window": [
      {
       "date": "2022-09-30",
-      "P_trough": 0.334,
-      "P_peak": 0.666,
+      "P_trough": 0.335,
+      "P_peak": 0.665,
       "zone": "Distribute"
      },
      {
@@ -6758,8 +6758,8 @@
      },
      {
       "date": "2022-11-11",
-      "P_trough": 0.378,
-      "P_peak": 0.622,
+      "P_trough": 0.377,
+      "P_peak": 0.623,
       "zone": "Distribute"
      },
      {
@@ -6776,14 +6776,14 @@
      },
      {
       "date": "2022-12-23",
-      "P_trough": 0.489,
-      "P_peak": 0.511,
+      "P_trough": 0.478,
+      "P_peak": 0.522,
       "zone": "Hold"
      },
      {
       "date": "2023-01-13",
-      "P_trough": 0.415,
-      "P_peak": 0.585,
+      "P_trough": 0.416,
+      "P_peak": 0.584,
       "zone": "Hold"
      },
      {
@@ -6962,8 +6962,8 @@
      },
      {
       "date": "2023-11-17",
-      "P_trough": 0.408,
-      "P_peak": 0.592,
+      "P_trough": 0.409,
+      "P_peak": 0.591,
       "zone": "Hold"
      },
      {
@@ -7022,8 +7022,8 @@
      },
      {
       "date": "2024-04-12",
-      "P_trough": 0.429,
-      "P_peak": 0.571,
+      "P_trough": 0.43,
+      "P_peak": 0.57,
       "zone": "Hold"
      }
     ]
@@ -7214,8 +7214,8 @@
      },
      {
       "date": "2026-04-24",
-      "P_trough": 0.444,
-      "P_peak": 0.556,
+      "P_trough": 0.445,
+      "P_peak": 0.555,
       "zone": "Hold"
      },
      {
@@ -7226,8 +7226,8 @@
      },
      {
       "date": "2026-05-22",
-      "P_trough": 0.504,
-      "P_peak": 0.496,
+      "P_trough": 0.505,
+      "P_peak": 0.495,
       "zone": "Hold"
      },
      {
@@ -7244,8 +7244,8 @@
      },
      {
       "date": "2026-07-03",
-      "P_trough": 0.37,
-      "P_peak": 0.63,
+      "P_trough": 0.371,
+      "P_peak": 0.629,
       "zone": "Distribute"
      },
      {
@@ -7637,8 +7637,8 @@
      },
      {
       "date": "2022-12-23",
-      "P_trough": 0.492,
-      "P_peak": 0.508,
+      "P_trough": 0.491,
+      "P_peak": 0.509,
       "zone": "Hold"
      },
      {
@@ -7661,8 +7661,8 @@
      },
      {
       "date": "2023-02-17",
-      "P_trough": 0.445,
-      "P_peak": 0.555,
+      "P_trough": 0.446,
+      "P_peak": 0.554,
       "zone": "Hold"
      },
      {
@@ -8328,8 +8328,8 @@
      },
      {
       "date": "2023-09-08",
-      "P_trough": 0.508,
-      "P_peak": 0.492,
+      "P_trough": 0.509,
+      "P_peak": 0.491,
       "zone": "Hold"
      },
      {
@@ -8586,14 +8586,14 @@
      },
      {
       "date": "2025-02-21",
-      "P_trough": 0.517,
-      "P_peak": 0.483,
+      "P_trough": 0.518,
+      "P_peak": 0.482,
       "zone": "Hold"
      },
      {
       "date": "2025-03-07",
-      "P_trough": 0.545,
-      "P_peak": 0.455,
+      "P_trough": 0.546,
+      "P_peak": 0.454,
       "zone": "Hold"
      },
      {
@@ -8924,8 +8924,8 @@
      },
      {
       "date": "2022-05-20",
-      "P_trough": 0.471,
-      "P_peak": 0.529,
+      "P_trough": 0.47,
+      "P_peak": 0.53,
       "zone": "Hold"
      },
      {
@@ -9188,8 +9188,8 @@
      },
      {
       "date": "2025-07-04",
-      "P_trough": 0.538,
-      "P_peak": 0.462,
+      "P_trough": 0.539,
+      "P_peak": 0.461,
       "zone": "Hold"
      },
      {
@@ -9410,8 +9410,8 @@
      },
      {
       "date": "2026-09-18",
-      "P_trough": 0.53,
-      "P_peak": 0.47,
+      "P_trough": 0.531,
+      "P_peak": 0.469,
       "zone": "Hold"
      },
      {
@@ -9723,8 +9723,8 @@
      },
      {
       "date": "2022-12-23",
-      "P_trough": 0.463,
-      "P_peak": 0.537,
+      "P_trough": 0.462,
+      "P_peak": 0.538,
       "zone": "Hold"
      },
      {
@@ -10128,15 +10128,15 @@
     },
     {
      "date": "2020-09-18",
-     "source": "Baltic Exchange",
-     "source_ref": "baltic/tanker/2020/2020-09-18_tanker-report-week-38_tanker.md",
-     "text": "Another lacklustre week has seen a slight downturn in rates for most of the routes. The Middle East market has seen rates drop two to three points as 270,000mt AG/China is now W35, while 280,000mt to "
+     "source": "Poten",
+     "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
+     "text": "There are a few glimmers of hope for tanker owners in the BP outlook. Firstly, they expect that U.S. shale will rebound from Covid-19 and take market share from OPEC until the early 2030s, when shale "
     },
     {
      "date": "2020-09-18",
      "source": "Poten",
      "source_ref": "poten/2020/poten_2020-09-18_food-for-thought-3.md",
-     "text": "On Monday, 14 September, BP published its annual energy outlook for 2020. In this outlook, BP outlines three alternative energy scenarios looking ahead to 2050. BP stresses that they are not trying to"
+     "text": "At first glance, the picture looks bleak for the crude oil tanker industry: lower oil demand, concentrated in Asia will reduce the need for tanker transportation. If oil producers start to compete for"
     }
    ],
    "source_timeline": {
@@ -10153,7 +10153,7 @@
      "last_dir": 0.0
     },
     "Poten": {
-     "n_units": 40,
+     "n_units": 36,
      "first_bull": "2020-10-30",
      "first_bear": "2020-06-19",
      "last_dir": -0.25
@@ -10349,8 +10349,8 @@
      },
      {
       "date": "2022-12-02",
-      "P_trough": 0.399,
-      "P_peak": 0.601,
+      "P_trough": 0.4,
+      "P_peak": 0.6,
       "zone": "Distribute"
      },
      {
@@ -10361,8 +10361,8 @@
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.598,
-      "P_peak": 0.402,
+      "P_trough": 0.599,
+      "P_peak": 0.401,
       "zone": "Hold"
      },
      {
@@ -10619,8 +10619,8 @@
      },
      {
       "date": "2024-12-27",
-      "P_trough": 0.563,
-      "P_peak": 0.437,
+      "P_trough": 0.564,
+      "P_peak": 0.436,
       "zone": "Hold"
      },
      {
@@ -10975,8 +10975,8 @@
      },
      {
       "date": "2022-12-02",
-      "P_trough": 0.399,
-      "P_peak": 0.601,
+      "P_trough": 0.4,
+      "P_peak": 0.6,
       "zone": "Distribute"
      },
      {
@@ -10987,8 +10987,8 @@
      },
      {
       "date": "2022-12-30",
-      "P_trough": 0.598,
-      "P_peak": 0.402,
+      "P_trough": 0.599,
+      "P_peak": 0.401,
       "zone": "Hold"
      },
      {
@@ -11021,8 +11021,8 @@
     "level_at_turn": 1150.0,
     "level_minus_13w": 295.0,
     "move_minus13_to_turn_pct": 289.8,
-    "level_plus_13w": 665.0,
-    "move_turn_to_plus13_pct": -42.2
+    "level_plus_13w": 740.0,
+    "move_turn_to_plus13_pct": -35.7
    },
    "brokers_before": [
     {
@@ -11263,8 +11263,8 @@
      },
      {
       "date": "2026-12-18",
-      "P_trough": 0.393,
-      "P_peak": 0.607,
+      "P_trough": 0.392,
+      "P_peak": 0.608,
       "zone": "Distribute"
      }
     ]

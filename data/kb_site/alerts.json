@@ -1,20 +1,19 @@
 {
- "generated_utc": "2026-12-24 12:13:39.186621",
+ "generated_utc": "2026-12-25 12:02:23.274886",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
-  "total": 10,
+  "total": 9,
   "by_type": {
-   "cycle_prob_cross": 5,
+   "cycle_prob_cross": 4,
    "wording_shift_mined": 3,
    "sentiment_extremity": 1,
    "dispersion_spike": 1
   },
   "by_segment": {
-   "aframax": 1,
    "all_shipping": 1,
-   "suezmax": 1,
-   "tanker": 1,
+   "panamax": 1,
+   "supramax": 1,
    "vlgc": 1,
    "capesize": 1,
    "vlcc": 2,
@@ -896,12 +895,25 @@
  },
  "alerts": [
   {
-   "id": "a-aframax-2026-12-25-peakcross",
+   "id": "a-all_shipping-2026-12-25-peakcross",
    "type": "cycle_prob_cross",
    "severity": "medium",
-   "segment": "aframax",
+   "segment": "all_shipping",
    "as_of": "2026-12-25",
-   "title": "Aframax P(peak) crossed 0.6",
+   "title": "All Shipping P(peak) crossed 0.6",
+   "detail": "P(peak) 0.62 -> 0.57 (zone Hold).",
+   "evidence": [
+    "P(peak) moved from 0.62 to 0.57"
+   ],
+   "links": []
+  },
+  {
+   "id": "a-panamax-2026-12-25-peakcross",
+   "type": "cycle_prob_cross",
+   "severity": "medium",
+   "segment": "panamax",
+   "as_of": "2026-12-25",
+   "title": "Panamax P(peak) crossed 0.6",
    "detail": "P(peak) 0.61 -> 0.58 (zone Hold).",
    "evidence": [
     "P(peak) moved from 0.61 to 0.58"
@@ -909,41 +921,15 @@
    "links": []
   },
   {
-   "id": "a-all_shipping-2026-12-25-peakcross",
+   "id": "a-supramax-2026-12-25-peakcross",
    "type": "cycle_prob_cross",
    "severity": "medium",
-   "segment": "all_shipping",
+   "segment": "supramax",
    "as_of": "2026-12-25",
-   "title": "All Shipping P(peak) crossed 0.6",
-   "detail": "P(peak) 0.61 -> 0.57 (zone Hold).",
+   "title": "Supramax P(peak) crossed 0.6",
+   "detail": "P(peak) 0.61 -> 0.58 (zone Hold).",
    "evidence": [
-    "P(peak) moved from 0.61 to 0.57"
-   ],
-   "links": []
-  },
-  {
-   "id": "a-suezmax-2026-12-25-peakcross",
-   "type": "cycle_prob_cross",
-   "severity": "medium",
-   "segment": "suezmax",
-   "as_of": "2026-12-25",
-   "title": "Suezmax P(peak) crossed 0.6",
-   "detail": "P(peak) 0.64 -> 0.58 (zone Hold).",
-   "evidence": [
-    "P(peak) moved from 0.64 to 0.58"
-   ],
-   "links": []
-  },
-  {
-   "id": "a-tanker-2026-12-25-peakcross",
-   "type": "cycle_prob_cross",
-   "severity": "medium",
-   "segment": "tanker",
-   "as_of": "2026-12-25",
-   "title": "Tanker P(peak) crossed 0.6",
-   "detail": "P(peak) 0.62 -> 0.60 (zone Hold).",
-   "evidence": [
-    "P(peak) moved from 0.62 to 0.60"
+    "P(peak) moved from 0.61 to 0.58"
    ],
    "links": []
   },
@@ -988,13 +974,13 @@
    "title": "VLCC units hit mined 'peak' phrases",
    "detail": "5 recent unit(s) contain a phrase the cycle model associates with peak turns: 'upward momentum'; 'firm footing'; 'softer note'",
    "evidence": [
-    "[support sentiment] ...ails of this week's deals that were slow to circulate could support sentiment....",
     "[firm footing] ...the ag/red sea vlcc market opened the week on a relatively firm footing after tonnage came off the list late last week. owners resisted on rates while the front of the list stayed...",
+    "[support sentiment] ...ails of this week's deals that were slow to circulate could support sentiment....",
     "[support sentiment] ...ails of this week's deals that were slow to circulate could support sentiment...."
    ],
    "links": [
-    "affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md",
     "gibson/2026/gibson_2026-12-04_clearing-the-decks.md",
+    "affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md",
     "affinity/2026/affinity_05_12_2026_affinity_tanker_weekly_4_december_2026.md"
    ]
   },
