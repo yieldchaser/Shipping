@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25 12:02:23.274886",
+ "generated_utc": "2026-12-26 11:33:07.606917",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
@@ -31,10 +31,10 @@
    "read": "tone leads/confirms forward 13w returns"
   },
   "panamax": {
-   "rho_tone_vs_fwd13w": -0.053,
-   "rho_tone_vs_cur13w": -0.055,
+   "rho_tone_vs_fwd13w": -0.054,
+   "rho_tone_vs_cur13w": -0.051,
    "best_lag_weeks": 4,
-   "best_rho": -0.097,
+   "best_rho": -0.093,
    "n_weeks": 575,
    "read": "weak / no clear lead-lag"
   },
@@ -901,9 +901,9 @@
    "segment": "all_shipping",
    "as_of": "2026-12-25",
    "title": "All Shipping P(peak) crossed 0.6",
-   "detail": "P(peak) 0.62 -> 0.57 (zone Hold).",
+   "detail": "P(peak) 0.62 -> 0.58 (zone Hold).",
    "evidence": [
-    "P(peak) moved from 0.62 to 0.57"
+    "P(peak) moved from 0.62 to 0.58"
    ],
    "links": []
   },
@@ -914,9 +914,9 @@
    "segment": "panamax",
    "as_of": "2026-12-25",
    "title": "Panamax P(peak) crossed 0.6",
-   "detail": "P(peak) 0.61 -> 0.58 (zone Hold).",
+   "detail": "P(peak) 0.61 -> 0.60 (zone Hold).",
    "evidence": [
-    "P(peak) moved from 0.61 to 0.58"
+    "P(peak) moved from 0.61 to 0.60"
    ],
    "links": []
   },
@@ -927,9 +927,9 @@
    "segment": "supramax",
    "as_of": "2026-12-25",
    "title": "Supramax P(peak) crossed 0.6",
-   "detail": "P(peak) 0.61 -> 0.58 (zone Hold).",
+   "detail": "P(peak) 0.61 -> 0.59 (zone Hold).",
    "evidence": [
-    "P(peak) moved from 0.61 to 0.58"
+    "P(peak) moved from 0.61 to 0.59"
    ],
    "links": []
   },

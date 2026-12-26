@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25 12:02:17.035551",
+ "generated_utc": "2026-12-26 11:32:59.550401",
  "method": "score vs forward rate returns since 2010; spearman rank corr; regime-bucket hit rates; score-quantile cut calibration; tilt read off sign of fwd13 rho",
  "horizons_weeks": [
   4,
