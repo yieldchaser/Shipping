@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T17:21:09Z",
+ "generated_at": "2026-12-28T20:33:53Z",
  "compiler_version": 2,
  "count": 106,
  "files": [
@@ -260,7 +260,7 @@
    "path": "knowledge/chunks/hellenic_demolition_2026.jsonl",
    "stem": "hellenic_demolition_2026",
    "year": 2026,
-   "bytes": 3939023
+   "bytes": 4006722
   },
   {
    "file": "hellenic_dry_charter.jsonl",
@@ -386,7 +386,7 @@
    "path": "knowledge/chunks/hellenic_iron_ore_2026.jsonl",
    "stem": "hellenic_iron_ore_2026",
    "year": 2026,
-   "bytes": 17780457
+   "bytes": 17852232
   },
   {
    "file": "hellenic_shipbuilding.jsonl",
