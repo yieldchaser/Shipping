@@ -290,72 +290,134 @@ def _cleanup_tmp_packs():
         return
     for p in pack_dir.glob("tmp_pack_*"):
         try:
+            os.chmod(p, 0o666)
             p.unlink()
         except OSError:
             pass
 
 
 def _mirror_via_gh_api(changes, commit_msg, head_ref="HEAD", attempts=3):
-    """Fallback publisher via api.github.com Git Data API when https://github.com pack fetch/push drops (curl 56)."""
+    """Fallback publisher via api.github.com Git Data API when https://github.com pack fetch/push drops (curl 56).
+
+    Uploads changed blobs once into a per-run cache (with individual blob retries), then runs a
+    short (<2s) ref/tree/commit/PATCH critical section so concurrent 10-min FFA pushes cannot
+    invalidate uploaded blobs.
+    """
     import base64
     import shutil
+    import urllib.error
 
     gh_bin = shutil.which("gh")
-    if not gh_bin:
+    token = ""
+    if gh_bin:
+        try:
+            token = subprocess.check_output(
+                [gh_bin, "auth", "token"], cwd=str(REPO_ROOT), text=True, stderr=subprocess.DEVNULL
+            ).strip()
+        except Exception:
+            token = ""
+    if not token and not gh_bin:
         return False
 
-    def gh_api(endpoint, method="GET", payload=None):
+    def api_call(endpoint, method="GET", payload=None, timeout=60):
+        if token:
+            url = f"https://api.github.com/{endpoint.lstrip('/')}"
+            data = json.dumps(payload).encode("utf-8") if payload is not None else None
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "ShippingFleetSync/1.0",
+                "X-GitHub-Api-Version": "2022-11-28",
+            }
+            if data is not None:
+                headers["Content-Type"] = "application/json"
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    raw = resp.read().decode("utf-8")
+                    return json.loads(raw) if raw else {}
+            except urllib.error.HTTPError as he:
+                err_body = ""
+                try:
+                    err_body = he.read().decode("utf-8", errors="replace")[:300]
+                except Exception:
+                    pass
+                raise RuntimeError(f"HTTP {he.code} {method} {endpoint}: {err_body}") from he
         cmd = [gh_bin, "api", endpoint, "-X", method]
         inp = None
         if payload is not None:
             cmd += ["--input", "-"]
             inp = json.dumps(payload)
         res = subprocess.run(cmd, cwd=str(REPO_ROOT), input=inp, capture_output=True, text=True, check=True)
-        return json.loads(res.stdout)
+        return json.loads(res.stdout) if res.stdout.strip() else {}
 
-    for attempt in range(1, attempts + 1):
+    # 1. Upload every added/modified blob first and cache API SHAs across retries.
+    blob_cache = {}
+    for status, path in ((c[0], c[-1]) for c in changes):
+        if status.startswith("D"):
+            continue
+        blob_sha_local = subprocess.check_output(
+            ["git", "rev-parse", f"{head_ref}:{path}"], cwd=str(REPO_ROOT), text=True
+        ).strip()
+        raw_bytes = subprocess.check_output(["git", "show", f"{head_ref}:{path}"], cwd=str(REPO_ROOT))
+        b64 = base64.b64encode(raw_bytes).decode("ascii")
+        timeout = max(45, min(180, 30 + len(raw_bytes) // (128 * 1024)))
+        for b_try in range(1, attempts + 2):
+            try:
+                blob_resp = api_call(
+                    "repos/yieldchaser/Shipping/git/blobs",
+                    method="POST",
+                    payload={"content": b64, "encoding": "base64"},
+                    timeout=timeout,
+                )
+                blob_cache[path] = blob_resp["sha"]
+                break
+            except Exception as ex:
+                logger.warning("GitHub API blob upload failed for %s (try %d): %s", path, b_try, ex)
+                if b_try >= attempts + 1:
+                    logger.warning("GitHub API mirror fallback aborted uploading %s (%s)", path, blob_sha_local[:8])
+                    return False
+                time.sleep(3 * b_try)
+
+    # 2. Fast atomic finalize loop (<2s per attempt) so concurrent FFA pushes don't stall us.
+    tree_items = []
+    for status, path in ((c[0], c[-1]) for c in changes):
+        if status.startswith("D"):
+            tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
+        else:
+            tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": blob_cache[path]})
+
+    for attempt in range(1, attempts + 2):
         try:
-            ref = gh_api("repos/yieldchaser/Shipping/git/ref/heads/main")
+            ref = api_call("repos/yieldchaser/Shipping/git/ref/heads/main", method="GET", timeout=30)
             base_sha = ref["object"]["sha"]
-            base_commit = gh_api(f"repos/yieldchaser/Shipping/git/commits/{base_sha}")
+            base_commit = api_call(f"repos/yieldchaser/Shipping/git/commits/{base_sha}", method="GET", timeout=30)
             base_tree = base_commit["tree"]["sha"]
 
-            tree_items = []
-            for status, path in ((c[0], c[-1]) for c in changes):
-                if status.startswith("D"):
-                    tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
-                    continue
-                raw_bytes = subprocess.check_output(["git", "show", f"{head_ref}:{path}"], cwd=str(REPO_ROOT))
-                blob_resp = gh_api("repos/yieldchaser/Shipping/git/blobs", method="POST", payload={
-                    "content": base64.b64encode(raw_bytes).decode("ascii"),
-                    "encoding": "base64",
-                })
-                tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": blob_resp["sha"]})
-
-            new_tree = gh_api("repos/yieldchaser/Shipping/git/trees", method="POST", payload={
+            new_tree = api_call("repos/yieldchaser/Shipping/git/trees", method="POST", payload={
                 "base_tree": base_tree,
                 "tree": tree_items,
-            })
-            new_commit = gh_api("repos/yieldchaser/Shipping/git/commits", method="POST", payload={
+            }, timeout=45)
+            new_commit = api_call("repos/yieldchaser/Shipping/git/commits", method="POST", payload={
                 "message": commit_msg,
                 "tree": new_tree["sha"],
                 "parents": [base_sha],
-            })
-            gh_api("repos/yieldchaser/Shipping/git/refs/heads/main", method="PATCH", payload={
+            }, timeout=30)
+            api_call("repos/yieldchaser/Shipping/git/refs/heads/main", method="PATCH", payload={
                 "sha": new_commit["sha"],
                 "force": False,
-            })
+            }, timeout=30)
             logger.info("Fleet data mirrored to main via GitHub API as %s", new_commit["sha"][:10])
             return True
         except Exception as ex:
-            logger.warning("GitHub API mirror fallback attempt %d failed: %s %s",
+            logger.warning("GitHub API mirror finalize attempt %d failed: %s %s",
                            attempt, ex, (getattr(ex, "stderr", "") or "").strip())
-            if attempt < attempts:
-                time.sleep(5 * attempt)
+            if attempt < attempts + 1:
+                time.sleep(2 * attempt)
     return False
 
 
-def mirror_commit_to_main(commit_msg, attempts=3, head_ref="HEAD"):
+def mirror_commit_to_main(commit_msg, attempts=2, head_ref="HEAD"):
     """Apply the files changed by head_ref's commit onto origin/main and push, without touching the checkout.
 
     Uses a temporary index so the current branch, index and working tree are left as they are.
@@ -371,16 +433,20 @@ def mirror_commit_to_main(commit_msg, attempts=3, head_ref="HEAD"):
             cwd=str(REPO_ROOT), capture_output=True, text=True, env=env, input=inp, check=True,
         ).stdout
 
+    _cleanup_tmp_packs()
     changes = [ln.split("\t") for ln in g("diff-tree", "--no-commit-id", "-r", "--name-status", head_ref).splitlines()]
     if not changes:
         return True
-    for attempt in range(1, attempts + 1):
+    ff_races = 0
+    attempt = 0
+    while attempt < attempts:
+        attempt += 1
         fd, idx = tempfile.mkstemp(prefix="fleet_idx_")
         os.close(fd)
         os.unlink(idx)
         env = {**os.environ, "GIT_INDEX_FILE": idx}
         try:
-            g("fetch", "--no-tags", "-q", "origin", "main")
+            g("fetch", "--no-tags", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
             g("read-tree", "origin/main", env=env)
             for status, path in ((c[0], c[-1]) for c in changes):
                 if status.startswith("D"):
@@ -397,10 +463,16 @@ def mirror_commit_to_main(commit_msg, attempts=3, head_ref="HEAD"):
             logger.info("Fleet data mirrored to main as %s", commit[:10])
             return True
         except subprocess.CalledProcessError as ex:
-            logger.warning("Mirror to main attempt %d failed: %s", attempt, (ex.stderr or "").strip())
+            err_txt = (ex.stderr or "").strip()
+            logger.warning("Mirror to main attempt %d failed: %s", attempt, err_txt)
             _cleanup_tmp_packs()
-            if attempt < attempts:
-                time.sleep(10 * attempt)
+            is_ff_race = "fetch first" in err_txt or "non-fast-forward" in err_txt
+            if is_ff_race and ff_races < 2:
+                # FFA Live Recorder pushed while our pack uploaded: re-fetch immediately without sleeping.
+                ff_races += 1
+                attempt -= 1
+            elif attempt < attempts:
+                time.sleep(8 * attempt)
         finally:
             if os.path.exists(idx):
                 os.unlink(idx)

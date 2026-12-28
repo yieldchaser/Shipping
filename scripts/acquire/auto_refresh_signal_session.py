@@ -100,7 +100,12 @@ def refresh_session_headless(email: str, password: str, headless: bool = True) -
         page.wait_for_timeout(500)
 
         logging.info("Submitting credentials (clicking Log In)...")
-        page.click("button[type='submit']:has-text('Log In'), input[type='submit'][value='Log In']")
+        submit_loc = page.locator("button[type='submit']:has-text('Log In'), input[type='submit'][value='Log In']").first
+        try:
+            submit_loc.click(timeout=5000)
+        except Exception:
+            # LoginStep2 occasionally renders an overlapping <div class="row"> that intercepts pointer events.
+            submit_loc.click(force=True, timeout=15000)
         
         # Wait for authentication redirect into app
         logging.info("Waiting for authentication handshake...")
