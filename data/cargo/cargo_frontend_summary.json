@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-28T15:33:12Z",
+    "generated_at": "2026-12-28T16:36:24Z",
     "as_of": "2026-12-28",
     "version": "2.0.0",
     "tab": "Cargo & Trade Flows"
@@ -8,7 +8,7 @@
   "provenance_registry": {
     "registry_metadata": {
       "version": "2.0.0",
-      "generated_at": "2026-12-28T15:33:12Z",
+      "generated_at": "2026-12-28T16:36:24Z",
       "as_of": "2026-12-28",
       "total_datasets": 19,
       "architecture": "Centralized Dynamic Live Ingest Registry"
@@ -63,9 +63,9 @@
         "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
         "span": "1991\u20132026",
         "min_date": "1991-02-08",
-        "max_date": "2026-12-11",
-        "as_of": "2026-12-11",
-        "row_count": 1871,
+        "max_date": "2026-12-18",
+        "as_of": "2026-12-18",
+        "row_count": 1872,
         "status": "LIVE",
         "unit": "Thousand Barrels/Day (kbpd)"
       },
@@ -211,9 +211,9 @@
         "source_url": "https://worldsteel.org/steel-topics/statistics/",
         "span": "2024\u20132026",
         "min_date": "2024-01",
-        "max_date": "2026-10",
-        "as_of": "2026-10",
-        "row_count": 32,
+        "max_date": "2026-11",
+        "as_of": "2026-11",
+        "row_count": 33,
         "status": "LIVE",
         "unit": "Million Tonnes (Mt/mo)"
       },
@@ -97014,9 +97014,9 @@
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
       "span": "1991\u20132026",
       "min_date": "1991-02-08",
-      "max_date": "2026-12-11",
-      "as_of": "2026-12-11",
-      "row_count": 1871,
+      "max_date": "2026-12-18",
+      "as_of": "2026-12-18",
+      "row_count": 1872,
       "status": "LIVE",
       "unit": "Thousand Barrels/Day (kbpd)"
     },
@@ -99186,7 +99186,7 @@
           3722.0,
           3538.0,
           4284.0,
-          null,
+          3961.0,
           null
         ]
       },
@@ -135453,9 +135453,9 @@
       "source_url": "https://worldsteel.org/steel-topics/statistics/",
       "span": "2024\u20132026",
       "min_date": "2024-01",
-      "max_date": "2026-10",
-      "as_of": "2026-10",
-      "row_count": 32,
+      "max_date": "2026-11",
+      "as_of": "2026-11",
+      "row_count": 33,
       "status": "LIVE",
       "unit": "Million Tonnes (Mt/mo)"
     },
@@ -135491,7 +135491,8 @@
       "2026-07",
       "2026-08",
       "2026-09",
-      "2026-10"
+      "2026-10",
+      "2026-11"
     ],
     "china_mt": [
       77.2,
@@ -135525,7 +135526,8 @@
       76.9,
       74.6,
       73.6,
-      70.8
+      70.8,
+      67.9
     ],
     "row_mt": [
       70.9,
@@ -135559,7 +135561,8 @@
       72.3,
       69.6,
       68.8,
-      71.6
+      71.6,
+      69.7
     ],
     "world_total_mt": [
       148.1,
@@ -135593,7 +135596,8 @@
       149.2,
       144.2,
       142.4,
-      142.4
+      142.4,
+      137.6
     ],
     "yoy_change_pct": [
       -1.6,
@@ -135627,12 +135631,13 @@
       -0.3,
       -1.2,
       -0.2,
-      -1.1
+      -1.1,
+      -2.4
     ],
-    "latest_world_mt": 142.4,
-    "latest_china_mt": 70.8,
-    "latest_row_mt": 71.6,
-    "latest_yoy": -1.1,
+    "latest_world_mt": 137.6,
+    "latest_china_mt": 67.9,
+    "latest_row_mt": 69.7,
+    "latest_yoy": -2.4,
     "freight_note": "Per worldsteel raw materials fact sheet: ~1.37 tonnes of iron ore and ~0.78 tonnes of metallurgical coal are required to produce 1 tonne of crude steel via the blast furnace-basic oxygen furnace (BF-BOF) route."
   },
   "minor_bulks": {

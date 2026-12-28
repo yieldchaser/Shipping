@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-21T15:13:08.984307+00:00",
+  "generated_at": "2026-12-28T16:29:10.344672+00:00",
   "publisher": "World Steel Association (worldsteel)",
   "coverage": "70 reporting countries (~98% of total world crude steel output)",
-  "total_monthly_points": 32,
+  "total_monthly_points": 33,
   "date_span": [
     "2024-01-01",
-    "2026-10-01"
+    "2026-11-01"
   ],
-  "latest_data_through": "2026-10-01",
+  "latest_data_through": "2026-11-01",
   "latest_observation": {
-    "date": "2026-10-01",
-    "world_total_mt": 142.4,
-    "china_mt": 70.8,
-    "india_mt": 14.5,
-    "united_states_mt": 7.5,
-    "japan_mt": 6.7
+    "date": "2026-11-01",
+    "world_total_mt": 137.6,
+    "china_mt": 67.9,
+    "india_mt": 14.4,
+    "united_states_mt": 7.2,
+    "japan_mt": 6.8
   },
   "shipping_transmission_mechanisms": {
     "iron_ore_demand": "Crude steel production determines seaborne iron ore consumption (1.6t ore per 1t steel)",
