@@ -1,14 +1,14 @@
 {
-  "as_of": "2026-12-27 04:34:09 UTC",
+  "as_of": "2026-12-28 04:41:52 UTC",
   "total_gas_arrivals": 465,
-  "ports_count": 185,
+  "ports_count": 188,
   "ports": [
     {
       "locode": "",
       "portname": "Xiagong",
       "country": "China",
       "asset_class": "LNG",
-      "count": 87,
+      "count": 90,
       "vessels": [
         {
           "imo": 9035852,
@@ -29,26 +29,42 @@
         {
           "imo": 9665085,
           "name": "PFLNG Satu",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "Restricted Manoeuvrability",
           "operator": "Petronas",
           "distance_km": 0.5
         },
         {
+          "imo": 9321744,
+          "name": "Shandong Redwood",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Shandong Shipping",
+          "distance_km": 19.7
+        },
+        {
           "imo": 9321756,
           "name": "Golden Isaia",
-          "speed": 0.1,
-          "status": "Underway",
+          "speed": 0.0,
+          "status": "Moored",
           "operator": "Sillo Maritime Perdana",
-          "distance_km": 1.5
+          "distance_km": 1.4
         },
         {
           "imo": 9337729,
           "name": "Mesaimeer",
-          "speed": 0.3,
+          "speed": 0.0,
           "status": "Moored",
           "operator": "QatarEnergy",
           "distance_km": 14.7
+        },
+        {
+          "imo": 9981386,
+          "name": "Al Zore",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "QatarEnergy",
+          "distance_km": 12.0
         },
         {
           "imo": 9713105,
@@ -59,36 +75,60 @@
           "distance_km": 0.0
         },
         {
+          "imo": 9981415,
+          "name": "Umm Wishah",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "QatarEnergy Trading",
+          "distance_km": 2.7
+        },
+        {
+          "imo": 9981439,
+          "name": "Al Hraithi",
+          "speed": 0.6,
+          "status": "At Anchor",
+          "operator": "Qatar Energy LNG",
+          "distance_km": 27.8
+        },
+        {
           "imo": 9253222,
           "name": "Shandong Juniper",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Shandong Shipping",
-          "distance_km": 20.6
+          "distance_km": 20.4
         },
         {
           "imo": 9895238,
           "name": "Vivit City LNG",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Vitol",
-          "distance_km": 3.1
+          "distance_km": 2.9
+        },
+        {
+          "imo": 9946350,
+          "name": "Paris Knutsen",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "Financiere du Marche Saint-Honore",
+          "distance_km": 25.7
         },
         {
           "imo": 9433717,
           "name": "Castillo De Santisteban",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Shell",
-          "distance_km": 29.7
+          "distance_km": 4.2
         },
         {
-          "imo": 9737187,
-          "name": "Chris. De Marge",
+          "imo": 9769128,
+          "name": "Coralius",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "Yamal LNG",
-          "distance_km": 0.3
+          "status": "At Anchor",
+          "operator": "Gasum",
+          "distance_km": 13.4
         },
         {
           "imo": 9320386,
@@ -107,12 +147,20 @@
           "distance_km": 2.4
         },
         {
-          "imo": 9443413,
-          "name": "Rasheeda",
+          "imo": 9368314,
+          "name": "BW Brussels",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "QatarEnergy",
-          "distance_km": 3.8
+          "status": "At Anchor",
+          "operator": "BW LPG",
+          "distance_km": 14.4
+        },
+        {
+          "imo": 9633422,
+          "name": "Maran Gas Apollonia",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Santos",
+          "distance_km": 4.1
         },
         {
           "imo": 9250191,
@@ -123,20 +171,20 @@
           "distance_km": 14.2
         },
         {
-          "imo": 9850666,
-          "name": "BW Magnolia",
+          "imo": 9433884,
+          "name": "Shinju Maru No. 2",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "BP",
-          "distance_km": 1.5
+          "operator": "Shinwa Chemical",
+          "distance_km": 4.7
         },
         {
           "imo": 9157636,
           "name": "K. Acacia",
-          "speed": 0.3,
+          "speed": 0.6,
           "status": "At Anchor",
           "operator": "Korea Gas",
-          "distance_km": 10.7
+          "distance_km": 10.9
         },
         {
           "imo": 9903437,
@@ -149,7 +197,7 @@
         {
           "imo": 9831684,
           "name": "Coral-Sul Flng",
-          "speed": 0.1,
+          "speed": 0.2,
           "status": "Restricted Manoeuvrability",
           "operator": "ENI",
           "distance_km": 0.2
@@ -165,7 +213,7 @@
         {
           "imo": 9322255,
           "name": "Summit LNG",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "Moored",
           "operator": "Exmar",
           "distance_km": 2.3
@@ -173,7 +221,7 @@
         {
           "imo": 9932323,
           "name": "Blue Whale",
-          "speed": 0.1,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "Korea Gas",
           "distance_km": 7.9
@@ -187,25 +235,33 @@
           "distance_km": 8.5
         },
         {
-          "imo": 9397341,
-          "name": "Al Sadd",
-          "speed": 1.0,
-          "status": "Underway",
-          "operator": "QatarEnergy",
-          "distance_km": 6.6
+          "imo": 9475600,
+          "name": "Sonangol Sambizanga",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Angola LNG",
+          "distance_km": 0.9
         },
         {
           "imo": 9397353,
           "name": "Onaiza",
-          "speed": 0.6,
+          "speed": 0.0,
           "status": "Moored",
           "operator": "QatarEnergy",
-          "distance_km": 12.9
+          "distance_km": 12.8
+        },
+        {
+          "imo": 9922811,
+          "name": "K LNG Dream",
+          "speed": 0.0,
+          "status": "Underway",
+          "operator": "Unknown",
+          "distance_km": 12.2
         },
         {
           "imo": 9739185,
           "name": "Pflng Dua",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "Restricted Manoeuvrability",
           "operator": "Petronas",
           "distance_km": 0.7
@@ -213,31 +269,23 @@
         {
           "imo": 9245720,
           "name": "Arunika Jaya",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Humpuss Intermoda",
           "distance_km": 13.8
         },
         {
-          "imo": 9767962,
-          "name": "Maran Gas Hydra",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Maran Gas Maritime",
-          "distance_km": 19.9
-        },
-        {
           "imo": 9977220,
           "name": "ID Asah",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "QatarEnergy",
-          "distance_km": 6.3
+          "distance_km": 6.4
         },
         {
           "imo": 9333632,
           "name": "Tangguh Hiri",
-          "speed": 0.3,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Tangguh LNG",
           "distance_km": 19.9
@@ -259,14 +307,6 @@
           "distance_km": 0.3
         },
         {
-          "imo": 9748899,
-          "name": "Gaslog Houston",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Shell",
-          "distance_km": 21.3
-        },
-        {
           "imo": 7390143,
           "name": "Gulf Energy",
           "speed": 0.0,
@@ -275,28 +315,28 @@
           "distance_km": 3.8
         },
         {
-          "imo": 9862308,
-          "name": "Flex Freedom",
-          "speed": 0.1,
+          "imo": 9360843,
+          "name": "Al Thumama",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "Flex LNG",
-          "distance_km": 24.1
+          "operator": "QatarEnergy",
+          "distance_km": 15.6
         },
         {
           "imo": 9360867,
           "name": "Al Utouriya",
-          "speed": 0.4,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "QatarEnergy",
-          "distance_km": 14.2
+          "distance_km": 14.0
         },
         {
           "imo": 9418365,
           "name": "Shagra",
-          "speed": 0.3,
-          "status": "At Anchor",
+          "speed": 0.0,
+          "status": "Moored",
           "operator": "QatarEnergy",
-          "distance_km": 13.0
+          "distance_km": 12.8
         },
         {
           "imo": 8608705,
@@ -317,18 +357,18 @@
         {
           "imo": 9974149,
           "name": "Puteri Pahang",
-          "speed": 0.6,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Petronas",
-          "distance_km": 12.1
+          "distance_km": 12.2
         },
         {
           "imo": 9250713,
           "name": "Disha",
-          "speed": 0.0,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Petronet",
-          "distance_km": 27.0
+          "distance_km": 27.1
         },
         {
           "imo": 9820843,
@@ -337,6 +377,14 @@
           "status": "Moored",
           "operator": "Petrobras",
           "distance_km": 0.0
+        },
+        {
+          "imo": 9293844,
+          "name": "Seri Amanah",
+          "speed": 0.1,
+          "status": "Moored",
+          "operator": "MISC Bhd",
+          "distance_km": 2.2
         },
         {
           "imo": 9915105,
@@ -349,10 +397,10 @@
         {
           "imo": 9431214,
           "name": "Zarga",
-          "speed": 0.3,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "QatarEnergy",
-          "distance_km": 14.9
+          "distance_km": 14.7
         },
         {
           "imo": 9600528,
@@ -365,7 +413,7 @@
         {
           "imo": 9230050,
           "name": "Excalibur",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "ENI",
           "distance_km": 0.1
@@ -373,34 +421,34 @@
         {
           "imo": 9238040,
           "name": "Singapore Energy",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Sinokor Merchant Marine",
           "distance_km": 18.2
         },
         {
-          "imo": 9305116,
-          "name": "Min Rong",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "CNOOC",
-          "distance_km": 4.9
-        },
-        {
           "imo": 9958298,
           "name": "Aeolus",
-          "speed": 0.2,
+          "speed": 0.4,
           "status": "At Anchor",
           "operator": "Unknown",
-          "distance_km": 13.5
+          "distance_km": 13.4
         },
         {
           "imo": 8608872,
           "name": "LNGT Antarctica",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "MOL",
           "distance_km": 21.1
+        },
+        {
+          "imo": 1040708,
+          "name": "Xinfu 131",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Hammonia",
+          "distance_km": 14.9
         },
         {
           "imo": 9991903,
@@ -411,12 +459,12 @@
           "distance_km": 1.7
         },
         {
-          "imo": 9349942,
-          "name": "Sun Arrows",
-          "speed": 0.5,
-          "status": "At Anchor",
-          "operator": "Hiroshima Gas",
-          "distance_km": 17.5
+          "imo": 9155078,
+          "name": "HL Muscat",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Korea Gas",
+          "distance_km": 2.8
         },
         {
           "imo": 9252539,
@@ -424,7 +472,7 @@
           "speed": 0.0,
           "status": "Moored",
           "operator": "Exmar",
-          "distance_km": 0.1
+          "distance_km": 0.2
         },
         {
           "imo": 9837066,
@@ -440,23 +488,23 @@
           "speed": 0.2,
           "status": "At Anchor",
           "operator": "Natural Gas Infrastructure Company",
-          "distance_km": 11.5
+          "distance_km": 11.4
         },
         {
           "imo": 9870628,
           "name": "Xinao Putuo Hao",
-          "speed": 0.0,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "ENN Group",
-          "distance_km": 8.5
+          "distance_km": 8.4
         },
         {
-          "imo": 9904194,
-          "name": "Alicante Knutsen",
+          "imo": 9655042,
+          "name": "Kool Frost",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Financiere du Marche Saint-Honore",
-          "distance_km": 3.1
+          "operator": "CNOOC",
+          "distance_km": 11.7
         },
         {
           "imo": 9006681,
@@ -469,42 +517,26 @@
         {
           "imo": 9830745,
           "name": "Sm Jeju LNG1",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Korea Line Corporation",
-          "distance_km": 12.0
+          "distance_km": 9.2
         },
         {
           "imo": 9629524,
           "name": "PGN FSRU Lampung",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "Moored",
           "operator": "Hoegh UK",
-          "distance_km": 0.5
-        },
-        {
-          "imo": 9904209,
-          "name": "Huelva Knutsen",
-          "speed": 0.6,
-          "status": "At Anchor",
-          "operator": "China Merchants Bank",
-          "distance_km": 7.4
+          "distance_km": 0.2
         },
         {
           "imo": 9267015,
           "name": "LNG Benue",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Nigeria LNG",
-          "distance_km": 10.7
-        },
-        {
-          "imo": 9830757,
-          "name": "Sm Jeju LNG2",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Korea Line Corporation",
-          "distance_km": 8.4
+          "distance_km": 10.2
         },
         {
           "imo": 9648714,
@@ -512,23 +544,31 @@
           "speed": 0.0,
           "status": "Underway",
           "operator": "Shell",
-          "distance_km": 19.9
+          "distance_km": 19.5
         },
         {
           "imo": 9976135,
           "name": "Kool Tiger",
-          "speed": 0.0,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "Cool Company Management",
-          "distance_km": 9.7
+          "distance_km": 9.8
         },
         {
           "imo": 9886756,
           "name": "Hai Gang Wei Lai",
-          "speed": 0.4,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Pacific Gas HK Holdings",
           "distance_km": 8.6
+        },
+        {
+          "imo": 9958640,
+          "name": "Emei",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "CNOOC",
+          "distance_km": 3.9
         },
         {
           "imo": 7361922,
@@ -539,28 +579,20 @@
           "distance_km": 1.8
         },
         {
-          "imo": 9714305,
-          "name": "Seri Camar",
-          "speed": 0.5,
-          "status": "At Anchor",
-          "operator": "Petronas",
-          "distance_km": 18.3
-        },
-        {
           "imo": 9859636,
           "name": "Fuelng Bellina",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "FueLNG",
-          "distance_km": 11.5
+          "distance_km": 11.4
         },
         {
           "imo": 9830898,
           "name": "Avenir Advantage",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Avenir LNG",
-          "distance_km": 3.9
+          "distance_km": 0.1
         },
         {
           "imo": 9699945,
@@ -569,14 +601,6 @@
           "status": "Moored",
           "operator": "ENI",
           "distance_km": 0.1
-        },
-        {
-          "imo": 9947500,
-          "name": "New Green",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Pan Ocean",
-          "distance_km": 0.9
         },
         {
           "imo": 9792591,
@@ -619,6 +643,14 @@
           "distance_km": 17.0
         },
         {
+          "imo": 9937957,
+          "name": "Puteri Santubong",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Petronas",
+          "distance_km": 15.8
+        },
+        {
           "imo": 9165011,
           "name": "Lady Eva",
           "speed": 0.0,
@@ -632,7 +664,7 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "QatarEnergy",
-          "distance_km": 16.2
+          "distance_km": 16.0
         },
         {
           "imo": 9854935,
@@ -653,34 +685,18 @@
         {
           "imo": 9307190,
           "name": "Danaputri 1",
-          "speed": 0.0,
-          "status": "Moored",
+          "speed": 0.3,
+          "status": "Underway",
           "operator": "Cheniere Energy",
-          "distance_km": 0.0
+          "distance_km": 0.4
         },
         {
           "imo": 9947598,
           "name": "Puteri Ledang",
-          "speed": 0.6,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Mercuria",
           "distance_km": 14.6
-        },
-        {
-          "imo": 9666560,
-          "name": "Esshu Maru",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Petrobras",
-          "distance_km": 1.0
-        },
-        {
-          "imo": 9958846,
-          "name": "Venture Bayou",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Venture Global LNG",
-          "distance_km": 2.3
         },
         {
           "imo": 9377547,
@@ -688,15 +704,23 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Shipping Corporation of India",
-          "distance_km": 27.1
+          "distance_km": 27.2
         },
         {
           "imo": 9834313,
           "name": "LNG Phecda",
-          "speed": 0.2,
+          "speed": 0.5,
           "status": "At Anchor",
           "operator": "Yamal LNG",
-          "distance_km": 9.6
+          "distance_km": 9.7
+        },
+        {
+          "imo": 9490959,
+          "name": "Malanje",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "Angola LNG",
+          "distance_km": 13.8
         },
         {
           "imo": 9444649,
@@ -713,7 +737,7 @@
       "portname": "Cochin (Kochi)",
       "country": "India",
       "asset_class": "LPG",
-      "count": 60,
+      "count": 56,
       "vessels": [
         {
           "imo": 9307736,
@@ -729,7 +753,7 @@
           "speed": 0.1,
           "status": "At Anchor",
           "operator": "Roswell Tankers",
-          "distance_km": 14.6
+          "distance_km": 14.5
         },
         {
           "imo": 9778478,
@@ -737,15 +761,15 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Pacific Gas HK Holdings",
-          "distance_km": 11.0
+          "distance_km": 15.1
         },
         {
           "imo": 1044974,
           "name": "Jane Maersk",
-          "speed": 0.9,
-          "status": "Underway",
+          "speed": 0.0,
+          "status": "Moored",
           "operator": "Unknown",
-          "distance_km": 19.4
+          "distance_km": 3.8
         },
         {
           "imo": 9131539,
@@ -758,10 +782,10 @@
         {
           "imo": 9139945,
           "name": "Glendale",
-          "speed": 0.1,
+          "speed": 12.0,
           "status": "At Anchor",
           "operator": "Unknown",
-          "distance_km": 29.0
+          "distance_km": 29.1
         },
         {
           "imo": 9957892,
@@ -772,20 +796,28 @@
           "distance_km": 5.6
         },
         {
+          "imo": 9974759,
+          "name": "Gas Jessamine",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Unknown",
+          "distance_km": 3.9
+        },
+        {
+          "imo": 9834727,
+          "name": "Clipper Eris",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Solvang",
+          "distance_km": 3.0
+        },
+        {
           "imo": 9739549,
           "name": "Kazak",
           "speed": 0.0,
           "status": "Moored",
           "operator": "Petredec",
           "distance_km": 0.6
-        },
-        {
-          "imo": 9941221,
-          "name": "Jirisan Explorer",
-          "speed": 0.5,
-          "status": "Underway",
-          "operator": "Trafigura",
-          "distance_km": 22.8
         },
         {
           "imo": 9714393,
@@ -796,20 +828,20 @@
           "distance_km": 2.3
         },
         {
-          "imo": 9350288,
-          "name": "NV Sunshine",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Hindustan Petroleum",
-          "distance_km": 22.3
+          "imo": 9941324,
+          "name": "La Condamine",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Geogas Trading",
+          "distance_km": 1.7
         },
         {
           "imo": 9972232,
           "name": "Gas Zhujiang",
-          "speed": 0.0,
-          "status": "At Anchor",
+          "speed": 0.8,
+          "status": "Underway",
           "operator": "Wanhua Industrial Group",
-          "distance_km": 13.5
+          "distance_km": 7.2
         },
         {
           "imo": 9983504,
@@ -830,7 +862,7 @@
         {
           "imo": 9014420,
           "name": "LPGC Sarah",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Unknown",
           "distance_km": 23.4
@@ -839,41 +871,25 @@
           "imo": 9776341,
           "name": "Leo Green",
           "speed": 0.0,
-          "status": "Underway",
+          "status": "Moored",
           "operator": "E1 Corporation",
           "distance_km": 2.2
         },
         {
-          "imo": 9608300,
-          "name": "Badrinath",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Mercuria",
-          "distance_km": 4.0
-        },
-        {
-          "imo": 9739953,
-          "name": "Pacific Qingdao",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Oriental Energy",
-          "distance_km": 2.7
-        },
-        {
           "imo": 9661558,
           "name": "Navigator Atlas",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Navigator Gas",
-          "distance_km": 6.1
+          "distance_km": 5.8
         },
         {
           "imo": 9471123,
           "name": "Fortune Gas",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "Not Under Command",
           "operator": "Unknown",
-          "distance_km": 30.0
+          "distance_km": 29.9
         },
         {
           "imo": 9840867,
@@ -884,12 +900,20 @@
           "distance_km": 11.4
         },
         {
+          "imo": 9933468,
+          "name": "Eco Sorcerer",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Unknown",
+          "distance_km": 17.7
+        },
+        {
           "imo": 9897107,
           "name": "Electra",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Petredec",
-          "distance_km": 7.8
+          "distance_km": 1.9
         },
         {
           "imo": 9482574,
@@ -900,44 +924,28 @@
           "distance_km": 1.2
         },
         {
-          "imo": 9255701,
-          "name": "Gas Capricorn",
-          "speed": 0.0,
-          "status": "Underway",
-          "operator": "Astomos Energy",
-          "distance_km": 7.8
-        },
-        {
-          "imo": 9275426,
-          "name": "Marianna Glory",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Qatar Petrochemical Company",
-          "distance_km": 3.0
-        },
-        {
           "imo": 9479929,
           "name": "BW Pine",
-          "speed": 0.2,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "Indian Oil",
           "distance_km": 20.7
         },
         {
+          "imo": 9975715,
+          "name": "Paul",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Geogas Trading",
+          "distance_km": 17.9
+        },
+        {
           "imo": 9729269,
           "name": "Permian Lady",
           "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Argyll Shipping",
-          "distance_km": 6.3
-        },
-        {
-          "imo": 9933767,
-          "name": "Danube River",
-          "speed": 0.0,
           "status": "Moored",
-          "operator": "Zodiac Maritime",
-          "distance_km": 6.1
+          "operator": "Argyll Shipping",
+          "distance_km": 2.4
         },
         {
           "imo": 9003859,
@@ -945,15 +953,15 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Total",
-          "distance_km": 0.5
+          "distance_km": 0.1
         },
         {
           "imo": 9177557,
           "name": "Gas Lucky",
-          "speed": 0.2,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Unknown",
-          "distance_km": 24.2
+          "distance_km": 24.3
         },
         {
           "imo": 9034729,
@@ -972,14 +980,6 @@
           "distance_km": 3.0
         },
         {
-          "imo": 9796705,
-          "name": "Afikoman",
-          "speed": 0.3,
-          "status": "At Anchor",
-          "operator": "Eletson",
-          "distance_km": 9.9
-        },
-        {
           "imo": 9897547,
           "name": "Flanders Innovation",
           "speed": 0.0,
@@ -990,7 +990,7 @@
         {
           "imo": 9379404,
           "name": "Dandelion",
-          "speed": 2.3,
+          "speed": 0.8,
           "status": "At Anchor",
           "operator": "Unknown",
           "distance_km": 23.7
@@ -1006,58 +1006,26 @@
         {
           "imo": 9133109,
           "name": "Raviel Gas",
-          "speed": 0.0,
+          "speed": 28.7,
           "status": "At Anchor",
           "operator": "Pertamina",
-          "distance_km": 20.7
+          "distance_km": 20.9
         },
         {
           "imo": 8766179,
           "name": "Escravos Lpg FSO",
-          "speed": 0.0,
+          "speed": 0.7,
           "status": "Default",
           "operator": "Chevron",
           "distance_km": 0.1
         },
         {
-          "imo": 9317987,
-          "name": "Berge Nantong",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "BW LPG",
-          "distance_km": 12.2
-        },
-        {
-          "imo": 9875408,
-          "name": "Eternal Glory",
-          "speed": 0.1,
-          "status": "Moored",
-          "operator": "NYK Energy Ocean",
-          "distance_km": 1.7
-        },
-        {
-          "imo": 9332066,
-          "name": "Pasco Sylvie",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Pascogas",
-          "distance_km": 3.0
-        },
-        {
           "imo": 9923097,
           "name": "Baynounah",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "AW Shipping",
-          "distance_km": 16.2
-        },
-        {
-          "imo": 9458169,
-          "name": "Gaz Energy",
-          "speed": 0.2,
-          "status": "Restricted Manoeuvrability",
-          "operator": "Naftomar Shipping",
-          "distance_km": 23.8
+          "distance_km": 2.7
         },
         {
           "imo": 9108099,
@@ -1079,45 +1047,45 @@
           "imo": 1013377,
           "name": "Antwerpen",
           "speed": 0.1,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Exmar",
-          "distance_km": 11.3
+          "distance_km": 0.2
         },
         {
           "imo": 1100273,
           "name": "Al Sumood",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "AW Shipping",
           "distance_km": 17.9
         },
         {
-          "imo": 1030272,
-          "name": "Gas Syringa",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Wanhua Industrial Group",
-          "distance_km": 3.9
-        },
-        {
           "imo": 9284831,
           "name": "Prima Lautan II",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Soechi Lines",
           "distance_km": 11.3
         },
         {
+          "imo": 9763813,
+          "name": "Oriental Jubilee",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Unique Shipping",
+          "distance_km": 14.9
+        },
+        {
           "imo": 9531478,
           "name": "Navigator Grace",
-          "speed": 0.0,
-          "status": "Moored",
+          "speed": 0.1,
+          "status": "At Anchor",
           "operator": "Navigator Gas",
-          "distance_km": 2.6
+          "distance_km": 8.3
         },
         {
           "imo": 9318620,
-          "name": "Gaz Diamond",
+          "name": "Gaz Seren",
           "speed": 0.0,
           "status": "Moored",
           "operator": "Petrobras",
@@ -1132,12 +1100,44 @@
           "distance_km": 2.2
         },
         {
+          "imo": 9713612,
+          "name": "Epic Susui",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "BW Epic Kosan Maritime",
+          "distance_km": 19.1
+        },
+        {
           "imo": 9713648,
           "name": "Epic Sunter",
           "speed": 0.0,
           "status": "Moored",
           "operator": "Epic Gas",
           "distance_km": 0.4
+        },
+        {
+          "imo": 9178678,
+          "name": "Gas Nusa",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Pertamina",
+          "distance_km": 4.0
+        },
+        {
+          "imo": 9809045,
+          "name": "Hassi Berkine",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Sonatrach",
+          "distance_km": 1.5
+        },
+        {
+          "imo": 9943528,
+          "name": "North Gas",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "BGN",
+          "distance_km": 11.1
         },
         {
           "imo": 9377781,
@@ -1156,20 +1156,20 @@
           "distance_km": 18.8
         },
         {
+          "imo": 9369461,
+          "name": "Summit River",
+          "speed": 0.1,
+          "status": "Moored",
+          "operator": "Gyxis",
+          "distance_km": 0.9
+        },
+        {
           "imo": 9725500,
           "name": "Yara Freya",
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Yara LPG Shipping",
-          "distance_km": 10.2
-        },
-        {
-          "imo": 9358670,
-          "name": "Sanmar Regina",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Sanmar Shipping",
-          "distance_km": 4.4
+          "distance_km": 10.4
         },
         {
           "imo": 9277462,
@@ -1186,14 +1186,176 @@
           "status": "At Anchor",
           "operator": "Unknown",
           "distance_km": 27.8
+        }
+      ]
+    },
+    {
+      "locode": "USGLS",
+      "portname": "Galveston",
+      "country": "United States",
+      "asset_class": "LPG",
+      "count": 10,
+      "vessels": [
+        {
+          "imo": 9694373,
+          "name": "Vitagas",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Navigator Gas",
+          "distance_km": 24.9
         },
         {
-          "imo": 9282106,
-          "name": "Siona",
-          "speed": 0.1,
+          "imo": 9378163,
+          "name": "Clipper Hermod",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Solvang",
+          "distance_km": 24.1
+        },
+        {
+          "imo": 9742302,
+          "name": "Navigator Eclipse",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Zhejiang Satellite Petrochemical",
+          "distance_km": 21.1
+        },
+        {
+          "imo": 1026805,
+          "name": "Clipper Guardian",
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Unknown",
-          "distance_km": 29.6
+          "distance_km": 29.7
+        },
+        {
+          "imo": 9611955,
+          "name": "G. Swan",
+          "speed": 0.0,
+          "status": "Underway",
+          "operator": "SK",
+          "distance_km": 29.3
+        },
+        {
+          "imo": 9656888,
+          "name": "G. Paragon",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "SK Gas",
+          "distance_km": 29.9
+        },
+        {
+          "imo": 9685217,
+          "name": "Pertamina Gas 2",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Pertamina",
+          "distance_km": 27.6
+        },
+        {
+          "imo": 9377236,
+          "name": "Denver",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Geogas Trading",
+          "distance_km": 25.7
+        },
+        {
+          "imo": 9941336,
+          "name": "Varoli Piazza",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Geogas Trading",
+          "distance_km": 28.7
+        },
+        {
+          "imo": 9969821,
+          "name": "Tinos I",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Unknown",
+          "distance_km": 20.9
+        }
+      ]
+    },
+    {
+      "locode": "SGSIN",
+      "portname": "Singapore",
+      "country": "Singapore",
+      "asset_class": "LNG",
+      "count": 9,
+      "vessels": [
+        {
+          "imo": 9880764,
+          "name": "Brassavola",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Total",
+          "distance_km": 10.6
+        },
+        {
+          "imo": 9981427,
+          "name": "Al Nigyan",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "QatarEnergy",
+          "distance_km": 5.9
+        },
+        {
+          "imo": 9636723,
+          "name": "Kita LNG",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "TMS Cardiff Gas",
+          "distance_km": 10.4
+        },
+        {
+          "imo": 9636747,
+          "name": "Yari LNG",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "TMS Cardiff Gas",
+          "distance_km": 12.1
+        },
+        {
+          "imo": 9937115,
+          "name": "Fuelng Venosa St",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Korea Line Corporation",
+          "distance_km": 11.4
+        },
+        {
+          "imo": 9956836,
+          "name": "Paolina Cosulich",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Petronas",
+          "distance_km": 11.1
+        },
+        {
+          "imo": 9629586,
+          "name": "Yenisei River",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Yamal LNG",
+          "distance_km": 10.2
+        },
+        {
+          "imo": 9972957,
+          "name": "Al Sadaf",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "ADMIC",
+          "distance_km": 13.3
+        },
+        {
+          "imo": 9624926,
+          "name": "Kool Crystal",
+          "speed": 1.1,
+          "status": "At Anchor",
+          "operator": "Cool Company Management",
+          "distance_km": 11.6
         }
       ]
     },
@@ -1202,7 +1364,7 @@
       "portname": "Taboguilla",
       "country": "Panama",
       "asset_class": "LPG",
-      "count": 12,
+      "count": 9,
       "vessels": [
         {
           "imo": 9744934,
@@ -1218,20 +1380,12 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Koch",
-          "distance_km": 5.4
-        },
-        {
-          "imo": 1039589,
-          "name": "Pacific Ineos Battleground",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Pacific Gas HK Holdings",
-          "distance_km": 7.7
+          "distance_km": 5.5
         },
         {
           "imo": 9790220,
           "name": "Parthia",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Astomos Energy",
           "distance_km": 7.9
@@ -1247,244 +1401,42 @@
         {
           "imo": 9277943,
           "name": "Clipper Sky",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Geogas Trading",
           "distance_km": 5.8
         },
         {
-          "imo": 9631682,
-          "name": "Crystal Sunrise",
-          "speed": 0.1,
+          "imo": 9889552,
+          "name": "Gas Planet",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "Equinor",
-          "distance_km": 7.9
+          "operator": "E1 Corporation",
+          "distance_km": 7.0
         },
         {
           "imo": 9253818,
           "name": "Nantes",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "BW",
           "distance_km": 6.4
         },
         {
-          "imo": 9797864,
-          "name": "G. Dolce",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "SK Gas",
-          "distance_km": 6.1
-        },
-        {
-          "imo": 9940978,
-          "name": "Tsubaki",
-          "speed": 0.3,
-          "status": "At Anchor",
-          "operator": "Unknown",
-          "distance_km": 4.6
-        },
-        {
           "imo": 9902172,
           "name": "White Cliffs",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Chevron",
           "distance_km": 6.6
         },
         {
-          "imo": 1049912,
-          "name": "Pasco K. Aslan",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Unknown",
-          "distance_km": 3.7
-        }
-      ]
-    },
-    {
-      "locode": "USGLS",
-      "portname": "Galveston",
-      "country": "United States",
-      "asset_class": "LPG",
-      "count": 11,
-      "vessels": [
-        {
-          "imo": 9694373,
-          "name": "Vitagas",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Navigator Gas",
-          "distance_km": 25.0
-        },
-        {
-          "imo": 9378163,
-          "name": "Clipper Hermod",
-          "speed": 0.3,
-          "status": "At Anchor",
-          "operator": "Solvang",
-          "distance_km": 23.8
-        },
-        {
-          "imo": 9742302,
-          "name": "Navigator Eclipse",
-          "speed": 0.3,
-          "status": "At Anchor",
-          "operator": "Zhejiang Satellite Petrochemical",
-          "distance_km": 20.9
-        },
-        {
-          "imo": 1026805,
-          "name": "Clipper Guardian",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Unknown",
-          "distance_km": 29.8
-        },
-        {
-          "imo": 9611955,
-          "name": "G. Swan",
-          "speed": 0.0,
-          "status": "Underway",
-          "operator": "SK",
-          "distance_km": 29.3
-        },
-        {
-          "imo": 9656888,
-          "name": "G. Paragon",
+          "imo": 9287948,
+          "name": "Sunny Bright",
           "speed": 0.1,
           "status": "At Anchor",
-          "operator": "SK Gas",
-          "distance_km": 29.9
-        },
-        {
-          "imo": 9702003,
-          "name": "Cougar",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Helios LPG Pool",
-          "distance_km": 20.6
-        },
-        {
-          "imo": 9685217,
-          "name": "Pertamina Gas 2",
-          "speed": 0.2,
-          "status": "At Anchor",
-          "operator": "Pertamina",
-          "distance_km": 27.1
-        },
-        {
-          "imo": 9377236,
-          "name": "Denver",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Geogas Trading",
-          "distance_km": 25.9
-        },
-        {
-          "imo": 9941336,
-          "name": "Varoli Piazza",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Geogas Trading",
-          "distance_km": 28.3
-        },
-        {
-          "imo": 9969821,
-          "name": "Tinos I",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Unknown",
-          "distance_km": 20.6
-        }
-      ]
-    },
-    {
-      "locode": "SGSIN",
-      "portname": "Singapore",
-      "country": "Singapore",
-      "asset_class": "LNG",
-      "count": 10,
-      "vessels": [
-        {
-          "imo": 9880764,
-          "name": "Brassavola",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Total",
-          "distance_km": 10.7
-        },
-        {
-          "imo": 9636723,
-          "name": "Kita LNG",
-          "speed": 0.5,
-          "status": "At Anchor",
-          "operator": "TMS Cardiff Gas",
-          "distance_km": 10.4
-        },
-        {
-          "imo": 9636747,
-          "name": "Yari LNG",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "TMS Cardiff Gas",
-          "distance_km": 12.1
-        },
-        {
-          "imo": 9403657,
-          "name": "Taitar No. 4",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "CPC Corp Taiwan",
-          "distance_km": 9.6
-        },
-        {
-          "imo": 9937115,
-          "name": "Fuelng Venosa St",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Korea Line Corporation",
-          "distance_km": 11.5
-        },
-        {
-          "imo": 9956604,
-          "name": "Orion Iris",
-          "speed": 0.5,
-          "status": "At Anchor",
-          "operator": "Engie",
-          "distance_km": 12.4
-        },
-        {
-          "imo": 9956836,
-          "name": "Paolina Cosulich",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Petronas",
-          "distance_km": 11.2
-        },
-        {
-          "imo": 9629598,
-          "name": "Lena River",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Yamal LNG",
-          "distance_km": 13.1
-        },
-        {
-          "imo": 9972957,
-          "name": "Al Sadaf",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "ADMIC",
-          "distance_km": 13.4
-        },
-        {
-          "imo": 9086746,
-          "name": "Al Wakrah",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "QatarEnergy",
-          "distance_km": 11.7
+          "operator": "NYK Energy Ocean",
+          "distance_km": 7.6
         }
       ]
     },
@@ -1493,7 +1445,7 @@
       "portname": "Houston (US-TX)",
       "country": "United States",
       "asset_class": "LPG",
-      "count": 9,
+      "count": 7,
       "vessels": [
         {
           "imo": 9772852,
@@ -1504,12 +1456,12 @@
           "distance_km": 2.5
         },
         {
-          "imo": 9941001,
-          "name": "Gas Kaiserin",
+          "imo": 9961207,
+          "name": "Gaschem Erica",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "BGN",
-          "distance_km": 6.9
+          "operator": "Gaschem",
+          "distance_km": 6.6
         },
         {
           "imo": 9745536,
@@ -1525,39 +1477,23 @@
           "speed": 0.0,
           "status": "Moored",
           "operator": "Solvang",
-          "distance_km": 2.4
-        },
-        {
-          "imo": 9771523,
-          "name": "Ineos Intuition",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Ineos",
-          "distance_km": 13.3
-        },
-        {
-          "imo": 9889564,
-          "name": "Durham",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Gyxis",
-          "distance_km": 2.4
-        },
-        {
-          "imo": 9900849,
-          "name": "Exhibitionist",
-          "speed": 0.0,
-          "status": "Underway",
-          "operator": "Petredec",
-          "distance_km": 13.2
-        },
-        {
-          "imo": 9752723,
-          "name": "Gas Scorpio",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Sinogas",
           "distance_km": 2.1
+        },
+        {
+          "imo": 9702003,
+          "name": "Cougar",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Helios LPG Pool",
+          "distance_km": 6.9
+        },
+        {
+          "imo": 1024584,
+          "name": "Mizar",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Al Seer Marine",
+          "distance_km": 2.4
         },
         {
           "imo": 9993638,
@@ -1574,71 +1510,55 @@
       "portname": "Bintulu",
       "country": "Malaysia",
       "asset_class": "LNG",
-      "count": 8,
+      "count": 6,
       "vessels": [
-        {
-          "imo": 9583677,
-          "name": "Shen Hai",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "CNOOC",
-          "distance_km": 2.2
-        },
-        {
-          "imo": 9756389,
-          "name": "Seri Cemara",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Petronas",
-          "distance_km": 22.8
-        },
         {
           "imo": 9331658,
           "name": "Seri Bijaksana",
-          "speed": 0.5,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "MISC Bhd",
-          "distance_km": 22.7
+          "distance_km": 22.8
         },
         {
           "imo": 9997672,
           "name": "Puteri Kedah",
-          "speed": 0.4,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Petronas",
-          "distance_km": 21.6
+          "distance_km": 21.4
         },
         {
           "imo": 9293832,
           "name": "Seri Alam",
-          "speed": 0.7,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "MISC Bhd",
-          "distance_km": 25.0
+          "distance_km": 25.1
         },
         {
-          "imo": 9974163,
-          "name": "Puteri Perlis",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Petronas",
-          "distance_km": 1.7
+          "imo": 9349942,
+          "name": "Sun Arrows",
+          "speed": 0.6,
+          "status": "Underway",
+          "operator": "Hiroshima Gas",
+          "distance_km": 19.2
         },
         {
           "imo": 9714288,
           "name": "Seri Cenderawasih",
-          "speed": 0.3,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Petronas",
-          "distance_km": 26.2
+          "distance_km": 26.5
         },
         {
           "imo": 9937907,
           "name": "Dapeng Princess",
-          "speed": 0.4,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Shenzhen Gas",
-          "distance_km": 24.5
+          "distance_km": 24.4
         }
       ]
     },
@@ -1647,23 +1567,15 @@
       "portname": "Mundra",
       "country": "India",
       "asset_class": "LPG",
-      "count": 8,
+      "count": 6,
       "vessels": [
         {
-          "imo": 9377793,
-          "name": "Reimei",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Bharat Petroleum (BPCL)",
-          "distance_km": 25.9
-        },
-        {
-          "imo": 9364382,
-          "name": "Gas Warich",
+          "imo": 9232515,
+          "name": "Prima Energy",
           "speed": 0.1,
-          "status": "Moored",
-          "operator": "BW",
-          "distance_km": 9.3
+          "status": "At Anchor",
+          "operator": "Soechi Lines",
+          "distance_km": 14.2
         },
         {
           "imo": 9689926,
@@ -1671,47 +1583,39 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Abu Dhabi National Oil Company",
-          "distance_km": 22.3
+          "distance_km": 22.4
         },
         {
           "imo": 9780005,
           "name": "Gas Aquarius",
           "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "E1 Corporation",
-          "distance_km": 24.4
-        },
-        {
-          "imo": 9320740,
-          "name": "Rui Fu An",
-          "speed": 0.0,
           "status": "Moored",
-          "operator": "BW LPG",
-          "distance_km": 25.9
+          "operator": "E1 Corporation",
+          "distance_km": 24.1
         },
         {
           "imo": 9315680,
           "name": "Pine Gas",
-          "speed": 0.1,
-          "status": "Moored",
+          "speed": 0.3,
+          "status": "At Anchor",
           "operator": "Seven Islands Shipping",
-          "distance_km": 23.7
+          "distance_km": 20.5
         },
         {
           "imo": 9847944,
           "name": "Gas Bombax",
           "speed": 0.0,
-          "status": "Restricted Manoeuvrability",
+          "status": "Underway",
           "operator": "BGN",
-          "distance_km": 22.5
+          "distance_km": 22.7
         },
         {
-          "imo": 9734680,
-          "name": "Tiny Daisy",
+          "imo": 9719288,
+          "name": "Kruibeke",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "Helios LPG Pool",
-          "distance_km": 23.7
+          "status": "At Anchor",
+          "operator": "Exmar",
+          "distance_km": 26.0
         }
       ]
     },
@@ -1720,15 +1624,15 @@
       "portname": "Beaumont",
       "country": "United States",
       "asset_class": "LPG",
-      "count": 8,
+      "count": 5,
       "vessels": [
         {
-          "imo": 9471018,
-          "name": "Green Pioneer",
+          "imo": 9938066,
+          "name": "HLS Fluorite",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Trafigura",
-          "distance_km": 0.9
+          "operator": "BGN",
+          "distance_km": 4.3
         },
         {
           "imo": 9670004,
@@ -1736,7 +1640,7 @@
           "speed": 0.0,
           "status": "Moored",
           "operator": "E1 Corporation",
-          "distance_km": 1.2
+          "distance_km": 1.4
         },
         {
           "imo": 9765562,
@@ -1755,77 +1659,61 @@
           "distance_km": 3.9
         },
         {
-          "imo": 9752280,
-          "name": "Ethane Emerald",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Mitsui OSK Lines",
-          "distance_km": 1.4
-        },
-        {
-          "imo": 1030260,
-          "name": "Gas Violet",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Wanhua Industrial Group",
-          "distance_km": 4.9
-        },
-        {
           "imo": 9385685,
           "name": "Gas Alkhaleej",
           "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Swisschemgas",
-          "distance_km": 4.7
-        },
-        {
-          "imo": 9793260,
-          "name": "Vega Song",
-          "speed": 0.0,
           "status": "Moored",
-          "operator": "Dorian Hellas",
+          "operator": "Swisschemgas",
           "distance_km": 5.1
         }
       ]
     },
     {
-      "locode": "DEWVN",
-      "portname": "Wilhelmshaven",
-      "country": "Germany",
-      "asset_class": "LNG",
-      "count": 4,
+      "locode": "PAONX",
+      "portname": "Colon",
+      "country": "Panama",
+      "asset_class": "LPG",
+      "count": 5,
       "vessels": [
         {
-          "imo": 9986087,
-          "name": "Al Slaimi",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "QatarEnergy",
-          "distance_km": 5.6
+          "imo": 9534810,
+          "name": "Nadeshiko Gas",
+          "speed": 0.6,
+          "status": "Underway",
+          "operator": "Astomos Energy",
+          "distance_km": 13.0
         },
         {
-          "imo": 9780354,
-          "name": "Hoegh Esperanza",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "CNOOC",
-          "distance_km": 6.9
+          "imo": 9744946,
+          "name": "Earth Summit",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "Petredec",
+          "distance_km": 11.2
         },
         {
-          "imo": 9239616,
-          "name": "Excelsior",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Engie",
-          "distance_km": 5.5
+          "imo": 9256535,
+          "name": "Queen Zenobia",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Geogas Trading",
+          "distance_km": 14.5
         },
         {
-          "imo": 9770438,
-          "name": "Marvel Crane",
+          "imo": 9702041,
+          "name": "Cratis",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Helios LPG Pool",
+          "distance_km": 14.4
+        },
+        {
+          "imo": 1013834,
+          "name": "Gas Yongjiang",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "Mitsui",
-          "distance_km": 6.9
+          "status": "At Anchor",
+          "operator": "AW Shipping",
+          "distance_km": 16.1
         }
       ]
     },
@@ -1850,12 +1738,12 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Minerva Marine",
-          "distance_km": 6.2
+          "distance_km": 6.1
         },
         {
           "imo": 9862475,
           "name": "Flex Vigilant",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "CNOOC",
           "distance_km": 5.2
@@ -1864,9 +1752,9 @@
           "imo": 9991939,
           "name": "Al Thurayya",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "TMS Cardiff Gas",
-          "distance_km": 6.6
+          "distance_km": 7.6
         }
       ]
     },
@@ -1880,34 +1768,75 @@
         {
           "imo": 9376294,
           "name": "Cygnus Passage",
-          "speed": 0.3,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Tokyo Electric Power",
-          "distance_km": 6.7
-        },
-        {
-          "imo": 9736092,
-          "name": "Energy Liberty",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Tokyo LNG Tanker",
-          "distance_km": 3.8
+          "distance_km": 6.8
         },
         {
           "imo": 9332054,
           "name": "Grand Elena",
-          "speed": 0.7,
+          "speed": 0.6,
+          "status": "Underway",
+          "operator": "Sakhalin Energy Investment",
+          "distance_km": 27.9
+        },
+        {
+          "imo": 9338929,
+          "name": "Grand Mereya",
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Sakhalin Energy Investment",
-          "distance_km": 28.2
+          "distance_km": 29.0
         },
         {
           "imo": 9338955,
           "name": "Grand Aniva",
-          "speed": 0.6,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Sakhalin Energy Investment",
-          "distance_km": 27.1
+          "distance_km": 27.3
+        }
+      ]
+    },
+    {
+      "locode": "NLRTM",
+      "portname": "Rotterdam",
+      "country": "The Netherlands",
+      "asset_class": "LNG",
+      "count": 4,
+      "vessels": [
+        {
+          "imo": 9850680,
+          "name": "Gas Agility",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Total",
+          "distance_km": 1.4
+        },
+        {
+          "imo": 9870472,
+          "name": "Optimus",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Titan LNG",
+          "distance_km": 3.4
+        },
+        {
+          "imo": 9888194,
+          "name": "LNG London",
+          "speed": 0.2,
+          "status": "Moored",
+          "operator": "LNG Shipping",
+          "distance_km": 14.5
+        },
+        {
+          "imo": 9771913,
+          "name": "LNG Schneeweisschen",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Uniper",
+          "distance_km": 10.9
         }
       ]
     },
@@ -1927,12 +1856,12 @@
           "distance_km": 18.4
         },
         {
-          "imo": 9827217,
-          "name": "Clipper Enyo",
-          "speed": 0.1,
+          "imo": 1026829,
+          "name": "Clipper Galleon",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "Solvang",
-          "distance_km": 18.9
+          "operator": "Unknown",
+          "distance_km": 19.9
         },
         {
           "imo": 9265548,
@@ -1953,43 +1882,150 @@
       ]
     },
     {
-      "locode": "SGSIN",
-      "portname": "Singapore",
-      "country": "Singapore",
+      "locode": "DZAZW",
+      "portname": "Arzew",
+      "country": "Algeria",
       "asset_class": "LPG",
       "count": 4,
       "vessels": [
         {
-          "imo": 9667540,
-          "name": "BW Mistral",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "BW LPG",
-          "distance_km": 11.2
-        },
-        {
-          "imo": 9752307,
-          "name": "Ethane Pearl",
+          "imo": 9403774,
+          "name": "Navigator Capricorn",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Mitsui OSK Lines",
-          "distance_km": 6.8
+          "operator": "ENI",
+          "distance_km": 4.4
         },
         {
-          "imo": 9172739,
-          "name": "Danisa",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Pertamina",
-          "distance_km": 11.3
+          "imo": 9404807,
+          "name": "Navigator Taurus",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Navigator Gas",
+          "distance_km": 4.2
         },
         {
-          "imo": 9387750,
-          "name": "Rui Fu Sheng",
-          "speed": 0.1,
+          "imo": 9537032,
+          "name": "Berga Ii",
+          "speed": 0.3,
+          "status": "Underway",
+          "operator": "Hyproc Shipping",
+          "distance_km": 18.2
+        },
+        {
+          "imo": 9320855,
+          "name": "Rhourd El Adra",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Hyproc Shipping",
+          "distance_km": 2.1
+        }
+      ]
+    },
+    {
+      "locode": "KRUSN",
+      "portname": "Ulsan",
+      "country": "Korea",
+      "asset_class": "LPG",
+      "count": 4,
+      "vessels": [
+        {
+          "imo": 1071018,
+          "name": "Aurora Borealis",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Kumiai Navigation",
+          "distance_km": 1.2
+        },
+        {
+          "imo": 9945198,
+          "name": "Boreal Pioneer",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Petrogas Shipping",
+          "distance_km": 5.4
+        },
+        {
+          "imo": 9903762,
+          "name": "Gas Barbarossa",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "BGN",
+          "distance_km": 2.2
+        },
+        {
+          "imo": 9540003,
+          "name": "Deltagas",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Unigas",
+          "distance_km": 4.1
+        }
+      ]
+    },
+    {
+      "locode": "NLEEM",
+      "portname": "Eemshaven",
+      "country": "The Netherlands",
+      "asset_class": "LNG",
+      "count": 3,
+      "vessels": [
+        {
+          "imo": 9757694,
+          "name": "Eemshaven LNG",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Gasunie",
+          "distance_km": 0.6
+        },
+        {
+          "imo": 9633991,
+          "name": "Energos Igloo",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "New Fortress Energy",
+          "distance_km": 0.9
+        },
+        {
+          "imo": 9819882,
+          "name": "Kairos",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "SHV Energy",
-          "distance_km": 9.8
+          "operator": "Gasum",
+          "distance_km": 7.8
+        }
+      ]
+    },
+    {
+      "locode": "DEWVN",
+      "portname": "Wilhelmshaven",
+      "country": "Germany",
+      "asset_class": "LNG",
+      "count": 3,
+      "vessels": [
+        {
+          "imo": 9986087,
+          "name": "Al Slaimi",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "QatarEnergy",
+          "distance_km": 5.6
+        },
+        {
+          "imo": 9780354,
+          "name": "Hoegh Esperanza",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "CNOOC",
+          "distance_km": 6.9
+        },
+        {
+          "imo": 9239616,
+          "name": "Excelsior",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Engie",
+          "distance_km": 5.5
         }
       ]
     },
@@ -2011,18 +2047,51 @@
         {
           "imo": 9600530,
           "name": "Gaslog Santiago",
-          "speed": 0.0,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "GasLog LNG Services",
-          "distance_km": 26.1
+          "distance_km": 26.2
         },
         {
           "imo": 9961518,
           "name": "Greenergy Wind",
-          "speed": 0.1,
+          "speed": 0.4,
           "status": "At Anchor",
           "operator": "CNOOC",
-          "distance_km": 27.2
+          "distance_km": 27.6
+        }
+      ]
+    },
+    {
+      "locode": "CNZOS",
+      "portname": "Qushan Island",
+      "country": "China",
+      "asset_class": "LNG",
+      "count": 3,
+      "vessels": [
+        {
+          "imo": 9904704,
+          "name": "Konstantin Posiet",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Novatek",
+          "distance_km": 23.1
+        },
+        {
+          "imo": 9975143,
+          "name": "Hai Yang Shi You 302",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "CNOOC",
+          "distance_km": 17.7
+        },
+        {
+          "imo": 9851787,
+          "name": "Qogir",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Total",
+          "distance_km": 18.2
         }
       ]
     },
@@ -2039,23 +2108,56 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Naturgy",
-          "distance_km": 13.7
+          "distance_km": 13.9
+        },
+        {
+          "imo": 9946829,
+          "name": "Celsius Gandhinagar",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "LMCS Maritime",
+          "distance_km": 16.4
         },
         {
           "imo": 9317999,
           "name": "Amur River",
-          "speed": 0.0,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "SEFE",
-          "distance_km": 14.8
-        },
+          "distance_km": 14.9
+        }
+      ]
+    },
+    {
+      "locode": "USNSS",
+      "portname": "Sabine Pass",
+      "country": "United States",
+      "asset_class": "LNG",
+      "count": 3,
+      "vessels": [
         {
-          "imo": 9886768,
-          "name": "Avenir Achievement",
+          "imo": 9981441,
+          "name": "Hazem Haranyoush",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Avenir LNG",
-          "distance_km": 2.7
+          "operator": "Qatar Energy LNG",
+          "distance_km": 4.1
+        },
+        {
+          "imo": 9761839,
+          "name": "Sm Seahawk",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Korea Gas",
+          "distance_km": 1.4
+        },
+        {
+          "imo": 9958664,
+          "name": "Kongtong",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "CNOOC",
+          "distance_km": 1.6
         }
       ]
     },
@@ -2078,9 +2180,9 @@
           "imo": 9970662,
           "name": "Sea Navigator",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "China Merchants Energy",
-          "distance_km": 26.0
+          "distance_km": 11.4
         },
         {
           "imo": 9874040,
@@ -2088,40 +2190,7 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Edison",
-          "distance_km": 13.8
-        }
-      ]
-    },
-    {
-      "locode": "JPHKD",
-      "portname": "Hakodate",
-      "country": "Japan",
-      "asset_class": "LNG",
-      "count": 3,
-      "vessels": [
-        {
-          "imo": 9317200,
-          "name": "North Pioneer",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Iino Gas Transport",
-          "distance_km": 1.4
-        },
-        {
-          "imo": 9675200,
-          "name": "Kakuyu Maru",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Tsurumi Sunmarine",
-          "distance_km": 2.8
-        },
-        {
-          "imo": 9554729,
-          "name": "Akebono Maru",
-          "speed": 0.3,
-          "status": "At Anchor",
-          "operator": "Shinwa Chemical",
-          "distance_km": 2.3
+          "distance_km": 13.7
         }
       ]
     },
@@ -2168,7 +2237,7 @@
         {
           "imo": 9590670,
           "name": "Gas Walio",
-          "speed": 0.1,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Geogas Trading",
           "distance_km": 3.5
@@ -2177,9 +2246,9 @@
           "imo": 9674842,
           "name": "BW Breeze",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "BW",
-          "distance_km": 4.5
+          "distance_km": 2.0
         },
         {
           "imo": 9732527,
@@ -2187,7 +2256,40 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "BW",
-          "distance_km": 4.6
+          "distance_km": 4.5
+        }
+      ]
+    },
+    {
+      "locode": "EGSOK",
+      "portname": "El Sokhna",
+      "country": "Egypt",
+      "asset_class": "LPG",
+      "count": 3,
+      "vessels": [
+        {
+          "imo": 9938054,
+          "name": "HLS Emerald",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "BGN",
+          "distance_km": 0.6
+        },
+        {
+          "imo": 9410624,
+          "name": "Gas Melody",
+          "speed": 0.0,
+          "status": "Restricted Manoeuvrability",
+          "operator": "Sea Hawk Maritime",
+          "distance_km": 27.5
+        },
+        {
+          "imo": 1064118,
+          "name": "Aridaios",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Capital Gas Ship Management",
+          "distance_km": 27.5
         }
       ]
     },
@@ -2209,51 +2311,18 @@
         {
           "imo": 9292759,
           "name": "Lkey",
-          "speed": 0.2,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Petrobras",
-          "distance_km": 9.3
+          "distance_km": 9.5
         },
         {
           "imo": 9744128,
           "name": "Africa Gas",
-          "speed": 0.2,
-          "status": "At Anchor",
-          "operator": "West Africa Gas",
-          "distance_km": 8.8
-        }
-      ]
-    },
-    {
-      "locode": "USMAH",
-      "portname": "Marcus Hook",
-      "country": "United States",
-      "asset_class": "LPG",
-      "count": 3,
-      "vessels": [
-        {
-          "imo": 9926934,
-          "name": "Guadalupe Explorer",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Trafigura",
-          "distance_km": 1.5
-        },
-        {
-          "imo": 1020863,
-          "name": "Meribel",
           "speed": 0.1,
           "status": "At Anchor",
-          "operator": "Exmar",
-          "distance_km": 1.4
-        },
-        {
-          "imo": 9402598,
-          "name": "Navigator Titan",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Navigator Gas",
-          "distance_km": 1.0
+          "operator": "West Africa Gas",
+          "distance_km": 9.0
         }
       ]
     },
@@ -2283,10 +2352,10 @@
         {
           "imo": 9553634,
           "name": "Etagas",
-          "speed": 0.0,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Unigas",
-          "distance_km": 10.0
+          "distance_km": 9.8
         }
       ]
     },
@@ -2308,10 +2377,10 @@
         {
           "imo": 9711846,
           "name": "Eagle Ford Lady",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Trafigura",
-          "distance_km": 10.5
+          "distance_km": 10.7
         },
         {
           "imo": 9794288,
@@ -2319,73 +2388,73 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Grupo Tomza",
-          "distance_km": 14.4
+          "distance_km": 14.6
         }
       ]
     },
     {
-      "locode": "AEKLF",
-      "portname": "Khor Fakkan",
-      "country": "United Arab Emirates",
+      "locode": "GQSSG",
+      "portname": "Malabo",
+      "country": "Equatorial Guinea",
       "asset_class": "LPG",
       "count": 3,
       "vessels": [
         {
-          "imo": 9238284,
-          "name": "Brizo",
-          "speed": 1.0,
-          "status": "At Anchor",
-          "operator": "Siam Gas Trading",
-          "distance_km": 8.6
+          "imo": 9336658,
+          "name": "Nordico",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Geogas Trading",
+          "distance_km": 3.9
         },
         {
-          "imo": 9370537,
-          "name": "Monarch",
-          "speed": 0.1,
+          "imo": 9940019,
+          "name": "Amaury Neyrand",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "BW",
-          "distance_km": 18.7
+          "operator": "Geogas Trading",
+          "distance_km": 3.2
         },
         {
-          "imo": 8818843,
-          "name": "Gas Galaxy",
-          "speed": 0.1,
+          "imo": 1075284,
+          "name": "Gas Yield",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "Unknown",
-          "distance_km": 10.3
+          "operator": "NYK Line",
+          "distance_km": 2.4
         }
       ]
     },
     {
-      "locode": "KRUSN",
-      "portname": "Ulsan",
-      "country": "Korea",
+      "locode": "SGSIN",
+      "portname": "Singapore",
+      "country": "Singapore",
       "asset_class": "LPG",
       "count": 3,
       "vessels": [
         {
-          "imo": 1071018,
-          "name": "Aurora Borealis",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Kumiai Navigation",
-          "distance_km": 1.2
+          "imo": 9667540,
+          "name": "BW Mistral",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "BW LPG",
+          "distance_km": 11.1
         },
         {
-          "imo": 9903762,
-          "name": "Gas Barbarossa",
+          "imo": 9675080,
+          "name": "Taugas",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "BGN",
-          "distance_km": 2.2
-        },
-        {
-          "imo": 9540003,
-          "name": "Deltagas",
-          "speed": 0.0,
-          "status": "Moored",
+          "status": "At Anchor",
           "operator": "Unigas",
-          "distance_km": 4.1
+          "distance_km": 9.0
+        },
+        {
+          "imo": 9387750,
+          "name": "Rui Fu Sheng",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "SHV Energy",
+          "distance_km": 9.6
         }
       ]
     },
@@ -2407,10 +2476,10 @@
         {
           "imo": 8519966,
           "name": "Bao Yu",
-          "speed": 0.5,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Unknown",
-          "distance_km": 29.0
+          "distance_km": 29.1
         },
         {
           "imo": 9208227,
@@ -2435,15 +2504,15 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Geogas Trading",
-          "distance_km": 16.9
+          "distance_km": 26.1
         },
         {
           "imo": 9726815,
           "name": "Epic Susak",
-          "speed": 0.2,
-          "status": "At Anchor",
+          "speed": 0.0,
+          "status": "Moored",
           "operator": "Epic Gas",
-          "distance_km": 10.4
+          "distance_km": 26.1
         },
         {
           "imo": 9195494,
@@ -2451,115 +2520,32 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Geogas Trading",
-          "distance_km": 12.7
+          "distance_km": 12.8
         }
       ]
     },
     {
-      "locode": "DZAZW",
-      "portname": "Arzew",
-      "country": "Algeria",
-      "asset_class": "LPG",
-      "count": 3,
-      "vessels": [
-        {
-          "imo": 9295581,
-          "name": "Hassi Messaoud 2",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Sonatrach",
-          "distance_km": 1.8
-        },
-        {
-          "imo": 9320855,
-          "name": "Rhourd El Adra",
-          "speed": 0.8,
-          "status": "Underway",
-          "operator": "Hyproc Shipping",
-          "distance_km": 16.4
-        },
-        {
-          "imo": 9537044,
-          "name": "Rhourd El Fares",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Hyproc Shipping",
-          "distance_km": 2.0
-        }
-      ]
-    },
-    {
-      "locode": "NLEEM",
-      "portname": "Eemshaven",
-      "country": "The Netherlands",
+      "locode": "BEANR",
+      "portname": "Antwerp",
+      "country": "Belgium",
       "asset_class": "LNG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9757694,
-          "name": "Eemshaven LNG",
+          "imo": 9625140,
+          "name": "Coral Anthelia",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Gasunie",
-          "distance_km": 0.6
+          "operator": "Anthony Veder",
+          "distance_km": 5.0
         },
         {
-          "imo": 9633991,
-          "name": "Energos Igloo",
+          "imo": 9977763,
+          "name": "Energy Stockholm",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "New Fortress Energy",
-          "distance_km": 0.9
-        }
-      ]
-    },
-    {
-      "locode": "NGBON",
-      "portname": "Bonny",
-      "country": "Nigeria",
-      "asset_class": "LNG",
-      "count": 2,
-      "vessels": [
-        {
-          "imo": 9633173,
-          "name": "Maran Gas Delphi",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Total",
-          "distance_km": 1.7
-        },
-        {
-          "imo": 9262211,
-          "name": "LNG Adamawa",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Nigeria LNG",
-          "distance_km": 1.5
-        }
-      ]
-    },
-    {
-      "locode": "TRDYL",
-      "portname": "Delta Terminal",
-      "country": "T\u00fcrkiye",
-      "asset_class": "LNG",
-      "count": 2,
-      "vessels": [
-        {
-          "imo": 9979761,
-          "name": "Ocean Inspiration",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Sinochem",
-          "distance_km": 2.4
-        },
-        {
-          "imo": 9859820,
-          "name": "Ertugrul Gazi",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "BOTAS Petroleum Pipeline Corporation",
-          "distance_km": 2.4
+          "operator": "Shell",
+          "distance_km": 2.9
         }
       ]
     },
@@ -2573,43 +2559,43 @@
         {
           "imo": 9269207,
           "name": "Energy Spirit",
-          "speed": 0.4,
+          "speed": 0.1,
           "status": "Underway",
           "operator": "Fleet Management",
-          "distance_km": 17.9
+          "distance_km": 19.7
         },
         {
-          "imo": 9324332,
-          "name": "Cheikh El Mokrani",
+          "imo": 9761243,
+          "name": "Tessala",
           "speed": 0.0,
           "status": "Moored",
           "operator": "Hyproc Shipping",
-          "distance_km": 0.9
+          "distance_km": 1.4
         }
       ]
     },
     {
-      "locode": "KRTYG",
-      "portname": "Tongyeong LNG Terminal",
-      "country": "Korea",
+      "locode": "EGDAM",
+      "portname": "Damietta",
+      "country": "Egypt",
       "asset_class": "LNG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9981506,
-          "name": "Sharq",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "QatarEnergy",
-          "distance_km": 0.4
+          "imo": 9864916,
+          "name": "Gaslog Georgetown",
+          "speed": 0.3,
+          "status": "At Anchor",
+          "operator": "Cheniere Energy",
+          "distance_km": 27.6
         },
         {
-          "imo": 9918016,
-          "name": "Lev Landau",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Daewoo",
-          "distance_km": 2.2
+          "imo": 9256614,
+          "name": "Energos Winter",
+          "speed": 0.7,
+          "status": "At Anchor",
+          "operator": "New Fortress Energy",
+          "distance_km": 29.4
         }
       ]
     },
@@ -2639,52 +2625,52 @@
       ]
     },
     {
-      "locode": "DZMOS",
-      "portname": "Mostaganem",
-      "country": "Algeria",
+      "locode": "GBMLF",
+      "portname": "Milford Haven",
+      "country": "United Kingdom",
       "asset_class": "LNG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9761243,
-          "name": "Tessala",
-          "speed": 0.8,
-          "status": "Underway",
-          "operator": "Hyproc Shipping",
-          "distance_km": 18.3
+          "imo": 9986609,
+          "name": "Al Tuwar",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "QatarEnergy",
+          "distance_km": 3.8
         },
         {
-          "imo": 9324344,
-          "name": "Cheikh Bouamama",
-          "speed": 0.5,
-          "status": "Underway",
-          "operator": "Hyproc Shipping",
-          "distance_km": 18.5
+          "imo": 9707508,
+          "name": "Gaslog Geneva",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "GasLog LNG Services",
+          "distance_km": 1.7
         }
       ]
     },
     {
-      "locode": "NLRTM",
-      "portname": "Rotterdam",
-      "country": "The Netherlands",
+      "locode": "JPHKD",
+      "portname": "Hakodate",
+      "country": "Japan",
       "asset_class": "LNG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9850680,
-          "name": "Gas Agility",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Total",
-          "distance_km": 1.4
+          "imo": 9675200,
+          "name": "Kakuyu Maru",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "Tsurumi Sunmarine",
+          "distance_km": 4.6
         },
         {
-          "imo": 9888194,
-          "name": "LNG London",
+          "imo": 9554729,
+          "name": "Akebono Maru",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "LNG Shipping",
-          "distance_km": 14.6
+          "operator": "Shinwa Chemical",
+          "distance_km": 2.8
         }
       ]
     },
@@ -2698,43 +2684,93 @@
         {
           "imo": 9938767,
           "name": "Alice Cosulich",
-          "speed": 0.3,
-          "status": "At Anchor",
-          "operator": "Titan LNG",
-          "distance_km": 5.6
-        },
-        {
-          "imo": 9991915,
-          "name": "Seri Dian",
           "speed": 0.1,
           "status": "At Anchor",
-          "operator": "QatarEnergy",
-          "distance_km": 3.5
+          "operator": "Titan LNG",
+          "distance_km": 5.5
+        },
+        {
+          "imo": 9942524,
+          "name": "Levante LNG",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Peninsula Petroleum",
+          "distance_km": 4.9
         }
       ]
     },
     {
-      "locode": "USNSS",
-      "portname": "Sabine Pass",
-      "country": "United States",
+      "locode": "KRTYG",
+      "portname": "Tongyeong LNG Terminal",
+      "country": "Korea",
       "asset_class": "LNG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9761839,
-          "name": "Sm Seahawk",
+          "imo": 9918016,
+          "name": "Lev Landau",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Korea Gas",
-          "distance_km": 1.4
+          "operator": "Daewoo",
+          "distance_km": 2.2
         },
         {
-          "imo": 9869306,
-          "name": "Cobia LNG",
+          "imo": 9830757,
+          "name": "Sm Jeju LNG2",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Cheniere Energy",
-          "distance_km": 1.8
+          "operator": "Korea Line Corporation",
+          "distance_km": 0.4
+        }
+      ]
+    },
+    {
+      "locode": "BEZEE",
+      "portname": "Zeebrugge",
+      "country": "Belgium",
+      "asset_class": "LNG",
+      "count": 2,
+      "vessels": [
+        {
+          "imo": 9977244,
+          "name": "Umm Al Houl",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "QatarEnergy",
+          "distance_km": 3.0
+        },
+        {
+          "imo": 9868962,
+          "name": "Avenir Aspiration",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "ENI",
+          "distance_km": 2.3
+        }
+      ]
+    },
+    {
+      "locode": "CNCOZ",
+      "portname": "Chaozhou",
+      "country": "China",
+      "asset_class": "LNG",
+      "count": 2,
+      "vessels": [
+        {
+          "imo": 1040447,
+          "name": "Ping Hu 3",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Zhejiang Huaxiang Shipping",
+          "distance_km": 27.0
+        },
+        {
+          "imo": 9672844,
+          "name": "Cesi Beihai",
+          "speed": 0.1,
+          "status": "Moored",
+          "operator": "Sinopec",
+          "distance_km": 3.0
         }
       ]
     },
@@ -2748,7 +2784,7 @@
         {
           "imo": 9064073,
           "name": "KLNGTP Black Sea",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "Moored",
           "operator": "MISC Bhd",
           "distance_km": 0.9
@@ -2776,7 +2812,7 @@
           "speed": 0.0,
           "status": "Moored",
           "operator": "Avenir LNG",
-          "distance_km": 3.5
+          "distance_km": 5.2
         },
         {
           "imo": 9629536,
@@ -2814,52 +2850,77 @@
       ]
     },
     {
-      "locode": "JPKWS",
-      "portname": "Kawasaki",
-      "country": "Japan",
+      "locode": "TGLFW",
+      "portname": "Lome",
+      "country": "Togo",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9307762,
-          "name": "Jag Viraat",
-          "speed": 0.1,
+          "imo": 9733533,
+          "name": "Epic Sentosa",
+          "speed": 0.4,
           "status": "At Anchor",
-          "operator": "Bharat Petroleum (BPCL)",
-          "distance_km": 6.3
+          "operator": "Epic Gas",
+          "distance_km": 16.2
         },
         {
-          "imo": 9944986,
-          "name": "Globe Frontier",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Mitsui",
-          "distance_km": 5.8
+          "imo": 9934486,
+          "name": "Gas Anax",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Benelux Overseas",
+          "distance_km": 13.1
         }
       ]
     },
     {
-      "locode": "PAONX",
-      "portname": "Colon",
-      "country": "Panama",
+      "locode": "MVMLE",
+      "portname": "Male",
+      "country": "Maldives",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9744946,
-          "name": "Earth Summit",
-          "speed": 0.1,
+          "imo": 9772826,
+          "name": "Borda",
+          "speed": 0.0,
           "status": "At Anchor",
-          "operator": "Petredec",
-          "distance_km": 11.2
+          "operator": "Geogas Trading",
+          "distance_km": 12.2
         },
         {
-          "imo": 9702041,
-          "name": "Cratis",
+          "imo": 9193733,
+          "name": "Rong Hao",
           "speed": 0.1,
           "status": "At Anchor",
-          "operator": "Helios LPG Pool",
-          "distance_km": 14.4
+          "operator": "Pertamina",
+          "distance_km": 10.5
+        }
+      ]
+    },
+    {
+      "locode": "BRSSZ",
+      "portname": "Santos",
+      "country": "Brazil",
+      "asset_class": "LPG",
+      "count": 2,
+      "vessels": [
+        {
+          "imo": 9789726,
+          "name": "Manta Beyoglu",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Petrobras",
+          "distance_km": 26.5
+        },
+        {
+          "imo": 9458157,
+          "name": "Gaz Synergy",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Naftomar Shipping",
+          "distance_km": 29.6
         }
       ]
     },
@@ -2881,7 +2942,7 @@
         {
           "imo": 9415703,
           "name": "Green Shakti",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "MOL",
           "distance_km": 22.0
@@ -2914,77 +2975,77 @@
       ]
     },
     {
-      "locode": "TRDYL",
-      "portname": "Delta Terminal",
-      "country": "T\u00fcrkiye",
+      "locode": "NLTNZ",
+      "portname": "Terneuzen",
+      "country": "The Netherlands",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9369760,
-          "name": "Gas River",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Unknown",
-          "distance_km": 6.6
-        },
-        {
-          "imo": 9395501,
-          "name": "Yuyo Spirits",
+          "imo": 9809540,
+          "name": "Lilac Promenade",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "NYK Energy Ocean",
-          "distance_km": 1.9
+          "operator": "Total",
+          "distance_km": 4.5
+        },
+        {
+          "imo": 9734850,
+          "name": "Yara Sela",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Yara LPG Shipping",
+          "distance_km": 4.6
         }
       ]
     },
     {
-      "locode": "MAMOH",
-      "portname": "Mohammedia",
-      "country": "Morocco",
+      "locode": "AOLAD",
+      "portname": "Luanda",
+      "country": "Angola",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9997189,
-          "name": "Megrez",
+          "imo": 9938511,
+          "name": "Pacificator",
           "speed": 0.0,
           "status": "At Anchor",
-          "operator": "Al Seer Marine",
-          "distance_km": 6.0
+          "operator": "Evalend Shipping",
+          "distance_km": 4.9
         },
         {
-          "imo": 9835185,
-          "name": "Clipper Voyager",
+          "imo": 1026685,
+          "name": "Asharami Ghana",
           "speed": 0.1,
-          "status": "Moored",
-          "operator": "Solvang",
-          "distance_km": 0.9
+          "status": "At Anchor",
+          "operator": "Sahara Group",
+          "distance_km": 6.1
         }
       ]
     },
     {
-      "locode": "USLU8",
-      "portname": "South Louisiana",
-      "country": "United States",
+      "locode": "AEKLF",
+      "portname": "Khor Fakkan",
+      "country": "United Arab Emirates",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9652753,
-          "name": "Kirkby",
-          "speed": 0.0,
-          "status": "Underway",
-          "operator": "Vitol",
-          "distance_km": 18.8
+          "imo": 9238284,
+          "name": "Brizo",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Siam Gas Trading",
+          "distance_km": 8.7
         },
         {
-          "imo": 9687485,
-          "name": "Kaprijke",
+          "imo": 9370537,
+          "name": "Monarch",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "Exmar",
-          "distance_km": 8.6
+          "status": "At Anchor",
+          "operator": "BW",
+          "distance_km": 18.5
         }
       ]
     },
@@ -2998,18 +3059,18 @@
         {
           "imo": 9409156,
           "name": "Gas Aria",
-          "speed": 0.0,
-          "status": "Underway",
+          "speed": 1.9,
+          "status": "Moored",
           "operator": "Geogas Trading",
-          "distance_km": 3.1
+          "distance_km": 2.1
         },
         {
           "imo": 9531507,
           "name": "Navigator Gusto",
           "speed": 0.0,
-          "status": "Moored",
+          "status": "At Anchor",
           "operator": "Navigator Gas",
-          "distance_km": 3.8
+          "distance_km": 6.0
         }
       ]
     },
@@ -3023,7 +3084,7 @@
         {
           "imo": 1062249,
           "name": "Eco Nebula",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Unknown",
           "distance_km": 26.2
@@ -3089,31 +3150,6 @@
       ]
     },
     {
-      "locode": "GQSSG",
-      "portname": "Malabo",
-      "country": "Equatorial Guinea",
-      "asset_class": "LPG",
-      "count": 2,
-      "vessels": [
-        {
-          "imo": 9336658,
-          "name": "Nordico",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Geogas Trading",
-          "distance_km": 3.7
-        },
-        {
-          "imo": 1075284,
-          "name": "Gas Yield",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "NYK Line",
-          "distance_km": 2.5
-        }
-      ]
-    },
-    {
       "locode": "MAJFL",
       "portname": "Jorf Lasfar",
       "country": "Morocco",
@@ -3123,93 +3159,118 @@
         {
           "imo": 9810044,
           "name": "BW Yushi",
-          "speed": 0.4,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "BW LPG",
-          "distance_km": 9.8
+          "distance_km": 9.7
         },
         {
           "imo": 9929194,
           "name": "Eco Merlin",
-          "speed": 0.0,
+          "speed": 13.9,
           "status": "Moored",
           "operator": "BGN",
-          "distance_km": 2.9
+          "distance_km": 21.6
         }
       ]
     },
     {
-      "locode": "INHAL",
-      "portname": "Haldia",
+      "locode": "INNML",
+      "portname": "New Mangalore",
       "country": "India",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9958688,
-          "name": "Gas Innovator",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Mitsui",
-          "distance_km": 3.0
+          "imo": 9726126,
+          "name": "Al Shumoukh",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "ADMIC",
+          "distance_km": 22.3
         },
         {
-          "imo": 9354935,
-          "name": "Manasarovar",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Hindustan Petroleum",
-          "distance_km": 3.4
+          "imo": 9722223,
+          "name": "Sweihan",
+          "speed": 0.4,
+          "status": "At Anchor",
+          "operator": "ADNATCO",
+          "distance_km": 20.3
         }
       ]
     },
     {
-      "locode": "DKSKA",
-      "portname": "Skagen",
-      "country": "Denmark",
+      "locode": "BEANR",
+      "portname": "Antwerp",
+      "country": "Belgium",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9796585,
-          "name": "Hourai Maru",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Equinor",
-          "distance_km": 9.7
+          "imo": 9827205,
+          "name": "Clipper Eos",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Solvang",
+          "distance_km": 3.9
         },
         {
-          "imo": 1069649,
-          "name": "Aeneas Gas",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Benelux Overseas",
-          "distance_km": 8.8
+          "imo": 9984716,
+          "name": "Kefalonia Gas",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Chevron",
+          "distance_km": 4.9
         }
       ]
     },
     {
-      "locode": "DZMOS",
-      "portname": "Mostaganem",
-      "country": "Algeria",
+      "locode": "JOAQB",
+      "portname": "Aqaba",
+      "country": "Jordan",
       "asset_class": "LPG",
       "count": 2,
       "vessels": [
         {
-          "imo": 9404807,
-          "name": "Navigator Taurus",
-          "speed": 0.8,
+          "imo": 9480370,
+          "name": "Beylerbeyi",
+          "speed": 0.0,
           "status": "Underway",
-          "operator": "Navigator Gas",
-          "distance_km": 19.3
+          "operator": "Petredec",
+          "distance_km": 26.3
         },
         {
-          "imo": 9337793,
-          "name": "Rhourd El Hamra",
-          "speed": 0.1,
-          "status": "Underway",
-          "operator": "Hyproc Shipping",
-          "distance_km": 10.7
+          "imo": 1029974,
+          "name": "Active",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Aramco Trading Company",
+          "distance_km": 7.4
+        }
+      ]
+    },
+    {
+      "locode": "DOSPM",
+      "portname": "San Pedro De Macoris",
+      "country": "Dominican Republic",
+      "asset_class": "LPG",
+      "count": 2,
+      "vessels": [
+        {
+          "imo": 9738246,
+          "name": "Luigi Galvani",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Carbofin",
+          "distance_km": 5.7
+        },
+        {
+          "imo": 9666974,
+          "name": "Surville",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Geogas Trading",
+          "distance_km": 6.1
         }
       ]
     },
@@ -3223,7 +3284,7 @@
         {
           "imo": 9402586,
           "name": "Navigator Hyperion",
-          "speed": 0.1,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "Navigator Gas",
           "distance_km": 8.6
@@ -3231,7 +3292,7 @@
         {
           "imo": 9553660,
           "name": "Theano Schulte",
-          "speed": 0.1,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Navigator Gas",
           "distance_km": 6.5
@@ -3248,7 +3309,7 @@
         {
           "imo": 9133824,
           "name": "Henrik",
-          "speed": 0.4,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "PDVSA",
           "distance_km": 12.5
@@ -3259,24 +3320,41 @@
           "speed": 0.1,
           "status": "At Anchor",
           "operator": "Transgas Shipping Lines",
-          "distance_km": 15.2
+          "distance_km": 4.0
         }
       ]
     },
     {
-      "locode": "JPKZU",
-      "portname": "Kisarazu",
-      "country": "Japan",
+      "locode": "EGPSD",
+      "portname": "Port Said",
+      "country": "Egypt",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9661869,
-          "name": "Amani",
+          "imo": 9337743,
+          "name": "Al Hamla",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "QatarEnergy",
+          "distance_km": 19.7
+        }
+      ]
+    },
+    {
+      "locode": "CNYKG",
+      "portname": "Rudong Jiangsu LNG Terminal",
+      "country": "China",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9315393,
+          "name": "Blue Dragon 1",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Brunei Gas Carriers",
-          "distance_km": 4.5
+          "operator": "Stena Bulk",
+          "distance_km": 2.6
         }
       ]
     },
@@ -3298,53 +3376,19 @@
       ]
     },
     {
-      "locode": "CNZOS",
-      "portname": "Qushan Island",
-      "country": "China",
+      "locode": "RUNJK",
+      "portname": "Nakhodka",
+      "country": "Russian Federation",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9904704,
-          "name": "Konstantin Posiet",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Novatek",
-          "distance_km": 21.8
-        }
-      ]
-    },
-    {
-      "locode": "TWKHH",
-      "portname": "Kaohsiung",
-      "country": "Taiwan Province of China",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9753026,
-          "name": "Woodside Chaney",
+          "imo": 9326689,
+          "name": "Merkuriy",
           "speed": 0.1,
           "status": "At Anchor",
-          "operator": "Woodside Energy",
-          "distance_km": 10.6
-        }
-      ]
-    },
-    {
-      "locode": "JPNAO",
-      "portname": "Naoetsu",
-      "country": "Japan",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 1041439,
-          "name": "Barthy Vanguard",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Mitsui OSK Lines",
-          "distance_km": 1.9
+          "operator": "Unknown",
+          "distance_km": 7.1
         }
       ]
     },
@@ -3358,7 +3402,7 @@
         {
           "imo": 9253284,
           "name": "FSRU Toscana",
-          "speed": 0.0,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "OLT",
           "distance_km": 27.5
@@ -3378,7 +3422,7 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Golar LNG",
-          "distance_km": 9.3
+          "distance_km": 9.4
         }
       ]
     },
@@ -3417,23 +3461,6 @@
       ]
     },
     {
-      "locode": "USCRP",
-      "portname": "Corpus Christi",
-      "country": "United States",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9872987,
-          "name": "Hellas Diana",
-          "speed": 0.1,
-          "status": "Moored",
-          "operator": "Trafigura",
-          "distance_km": 11.6
-        }
-      ]
-    },
-    {
       "locode": "DESTA",
       "portname": "Stade",
       "country": "Germany",
@@ -3460,10 +3487,10 @@
         {
           "imo": 9750024,
           "name": "Green Zeebrugge",
-          "speed": 0.0,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "Engie",
-          "distance_km": 2.2
+          "distance_km": 2.1
         }
       ]
     },
@@ -3519,19 +3546,19 @@
       ]
     },
     {
-      "locode": "OMQAL",
-      "portname": "Qalhat LNG Terminal",
-      "country": "Oman",
+      "locode": "JPHHE",
+      "portname": "Hachinohe",
+      "country": "Japan",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9640023,
-          "name": "Cool Explorer",
-          "speed": 0.1,
-          "status": "Underway",
-          "operator": "OQ",
-          "distance_km": 1.5
+          "imo": 9469235,
+          "name": "Kakurei Maru",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Tsurumi Sunmarine",
+          "distance_km": 1.1
         }
       ]
     },
@@ -3553,6 +3580,23 @@
       ]
     },
     {
+      "locode": "AUDRW",
+      "portname": "Darwin",
+      "country": "Australia",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9879674,
+          "name": "Yiannis",
+          "speed": 0.1,
+          "status": "Underway",
+          "operator": "Jera Trading",
+          "distance_km": 1.7
+        }
+      ]
+    },
+    {
       "locode": "INTUN",
       "portname": "Tuna",
       "country": "India",
@@ -3570,19 +3614,19 @@
       ]
     },
     {
-      "locode": "CNXGG",
-      "portname": "Guangxi Beibu Gulf Port",
-      "country": "China",
+      "locode": "JPMIZ",
+      "portname": "Mizushima",
+      "country": "Japan",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9333591,
-          "name": "Arctic Express",
+          "imo": 9983542,
+          "name": "Keys Azalea",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Unknown",
-          "distance_km": 7.0
+          "operator": "Kyushu Electric Power",
+          "distance_km": 1.0
         }
       ]
     },
@@ -3613,33 +3657,16 @@
         {
           "imo": 9333618,
           "name": "Cool Rover",
-          "speed": 0.1,
+          "speed": 0.6,
           "status": "At Anchor",
           "operator": "Thenamaris",
-          "distance_km": 6.8
+          "distance_km": 6.9
         }
       ]
     },
     {
-      "locode": "FRDKK",
-      "portname": "Dunkirk",
-      "country": "France",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 1019668,
-          "name": "Gamy Vanguard",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Ineos",
-          "distance_km": 5.8
-        }
-      ]
-    },
-    {
-      "locode": "GRPME",
-      "portname": "Pachi",
+      "locode": "GRREV",
+      "portname": "Revithoussa LNG Terminal",
       "country": "Greece",
       "asset_class": "LNG",
       "count": 1,
@@ -3647,44 +3674,27 @@
         {
           "imo": 9721724,
           "name": "La Mancha Knutsen",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Naturgy",
-          "distance_km": 2.5
-        }
-      ]
-    },
-    {
-      "locode": "CNCOZ",
-      "portname": "Chaozhou",
-      "country": "China",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 1040447,
-          "name": "Ping Hu 3",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Zhejiang Huaxiang Shipping",
-          "distance_km": 27.1
-        }
-      ]
-    },
-    {
-      "locode": "AUDRW",
-      "portname": "Darwin",
-      "country": "Australia",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9748904,
-          "name": "Gaslog Hong Kong",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Total",
-          "distance_km": 1.8
+          "operator": "Naturgy",
+          "distance_km": 0.2
+        }
+      ]
+    },
+    {
+      "locode": "QARLF",
+      "portname": "Ras Laffan",
+      "country": "Qatar",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9360829,
+          "name": "Umm Al Amad",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "QatarEnergy",
+          "distance_km": 22.3
         }
       ]
     },
@@ -3699,15 +3709,15 @@
           "imo": 9494981,
           "name": "Oizmendi",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Moeve",
-          "distance_km": 9.7
+          "distance_km": 4.2
         }
       ]
     },
     {
-      "locode": "JPMKW",
-      "portname": "Mikawa",
+      "locode": "JPYKK",
+      "portname": "Yokkaichi",
       "country": "Japan",
       "asset_class": "LNG",
       "count": 1,
@@ -3718,24 +3728,7 @@
           "speed": 0.0,
           "status": "Moored",
           "operator": "NYK LNG Shipmanagement",
-          "distance_km": 2.1
-        }
-      ]
-    },
-    {
-      "locode": "TRBOT",
-      "portname": "Botas Natural Gas Terminal",
-      "country": "T\u00fcrkiye",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9977282,
-          "name": "Simsimah",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "QatarEnergy",
-          "distance_km": 4.3
+          "distance_km": 5.0
         }
       ]
     },
@@ -3749,7 +3742,7 @@
         {
           "imo": 9654701,
           "name": "Kool Kelvin",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Jeragm Singapore",
           "distance_km": 5.2
@@ -3757,36 +3750,19 @@
       ]
     },
     {
-      "locode": "AUGLT",
-      "portname": "Gladstone",
-      "country": "Australia",
+      "locode": "TWYAN",
+      "portname": "Yung-An LNG Terminal",
+      "country": "Taiwan Province of China",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9341689,
-          "name": "LNG Jupiter",
+          "imo": 9405588,
+          "name": "Energy Confidence",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Papua New Guinea LNG",
-          "distance_km": 4.2
-        }
-      ]
-    },
-    {
-      "locode": "CNYTN",
-      "portname": "Yantian",
-      "country": "China",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9696266,
-          "name": "Hai Yang Shi You 301",
-          "speed": 0.0,
-          "status": "Underway",
-          "operator": "CNOOC",
-          "distance_km": 2.3
+          "operator": "Tokyo LNG Tanker",
+          "distance_km": 3.1
         }
       ]
     },
@@ -3808,6 +3784,23 @@
       ]
     },
     {
+      "locode": "CNXGG",
+      "portname": "Guangxi Beibu Gulf Port",
+      "country": "China",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9319404,
+          "name": "Avacha",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Unknown",
+          "distance_km": 6.8
+        }
+      ]
+    },
+    {
       "locode": "USBV8",
       "portname": "Brownsville (US-PA)",
       "country": "United States",
@@ -3825,52 +3818,18 @@
       ]
     },
     {
-      "locode": "PLSWI",
-      "portname": "Swinoujscie",
-      "country": "Poland",
+      "locode": "FRMTX",
+      "portname": "Montoir",
+      "country": "France",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9969388,
-          "name": "Ignacy Jan Paderewski",
+          "imo": 9693173,
+          "name": "Sk Resolute",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "PKN Orlen",
-          "distance_km": 2.7
-        }
-      ]
-    },
-    {
-      "locode": "USLCH",
-      "portname": "Lake Charles",
-      "country": "United States",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9844863,
-          "name": "Maran Gas Psara",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Glencore",
-          "distance_km": 16.8
-        }
-      ]
-    },
-    {
-      "locode": "RUSAB",
-      "portname": "Sabetta",
-      "country": "Russian Federation",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9750660,
-          "name": "Nikolay Urvantsev",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Yamal LNG",
+          "operator": "Total",
           "distance_km": 1.1
         }
       ]
@@ -3885,10 +3844,44 @@
         {
           "imo": 9236432,
           "name": "Bilbao Knutsen",
-          "speed": 0.0,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Knutsen",
-          "distance_km": 2.5
+          "distance_km": 2.7
+        }
+      ]
+    },
+    {
+      "locode": "DOCAU",
+      "portname": "Caucedo",
+      "country": "Dominican Republic",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9948695,
+          "name": "Energy Endurance",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Cheniere Energy",
+          "distance_km": 1.4
+        }
+      ]
+    },
+    {
+      "locode": "TRALI",
+      "portname": "Aliaga",
+      "country": "T\u00fcrkiye",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9774628,
+          "name": "LNG Juno",
+          "speed": 0.2,
+          "status": "At Anchor",
+          "operator": "Osaka Gas",
+          "distance_km": 8.1
         }
       ]
     },
@@ -3936,8 +3929,8 @@
         {
           "imo": 9654880,
           "name": "Kool Boreas",
-          "speed": 0.0,
-          "status": "Moored",
+          "speed": 0.1,
+          "status": "Underway",
           "operator": "Cool Company Management",
           "distance_km": 10.6
         }
@@ -3953,10 +3946,10 @@
         {
           "imo": 9303560,
           "name": "Energos Grand",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "New Fortress Energy",
-          "distance_km": 8.8
+          "distance_km": 8.7
         }
       ]
     },
@@ -3970,10 +3963,44 @@
         {
           "imo": 9974319,
           "name": "Seaspan Garibaldi",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Seaspan",
-          "distance_km": 9.7
+          "distance_km": 9.6
+        }
+      ]
+    },
+    {
+      "locode": "CANWE",
+      "portname": "New Westminster",
+      "country": "Canada",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9974321,
+          "name": "Seaspan Lions",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Seaspan",
+          "distance_km": 5.3
+        }
+      ]
+    },
+    {
+      "locode": "DZMOS",
+      "portname": "Mostaganem",
+      "country": "Algeria",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9324344,
+          "name": "Cheikh Bouamama",
+          "speed": 0.6,
+          "status": "Underway",
+          "operator": "Hyproc Shipping",
+          "distance_km": 16.0
         }
       ]
     },
@@ -3987,10 +4014,27 @@
         {
           "imo": 9974333,
           "name": "Seaspan Baker",
-          "speed": 0.3,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Seaspan",
           "distance_km": 10.2
+        }
+      ]
+    },
+    {
+      "locode": "CNYPG",
+      "portname": "Yangpu",
+      "country": "China",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9311579,
+          "name": "LNG Ondo",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Nigeria LNG",
+          "distance_km": 2.7
         }
       ]
     },
@@ -4012,53 +4056,19 @@
       ]
     },
     {
-      "locode": "BEZEE",
-      "portname": "Zeebrugge",
-      "country": "Belgium",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9868962,
-          "name": "Avenir Aspiration",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "ENI",
-          "distance_km": 2.3
-        }
-      ]
-    },
-    {
-      "locode": "TWYAN",
-      "portname": "Yung-An LNG Terminal",
+      "locode": "TWTXG",
+      "portname": "Taichung",
       "country": "Taiwan Province of China",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9698123,
-          "name": "Pacific Breeze",
+          "imo": 9324435,
+          "name": "Al Jassasiya",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "Inpex",
-          "distance_km": 3.5
-        }
-      ]
-    },
-    {
-      "locode": "INHZA",
-      "portname": "Hazira",
-      "country": "India",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9626273,
-          "name": "Gaslog Sydney",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "GasLog LNG Services",
-          "distance_km": 3.0
+          "status": "Underway",
+          "operator": "QatarEnergy",
+          "distance_km": 0.8
         }
       ]
     },
@@ -4072,7 +4082,7 @@
         {
           "imo": 9888182,
           "name": "Dmitry Mendeleev",
-          "speed": 13.3,
+          "speed": 8.1,
           "status": "At Anchor",
           "operator": "Gazprom",
           "distance_km": 24.7
@@ -4080,19 +4090,19 @@
       ]
     },
     {
-      "locode": "AUDAM",
-      "portname": "Dampier",
-      "country": "Australia",
+      "locode": "INDAH",
+      "portname": "Dahej",
+      "country": "India",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9308479,
-          "name": "Dapeng Sun",
+          "imo": 9626285,
+          "name": "Gaslog Skagen",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "CNOOC",
-          "distance_km": 4.9
+          "operator": "GasLog LNG Services",
+          "distance_km": 7.7
         }
       ]
     },
@@ -4131,19 +4141,19 @@
       ]
     },
     {
-      "locode": "ESALG",
-      "portname": "Algeciras",
-      "country": "Spain",
+      "locode": "NGBON",
+      "portname": "Bonny",
+      "country": "Nigeria",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9942524,
-          "name": "Levante LNG",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Peninsula Petroleum",
-          "distance_km": 0.9
+          "imo": 9262211,
+          "name": "LNG Adamawa",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Nigeria LNG",
+          "distance_km": 1.5
         }
       ]
     },
@@ -4165,6 +4175,23 @@
       ]
     },
     {
+      "locode": "KRINC",
+      "portname": "Incheon",
+      "country": "Korea",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9262223,
+          "name": "LNG Cross River",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Nigeria LNG",
+          "distance_km": 12.2
+        }
+      ]
+    },
+    {
       "locode": "JBHBI",
       "portname": "Hibikinada",
       "country": "Japan",
@@ -4182,40 +4209,6 @@
       ]
     },
     {
-      "locode": "BEANR",
-      "portname": "Antwerp",
-      "country": "Belgium",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9977763,
-          "name": "Energy Stockholm",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Shell",
-          "distance_km": 2.9
-        }
-      ]
-    },
-    {
-      "locode": "GBMLF",
-      "portname": "Milford Haven",
-      "country": "United Kingdom",
-      "asset_class": "LNG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9886744,
-          "name": "Clean Copano",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Cheniere Energy",
-          "distance_km": 4.3
-        }
-      ]
-    },
-    {
       "locode": "ITCHI",
       "portname": "Chioggia",
       "country": "Italy",
@@ -4226,9 +4219,9 @@
           "imo": 9709489,
           "name": "Maran Gas Pericles",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Gail (India) Limited",
-          "distance_km": 13.9
+          "distance_km": 28.0
         }
       ]
     },
@@ -4259,10 +4252,10 @@
         {
           "imo": 9030802,
           "name": "American Energy",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Crowley Maritime",
-          "distance_km": 29.6
+          "distance_km": 29.9
         }
       ]
     },
@@ -4280,6 +4273,40 @@
           "status": "Moored",
           "operator": "Excelerate Energy",
           "distance_km": 0.5
+        }
+      ]
+    },
+    {
+      "locode": "USXAS",
+      "portname": "Freeport (US-FL)",
+      "country": "United States",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9762261,
+          "name": "Flex Endeavour",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Cheniere Energy",
+          "distance_km": 1.9
+        }
+      ]
+    },
+    {
+      "locode": "IDBXT",
+      "portname": "Bontang LNG Terminal",
+      "country": "Indonesia",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9187356,
+          "name": "Triputra",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Humpuss Intermoda",
+          "distance_km": 17.6
         }
       ]
     },
@@ -4318,19 +4345,36 @@
       ]
     },
     {
-      "locode": "USXAS",
-      "portname": "Freeport (US-FL)",
-      "country": "United States",
+      "locode": "CNCWN",
+      "portname": "Chiwan",
+      "country": "China",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9888481,
-          "name": "Prism Courage",
+          "imo": 9016492,
+          "name": "Lucia Ambition",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Farenco Shipping",
+          "distance_km": 9.3
+        }
+      ]
+    },
+    {
+      "locode": "CAKTM",
+      "portname": "Kitimat",
+      "country": "Canada",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9878876,
+          "name": "Mu Lan",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "SK",
-          "distance_km": 1.7
+          "operator": "PetroChina",
+          "distance_km": 1.0
         }
       ]
     },
@@ -4352,19 +4396,19 @@
       ]
     },
     {
-      "locode": "PRGUY",
-      "portname": "Guayanilla",
-      "country": "Puerto Rico",
+      "locode": "FRFOS",
+      "portname": "Fos",
+      "country": "France",
       "asset_class": "LNG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9947639,
-          "name": "Orion Gauguin",
-          "speed": 1.0,
-          "status": "Underway",
-          "operator": "Orion Global Transport",
-          "distance_km": 26.7
+          "imo": 9909285,
+          "name": "Gas Vitality",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Mitsui OSK Lines",
+          "distance_km": 4.5
         }
       ]
     },
@@ -4378,10 +4422,27 @@
         {
           "imo": 9682552,
           "name": "Amadi",
-          "speed": 0.6,
-          "status": "At Anchor",
+          "speed": 0.2,
+          "status": "Underway",
           "operator": "Brunei Gas Carriers",
-          "distance_km": 10.6
+          "distance_km": 5.5
+        }
+      ]
+    },
+    {
+      "locode": "TRDYL",
+      "portname": "Delta Terminal",
+      "country": "T\u00fcrkiye",
+      "asset_class": "LNG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9859820,
+          "name": "Ertugrul Gazi",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "BOTAS Petroleum Pipeline Corporation",
+          "distance_km": 2.4
         }
       ]
     },
@@ -4398,24 +4459,7 @@
           "speed": 0.1,
           "status": "At Anchor",
           "operator": "Korea Line Corporation",
-          "distance_km": 6.9
-        }
-      ]
-    },
-    {
-      "locode": "MVMLE",
-      "portname": "Male",
-      "country": "Maldives",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9772826,
-          "name": "Borda",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Geogas Trading",
-          "distance_km": 12.1
+          "distance_km": 6.8
         }
       ]
     },
@@ -4429,27 +4473,10 @@
         {
           "imo": 9876490,
           "name": "Gas Venus",
-          "speed": 0.1,
-          "status": "Underway",
+          "speed": 0.0,
+          "status": "Moored",
           "operator": "Sinogas",
-          "distance_km": 4.6
-        }
-      ]
-    },
-    {
-      "locode": "BRSSZ",
-      "portname": "Santos",
-      "country": "Brazil",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9789726,
-          "name": "Manta Beyoglu",
-          "speed": 0.1,
-          "status": "At Anchor",
-          "operator": "Petrobras",
-          "distance_km": 29.9
+          "distance_km": 4.7
         }
       ]
     },
@@ -4481,26 +4508,77 @@
           "imo": 9859882,
           "name": "Alfred Temile",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Moored",
           "operator": "Nigeria LNG",
-          "distance_km": 3.1
+          "distance_km": 1.8
         }
       ]
     },
     {
-      "locode": "MXTPB",
-      "portname": "Topolobampo",
-      "country": "Mexico",
+      "locode": "TRALI",
+      "portname": "Aliaga",
+      "country": "T\u00fcrkiye",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9927316,
-          "name": "Green Power",
+          "imo": 9378151,
+          "name": "Clipper Hermes",
+          "speed": 0.1,
+          "status": "At Anchor",
+          "operator": "Geogas Trading",
+          "distance_km": 5.1
+        }
+      ]
+    },
+    {
+      "locode": "TRDYL",
+      "portname": "Delta Terminal",
+      "country": "T\u00fcrkiye",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9369760,
+          "name": "Gas River",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Unknown",
+          "distance_km": 6.5
+        }
+      ]
+    },
+    {
+      "locode": "MAMOH",
+      "portname": "Mohammedia",
+      "country": "Morocco",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9997189,
+          "name": "Megrez",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Al Seer Marine",
+          "distance_km": 5.8
+        }
+      ]
+    },
+    {
+      "locode": "USLU8",
+      "portname": "South Louisiana",
+      "country": "United States",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9652753,
+          "name": "Kirkby",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Trafigura",
-          "distance_km": 1.7
+          "operator": "Vitol",
+          "distance_km": 18.8
         }
       ]
     },
@@ -4517,7 +4595,7 @@
           "speed": 0.0,
           "status": "Moored",
           "operator": "Vitol",
-          "distance_km": 0.9
+          "distance_km": 1.1
         }
       ]
     },
@@ -4531,10 +4609,27 @@
         {
           "imo": 9938535,
           "name": "Mercator",
-          "speed": 0.2,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Unknown",
-          "distance_km": 19.5
+          "distance_km": 19.1
+        }
+      ]
+    },
+    {
+      "locode": "KEMBA",
+      "portname": "Mombasa",
+      "country": "Kenya",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 1042574,
+          "name": "Gaz Gotham",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Naftomar Shipping",
+          "distance_km": 3.9
         }
       ]
     },
@@ -4568,24 +4663,24 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Geogas Trading",
-          "distance_km": 11.2
+          "distance_km": 11.4
         }
       ]
     },
     {
-      "locode": "MUPLU",
-      "portname": "Port Louis",
-      "country": "Mauritius",
+      "locode": "GHTEM",
+      "portname": "Tema",
+      "country": "Ghana",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9670016,
-          "name": "Galaxy River",
-          "speed": 0.0,
+          "imo": 9922225,
+          "name": "Barumk Gas",
+          "speed": 0.7,
           "status": "At Anchor",
-          "operator": "Gyxis",
-          "distance_km": 7.0
+          "operator": "West Africa Gas",
+          "distance_km": 9.7
         }
       ]
     },
@@ -4602,7 +4697,7 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Petredec",
-          "distance_km": 1.7
+          "distance_km": 1.9
         }
       ]
     },
@@ -4619,7 +4714,24 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Petredec",
-          "distance_km": 9.6
+          "distance_km": 9.4
+        }
+      ]
+    },
+    {
+      "locode": "JPYKK",
+      "portname": "Yokkaichi",
+      "country": "Japan",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9734678,
+          "name": "Concorde",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Equinor",
+          "distance_km": 0.6
         }
       ]
     },
@@ -4633,7 +4745,7 @@
         {
           "imo": 9255713,
           "name": "Leto Providence",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "Moored",
           "operator": "Astomos Energy",
           "distance_km": 6.3
@@ -4650,7 +4762,7 @@
         {
           "imo": 9364966,
           "name": "Gas Amarin Jaya",
-          "speed": 0.2,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Pertamina",
           "distance_km": 4.7
@@ -4658,36 +4770,19 @@
       ]
     },
     {
-      "locode": "SESTE",
-      "portname": "Stenungsund",
-      "country": "Sweden",
+      "locode": "NOPOR",
+      "portname": "Porsgrunn",
+      "country": "Norway",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
           "imo": 9726322,
           "name": "Navigator Aurora",
-          "speed": 0.0,
-          "status": "Moored",
+          "speed": 0.1,
+          "status": "Underway",
           "operator": "Borealis Maritime",
-          "distance_km": 1.0
-        }
-      ]
-    },
-    {
-      "locode": "INENR",
-      "portname": "Kamarajar Port",
-      "country": "India",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9832793,
-          "name": "Red Rum",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Petredec",
-          "distance_km": 1.5
+          "distance_km": 2.0
         }
       ]
     },
@@ -4709,53 +4804,36 @@
       ]
     },
     {
-      "locode": "JPSKD",
-      "portname": "Sakaide",
-      "country": "Japan",
+      "locode": "PKBQM",
+      "portname": "Muhammad Bin Qasim",
+      "country": "Pakistan",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9914058,
-          "name": "Calluna Gas",
+          "imo": 1020875,
+          "name": "Menuires",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Equinor",
-          "distance_km": 2.3
+          "operator": "Exmar",
+          "distance_km": 4.5
         }
       ]
     },
     {
-      "locode": "INNML",
-      "portname": "New Mangalore",
-      "country": "India",
+      "locode": "GBGRG",
+      "portname": "Grangemouth",
+      "country": "United Kingdom",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9407122,
-          "name": "Fritzi N",
+          "imo": 9771511,
+          "name": "Ineos Invention",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "SHV Energy",
-          "distance_km": 2.3
-        }
-      ]
-    },
-    {
-      "locode": "AOLAD",
-      "portname": "Luanda",
-      "country": "Angola",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 1026685,
-          "name": "Asharami Ghana",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Sahara Group",
-          "distance_km": 6.2
+          "operator": "Ineos",
+          "distance_km": 1.2
         }
       ]
     },
@@ -4769,10 +4847,27 @@
         {
           "imo": 9945203,
           "name": "Boreal Voyager",
+          "speed": 0.8,
+          "status": "Underway",
+          "operator": "Petrogas Shipping",
+          "distance_km": 4.3
+        }
+      ]
+    },
+    {
+      "locode": "INIXY",
+      "portname": "Kandla",
+      "country": "India",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9687514,
+          "name": "Gas Aqua",
           "speed": 0.0,
           "status": "Moored",
-          "operator": "Petrogas Shipping",
-          "distance_km": 1.5
+          "operator": "Bahri",
+          "distance_km": 3.2
         }
       ]
     },
@@ -4786,10 +4881,10 @@
         {
           "imo": 9247819,
           "name": "Nice",
-          "speed": 0.5,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "BW",
-          "distance_km": 2.2
+          "distance_km": 2.1
         }
       ]
     },
@@ -4803,10 +4898,27 @@
         {
           "imo": 9536375,
           "name": "Navigator Global",
-          "speed": 0.0,
+          "speed": 0.1,
           "status": "At Anchor",
           "operator": "Pertamina",
-          "distance_km": 4.3
+          "distance_km": 4.2
+        }
+      ]
+    },
+    {
+      "locode": "DEBRB",
+      "portname": "Brunsbuettel",
+      "country": "Germany",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9914620,
+          "name": "Kaupang",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Equinor",
+          "distance_km": 2.1
         }
       ]
     },
@@ -4820,7 +4932,7 @@
         {
           "imo": 9914632,
           "name": "Myklebust",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Equinor",
           "distance_km": 14.9
@@ -4845,23 +4957,6 @@
       ]
     },
     {
-      "locode": "DOSPM",
-      "portname": "San Pedro De Macoris",
-      "country": "Dominican Republic",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9937062,
-          "name": "Pertamina Gas Caspia",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Swisschemgas",
-          "distance_km": 6.2
-        }
-      ]
-    },
-    {
       "locode": "TRYAR",
       "portname": "Yarimca",
       "country": "T\u00fcrkiye",
@@ -4871,27 +4966,10 @@
         {
           "imo": 9558945,
           "name": "Beykoz",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "At Anchor",
           "operator": "Aygaz",
-          "distance_km": 5.9
-        }
-      ]
-    },
-    {
-      "locode": "BEANR",
-      "portname": "Antwerp",
-      "country": "Belgium",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9984716,
-          "name": "Kefalonia Gas",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Chevron",
-          "distance_km": 4.9
+          "distance_km": 5.7
         }
       ]
     },
@@ -4913,23 +4991,6 @@
       ]
     },
     {
-      "locode": "LBBEY",
-      "portname": "Beirut",
-      "country": "Lebanon",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9458171,
-          "name": "Gaz Victory",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Naftomar Shipping",
-          "distance_km": 3.0
-        }
-      ]
-    },
-    {
       "locode": "IDBPN",
       "portname": "Balikpapan",
       "country": "Indonesia",
@@ -4942,24 +5003,7 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Sillo Maritime Perdana",
-          "distance_km": 25.6
-        }
-      ]
-    },
-    {
-      "locode": "JOAQB",
-      "portname": "Aqaba",
-      "country": "Jordan",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 1029974,
-          "name": "Active",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Aramco Trading Company",
-          "distance_km": 7.4
+          "distance_km": 25.7
         }
       ]
     },
@@ -4981,6 +5025,40 @@
       ]
     },
     {
+      "locode": "ITRAN",
+      "portname": "Ravenna",
+      "country": "Italy",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 1029986,
+          "name": "Amadeus",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "Capital Gas Ship Management",
+          "distance_km": 16.8
+        }
+      ]
+    },
+    {
+      "locode": "NLRTM",
+      "portname": "Rotterdam",
+      "country": "The Netherlands",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9996006,
+          "name": "Pasco Bercem",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Pascogas",
+          "distance_km": 1.2
+        }
+      ]
+    },
+    {
       "locode": "ECLLD",
       "portname": "La Libertad",
       "country": "Ecuador",
@@ -4990,27 +5068,10 @@
         {
           "imo": 9892391,
           "name": "Gas Ares",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "Moored",
           "operator": "BGN",
           "distance_km": 24.3
-        }
-      ]
-    },
-    {
-      "locode": "EGADA",
-      "portname": "Al Adabiyah",
-      "country": "Egypt",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9410624,
-          "name": "Gas Melody",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Sea Hawk Maritime",
-          "distance_km": 25.9
         }
       ]
     },
@@ -5032,40 +5093,6 @@
       ]
     },
     {
-      "locode": "TGLFW",
-      "portname": "Lome",
-      "country": "Togo",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9934486,
-          "name": "Gas Anax",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Benelux Overseas",
-          "distance_km": 13.1
-        }
-      ]
-    },
-    {
-      "locode": "USXAS",
-      "portname": "Freeport (US-FL)",
-      "country": "United States",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9735658,
-          "name": "BW Tucana",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "BW LPG",
-          "distance_km": 1.1
-        }
-      ]
-    },
-    {
       "locode": "CLPUQ",
       "portname": "Punta Arenas",
       "country": "Chile",
@@ -5075,7 +5102,7 @@
         {
           "imo": 9377224,
           "name": "Bomar Helsinki",
-          "speed": 0.2,
+          "speed": 0.3,
           "status": "At Anchor",
           "operator": "Eastern Pacific Shipping",
           "distance_km": 6.0
@@ -5092,10 +5119,27 @@
         {
           "imo": 9749788,
           "name": "Ns Frontier",
-          "speed": 0.1,
+          "speed": 0.2,
           "status": "At Anchor",
           "operator": "Neptune VLGC Pool",
-          "distance_km": 18.4
+          "distance_km": 18.2
+        }
+      ]
+    },
+    {
+      "locode": "INHAL",
+      "portname": "Haldia",
+      "country": "India",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9354935,
+          "name": "Manasarovar",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Hindustan Petroleum",
+          "distance_km": 3.4
         }
       ]
     },
@@ -5112,7 +5156,24 @@
           "speed": 0.0,
           "status": "At Anchor",
           "operator": "Grupo Tomza",
-          "distance_km": 14.6
+          "distance_km": 14.5
+        }
+      ]
+    },
+    {
+      "locode": "INJGD",
+      "portname": "Jaigad Port",
+      "country": "India",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9394208,
+          "name": "Jenggala Bango",
+          "speed": 0.0,
+          "status": "At Anchor",
+          "operator": "OCI",
+          "distance_km": 12.5
         }
       ]
     },
@@ -5127,43 +5188,9 @@
           "imo": 9853577,
           "name": "Hassi Touareg",
           "speed": 0.0,
-          "status": "At Anchor",
+          "status": "Underway",
           "operator": "Hyproc Shipping",
-          "distance_km": 6.2
-        }
-      ]
-    },
-    {
-      "locode": "MYPKG",
-      "portname": "Port Klang",
-      "country": "Malaysia",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9388687,
-          "name": "Ocean Gas",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Swisschemgas",
-          "distance_km": 1.7
-        }
-      ]
-    },
-    {
-      "locode": "EGSOK",
-      "portname": "El Sokhna",
-      "country": "Egypt",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 1064118,
-          "name": "Aridaios",
-          "speed": 0.0,
-          "status": "At Anchor",
-          "operator": "Capital Gas Ship Management",
-          "distance_km": 24.2
+          "distance_km": 0.4
         }
       ]
     },
@@ -5177,10 +5204,27 @@
         {
           "imo": 1030521,
           "name": "Moriond",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "Moored",
           "operator": "Exmar",
           "distance_km": 1.4
+        }
+      ]
+    },
+    {
+      "locode": "SESTE",
+      "portname": "Stenungsund",
+      "country": "Sweden",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9755646,
+          "name": "Eco Ice",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Stealth Maritime Corp",
+          "distance_km": 1.0
         }
       ]
     },
@@ -5219,40 +5263,6 @@
       ]
     },
     {
-      "locode": "IDSUB",
-      "portname": "Surabaya",
-      "country": "Indonesia",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9178678,
-          "name": "Gas Nusa",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Pertamina",
-          "distance_km": 0.6
-        }
-      ]
-    },
-    {
-      "locode": "FRURO",
-      "portname": "Rouen",
-      "country": "France",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9719276,
-          "name": "Kallo",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Exmar",
-          "distance_km": 2.7
-        }
-      ]
-    },
-    {
       "locode": "ZAELS",
       "portname": "East London",
       "country": "South Africa",
@@ -5262,7 +5272,7 @@
         {
           "imo": 9792515,
           "name": "Trammo Paris",
-          "speed": 0.1,
+          "speed": 0.0,
           "status": "Moored",
           "operator": "Transammonia",
           "distance_km": 0.7
@@ -5270,19 +5280,19 @@
       ]
     },
     {
-      "locode": "PTLIS",
-      "portname": "Lisboa",
-      "country": "Portugal",
+      "locode": "PABLB",
+      "portname": "Balboa",
+      "country": "Panama",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9409168,
-          "name": "Trammo Marycam",
+          "imo": 9358670,
+          "name": "Sanmar Regina",
           "speed": 0.0,
-          "status": "Moored",
-          "operator": "Transammonia",
-          "distance_km": 5.3
+          "status": "Underway",
+          "operator": "Sanmar Shipping",
+          "distance_km": 8.6
         }
       ]
     },
@@ -5304,36 +5314,19 @@
       ]
     },
     {
-      "locode": "PRGUY",
-      "portname": "Guayanilla",
-      "country": "Puerto Rico",
+      "locode": "IDBTN",
+      "portname": "Banten",
+      "country": "Indonesia",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9666974,
-          "name": "Surville",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Geogas Trading",
-          "distance_km": 2.1
-        }
-      ]
-    },
-    {
-      "locode": "TRAMR",
-      "portname": "Ambarli",
-      "country": "T\u00fcrkiye",
-      "asset_class": "LPG",
-      "count": 1,
-      "vessels": [
-        {
-          "imo": 9659115,
-          "name": "Severin Schulte",
-          "speed": 1.0,
-          "status": "Underway",
-          "operator": "Exmar",
-          "distance_km": 24.9
+          "imo": 8908557,
+          "name": "Sanmar Royal",
+          "speed": 0.5,
+          "status": "At Anchor",
+          "operator": "Gaschem",
+          "distance_km": 4.5
         }
       ]
     },
@@ -5355,19 +5348,19 @@
       ]
     },
     {
-      "locode": "SEKAN",
-      "portname": "Karlshamn",
-      "country": "Sweden",
+      "locode": "DZMOS",
+      "portname": "Mostaganem",
+      "country": "Algeria",
       "asset_class": "LPG",
       "count": 1,
       "vessels": [
         {
-          "imo": 9553622,
-          "name": "Theresa Schulte",
-          "speed": 0.0,
-          "status": "Moored",
-          "operator": "Unigas",
-          "distance_km": 1.8
+          "imo": 9337793,
+          "name": "Rhourd El Hamra",
+          "speed": 0.2,
+          "status": "Underway",
+          "operator": "Hyproc Shipping",
+          "distance_km": 10.9
         }
       ]
     },
@@ -5385,6 +5378,40 @@
           "status": "At Anchor",
           "operator": "PDVSA",
           "distance_km": 16.4
+        }
+      ]
+    },
+    {
+      "locode": "OMDQM",
+      "portname": "Duqm",
+      "country": "Oman",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9282106,
+          "name": "Siona",
+          "speed": 0.5,
+          "status": "At Anchor",
+          "operator": "Unknown",
+          "distance_km": 29.5
+        }
+      ]
+    },
+    {
+      "locode": "SARAZ",
+      "portname": "Ras Al-Khair",
+      "country": "Saudi Arabia",
+      "asset_class": "LPG",
+      "count": 1,
+      "vessels": [
+        {
+          "imo": 9789324,
+          "name": "Gas Spark",
+          "speed": 0.0,
+          "status": "Moored",
+          "operator": "Exmar",
+          "distance_km": 1.7
         }
       ]
     }
