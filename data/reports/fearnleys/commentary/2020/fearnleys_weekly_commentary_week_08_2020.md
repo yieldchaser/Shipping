@@ -6,7 +6,7 @@ week: 8
 date_range: "2020-02-17 to 2020-02-19"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-28 14:51:22"
+generated_at: "2026-12-28 17:58:33"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 08, 2020
