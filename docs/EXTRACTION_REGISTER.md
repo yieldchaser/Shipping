@@ -25,11 +25,11 @@ This register is the authoritative single source of truth for the end-to-end ext
 | **ISM** | 112 | 2021–2026 | `CLOSED` | `ism_handy_freight_series.csv` (17,629 rows for Handy/Supramax routes)<br>`ism_coaster_freight_series.csv` (12,319 rows for coaster routes)<br>112 `.charts.json` + 112 `.md` files (29,948 rows total across 2 series) | General regional prose overview | 112/112 reports processed (100.0%); rolling 52-week axes and dual-axis least-squares calibration verified; separated into dedicated Coaster and Handy/Supramax series | PyMuPDF vector tick & polyline chart parser (`run_ism.py`, `run_ism_series.py`) |
 | **Poten & Partners** | 1,087 | 2004–2026 | `CLOSED` | `poten_opinions_metadata.csv` (1,101 rows)<br>`poten_top_charterers_series.csv` (756 rows)<br>`poten_fixtures_series.csv` (82 rows)<br>1,087 `.tables.json` + 1,087 `.md` files (1,942 rows across 3 series) | None (100% cover-to-cover across all 1,087 PDFs; 0 chart axis dumps; 0 hallucinated tables) | 1,087/1,087 reports stamped with exact ISO issue_date (100.0%, 0 unhandled date exceptions); 0 files with chart tick spam; 0 files with fake zero tables; all 1,087 synchronized to corpus/04-poten/; unbroken coverage from 2004 to 2026 | Local PyMuPDF geometry extraction ($0 cost, 0 credit burn) (`run_poten_clean.py`) |
 | **Drewry AIS** | 291 | 2022–2026 | `REBUILT 2026-10-12` | 10 per-class KPI CSVs, one row per report (291 rows):<br>`drewry_ais_product_lr1_series.csv` (37 rows)<br>`drewry_ais_crude_vlcc_series.csv` (35 rows)<br>`drewry_ais_lpg_fr_series.csv` (34 rows)<br>`drewry_ais_crude_aframax_series.csv` (33 rows)<br>`drewry_ais_product_lr2_series.csv` (33 rows)<br>`drewry_ais_crude_suezmax_series.csv` (32 rows)<br>`drewry_ais_drybulk_capesize_series.csv` (29 rows)<br>`drewry_ais_drybulk_handysize_series.csv` (26 rows)<br>`drewry_ais_drybulk_panamax_series.csv` (25 rows)<br>`drewry_ais_drybulk_supramax_series.csv` (25 rows)<br>`drewry_ais_chart_series.csv` (82,793 chart points)<br>291 `.tables.json` + 291 `.md` files | Right-axis lines (Baltic spot, bunker) and the trading-status bar chart; single-point lines (week 1 of a new year) have no path | KPI tiles, commentary and glossary read from the PDF text layer; every left-axis chart line read from the vector path end points, calibrated to the chart's own tick labels. 3,388 KPI tiles (issues from week 6) reproduced from the chart lines with no mismatch; 9 could not be checked (six tiles print -100%, one prints a level, two need a week-1 point, which is drawn without a path) | PyMuPDF text layer (`run_drewry_ais.py`) + vector path reader (`run_drewry_ais_charts.py`), no API cost |
-| **Hellenic Iron Ore & Freight** | 2,242 (1,171 dates) | 2021–2026 | `CLOSED` | `hellenic_iron_ore_daily_series.csv` (1,236 rows)<br>`hellenic_capesize_c3_c5_series.csv` (1,164 rows)<br>1,171 `.tables.json` + 1,171 `.md` files (2,335 rows across 2 series) | Duplicate issue uploads deduplicated to single authoritative issue per business day | 1,171/1,171 daily issues (100.0%); unbroken 5-year daily iron ore spot/futures and Capesize C3/C5 freight series; 2D coordinate grid parser 100% PASS | PyMuPDF 2D spatial coordinate parser (`run_hellenic_iron_ore.py`) |
+| **Hellenic Iron Ore & Freight** | 2,242 (1,171 dates) | 2021–2026 | `CLOSED` | `hellenic_iron_ore_daily_series.csv` (1,238 rows)<br>`hellenic_capesize_c3_c5_series.csv` (1,164 rows)<br>1,171 `.tables.json` + 1,171 `.md` files (2,335 rows across 2 series) | Duplicate issue uploads deduplicated to single authoritative issue per business day | 1,171/1,171 daily issues (100.0%); unbroken 5-year daily iron ore spot/futures and Capesize C3/C5 freight series; 2D coordinate grid parser 100% PASS | PyMuPDF 2D spatial coordinate parser (`run_hellenic_iron_ore.py`) |
 
 ---
 
-## 2. Master Stacked Series Inventory (721,941 Total Rows across 166 CSVs + 1 Master Workbook)
+## 2. Master Stacked Series Inventory (722,055 Total Rows across 166 CSVs + 1 Master Workbook)
 
 | Series CSV | Target Metric / Commodity / Segment | Total Stacked Rows | Status |
 | :--- | :--- | :---: | :---: |
@@ -59,9 +59,9 @@ This register is the authoritative single source of truth for the end-to-end ext
 | [bancosta_secondhand_matrix_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/bancosta_secondhand_matrix_series.csv) | Baltic secondhand price assessment matrix ($/m) | 2,008 | Verified |
 | [bancosta_vhss_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/bancosta_vhss_series.csv) | VHSS Containership ConTex index & timecharter rates | 707 | Verified |
 | [best_oasis_deals_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_deals_series.csv) |  | 951 | Verified |
-| [best_oasis_demolition_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_demolition_series.csv) |  | 902 | Verified |
-| [best_oasis_exchange_rates_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_exchange_rates_series.csv) |  | 179 | Verified |
-| [best_oasis_market_commentary_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_market_commentary_series.csv) |  | 1,084 | Verified |
+| [best_oasis_demolition_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_demolition_series.csv) |  | 906 | Verified |
+| [best_oasis_exchange_rates_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_exchange_rates_series.csv) |  | 180 | Verified |
+| [best_oasis_market_commentary_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/best_oasis_market_commentary_series.csv) |  | 1,088 | Verified |
 | [breakwave_fundamentals_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/breakwave_fundamentals_series.csv) |  | 3,482 | Verified |
 | [breakwave_insights_metadata.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/breakwave_insights_metadata.csv) |  | 3,307 | Verified |
 | [carriers_bda_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/carriers_bda_series.csv) | Subcontinent scrap price assessments ($/LDT) | 426 | Verified |
@@ -98,29 +98,29 @@ This register is the authoritative single source of truth for the end-to-end ext
 | [gibson_bunker_prices_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gibson_bunker_prices_series.csv) |  | 1,068 | Verified |
 | [gibson_spot_chart_daily.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gibson_spot_chart_daily.csv) | Gibson Spot Chart Daily.Csv historical structured dataset | 9,681 | Verified |
 | [gibson_tanker_spot_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gibson_tanker_spot_series.csv) |  | 3,738 | Verified |
-| [gms_demolition_rankings_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_demolition_rankings_series.csv) |  | 1,128 | Verified |
+| [gms_demolition_rankings_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_demolition_rankings_series.csv) |  | 1,132 | Verified |
 | [gms_demolition_sales_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_demolition_sales_series.csv) |  | 161 | Verified |
-| [gms_market_commentary_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_market_commentary_series.csv) |  | 1,321 | Verified |
-| [gms_port_positions_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_port_positions_series.csv) |  | 3,062 | Verified |
+| [gms_market_commentary_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_market_commentary_series.csv) |  | 1,326 | Verified |
+| [gms_port_positions_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gms_port_positions_series.csv) |  | 3,065 | Verified |
 | [hellenic_alibra_dry_tc_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_alibra_dry_tc_series.csv) |  | 6,803 | Verified |
 | [hellenic_alibra_tanker_tc_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_alibra_tanker_tc_series.csv) |  | 7,756 | Verified |
 | [hellenic_best_oasis_deals_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_best_oasis_deals_series.csv) |  | 951 | Verified |
-| [hellenic_best_oasis_demolition_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_best_oasis_demolition_series.csv) |  | 902 | Verified |
+| [hellenic_best_oasis_demolition_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_best_oasis_demolition_series.csv) |  | 906 | Verified |
 | [hellenic_capesize_c3_c5_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_capesize_c3_c5_series.csv) | Daily Capesize iron ore freight rates C3 & C5 ($/t) | 1,164 | Verified |
-| [hellenic_gms_demolition_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_gms_demolition_series.csv) |  | 1,128 | Verified |
-| [hellenic_gms_port_positions_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_gms_port_positions_series.csv) |  | 3,062 | Verified |
-| [hellenic_iron_ore_commentary_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_commentary_series.csv) |  | 1,244 | Verified |
-| [hellenic_iron_ore_daily_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_daily_series.csv) | Daily iron ore spot, futures (DCE, SGX), steel benchmarks | 1,236 | Verified |
-| [hellenic_iron_ore_pdf_averages_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_averages_series.csv) | MMi Daily Iron Ore weekly/monthly brand price averages & historical benchmarks | 12,039 | Verified |
+| [hellenic_gms_demolition_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_gms_demolition_series.csv) |  | 1,132 | Verified |
+| [hellenic_gms_port_positions_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_gms_port_positions_series.csv) |  | 3,065 | Verified |
+| [hellenic_iron_ore_commentary_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_commentary_series.csv) |  | 1,246 | Verified |
+| [hellenic_iron_ore_daily_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_daily_series.csv) | Daily iron ore spot, futures (DCE, SGX), steel benchmarks | 1,238 | Verified |
+| [hellenic_iron_ore_pdf_averages_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_averages_series.csv) | MMi Daily Iron Ore weekly/monthly brand price averages & historical benchmarks | 12,049 | Verified |
 | [hellenic_iron_ore_pdf_brand_specs_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_brand_specs_series.csv) | MMi Daily Iron Ore physical brand technical specifications (Fe, SiO2, Al2O3, P) | 32,564 | Verified |
-| [hellenic_iron_ore_pdf_brands_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_brands_series.csv) |  | 33,342 | Verified |
-| [hellenic_iron_ore_pdf_dashboard_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_dashboard_series.csv) |  | 18,335 | Verified |
+| [hellenic_iron_ore_pdf_brands_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_brands_series.csv) |  | 33,382 | Verified |
+| [hellenic_iron_ore_pdf_dashboard_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_dashboard_series.csv) |  | 18,349 | Verified |
 | [hellenic_iron_ore_pdf_domestic_concentrate_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_domestic_concentrate_series.csv) |  | 5,820 | Verified |
 | [hellenic_iron_ore_pdf_freight_rates_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_freight_rates_series.csv) | MMi Daily Iron Ore seaborne bulk freight rate benchmarks ($/t) | 22,781 | Verified |
-| [hellenic_iron_ore_pdf_futures_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_futures_series.csv) |  | 2,463 | Verified |
+| [hellenic_iron_ore_pdf_futures_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_futures_series.csv) |  | 2,467 | Verified |
 | [hellenic_iron_ore_pdf_import_volumes_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_import_volumes_series.csv) | MMi Daily Iron Ore major Chinese port import volumes & arrival statistics | 21,561 | Verified |
 | [hellenic_iron_ore_pdf_index_comparisons_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_index_comparisons_series.csv) | MMi Daily Iron Ore 62% vs 58% vs 65% spread and index comparisons | 14,826 | Verified |
-| [hellenic_iron_ore_pdf_indices_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_indices_series.csv) |  | 11,868 | Verified |
+| [hellenic_iron_ore_pdf_indices_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_indices_series.csv) |  | 11,878 | Verified |
 | [hellenic_iron_ore_pdf_normalisations_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_normalisations_series.csv) | MMi Daily Iron Ore normalized value-in-use differentials across key brands | 28,990 | Verified |
 | [hellenic_iron_ore_pdf_port_differentials_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_port_differentials_series.csv) |  | 18,672 | Verified |
 | [hellenic_iron_ore_pdf_port_inventories_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/hellenic_iron_ore_pdf_port_inventories_series.csv) |  | 6,984 | Verified |
@@ -201,7 +201,7 @@ This register is the authoritative single source of truth for the end-to-end ext
 | [xclusiv_secondhand_series.csv](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/xclusiv_secondhand_series.csv) | Dry bulk & tanker secondhand price matrix ($M) | 8,924 | Verified |
 | [corpus_publication_cadence_and_audit.xlsx](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/corpus_publication_cadence_and_audit.xlsx) | Master econometric workbook (6 sheets: Overview, Recurring Catalog, Coal Spread, Macro Lead, Vessel Tightness, Shipment Volume Growth) | 305 | Verified |
 | [gibson_master_tanker_series.xlsx](file:///c:/Users/Dell/Github/Shipping/data/extracted/series/gibson_master_tanker_series.xlsx) | Master econometric workbook (6 sheets: Overview, Recurring Catalog, Coal Spread, Macro Lead, Vessel Tightness, Shipment Volume Growth) | 305 | Verified |
-| **TOTAL** | **Master Stacked Repository Footprint (166 CSVs + 1 Master Workbook)** | **721,941** | **100.0% Pass** |
+| **TOTAL** | **Master Stacked Repository Footprint (166 CSVs + 1 Master Workbook)** | **722,055** | **100.0% Pass** |
 
 ---
 

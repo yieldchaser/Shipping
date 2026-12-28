@@ -33341,3 +33341,43 @@ date,year,brand,market_type,fe_pct,product_type,price,unit,change,change_pct,sou
 2026-12-23,2026,SSFT / SSFG 60%,seaborne_brand_usd,60.0,Fines,92.75,USD/dmt,0.55,+0.60%,2026-12-23_mmi-daily-iron-ore-index-report-december_io20261223-en.pdf
 2026-12-23,2026,Super Special Fines (SSF) 57%,port_stock_cny,57.0,Fines,492.0,yuan/wmt,0.0,0.00%,2026-12-23_mmi-daily-iron-ore-index-report-december_io20261223-en.pdf
 2026-12-23,2026,West Pilbara Fines (WPF) 60%,seaborne_brand_usd,60.0,Fines,85.5,USD/dmt,0.3,+0.35%,2026-12-23_mmi-daily-iron-ore-index-report-december_io20261223-en.pdf
+2026-12-24,2026,BRBF 62.5%,port_stock_cny,62.5,Fines,678.0,yuan/wmt,-2.0,-0.29%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Brazilian Blend Fines (BRBF) 64%,seaborne_brand_usd,64.0,Fines,92.0,USD/dmt,0.2,+0.22%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Carajas Fines (IOCJ) 65%,port_stock_cny,65.0,Fines,758.0,yuan/wmt,-2.0,-0.26%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Carajas Fines (IOCJ) 65%,seaborne_brand_usd,65.0,Fines,101.35,USD/dmt,0.2,+0.20%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Jimblebar Fines 60.30%,seaborne_brand_usd,60.3,Fines,82.55,USD/dmt,-0.15,-0.18%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Mac Fines 60.5%,port_stock_cny,60.5,Fines,633.0,yuan/wmt,-2.0,-0.31%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Mac Fines 60.5%,seaborne_brand_usd,60.5,Fines,85.9,USD/dmt,-0.05,-0.06%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Newman Fines 60.7%,port_stock_cny,60.7,Fines,634.0,yuan/wmt,1.0,+0.16%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Newman Fines 60.7%,seaborne_brand_usd,60.7,Fines,86.4,USD/dmt,0.25,+0.29%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Newman Lump 62%,port_stock_cny,62.0,Lump,763.0,yuan/wmt,-2.0,-0.26%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,PB Fines 60.80%,port_stock_cny,60.8,Fines,628.0,yuan/wmt,-2.0,-0.32%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,PB Fines 62%,seaborne_brand_usd,62.0,Fines,87.4,USD/dmt,0.2,+0.23%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,PB Lump 61.60%,port_stock_cny,61.6,Lump,763.0,yuan/wmt,1.0,+0.13%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,RTX Fines 61%,seaborne_brand_usd,61.0,Fines,84.65,USD/dmt,0.2,+0.24%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Roy Hill Fines 62%,seaborne_brand_usd,62.0,Fines,83.35,USD/dmt,0.05,+0.06%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,SIMEC Fines 61%,seaborne_brand_usd,61.0,Fines,83.65,USD/dmt,-0.3,-0.36%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,SP10 Fines 59%-60%,seaborne_brand_usd,,Fines,77.45,USD/dmt,-0.8,-1.02%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,SSFT / SSFG 60%,seaborne_brand_usd,60.0,Fines,92.95,USD/dmt,0.2,+0.22%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,Super Special Fines (SSF) 57%,port_stock_cny,57.0,Fines,518.0,yuan/wmt,26.0,+5.28%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-24,2026,West Pilbara Fines (WPF) 60%,seaborne_brand_usd,60.0,Fines,85.25,USD/dmt,-0.25,-0.29%,2026-12-24_mmi-daily-iron-ore-index-report-december_io20261224-en.pdf
+2026-12-28,2026,BRBF 62.5%,port_stock_cny,62.5,Fines,678.0,yuan/wmt,-2.0,-0.29%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Brazilian Blend Fines (BRBF) 64%,seaborne_brand_usd,64.0,Fines,91.85,USD/dmt,-0.15,-0.16%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Carajas Fines (IOCJ) 65%,port_stock_cny,65.0,Fines,758.0,yuan/wmt,-2.0,-0.26%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Carajas Fines (IOCJ) 65%,seaborne_brand_usd,65.0,Fines,101.2,USD/dmt,-0.15,-0.15%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Jimblebar Fines 60.30%,seaborne_brand_usd,60.3,Fines,82.4,USD/dmt,-0.15,-0.18%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Mac Fines 60.5%,port_stock_cny,60.5,Fines,635.0,yuan/wmt,-3.0,-0.47%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Mac Fines 60.5%,seaborne_brand_usd,60.5,Fines,85.75,USD/dmt,-0.15,-0.17%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Newman Fines 60.7%,port_stock_cny,60.7,Fines,634.0,yuan/wmt,-2.0,-0.31%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Newman Fines 60.7%,seaborne_brand_usd,60.7,Fines,86.2,USD/dmt,-0.2,-0.23%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Newman Lump 62%,port_stock_cny,62.0,Lump,763.0,yuan/wmt,-2.0,-0.26%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,PB Fines 60.80%,port_stock_cny,60.8,Fines,628.0,yuan/wmt,-2.0,-0.32%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,PB Fines 62%,seaborne_brand_usd,62.0,Fines,87.25,USD/dmt,-0.15,-0.17%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,PB Lump 61.60%,port_stock_cny,61.6,Lump,763.0,yuan/wmt,-2.0,-0.26%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,RTX Fines 61%,seaborne_brand_usd,61.0,Fines,84.5,USD/dmt,-0.15,-0.18%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Roy Hill Fines 62%,seaborne_brand_usd,62.0,Fines,83.2,USD/dmt,-0.15,-0.18%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,SIMEC Fines 61%,seaborne_brand_usd,61.0,Fines,83.5,USD/dmt,-0.15,-0.18%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,SP10 Fines 59%-60%,seaborne_brand_usd,,Fines,77.3,USD/dmt,-0.15,-0.19%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,SSFT / SSFG 60%,seaborne_brand_usd,60.0,Fines,92.8,USD/dmt,-0.15,-0.16%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,Super Special Fines (SSF) 57%,port_stock_cny,57.0,Fines,520.0,yuan/wmt,0.0,0.00%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
+2026-12-28,2026,West Pilbara Fines (WPF) 60%,seaborne_brand_usd,60.0,Fines,85.1,USD/dmt,-0.15,-0.18%,2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf
