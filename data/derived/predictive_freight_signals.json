@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "Port Stress Matrix x Baltic Exchange spot indices",
-    "as_of": "2026-12-24 12:52:40 UTC",
+    "as_of": "2026-12-28 14:52:36 UTC",
     "total_signals": 5,
     "methodology": "Port-call z-score anomaly (port stress matrix) paired with the Baltic index of the hub trade; no correlation or lead time is estimated"
   },
@@ -85,7 +85,7 @@
       "bias": "BULLISH",
       "correlated_ticker": "BPI",
       "ticker_name": "Baltic Panamax Index",
-      "current_index_value": 2251.0,
+      "current_index_value": 2246.0,
       "projected_impact": "Severe vessel queuing and berthing delays at Santos (Z-Score +1.64\u03c3). Concentrated tonnage detention constrains prompt fleet supply across the Dry Bulk basin, creating acute upward spot charter rate pressure on BPI (Baltic Panamax Index).",
       "recommendation": "Watch BPI for spot rate pressure."
     },
