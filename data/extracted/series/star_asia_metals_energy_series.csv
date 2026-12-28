@@ -1462,3 +1462,12 @@ issue_date,report_week,category,index_name,units,price,change,pct_change,contrac
 2026-12-18,51,Energy,Brent Crude (ICE),USD / bbl.,90.60,+0.94,+1.05%,FEB 2027,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
 2026-12-18,51,Energy,Crude Oil (Tokyo),JPY / kl,"84,500.00",+880.00,+1.05%,DEC 2026,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
 2026-12-18,51,Energy,Natural Gas (Nymex),USD / MMBtu,3.57,-0.04,-1.00%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_21_12_2026_star_asia_shipbroking_weekly_market_report_week_51.pdf
+2026-12-28,52,Industrial Metals,Copper (Comex),USD / lb.,554.60,+3.25,+0.59%,MAR 2027,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Industrial Metals,3Mo Copper (LME),USD / MT,"12,061.00",+161.50,+1.36%,N/A,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Industrial Metals,3Mo Aluminium (LME),USD / MT,"2,603.50",-19.00,-0.72%,N/A,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Industrial Metals,3Mo Zinc (LME),USD / MT,"3,659.00",+67.00,+1.87%,N/A,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Industrial Metals,3Mo Tin (LME),USD / MT,"42,033.00",+987.00,+2.40%,N/A,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Energy,WTI Crude Oil (Nymex),USD / bbl.,80.42,-0.51,-0.63%,FEB 2027,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Energy,Brent Crude (ICE),USD / bbl.,90.12,-0.68,-0.75%,FEB 2027,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Energy,Crude Oil (Tokyo),JPY / kl,"84,620.00",-60.00,-0.07%,DEC 2026,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf
+2026-12-28,52,Energy,Natural Gas (Nymex),USD / MMBtu,3.25,-0.19,-5.63%,JAN 2027,corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf

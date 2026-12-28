@@ -2005,6 +2005,10 @@ issue_date,report_week,section,units,capacity,capacity_raw,capacity_unit,yard,de
 2026-10-23,43,Containers,8,13000.0,13.000,teu,"Hyundai, Korea",2029/2030,"$ 187,5m",187.5,Korean (HMM),LNG DF,4,advanced_shipping_24_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-10-23,43,Gas,5,174000.0,174.000,cbm,"Hudong-Zhonghua, China",2030,Undisclosed,,Malaysian (MISC),"LNG, Options exercised, 20years T/C to Petronas",4,advanced_shipping_24_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-10-23,43,Gas,2+1,88000.0,88.000,cbm,"Hengli, China",2029,Undisclosed,,Greek (Alpha Gas),Ammonia,4,advanced_shipping_24_10_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-24,52,Containers,4,3200.0,3.200,teu,"Hengli, China",2029,"$ 48,5m",48.5,Greek (Target Marine),,4,advanced_shipping_26_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-24,52,Containers,2+2,3200.0,3.200,teu,"Hengli, China",2028,Undisclosed,,Greek (OceanV Maritime),,4,advanced_shipping_26_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-24,52,Containers,6,2500.0,2.500,teu,"Huangpu Wenchong, China",2029/2030,Undisclosed,,Taiwanese (Wan Hai Lines),,4,advanced_shipping_26_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
+2026-12-24,52,Gas,2,45000.0,45.000,cbm,"Hanwha Ocean, Korea",2029,Undisclosed,,Singapore based (Eastern Pacific),LPG,4,advanced_shipping_26_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-27,48,Bulk Carriers,1,82000.0,82.000,dwt,"Huangpu Wenchong, China",2029,"$ 44,4m",44.4,Chinese (Shenzhen Energy Transport),,4,advanced_shipping_28_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-27,48,Tankers,2,320000.0,320.000,dwt,"Hanwha Ocean, Korea",2029,$ 136m,136.0,Turkish (Advantage Tankers),,4,advanced_shipping_28_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf
 2026-11-27,48,Tankers,2,303000.0,303.000,dwt,"New Times, China",2030,$ 130m,130.0,Greek (Thenamaris),Scrubber fitted,4,advanced_shipping_28_11_2026_advanced_shipping_trading_weekly_shipping_marke.pdf

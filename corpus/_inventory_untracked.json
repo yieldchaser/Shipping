@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3023,
-      "untracked_bytes": 2297555618
+      "untracked_files": 3027,
+      "untracked_bytes": 2299388246
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,16 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/advanced_shipping/2026/advanced_shipping_26_12_2026_advanced_shipping_trading_weekly_shipping_marke.md",
+      "bytes": 16629,
+      "sha256": "47d86970c625bbd87b2107b4df778a9bb49d3cef2774a4affc2321ef66fc517e"
+    },
+    {
+      "path": "corpus/01-brokers/_digests/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.md",
+      "bytes": 33914,
+      "sha256": "6a2876f12c5bf40174a12b419580fc820eeaed7b22a9f151beadfc8f85a8887c"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -1321,6 +1331,11 @@
       "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_26_09_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
       "bytes": 1050793,
       "sha256": "b182986ee6bc84bc699517cf0e25c7e609404ddda0a0b62242835932e02d99c7"
+    },
+    {
+      "path": "corpus/01-brokers/advanced_shipping/2026/advanced_shipping_26_12_2026_advanced_shipping_trading_weekly_shipping_marke.pdf",
+      "bytes": 1116433,
+      "sha256": "39ec632e3a4fe36991b4581cbc72ed91419018698cfe721c3cd194062b546095"
     },
     {
       "path": "corpus/01-brokers/affinity/2021/affinity_2021_Affinity-Tanker-Weekly-01.10.2021-HSN.pdf",
@@ -13806,6 +13821,11 @@
       "path": "corpus/01-brokers/star_asia/2026/star_asia_28_09_2026_star_asia_shipbroking_weekly_market_report_week_39.pdf",
       "bytes": 657605,
       "sha256": "68555d113f74f7565a853f684f49757aa41b72908541d4437695e75c310b1c8e"
+    },
+    {
+      "path": "corpus/01-brokers/star_asia/2026/star_asia_28_12_2026_star_asia_shipbroking_weekly_market_report_week_52.pdf",
+      "bytes": 665652,
+      "sha256": "b20be950cdc78dc4338f1832664230ae4106f13ac07a0f1ce3defb25e77b94cc"
     },
     {
       "path": "corpus/01-brokers/xclusiv/2021/xclusiv_2021_xclusiv_weekly_2021_07_26.pdf",
