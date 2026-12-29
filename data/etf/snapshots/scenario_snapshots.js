@@ -2,44 +2,44 @@
 window.SCENARIO_SNAPSHOTS = {
   bdry: {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-29T13:24:15.581560+00:00",
+  "generation_timestamp_utc": "2026-12-29T21:26:47.669371+00:00",
   "fund_symbol": "BDRY",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
-  "holdings_snapshot_as_of_date": "2026-12-28",
+  "holdings_snapshot_as_of_date": "2026-12-29",
   "is_official_as_of_date": true,
   "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
   "source_urls": [
     "https://amplifyetfs.com/bdry-holdings/"
   ],
   "source_hashes": {
-    "expected_registry_sha256": "45ee0dff9988974598e1372bc351deeb45bfd083101d6b4efd1ed55572890930",
-    "computed_archive_sha256": "45ee0dff9988974598e1372bc351deeb45bfd083101d6b4efd1ed55572890930"
+    "expected_registry_sha256": "5d4c3458df44c9471a030d2bd6d499da7d60701cbfe4511a880b45281549a826",
+    "computed_archive_sha256": "5d4c3458df44c9471a030d2bd6d499da7d60701cbfe4511a880b45281549a826"
   },
   "provenance": {
     "official_source_url": "https://amplifyetfs.com/bdry-holdings/",
-    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-28.csv",
-    "raw_source_sha256": "d1b5d727c91fb7157360e72a5c0b7ae6159ab8ec7d9b42a2d6c73aa28452dcf5",
-    "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-28.csv",
-    "expected_registry_sha256": "45ee0dff9988974598e1372bc351deeb45bfd083101d6b4efd1ed55572890930",
-    "computed_archive_sha256": "45ee0dff9988974598e1372bc351deeb45bfd083101d6b4efd1ed55572890930",
-    "snapshot_content_sha256": "60832abc8a1dee77e180aaf3a677aa1c332a976c5743e5bf2b940ae4749f992a",
-    "manifest_snapshot_sha256": "60832abc8a1dee77e180aaf3a677aa1c332a976c5743e5bf2b940ae4749f992a",
+    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-29.csv",
+    "raw_source_sha256": "c5fc181c605c2ccdde186dc68db92af17218d19ba14b2cef3bc01716d2021a14",
+    "immutable_archive_path": "data/etf/raw_holdings/BDRY/2026-12-29.csv",
+    "expected_registry_sha256": "5d4c3458df44c9471a030d2bd6d499da7d60701cbfe4511a880b45281549a826",
+    "computed_archive_sha256": "5d4c3458df44c9471a030d2bd6d499da7d60701cbfe4511a880b45281549a826",
+    "snapshot_content_sha256": "cfbf782887ba01c0fb8abf96aaa565ea20b61756d0bbef67335bd6c003256761",
+    "manifest_snapshot_sha256": "cfbf782887ba01c0fb8abf96aaa565ea20b61756d0bbef67335bd6c003256761",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 1,
+    "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-29T13:24:15.581560+00:00"
+    "reference_time_utc": "2026-12-29T21:26:47.669371+00:00"
   },
   "baseline": {
-    "as_of_date": "2026-12-28",
+    "as_of_date": "2026-12-29",
     "is_contemporaneous": true,
-    "total_nav_dollars": 31013457.73,
+    "total_nav_dollars": 31010590.5,
     "shares_outstanding": 2075040,
-    "nav_per_share": 14.946,
-    "market_price": 14.86,
+    "nav_per_share": 14.9446,
+    "market_price": 14.41,
     "source_description": "Official Amplified Disclosures & CFTC Statements"
   },
   "positions": [
@@ -173,44 +173,44 @@ window.SCENARIO_SNAPSHOTS = {
 },
   bwet: {
   "schema_version": "1.0.0",
-  "generation_timestamp_utc": "2026-12-29T13:24:15.649164+00:00",
+  "generation_timestamp_utc": "2026-12-29T21:26:47.669371+00:00",
   "fund_symbol": "BWET",
   "contract_spec_version": "2026.08.14-VERIFIED-V1",
-  "holdings_snapshot_as_of_date": "2026-12-28",
+  "holdings_snapshot_as_of_date": "2026-12-29",
   "is_official_as_of_date": true,
   "date_sourcing": "OFFICIAL_SOURCE_DISCLOSED",
   "source_urls": [
     "https://amplifyetfs.com/bwet-holdings/"
   ],
   "source_hashes": {
-    "expected_registry_sha256": "c0b4a79b1715fc7b7912fe0e0c0cc3cd2e9ef161e1d2072fe49aa1b126406648",
-    "computed_archive_sha256": "c0b4a79b1715fc7b7912fe0e0c0cc3cd2e9ef161e1d2072fe49aa1b126406648"
+    "expected_registry_sha256": "deb9f7c75a7f83be9010ea670824b85f1a7a947720e3931391eaf1f1df1f2e10",
+    "computed_archive_sha256": "deb9f7c75a7f83be9010ea670824b85f1a7a947720e3931391eaf1f1df1f2e10"
   },
   "provenance": {
     "official_source_url": "https://amplifyetfs.com/bwet-holdings/",
-    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-28.csv",
-    "raw_source_sha256": "d1b5d727c91fb7157360e72a5c0b7ae6159ab8ec7d9b42a2d6c73aa28452dcf5",
-    "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-28.csv",
-    "expected_registry_sha256": "c0b4a79b1715fc7b7912fe0e0c0cc3cd2e9ef161e1d2072fe49aa1b126406648",
-    "computed_archive_sha256": "c0b4a79b1715fc7b7912fe0e0c0cc3cd2e9ef161e1d2072fe49aa1b126406648",
-    "snapshot_content_sha256": "131b0ce4eecbe8d7de70d6d836eaba3a3e5cea773df3f35c5a56ae2887aa5f09",
-    "manifest_snapshot_sha256": "131b0ce4eecbe8d7de70d6d836eaba3a3e5cea773df3f35c5a56ae2887aa5f09",
+    "raw_source_path": "data/etf/raw_sources/amplify_master_2026-12-29.csv",
+    "raw_source_sha256": "c5fc181c605c2ccdde186dc68db92af17218d19ba14b2cef3bc01716d2021a14",
+    "immutable_archive_path": "data/etf/raw_holdings/BWET/2026-12-29.csv",
+    "expected_registry_sha256": "deb9f7c75a7f83be9010ea670824b85f1a7a947720e3931391eaf1f1df1f2e10",
+    "computed_archive_sha256": "deb9f7c75a7f83be9010ea670824b85f1a7a947720e3931391eaf1f1df1f2e10",
+    "snapshot_content_sha256": "ee8c758d5a5c138d313a3d30ccc2ab63c9e053fac9d231df11c72b302c32b88f",
+    "manifest_snapshot_sha256": "ee8c758d5a5c138d313a3d30ccc2ab63c9e053fac9d231df11c72b302c32b88f",
     "provenance_verified": true,
     "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
   },
   "freshness_state": {
-    "business_day_age": 1,
+    "business_day_age": 0,
     "is_fresh": true,
     "max_freshness_limit_bdays": 3,
-    "reference_time_utc": "2026-12-29T13:24:15.649164+00:00"
+    "reference_time_utc": "2026-12-29T21:26:47.669371+00:00"
   },
   "baseline": {
-    "as_of_date": "2026-12-28",
+    "as_of_date": "2026-12-29",
     "is_contemporaneous": true,
-    "total_nav_dollars": 95582019.54,
+    "total_nav_dollars": 95573191.69,
     "shares_outstanding": 125100,
-    "nav_per_share": 764.0449,
-    "market_price": 770.45,
+    "nav_per_share": 763.9744,
+    "market_price": 749.01,
     "source_description": "Official Amplified Disclosures & CFTC Statements"
   },
   "positions": [
