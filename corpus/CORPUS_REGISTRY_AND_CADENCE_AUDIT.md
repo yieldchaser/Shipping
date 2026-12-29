@@ -301,7 +301,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
 - **Coverage Span:** `2018-09-16` to `2026-12-23`
 - **Latest Ingested Document:** `2026-12-23_suezmax_0091b388.md` (Status: **CURRENT (6d)**)
-- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
+- **Sample Ingested Report (Corpus):** [`2026-12-23_vlcc_5d1a4b59.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-23_vlcc_5d1a4b59.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,854 Native Markdown files
 - **Extracted Markdown Dossiers:** 4,864 Markdown files
@@ -396,7 +396,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/ssy`](../data/extracted/md/ssy)
 - **Publication Cadence:** Weekly (Monday) (Expected day: Monday)
 - **Coverage Span:** `2021-07-05` to `2026-12-18`
-- **Latest Ingested Document:** `ssy_2026_20261218-Pacific-Capesize-Report.pdf` (Status: **DUE (11d, cadence weekly)**)
+- **Latest Ingested Document:** `ssy_2026_20261218-Atlantic-Capesize-Report.pdf` (Status: **DUE (11d, cadence weekly)**)
 - **Sample Ingested Report (Corpus):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf`](../corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md`](../data/extracted/md/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md)
 - **Raw Corpus Inventory:** 558 PDFs
@@ -540,7 +540,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/breakwave`](../data/extracted/md/breakwave)
 - **Publication Cadence:** Weekly (Tuesday) & Daily Insights (Expected day: Tuesday / Daily)
 - **Coverage Span:** `2018-07-03` to `2026-12-22`
-- **Latest Ingested Document:** `2026-12-22_Breakwave_Dry_Bulk.pdf` (Status: **CURRENT (7d)**)
+- **Latest Ingested Document:** `2026-12-22_12222026db-reportj88uy.html` (Status: **CURRENT (7d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_Breakwave_Tankers.pdf`](../corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-15_Breakwave_Tankers.md`](../data/extracted/md/breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.md)
 - **Raw Corpus Inventory:** 318 PDFs, 3,336 HTML files, 15,288 Images, 3,307 Native Markdown files
