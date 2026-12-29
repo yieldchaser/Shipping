@@ -1,6 +1,6 @@
 {
   "ticker": "BWET",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "data": [
     {
       "date": "2023-05-04",
@@ -12797,6 +12797,20 @@
       "flow_20d": -11928000.0,
       "regime": "ACCUMULATION",
       "pressure": 60.106
+    },
+    {
+      "date": "2026-12-28",
+      "usd_flow": 0.0,
+      "nav": 763.94,
+      "perf_pct": -0.0001,
+      "cumulative_flow": -55332000.0,
+      "daily_inflow": 0.0,
+      "daily_outflow": 0.0,
+      "flow_zscore": -0.0594,
+      "flow_5d": 622000.0,
+      "flow_20d": -11928000.0,
+      "regime": "BALANCED",
+      "pressure": 8.5138
     }
   ]
 }
