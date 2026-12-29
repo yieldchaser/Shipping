@@ -1924,3 +1924,10 @@ issue_date,report_week,sector,index_name,index_value,prev_value,change_pct,avg_y
 2026-12-21,51,Dry,BHSI,1150.0,1163.0,-1.1%,868.0,661.0,704.0,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
 2026-12-21,51,Wet,BDTI,4351.0,5035.0,-13.6%,3347.0,1068.0,1094.0,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
 2026-12-21,51,Wet,BCTI,2750.0,2880.0,-4.5%,1716.0,667.0,821.0,xclusiv_22_12_2026_xclusiv_shipbrokers_weekly_21st_december_2026.pdf
+2026-12-28,52,Dry,BDI,3248.0,3172.0,2.4%,2678.0,1676.0,1756.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf
+2026-12-28,52,Dry,BCI,5398.0,5045.0,7.0%,4208.0,2557.0,2724.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf
+2026-12-28,52,Dry,BPI,2246.0,2289.0,-1.9%,2084.0,1483.0,1570.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf
+2026-12-28,52,Dry,BSI,1802.0,1908.0,-5.6%,1553.0,1128.0,1243.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf
+2026-12-28,52,Dry,BHSI,1097.0,1150.0,-4.6%,873.0,661.0,704.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf
+2026-12-28,52,Wet,BDTI,4394.0,4351.0,1.0%,3367.0,1068.0,1094.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf
+2026-12-28,52,Wet,BCTI,2581.0,2750.0,-6.1%,1734.0,667.0,821.0,xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf

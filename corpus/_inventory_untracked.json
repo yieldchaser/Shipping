@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3023,
-      "untracked_bytes": 2297555618
+      "untracked_files": 3025,
+      "untracked_bytes": 2298700049
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,11 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/xclusiv/2026/xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.md",
+      "bytes": 21703,
+      "sha256": "cf45d4cdb5692362ee977834d3f6633bd18e7bac6254a5b6c523449ebfc4b98d"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -15161,6 +15166,11 @@
       "path": "corpus/01-brokers/xclusiv/2026/xclusiv_29_09_2026_xclusiv_shipbrokers_weekly_28th_september_2026.pdf",
       "bytes": 1806465,
       "sha256": "2f3d3072b41c38fed848d40a4d98026103404a08fb8da41591764c2e8877e53c"
+    },
+    {
+      "path": "corpus/01-brokers/xclusiv/2026/xclusiv_29_12_2026_xclusiv_shipbrokers_weekly_28th_december_2026.pdf",
+      "bytes": 1122728,
+      "sha256": "43cfcdd1747516d3333d3aa5afad7933b21f78da0dfb6c85e295beb6d138df39"
     },
     {
       "path": "corpus/02-hellenic/demolition/2021/assets/2021-08-23_gms-week-34-instability-continues_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-6_f0c39bbfea36.jpg",
