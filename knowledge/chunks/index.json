@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T20:33:53Z",
+ "generated_at": "2026-12-29T18:07:03Z",
  "compiler_version": 2,
  "count": 106,
  "files": [
@@ -57,7 +57,7 @@
    "path": "knowledge/chunks/baltic_ningbo_2026.jsonl",
    "stem": "baltic_ningbo_2026",
    "year": 2026,
-   "bytes": 226544
+   "bytes": 229244
   },
   {
    "file": "baltic_tanker.jsonl",
@@ -386,7 +386,7 @@
    "path": "knowledge/chunks/hellenic_iron_ore_2026.jsonl",
    "stem": "hellenic_iron_ore_2026",
    "year": 2026,
-   "bytes": 17852232
+   "bytes": 17888696
   },
   {
    "file": "hellenic_shipbuilding.jsonl",

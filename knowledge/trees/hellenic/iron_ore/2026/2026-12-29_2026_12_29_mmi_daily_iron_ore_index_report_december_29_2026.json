@@ -1,0 +1,118 @@
+{
+  "node_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__root",
+  "doc_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026",
+  "parent_id": null,
+  "title": "MMI Daily Iron Ore Index Report December 29 2026",
+  "section_path": [
+    "MMI Daily Iron Ore Index Report December 29 2026"
+  ],
+  "section_path_text": "MMI Daily Iron Ore Index Report December 29 2026",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nPrices fell for all eight Qingdao port products and all 12 seaborne brands on Tuesday. The 61% seaborne index lost$2.35 to $84.65/dmt, while the 65% index fell just $0.55 to $99.85/dmt. The high-grade premium widened from $13.40 to $15.20/dmt because the 61% index fell faster, not because high-grade ore rose in price.",
+  "keywords": [
+    "china",
+    "brazil",
+    "australia",
+    "japan",
+    "iron_ore",
+    "coal",
+    "crude_oil",
+    "products",
+    "steel",
+    "dec",
+    "ore",
+    "daily"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 4100,
+  "source_path": "reports/hellenic/iron_ore/2026/2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026.html",
+  "source_url": "https://www.hellenicshippingnews.com/mmi-daily-iron-ore-index-report-december-29-2026",
+  "children": [
+    {
+      "node_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__s01_main",
+      "doc_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Prices fell for all eight Qingdao port products and all 12 seaborne brands on Tuesday. The 61% seaborne index lost$2.35 to $84.65/dmt, while the 65% index fell just $0.55 to $99.85/dmt.",
+      "keywords": [
+        "china",
+        "products",
+        "port",
+        "fell",
+        "prices",
+        "all",
+        "because",
+        "could"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 252,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__s02_linked_asset_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026_29122026chinese235_9ac288139315_jpg",
+      "doc_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__root",
+      "title": "Linked asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_29122026chinese235_9ac288139315.jpg",
+      "section_path": [
+        "Linked asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_29122026chinese235_9ac288139315.jpg"
+      ],
+      "section_path_text": "Linked asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_29122026chinese235_9ac288139315.jpg",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/hellenic/iron_ore/2026/assets/2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_29122026chinese235_9ac288139315.jpg\n\nLinked image asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_29122026chinese235_9ac288139315.jpg\n\nImage metadata: JPEG 1600x743 mode=RGB\n\nEmbedded info:\ndpi: (96, 96)\n\nOCR text:\n| us SMM Iron Ore Price Index Five MMi indices as of Dec 29\nMMi 61% Port Spot MMi 58% Port Spot MMi 65% Port Spot\nDaily Daity Daily\nyuan/wmt ~LA, yuan/wmt L, yuan/wmt ae\nv-6 -0.94% v-10 -1.68% v-6 -0.78%\nLast 3months Last 3months Last 3months\nMTD avg 641 MTD avg 607 MTD avg 784\nAs of Dec 29 - vs Dec 28 Asof Dec 29 - vs Dec 28 As of Dec 29 - vs Dec 28\nSMM Domestic Ore\nMMi 61% Seaborne MMi 65% Seaborne Composite Index\nIndex Daity Index Daily Weekly\n84.65 99.85 780.31\nUSD/dmt USD/dmt yuan/mt\nv-2.35 -2.70% v-0.55 -0.55% v-7.99 -1.01%\nLast 3 months Last 3months Last 3months\nMTD avg 89.18 MTD avg 104.03 MTD avg 789.68\nAsof Dec 29 - vs Dec 28 Asof Dec 29 - vsDec 28 As of Dec 25 - vs Dec 18\n(Wow)\nwww.mmiprices.com jarek@mmiprices.com",
+      "keywords": [
+        "china",
+        "iron_ore",
+        "dec",
+        "avg",
+        "last",
+        "mmi",
+        "months",
+        "mtd"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 440,
+      "section_type": "linked_image_asset",
+      "children": []
+    },
+    {
+      "node_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__s03_linked_asset_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026_mmi_daily_iron_ore_report_for_29th_d_40670558f54f_pdf",
+      "doc_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026",
+      "parent_id": "hellenic_iron_ore_2026-12-29_2026_12_29_mmi_daily_iron_ore_index_report_december_29_2026__root",
+      "title": "Linked asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_mmi-daily-iron-ore-report-for-29th-d_40670558f54f.pdf",
+      "section_path": [
+        "Linked asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_mmi-daily-iron-ore-report-for-29th-d_40670558f54f.pdf"
+      ],
+      "section_path_text": "Linked asset: 2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_mmi-daily-iron-ore-report-for-29th-d_40670558f54f.pdf",
+      "level": 1,
+      "ordinal": 3,
+      "summary": "Source asset: reports/hellenic/iron_ore/pdfs/2026-12-29_mmi-daily-iron-ore-index-report-december-29-2026_mmi-daily-iron-ore-report-for-29th-d_40670558f54f.pdf\n\nSMM IRON ORE D A I LY\n\n2026-12-29 Tuesday · Imported & Domestic Ore · Prices · Supply-Demand · Inventory · Commentary\n\nSource SMM / SGX\n\n# Futures ContractsSGX: latest price · DCE: close\n\n|SGX Iron Ore Current-month|DCE Iron Ore Most-traded I2705|\n|---|---|\n|Contract||\n|USD/dmt|yuan/mt|\n|FEFZ26 · 2026-12 · SGX|▼ -11.0-1.77%|\n|As of preparation: 2026-12-29 18:04:31 (UTC+8)|MTD avg 632.2|\n|Quote time: 12-29 17:44:15 (UTC+8)|As of Dec 29 · vs Dec 28|\n\nLatest price Daily\n\n### 88.10 611.0\n\nLast 3 months Last 3 months\n\n# SMM Iron Ore Price IndexFive MMi indices as of Dec 29\n\nMMi 61% Port Spot MMi 58% Port Spot MMi 65% Port Spot Daily Daily Daily\n\nyuan/wmt yuan/wmt yuan/wmt ▼ -6-0.94% ▼ -10-1.68% ▼ -6-0.78% Last 3 months Last 3 months Last 3 months MTD avg 641 MTD avg 607 MTD avg 784 As of Dec 29 · vs Dec 28 As of Dec 29 · vs Dec 28 As of Dec 29 · vs Dec 28 SMM Domestic Ore MMi 61% Seaborne MMi 65% Seaborne Composite Index Index Daily Index Daily Weekly\n\n### 84.65 99.85 780.31\n\nUSD/dmt USD/dmt yuan/mt ▼ -2.35-2.70% ▼ -0.55-0.55% ▼ ",
+      "keywords": [
+        "china",
+        "brazil",
+        "australia",
+        "japan",
+        "iron_ore",
+        "coal",
+        "crude_oil",
+        "products"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 3311,
+      "section_type": "linked_pdf",
+      "children": []
+    }
+  ]
+}

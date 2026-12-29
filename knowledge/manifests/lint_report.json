@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-12-28T20:30:15Z",
-  "current_date": "2026-12-28",
-  "warning_count": 7,
+  "generated_at": "2026-12-29T18:03:57Z",
+  "current_date": "2026-12-29",
+  "warning_count": 12,
   "high_severity_count": 1,
   "status_counts": {
     "sources": {
-      "healthy": 13,
+      "healthy": 9,
       "reference": 1,
-      "stale": 1
+      "stale": 1,
+      "watch": 4
     },
     "topics": {
-      "healthy": 10
+      "healthy": 9,
+      "watch": 1
     },
     "divergences": {
       "watch": 6
@@ -21,7 +23,7 @@
       "severity": "stale",
       "kind": "source_freshness",
       "key": "hellenic/vessel_valuations",
-      "message": "hellenic/vessel_valuations is stale at 90 days since the latest dated document.",
+      "message": "hellenic/vessel_valuations is stale at 91 days since the latest dated document.",
       "details": {
         "label": "hellenic/vessel_valuations",
         "source": "hellenic",
@@ -29,11 +31,98 @@
         "status": "stale",
         "cadence_days": 14,
         "latest_date": "2026-09-29",
-        "age_days": 90,
+        "age_days": 91,
         "latest_gap_days": 6,
         "max_recent_gap_days": 8,
         "dated_doc_count": 274,
         "undated_doc_count": 1
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "source_freshness",
+      "key": "baltic/container",
+      "message": "baltic/container is watch at 11 days since the latest dated document.",
+      "details": {
+        "label": "baltic/container",
+        "source": "baltic",
+        "category": "container",
+        "status": "watch",
+        "cadence_days": 7,
+        "latest_date": "2026-12-18",
+        "age_days": 11,
+        "latest_gap_days": 7,
+        "max_recent_gap_days": 7,
+        "dated_doc_count": 147,
+        "undated_doc_count": 0
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "source_freshness",
+      "key": "baltic/dry",
+      "message": "baltic/dry is watch at 11 days since the latest dated document.",
+      "details": {
+        "label": "baltic/dry",
+        "source": "baltic",
+        "category": "dry",
+        "status": "watch",
+        "cadence_days": 7,
+        "latest_date": "2026-12-18",
+        "age_days": 11,
+        "latest_gap_days": 7,
+        "max_recent_gap_days": 7,
+        "dated_doc_count": 647,
+        "undated_doc_count": 8
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "source_freshness",
+      "key": "baltic/gas",
+      "message": "baltic/gas is watch at 11 days since the latest dated document.",
+      "details": {
+        "label": "baltic/gas",
+        "source": "baltic",
+        "category": "gas",
+        "status": "watch",
+        "cadence_days": 7,
+        "latest_date": "2026-12-18",
+        "age_days": 11,
+        "latest_gap_days": 7,
+        "max_recent_gap_days": 7,
+        "dated_doc_count": 267,
+        "undated_doc_count": 0
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "source_freshness",
+      "key": "baltic/tanker",
+      "message": "baltic/tanker is watch at 11 days since the latest dated document.",
+      "details": {
+        "label": "baltic/tanker",
+        "source": "baltic",
+        "category": "tanker",
+        "status": "watch",
+        "cadence_days": 7,
+        "latest_date": "2026-12-18",
+        "age_days": 11,
+        "latest_gap_days": 7,
+        "max_recent_gap_days": 7,
+        "dated_doc_count": 645,
+        "undated_doc_count": 12
+      }
+    },
+    {
+      "severity": "watch",
+      "kind": "topic_age",
+      "key": "lng_and_lpg_shipping",
+      "message": "lng_and_lpg_shipping is watch at 11 days since the latest evidence row.",
+      "details": {
+        "topic_id": "lng_and_lpg_shipping",
+        "latest_evidence_date": "2026-12-18",
+        "latest_evidence_age_days": 11
       }
     },
     {

@@ -4,7 +4,7 @@ categories:
 - shipbuilding
 document_count: 133
 evidence_count: 250
-generated_at: '2026-12-28T20:25:50Z'
+generated_at: '2026-12-29T18:00:18Z'
 latest_evidence_date: '2026-12-18'
 page_type: topic_wiki
 related_topics:
