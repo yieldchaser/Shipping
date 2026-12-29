@@ -625556,3 +625556,759 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 923765,2026-12-29,,Hongkong Ruyu Shipping,MING PING,,,,,Panamax,BULK,,,,,HOT TO FIX
 923766,2026-12-29,,Hongkong Ruyu Shipping,MING JIANG,,,,,Panamax,BULK,,,,,
 923767,2026-12-29,,,AGIA CHARIS,,,,,Handymax,BULK,,,,,exclusive ECI Handy
+923768,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,SENHO AURORA,,,,,Panamax,BULK,,,,,CLASS 9 DAGEROUS CGO
+923769,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,FU LONG,,,,,Mini-Handysize,BULK,,,,,MOC BOX
+923770,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,FU CHENG,,,,,Mini-Handysize,BULK,,,,,MOC BOX
+923771,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,UDE PROSPER,,,,,Panamax,BULK,,,,,BOX
+923772,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,UDE NOAH,,,,,Panamax,BULK,,,,,BOX
+923773,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,XINFENGHAI 8,,,,,Mini-Handysize,BULK,,,,,MOC BOX TYPE CRANE 25MT*2
+923774,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,CH R 803,,,,,Panamax,BULK,,,,,BOX CLASS 9 DAGEROUS CGO
+923775,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,KANGSHUN 99,,,,,Handysize,BULK,,,,,CGO ON DECK ALLOW
+923776,2026-12-29,,IMMENSE OCEAN INTERNATIONAL LOGISTICS,FUSHENG 19,,,,,Handysize,BULK,,,,,CGO ON DECK ALLOW
+923777,2026-12-29,,Hardy,DS EXPRESS 178,,,,,Handysize,BULK,grain,,,,"CIS OK, PREFER F.EAST RANGE ADA WOG"
+923778,2026-12-29,,EXODUS CHARTERING SERVICES,JI HANG 56,,,,,Handysize,BULK,DECK CGO,,,,"SD,GLESS,DECK CGO"
+923779,2026-12-29,,EXODUS CHARTERING SERVICES,GREAT PANDA,,,,,Handysize,BULK,CGO,,,,"SD,GLESS,CGO"
+923780,2026-12-29,,Grand Ocean Shipping Holdings,JIA CHEN,,,,,Panamax,BULK,,,,,"NO RS , PREFER NOPAC RV .TRY 2-3LLEGS WITHIN PACIFIC . NO OPL BUNKERING"
+923781,2026-12-29,,,,,,,,Panamax,BULK,Coal,,,,
+923782,2026-12-29,,,,,,,,Panamax,BULK,Metallurgical Coal,,,,
+923783,2026-12-29,CSE PAC,,,,,,,Panamax,BULK,Coal,,,,
+923784,2026-12-29,Tongli Tianjin,,,,,,,Kamsarmax,BULK,Limestone,,,,MAX 20 YEARS; DURATION ABT 20-25 DAYS
+923785,2026-12-29,,,HUAN HANG 99,,,,,Panamax,BULK,,,,,UPDATED TCD
+923786,2026-12-29,Wooyang,,,,,,,Panamax,BULK,Coal,,,,"MAX 23 YEARS, PRF NO RUSSIA CALLER"
+923787,2026-12-29,,,XIN WU ZHOU 1,,,,,Panamax,BULK,,,,,
+923788,2026-12-29,IMC,,,,,,,Panamax,BULK,Bulk Cargo,,,,Duration about 25 days wog
+923789,2026-12-29,,EVER SUNNY,CHANG YANG JIN HE,,,,,Panamax,BULK,,,,,"DELY DOP FANGCHENG. PREFER INDO – S.CHINA, ALSO TRY INDO – N.CHINA / LLGS."
+923790,2026-12-29,,TONGLI,ORIENT PEONY,,,,,Kamsarmax,BULK,,,,,PAC RD
+923791,2026-12-29,,,JIA CHEN,,,,,Panamax,BULK,,,,,"NO RS , PREFER NOPAC RV .TRY 2-3LLEGS WITHIN PACIFIC . NO OPL BUNKERING"
+923792,2026-12-29,Thoresen,,,,,,,Panamax,BULK,Bulk,,,,Try Earlier
+923793,2026-12-29,,Woorim,VALENTE VENUS,,,,,Handysize,BULK,STEEL PRODUCTS – BAG ALUMINA - SLAG IN BULK - COAL IN BULK – STEEL COILS,,,,FRESH; TRY AUSSIE CONS BIZ; TRY CLEAN CARGO / TRY DIRTY; RIGHTSHIP APPROVED - 4 STARS
+923794,2026-12-29,,PAN OCEAN,WOOYANG IVY,,,,,Ultramax,BULK,grain,,,,EX D/DOCK; 25MT*2TIER OKAY / STEEL FRIENDLY
+923795,2026-12-29,,ARGO SHIPPING,,,,90DAYS,,Panamax,BULK,"GENERAL CGO, VEHICLES, STEEL PRODUCTS",,,,"REDLY W.AFRICA; 2*25MT COIL, DECK&HATCH CGO, 2 TIER VEHICLES ESSENTIAL; W.AFR HRA ALLOWED"
+923796,2026-12-29,,Regency Shipping,ZHONGYU 28,,,,,Newcastlemax,BULK,,,,,Prefer back to China - S.E.ASIA
+923797,2026-12-29,Regency Shipping,,,,,,,Panamax,BULK,General Cargo,,,,"GEARED, PREFER BOX/SEMI-BOX, DECK AND HATCH LOADING ESSENTIAL, INT. EQUIPMENTS/VEHICLES/STEEL/BAGGED CGO, TRY LEGS/SP REDLY PENANG – JAPAN"
+923798,2026-12-29,China Steel Express,,,,,,,Panamax,BULK,Coal,,,,"RIGHTSHIP APPROVED, MAX 15 YRS, IMSBC GROUP B (AND A), AMSA COMPLIANT, CLEAN/SMOOTH BOTTOM WHEN DELIVERY"
+923799,2026-12-29,,Grand Ocean Shipping Holdings,Aquila,,,,,Panamax,BULK,BULK/LOGGER,,,,
+923800,2026-12-29,,ARMADOR SHIP MANAGEMENT,HAWK S,,,,,Handymax,BULK,,,,,CAN TRY ANY DIRECTION W.W.; ITF FITTED / RIGHTSHIP APPROVED 5 STARS; PANDI COVERED BY GARD
+923801,2026-12-29,Raffles,,,,,,,Panamax,BULK,Coal,,,,pref 2/3 legs or sp
+923802,2026-12-29,,,SVR TBN,,,,,Panamax,BULK,"Steel products, pipes and bulk commodities; Machinery, equipment and project cargoes; Breakbulk and general cargoes; IMO cargoes",,,,"LOAD PORTS: TIANJIN / SHANGHAI; DISCH PORTS: ISKENDERUN / DILISKELESI; OPTIONAL: OTHER MED / BLACK SEA PORTS, SUBJECT TO SUFFICIENT INDUCEMENT; No Russian or Ukrainian cargoes allowed."
+923803,2026-12-29,Regency Shipping,,,,,,,Panamax,BULK,General Cargo,,,,"GEARED VESSEL, PREFER BOX/SEMI-BOX; DECK AND HATCH LOADING ESSENTIAL; INT. EQUIPMENTS/VEHICLES/STEEL/BAGGED CGO; TRY LEGS/SP REDLY PENANG – JAPAN"
+923804,2026-12-29,Hudig EN Veder,,,,,,,Panamax,BULK,Steel Pipes,,,,On deck shipment // need gear // FIOS TERMS
+923805,2026-12-29,Hudig EN Veder,,,,,,,Panamax,BULK,Steel Pipes,,,,103 pcs / abt. 7710m3
+923806,2026-12-29,Hudig EN Veder,,,,,,,Panamax,BULK,Steel Pipes,,,,deck option
+923807,2026-12-29,,Mutual Marine Services,SEN TREASURE,,,,,Handysize,BULK,grain,,,,PREFER TCT TO FEAST; NO AUST & USA; NO GOA/ PG/ RED SEA
+923808,2026-12-29,Cambrian,,,,,,,Panamax,BULK,Coal,,,,NON BHP
+923809,2026-12-29,,Mutual Marine Services,VALENTE VENUS,,,,,Handysize,BULK,,,,,
+923810,2026-12-29,,Mutual Marine Services,INLACO HARMONY,,,,,Handysize,BULK,,,,,
+923811,2026-12-29,,Mutual Marine Services,JOO HYE,,,,,Handymax,BULK,,,,,
+923812,2026-12-29,,Mutual Marine Services,PAN POSEIDON,,,,,Ultramax,BULK,,,,,
+923813,2026-12-29,,Mutual Marine Services,BLUE STAR,,,,,Handysize,BULK,,,,,
+923814,2026-12-29,,Mutual Marine Services,LUCKY STAR,,,,,Handysize,BULK,,,,,
+923815,2026-12-29,,Mutual Marine Services,CS GLORY,,,,,Handysize,BULK,,,,,
+923816,2026-12-29,,Mutual Marine Services,PAS BLUE WAVE,,,,,Handysize,BULK,,,,,
+923817,2026-12-29,,Mutual Marine Services,VINASHIP AMITY,,,,,Handysize,BULK,,,,,
+923818,2026-12-29,,Mutual Marine Services,PAN BONITA,,,,,Handymax,BULK,,,,,
+923819,2026-12-29,,Mutual Marine Services,STAR MANN,,,,,Supramax,BULK,,,,,
+923820,2026-12-29,,Mutual Marine Services,PAN HARVEST,,,,,Ultramax,BULK,,,,,
+923821,2026-12-29,,Mutual Marine Services,CS CRYSTAL,,,,,Handysize,BULK,,,,,
+923822,2026-12-29,,Mutual Marine Services,INLACO EXPRESS,,,,,Handysize,BULK,,,,,
+923823,2026-12-29,,Mutual Marine Services,VTC PHOENIX,,,,,Handysize,BULK,,,,,
+923824,2026-12-29,,OHY Shipping,APOLLO LEADER,,,,,Handysize,BULK,,,,,
+923825,2026-12-29,,OHY Shipping,WORLD NOVA,,,,,Handysize,BULK,,,,,
+923826,2026-12-29,,OHY Shipping,WORLD LUNA,,,,,Handysize,BULK,,,,,
+923827,2026-12-29,,OHY Shipping,BLUE STAR,,,,,Handysize,BULK,,,,,
+923828,2026-12-29,,OHY Shipping,LUCKY STAR,,,,,Handysize,BULK,,,,,
+923829,2026-12-29,,OHY Shipping,CS GLORY,,,,,Handysize,BULK,,,,,
+923830,2026-12-29,,OHY Shipping,PIONEER MIRA,,,,,Handysize,BULK,,,,,PREFER 1TCT/VOY W/I INDIA – JPN RGE; DECK / CONTAINER OK; 25MT / 2TIER OK
+923831,2026-12-29,,OHY Shipping,CS CRYSTAL,,,,,Handysize,BULK,,,,,
+923832,2026-12-29,,INTERNATIONAL SHIPPING AND LABOUR COOPERATION JSC. (INLACO SAIGON),INLACO EXPRESS,,,,,Handysize,BULK,,,,,
+923833,2026-12-29,,DnS Chartering,PAN BONITA,,,,,Handymax,BULK,steel scrap,,,,LAST CGO : STEEL SCRAP(CURRENT) – STEEL – WOOD PELLET – STEEL – UREA
+923834,2026-12-29,,OHY Shipping,PAN HARVEST,,,,,Ultramax,BULK,slag,,,,LAST CARGOES: SLAG(LAST) - MANGANESE ORE - GRAIN - COIL/PLATE - GRAIN - FERTILIZER; PREF. 1TCT (WITHIN SPORE – JPN)
+923835,2026-12-29,,OHY Shipping,PAN POSEIDON,,,,,Ultramax,BULK,coal,,,,LAST 5 CGOS : COAL (CURRENT) - COAL - COAL - SLAG - M.ORE
+923836,2026-12-29,,OHY Shipping,WOOYANG IVY,,,,,Ultramax,BULK,,,,,EX DD
+923837,2026-12-29,,V-SKY MARINE,TAIHANGSHAN,,,,,Handysize,BULK,,,,,
+923838,2026-12-29,,V-SKY MARINE,MARS,,,,,Handysize,BULK,,,,,
+923839,2026-12-29,,V-SKY MARINE,SPRING ARAM,,,,,Handysize,BULK,,,,,
+923840,2026-12-29,,V-SKY MARINE,SPRING AMIR,,,,,Handysize,BULK,,,,,
+923841,2026-12-29,,V-SKY MARINE,WU YI SHAN,,,,,Handysize,BULK,,,,,
+923842,2026-12-29,,V-SKY MARINE,VENUS,,,,,Handysize,BULK,,,,,
+923843,2026-12-29,,V-SKY MARINE,VENUS,,,,,Handysize,BULK,,,,,
+923844,2026-12-29,GIO,,,,,,,Panamax,BULK,,,,,NEED 2*25
+923845,2026-12-29,Ocean BASE,,,,,,,Panamax,BULK,H'less Cargo,,,,"MAX 20 YRS, TRY OLDER"
+923846,2026-12-29,,DAIFU,LYCAN,,,30 DAYS,,Panamax,BULK,slag,,,,1 TCT WITH SLAG TO BANGLADESH
+923847,2026-12-29,,EXODUS CHARTERING SERVICES,CHANG HANG HUAI HAI,,,,,Supramax,BULK,STEELS,,,,STEELS / DIRTY OK
+923848,2026-12-29,,WH SHIPPING,PAS BLUE WAVE,,,,,Handysize,BULK,cement in bulk,,,,"ALT CJK, CHINA 07TH/11TH JAN 2027; prefer long duration including India; ondeck + hatch cover loading ok"
+923849,2026-12-29,,TERA PROJECT & SHIPPING,,,,,,Panamax,BULK,,,,,"Discharge Ports: Sohar, Oman / Dibba, Fujairah. Cargo Space Available: 5,000 MT already covered. Approximately 2,000–2,500 MT space available under deck. Full deck space available. Additionally can consider cargo from Chennai with loading towards the end of January for discharge at Sohar or Dibba, Fujairah."
+923850,2026-12-29,,TERA PROJECT & SHIPPING,,,,,,Panamax,BULK,,,,,"Discharge Ports: Sohar, Oman / Dibba, Fujairah. Approximately 2,000–2,500 MT space available under deck. Full deck space available."
+923851,2026-12-29,,TERA PROJECT & SHIPPING,,,,,,Panamax,BULK,,,,,"Discharge Ports: Sohar, Oman / Dibba, Fujairah. Cargo Space Available: 5,000 MT already covered. Approximately 2,000–2,500 MT space available under deck. Full deck space available. Additionally can consider cargo from Chennai with loading towards the end of January for discharge at Sohar or Dibba, Fujairah."
+923852,2026-12-29,,TanBinh,NOBLE STEED,,,,,Supramax,BULK,,,,,
+923853,2026-12-29,,TanBinh,TAN BINH 345,,,,,Handymax,BULK,,,,,
+923854,2026-12-29,,TanBinh,TAN BINH 299,,,,,Handysize,BULK,,,,,
+923855,2026-12-29,,ALAM SHIPPING,XUAN YUAN STAR,,,,,Capesize,BULK,,,,,[KEEL LAID:2010] ETA COGH 29 JAN 2027 IAGW WP WOG; ETA TUBARO 9-10 FEB 2027 IAGW WP WOG; ETA KAMSAR 9-10 FEB 2027 IAGW WP WOG
+923856,2026-12-29,,Samhwa TSL,VALENTE VENUS,,,,,Handysize,BULK,STEEL PRODUCTS – BAG ALUMINA - SLAG IN BULK - COAL IN BULK – STEEL COILS,,,,TRY AUSSIE CONS BIZ TRY CLEAN CARGO / TRY DIRTY RIGHTSHIP APPORVED - 4 STARS
+923857,2026-12-29,,Zygos Shipping & Trading,SEAMELODY,,,,,Kamsarmax,BULK,,,,,KMAX GEARLESS SAILED S'PORE
+923858,2026-12-29,,ASPAC Maritime,GREAT VISION,,,,,Ultramax,BULK,GRAIN / STEEL / COAL / LIMESTONE / CANOLA,,,,"LAST 5 CARGOES : GRAIN / STEEL / COAL / LIMESTONE / CANOLA; ON-DECK, NICKEL ORE – OK; GOA – OK; B.SEA, WEST AFRICA HRA – NO; PREFER STAY IN PACIFIC BUT CAN TRY ANY"
+923859,2026-12-29,,VTB Viet Thinh,VINACOMIN CAMPHA,,,,,Panamax,BULK,,,,,
+923860,2026-12-29,,VTB Viet Thinh,VIET THUAN 30-05,,,,,Handysize,BULK,,,,,
+923861,2026-12-29,,VTB Viet Thinh,VIET THUAN 30-06,,,,,Handysize,BULK,,,,,
+923862,2026-12-29,Doehle BULK,,,,,,,Panamax,BULK,,,,,
+923863,2026-12-29,,Woorim,WOOYANG IVY,,,,,Ultramax,BULK,steel scrap,,,,ONW; LAST CGO : STEEL SCRAP(CURRENT) – STEEL – WOOD PELLET – STEEL – UREA
+923864,2026-12-29,,Cosco,,,,,,Capesize,BULK,cargo,,,,
+923865,2026-12-29,WELL Reach,,,,,,,Panamax,BULK,Gen Cargo,,,,"PREFER OPEN HATCH BOX TYPE, NEED DECK/HATCH OK, DURATION: ABT 20 DAYS WOG"
+923866,2026-12-29,Transtech Ocean,,,,,,,Panamax,BULK,,,,,
+923867,2026-12-29,Rio Tinto Shipping,,,,,,,Panamax,BULK,Iron Ore,,,,Otherwise as per RTM VOY 4Q19
+923868,2026-12-29,Aquavita International,,,,,,,Kamsarmax,BULK,,,,,max 14 years; about one year or longer
+923869,2026-12-29,,Cargill,OCEAN WEST,,,,,Ultramax,BULK,grain,,,,DECK CARGO OK WITH PROTECTIVE CLAUSE; 2X25 MT STEEL COILS OK IN CARGO HOLDS WITH SUFFICIENT DUNNAGE TO MASTER'S SATISFACTORY; CO2 FITTED FOR CARGO HOLDS; NEW PANAMA CANAL FITTED; BWTS CAN TREAT FRESH WATER WITH SUFFICIENT SEA WATER IN APT
+923870,2026-12-29,Cargill,,,,,,,Panamax,BULK,,,,,ABT 25 DAYS
+923871,2026-12-29,Cambrian,,,,,,,Panamax,BULK,Coal,,,,NON BHP
+923872,2026-12-29,,COBELFRET,JY London,,,,,Kamsarmax,BULK,,,,,
+923873,2026-12-29,Cobelfret,,,,,,,Kamsarmax,BULK,,,,,short period
+923874,2026-12-29,,LDC,LUNAR STAR 1,,,,,Handymax,BULK,,,,,ADA
+923875,2026-12-29,,LDC,AMSTEL LION,,,,,Ultramax,BULK,,,,,ADA
+923876,2026-12-29,DAI AN,,,,,,,Panamax,BULK,Bulk Limestone,,,,MAX 25 YRS
+923877,2026-12-29,RIO Tinto Shipping,,,,,,,Panamax,BULK,Alumina,,,,"NAMED TONNAGE ONLY; OWNERS MUST ALLOW DISCHARGING DURING RAIN AGAINST LOI; CHARTERERS OPTION TO USE SEA WAYBILL OR EXPRESS RELEASE BILL (SUBJECT TO HEAD OWNERS APPROVAL); BILGE COVERS NOT TO BE COVERED BY PLASTIC, TARPAULIN, CANVAS, JUTE, CLOTH OR ANY SUCH MATERIAL"
+923878,2026-12-29,,,JEWEL OF SHINAS,,,UPTO MAX 24TH MAY,,Supramax,BULK,CLINKER/BULK CEMENT,,,,CLINKER/BULK CEMENT/ AUSSIE OK
+923879,2026-12-29,,SwissMarine,LIME SARA,,,,,Kamsarmax,BULK,,,,,
+923880,2026-12-29,,SwissMarine,PRAIRIE,,,,,Kamsarmax,BULK,,,,,BSS DOP KARAIKAL
+923881,2026-12-29,,SwissMarine,PRAIRIE,,,,,Kamsarmax,BULK,,,,,BSS DOP KARAIKAL
+923882,2026-12-29,,SwissMarine,PRAIRIE,,,,,Kamsarmax,BULK,,,,,BSS DOP KARAIKAL
+923883,2026-12-29,,SwissMarine,PRAIRIE,,,,,Kamsarmax,BULK,,,,,BSS DOP KARAIKAL
+923884,2026-12-29,,,ALANYA-M,,,,,Handymax,BULK,,,,,"SD BC 2004, PANAMA FLAG TURKISH LOYLD, 100A1 BC STRENGTHENED FOR HEAVY CARGOES, ICE CLASS 1D"
+923885,2026-12-29,,DNA MARITIME,ATA-M,,,,,Supramax,BULK,,,,,"PANAMA FLAG TPC 55.08 GRT 29,364/NRT 17,651 LOA/BM 189.9/32.2 66,596 CBM"
+923886,2026-12-29,,SnC MARITIME,PAN HARVEST,,,,,Ultramax,BULK,"SLAG, MANGANESE ORE, GRAIN, COIL/PLATE, FERTILIZER",,,,LAST CARGOES: SLAG(LAST) - MANGANESE ORE - GRAIN - COIL/PLATE - GRAIN - FERTILIZER
+923887,2026-12-29,Jade Union Shipping,,,,,,,Panamax,BULK,General Cargoes,,,,Age max 25ys; Crane min 30ts; excl HRA; via GOA & Red Sea & Suez; under deck; DUR : abt 50-55 days
+923888,2026-12-29,Samjoo Marine,,,,,,,Panamax,BULK,Steels,,,,"MAX 20 YEARS, MIN 30 MT OF GEAR, 25 MT X 2 TIERS ESSENTIAL, ABOUT 80 DAYS WOG"
+923889,2026-12-29,,,INLACO HARMONY,,,,,Handysize,BULK,steel,,,,"AUS&US OK; RIGHTSHIP 3 STAR, GHG C, BWTS FITTED EEXI COMPLIANT; Prefer to 1tct or Voy Try Legs"
+923890,2026-12-29,,REACHY,MERIDIAN,,,,,Panamax,BULK,grain/grain products,,,,COLLECTING ANY
+923891,2026-12-29,,,HENG TAI YANG,,,,,Panamax,BULK,grain,,,,"AUST, INDO RV (NO INDIA)"
+923892,2026-12-29,,,,,,,,Panamax,BULK,Project CGO,,,,FLT HH
+923893,2026-12-29,Lynux Shipping,,,,,,,Panamax,BULK,Steel Coils,,,,GEARED; DURATION ABT 20-25 DAYS WOG
+923894,2026-12-29,Lynux Shipping,,,,,,,Panamax,BULK,General Cargo/Steel,,,,"GEARED VSL, GLESS DECK&HATCH COVER ESSENTIAL, DURATION ABT 25 DAYS WOG"
+923895,2026-12-29,Lynux Shipping,,,,,,,Panamax,BULK,Bags,,,,"SD, GLESS, NO RIB IN HOLD"
+923896,2026-12-29,,EXODUS CHARTERING SERVICES,BEYOND 2,,,,,Handysize,BULK,logs,,,,"Deck OK, W. Africa HRA OK, Red Sea OK, Oman OK"
+923897,2026-12-29,,,,,,,,Supramax,BULK,Cargo,,,,DURATION: 50-60 DAYS WOG
+923898,2026-12-29,,,RC GEMINI,,,,,Panamax,BULK,,,,,COLLECTING ANY
+923899,2026-12-29,,,RTS,,,,,Capesize,BULK,,,,,
+923900,2026-12-29,,,Trafigura,,,,,Capesize,BULK,,,,,checking latest
+923901,2026-12-29,,Marmaras,Koundouros,,,,,Capesize,BULK,,,,,
+923902,2026-12-29,,K Line,K Line std TBN,,,,,Panamax,BULK,,,,,
+923903,2026-12-29,,Ming Wah,Shandong De Feng,,,,,Capesize,BULK,,,,,
+923904,2026-12-29,,Hosco,Hebei Triumph,,,,,Capesize,BULK,,,,,
+923905,2026-12-29,,Xiehai,XH Valor,,,,,Capesize,BULK,,,,,
+923906,2026-12-29,,Everest,ESL Whale (ghg D+),,,,,Panamax,BULK,,,,,
+923907,2026-12-29,,Ming Wah,BH Libra,,,,,Capesize,BULK,,,,,
+923908,2026-12-29,,Everest,ESL Dolphin,,,,,Capesize,BULK,,,,,
+923909,2026-12-29,,Centrofin,Polymnia,,,,,Capesize,BULK,,,,,
+923910,2026-12-29,,,,,,,,Panamax,BULK,Ammonium Nitrates,,,,Bags dim.: 1.20x1.20x1.50 each is 1.2 tons / max 6 tiers ok.
+923911,2026-12-29,,PAN OCEAN,HUI TONG,,,,,Kamsarmax,BULK,coal,,,,OPEN DLOSP
+923912,2026-12-29,,EXODUS CHARTERING SERVICES,YONG SHENG Glory,,,,,Panamax,BULK,,,,,
+923913,2026-12-29,,DnS Chartering,NEW FIRST,,,,,Handymax,BULK,"SCRAP, FERTS, GRAIN, STEEL",,,,LAST CARGO : SCRAP (LAST) – FERTS – GRAIN – STEEL; ALTERNATIVELY PASSING PENANG 9-12 JAN
+923914,2026-12-29,,INTERBULK,JIA DE CHANG HE,,,,,Supramax,BULK,,,,,"RED SEA/GOA/WAF HRA/OMAN OK, 2*25MT COILS OK, DECK/HATCH OK, PREFER BH"
+923915,2026-12-29,,INTERBULK,OTZIAS,,,,,Supramax,BULK,CLINKER/SLAG/LIMESTONE/ COAL/IRON ORE,,,,2*25 COIL FRIENDLY
+923916,2026-12-29,,SEASIA,CRYSTAL ETERNITY,,,,,Ultramax,BULK,,,,,"RS 5/5,GHG A+, TRY GRAIN CLEAN,INDIA/BDESH OK,AUSSIE OK,SHORT PERIOD OK"
+923917,2026-12-29,,SEASIA,LYNUX INNOVATION,,,,,Ultramax,BULK,COAL,,,,"N.ORE OK,DECK/HATCH COVER OK,COILS FRIENDLY,RS 4/5"
+923918,2026-12-29,,SEASIA,MUMTAZ BABA,,,,,Supramax,BULK,,,,,
+923919,2026-12-29,,SEASIA,SIRIUS SKY,,,4-6 MOS,,Ultramax,BULK,,,,,
+923920,2026-12-29,,SEASIA,PENDA CLIVIA,,,,,Handysize,BULK,,,,,"PREFER BUSINESS TO NORTH OF CJK/S.KOREA RANGE,NO PERIOD,BOD RVTG"
+923921,2026-12-29,,SEASIA,FIORA,,,,,Supramax,BULK,GRAINS,,,,
+923922,2026-12-29,,SEASIA,PACIFIC GUARDIAN,,,,,Panamax,BULK,,,,,
+923923,2026-12-29,,SEASIA,GINGKO,,,,,Supramax,BULK,,,,,
+923924,2026-12-29,,SEASIA,KSL TBN,,,,,Handymax,BULK,,,,,
+923925,2026-12-29,,SEASIA,AQUARIUS HONOR,,,,,Supramax,BULK,,,,,"GRAIN CLEAN, DECK / HATCH / GOA ALLOWED, OMAN/FUJAIRAH OK, 2*25MT COILS OK"
+923926,2026-12-29,,SEASIA,LILAS CALM,,,,,Ultramax,BULK,,,,,GRAIN CLEAN STEEL FRIENDLY (2*25 OK) DECK & HATCH LOADING OK WAFR HRA OK PG OK NO RUSSIA/ NO UKRAINE GOA OK
+923927,2026-12-29,,SEASIA,NSG HONOR,,,,,Supramax,BULK,CLINKER/GENERAL CARGO/MANGANESE ORE,,,,STEELS / DECK CARGO / HATCH CARGO-OK/ DIRTY CARGO- OK GOA / RED SEA / W. AFRICA HRA -OK EXCLUDING BLACK SEA / US / EU / RUSSIA / PG
+923928,2026-12-29,Lynux Shipping,,,,,,,Panamax,BULK,,,,,"GEARLESS OK, (INT CONTAINER), DURATION ABT 25 DAYS WOG"
+923929,2026-12-29,Lynux Shipping,,,,,,,Supramax,BULK,Hless Cargo,,,,DECK HATCH ESSENTIAL
+923930,2026-12-29,Lynux Shipping,,,,,,,Panamax,BULK,Steel Products,,,,"NEED DECK, HLESS CARGO"
+923931,2026-12-29,Seacape,,,,,,,Panamax,BULK,,,,,WCCA alt period
+923932,2026-12-29,Seacape,,,,,,,Panamax,BULK,,,,,redel ranges to be discussed
+923933,2026-12-29,,,,,,,,Panamax,BULK,Granite Blocks,,,,"Vessel geared - min 30t swl, can try gearless; Prefer box or semi"
+923934,2026-12-29,CRC,,,,,,,Panamax,BULK,Aggregates,,,,GRABBER ESSENTIAL
+923935,2026-12-29,Hanson Breakbulk,,,,,,,Panamax,BULK,Steel/General,,,,"WITH BOX HOLDS; HRA CALLING, DECK/HATCH COVER IMPERATIVE; DUR ABT 80 DAYS WOG"
+923936,2026-12-29,Hanson Breakbulk,,,,,,,Panamax,BULK,Steel/General,,,,MAX 25YEARS; DECK/HATCH COVER IMPERATIVE
+923937,2026-12-29,Wooyang,,,,,,,Panamax,BULK,General Cargo,,,,Box type preferred; abt 60/65 days wog
+923938,2026-12-29,Topsheen,,,,,,,Panamax,BULK,Steel Coils,,,,"GRABBER, INT CGO STEEL COILS ONLY (NO DECK CGO), DUR ABT 65 DAYS WOG, 3X15T COILS OR EQUIVALENT PREFERRED"
+923939,2026-12-29,,,Navix,,,,,Handymax,BULK,,,,,PANAMA FLAG SD PMDS CLASS COVERED
+923940,2026-12-29,,JOIN MARITIME,MILOS,,,,,Ultramax,BULK,grain,,,,LOCAL/CLOSE ULTRAS
+923941,2026-12-29,Hanson Breakbulk,,,,,,,Panamax,BULK,Steel/General,,,,MAX 25YEARS; DECK/HATCH COVER IMPERATIVE
+923942,2026-12-29,,,ABACOT RANGER,,,,,Handymax,BULK,,,,,EX YARD
+923943,2026-12-29,Bunge,,,,,,,Panamax,BULK,Grains,,,,
+923944,2026-12-29,,GLEAMRAY MARITIME,GLEAMSTAR,,,,,Panamax,BULK,,,,,OPEN DLOSP
+923945,2026-12-29,,Oriental Maritime,H HUY 69,,,,,Handysize,BULK,,,,,
+923946,2026-12-29,,Oriental Maritime,H HUY 79,,,,,Handysize,BULK,,,,,RVT
+923947,2026-12-29,,Oriental Maritime,H ANH,,,,,Handysize,BULK,,,,,
+923948,2026-12-29,,Oriental Maritime,H ANH 01,,,,,Handysize,BULK,,,,,
+923949,2026-12-29,,Oriental Maritime,H ANH 02,,,,,Handysize,BULK,,,,,
+923950,2026-12-29,,Oriental Maritime,H ANH 03,,,,,Handysize,BULK,,,,,
+923951,2026-12-29,,Oriental Maritime,H ANH 05,,,,,Handysize,BULK,,,,,
+923952,2026-12-29,,Oriental Maritime,H ANH 06,,,,,Handysize,BULK,,,,,
+923953,2026-12-29,,Oriental Maritime,H ANH 08,,,,,Handysize,BULK,,,,,RVT
+923954,2026-12-29,,Oriental Maritime,H ANH 09,,,,,Handysize,BULK,,,,,
+923955,2026-12-29,,Oriental Maritime,H ANH 10,,,,,Supramax,BULK,,,,,
+923956,2026-12-29,,Oriental Maritime,H ANH 11,,,,,Handysize,BULK,,,,,
+923957,2026-12-29,,Oriental Maritime,H ANH 12,,,,,Handymax,BULK,,,,,
+923958,2026-12-29,,Oriental Maritime,H ANH 18,,,,,Handysize,BULK,,,,,
+923959,2026-12-29,,Oriental Maritime,H ANH 36,,,,,Handysize,BULK,,,,,
+923960,2026-12-29,,Oriental Maritime,O 01,,,,,Handysize,BULK,,,,,
+923961,2026-12-29,,Oriental Maritime,O 05,,,,,Handymax,BULK,,,,,
+923962,2026-12-29,,Oriental Maritime,O 06,,,,,Handymax,BULK,,,,,
+923963,2026-12-29,,PILLOS,JADE,,,2/3 LL,,Panamax,BULK,,,,,"OR INCHON, 10/17 JAN"
+923964,2026-12-29,Anglo American Shipping,,,,,,,Panamax,BULK,Clinker,,,,MAX 15 YRS / SDBC / NON-SCRUBBER / GEARED
+923965,2026-12-29,Dong-a Tanker,,,,,,,Panamax,BULK,Coal,,,,MAX 20 YEARS
+923966,2026-12-29,,,delos,,,,,Capesize,BULK,iron ore,,,,
+923967,2026-12-29,Samjoo,,,,,,,Panamax,BULK,Coal,,,,MAX 20 YRS
+923968,2026-12-29,,Zygos Shipping & Trading,Cleantec,,,,,Handysize,BULK,granite blocks / log / steel and grain / petcoke / grain,,,,"Open Xiamen or Shihu; No period or legs, SOH transit / Iran / Oman / Yemen / Red Sea / Aus / Newzealand / USA / Canada excl"
+923969,2026-12-29,,,BAO LI,,,,,Supramax,BULK,"manganese,cliker,nickel ore",,,,"RS: 3 stars; GOA,W.Africa,Oman OK,Exclud USA,E.U,Russia,Venezuela; Last three cargo:manganese,cliker,nickel ore; prefer back to China"
+923970,2026-12-29,,,BAO HOPE,,,,,Supramax,BULK,,,,,"GOA,W.Africa,Oman OK,Exclud USA,E.U,Russia,Venezuela"
+923971,2026-12-29,,Starbulk,Star Voyager Tess,,,5/7 month,,Kamsarmax,BULK,coal,,,,vssl curently under coal cargo so unlikely to go for grains next trip
+923972,2026-12-29,Wooyang,,,,,,,Panamax,BULK,Coal,,,,MAX 23Y
+923973,2026-12-29,,,XIN HAI TONG 53,,,,,Supramax,BULK,FERTS/GENERAL CARGO/DD/NICKEL ORE/COAL/GENERAL CARGO,,,,LAST 5 CGOS: FERTS/GENERAL CARGO/DD/NICKEL ORE/COAL/GENERAL CARGO
+923974,2026-12-29,GNS,,,,,,,Panamax,BULK,Coal,,,,"MAX 84K, MAX 20Y (TRY MAX 25Y), TO LOAD MM 66K, FOR ONE TCT DUR ABT 25-30 DAYS WOG"
+923975,2026-12-29,MERA,,,,,,,Panamax,BULK,Rice,,,,
+923976,2026-12-29,,Exodus Chartering Services,Aquila,,,,,Panamax,BULK,,,,,Bulk/Logger
+923977,2026-12-29,IMC Shipping,,,,,,,Panamax,BULK,,,,,"Geared, Deck/Hatch/GOA preferred"
+923978,2026-12-29,Swiss,,,,,,,Panamax,BULK,Wheat,,,,
+923979,2026-12-29,DAI AN Ocean,,,,,,,Panamax,BULK,Limestone,,,,MAX 25 YRS
+923980,2026-12-29,,,GNS HOPE,,,,,Panamax,BULK,grain,,,,EX. G.B.CORRADO
+923981,2026-12-29,,Exodus Chartering Services,CS CALVINA,,,,,Handymax,BULK,"LENTILS, ORE CARS IN CONTAINERS, TALC, STEELS, ALUMINA",,,,"LAST CARGOES - LENTILS, ORE CARS IN CONTAINERS, TALC, STEELS, ALUMINA"
+923982,2026-12-29,T LINE OR NOMI,,,,,,,Panamax,BULK,Granite Blocks,,,,geared min 30 mt (try gearless) / box or semi / chains on board
+923983,2026-12-29,,,,,,,,Panamax,BULK,Crude Oil,,,,less than 15 years; Russian Origin (RussNeft); OFAC-sanctioned vessels strictly not acceptable; full compliance with all applicable sanctions and regulatory requirements is mandatory
+923984,2026-12-29,Russneft,,,,,,,Aframax,BULK,Crude Oil,,,,less than 15 years; OFAC-sanctioned vessels strictly not acceptable; full compliance with all applicable sanctions and regulatory requirements is mandatory
+923985,2026-12-29,,Safeen Invictus,AL WATHBA,,,,,Ultramax,BULK,COAL / UREA / BAUXITE / WHEAT / SBM / GYPSUM,,,,"PREFER TRIP TO CHINA, AUSSIE / GOA / FUJAIRAH / OMAN"
+923986,2026-12-29,,United Seas,SKYFALL,,,,,Ultramax,BULK,,,,,"Last 5 cargoes: MDF, Sugar, Steel Products & Equipment, Fertilizers, Steel Coils. Last 5 Ports: King Abdullah, Jeddah, Siam, Singapore, Makassar. Steel Coils: 2 x 25 mt in all Holds"
+923987,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,CHARTS AGENT AT BENDS; FREE PDA AT BENDS; OTHER TERMS AS PER GCN C/P
+923988,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,CHARTS AGENT AT BENDS; FREE PDA AT BENDS; OTHER TERMS AS PER GCN C/P
+923989,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,1 DISCH PORT
+923990,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,CHARTS AGENT AT BENDS; FREE PDA AT BENDS; OTHER TERMS AS PER GCN C/P
+923991,2026-12-29,,Hongkong Ruyu Shipping,MING PING,,,,,Panamax,BULK,,,,,
+923992,2026-12-29,,Hongkong Ruyu Shipping,MING YUAN,,,,,Mini-Handysize,BULK,,,,,
+923993,2026-12-29,,Oriental Maritime,ORIENTAL TBN,,,,,Handysize,BULK,,,,,
+923994,2026-12-29,,,ZHONGYU 28,,,,,Newcastlemax,BULK,,,,,Prefer back to China - S.E.ASIA
+923995,2026-12-29,Chabe,,,,,,,Panamax,BULK,Urea,,,,
+923996,2026-12-29,Chabe,,,,,,,Panamax,BULK,Sulphur,,,,p/cgo ok
+923997,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,
+923998,2026-12-29,,,,,,,,Panamax,BULK,Corn,,,,
+923999,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,
+924000,2026-12-29,,,,,,,,Panamax,BULK,Cooper Concentrates,,,,
+924001,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,"pref OHBS; SF: 1,8 WOG; WHICH LIFTED WITH BAG HOOKS OR SPREADER BARS; VSL PREF OPEN HATCH BOX TYPE 4X MIN 25TS CRANES ; HA COVER SINGLE PULL MCGREGOR; CARGO IS SINGLE SHIPMENT - NO PART CARGO ALLOWANCE; LAYTIME NON REV BENDS; DEM/HDWTSBE; AM GENCON BIMCO 2022 C/P - SUB ALL FURTHER DTLS"
+924002,2026-12-29,,,,,,,,Panamax,BULK,California Rice,,,,"SF: 1,8 WOG; VSL PREF OPEN HATCH BOX TYPE 4X MIN 25TS CRANES ; HA COVER SINGLE PULL MCGREGOR; CARGO IS SINGLE SHIPMENT - NO PART CARGO ALLOWANCE"
+924003,2026-12-29,Propel Shipping,,,,,,,Panamax,BULK,Bhless,,,,Dur abt 20-25 DAYS WOG
+924004,2026-12-29,,,,,,,,Panamax,BULK,Granite Blocks,,,,"Vessel geared – min 30t swl, can try gearless; Prefer box or semi"
+924005,2026-12-29,CSE,,,,,,,Panamax,BULK,,,,,FRESH
+924006,2026-12-29,,Star Bulk,STAR VOYAGER,,,5/7 month,,Kamsarmax,BULK,coal,,,,"Hay Point fitted; currently carrying coal, so unlikely to take grains next trip"
+924007,2026-12-29,Speed Logistics Marine,,,,,,,Panamax,BULK,,,,,"First cargo booked: Cam Pha to Abidjan with clinker, laycan 14–18 January"
+924008,2026-12-29,,,CYCLADES,,,,,Ultramax,BULK,,,,,ECSA 13-16th Jan
+924009,2026-12-29,China Steel Express,,,,,,,Panamax,BULK,Iron Ore,,,,CHARTERERS HAVE THE OPTION TO CALL EAST COAST AUSTRALIA PORT AT CHARTERERS’ OPTION; ARRIVAL DRAFT OF 15.10M FOR KAOHSIUNG/TAICHUNG; KEEP VSL ARR DISCH PORT STRICTLY EVEN KEEL; RIGHTSHIP APPROVED
+924010,2026-12-29,,Berge Pac,Berge Torre,,,,,Capesize,BULK,,,,,
+924011,2026-12-29,,Anglo,Ubuntu Integrity,,,,,Capesize,BULK,,,,,or sub ETA W.Aus 15 Jan
+924012,2026-12-29,,,CYCLADES,,,,,Ultramax,BULK,,,,,
+924013,2026-12-29,,,CYCLADES,,,,,Ultramax,BULK,,,,,
+924014,2026-12-29,,,TBN,,,,,Handysize,BULK,grain,,,,"CIS OK, PREFER F.EAST RANGE ADA WOG"
+924015,2026-12-29,,,JIN HAI JIN,,,,,Kamsarmax,BULK,grain,,,,"NB EX YARD; GRAIN CLEAN, BHP FITTED"
+924016,2026-12-29,,EXODUS CHARTERING SERVICES,MBS BEDUGUL,,,,,Supramax,BULK,,,,,"NOW DISCHARGING AT MANILA,AND ETD 3RD-4TH/JAN."
+924017,2026-12-29,PPT,,,,,,,Panamax,BULK,Coal,,,,NO BHP
+924018,2026-12-29,,NAVAR,CAPTAIN P.EGGLEZOS,,,,,Panamax,BULK,,,,,Close/local open asf. ETA Passero 1 Jan
+924019,2026-12-29,Norden,,,,,,,Panamax,BULK,Grains,,,,
+924020,2026-12-29,Direct Chrts,,,,,,,Panamax,BULK,Coal,,,,"22 YEARS MAX (CAN TRY OA), DUR ABT 20/25 DWOG, DLOSP 1SP"
+924021,2026-12-29,,,,,,,,Panamax,BULK,Hless Bulk,,,,try vessel dates
+924022,2026-12-29,,,XIN SHENG YANG,,,,,Panamax,BULK,,,,,WAF HRA/RED SEA/GOA/2*25/DECK/HATCH COVER OK GRAIN CLEAN
+924023,2026-12-29,,,XIN YANG CAI FU,,,,,Supramax,BULK,,,,,WAF HRA/RED SEA/GOA/2*25/DECK/HATCH COVER OK GRAIN CLEAN
+924024,2026-12-29,,,FUHANG,,,,,Supramax,BULK,,,,,DECK CARGO OK/GOA OK/2*25 OK/ GRAIN CLEAN
+924025,2026-12-29,,BELNAV,Anthemis,,,,,Post-Panamax,BULK,,,,,ETA Ecsa 20 JAN
+924026,2026-12-29,Jaldhi,,,,,,,Panamax,BULK,Coal Pellets/Iron Ore,,,,GEARED/GLESS MAX 20Y; OPT IRON ORE PELLETS; DUR ABT 8-9 DAYS WOG; BOR AS ON BOARD; NO PAKISTANI CREW ON BOARD; NO RUSSIAN HISTORY
+924027,2026-12-29,,,,,,,,Panamax,BULK,,,,,GEARED
+924028,2026-12-29,OLAM,,,,,,,Panamax,BULK,Barley,,,,"MIN 13M SWAD, LOA MAX 230M, BEAM MAX 36M AND DEADWEIGHT MAX 82,500 MT"
+924029,2026-12-29,Klaveness,,,,,,,Panamax,BULK,,,,,MAX 15 YRS; TRY LEGS OR S.PERIOD
+924030,2026-12-29,Klaveness,,,,,,,Panamax,BULK,,,,,MAX 20 YRS
+924031,2026-12-29,,OLAM,Mistral,,,,,Panamax,BULK,,,,,
+924032,2026-12-29,,OLAM,Magic Saturn,,,min 50 days,,Kamsarmax,BULK,,,,,"sld Krishna 17 Dec; Pref TA, need to sell bunkers"
+924033,2026-12-29,,OLAM,Magic Saturn,,,,,Kamsarmax,BULK,,,,,"Ex Scion Mathilda; Sailed Krishna 17 Dec - Pref TA, need to sell bunkers"
+924034,2026-12-29,,Seatrans,HORIZON DIAMOND,,,,,Panamax,BULK,GRAIN,,,,GOA/EU OK
+924035,2026-12-29,,,,,,,,Panamax,BULK,BESS,,,,DIMMS 6.05 x 2.44 x 2.9 m / 45 MT UW EACH
+924036,2026-12-29,,,,,,,,Panamax,BULK,Trucks,,,,FLT HH; DIMMS 10.78 X 3.14 X 3.34 M / 8549KGS EACH
+924037,2026-12-29,,,,,,,,Panamax,BULK,Project CGO,,,,11081 CBM + 64 SOC
+924038,2026-12-29,,,,,,,,Panamax,BULK,Wind Mill Set,,,,FLT HH
+924039,2026-12-29,Niavigrains Trading,,,,,,,Panamax,BULK,MDF Wood,,,,ABT 1000 PLTS; DIM 183x366x65 CM
+924040,2026-12-29,,KLINE,Marivictoria,,,,,Capesize,BULK,,,,,Rio only; eta WA 15-16 Jan
+924041,2026-12-29,Pillos,,,,,,,Panamax,BULK,Gypsum,,,,"GEARED, DUR ABT 12/20 DAYS WOG"
+924042,2026-12-29,,,,,,,,Panamax,BULK,Grains,,,,
+924043,2026-12-29,,,,,,,,Panamax,BULK,Grains,,,,
+924044,2026-12-29,,,,,,,,Panamax,BULK,Bagged Steel,,,,"not stackable, except containers/ under deck, except containers"
+924045,2026-12-29,,,,,,,,Panamax,BULK,Bagged Steel,,,,"171 pcs/ abt 14,907 FRT/ max uw 42 ton; 5 x 40 SOCs; non stackable except SOC; under deck except SOC; CAN SPLIT INTO 2 OR 3 BOTTOMS; PL is available"
+924046,2026-12-29,,,,,,,,Panamax,BULK,Ammonium Nitrate,,,,part cargo OK; bags dims abt 1.2x1.2x1.2m / 1t - max 7 tiers
+924047,2026-12-29,,,,,,,,Panamax,BULK,Steel,,,,deck option/ mainly stackable; max uw 52 ton; PL is available
+924048,2026-12-29,,,,,,,,Panamax,BULK,Steel,,,,"not stackable, except containers/ under deck, except containers"
+924049,2026-12-29,,,,,,,,Panamax,BULK,Steel,,,,"bagged steel, non stackable except SOC, under deck except SOC, CAN SPLIT INTO 2 OR 3 BOTTOMS, 5 x 40 SOCs, max uw 42 ton"
+924050,2026-12-29,,,,,,,,Panamax,BULK,Bagged Steel,,,,SOC
+924051,2026-12-29,,,,,,,,Panamax,BULK,Bagged Steel,,,,IMO ( try 2 shipments subj frt)
+924052,2026-12-29,,,,,,,,Panamax,BULK,Bauxite/Manganese Ore,,,,"gearless ok, try handy or pmx size"
+924053,2026-12-29,,,NSG HONOR,,,,,Supramax,BULK,Steels / Deck Cargo / Hatch Cargo / Dirty Cargo / Clinker / General Cargo / Manganese ore,,,,"DIRECT/CLOSE. GOA / Red Sea / W. Africa HRA OK. Last 3 cargo: Clinker/General Cargo/Manganese ore. Excluding Black Sea / US / EU / Russia / PG. Preference: FH to china, voyage ok"
+924054,2026-12-29,,,,,,,,Panamax,BULK,Bagged Rice,,,,Charts agents bends; Other terms asper gencon c/p
+924056,2026-12-29,,,,,,,,Panamax,BULK,Bagged Steel,,,,deck option/ mainly stackable; ttl 64 pcs/ abt 4753 cbm/ max uw 52 ton; PL is available
+924057,2026-12-29,Fierro,,,,,,,Panamax,BULK,Ammonium Nitrate,,,,"part cargo OK, geared vessel required"
+924058,2026-12-29,,,,,,,,Panamax,BULK,,,,,SOC IMO 1.4G (civil use)
+924059,2026-12-29,,,,,,,,Panamax,BULK,Steels/Gens,,,,NEED ABOUT 500.000 CUFT OHBH
+924060,2026-12-29,,,,,,,,Panamax,BULK,,,,,Prefer S'pore-Japan range.
+924061,2026-12-29,,,,,,,,Panamax,BULK,Wheat/Barley/Corn,,,,
+924062,2026-12-29,,,,,,,,Panamax,BULK,,,,,Prefer S'pore-Japan range
+924063,2026-12-29,,STR TRANSPORT,STR BRAVE,,,,,Handysize,BULK,,,,,RS 3 Star
+924064,2026-12-29,,STR TRANSPORT,STR LUCKY,,,,,Handysize,BULK,,,,,RS 3 Star
+924065,2026-12-29,,STR TRANSPORT,STR VIGOR,,,,,Handysize,BULK,,,,,RS 3 Star
+924066,2026-12-29,,Seatraders,DELOS,,,,,Capesize,BULK,,,,,can work C5 bss 16-18 jan
+924068,2026-12-29,,EDOLENA SHIPPING,MASTERY D,,,,,Panamax,BULK,,,,,Vessel trading Med where inspectable upon arrangement
+924069,2026-12-29,,,,,,,,Panamax,BULK,Urea,,,,Geard vsl
+924070,2026-12-29,,Fujian ocean,ZHENG LIN,,,,,Kamsarmax,BULK,,,,,"RIGHTSHIP 4 , GHG C+ ( PREFER CGO BACK TO CHINA)"
+924071,2026-12-29,,Fujian ocean,AH UNION,,,,,Panamax,BULK,,,,,
+924072,2026-12-29,,BELNAV,FRANZ SCHULTE,,,,,Handymax,BULK,GRAIN/BALE,,,,SOUTH WEST PASS // 14 - 17 JANUARY - VILA DO CONDE // 25 - 28 JANUARY
+924073,2026-12-29,,Modion Maritime Management,Georgia T,,,,,Kamsarmax,BULK,grain,,,,passing GIBRALTAR PPT
+924074,2026-12-29,,BELNAV,Minoan Courage,,,,,Panamax,BULK,grain,,,,PASSED Fujairah 14 Dec; ETA ECSA 14-16 Jan
+924075,2026-12-29,,,,,,,,Panamax,BULK,Limestone,,,,Stowage Factor: 0.60 m³/MT
+924076,2026-12-29,Kiocl,,,,,,,Panamax,BULK,Iron Ore Fines,,,,NEED GRAB FITTED TONNAGE; OWNERS AGENTS BENDS; INDIAN INCOME TAX ON FRT OWNERS A/C; ACTUAL TIME AND COST FOR COASTAL CONVERSION OWNERS A/C; OWISE CHRS ADAPTED C(ORE)7
+924077,2026-12-29,,,ZHONGYU 28,,,,,Newcastlemax,BULK,,,,,Prefer back to China - S.E.ASIA
+924080,2026-12-29,Wooyang Shipping,,,,,,,Panamax,BULK,Coal,,,,BHP FITTED
+924081,2026-12-29,Direct Chrts,,,,,,,Panamax,BULK,Cashew Nut,,,,SF ABT 1.85
+924082,2026-12-29,CVB,,,,,,,Panamax,BULK,Wheat,,,,SF ABT 47; GEARED VSL AT DISCH PORT
+924083,2026-12-29,SLM,,,,,,,Panamax,BULK,Clinker,,,,
+924084,2026-12-29,DAI AN Ocean,,,,,,,Panamax,BULK,Manganese Ore,,,,
+924085,2026-12-29,PAN Ocean,,,,,,,Panamax,BULK,Manganese Ore,,,,BULK HARMLESS
+924086,2026-12-29,,,,,,,,Panamax,BULK,,,,,GRABBER
+924087,2026-12-29,,,nikolaos lme,,,,,Panamax,BULK,,,,,in house vsl
+924088,2026-12-29,,,,,,,,Panamax,BULK,Bulk,,,,"GRABBER, TRY USEC-USG"
+924089,2026-12-29,Extrabulk,,,,,,,Panamax,BULK,,,,,MAX 20 YEARS
+924090,2026-12-29,,BELNAV,Georgia T,,,,,Kamsarmax,BULK,grain,,,,Eta NCSA 11-13 Jan; Eta ECSA 16-18 Jan; dual dwt 74.999mt
+924091,2026-12-29,,,,,,,,Panamax,BULK,Rock Phosphate,,,,inchopt
+924092,2026-12-29,,,,,,,,Panamax,BULK,Diesel Generator Engine,,,,1 unit / 187.23 CBM
+924093,2026-12-29,Great Ocean,,,,,,,Panamax,BULK,Bulk,,,,"GRABBER, TRY USEC-USG"
+924094,2026-12-29,,BELNAV,NIKOLAOS,,,,,Panamax,BULK,grain,,,,RIGHTSHIP APPROVED - VSL IS FITTED FOR NEO PANAMA LOCKS
+924095,2026-12-29,SLN,,,,,,,Panamax,BULK,Nickel Ore,,,,
+924096,2026-12-29,,Oriental Maritime,SHAHRIAR JAHAN I,,,,,Ultramax,BULK,,,,,PREFER FEAST.
+924097,2026-12-29,,YASA,YASA EMIRHAN,,,,,Supramax,BULK,,,,,CO2 FITTED
+924098,2026-12-29,,,,,,,,Panamax,BULK,,,,,ABT 4-6 MONTHS - TRY UPTO 1 YEAR FOR RIGHT CANDIDATE
+924099,2026-12-29,SLN,,,,,,,Panamax,BULK,Nickel Ore,,,,1sb discharge port in Charterers option; Vessel to be minimum 3/5 Rightship
+924100,2026-12-29,,,XIN HAI TONG 21,,,,,Supramax,BULK,MOP/GENERAL CARGO/NICKEL ORE/IRON ORE/SPODUMENE CONCENTRATES/UREA,,,,"LAST DRY DOCK: 23/NOV/2023 ZHOUSHAN,PRC; LAST 5 CARGO:MOP/GENERAL CARGO/NICKEL ORE/IRON ORE/GENERAL CARGO/DD/SPODUMENE CONCENTRATES/GENERAL CARGO; PG OK. THE VSL CAN TRY TO TRANSIT THE SOH; SAUDI ARABIAN PORTS OK; NOT YEMEN. BETTER NOT DIRTY CARGO."
+924101,2026-12-29,,,VTC PHOENIX,,,,,Handysize,BULK,,,,,PREFER BOUND TO SE ASIA / E.INDIA
+924102,2026-12-29,MUR,,,,,,,Panamax,BULK,,,,,
+924103,2026-12-29,,Ranmarine Shipping,ADNAN N,,,,,Handysize,BULK,GRAIN /IMO CARGOES,,,,ADA WOG
+924104,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,Grain / bale,,,,200 000 Cbft
+924105,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,Grain / bale,,,,
+924106,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,Grain,,,,"class Iacs Fully box , Open Hatch , Flag San Marino Grain / bale 198 000 Cbft , Bulkhead Fitted Co2 Fitted , Imo Fitted"
+924107,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,Grain,,,,"Draft 4.30 , LOA 66.14 , NRT 556 / GRT 1045 Grain : 74903 , Bale : 72546 cbft ( Ukraine OK )"
+924108,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,Grain,,,,( Ukraine OK )
+924109,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,Grain,,,,"Draft 4.30 , 1 HOLD Hold 37.18 x 10.40 x 4 hatch : 33.58 x 7.80 x 1.70 m Flag Comoros , LOA 66.14 , NRT 556 / GRT 1045 Grain : 74903 , Bale : 72546 cbft ( Ukraine OK )"
+924110,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,,,,,draft 6.95 m 2 Hold Box open hatch Flag sierra leone 250 000 cbft
+924111,2026-12-29,,Rassoula Maritime,Tbn,,,,,Panamax,BULK,,,,,
+924112,2026-12-29,,,,,,,,Panamax,BULK,Granit Blok,,,,uw 18-20 mt
+924113,2026-12-29,,,,,,,,Panamax,BULK,Ferts,,,,max 7 tiers
+924114,2026-12-29,,,,,,,,Panamax,BULK,,,,,
+924115,2026-12-29,,SwissMarine,PRAIRIE,,,,,Kamsarmax,BULK,,,,,BSS DOP KARAIKAL
+924116,2026-12-29,,SwissMarine,PRAIRIE,,,,,Kamsarmax,BULK,,,,,BSS DOP KARAIKAL
+924117,2026-12-29,,,,,,,,Panamax,BULK,Wheat,,,,47SF
+924118,2026-12-29,,,,,,,,Panamax,BULK,BB Rice,,,,CHOPT
+924119,2026-12-29,,,,,,,,Panamax,BULK,Steels Products,,,,SSHEX GCN
+924120,2026-12-29,LSS Ocean Transport,,,,,,,Panamax,BULK,Coal,,,,"GLESS SDBC, MAX AGE 15 YRS, RIGHTSHIP APPROVED"
+924121,2026-12-29,,,DOLPHIN 79,,,,,Panamax,BULK,,,,,
+924122,2026-12-29,,,NS QINGDAO,,,,,Supramax,BULK,,,,,RVTG.(GEAR AND GRABBED)
+924123,2026-12-29,,,NS XIAMEN,,,,,Panamax,BULK,,,,,RVTG.
+924124,2026-12-29,,,NEWSUN HARMONY,,,,,Handysize,BULK,,,,,
+924125,2026-12-29,,,DEVBULK BEGUM,,,,,Handysize,BULK,,,,,
+924126,2026-12-29,,WL Management,WL UGLICH,,,,,Handymax,BULK,,,,,Prefer to stay w/i Atlantic
+924127,2026-12-29,SLM,,,,,,,Panamax,BULK,Clinker,,,,"Preference to cover against period, try singly tct"
+924128,2026-12-29,,Genaker,Greendale,,,,,Handymax,BULK,,,,,
+924129,2026-12-29,,SONAY SHIPPING,TBN,,,,,Post-Panamax,BULK,grain,,,,
+924130,2026-12-29,IOC,,Lila TBN,,$ 13 Mill lvls,,,Suezmax,TANK,,BASRAH,WCI,9-13/1,
+924131,2026-12-29,ASG Global Shipping,,,,,,,Panamax,BULK,Limestone,,,,DUR: 20-25 DAYS WOG
+924132,2026-12-29,SIL,,,,,,,Panamax,BULK,Wheat Bran Pellets,,,,ALTERNATIVELY CHRTS CAN TRY TCT
+924133,2026-12-29,,,JOSCO TAICANG,,,,,Supramax,BULK,,,,,RIGHTSHIP 4 STARS
+924134,2026-12-29,,,ALANYA-M,,,,,Handymax,BULK,,,,,TURKISH LOYLD 100A1 BC STRENGTHENED FOR HEAVY CARGOES
+924135,2026-12-29,Smart GAIN,,,,,,,Panamax,BULK,Magnetite,,,,TRY LARGER
+924136,2026-12-29,,ADM International,Eastern Hawk,,,,,Handymax,BULK,,,,,
+924137,2026-12-29,ADM,,,,,,,Panamax,BULK,Wheat,,,,32feet/180mtrs
+924138,2026-12-29,,DAEDONG SHIPPING,HD LIGHT,,,,,Panamax,BULK,,,,,"DIRECT/CLOSE, ADA WOG"
+924139,2026-12-29,,,,,,,,Panamax,BULK,SFS Meal,,,,can try vssl dates
+924140,2026-12-29,,,,,,,,Panamax,BULK,,,,,ABT 4-6 MONTHS (TRY UPTO 1 YEAR FOR RIGHT CANDIDATE)
+924141,2026-12-29,Aquavita INTL,,,,,,,Panamax,BULK,Ferts,,,,MAX 18 YRS; DUR ABT 45 DAYS WOG
+924142,2026-12-29,Huaya,,,,,,,Panamax,BULK,Bauxite/Manganese Ore,,,,"gearless ok, try handy or pmx size; need open book"
+924143,2026-12-29,,DELAWAY,CACTUS,,,,,Supramax,BULK,,,,,"EX ST GREG 57,949 MTS DWAT ON ABT 12.80M SSW"
+924144,2026-12-29,,BELNAV,GENESSIS,,,,,Handysize,BULK,logger,,,,"28,197 MTS DWAT AT 9,81M SSW 29,387 MTS AT 10,118 M TIMBER SUMMER"
+924145,2026-12-29,,COSCO SHIPPING BULK,QI XIAN LING,,,,,Handysize,BULK,CORN/BARYTES/FELDSPAR/PET COKE,,,,
+924146,2026-12-29,,COSCO SHIPPING BULK,FENG HE HAI,,,,,Ultramax,BULK,STEEL/IRON ORE/CEMENT/SOYBEAN/SALT,,,,
+924147,2026-12-29,Refined Success,,,,,,,Panamax,BULK,Petcoke,,,,20 YRS
+924148,2026-12-29,SLM,,,,,,,Panamax,BULK,,,,,"PERIOD ABT 5 - ABT 8 MOS, TRY 1 YEAR (SHORT OR LONG,FLEXIBLE)"
+924149,2026-12-29,,CTM,ASTRO GRUMIUM,,,4/6 month,,Ultramax,BULK,grain,,,,off-market still; NOT KEEN ON PERIOS
+924150,2026-12-29,,,PERI,,,,,Panamax,BULK,,,,,"NEW BUILD - HOME TONNAGE, FLAG PANAMA, GRAIN/BALE: TTL 10,765.87 M3, RINA CLASS - THE SWEDISH CLUB PANDI, GLESS, ADA WOG"
+924151,2026-12-29,Conti-lines Shipping,,,,,,,Handysize,BULK,Steels,,,,DURATION ABT 55-60 DAYS WOG
+924152,2026-12-29,,BELNAV,CACTUS,,,,,Supramax,BULK,,,,,EX ST GREG
+924153,2026-12-29,Arcelormittal,,,,,,,Panamax,BULK,Beams,,,,"max 19.5m, Part cargo ok"
+924154,2026-12-29,,Flipper Shipping and Trading,PARDUS,,,,,Handysize,BULK,,,,,AA & WOG
+924155,2026-12-29,,Flipper Shipping and Trading,CETUS,,,,,Panamax,BULK,,,,,AA & WOG
+924156,2026-12-29,,Flipper Shipping and Trading,TITAN QUEEN,,,,,Mini-Handysize,BULK,,,,,AA & WOG
+924157,2026-12-29,Thyssen,,,,,,,Panamax,BULK,Coal,,,,Owners guarantee that eBL can be used (ESSdox); Final Performer: 7 days before 1st layday; ITF compliant crew certificate required
+924158,2026-12-29,Flame,,,,,,,Panamax,BULK,Steam Coal,,,,"GLESS VESSEL; FREIGHT SHALL INCLUDE EU ETS & FUEL EU MARITIME, IF ANY"
+924159,2026-12-29,,Multiservice Shipping and Trading,PHRYGIA,,,,,Mini-Handysize,BULK,,,,,aa & wog
+924160,2026-12-29,,Kalya Shipping,ALGRACE,,,,,Handysize,BULK,,,,,ADA
+924161,2026-12-29,,Louis Dreyfus,LEGEND,,,,,Kamsarmax,BULK,,,,,
+924162,2026-12-29,,Oriental Maritime,MXD XIAMEN,,,,,Supramax,BULK,HBI,,,,"GOA OK. HRA OK. NIGERIA, VENEZULA OK. HBI OK"
+924163,2026-12-29,,Oriental Maritime,JUN CHENG FA ZHAN,,,,,Supramax,BULK,"HBI, DRI",,,,"VENEZUELA, WAFR HRA, RSEA OK. NO USA/CANADA/EU. HBI, DRI D OK"
+924164,2026-12-29,,,,,,,,Panamax,BULK,Granite,,,,"(10m sw), Min 30mt swl, try gearless, Prefer box or semi"
+924165,2026-12-29,Griffon,,,,,,,Panamax,BULK,Bentonite,,,,Only Box type vessel bb all abt 120 X 120 X 128 - 1300 Kg each
+924166,2026-12-29,Griffon,,,,,,,Panamax,BULK,Hydrated Alumina,,,,
+924167,2026-12-29,Griffon,,,,,,,Panamax,BULK,Bentonite,,,,Only Box type vessel bb all abt 120 X 120 X 128 - 1300 Kg each
+924168,2026-12-29,Griffon,,,,,,,Panamax,BULK,Hydrated Alumina,,,,
+924169,2026-12-29,,BELNAV,NGM PANTHER,,,,,Kamsarmax,BULK,,,,,"Ex Ultra Panther, GRAIN CAPACITY (CBM) 96,110.240"
+924170,2026-12-29,,BELNAV,DUKE I,,,,,Kamsarmax,BULK,grain,,,,"EX MAGIC TWILIGHT, GRAIN CAP: 95,171.80 CBM"
+924171,2026-12-29,,OMICRON,OMICRON OCTO,,,,,Panamax,BULK,grain,,,,SLD HALDIA
+924172,2026-12-29,,OMICRON,OMICRON ATLAS,,,,,Panamax,BULK,grain,,,,
+924173,2026-12-29,Chinese Charterers,,,,,,,Panamax,BULK,Gypsum,,,,"(sf abt 0.6-0.7), try more or less; Pls advs vsl's loadable bss 9.2m; abt 9.2m sw/loa max185m; Geared tnng (grabs to be charterers acct bends if no grabs on board); OA ok, Free da at dport"
+924174,2026-12-29,,ESL Shipping,PASILA,,,,,Handysize,BULK,,,,,"FINNISH FLAG, ICECLASS 1A SUPER"
+924175,2026-12-29,Smart GAIN,,,,,,,Panamax,BULK,Magnetite,,,,TRY LARGER
+924176,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,
+924177,2026-12-29,,,CS JIAYUGUAN,,,,,Panamax,BULK,GRAIN,,,,"PREFER FH; NO BALTIC, NO B.SEA RUSSIA, NO UKR"
+924178,2026-12-29,,,,,,,,Panamax,BULK,Bulk Clay,,,,CAN ADJUST THE SIZE
+924179,2026-12-29,,,,,,,,Panamax,BULK,Clay,,,,
+924180,2026-12-29,,Western Bulk,TOKYO PIONEER,,,,,Ultramax,BULK,"grain, scrap",,,,"Grain clean, scrap ok, any direction"
+924181,2026-12-29,,,,,,,,Supramax,BULK,Steels/Vehicles,,,,"Max 25 years, Geared with min. 4x30T cranes, Need DECK/HATCH COVERS option"
+924182,2026-12-29,,EDOLENA SHIPPING,HE SHUN,,,,,Handysize,BULK,,,,,With TC attached /ppt delivery; charter free delivery
+924183,2026-12-29,,BELNAV,TOURLIANI,,,,,Panamax,BULK,,,,,
+924184,2026-12-29,,BELNAV,THALASSINI,,,,,Kamsarmax,BULK,,,,,
+924185,2026-12-29,,Rieck + Petersen,HAWK S,,,,,Panamax,BULK,grain,,,,ITF FITTED / RIGHTSHIP APPROVED 4 STARS
+924186,2026-12-29,,,KEN COLON,,,,,Ultramax,BULK,grain,,,,Grain clean / Aussie friendly
+924187,2026-12-29,Euploia Shipping,,,,,,,Panamax,BULK,Manganese Ore,,,,try Handy and age max 28 years
+924188,2026-12-29,,,BELYAMATO,,,,,Ultramax,BULK,WOODPELLETS,,,,"CO2 FITTED, SCRAP OK, ANY DIRECTION"
+924189,2026-12-29,,PRIME MARITIME,Hector,,,,,Panamax,BULK,grain,,,,"SAILED HALDIA 12/12, ETA ECSA 15-17/01"
+924190,2026-12-29,,,BELYAMATO,,,,,Ultramax,BULK,WOODPELLETS,,,,"CO2 FITTED, LAST CARGO: WOODPELLETS, SCRAP OK"
+924191,2026-12-29,Iberpotash,,,,,,,Panamax,BULK,Salt,,,,"Max LOA 180m / Max beam 30m; Max arrival draft in Rosyth is 8,30m + height of tide at LW"
+924192,2026-12-29,,,,,,,,Panamax,BULK,Coal,,,,FIOST BSS 1/1
+924193,2026-12-29,,,,,,,,Panamax,BULK,Coal,,,,FIOST BSS 1/1
+924194,2026-12-29,,Zygos Shipping & Trading,MICHELIA,,,,,Supramax,BULK,,,,,DIRECT/CLOSE
+924195,2026-12-29,,,,,,,,Panamax,BULK,,,,,
+924196,2026-12-29,,,,,,,,Panamax,BULK,,,,,
+924197,2026-12-29,,,,,,,,Panamax,BULK,,,,,
+924198,2026-12-29,,UBC,UBC THESSALONIKI,,,,,Handymax,BULK,,,,,COVERED
+924199,2026-12-29,,UBC,UBC HALIFAX,,,,,Handymax,BULK,,,,,TRY TA/WC/ECSA
+924200,2026-12-29,,UBC,UBC STOCKHOLM,,,,,Handysize,BULK,,,,,TRY TA/WC/ECSA
+924201,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,
+924202,2026-12-29,,,,,,,,Panamax,BULK,,,,,
+924203,2026-12-29,,,AMORGOS,,,,,Ultramax,BULK,"PHOSROCK, BARYTES, BARLEY, ALUMINA, SBM, MANGANESE ORE, SULPHUR",,,,"ETA SINGAPORE 11/14 JANUARY; A60/CO2/TIER III/SCRUBBER FITTED/RS3/COASTAL OK/GRAIN CLEAN/DECK&VEHICLE OKAY; DIRTY - OK; GOA / SAUDI - OK; LAST CARGO: PHOSROCK (LAST), BARYTES, BARLEY, ALUMINA, SBM, MANGANESE ORE, SULPHUR"
+924204,2026-12-29,,,YANGZE 7,,,2/3 LADEN LEGS OR SHORT PERIOD,,Ultramax,BULK,"BARYTES, DOLOMITE, STEELS, MANGANESE ORE, GRAINS, GENERALS",,,,"2X25MT / DECK LOAD - OK; GOA / SAUDI - OK; DIRTY - OK; CAN DO BH OR FH; LAST CARGO: BARYTES (LAST), DOLOMITE, STEELS, MANGANESE ORE, GRAINS, STEELS + GENERALS"
+924205,2026-12-29,REPSOL,OCY Tellus Ltd,Nordic Tellus,9818230,W285,,,Suezmax,TANK,,GUYANA,UKCM,15-16/1,
+924206,2026-12-29,,swissmarine,Prairie,,,,,Kamsarmax,BULK,,,,,Rbct 15th jan
+924207,2026-12-29,,,,,,,,Panamax,BULK,,,,,
+924208,2026-12-29,,,CRINIS,,,,,Handysize,BULK,MINERALS - AGRIS – GRAIN,,,,D/D
+924209,2026-12-29,,Alcos Transport,Mia,,,,,Handymax,BULK,COILS,,,,NATURAL VENTILATION
+924210,2026-12-29,,Global Shipmanagement,THOE,,,,,Handysize,BULK,,,,,ADA WOG
+924211,2026-12-29,,HAHN Shipping,ALBIS,,,,,Mini-Handysize,BULK,grain/bale,,,,ada wog
+924212,2026-12-29,,Nomadic Chartering,BELTRADER,,,,,Ultramax,BULK,,,,,PLS PPOSE FOR
+924213,2026-12-29,,SAFIR GEMI,ATA 2,,,,,Panamax,BULK,general cargo,,,,"PANAMA FLAG /OMSC CLASS, ALL ABT WOG"
+924214,2026-12-29,,,NEW SANTOS,,,,,Panamax,BULK,,,,,ex name UBC SANTOS; ECO SPEED/CONSUMPTION: LADEN: ABT 12.3K ON/ABT 18.0MT LSIFO 380 CST BALLAST: ABT 12.3K ON/ABT 17.3MT LSIFO 380 CST AUX. ENGINE IDLE= 1.2 MT LSMGO DISCHARGE/LOAD FULL CARGO 2.5 MT= LSMGO BOILER HFO= 0.75 MT= LSIFO
+924215,2026-12-29,,Olam,BTG DENALI,,,,,Kamsarmax,BULK,grain,,,,LAST CARGO AUSSIE GRAIN
+924216,2026-12-29,,LIPSOS BULK CARRIERS,LBC OYKU,,,,,Mini-Handysize,BULK,Project / Breakbulk / IMO / Heavy Cargo / Container,,,,@ EMPLOYED
+924217,2026-12-29,,LIPSOS BULK CARRIERS,LBC TUGCE,,,,,Panamax,BULK,Project / Breakbulk / IMO / Heavy Cargo / Container,,,,Ada
+924218,2026-12-29,,DNA MARITIME,ALANYA-M,,,,,Handymax,BULK,,,,,"SD BC 2004, PANAMA FLAG TURKISH LOYLD 100A1 BC STRENGTHENED FOR HEAVY CARGOES, ICE CLASS 1D, UMS ON 11.50 M SSW, TPC 48.21 LOA 186.45 M/LBP 30.00M / MOULDED DEPTH 16.20MTRS GR 52.288 CBM / BALE 51.313 CBM"
+924219,2026-12-29,,Zygos Shipping & Trading,NSG HONOR,,,,,Supramax,BULK,Clinker/General Cargo/Manganese ore,,,,"Steels / Deck Cargo / Hatch Cargo-OK / Dirty Cargo, OK; GOA / Red Sea / W. Africa HRA, OK; Excluding Black Sea / US / EU / Russia / PG; Preference: FH to china, voyage ok"
+924220,2026-12-29,,Negmar Teknik Gemi Isletmeciligi,NEGMAR CICEK,,,,,Handysize,BULK,,,,,MARSHALL ISLAND FLG BLT NOV/2011 HAKODATE JAPAN
+924221,2026-12-29,,LIPSOS BULK CARRIERS,LBC OYKU,,,,,Mini-Handysize,BULK,Project / Breakbulk / IMO / Heavy Cargo / Container,,,,@ EMPLOYED
+924222,2026-12-29,,HAIYOUNG SHIPPING,GNS HOPE,,,,,Panamax,BULK,grain,,,,CLOSE LOCAL OWNER GNS SEOUL TONNAGE
+924223,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Supramax,BULK,,,,,
+924224,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Handysize,BULK,,,,,
+924225,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Panamax,BULK,,,,,
+924226,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Panamax,BULK,,,,,
+924227,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Panamax,BULK,,,,,
+924228,2026-12-29,Directt Chrts,,,,,,,Panamax,BULK,Corn,,,,
+924229,2026-12-29,Paralos Shipping,,,,,,,Panamax,BULK,Iron Ore,,,,"CAN LOOK AT ANY (SINGLE / LEGS / S/P, BALLASTER, DOP GIB)"
+924230,2026-12-29,Drylog,,,,,,,Panamax,BULK,Coal,,,,REMAIN
+924231,2026-12-29,LSS Ocean Transport,,,,,,,Panamax,BULK,Coal,,,,"4X25 MTS GRD /4X10 CBM GRBS, MAX AGE 18 YRS, NEED MINIMUM 9.5 MTRS CRANE OUTREACH FM SHIPSIDE, MINIMUM RIGHTSHIP RATING 3 (IF VESSEL AGE IS MORE THAN 15 YEARS)"
+924232,2026-12-29,,Seatraders,nikolaos lme,,,,,Panamax,BULK,,,,,
+924233,2026-12-29,Extrabulk,,,,,,,Panamax,BULK,,,,,SHORT PERIOD 4/6 MONTHS
+924234,2026-12-29,,NOLARMA,PVT DIAMOND,,,,,Supramax,BULK,,,,,"ucae. GRAIN CUBIC CAPACITY ABT 70,868 M3"
+924235,2026-12-29,,ARMADOR SHIP MANAGEMENT,GOLDEN CLOVER,,,,,Handysize,BULK,grain,,,,
+924236,2026-12-29,Polsteam,,,,,,,Panamax,BULK,Grains,,,,max 190m loa
+924237,2026-12-29,,NAVISION,CHARISMA,,,,,Supramax,BULK,clinker,,,,ADA
+924238,2026-12-29,Navision,,,,,,,Handysize,BULK,Slags,,,,ABT 70-75 DAYS WOG
+924239,2026-12-29,Lauritzen Bulkers,,,,,,,Panamax,BULK,Pig Iron,,,,
+924241,2026-12-29,,,,,,,,Panamax,BULK,Bentonite,,,,Only Box type vessel bb all abt 120 X 120 X 128 - 1300 Kg each
+924242,2026-12-29,,,,,,,,Panamax,BULK,Peas,,,,"Geared vsl, sf abt 49’"
+924243,2026-12-29,,,,,,,,Panamax,BULK,Agriprods,,,,
+924244,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,(2 DISCH PORTS)
+924245,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,CHARTS AGENT AT BENDS; FREE PDA AT BENDS; OTHER TERMS AS PER GCN C/P
+924246,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,CHARTS AGENT AT BENDS FREE PDA AT BENDS OTHER TERMS AS PER GCN C/P
+924247,2026-12-29,,,THE RULER,,,,,Panamax,BULK,"SUGAR, FERTS(ROCK PHOS), CORN, DD + ALL GRAINS",,,,"Sailed southbound via GoA. ETA Salalah: 04 Jan PM / Fujairah: 07 Jan AM / Nacala: 12 Jan PM / RBCT: 15 Jan PM. LAST 5 C: SUGAR, FERTS(ROCK PHOS), CORN, DD + ALL GRAINS."
+924248,2026-12-29,,,THE GUARDIAN,,,,,Kamsarmax,BULK,"COAL, FERTS, SOYABEAN, WHEAT",,,,"prefer SP/ Red Sea~Gulf of Oman OK. LAST 5 C : COAL, FERTS, SOYABEAN, WHEAT & COAL."
+924249,2026-12-29,,,THE FINDER,,,6 to 8 month,,Panamax,BULK,"GBFS/ SLAG, SALT, SOYABEANS, WHEAT & ROCK PHOS",,,,"Try any incl 2-3LLs, prefer Period for 6 to 8 months, wth no trading to USA and its territories//Red Sea~Gulf of Oman OK. LAST 5 C : GBFS/ SLAG, SALT, SOYABEANS, WHEAT & ROCK PHOS, ALL IN BULK."
+924250,2026-12-29,,Paralos,HYDRUS,,,,,Kamsarmax,BULK,,,,,EX GRAINS
+924251,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,sf abt 55'; 25k mtns to Algeria - to be loaded separately; 9.75m draft rest at Algeria; LOA max 180m; max 25 yo; via GOA only
+924252,2026-12-29,Niavigrains,,,,,,,Panamax,BULK,Manganese Ore,,,,oo
+924253,2026-12-29,,Varan Chartering,BIEN,,,,,Panamax,BULK,project and IMO Class 1 cargoes,,,,Your suitable project and IMO Class 1 cargoes welcome.
+924254,2026-12-29,,Y.M.Y. Global Navigation,HD LIGHT,,,,,Handysize,BULK,,,,,ADA
+924255,2026-12-29,,Angora,ANKA DREAM,,,,,Mini-Handysize,BULK,,,,,Looking for Full/Part cargo to Marmara Ports.
+924256,2026-12-29,,Angora,ANKA BLUE,,,,,Panamax,BULK,,,,,Looking for (part) cargoes in the Adriatic or Marmara direction. Altern. Open Koper - 4-5 January. Looking for Part cargoes from the Adriatic to Marmara. Altern. Open Marmara - 12-15 January.
+924257,2026-12-29,,Angora,ANKA BRAVE,,,,,Mini-Handysize,BULK,,,,,Looking for part cargo to Adriatica and Marmara.
+924258,2026-12-29,,Angora,Jelena,,,,,Mini-Handysize,BULK,,,,,Looking for Full/Part cargo to Libyan ports.
+924259,2026-12-29,,,ANKA BLUE,,,,,Panamax,BULK,,,,,"Barbados flag, Gr/Bl 338.000 cbft (317.700 cbft with tweens), IACS member, IMO fitted + ice class, ITF FITTED"
+924260,2026-12-29,,HKALKAVAN SHIPPING,ANKA BRAVE,,,,,Mini-Handysize,BULK,,,,,"Barbados flag, Gr/Bl 318.296 cbft, Container Capacity 20’ - 348 slots/ 222 x 14 mt ea"
+924261,2026-12-29,,,ANKA DREAM,,,,,Mini-Handysize,BULK,,,,,"On Period, Barbados flag, Gr/Bl 225.091,436 cbft, IACS member, IMO fitted + ice class"
+924262,2026-12-29,,HKALKAVAN SHIPPING,ANKA BLUE,,,,,Panamax,BULK,,,,,"Barbados flag, Gr/Bl 338.000 cbft (317.700 cbft with tweens)"
+924263,2026-12-29,,HKALKAVAN SHIPPING,ANKA DREAM,,,,,Mini-Handysize,BULK,,,,,"Barbados flag, Gr/Bl 225.091,436 cbft"
+924264,2026-12-29,Navision,,,,,,,Panamax,BULK,Clinker,,,,"BIG HANDY-UMX (GRABBER), SD/BC, ABT 25 DAYS WOG"
+924265,2026-12-29,,,AGIA SOFIA,,,,,Handymax,BULK,,,,,MARSHAL ISL
+924266,2026-12-29,,Kondinave,Anthemis,,,,,Post-Panamax,BULK,,,,,
+924267,2026-12-29,,GN GROUP,LADY VIVIANA,,,,,Handysize,BULK,GRAIN/BALE,,,,A60 FITTED -APPENDIX FITTED ALL DETS ABT WOG
+924268,2026-12-29,,,FRANZISKA SCHULTE,,,,,Handymax,BULK,,,,,SINGAPORE // 08 - 10 JANUARY; BUNBURY // 11 - 13 JANUARY
+924269,2026-12-29,,GN GROUP,LADY VIVIANA,,,,,Handysize,BULK,GRAIN/BALE,,,,A60 FITTED -APPENDIX FITTED ALL DETS ABT WOG
+924270,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,(1 DISCH PORT)
+924271,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,SF ABT 55'; 25K MTNS TO ALGERIA - TO BE LOADED SEPARATELY; 9.75M DRAFT REST AT ALGERIA; LOA MAX 180M - MAX 25 YO - VIA GOA ONLY
+924272,2026-12-29,,mwg,CETUS,,,,,Panamax,BULK,,,,,
+924273,2026-12-29,,,Pac Leo,,,,,Handymax,BULK,,,,,direction SE / FE Asia
+924274,2026-12-29,,NIAVIGRAINS TRADING CHARTERING,CKR CANGA,,,,,Handysize,BULK,,,,,Ada
+924275,2026-12-29,Onyx Maritime Company/nom,,,,,,,Panamax,BULK,Sulphur,,,,
+924276,2026-12-29,Fierro,,,,,,,Panamax,BULK,Sunflower Meal,,,,stw abt 67'
+924277,2026-12-29,Dead Sea Works,,,,,,,Panamax,BULK,BHF,,,,"SDBC, IACS only"
+924278,2026-12-29,,,ARTAX,,,,,Handymax,BULK,,,,,
+924279,2026-12-29,,,ANGY R,,,,,Handymax,BULK,,,,,
+924280,2026-12-29,,,PRIMUS,,,,,Handysize,BULK,,,,,
+924281,2026-12-29,,,PLUTO,,,,,Handysize,BULK,,,,,
+924282,2026-12-29,,,LADY EVINA,,,,,Handysize,BULK,,,,,
+924283,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Supramax,BULK,,,,,
+924284,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Handysize,BULK,,,,,
+924285,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Panamax,BULK,,,,,
+924286,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Panamax,BULK,,,,,
+924287,2026-12-29,,DUY ANH SEA TRANSPORT,,,,,,Panamax,BULK,,,,,
+924288,2026-12-29,,Marmaras,KOUNDOUROS,,,,,Capesize,BULK,,,,,wl most likely ballast but still not ruling out feast rv on one/both; x our cp; able waust if money is good enough
+924289,2026-12-29,,weco,VICTORIA,,,,,Ultramax,BULK,,,,,ETA SANTOS 3-4 JAN ETA RECALADA 6-7 JAN
+924290,2026-12-29,,,,,,,,Panamax,BULK,SFS/SF 88,,,,wog
+924291,2026-12-29,,,,,,,,Panamax,BULK,Salt,,,,(1.20x1.20x1.10 - height; unit weight - 1350 kg; no tier limitations)
+924292,2026-12-29,Arcelormittal,,,,,,,Panamax,BULK,Iron Ore,,,,LOADING WILL BE DONE AT ANCHORAGE FROM SELF UNLOADING TS VESSEL; OCEAN GOING VESSELS TO INFORM THEIR WLTHC 2 DAYS PRIOR ARRIVAL TO MAKE REQUIRED ADJUSTMENT TO COMPLY WITH TSV LOADING
+924293,2026-12-29,Arcelormittal,,,,,,,Panamax,BULK,Iron Ore Pellets,,,,MAX UP TO 18 YEARS; EU ETS/FUEL EU IN OWNS ACCT AND TO BE INCLD IN FRT; INCHOPT SEPT ISLES FOR STS TOP-UP OPERATIONS
+924294,2026-12-29,,EXODUS CHARTERING SERVICES,DS EXPRESS 178,,,,,Handysize,BULK,grain,,,,"CIS OK, PREFER F.EAST RANGE"
+924295,2026-12-29,,EXODUS CHARTERING SERVICES,TBN,,,,,Handysize,BULK,,,,,"CIS OK, PREFER F.EAST RANGE"
+924296,2026-12-29,,,,,,,,Panamax,BULK,Wood Pulp,,,,STW ABT 2.0 CBM
+924297,2026-12-29,EDF MAN,,,,,,,Panamax,BULK,Sugar,,,,BGD
+924298,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,ITALIAN FLAG
+924299,2026-12-29,ATC,,Maran Ariadne (Mercuria),,375,,,VLCC,TANK,,FUJAIRAH,L.EAST ONLY,31/12-2/1,
+924300,2026-12-29,,,ZHONGYU 28,,,,,Newcastlemax,BULK,,,,,Prefer back to China - S.E.ASIA
+924301,2026-12-29,Saros Shipping,,,,,,,Panamax,BULK,Corn,,,,af abt 51’
+924302,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,"ITALIAN FLAG, 3 HOLDS TOTAL: 364.662 CBFT, P&I: NORTHSTANDARD, CLASS: RINA"
+924303,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,ITALIAN FLAG
+924304,2026-12-29,,Alcos Transport,Kayrahan,,,,,Handymax,BULK,steel coils,,,,"Australia & USA Trader, IMO 4.1, 4.2, 5.1, 6.1, 8 & 9 fitted"
+924305,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,ITALIAN FLAG
+924306,2026-12-29,Propel Shipping,,,,,,,Panamax,BULK,Logs,,,,BSS; TRY LATER DATES @ NZ
+924307,2026-12-29,,,STENTOR,,,,,Handysize,BULK,,,,,
+924308,2026-12-29,,Cobelfret,LOWLANDS HOPE,,,,,Ultramax,BULK,,,,,ICE CLASS 1C
+924309,2026-12-29,,Zygos Shipping & Trading,SEAMELODY,,,,,Kamsarmax,BULK,,,,,KMAX; sailed S'PORE 27 DEC; ETA ECSA 27-30 JAN
+924310,2026-12-29,,Zygos Shipping & Trading,SEAHABIT,,,,,Ultramax,BULK,,,,,UMAX
+924311,2026-12-29,,NIAVIGRAINS TRADING CHARTERING,TAJ,,,,,Handysize,BULK,Preefer cgoes,,,,Preefer cgoes frm Morrocco → Mediterranean/Turkey/Marmara/Black Sea
+924312,2026-12-29,Pacific Basin,,,,,,,Panamax,BULK,,,,,SDBC
+924313,2026-12-29,Pacific Basin,,,,,,,Panamax,BULK,,,,,SDBC
+924314,2026-12-29,Danbulk,,,,,,,Panamax,BULK,Clinker,,,,"PREF HANDY, ABT 60D WOG"
+924315,2026-12-29,EDF MAN,,,,,,,Panamax,BULK,Sugar,,,,04 GEARED HATCHES
+924316,2026-12-29,,mur,AFRICAN SANDERLING,,,,,Supramax,BULK,,,,,
+924317,2026-12-29,Arcelormittal,,,,,,,Panamax,BULK,Iron Ore Pellets,,,,"FREE DA AT BOTH ENDS, ILH OWNERS ACC"
+924318,2026-12-29,Amnsi,,,,,,,Panamax,BULK,Iron Ore Pellets,,,,"FREE DA AT BOTH ENDS, ILH OWNERS ACC"
+924319,2026-12-29,Arcelormittal,,,,,,,Panamax,BULK,BF Coke,,,,72 cuft wog; vessel iacs class & good pandi & approved under AM vetting; sub stem/charterers’ final reconfirmation/shippers & receivers’ approval
+924320,2026-12-29,,,,,,,,Panamax,BULK,Pcoke,,,,Maximum vessel length of 180 meters and maximum arrival draft of 9 meters.
+924321,2026-12-29,,clipper,Norse Ikuchi,,,,,Handymax,BULK,,,,,Singledecker - semi boxshaped/double hull bulk carrier/CO2 fitted/Logger fitted/Tier III
+924322,2026-12-29,,clipper,Norse Omishima,,,,,Handymax,BULK,,,,,Singledeck Bulk carrier/Semi boxshaped/log-fitted/CO2 fitted/A60 steel bulkhead/Tier III
+924323,2026-12-29,,,,,,,,Panamax,BULK,Project Cargo,,,,"ttl 41 pcs/ 2223 cbm/ max uw 55 ton - not stackable, except containers/ under deck, except containers"
+924324,2026-12-29,NMC,,,,,,,Panamax,BULK,Gypsum,,,,SD/BC; ALT 2/3 LEGS OR SHORT PERIOD
+924325,2026-12-29,Aenav,,,,,,,Handysize,BULK,,,,,a60/ RS; dur abt 65 dwog
+924326,2026-12-29,Klaveness,,,,,,,Panamax,BULK,,,,,MAX 15 YRS; TRY LEGS OR S.PERIOD
+924327,2026-12-29,,,,,,,,Panamax,BULK,,,,,TEDDY
+924328,2026-12-29,Strait United,,,,,,,Panamax,BULK,Coal,,,,MAX 15YRS; MAX 15Y
+924329,2026-12-29,,,XIN HAI TONG TBN,,,,,Panamax,BULK,full- and part-cargoes,,,,ONLY ONDECK SPACK AVAILABLE
+924330,2026-12-29,,Kamer Marine,GULIZAR ANA,,,,,Panamax,BULK,,,,,
+924331,2026-12-29,,Kamer Marine,ABANA,,,,,Mini-Handysize,BULK,,,,,
+924332,2026-12-29,Adhart Shipping,,,,,,,Panamax,BULK,FERTZ,,,,INT TSP; DURATION ABT: 55-60 DAYS WOG
+924333,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,LOOKING FOR PERIOD CANDIDATE; FOR TC-IN UMX OR ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924334,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,LOOKING FOR PERIOD CANDIDATE; FOR TC-IN UMX OR ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924335,2026-12-29,,,GREAT FLUENCY,,,,,Ultramax,BULK,,,,,ETA PORT ELIZABETH 21ST JAN; TRY ANY; ECO:13/12.5@20.5/22.5; PORT:2.8/4.6+0.1
+924336,2026-12-29,,,PACIFIC VICTORY,,,,,Ultramax,BULK,CLINKER(LATEST)/STEEL PROUCTS / SUGAR / PETCOKE / GRAIN / ROCK SALT,,,,GRAIN CLEAN; COLLECTING; LAST CARGOS: CLINKER(LATEST)/STEEL PROUCTS / SUGAR / PETCOKE / GRAIN / ROCK SALT; ECO:12/12.8@21.5/20; PORT:3.5/5
+924337,2026-12-29,Mingwah International,,,,,,,Ultramax,BULK,,,,,ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924338,2026-12-29,Mingwah International,,,,,,,Ultramax,BULK,,,,,ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924339,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,LOOKING FOR PERIOD CANDIDATE; FOR TC-IN UMX OR ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924340,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,LOOKING FOR PERIOD CANDIDATE; FOR TC-IN UMX OR ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924341,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924342,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924343,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924344,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924345,2026-12-29,,YAGCI Shipping & Trading,RAHMI YAGCI,,,,,Panamax,BULK,,,,,any direction
+924346,2026-12-29,,YAGCI Shipping & Trading,HAYRIYE ANA,,,,,Mini-Handysize,BULK,,,,,any direction
+924347,2026-12-29,,YAGCI Shipping & Trading,YAGCI TBN,,,,,Panamax,BULK,,,,,3500cc any direction
+924348,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,LOOKING FOR PERIOD CANDIDATE; FOR TC-IN UMX OR ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924349,2026-12-29,,MINGWAH INTERNATIONAL,,,,ONE YEAR PERIOD,,Supramax,BULK,,,,,LOOKING FOR PERIOD CANDIDATE; FOR TC-IN UMX OR ECO TESS 58K; PREFER FLEXIBLE CANDIDATE; NO IRAN/RUSSIA ETC. SANCTIONED COUNTRIES CALLING HISTORY
+924350,2026-12-29,,,,,,,,Panamax,BULK,BGD Rice,,,,2 DISCH PORTS
+924351,2026-12-29,,,,,,,,Panamax,BULK,Bauxite,,,,
+924352,2026-12-29,Simtra,,,,,,,Panamax,BULK,Coal,,,,abt 20/30 d
+924353,2026-12-29,,,SANTA MARGHERITA,,,,,Panamax,BULK,Containers,,,,"period candidate; Owners are open for period, can try single TCT as broker only"
+924354,2026-12-29,Adhart,,,,,,,Handysize,BULK,Ferts,,,,abt 55/60 d
+924355,2026-12-29,,,AUTUMN SEA,,,,,Handymax,BULK,STEELS + BAGGED CARGO,,,,LAST 2 CARGOES: STEELS + BAGGED CARGO / DRY DOCK
+924356,2026-12-29,,GREAT LAKES SHIPPING,M,,,,,Handymax,BULK,,,,,PREF : CHINA / SOUTHBOUND
+924357,2026-12-29,,,,,,,,Panamax,BULK,Cement,,,,
+924358,2026-12-29,Vale International,,,,,,,Panamax,BULK,Iron Ore Pellets,,,,"Max 1 Grade only, IMSBC Code, Appendix 1, Group C, GEARLESS VESSEL"
+924359,2026-12-29,,,LEONARD SCHULTE,,,,,Handymax,BULK,,,,,Singapore // 07 - 09 JANUARY - DURBAN // 19 - 21 JANUARY
+924360,2026-12-29,VALE,,,,,,,Panamax,BULK,Iron Ore,,,,FRESH
+924361,2026-12-29,,,,,,,,Panamax,BULK,Flour,,,,in 25 k bags
+924362,2026-12-29,EXCL,,,,,,,Panamax,BULK,Chickpeas/Sesame,,,,"25 kg bags, with 40 bags per jumbo bag (1,000mts)"
+924363,2026-12-29,Seacape,,,,,,,Panamax,BULK,,,,,redel ranges to be discussed
+924364,2026-12-29,EXCL,,,,,,,Panamax,BULK,Flour,,,,in 25 k bags
+924365,2026-12-29,Vale International,,,,,,,Panamax,BULK,Iron Ore,,,,Vessel with MAX 20 Years old
+924366,2026-12-29,,,LUCILIA C,,,,,Handymax,BULK,grain,,,,"ETA FAZENDINHA 22-24 JAN, TRY ANY WW - WAFR HRA - DIRTY OK"
+924367,2026-12-29,,,,,,,,Panamax,BULK,Limestone,,,,
+924368,2026-12-29,,,,,,,,Panamax,BULK,,,,,Container / Feeder / MPP / General Cargo vessels; 6 to 12 months; Geared / Gearless both acceptable
+924369,2026-12-29,Excl,,,,,,,Panamax,BULK,,,,,Container / Feeder / MPP / General Cargo vessels; 6 to 12 months; Geared / Gearless: Both acceptable
+924370,2026-12-29,,,,,,,,Panamax,BULK,Wheat,,,,abt sf 47; can load fast during cease fire
+924371,2026-12-29,Excl,,,,,,,Panamax,BULK,,,,,"Geared / Gearless: Both acceptable; Trading: WW, including Med Sea, Red Sea, Indian Ocean and Far East, excluding high-risk areas; Period: 6 to 12 months"
+924372,2026-12-29,,LIGURIA NAVIGATION,CS JIAYUGUAN,,,,,Supramax,BULK,,,,,
+924373,2026-12-29,,LIGURIA NAVIGATION,CS JIAYUGUAN,,,,,Supramax,BULK,,,,,
+924374,2026-12-29,,,,,,,,Panamax,BULK,Wheat,,,,
+924375,2026-12-29,,,,,,,,Panamax,BULK,Wheat,,,,
+924376,2026-12-29,,,,,,,,Panamax,BULK,Wheat,,,,47’
+924377,2026-12-29,,,,,,,,Panamax,BULK,Pumice,,,,blk
+924378,2026-12-29,,,,,,,,Panamax,BULK,Rice,,,,
+924379,2026-12-29,,,,,,,,Panamax,BULK,Urea,,,,
+924380,2026-12-29,,Nestos Ships Ltd,Nestos,1133529,,,,VLCC,TANK,,,,,Spore 2/1
+924381,2026-12-29,,Rallo Shipping,RS UNICA,,,,,Panamax,BULK,,,,,ALL DETAILS ABOUT / WOG
+924382,2026-12-29,,Rallo Shipping,RS UNICA,,,,,Panamax,BULK,,,,,ALL DETAILS ABOUT / WOG
+924383,2026-12-29,,JOIN MARITIME,ERTEA,,,,,Supramax,BULK,,,,,LOCAL SUPRA
+924384,2026-12-29,,Med Sea,CINDY,,,,,Panamax,BULK,,,,,A/D/A WOG
+924385,2026-12-29,,,JASMINA D,,,,,Handymax,BULK,,,,,CO2 FITTED / AUSTRALIAN HOLD LADDERS / GRAIN FITTED (SOLAS)
+924386,2026-12-29,,,,,,,,Panamax,BULK,Pulses,,,,GEARD VESSEL REQUIRED
+924387,2026-12-29,,,,,,,,Panamax,BULK,Bulk Sulphur,,,,Shipper / receivers agent; Sub terms and conditions
+924388,2026-12-29,,,,,,,,Panamax,BULK,BGD/Generals,,,,NEED GRD TNG
+924389,2026-12-29,,,,,,,,Panamax,BULK,Bagged Rice,,,,DA BENDS OWNERS ACCOUNT. FRT TAX AT KARACHI ON OWNERS ACCT.
+924390,2026-12-29,,ZODIAC MARITIME,CAPE EAGLE,,,,,Capesize,BULK,,,,,AMP (Alternate Marine Power): Not fitted; ESD fitted: Mewis Duct High Performance; Paint: Jotun Seaquantum Pro U/Seaquantum X200
+924391,2026-12-29,,Cosco Shipping Specialized Carriers,GREEN TYPE,,,,,Panamax,BULK,,,,,
+924392,2026-12-29,,Cosco Shipping Specialized Carriers,CSPC TYPE,,,,,Kamsarmax,BULK,,,,,Alt W.Africa 20/30 Jan
+924393,2026-12-29,,Cosco Shipping Specialized Carriers,GREAT TYPE,,,,,Ultramax,BULK,,,,,
+924394,2026-12-29,,Cosco Shipping Specialized Carriers,CS - TYPE,,,,,Ultramax,BULK,,,,,alt W.Africa 20/25 Jan
+924395,2026-12-29,Niavigrains,,,,,,,Panamax,BULK,Wheat,,,,
+924396,2026-12-29,,,,,,,,Panamax,BULK,Ferts,,,,
+924397,2026-12-29,,,BERGE ASAHIDAKE,,,,,Handysize,BULK,COAL / CORN / FERTS,,,,LAST 3 CARGOES: COAL / CORN / FERTS
+924398,2026-12-29,VALE,,,,,,,Panamax,BULK,Iron Ore,,,,FRESH; Vessel with MAX 20 Years old; EU-ETS and/or any other environmental tax related to emissions for owners account
+924399,2026-12-29,Kiocl,,,,,,,Handymax,BULK,Iron Ore Pellets,,,,NEED GRAB FITTED TONNAGE; INDIAN INCOME TAX ON FRT OWNERS A/C; ACTUAL TIME AND COST FOR COASTAL CONVERSION OWNERS A/C; OWISE CHRS ADAPTED C(ORE)7
+924400,2026-12-29,,VARAMAR,PT REWIN,,,,,Handysize,BULK,,,,,Middle East/India/East Africa/FE
+924401,2026-12-29,,VARAMAR,VARAMAR TBN,,,,,Panamax,BULK,,,,,USG/Caribs
+924402,2026-12-29,,VARAMAR,BOHWA TSINGTAO,,,,,Mini-Handysize,BULK,,,,,Rsea/Middle East/SEA/FE
+924403,2026-12-29,,VARAMAR,VARAMAR TBN,,,,,Handysize,BULK,,,,,WC Africa
+924404,2026-12-29,,VARAMAR,TBN,,,,,Handysize,BULK,,,,,part cargo to Yanbu
+924405,2026-12-29,,VARAMAR,TBN,,,,,Handysize,BULK,,,,,"part cargo to Houston, USA"
+924406,2026-12-29,,VARAMAR,TBN,,,,,Panamax,BULK,,,,,Any dir via R.Sea
+924407,2026-12-29,,VARAMAR,TBN,,,,,Panamax,BULK,,,,,Any dir via R.Sea
+924408,2026-12-29,,VARAMAR,CHRISTINA,,,,,Mini-Handysize,BULK,,,,,India
+924409,2026-12-29,,VARAMAR,BALTIC FAITH,,,,,Panamax,BULK,,,,,North Continent
+924410,2026-12-29,,VARAMAR,TBN,,,,,Handysize,BULK,,,,,part cargo to Yanbu
+924411,2026-12-29,,VARAMAR,PT REWIN,,,,,Handysize,BULK,,,,,Any
+924412,2026-12-29,,VARAMAR,PT REWIN,,,,,Handysize,BULK,,,,,Middle East/India/East Africa/FE
+924413,2026-12-29,,VARAMAR,VARAMAR TBN,,,,,Panamax,BULK,,,,,USG/Caribs
+924414,2026-12-29,,VARAMAR,VARAMAR TBN,,,,,Handysize,BULK,,,,,WC Africa
+924415,2026-12-29,,VARAMAR,TBN,,,,,Handysize,BULK,,,,,"part cargo to Houston, USA"
+924416,2026-12-29,,VARAMAR,TBN,,,,,Panamax,BULK,,,,,Any dir via R.Sea
+924417,2026-12-29,,VARAMAR,TBN,,,,,Panamax,BULK,,,,,Any dir via R.Sea
+924418,2026-12-29,,VARAMAR,TBN,,,,,Handysize,BULK,,,,,Any
+924419,2026-12-29,,VARAMAR,PT REWIN,,,,,Handysize,BULK,,,,,Any
+924420,2026-12-29,,,,,,,,Panamax,BULK,Granite,,,,"Vessel geared – min 30t swl, can try gearless; Prefer box or semi"
+924421,2026-12-29,Agricore,,,,,,,Panamax,BULK,,,,,dur abt 20-25 days wog
+924422,2026-12-29,Astro Hellas,,,,,,,Panamax,BULK,Gypsum,,,,Alt 2/3 legs or short period
+924423,2026-12-29,,NIAVIGRAINS TRADING CHARTERING,YILDIZLAR 5,,,,,Panamax,BULK,general cargo,,,,TURKISH FLAG
+924424,2026-12-29,,HANBULK,FEI PU,,,,,Supramax,BULK,,,,,"EST PASS GIB, FH PREFERRED"
+924425,2026-12-29,,GEORGE MOUNDREAS &,Pera,,,,,Handymax,BULK,"Ilmenite Sand, Wheat, Wood pellets, Rock Phosphate, Gypsum, Barley, MFS-PLUS Sodium Feldspar, MFS Sodium Feldspar",,,,"In case of trip(s), please also advise the expected duration. Built at the Shimanami Shipyard in Imabari, Japan. Last 10 cargoes: Ilmenite Sand (current) / Wheat / Wood pellets / Rock Phosphate / Wheat / Gypsum / Barley / Gypsum / MFS-PLUS Sodium Feldspar & MFS Sodium Feldspar / MFS Sodium Feldspar."
+924426,2026-12-29,,GEORGE MOUNDREAS &,Pera,,,,,Handymax,BULK,Ilmenite Sand / Wheat / Wood pellets / Rock Phosphate / Gypsum / Barley / MFS-PLUS Sodium Feldspar / MFS Sodium Feldspar,,,,"In case of trip(s), please also advise the expected duration. Built at the Shimanami Shipyard in Imabari, Japan."
+924427,2026-12-29,Kline,,,,,,,Panamax,BULK,Coal,,,,"Fresh; Less than 15 yrs, No Iran/Iraq/Russia caller"
+924428,2026-12-29,,THE SHIPPING CORPORATION OF INDIA,VISHVA PREETI,,,,,Kamsarmax,BULK,,,,,OR SUBSTITUTE
+924429,2026-12-29,,THE SHIPPING CORPORATION OF INDIA,DESH VISHAL,,,,,Panamax,BULK,,,,,
+924430,2026-12-29,,THE SHIPPING CORPORATION OF INDIA,DESH PREM,,,,,Panamax,BULK,,,,,OR SUBSTITUTE (PREFERABLY BAREBOAT CHARTER)
+924431,2026-12-29,,THE SHIPPING CORPORATION OF INDIA,SWARNA JAYANTI,,,,,Panamax,BULK,,,,,
+924432,2026-12-29,,,,,,,,Panamax,BULK,Clinker,,,,GEARED; combinable or not with another cgo of same size to reach ttl abt 50.000mt
+924433,2026-12-29,,,,,,,,Handysize,BULK,,,,,LOGGER FITTED PREFER TRY ANY
+924434,2026-12-29,,THORESEN SHIPPING SINGAPORE,THOR MERCURY,,,,,Supramax,BULK,,,,,
+924435,2026-12-29,,,,,,,,Panamax,BULK,Trucks,,,,"Ab 1780 cbm, max pw 60t, Underdeck except containers, Prefer excl shipment but try p/c"
+924436,2026-12-29,,,,,,,,Panamax,BULK,Containers,,,,Underdeck except containers; Prefer excl shipment but try p/c
+924437,2026-12-29,,,,,,,,Panamax,BULK,Limestone,,,,GEARD VESSEL
+924438,2026-12-29,Saros Shipping,,,,,,,Panamax,BULK,Wheat,,,,"8m max draft, STW 45"
+924439,2026-12-29,,,PAXOS,,,,,Kamsarmax,BULK,GRAINS,,,,"ETA SING 14-17 JAN / ETA S.KALI 15-18 JAN / ETA E.AUS 21-24 JAN, BHP - OK, LAST CARGO - GRAINS"
+924440,2026-12-29,,EXODUS CHARTERING SERVICES,TAJ,,,,,Handysize,BULK,,,,,Any direction (excl eu-ru-ukr-isr ports). Pg – red sea -Libya – Syria ok
+924441,2026-12-29,,EXODUS CHARTERING SERVICES,TAJ,,,,,Handysize,BULK,,,,,"Any direction (excl eu-ru-ukr-isr ports), Pg – red sea -Libya – Syria ok"
+924442,2026-12-29,Fierro,,,,,,,Panamax,BULK,Bauxite,,,,
+924443,2026-12-29,,Stellar Navigation,Stellar Samurai,,,,,Ultramax,BULK,,,,,
+924444,2026-12-29,,,LOPA T,,,,,Handysize,BULK,,,,,"EX 'DL TULIP', SID/BC, LOGGER (NON-FULLY FITTED), DOUBLE HULL, PORTUGAL FLAG, BLT 2012/MAY, SAMJIN-CHINA, CLASS LR"
+924445,2026-12-29,,Oriental Maritime,PAXOS,,,,,Kamsarmax,BULK,GRAINS,,,,"ALT S.KALI 15-18 JAN / ETA E.AUS 21-24 JAN. BHP - OK, LAST CARGO - GRAINS"
+924446,2026-12-29,Le Nickel-sln,,,,,,,Panamax,BULK,Nickel Ore,,,,minimum 3/5 Rightship; Always FIOST and 1 port discharge only
+924447,2026-12-29,Eramet,,,,,,,Panamax,BULK,Mang Ore,,,,"Max 15 years, Geared or gearless, min 3/5 Rightship, Arbitration Paris/French law"
+924448,2026-12-29,,,,,,,,Panamax,BULK,Rapeseeds Meal,,,,SF 56'
+924449,2026-12-29,Eramet,,,,,,,Panamax,BULK,Nickel Ore,,,,
+924450,2026-12-29,Le Nickel-sln,,,,,,,Panamax,BULK,Nickel Ore,,,,minimum 3/5 Rightship
+924451,2026-12-29,Eramet,,,,,,,Panamax,BULK,Lumpy Manganese Ore,,,,"Max 15 years, geared or gearless; min 3/5 Rightship; Arbitration Paris/French law"
+924452,2026-12-29,,Tsakos,Tess,,,,,Kamsarmax,BULK,soyabeans / corn / barley,,,,"with l/c 3-9/1/27 and ETR 4-5/1/27, Safety score 4/5 , GHG: C+, Last 5 cargoes: soyabeans / corn / corn / barley / soyabeans, Looking today for NOPAC RV, AUSSIE RV, or TRIPS TO INDIA"
+924453,2026-12-29,,ORIENTAL MARITIME,FUHANG,,,,,Supramax,BULK,grain,,,,"GRAIN CLEAN, N.ORE OK, STEEL PRODUCTS OK, GOA OK"
+924454,2026-12-29,,ORIENTAL MARITIME,HEILAN AROMA,,,,,Supramax,BULK,,,,,
+924455,2026-12-29,LDC,,,,,,,Panamax,BULK,SBM,,,,SBM OR BEST INTAKE
+924456,2026-12-29,BHF,,,,,,,Panamax,BULK,,,,,
+924457,2026-12-29,,,,,,,,Kamsarmax,BULK,,,,,"CAN CONSIDER BAREBOAT OR BAREBOAT CHARTER CUM DEMISE; ABOUT 2 TO 3 YEARS (FLEXIBLE); WORLDWIDE TRADING REQUIRED EXCEPT SANCTIONED TRADE; VESSEL TO BE LESS THAN 12 YRS OF AGE, SHOULD BE BHP COMPLIANT AND SHOULD HOLD GOOD RIGHT SHIP SAFETY RATING, RIGHTSHIP GHG OF C OR BETTER; VESSEL SHOULD BE ACCEPTABLE AT ALL PORTS; VESSEL TO BE ABLE TO BURN IMO COMPLIANT FUEL AS PER IMO 2020 REGULATION / EECA COMPLIANT; NO PAKISTANI CREW OR OWNERSHIP; NO IRANIAN / RUSSIAN CONNECTION; SHOULD NOT BE INVOLVED/RELATED TO ANY UN/US/EU SANCTIONS; NO DRY-DOCK DURING THE CURRENCY OF THIS C/P EXCEPT IN CASE OF EMERGENCY"
+924458,2026-12-29,,,,,,,,Kamsarmax,BULK,,,,,"2 to 3 years period; TIME CHARTER (CAN CONSIDER BAREBOAT OR BAREBOAT CHARTER CUM DEMISE); WORLDWIDE TRADING REQUIRED EXCEPT SANCTIONED TRADE; VESSEL TO BE LESS THAN 12 YRS OF AGE, SHOULD BE BHP COMPLIANT AND SHOULD HOLD GOOD RIGHT SHIP SAFETY RATING, RIGHTSHIP GHG OF C OR BETTER; VESSEL SHOULD BE ACCEPTABLE AT ALL PORTS; VESSEL TO BE ABLE TO BURN IMO COMPLIANT FUEL AS PER IMO 2020 REGULATION / EECA COMPLIANT; NO PAKISTANI CREW OR OWNERSHIP; NO IRANIAN / RUSSIAN CONNECTION; NO DRY-DOCK DURING THE CURRENCY OF THIS C/P EXCEPT IN CASE OF EMERGENCY"
+924459,2026-12-29,,Starbulk,JY Ocean,,,5/7 month,,Kamsarmax,BULK,grains/alumina/minerals,,,,Aussie grains/alumina ok - minerals ok too
+924460,2026-12-29,,,,,,,,Panamax,BULK,Soda Ash,,,,"Via Bistre only; b/b 115 Х 115 Х 100, UW-1,25; Box hold imperative"
+924461,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,ITALIAN FLAG
+924462,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,"ITALIAN FLAG, 3 HOLDS, TOTAL: 364.662 CBFT, P&I: NORTHSTANDARD, CLASS: RINA"
+924463,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,"ITALIAN FLAG, 3 HOLDS, TOTAL: 364.662 CBFT, P&I: NORTHSTANDARD, CLASS: RINA"
+924464,2026-12-29,,,,,,,,Panamax,BULK,Chemicals,,,,Bagged; can load on anchorage
+924465,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,ITALIAN FLAG
+924466,2026-12-29,,,SEVEN AMARANTA,,,,,Panamax,BULK,,,,,"ITALIAN FLAG, 3 HOLDS, TOTAL: 364.662 CBFT, P&I: NORTHSTANDARD, CLASS: RINA"
+924467,2026-12-29,,ISIK GROUP SHIPPING,ISIK 2,,,,,Mini-Handysize,BULK,,,,,TURKISH FLAG. CLASS : BULGARIAN REGISTER OF SHIPPING. TURK P&I CLUB. FOLDING TYPE HATCH COVERS. BOWTHRUSTER FITTED. ALL ABT WOG.
+924468,2026-12-29,,ISIK GROUP SHIPPING,ISIK 3,,,,,Mini-Handysize,BULK,,,,,"TURKIYE Flag, BULGARIAN REGISTER OF SHIPPING Class, TURKP&I PI. ALL ABT WOG."
+924469,2026-12-29,,ISIK GROUP SHIPPING,ISIK 4,,,,,Mini-Handysize,BULK,,,,,COMOROS FLAG. CLASS : BULGARIAN REGISTER OF SHIPPING. TURK P&I CLUB. PONTOON TYPE HATCH COVERS. ALL ABT WOG.
+924470,2026-12-29,,EXODUS CHARTERING SERVICES,HIROMI,,,,,Panamax,BULK,grain,,,,
+924471,2026-12-29,,EXODUS CHARTERING SERVICES,XIN ZHONG RUI 7,,,,,Mini-Handysize,BULK,,,,,ADA
+924472,2026-12-29,,EXODUS CHARTERING SERVICES,LAN NING 19,,,,,Panamax,BULK,,,,,MPP DG 6.1+8+9
+924473,2026-12-29,,EXODUS CHARTERING SERVICES,LAN NING 17,,,,,Handysize,BULK,,,,,
+924474,2026-12-29,,EXODUS CHARTERING SERVICES,,,,,,Panamax,BULK,,,,,"UNRESTRICTED NAVIGATION, TRADE ROUTE CAN COVER GLOBLE, MPP/ DG CARGO OK"
+924475,2026-12-29,,sera,ARIA,,,,,Handysize,BULK,,,,,
+924476,2026-12-29,SHELL,Celsie Seaways SA,Maran Helios,9761358,W460-470,,,Suezmax,TANK,,CPC,UKC-M,24-29/1,RPTD
+924477,2026-12-29,,,,,,,,Panamax,BULK,Coal,,,,
+924478,2026-12-29,,EXODUS CHARTERING SERVICES,MERIDIAN 9,,,,,Handysize,BULK,,,,,W.W.TRADING
+924479,2026-12-29,,EXODUS CHARTERING SERVICES,SEIYO FORTUNE,,,,,Handysize,BULK,,,,,"EXCL:AUS,EU,US"
+924480,2026-12-29,,EXODUS CHARTERING SERVICES,SEIYO FORTUNE,,,,,Handysize,BULK,,,,,"EXCL:AUS,EU,US"
+924481,2026-12-29,,EXODUS CHARTERING SERVICES,SEIYO GODDESS,,,,,Handysize,BULK,,,,,
+924482,2026-12-29,,EXODUS CHARTERING SERVICES,ROSEMARY I,,,,,Panamax,BULK,,,,,
+924483,2026-12-29,,EXODUS CHARTERING SERVICES,SEIYO TBN,,,,,Panamax,BULK,,,,,LIANYUNGANG - MANILA COLLECT RORO CARGO
+924484,2026-12-29,,EXODUS CHARTERING SERVICES,BAI DE 66,,,,,Panamax,BULK,DECK CGO,,,,"SD,GEARED,BOX,DECK CGO"
+924485,2026-12-29,Petrobras,Henry Tanker Co LLC,Seaways Cape Henry,9727003,322.25-357.25-367.25 ($314k),,,VLCC,TANK,,BRAZIL,EAST-ECI-WCI,29-30/1,
+924486,2026-12-29,,,XING SHUN 56,,,,,Supramax,BULK,,,,,SUPER FLEXIBLE CARGO & TRADING; GOA OK; 2X25 OK; DECK & HATCH LOADING OK; CH2 & 4 CAN EMPTY; CH3 IS STORM HOLD
+924487,2026-12-29,Grain Compass,,,,,,,Supramax,BULK,Grains,,,,dur abt 65 days wog
+924488,2026-12-29,MUR,,,,,,,Panamax,BULK,Fluorspar,,,,"Non-dangerous material; Stowage factor: ABT 0.45-0.6 m3; geared VSL imparative, GRABS at disch port owners account"
+924489,2026-12-29,,EXODUS CHARTERING SERVICES,EAST SUN,,,,,Panamax,BULK,,,,,F.E.A-INDIA
+924490,2026-12-29,,EXODUS CHARTERING SERVICES,CHANG XIN,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924491,2026-12-29,,EXODUS CHARTERING SERVICES,CHANG RONG,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924492,2026-12-29,,EXODUS CHARTERING SERVICES,CHANG YUN,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924493,2026-12-29,,EXODUS CHARTERING SERVICES,EAST SHINE,,,,,Handysize,BULK,,,,,F.E.A-S.E.A
+924494,2026-12-29,,EXODUS CHARTERING SERVICES,WB JOURNEY,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924495,2026-12-29,,EXODUS CHARTERING SERVICES,WB AFFLUENT,,,,,Handysize,BULK,,,,,F.E.A-S.E.A
+924496,2026-12-29,,EXODUS CHARTERING SERVICES,EAST WIND,,,,,Panamax,BULK,grain,,,,F.E.A-INDIA
+924497,2026-12-29,,EXODUS CHARTERING SERVICES,EAST STAR,,,,,Mini-Handysize,BULK,grain,,,,F.E.A-INDIA
+924498,2026-12-29,,EXODUS CHARTERING SERVICES,EAST GLORY,,,,,Handysize,BULK,,,,,F.E.A-INDIA
+924499,2026-12-29,,EXODUS CHARTERING SERVICES,HAI LIN,,,,,Handysize,BULK,,,,,F.E.A-INDIA
+924500,2026-12-29,,EXODUS CHARTERING SERVICES,EAST BLUE,,,,,Handysize,BULK,,,,,F.E.A-INDIA
+924501,2026-12-29,,EXODUS CHARTERING SERVICES,EAST QUEEN,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924502,2026-12-29,,EXODUS CHARTERING SERVICES,JING CHANG,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924503,2026-12-29,,EXODUS CHARTERING SERVICES,WB AMBITION,,,,,Panamax,BULK,,,,,F.E.A-AFRICA
+924504,2026-12-29,,EXODUS CHARTERING SERVICES,WB PROSPECT,,,,,Handysize,BULK,,,,,F.E.A-AFRICA
+924505,2026-12-29,,SONAY SHIPPING,TBN,,,,,Panamax,BULK,grain,,,,
+924506,2026-12-29,,,AFRICAN HHB,,,,,Handysize,BULK,,,,,LIBERIA FLAG - BV CLASS; ADA
+924507,2026-12-29,,,AFRICAN JACARANDA,,,,,Handysize,BULK,,,,,LIBERIA FLAG - NKK CLASS; ADA / WOG
+924508,2026-12-29,Niavigrains,,,,,,,Panamax,BULK,Petcoke,,,,
+924509,2026-12-29,,STELLAR,STELLAR SAMURAI,,,,,Ultramax,BULK,grain,,,,EMPLOYED
+924510,2026-12-29,,STELLAR,STELLAR WARRIOR,,,,,Handymax,BULK,,,,,EMPLOYED
+924511,2026-12-29,,STELLAR,STELLAR INDIGO,,,,,Handymax,BULK,grain,,,,EMPLOYED
+924512,2026-12-29,,STELLAR,STELLAR RIONI,,,,,Handymax,BULK,grain,,,,EMPLOYED
+924513,2026-12-29,,STELLAR,STELLAR ISABELA,,,,,Handymax,BULK,grain,,,,EMPLOYED
+924514,2026-12-29,,STELLAR,STELLAR ARAGVI,,,,,Handysize,BULK,grain,,,,EMPLOYED
+924515,2026-12-29,,STELLAR,STELLAR ONTARIO,,,,,Handysize,BULK,grain,,,,EMPLOYED
+924516,2026-12-29,,Zygos Shipping & Trading,RIGHT COURSE,,,,,Handysize,BULK,,,,,DIRECT/CLOSE
+924517,2026-12-29,Fierro,,,,,,,Panamax,BULK,Wheat Flour,,,,"sf abt 56', Geared Prefer OpenHatchBoxShaped"
+924518,2026-12-29,,,STELLAR WARRIOR,,,,,Handymax,BULK,,,,,EMPLOYED
+924519,2026-12-29,,,STELLAR INDIGO,,,,,Handymax,BULK,,,,,EMPLOYED
+924520,2026-12-29,,,STELLAR RIONI,,,,,Handymax,BULK,,,,,EMPLOYED
+924521,2026-12-29,,,STELLAR ISABELA,,,,,Handymax,BULK,,,,,EMPLOYED
+924522,2026-12-29,,,STELLAR ARAGVI,,,,,Handysize,BULK,,,,,EMPLOYED
+924523,2026-12-29,,,STELLAR ONTARIO,,,,,Handysize,BULK,,,,,EMPLOYED
+924524,2026-12-29,,SOLAR GULF SHIPPING,Rostrum,,,,,Handymax,BULK,,,,,"alternatively 01-02 january 2027 Gibraltar; alternatively 03-04 january 2027 N.Spain; alternatively 05-08 january 2027 ARAG - BALTIC Sea, Vessel is suitable for grab discharge"
+924525,2026-12-29,,STX GREEN LOGIS,T CLEVER,,,,,Handymax,BULK,"STEEL, PETCOKE",,,,LAST CGOS : STEEL(CURRENT) - PETCOKE - PETCOKE - PETCOKE - STEEL; HRC 25MT X 2 TIERS OK
+924526,2026-12-29,Novamarine Carriers Lugano,,,,,,,Panamax,BULK,Grain Products,,,,
+924527,2026-12-29,,Selena Shipping,,,,,,Panamax,BULK,GENS/ BAGS/ HEAVY COILS/ FERTS/ BULK CARGO,,,,EXCLUSIVE TONNAGE
+924528,2026-12-29,Pillos,,,,,,,Panamax,BULK,,,,,GEARED
