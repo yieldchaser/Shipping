@@ -302,7 +302,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
 - **Coverage Span:** `2018-09-16` to `2026-12-23`
 - **Latest Ingested Document:** `2026-12-23_suezmax_0091b388.md` (Status: **CURRENT (6d)**)
-- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
+- **Sample Ingested Report (Corpus):** [`2026-12-23_vlcc_5d1a4b59.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-23_vlcc_5d1a4b59.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,854 Native Markdown files
 - **Extracted Markdown Dossiers:** 4,864 Markdown files
@@ -477,7 +477,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-28`
-- **Latest Ingested Document:** `2026-12-28_mmi-daily-iron-ore-index-report-december-28-2026_mmi-daily-iron-ore-report-for-28th-d_d7acfc7d4fc2.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-28_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-28th-December-2026.md)
 - **Raw Corpus Inventory:** 3,640 PDFs
@@ -541,7 +541,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/breakwave`](../data/extracted/md/breakwave)
 - **Publication Cadence:** Weekly (Tuesday) & Daily Insights (Expected day: Tuesday / Daily)
 - **Coverage Span:** `2018-07-03` to `2026-12-22`
-- **Latest Ingested Document:** `2026-12-22_big-picture-a-festive-poem-2026-the-year-freight-defied-gravity.html` (Status: **CURRENT (7d)**)
+- **Latest Ingested Document:** `2026-12-22_Breakwave_Dry_Bulk.pdf` (Status: **CURRENT (7d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_Breakwave_Tankers.pdf`](../corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-15_Breakwave_Tankers.md`](../data/extracted/md/breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.md)
 - **Raw Corpus Inventory:** 318 PDFs, 3,336 HTML files, 15,288 Images, 3,307 Native Markdown files
@@ -660,7 +660,7 @@ Drewry AIS reports are organized into 10 distinct vessel sectors, each with dedi
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/baltic`](../data/extracted/md/baltic)
 - **Publication Cadence:** Weekly (Friday) (Expected day: Friday)
 - **Coverage Span:** `2015-01-09` to `2026-12-18`
-- **Latest Ingested Document:** `2026-12-18_W51_tanker-report-week-51_tanker.html` (Status: **DUE (11d, cadence weekly)**)
+- **Latest Ingested Document:** `2026-12-18_W51_gas-report-week-51_gas.html` (Status: **DUE (11d, cadence weekly)**)
 - **Sample Ingested Report (Corpus):** [`2026_tanker-report-week-9_tanker.html`](../corpus/08-baltic/tanker/2026/2026_tanker-report-week-9_tanker.html)
 - **Sample Extracted Markdown (Digest):** [`2026_tanker-report-week-9_tanker.md`](../data/extracted/md/baltic/tanker/2026/2026_tanker-report-week-9_tanker.md)
 - **Raw Corpus Inventory:** 3,104 HTML files, 2,284 Native Markdown files
