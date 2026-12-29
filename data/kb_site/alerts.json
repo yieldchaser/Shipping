@@ -1,24 +1,25 @@
 {
- "generated_utc": "2026-12-28 14:02:25.026096",
+ "generated_utc": "2026-12-29 13:24:30.595641",
  "schema": "alerts_v1",
  "note": "Alert detectors: cycle zone/prob changes; wording-shift lexicon+mined+decision+tfidf; sentiment extremity & dispersion; sentiment/rate divergence. Sentiment series are still partially built by W1; where the LLM tone series has <26 weeks the lexicon proxy feeds the detectors and the source is reported per alert.",
  "counts": {
-  "total": 9,
+  "total": 10,
   "by_type": {
    "cycle_prob_cross": 4,
    "wording_shift_mined": 3,
+   "wording_shift": 1,
    "sentiment_extremity": 1,
    "dispersion_spike": 1
   },
   "by_segment": {
    "all_shipping": 1,
-   "panamax": 1,
+   "panamax": 2,
    "supramax": 1,
    "vlgc": 1,
    "capesize": 1,
    "vlcc": 2,
    "mr_clean": 1,
-   "handysize": 1
+   "container": 1
   }
  },
  "sentiment_leads": {
@@ -39,10 +40,10 @@
    "read": "weak / no clear lead-lag"
   },
   "supramax": {
-   "rho_tone_vs_fwd13w": 0.014,
-   "rho_tone_vs_cur13w": -0.083,
+   "rho_tone_vs_fwd13w": 0.017,
+   "rho_tone_vs_cur13w": -0.08,
    "best_lag_weeks": -4,
-   "best_rho": -0.064,
+   "best_rho": -0.063,
    "n_weeks": 560,
    "read": "weak / no clear lead-lag"
   },
@@ -55,10 +56,10 @@
    "read": "weak / no clear lead-lag"
   },
   "vlcc": {
-   "rho_tone_vs_fwd13w": 0.051,
-   "rho_tone_vs_cur13w": -0.163,
+   "rho_tone_vs_fwd13w": 0.054,
+   "rho_tone_vs_cur13w": -0.164,
    "best_lag_weeks": 1,
-   "best_rho": 0.079,
+   "best_rho": 0.081,
    "n_weeks": 420,
    "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
   },
@@ -71,10 +72,10 @@
    "read": "tone is coincident-but-contrarian (mirrors rate momentum, opposite sign)"
   },
   "aframax": {
-   "rho_tone_vs_fwd13w": 0.143,
-   "rho_tone_vs_cur13w": -0.232,
+   "rho_tone_vs_fwd13w": 0.142,
+   "rho_tone_vs_cur13w": -0.234,
    "best_lag_weeks": -1,
-   "best_rho": 0.159,
+   "best_rho": 0.16,
    "n_weeks": 419,
    "read": "tone leads/confirms forward 13w returns"
   },
@@ -428,37 +429,37 @@
    "trough_phrases": [
     {
      "phrase": "remained steady",
-     "log_odds": 2.19,
+     "log_odds": 2.2,
      "n_trough": 10,
      "n_peak": 0
     },
     {
      "phrase": "market sentiment",
-     "log_odds": 1.93,
+     "log_odds": 1.94,
      "n_trough": 16,
      "n_peak": 1
     },
     {
      "phrase": "steady europe",
-     "log_odds": 1.73,
+     "log_odds": 1.75,
      "n_trough": 6,
      "n_peak": 0
     },
     {
      "phrase": "remains uncertain",
-     "log_odds": 1.73,
+     "log_odds": 1.75,
      "n_trough": 13,
      "n_peak": 1
     },
     {
      "phrase": "gain momentum",
-     "log_odds": 1.58,
+     "log_odds": 1.59,
      "n_trough": 5,
      "n_peak": 0
     },
     {
      "phrase": "almost steady",
-     "log_odds": 1.58,
+     "log_odds": 1.59,
      "n_trough": 5,
      "n_peak": 0
     }
@@ -466,37 +467,37 @@
    "peak_phrases": [
     {
      "phrase": "upward momentum",
-     "log_odds": 2.29,
+     "log_odds": 2.28,
      "n_peak": 7,
      "n_trough": 0
     },
     {
      "phrase": "firm footing",
-     "log_odds": 2.16,
+     "log_odds": 2.15,
      "n_peak": 6,
      "n_trough": 0
     },
     {
      "phrase": "softer note",
-     "log_odds": 2.0,
+     "log_odds": 1.99,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "support sentiment",
-     "log_odds": 2.0,
+     "log_odds": 1.99,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "gradually tightening",
-     "log_odds": 2.0,
+     "log_odds": 1.99,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "firm vlcc",
-     "log_odds": 2.0,
+     "log_odds": 1.99,
      "n_peak": 5,
      "n_trough": 0
     }
@@ -506,37 +507,37 @@
    "trough_phrases": [
     {
      "phrase": "positive sentiment",
-     "log_odds": 1.91,
+     "log_odds": 1.89,
      "n_trough": 4,
      "n_peak": 0
     },
     {
      "phrase": "upside potential",
-     "log_odds": 1.91,
+     "log_odds": 1.89,
      "n_trough": 4,
      "n_peak": 0
     },
     {
      "phrase": "possible upside",
-     "log_odds": 1.68,
+     "log_odds": 1.66,
      "n_trough": 3,
      "n_peak": 0
     },
     {
      "phrase": "steady enquiry",
-     "log_odds": 1.68,
+     "log_odds": 1.66,
      "n_trough": 7,
      "n_peak": 1
     },
     {
      "phrase": "some upside",
-     "log_odds": 1.68,
+     "log_odds": 1.66,
      "n_trough": 3,
      "n_peak": 0
     },
     {
      "phrase": "marginally improved",
-     "log_odds": 1.68,
+     "log_odds": 1.66,
      "n_trough": 3,
      "n_peak": 0
     }
@@ -544,37 +545,37 @@
    "peak_phrases": [
     {
      "phrase": "hold back",
-     "log_odds": 1.49,
+     "log_odds": 1.52,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "more balanced",
-     "log_odds": 1.49,
+     "log_odds": 1.52,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "aframax floor",
-     "log_odds": 1.49,
+     "log_odds": 1.52,
      "n_peak": 5,
      "n_trough": 0
     },
     {
      "phrase": "very firm",
-     "log_odds": 1.31,
+     "log_odds": 1.33,
      "n_peak": 4,
      "n_trough": 0
     },
     {
      "phrase": "market eased",
-     "log_odds": 1.31,
+     "log_odds": 1.33,
      "n_peak": 4,
      "n_trough": 0
     },
     {
      "phrase": "rates surge",
-     "log_odds": 1.31,
+     "log_odds": 1.33,
      "n_peak": 4,
      "n_trough": 0
     }
@@ -947,30 +948,28 @@
    "links": []
   },
   {
-   "id": "b-capesize-2026-12-24-mined-trough",
+   "id": "b-capesize-2026-12-28-mined-trough",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "capesize",
-   "as_of": "2026-12-24",
+   "as_of": "2026-12-28",
    "title": "Capesize units hit mined 'trough' phrases",
-   "detail": "3 recent unit(s) contain a phrase the cycle model associates with trough turns: 'routes improved'; 'downward correction'; 'also softer'",
+   "detail": "2 recent unit(s) contain a phrase the cycle model associates with trough turns: 'routes improved'; 'downward correction'; 'also softer'",
    "evidence": [
-    "[market sentiment] ... finish the week at $45,558, reflecting a broadly improving market sentiment. in the pacific, c5 strengthened from the mid-$15s to the high-$16s by thursday. although the initial s...",
     "[market sentiment] ...as we near the end of 2026, spot market sentiment remains strong in all regions with spot levels close to 50k/day on average. australia sees a full house...",
     "[market sentiment] ...as we near the end of 2026, spot market sentiment remains strong in all regions, with spot levels close to usd 50k/day on average. australia sees a full ..."
    ],
    "links": [
-    "baltic/dry/2026/2026-11-27_W48_bulk-report-week-48_dry.md",
     "fearnleys_api:f2ab9681-d2d7-452c-a705-78d73f84f402",
     "fearnleys/2026/fearnleys_24_12_2026_fearnleys_week_52_2026.md"
    ]
   },
   {
-   "id": "b-vlcc-2026-12-24-mined-peak",
+   "id": "b-vlcc-2026-12-28-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "vlcc",
-   "as_of": "2026-12-24",
+   "as_of": "2026-12-28",
    "title": "VLCC units hit mined 'peak' phrases",
    "detail": "5 recent unit(s) contain a phrase the cycle model associates with peak turns: 'upward momentum'; 'firm footing'; 'softer note'",
    "evidence": [
@@ -985,11 +984,11 @@
    ]
   },
   {
-   "id": "b-mr_clean-2026-12-22-mined-peak",
+   "id": "b-mr_clean-2026-12-28-mined-peak",
    "type": "wording_shift_mined",
    "severity": "medium",
    "segment": "mr_clean",
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-28",
    "title": "MR/LR1 units hit mined 'peak' phrases",
    "detail": "4 recent unit(s) contain a phrase the cycle model associates with peak turns: 'softer sentiment'; 'remain tight'; 'remains firm'",
    "evidence": [
@@ -1004,29 +1003,48 @@
    ]
   },
   {
-   "id": "c-handysize-2026-12-19/2026-12-25-extreme",
+   "id": "b-container-2026-12-28-peak",
+   "type": "wording_shift",
+   "severity": "high",
+   "segment": "container",
+   "as_of": "2026-12-28",
+   "title": "Containers broker wording shifted toward 'peak/top/overheated' family",
+   "detail": "share of recent units (last 4w) 25% vs 8% in the prior 12w (n=24 recent).",
+   "evidence": [
+    "ctations surrounding potential U.S. tariff shifts initially stretched out shipping activity, yet cooling spot demand has since pulled rates lower, prompting carriers to prepare add",
+    "es were a mix over the last week, with carriers introducing peak season charges on some routes and some trades lanes continuing a gradual decline in rates. The FBX Weighted Average",
+    "es have not moved a great deal over the past week, although peak season surcharges are expected to kick in in mid-December."
+   ],
+   "links": [
+    "star_asia/2026/star_asia_2026_W49_Market-Report-Week-49.md",
+    "baltic/container/2026/2026-12-04_W49_container-report-week-49_container.md",
+    "baltic/container/2026/2026-12-11_W50_container-report-week-50_container.md"
+   ]
+  },
+  {
+   "id": "c-panamax-2026-12-26/2027-01-01-extreme",
    "type": "sentiment_extremity",
    "severity": "medium",
-   "segment": "handysize",
-   "as_of": "2026-12-19/2026-12-25",
-   "title": "Handysize sentiment at bullish extreme",
-   "detail": "weekly lexicon_proxy tone 0.12 sits at 95th percentile of its own history.",
+   "segment": "panamax",
+   "as_of": "2026-12-26/2027-01-01",
+   "title": "Panamax sentiment at bullish extreme",
+   "detail": "weekly lexicon_proxy tone 1.00 sits at 99th percentile of its own history.",
    "evidence": [
-    "lexicon_proxy tone percentile 95",
+    "lexicon_proxy tone percentile 99",
     "series source lexicon_proxy"
    ],
    "links": []
   },
   {
-   "id": "c-vlcc-2026-12-19/2026-12-25-disp",
+   "id": "c-vlcc-2026-12-26/2027-01-01-disp",
    "type": "dispersion_spike",
    "severity": "medium",
    "segment": "vlcc",
-   "as_of": "2026-12-19/2026-12-25",
+   "as_of": "2026-12-26/2027-01-01",
    "title": "VLCC cross-broker dispersion spike",
-   "detail": "weekly dispersion 0.54 vs trailing median 0.21 (>=2x).",
+   "detail": "weekly dispersion 1.00 vs trailing median 0.22 (>=2x).",
    "evidence": [
-    "dispersion 0.54 vs median 0.21"
+    "dispersion 1.00 vs median 0.22"
    ],
    "links": []
   }
