@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3031,
-      "untracked_bytes": 2297567518
+      "untracked_files": 3033,
+      "untracked_bytes": 2298061607
     },
     {
       "path": "corpus/02-hellenic",
@@ -47,6 +47,11 @@
     }
   ],
   "entries": [
+    {
+      "path": "corpus/01-brokers/_digests/fearnleys/2026/fearnleys_31_12_2026_fearnleys_week_53_2026.md",
+      "bytes": 10222,
+      "sha256": "b065bc23be79b4a2bddc9b3ee7ed8bcb4fb8fc2c36548cb899e693a60d82d572"
+    },
     {
       "path": "corpus/01-brokers/advanced_shipping/2021/advanced_shipping_2021_W26_ADVANCED-MARKET-REPORT-WEEK-26.pdf",
       "bytes": 1101849,
@@ -6981,6 +6986,11 @@
       "path": "corpus/01-brokers/fearnleys/2026/fearnleys_24_09_2026_fearnleys_week_39_2026.pdf",
       "bytes": 461492,
       "sha256": "24614954d9ec6b5e92654319bd404e9d99c74145e15555bdf1b76d301a2f8dac"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/2026/fearnleys_31_12_2026_fearnleys_week_53_2026.pdf",
+      "bytes": 483867,
+      "sha256": "a309ebc13b94aedeadb6947803e93aa92dbfdab59ad425d8356c5d4e92b85001"
     },
     {
       "path": "corpus/01-brokers/fearnleys/voice/aframax/2026/2026-10-07_aframax_24aedf3f.md",
