@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 15:21:36Z",
+  "updated_at": "2026-12-30 17:20:58Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -851,7 +851,7 @@
     {
       "file": "athenian_indicative_demolition_series.csv",
       "target_metric": "Athenian Indicative Demolition",
-      "rows": 3184,
+      "rows": 3196,
       "columns": [
         "issue_date",
         "report_week",
@@ -881,7 +881,7 @@
     {
       "file": "athenian_yearly_demolition_volume_series.csv",
       "target_metric": "Athenian Yearly Demolition Volume",
-      "rows": 4234,
+      "rows": 4250,
       "columns": [
         "issue_date",
         "report_week",
@@ -1214,7 +1214,7 @@
     {
       "file": "breakwave_insights_metadata.csv",
       "target_metric": "Breakwave Insights articles catalog, image references, tags, and full text metadata",
-      "rows": 3307,
+      "rows": 3309,
       "columns": [
         "issue_date",
         "year",
@@ -2191,7 +2191,7 @@
     {
       "file": "hellenic_iron_ore_commentary_series.csv",
       "target_metric": "Hellenic Iron Ore Commentary",
-      "rows": 1247,
+      "rows": 1248,
       "columns": [
         "\ufeffissue_date",
         "commentary",
@@ -2202,7 +2202,7 @@
     {
       "file": "hellenic_iron_ore_daily_series.csv",
       "target_metric": "Daily iron ore spot, futures (DCE, SGX), steel benchmarks",
-      "rows": 1239,
+      "rows": 1240,
       "columns": [
         "date",
         "year",
@@ -2246,7 +2246,7 @@
     {
       "file": "hellenic_iron_ore_pdf_averages_series.csv",
       "target_metric": "MMi Daily Iron Ore weekly/monthly brand price averages & historical benchmarks",
-      "rows": 12054,
+      "rows": 12059,
       "columns": [
         "date",
         "year",
@@ -2286,7 +2286,7 @@
     {
       "file": "hellenic_iron_ore_pdf_brands_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Brands",
-      "rows": 33402,
+      "rows": 33422,
       "columns": [
         "date",
         "year",
@@ -2305,7 +2305,7 @@
     {
       "file": "hellenic_iron_ore_pdf_dashboard_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Dashboard",
-      "rows": 18356,
+      "rows": 18363,
       "columns": [
         "date",
         "year",
@@ -2361,7 +2361,7 @@
     {
       "file": "hellenic_iron_ore_pdf_futures_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Futures",
-      "rows": 2469,
+      "rows": 2471,
       "columns": [
         "date",
         "year",
@@ -2425,7 +2425,7 @@
     {
       "file": "hellenic_iron_ore_pdf_indices_series.csv",
       "target_metric": "Hellenic Iron Ore Pdf Indices",
-      "rows": 11883,
+      "rows": 11888,
       "columns": [
         "date",
         "year",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 721879,
+  "total_master_stacked_rows": 721950,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 721879,
+  "total_stacked_rows": 721950,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 722184,
+  "total_rows_extracted": 722255,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 615,
     "advanced_shipping_demolition_series.csv": 2104,
@@ -3963,9 +3963,9 @@
     "affinity_tce_series.csv": 4248,
     "agora_indicators_series.csv": 10425,
     "athenian_historical_demolition_prices_series.csv": 240,
-    "athenian_indicative_demolition_series.csv": 3184,
+    "athenian_indicative_demolition_series.csv": 3196,
     "athenian_market_commentary_series.csv": 6,
-    "athenian_yearly_demolition_volume_series.csv": 4234,
+    "athenian_yearly_demolition_volume_series.csv": 4250,
     "baltic_ncfi_series.csv": 2080,
     "baltic_reports_metadata.csv": 2285,
     "bancosta_commodities_series.csv": 8816,
@@ -3983,7 +3983,7 @@
     "best_oasis_exchange_rates_series.csv": 180,
     "best_oasis_market_commentary_series.csv": 1088,
     "breakwave_fundamentals_series.csv": 3482,
-    "breakwave_insights_metadata.csv": 3307,
+    "breakwave_insights_metadata.csv": 3309,
     "carriers_bda_series.csv": 426,
     "carriers_bspa_series.csv": 871,
     "carriers_demolition_series.csv": 175,
@@ -4029,18 +4029,18 @@
     "hellenic_capesize_c3_c5_series.csv": 1164,
     "hellenic_gms_demolition_series.csv": 1132,
     "hellenic_gms_port_positions_series.csv": 3065,
-    "hellenic_iron_ore_commentary_series.csv": 1247,
-    "hellenic_iron_ore_daily_series.csv": 1239,
-    "hellenic_iron_ore_pdf_averages_series.csv": 12054,
+    "hellenic_iron_ore_commentary_series.csv": 1248,
+    "hellenic_iron_ore_daily_series.csv": 1240,
+    "hellenic_iron_ore_pdf_averages_series.csv": 12059,
     "hellenic_iron_ore_pdf_brand_specs_series.csv": 32564,
-    "hellenic_iron_ore_pdf_brands_series.csv": 33402,
-    "hellenic_iron_ore_pdf_dashboard_series.csv": 18356,
+    "hellenic_iron_ore_pdf_brands_series.csv": 33422,
+    "hellenic_iron_ore_pdf_dashboard_series.csv": 18363,
     "hellenic_iron_ore_pdf_domestic_concentrate_series.csv": 5820,
     "hellenic_iron_ore_pdf_freight_rates_series.csv": 22781,
-    "hellenic_iron_ore_pdf_futures_series.csv": 2469,
+    "hellenic_iron_ore_pdf_futures_series.csv": 2471,
     "hellenic_iron_ore_pdf_import_volumes_series.csv": 21561,
     "hellenic_iron_ore_pdf_index_comparisons_series.csv": 14826,
-    "hellenic_iron_ore_pdf_indices_series.csv": 11883,
+    "hellenic_iron_ore_pdf_indices_series.csv": 11888,
     "hellenic_iron_ore_pdf_normalisations_series.csv": 28990,
     "hellenic_iron_ore_pdf_port_differentials_series.csv": 18672,
     "hellenic_iron_ore_pdf_port_inventories_series.csv": 6984,
