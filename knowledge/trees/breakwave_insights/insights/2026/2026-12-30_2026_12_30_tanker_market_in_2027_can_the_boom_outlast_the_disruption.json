@@ -1,0 +1,62 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-30_2026_12_30_tanker_market_in_2027_can_the_boom_outlast_the_disruption__root",
+  "doc_id": "breakwave_insights_insights_2026-12-30_2026_12_30_tanker_market_in_2027_can_the_boom_outlast_the_disruption",
+  "parent_id": null,
+  "title": "Tanker Market in 2027: Can the Boom Outlast the Disruption?",
+  "section_path": [
+    "Tanker Market in 2027: Can the Boom Outlast the Disruption?"
+  ],
+  "section_path_text": "Tanker Market in 2027: Can the Boom Outlast the Disruption?",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nBy Panagiota Kinti\nFew would have predicted at the beginning of 2026 that a major disruption to global oil trade would lead to record tanker earnings. Yet Arabian Gulf-China VLCC earnings exceeded $1 million/day in October, compared with an average of approximately $57,000/day in 2025, despite a significant decline in crude cargo volumes. The explanation lies in how oil was transported rather than how much oil was transported.",
+  "keywords": [
+    "vlcc",
+    "china",
+    "atlantic",
+    "meg",
+    "crude_oil",
+    "could",
+    "crude",
+    "day",
+    "fleet",
+    "approximately",
+    "earnings",
+    "how"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 486,
+  "source_path": "reports/breakwave/2026/2026-12-30_tanker-market-in-2027-can-the-boom-outlast-the-disruption.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/30/tanker-market-in-2027-can-the-boom-outlast-the-disruption",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-30_2026_12_30_tanker_market_in_2027_can_the_boom_outlast_the_disruption__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-30_2026_12_30_tanker_market_in_2027_can_the_boom_outlast_the_disruption",
+      "parent_id": "breakwave_insights_insights_2026-12-30_2026_12_30_tanker_market_in_2027_can_the_boom_outlast_the_disruption__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "By Panagiota Kinti\nFew would have predicted at the beginning of 2026 that a major disruption to global oil trade would lead to record tanker earnings. Yet Arabian Gulf-China VLCC earnings exceeded $1 million/day in October, compared with an average of approximately $57,000/day in 2025, despite a significant decline in crude cargo volumes.",
+      "keywords": [
+        "vlcc",
+        "china",
+        "atlantic",
+        "meg",
+        "crude_oil",
+        "could",
+        "crude",
+        "day"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 484,
+      "section_type": null,
+      "children": []
+    }
+  ]
+}

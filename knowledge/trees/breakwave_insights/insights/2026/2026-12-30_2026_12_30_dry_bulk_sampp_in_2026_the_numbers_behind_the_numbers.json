@@ -1,0 +1,90 @@
+{
+  "node_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers__root",
+  "doc_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers",
+  "parent_id": null,
+  "title": "Dry Bulk S&P in 2026: The Numbers Behind the Numbers",
+  "section_path": [
+    "Dry Bulk S&P in 2026: The Numbers Behind the Numbers"
+  ],
+  "section_path_text": "Dry Bulk S&P in 2026: The Numbers Behind the Numbers",
+  "level": 0,
+  "ordinal": 0,
+  "summary": "Main\nImage reference: assets/2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg\nBy Eirini Diamantara & Dimitris Roumeliotis\nTwenty-three additional vessel sales hardly seem enough to define a year in the dry bulk secondhand market. Yet, behind this relatively modest increase lies a much more interesting story. With 798 bulk carriers of 10,000 DWT and above changing hands in 2026 to date, against 775 during the corresponding period of 2025, the real significance of this year's investment activity lies less in the volume of transactions and more in the changing composition of the assets being traded.",
+  "keywords": [
+    "panamax",
+    "supramax",
+    "handysize",
+    "china",
+    "japan",
+    "sales",
+    "vessels",
+    "asset",
+    "activity",
+    "against",
+    "transactions",
+    "year"
+  ],
+  "page_start": null,
+  "page_end": null,
+  "token_count": 1410,
+  "source_path": "reports/breakwave/2026/2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers.html",
+  "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/30/dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers",
+  "children": [
+    {
+      "node_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers__s01_main",
+      "doc_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers",
+      "parent_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers__root",
+      "title": "Main",
+      "section_path": [
+        "Main"
+      ],
+      "section_path_text": "Main",
+      "level": 1,
+      "ordinal": 1,
+      "summary": "Image reference: assets/2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg\nBy Eirini Diamantara & Dimitris Roumeliotis\nTwenty-three additional vessel sales hardly seem enough to define a year in the dry bulk secondhand market. Yet, behind this relatively modest increase lies a much more interesting story.",
+      "keywords": [
+        "panamax",
+        "supramax",
+        "handysize",
+        "china",
+        "japan",
+        "sales",
+        "vessels",
+        "activity"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 886,
+      "section_type": null,
+      "children": []
+    },
+    {
+      "node_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers__s02_linked_asset_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers_img_unsplash_image_dafwp535n0_5083529355a8_jpg",
+      "doc_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers",
+      "parent_id": "breakwave_insights_insights_2026-12-30_2026_12_30_dry_bulk_sampp_in_2026_the_numbers_behind_the_numbers__root",
+      "title": "Linked asset: 2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg",
+      "section_path": [
+        "Linked asset: 2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg"
+      ],
+      "section_path_text": "Linked asset: 2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg",
+      "level": 1,
+      "ordinal": 2,
+      "summary": "Source asset: reports/breakwave/2026/assets/2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg\n\nLinked image asset: 2026-12-30_dry-bulk-sampp-in-2026-the-numbers-behind-the-numbers_img_unsplash-image-dafwp535n0_5083529355a8.jpg\n\nImage metadata: JPEG 2500x1669 mode=RGB\n\nOCR text:\nee; iF ey te ee - pine\ncant ee ae See a] * 1\n: yen pe pee na\nofl a ap Se airs 4/=-) . a LE i\nleh ae Ae\n- - =e etn, =r\na eet is = ies: Sl MS ae _\na --- i ee ty oe yl\na i.",
+      "keywords": [
+        "see",
+        "asset",
+        "image",
+        "aes",
+        "ail",
+        "airs",
+        "anes",
+        "bes"
+      ],
+      "page_start": null,
+      "page_end": null,
+      "token_count": 475,
+      "section_type": "linked_image_asset",
+      "children": []
+    }
+  ]
+}
