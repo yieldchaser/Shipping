@@ -27,8 +27,8 @@
     },
     {
       "path": "corpus/06-drewry",
-      "untracked_files": 288,
-      "untracked_bytes": 547682493
+      "untracked_files": 289,
+      "untracked_bytes": 547685047
     },
     {
       "path": "corpus/07-signal",
@@ -42401,6 +42401,11 @@
       "path": "corpus/06-drewry/ais/Drewry_AIS_Product_LR2_Week39_2026.pdf",
       "bytes": 1692736,
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
+    },
+    {
+      "path": "corpus/06-drewry/opinions/2026/2026-12-30_drewry-maritime-equity-indices-30-december-2026.md",
+      "bytes": 2554,
+      "sha256": "8293b046948459da3ef6c3b2cd63a43d86da114a28a89e456490f4d4652b5868"
     },
     {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
