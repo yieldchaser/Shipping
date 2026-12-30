@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-30",
-  "red_publishers": 0,
+  "red_publishers": 1,
   "publishers": [
     {
       "publisher": "Advanced Shipping & Trading",
@@ -163,38 +163,6 @@
       "overall": "GREEN"
     },
     {
-      "publisher": "Breakwave Advisors",
-      "category_id": "breakwave",
-      "frequency": "Daily / Bi-weekly",
-      "status": "DUE (8d, cadence daily / bi-weekly)",
-      "days_ago": 8,
-      "latest_raw_date": "2026-12-22",
-      "latest_md_date": "2026-12-22",
-      "stages": {
-        "fetched": {
-          "state": "GREEN",
-          "detail": "no fixed-cadence gate",
-          "extra": "Daily / Bi-weekly"
-        },
-        "parsed": {
-          "state": "GREEN",
-          "detail": "newest MD 2026-12-22 (8d)",
-          "extra": "cadence Daily / Bi-weekly"
-        },
-        "tables": {
-          "state": "GREEN",
-          "detail": "text-only source (12% of recent MDs print tables)",
-          "extra": "40 recent MDs, not tables-gated"
-        },
-        "series": {
-          "state": "GREEN",
-          "detail": "breakwave_fundamentals_series: 2026-12-22",
-          "extra": "1 series ok"
-        }
-      },
-      "overall": "GREEN"
-    },
-    {
       "publisher": "Carriers Chartering (General Broker)",
       "category_id": "broker_carriers",
       "frequency": "Weekly",
@@ -326,10 +294,10 @@
       "publisher": "Fearnleys Broker Voice (Hasura Desk Feeds)",
       "category_id": "broker_fearnleys_voice",
       "frequency": "Weekly",
-      "status": "CURRENT (7d)",
-      "days_ago": 7,
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
       "latest_raw_date": "",
-      "latest_md_date": "2026-12-23",
+      "latest_md_date": "2026-12-30",
       "stages": {
         "fetched": {
           "state": "GREEN",
@@ -338,7 +306,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-23 (7d)",
+          "detail": "newest MD 2026-12-30 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -370,7 +338,7 @@
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-24 (6d)",
+          "detail": "newest MD 2026-12-30 (0d)",
           "extra": "cadence Weekly"
         },
         "tables": {
@@ -454,25 +422,25 @@
       "publisher": "Hellenic: Demolition Market",
       "category_id": "hellenic_demolition",
       "frequency": "Weekly",
-      "status": "CURRENT (3d)",
-      "days_ago": 3,
-      "latest_raw_date": "2026-12-27",
-      "latest_md_date": "2026-12-26",
+      "status": "CURRENT (1d)",
+      "days_ago": 1,
+      "latest_raw_date": "2026-12-29",
+      "latest_md_date": "2026-12-27",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-27 (3d)",
+          "detail": "newest raw 2026-12-29 (1d)",
           "extra": "cadence Weekly"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-26 (4d)",
+          "detail": "newest MD 2026-12-29 (1d)",
           "extra": "cadence Weekly"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-26_best-oasis-weekly-recycling-market-report-25-december-2026_weekly-ship-recycling-report-19-dece_be99061792e6.md, 40 recent MDs"
+          "extra": "2026-12-29_athenian-shipbrokers-s-a-demolition-quic_Week_52_Athenian_Demolition_Report_2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
@@ -518,29 +486,29 @@
       "publisher": "Hellenic: Iron Ore (MMI & SMM Daily)",
       "category_id": "hellenic_iron_ore",
       "frequency": "Daily",
-      "status": "CURRENT (1d)",
-      "days_ago": 1,
-      "latest_raw_date": "2026-12-29",
-      "latest_md_date": "2026-12-29",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-30",
+      "latest_md_date": "2026-12-30",
       "stages": {
         "fetched": {
           "state": "GREEN",
-          "detail": "newest raw 2026-12-29 (1d)",
+          "detail": "newest raw 2026-12-30 (0d)",
           "extra": "cadence Daily"
         },
         "parsed": {
           "state": "GREEN",
-          "detail": "newest MD 2026-12-29 (1d)",
+          "detail": "newest MD 2026-12-30 (0d)",
           "extra": "cadence Daily"
         },
         "tables": {
           "state": "GREEN",
           "detail": "newest MD prints its tables (100% recent)",
-          "extra": "2026-12-29_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-29th-December-2026.md, 40 recent MDs"
+          "extra": "2026-12-30_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-30th-December-2026.md, 40 recent MDs"
         },
         "series": {
           "state": "GREEN",
-          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-29; hellenic_iron_ore_daily_series: 2026-12-29; hellenic_iron_ore_pdf_averages_series: 2026-12-29; +17 more",
+          "detail": "hellenic_capesize_c3_c5_series: 2026-09-11; hellenic_iron_ore_commentary_series: 2026-12-30; hellenic_iron_ore_daily_series: 2026-12-30; hellenic_iron_ore_pdf_averages_series: 2026-12-30; +17 more",
           "extra": "21 series ok"
         }
       },
@@ -1025,6 +993,38 @@
         }
       },
       "overall": "GREEN"
+    },
+    {
+      "publisher": "Breakwave Advisors",
+      "category_id": "breakwave",
+      "frequency": "Daily / Bi-weekly",
+      "status": "CURRENT (0d)",
+      "days_ago": 0,
+      "latest_raw_date": "2026-12-30",
+      "latest_md_date": "2026-12-30",
+      "stages": {
+        "fetched": {
+          "state": "GREEN",
+          "detail": "no fixed-cadence gate",
+          "extra": "Daily / Bi-weekly"
+        },
+        "parsed": {
+          "state": "GREEN",
+          "detail": "newest MD 2026-12-30 (0d)",
+          "extra": "cadence Daily / Bi-weekly"
+        },
+        "tables": {
+          "state": "GREEN",
+          "detail": "text-only source (10% of recent MDs print tables)",
+          "extra": "40 recent MDs, not tables-gated"
+        },
+        "series": {
+          "state": "RED",
+          "detail": "1 series lagging: breakwave_fundamentals_series 8d behind",
+          "extra": "1 series"
+        }
+      },
+      "overall": "RED"
     }
   ]
 }

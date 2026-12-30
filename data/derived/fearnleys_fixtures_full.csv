@@ -627036,3 +627036,23 @@ id,date,charterer,owner,vessel,imo,rate,period,route,segment,department,commodit
 925255,2026-12-30,CLEARLAKE,Sea 23 Leasing Co Ltd,Front Savannah,9831828,W275,,,Suezmax,TANK,,USG,TA,18-19/1,DEM USD 225
 925256,2026-12-30,,DIRECT LOCAL OWNERS,CINNAMON,,,,,Handysize,BULK,,,,,MARSHALL ISLANDS
 925257,2026-12-30,,,,,,,,Panamax,BULK,Wheat,,,,"sf 46, 8m, 165 LOA"
+925258,2026-12-30,,,,,,,,Panamax,BULK,Steel Coil,,,,"Part cargo, under deck, to use ship's cranes for load/dis bends"
+925259,2026-12-30,Transocean Shipping,,,,,,,Panamax,BULK,Steel Coil,,,,"Part cargo, under deck, to use ship's cranes for load/dis bends"
+925260,2026-12-30,Transocean Shipping,,,,,,,Panamax,BULK,Steel Coil,,,,"Part cargo, under deck, to use ship's cranes for load/dis bends"
+925261,2026-12-30,,,Mackenzie,,,,,Ultramax,BULK,,,,,
+925262,2026-12-30,FRG,,,,,,,Ultramax,BULK,Steel Slabs,,,,24hrs tt in Praia Mole
+925263,2026-12-30,Arcelor Mittal,,,,,,,Panamax,BULK,Steel Slabs,,,,24hrs tt in Praia Mole
+925264,2026-12-30,,,,,,,,Panamax,BULK,Steel Prods,,,,chop
+925265,2026-12-30,,,,,,,,Panamax,BULK,Wheat,,,,8m max draft; Max 30 years old – iacs class
+925266,2026-12-30,,,,,,,,Panamax,BULK,Project Cargo,,,,"27 Units, 2328 cbm"
+925267,2026-12-30,,,,,,,,Panamax,BULK,Steel Prods,,,,fully firm cargo
+925268,2026-12-30,,,,,,,,Panamax,BULK,Talc,,,,STW=DWT; CAN TRY PART CARGO AS WELL
+925269,2026-12-30,,,,,,,,Panamax,BULK,Grains,,,,dur abt 40 days; alt try 2 ll or speriod
+925270,2026-12-30,,,MULTAN,,,,,Supramax,BULK,BAGGED RICE AND BAGGED CEMENT,,,,READY TO FIX
+925271,2026-12-30,AM,,,,,,,Panamax,BULK,Steel Slabs,,,,
+925272,2026-12-30,,NIAVIGRAINS TRADING CHARTERING,POST TBN,,,,,Panamax,BULK,GEN/Proj/BB/Machine cargo and/or IMO Container cargo,,,,Loading intnd - Dalian / Qingdao / Shanghai (or other N CHINA - CJK ports) Disch port - Red Sea / Med Sea
+925273,2026-12-30,,,,,,,,Panamax,BULK,Marble/Granite Blocks,,,,Vessel gears for load / discharge ops – min 30 ton swl
+925274,2026-12-30,Niavigrains,,,,,,,Panamax,BULK,RDF,,,,box / open hatch pref; Restr at disch to be checked with agts
+925275,2026-12-30,,Beyond Multimodal Logistics,MAVI I,,,,,Panamax,BULK,,,,,"FLAG PANAMA, RINA CLASS - THE SWEDISH CLUB PANDI, GLESS, ADA WOG"
+925276,2026-12-30,,Beyond Multimodal Logistics,PERI,,,,,Panamax,BULK,,,,,"FLAG PANAMA, RINA CLASS - THE SWEDISH CLUB PANDI, GLESS, ADA WOG"
+925277,2026-12-30,,Beyond Multimodal Logistics,BERK,,,,,Mini-Handysize,BULK,,,,,"FLAG PANAMA, RINA CLASS - THE SWEDISH CLUB PANDI, GLESS, ADA WOG"

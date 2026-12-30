@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "tickers": {
     "BDRY": {
       "last_30d_net": -1241000.0,
       "zscore": 0.19,
       "regime": "BALANCED",
       "pressure": 15.0,
-      "latest_nav": 14.94,
+      "latest_nav": 15.51,
       "flow_5d": 374000.0,
-      "flow_20d": -286000.0,
-      "latest_date": "2026-12-28"
+      "flow_20d": 374000.0,
+      "latest_date": "2026-12-29"
     },
     "BWET": {
       "last_30d_net": 9985000.0,
       "zscore": -0.06,
       "regime": "BALANCED",
       "pressure": 9.0,
-      "latest_nav": 763.94,
+      "latest_nav": 771.08,
       "flow_5d": 622000.0,
-      "flow_20d": -11928000.0,
-      "latest_date": "2026-12-28"
+      "flow_20d": -16198000.0,
+      "latest_date": "2026-12-29"
     }
   },
   "cross_etf": {
@@ -20155,7 +20155,7 @@
     },
     {
       "date": "2026-12-30",
-      "close": 2.795
+      "close": 2.727
     }
   ]
 }
