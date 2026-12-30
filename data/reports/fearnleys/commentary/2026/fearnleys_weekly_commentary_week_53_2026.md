@@ -4,13 +4,13 @@ source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 53
 date_range: "2026-12-30 to 2026-12-30"
-comments_count: 4
+comments_count: 7
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-30 13:08:44"
+generated_at: "2026-12-30 15:21:00"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 53, 2026
-*Coverage Period: 2026-12-30 to 2026-12-30 | Total Notes: 4*
+*Coverage Period: 2026-12-30 to 2026-12-30 | Total Notes: 7*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 53 (2026).
@@ -20,6 +20,20 @@ Institutional desk intelligence harvested directly from the Fearnleys Hasura Gra
 **Date:** 2026-12-30 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
 
 Another festive week for Capesize as both Pacific and Atlantic markets remain strong over the Christmas season. The Far East is seeing good miner presence, and Pacific C5 West Australia/China today is fixing a touch lower than earlier in the week. Last done from Rio was in the low USD 15s and BHP taking one today in the USD 14.9s. FMG also covered three of their cargoes this morning in the low-mid USD 15s levels. The Atlantic markets have also held strong over the break, with C3 Brazil/China fixing in the USD 35.5s for early February dates. Plenty of offers for February have been seen and refreshed today with first half February in the USD 36-36.75 levels, and charterers bidding around the USD 34 mark.
+
+---
+
+### Panamax Weekly Comment
+**Date:** 2026-12-30 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+
+The Panamax market spent the holiday week in a thin, sideways state, with the Baltic index paused since Christmas Eve and physical levels broadly holding after the softer run into the break. In the Atlantic, fresh North Atlantic mineral stems and late-January ECSA grain enquiry are adding some cover for the new year, but a well-supplied tonnage list, including ships ballasting toward South America, keeps owners from pressing for more on prompt dates. The Pacific was quiet as most charterers covered forward ahead of the holidays, with NoPac and Australia steady on limited price discovery and a short burst of Indonesian coal fixing to Korea offering the only real test of rates. The forward curve, by contrast, firmed noticeably in step with Capesize sentiment, with the second quarter holding a premium that reflects expectations for the South American grain season. We expect direction to come once full activity and index reporting resume next week, with the firmer paper market giving owners a more constructive starting point, though spot rates still need fresh January cargo to confirm it.
+
+---
+
+### Supramax Weekly Comment
+**Date:** 2026-12-30 | **Subtype:** Dry Bulk Weekly Comment | **Desk:** Fearnleys Research
+
+The Handy market remained relatively quiet during the holiday-shortened week. Tonnage supply generally outweighed fresh cargo enquiries across all basins. Steel-related business provided some support, but overall activity remained selective, with limited evidence of upward freight-rate pressure. The Supra/Ultra market remains competitive, with few fresh cargo enquiries there are limited signs of broader strengthening in demand. Freight levels remain under pressure, with vessel positioning, cargo flexibility and specific requirements continuing to play a key role in negotiations. Owners remain active across spot voyages, trips and short-period employment, with positioning increasingly important in securing fixtures.
 
 ---
 
@@ -53,4 +67,9 @@ Rates have been showing a big discrepancy depending on dates and flat rates whic
 *No dedicated gas/LNG commentary published this week.*
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
-*No dedicated S&P commentary published this week.*
+### Chartering Weekly Comment
+**Date:** 2026-12-30 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+After a couple of fixtures concluded prior the Christmas holiday, a handful of deals have been done this week, albeit at sub USD 200 levels owing to narrowing arbs. The January position list still holds some vessels, a mix between trader relets and one owner controlled vessel, which in turn may lead to a gap in freight rates when the market resumes in full next week.
+
+---
