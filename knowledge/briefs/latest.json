@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T18:37:49.711170+00:00",
-  "brief_date": "2026-12-29",
+  "generated_at": "2026-12-30T17:50:06.592923+00:00",
+  "brief_date": "2026-12-30",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
@@ -41,7 +41,7 @@
         "lots": 180.0,
         "price": 144.3,
         "market_value": 25974000.0,
-        "weight": 27.17
+        "weight": 27.18
       },
       "implied_roll_yield_pct": 6.53,
       "curve_regime": "BACKWARDATION_CARRY",
