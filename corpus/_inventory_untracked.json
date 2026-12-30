@@ -2,8 +2,8 @@
   "groups": [
     {
       "path": "corpus/01-brokers",
-      "untracked_files": 3030,
-      "untracked_bytes": 2297565031
+      "untracked_files": 3031,
+      "untracked_bytes": 2297567518
     },
     {
       "path": "corpus/02-hellenic",
@@ -7236,6 +7236,11 @@
       "path": "corpus/01-brokers/fearnleys/voice/lng/2026/2026-12-23_lng_9dc0a63a.md",
       "bytes": 1682,
       "sha256": "d08fe41c74e33daa6701906490a9a5da3205c744f780643ce765a06cdeca2eba"
+    },
+    {
+      "path": "corpus/01-brokers/fearnleys/voice/lng/2026/2026-12-30_lng_2511141a.md",
+      "bytes": 2487,
+      "sha256": "0411fb8bf3064875607da4940169a41757703033bc5104893e7a32b70127803c"
     },
     {
       "path": "corpus/01-brokers/fearnleys/voice/panamax/2026/2026-10-07_panamax_3c5c4b74.md",
