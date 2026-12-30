@@ -4,13 +4,13 @@ source: "Fearnleys Hasura GraphQL API (fearnpulse.com)"
 year: 2026
 week: 53
 date_range: "2026-12-30 to 2026-12-30"
-comments_count: 7
+comments_count: 8
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-30 15:21:00"
+generated_at: "2026-12-30 22:53:52"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 53, 2026
-*Coverage Period: 2026-12-30 to 2026-12-30 | Total Notes: 7*
+*Coverage Period: 2026-12-30 to 2026-12-30 | Total Notes: 8*
 
 ## Executive Summary
 Institutional desk intelligence harvested directly from the Fearnleys Hasura GraphQL backend, covering global Dry Bulk, Crude & Product Tankers, Gas/LNG markets, and Secondhand S&P deals for Week 53 (2026).
@@ -64,7 +64,18 @@ Rates have been showing a big discrepancy depending on dates and flat rates whic
 ---
 
 ## 3. Gas & LNG Markets
-*No dedicated gas/LNG commentary published this week.*
+### LNG Market Report
+**Date:** 2026-12-30 | **Subtype:** Market Commentary | **Desk:** Fearnleys Research
+
+Spot activity has been all but paused as Christmas and New Year holidays are in full swing across the globe. In the lead up, the rush to get ships on subs for January cargoes before the Christmas slowdown saw a sudden burst of spot fixing activity, especially in the Pacific. The robust list of firm requirements for competing laycans was a welcome sight for owners after a disappointingly soft Q4, but the fundamental length in the market had no trouble absorbing the increased demand. As such, the sudden wave of demand did little to move the needle in terms of rates, and we enter the new year without much change in spot sentiment and the requirements list is once again thin..
+
+The conflict in the Middle East has proved to be far from a flash in the pan for the LNG industry. While the market has adjusted and trade flows through the Strait of Hormuz are increasing, the risk very much remains and the prospect of unrestricted trade in the region is still unclear especially with attacks on vessels seemingly on the rise. While we hope 2027 sees the resumption of open shipping into the Gulf, it looks for now as if it will remain a niche and high-risk trade for a small group of owners. Adding to this, we now see hostilities around Cuba and while this is not expected to escalate in the same way nor have such a dramatic impact on LNG or on wider energy and shipping markets, it is a signal that global tensions are unlikely to ease in the new year.  
+
+A significant number of charterers remain uncovered for longer-term tonnage throughout 2027 and beyond. With delivery programmes and shipping strategies taking shape through the tail-end of this year, we expect early 2027 to see a substantial uptick in multimonth, short term and long term activity.
+
+Finally, we’d like to take this opportunity to express our gratitude to all our friends and clients for your support this year, and we wish you all the best for 2027!
+
+---
 
 ## 4. Sale and Purchase (S&P) & Corporate Activity
 ### Chartering Weekly Comment
