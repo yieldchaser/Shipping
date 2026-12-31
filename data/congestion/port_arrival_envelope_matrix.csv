@@ -48,7 +48,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUDAM,Dry Bulk,14.0,14.0,21.0,17.12
 2019-12-08,AUDAM,Dry Bulk,16.0,16.0,25.0,20.25
 2019-12-15,AUDAM,Dry Bulk,20.0,16.0,24.0,20.62
-2019-12-22,AUDAM,Dry Bulk,23.0,18.0,23.0,21.0
+2019-12-22,AUDAM,Dry Bulk,23.0,16.0,23.0,20.38
 2019-12-29,AUDAM,Dry Bulk,24.0,13.0,24.0,19.29
 2020-01-05,AUDAM,Dry Bulk,13.0,13.0,21.0,17.14
 2020-01-12,AUDAM,Dry Bulk,13.0,13.0,22.0,16.12
@@ -100,7 +100,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUDAM,Dry Bulk,21.0,14.0,21.0,17.12
 2020-12-06,AUDAM,Dry Bulk,18.0,16.0,25.0,20.25
 2020-12-13,AUDAM,Dry Bulk,21.0,16.0,24.0,20.62
-2020-12-20,AUDAM,Dry Bulk,18.0,18.0,23.0,21.0
+2020-12-20,AUDAM,Dry Bulk,18.0,16.0,23.0,20.38
 2020-12-27,AUDAM,Dry Bulk,23.0,13.0,24.0,19.29
 2021-01-03,AUDAM,Dry Bulk,20.0,16.0,24.0,20.0
 2021-01-10,AUDAM,Dry Bulk,13.0,13.0,21.0,17.14
@@ -153,7 +153,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUDAM,Dry Bulk,15.0,14.0,21.0,17.12
 2021-12-12,AUDAM,Dry Bulk,18.0,16.0,25.0,20.25
 2021-12-19,AUDAM,Dry Bulk,24.0,16.0,24.0,20.62
-2021-12-26,AUDAM,Dry Bulk,23.0,18.0,23.0,21.0
+2021-12-26,AUDAM,Dry Bulk,23.0,16.0,23.0,20.38
 2022-01-02,AUDAM,Dry Bulk,18.0,13.0,24.0,19.29
 2022-01-09,AUDAM,Dry Bulk,17.0,13.0,21.0,17.14
 2022-01-16,AUDAM,Dry Bulk,16.0,13.0,22.0,16.12
@@ -205,7 +205,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUDAM,Dry Bulk,16.0,14.0,21.0,17.12
 2022-12-11,AUDAM,Dry Bulk,25.0,16.0,25.0,20.25
 2022-12-18,AUDAM,Dry Bulk,21.0,16.0,24.0,20.62
-2022-12-25,AUDAM,Dry Bulk,20.0,18.0,23.0,21.0
+2022-12-25,AUDAM,Dry Bulk,20.0,16.0,23.0,20.38
 2023-01-01,AUDAM,Dry Bulk,16.0,13.0,24.0,19.29
 2023-01-08,AUDAM,Dry Bulk,19.0,13.0,21.0,17.14
 2023-01-15,AUDAM,Dry Bulk,22.0,13.0,22.0,16.12
@@ -257,7 +257,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUDAM,Dry Bulk,15.0,14.0,21.0,17.12
 2023-12-10,AUDAM,Dry Bulk,19.0,16.0,25.0,20.25
 2023-12-17,AUDAM,Dry Bulk,21.0,16.0,24.0,20.62
-2023-12-24,AUDAM,Dry Bulk,20.0,18.0,23.0,21.0
+2023-12-24,AUDAM,Dry Bulk,20.0,16.0,23.0,20.38
 2023-12-31,AUDAM,Dry Bulk,13.0,13.0,24.0,19.29
 2024-01-07,AUDAM,Dry Bulk,20.0,13.0,21.0,17.14
 2024-01-14,AUDAM,Dry Bulk,13.0,13.0,22.0,16.12
@@ -309,7 +309,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUDAM,Dry Bulk,18.0,14.0,21.0,17.12
 2024-12-08,AUDAM,Dry Bulk,22.0,16.0,25.0,20.25
 2024-12-15,AUDAM,Dry Bulk,16.0,16.0,24.0,20.62
-2024-12-22,AUDAM,Dry Bulk,21.0,18.0,23.0,21.0
+2024-12-22,AUDAM,Dry Bulk,21.0,16.0,23.0,20.38
 2024-12-29,AUDAM,Dry Bulk,20.0,13.0,24.0,19.29
 2025-01-05,AUDAM,Dry Bulk,21.0,13.0,21.0,17.14
 2025-01-12,AUDAM,Dry Bulk,16.0,13.0,22.0,16.12
@@ -361,7 +361,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUDAM,Dry Bulk,18.0,14.0,21.0,17.12
 2025-12-07,AUDAM,Dry Bulk,22.0,16.0,25.0,20.25
 2025-12-14,AUDAM,Dry Bulk,20.0,16.0,24.0,20.62
-2025-12-21,AUDAM,Dry Bulk,22.0,18.0,23.0,21.0
+2025-12-21,AUDAM,Dry Bulk,22.0,16.0,23.0,20.38
 2025-12-28,AUDAM,Dry Bulk,21.0,13.0,24.0,19.29
 2026-01-04,AUDAM,Dry Bulk,17.0,13.0,21.0,17.14
 2026-01-11,AUDAM,Dry Bulk,17.0,13.0,22.0,16.12
@@ -411,6 +411,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUDAM,Dry Bulk,20.0,14.0,21.0,17.12
 2026-12-06,AUDAM,Dry Bulk,22.0,16.0,25.0,20.25
 2026-12-13,AUDAM,Dry Bulk,22.0,16.0,24.0,20.62
+2026-12-20,AUDAM,Dry Bulk,16.0,16.0,23.0,20.38
 2019-01-13,AUGLT,Dry Bulk,23.0,19.0,26.0,22.25
 2019-01-20,AUGLT,Dry Bulk,25.0,21.0,28.0,24.0
 2019-01-27,AUGLT,Dry Bulk,22.0,18.0,29.0,23.12
@@ -460,7 +461,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUGLT,Dry Bulk,27.0,21.0,27.0,23.62
 2019-12-08,AUGLT,Dry Bulk,26.0,24.0,28.0,25.88
 2019-12-15,AUGLT,Dry Bulk,21.0,19.0,26.0,23.5
-2019-12-22,AUGLT,Dry Bulk,25.0,22.0,28.0,25.0
+2019-12-22,AUGLT,Dry Bulk,25.0,19.0,28.0,24.25
 2019-12-29,AUGLT,Dry Bulk,27.0,22.0,30.0,26.43
 2020-01-05,AUGLT,Dry Bulk,30.0,23.0,30.0,25.14
 2020-01-12,AUGLT,Dry Bulk,25.0,19.0,26.0,22.25
@@ -512,7 +513,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUGLT,Dry Bulk,25.0,21.0,27.0,23.62
 2020-12-06,AUGLT,Dry Bulk,24.0,24.0,28.0,25.88
 2020-12-13,AUGLT,Dry Bulk,26.0,19.0,26.0,23.5
-2020-12-20,AUGLT,Dry Bulk,28.0,22.0,28.0,25.0
+2020-12-20,AUGLT,Dry Bulk,28.0,19.0,28.0,24.25
 2020-12-27,AUGLT,Dry Bulk,27.0,22.0,30.0,26.43
 2021-01-03,AUGLT,Dry Bulk,22.0,17.6,26.4,22.0
 2021-01-10,AUGLT,Dry Bulk,24.0,23.0,30.0,25.14
@@ -565,7 +566,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUGLT,Dry Bulk,21.0,21.0,27.0,23.62
 2021-12-12,AUGLT,Dry Bulk,28.0,24.0,28.0,25.88
 2021-12-19,AUGLT,Dry Bulk,24.0,19.0,26.0,23.5
-2021-12-26,AUGLT,Dry Bulk,22.0,22.0,28.0,25.0
+2021-12-26,AUGLT,Dry Bulk,22.0,19.0,28.0,24.25
 2022-01-02,AUGLT,Dry Bulk,22.0,22.0,30.0,26.43
 2022-01-09,AUGLT,Dry Bulk,23.0,23.0,30.0,25.14
 2022-01-16,AUGLT,Dry Bulk,19.0,19.0,26.0,22.25
@@ -617,7 +618,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUGLT,Dry Bulk,23.0,21.0,27.0,23.62
 2022-12-11,AUGLT,Dry Bulk,24.0,24.0,28.0,25.88
 2022-12-18,AUGLT,Dry Bulk,24.0,19.0,26.0,23.5
-2022-12-25,AUGLT,Dry Bulk,24.0,22.0,28.0,25.0
+2022-12-25,AUGLT,Dry Bulk,24.0,19.0,28.0,24.25
 2023-01-01,AUGLT,Dry Bulk,30.0,22.0,30.0,26.43
 2023-01-08,AUGLT,Dry Bulk,25.0,23.0,30.0,25.14
 2023-01-15,AUGLT,Dry Bulk,20.0,19.0,26.0,22.25
@@ -669,7 +670,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUGLT,Dry Bulk,23.0,21.0,27.0,23.62
 2023-12-10,AUGLT,Dry Bulk,27.0,24.0,28.0,25.88
 2023-12-17,AUGLT,Dry Bulk,26.0,19.0,26.0,23.5
-2023-12-24,AUGLT,Dry Bulk,25.0,22.0,28.0,25.0
+2023-12-24,AUGLT,Dry Bulk,25.0,19.0,28.0,24.25
 2023-12-31,AUGLT,Dry Bulk,24.0,22.0,30.0,26.43
 2024-01-07,AUGLT,Dry Bulk,24.0,23.0,30.0,25.14
 2024-01-14,AUGLT,Dry Bulk,21.0,19.0,26.0,22.25
@@ -721,7 +722,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUGLT,Dry Bulk,27.0,21.0,27.0,23.62
 2024-12-08,AUGLT,Dry Bulk,26.0,24.0,28.0,25.88
 2024-12-15,AUGLT,Dry Bulk,22.0,19.0,26.0,23.5
-2024-12-22,AUGLT,Dry Bulk,26.0,22.0,28.0,25.0
+2024-12-22,AUGLT,Dry Bulk,26.0,19.0,28.0,24.25
 2024-12-29,AUGLT,Dry Bulk,27.0,22.0,30.0,26.43
 2025-01-05,AUGLT,Dry Bulk,23.0,23.0,30.0,25.14
 2025-01-12,AUGLT,Dry Bulk,20.0,19.0,26.0,22.25
@@ -773,7 +774,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUGLT,Dry Bulk,22.0,21.0,27.0,23.62
 2025-12-07,AUGLT,Dry Bulk,27.0,24.0,28.0,25.88
 2025-12-14,AUGLT,Dry Bulk,26.0,19.0,26.0,23.5
-2025-12-21,AUGLT,Dry Bulk,25.0,22.0,28.0,25.0
+2025-12-21,AUGLT,Dry Bulk,25.0,19.0,28.0,24.25
 2025-12-28,AUGLT,Dry Bulk,28.0,22.0,30.0,26.43
 2026-01-04,AUGLT,Dry Bulk,27.0,23.0,30.0,25.14
 2026-01-11,AUGLT,Dry Bulk,24.0,19.0,26.0,22.25
@@ -823,6 +824,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUGLT,Dry Bulk,21.0,21.0,27.0,23.62
 2026-12-06,AUGLT,Dry Bulk,25.0,24.0,28.0,25.88
 2026-12-13,AUGLT,Dry Bulk,19.0,19.0,26.0,23.5
+2026-12-20,AUGLT,Dry Bulk,19.0,19.0,28.0,24.25
 2019-01-13,AUHPT,Dry Bulk,23.0,2.0,25.0,17.62
 2019-01-20,AUHPT,Dry Bulk,20.0,12.0,21.0,17.25
 2019-01-27,AUHPT,Dry Bulk,30.0,13.0,30.0,21.62
@@ -872,7 +874,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUHPT,Dry Bulk,24.0,11.0,24.0,18.5
 2019-12-08,AUHPT,Dry Bulk,28.0,13.0,28.0,21.62
 2019-12-15,AUHPT,Dry Bulk,24.0,18.0,27.0,21.75
-2019-12-22,AUHPT,Dry Bulk,24.0,17.0,26.0,22.43
+2019-12-22,AUHPT,Dry Bulk,24.0,17.0,26.0,22.0
 2019-12-29,AUHPT,Dry Bulk,29.0,19.0,32.0,25.0
 2020-01-05,AUHPT,Dry Bulk,26.0,14.0,26.0,20.71
 2020-01-12,AUHPT,Dry Bulk,23.0,2.0,25.0,17.62
@@ -924,7 +926,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUHPT,Dry Bulk,16.0,11.0,24.0,18.5
 2020-12-06,AUHPT,Dry Bulk,24.0,13.0,28.0,21.62
 2020-12-13,AUHPT,Dry Bulk,27.0,18.0,27.0,21.75
-2020-12-20,AUHPT,Dry Bulk,23.0,17.0,26.0,22.43
+2020-12-20,AUHPT,Dry Bulk,23.0,17.0,26.0,22.0
 2020-12-27,AUHPT,Dry Bulk,25.0,19.0,32.0,25.0
 2021-01-03,AUHPT,Dry Bulk,13.0,10.4,15.6,13.0
 2021-01-10,AUHPT,Dry Bulk,14.0,14.0,26.0,20.71
@@ -977,7 +979,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUHPT,Dry Bulk,11.0,11.0,24.0,18.5
 2021-12-12,AUHPT,Dry Bulk,25.0,13.0,28.0,21.62
 2021-12-19,AUHPT,Dry Bulk,21.0,18.0,27.0,21.75
-2021-12-26,AUHPT,Dry Bulk,20.0,17.0,26.0,22.43
+2021-12-26,AUHPT,Dry Bulk,20.0,17.0,26.0,22.0
 2022-01-02,AUHPT,Dry Bulk,21.0,19.0,32.0,25.0
 2022-01-09,AUHPT,Dry Bulk,21.0,14.0,26.0,20.71
 2022-01-16,AUHPT,Dry Bulk,14.0,2.0,25.0,17.62
@@ -1029,7 +1031,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUHPT,Dry Bulk,19.0,11.0,24.0,18.5
 2022-12-11,AUHPT,Dry Bulk,24.0,13.0,28.0,21.62
 2022-12-18,AUHPT,Dry Bulk,19.0,18.0,27.0,21.75
-2022-12-25,AUHPT,Dry Bulk,25.0,17.0,26.0,22.43
+2022-12-25,AUHPT,Dry Bulk,25.0,17.0,26.0,22.0
 2023-01-01,AUHPT,Dry Bulk,29.0,19.0,32.0,25.0
 2023-01-08,AUHPT,Dry Bulk,24.0,14.0,26.0,20.71
 2023-01-15,AUHPT,Dry Bulk,10.0,2.0,25.0,17.62
@@ -1081,7 +1083,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUHPT,Dry Bulk,20.0,11.0,24.0,18.5
 2023-12-10,AUHPT,Dry Bulk,13.0,13.0,28.0,21.62
 2023-12-17,AUHPT,Dry Bulk,24.0,18.0,27.0,21.75
-2023-12-24,AUHPT,Dry Bulk,22.0,17.0,26.0,22.43
+2023-12-24,AUHPT,Dry Bulk,22.0,17.0,26.0,22.0
 2023-12-31,AUHPT,Dry Bulk,20.0,19.0,32.0,25.0
 2024-01-07,AUHPT,Dry Bulk,16.0,14.0,26.0,20.71
 2024-01-14,AUHPT,Dry Bulk,25.0,2.0,25.0,17.62
@@ -1133,7 +1135,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUHPT,Dry Bulk,24.0,11.0,24.0,18.5
 2024-12-08,AUHPT,Dry Bulk,20.0,13.0,28.0,21.62
 2024-12-15,AUHPT,Dry Bulk,22.0,18.0,27.0,21.75
-2024-12-22,AUHPT,Dry Bulk,17.0,17.0,26.0,22.43
+2024-12-22,AUHPT,Dry Bulk,17.0,17.0,26.0,22.0
 2024-12-29,AUHPT,Dry Bulk,32.0,19.0,32.0,25.0
 2025-01-05,AUHPT,Dry Bulk,18.0,14.0,26.0,20.71
 2025-01-12,AUHPT,Dry Bulk,19.0,2.0,25.0,17.62
@@ -1185,7 +1187,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUHPT,Dry Bulk,19.0,11.0,24.0,18.5
 2025-12-07,AUHPT,Dry Bulk,23.0,13.0,28.0,21.62
 2025-12-14,AUHPT,Dry Bulk,18.0,18.0,27.0,21.75
-2025-12-21,AUHPT,Dry Bulk,26.0,17.0,26.0,22.43
+2025-12-21,AUHPT,Dry Bulk,26.0,17.0,26.0,22.0
 2025-12-28,AUHPT,Dry Bulk,19.0,19.0,32.0,25.0
 2026-01-04,AUHPT,Dry Bulk,26.0,14.0,26.0,20.71
 2026-01-11,AUHPT,Dry Bulk,2.0,2.0,25.0,17.62
@@ -1237,6 +1239,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUHPT,Dry Bulk,15.0,11.0,24.0,18.5
 2026-12-06,AUHPT,Dry Bulk,16.0,13.0,28.0,21.62
 2026-12-13,AUHPT,Dry Bulk,19.0,18.0,27.0,21.75
+2026-12-20,AUHPT,Dry Bulk,19.0,17.0,26.0,22.0
 2019-01-13,AUNCL,Dry Bulk,40.0,34.0,46.0,39.12
 2019-01-20,AUNCL,Dry Bulk,30.0,24.0,38.0,32.25
 2019-01-27,AUNCL,Dry Bulk,36.0,29.0,43.0,37.12
@@ -1286,7 +1289,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUNCL,Dry Bulk,33.0,29.0,44.0,37.0
 2019-12-08,AUNCL,Dry Bulk,46.0,30.0,48.0,40.0
 2019-12-15,AUNCL,Dry Bulk,45.0,34.0,45.0,39.12
-2019-12-22,AUNCL,Dry Bulk,37.0,37.0,51.0,44.0
+2019-12-22,AUNCL,Dry Bulk,37.0,37.0,51.0,43.5
 2019-12-29,AUNCL,Dry Bulk,54.0,37.0,54.0,45.57
 2020-01-05,AUNCL,Dry Bulk,39.0,23.0,45.0,37.43
 2020-01-12,AUNCL,Dry Bulk,35.0,34.0,46.0,39.12
@@ -1338,7 +1341,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUNCL,Dry Bulk,33.0,29.0,44.0,37.0
 2020-12-06,AUNCL,Dry Bulk,40.0,30.0,48.0,40.0
 2020-12-13,AUNCL,Dry Bulk,38.0,34.0,45.0,39.12
-2020-12-20,AUNCL,Dry Bulk,41.0,37.0,51.0,44.0
+2020-12-20,AUNCL,Dry Bulk,41.0,37.0,51.0,43.5
 2020-12-27,AUNCL,Dry Bulk,41.0,37.0,54.0,45.57
 2021-01-03,AUNCL,Dry Bulk,47.0,37.6,56.4,47.0
 2021-01-10,AUNCL,Dry Bulk,45.0,23.0,45.0,37.43
@@ -1391,7 +1394,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUNCL,Dry Bulk,41.0,29.0,44.0,37.0
 2021-12-12,AUNCL,Dry Bulk,30.0,30.0,48.0,40.0
 2021-12-19,AUNCL,Dry Bulk,39.0,34.0,45.0,39.12
-2021-12-26,AUNCL,Dry Bulk,46.0,37.0,51.0,44.0
+2021-12-26,AUNCL,Dry Bulk,46.0,37.0,51.0,43.5
 2022-01-02,AUNCL,Dry Bulk,51.0,37.0,54.0,45.57
 2022-01-09,AUNCL,Dry Bulk,40.0,23.0,45.0,37.43
 2022-01-16,AUNCL,Dry Bulk,44.0,34.0,46.0,39.12
@@ -1443,7 +1446,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUNCL,Dry Bulk,29.0,29.0,44.0,37.0
 2022-12-11,AUNCL,Dry Bulk,39.0,30.0,48.0,40.0
 2022-12-18,AUNCL,Dry Bulk,36.0,34.0,45.0,39.12
-2022-12-25,AUNCL,Dry Bulk,49.0,37.0,51.0,44.0
+2022-12-25,AUNCL,Dry Bulk,49.0,37.0,51.0,43.5
 2023-01-01,AUNCL,Dry Bulk,37.0,37.0,54.0,45.57
 2023-01-08,AUNCL,Dry Bulk,23.0,23.0,45.0,37.43
 2023-01-15,AUNCL,Dry Bulk,34.0,34.0,46.0,39.12
@@ -1495,7 +1498,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUNCL,Dry Bulk,43.0,29.0,44.0,37.0
 2023-12-10,AUNCL,Dry Bulk,43.0,30.0,48.0,40.0
 2023-12-17,AUNCL,Dry Bulk,35.0,34.0,45.0,39.12
-2023-12-24,AUNCL,Dry Bulk,40.0,37.0,51.0,44.0
+2023-12-24,AUNCL,Dry Bulk,40.0,37.0,51.0,43.5
 2023-12-31,AUNCL,Dry Bulk,45.0,37.0,54.0,45.57
 2024-01-07,AUNCL,Dry Bulk,36.0,23.0,45.0,37.43
 2024-01-14,AUNCL,Dry Bulk,46.0,34.0,46.0,39.12
@@ -1547,7 +1550,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUNCL,Dry Bulk,44.0,29.0,44.0,37.0
 2024-12-08,AUNCL,Dry Bulk,40.0,30.0,48.0,40.0
 2024-12-15,AUNCL,Dry Bulk,41.0,34.0,45.0,39.12
-2024-12-22,AUNCL,Dry Bulk,51.0,37.0,51.0,44.0
+2024-12-22,AUNCL,Dry Bulk,51.0,37.0,51.0,43.5
 2024-12-29,AUNCL,Dry Bulk,46.0,37.0,54.0,45.57
 2025-01-05,AUNCL,Dry Bulk,39.0,23.0,45.0,37.43
 2025-01-12,AUNCL,Dry Bulk,35.0,34.0,46.0,39.12
@@ -1599,7 +1602,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUNCL,Dry Bulk,30.0,29.0,44.0,37.0
 2025-12-07,AUNCL,Dry Bulk,48.0,30.0,48.0,40.0
 2025-12-14,AUNCL,Dry Bulk,45.0,34.0,45.0,39.12
-2025-12-21,AUNCL,Dry Bulk,44.0,37.0,51.0,44.0
+2025-12-21,AUNCL,Dry Bulk,44.0,37.0,51.0,43.5
 2025-12-28,AUNCL,Dry Bulk,45.0,37.0,54.0,45.57
 2026-01-04,AUNCL,Dry Bulk,40.0,23.0,45.0,37.43
 2026-01-11,AUNCL,Dry Bulk,42.0,34.0,46.0,39.12
@@ -1649,6 +1652,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUNCL,Dry Bulk,43.0,29.0,44.0,37.0
 2026-12-06,AUNCL,Dry Bulk,34.0,30.0,48.0,40.0
 2026-12-13,AUNCL,Dry Bulk,34.0,34.0,45.0,39.12
+2026-12-20,AUNCL,Dry Bulk,40.0,37.0,51.0,43.5
 2019-01-13,AUPHE,Dry Bulk,55.0,53.0,65.0,59.25
 2019-01-20,AUPHE,Dry Bulk,52.0,43.0,61.0,52.75
 2019-01-27,AUPHE,Dry Bulk,51.0,39.0,69.0,55.0
@@ -1698,7 +1702,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUPHE,Dry Bulk,58.0,50.0,70.0,58.25
 2019-12-08,AUPHE,Dry Bulk,55.0,52.0,68.0,60.0
 2019-12-15,AUPHE,Dry Bulk,55.0,48.0,65.0,58.75
-2019-12-22,AUPHE,Dry Bulk,60.0,57.0,70.0,63.0
+2019-12-22,AUPHE,Dry Bulk,60.0,57.0,70.0,62.38
 2019-12-29,AUPHE,Dry Bulk,60.0,60.0,70.0,65.0
 2020-01-05,AUPHE,Dry Bulk,50.0,50.0,67.0,59.57
 2020-01-12,AUPHE,Dry Bulk,58.0,53.0,65.0,59.25
@@ -1750,7 +1754,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUPHE,Dry Bulk,53.0,50.0,70.0,58.25
 2020-12-06,AUPHE,Dry Bulk,63.0,52.0,68.0,60.0
 2020-12-13,AUPHE,Dry Bulk,48.0,48.0,65.0,58.75
-2020-12-20,AUPHE,Dry Bulk,64.0,57.0,70.0,63.0
+2020-12-20,AUPHE,Dry Bulk,64.0,57.0,70.0,62.38
 2020-12-27,AUPHE,Dry Bulk,67.0,60.0,70.0,65.0
 2021-01-03,AUPHE,Dry Bulk,62.0,49.6,74.4,62.0
 2021-01-10,AUPHE,Dry Bulk,58.0,50.0,67.0,59.57
@@ -1803,7 +1807,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUPHE,Dry Bulk,70.0,50.0,70.0,58.25
 2021-12-12,AUPHE,Dry Bulk,59.0,52.0,68.0,60.0
 2021-12-19,AUPHE,Dry Bulk,63.0,48.0,65.0,58.75
-2021-12-26,AUPHE,Dry Bulk,70.0,57.0,70.0,63.0
+2021-12-26,AUPHE,Dry Bulk,70.0,57.0,70.0,62.38
 2022-01-02,AUPHE,Dry Bulk,67.0,60.0,70.0,65.0
 2022-01-09,AUPHE,Dry Bulk,62.0,50.0,67.0,59.57
 2022-01-16,AUPHE,Dry Bulk,62.0,53.0,65.0,59.25
@@ -1855,7 +1859,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUPHE,Dry Bulk,62.0,50.0,70.0,58.25
 2022-12-11,AUPHE,Dry Bulk,63.0,52.0,68.0,60.0
 2022-12-18,AUPHE,Dry Bulk,64.0,48.0,65.0,58.75
-2022-12-25,AUPHE,Dry Bulk,65.0,57.0,70.0,63.0
+2022-12-25,AUPHE,Dry Bulk,65.0,57.0,70.0,62.38
 2023-01-01,AUPHE,Dry Bulk,64.0,60.0,70.0,65.0
 2023-01-08,AUPHE,Dry Bulk,62.0,50.0,67.0,59.57
 2023-01-15,AUPHE,Dry Bulk,61.0,53.0,65.0,59.25
@@ -1907,7 +1911,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUPHE,Dry Bulk,59.0,50.0,70.0,58.25
 2023-12-10,AUPHE,Dry Bulk,66.0,52.0,68.0,60.0
 2023-12-17,AUPHE,Dry Bulk,64.0,48.0,65.0,58.75
-2023-12-24,AUPHE,Dry Bulk,61.0,57.0,70.0,63.0
+2023-12-24,AUPHE,Dry Bulk,61.0,57.0,70.0,62.38
 2023-12-31,AUPHE,Dry Bulk,64.0,60.0,70.0,65.0
 2024-01-07,AUPHE,Dry Bulk,57.0,50.0,67.0,59.57
 2024-01-14,AUPHE,Dry Bulk,57.0,53.0,65.0,59.25
@@ -1959,7 +1963,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUPHE,Dry Bulk,62.0,50.0,70.0,58.25
 2024-12-08,AUPHE,Dry Bulk,54.0,52.0,68.0,60.0
 2024-12-15,AUPHE,Dry Bulk,65.0,48.0,65.0,58.75
-2024-12-22,AUPHE,Dry Bulk,57.0,57.0,70.0,63.0
+2024-12-22,AUPHE,Dry Bulk,57.0,57.0,70.0,62.38
 2024-12-29,AUPHE,Dry Bulk,63.0,60.0,70.0,65.0
 2025-01-05,AUPHE,Dry Bulk,67.0,50.0,67.0,59.57
 2025-01-12,AUPHE,Dry Bulk,63.0,53.0,65.0,59.25
@@ -2011,7 +2015,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUPHE,Dry Bulk,50.0,50.0,70.0,58.25
 2025-12-07,AUPHE,Dry Bulk,68.0,52.0,68.0,60.0
 2025-12-14,AUPHE,Dry Bulk,58.0,48.0,65.0,58.75
-2025-12-21,AUPHE,Dry Bulk,64.0,57.0,70.0,63.0
+2025-12-21,AUPHE,Dry Bulk,64.0,57.0,70.0,62.38
 2025-12-28,AUPHE,Dry Bulk,70.0,60.0,70.0,65.0
 2026-01-04,AUPHE,Dry Bulk,61.0,50.0,67.0,59.57
 2026-01-11,AUPHE,Dry Bulk,65.0,53.0,65.0,59.25
@@ -2061,6 +2065,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUPHE,Dry Bulk,52.0,50.0,70.0,58.25
 2026-12-06,AUPHE,Dry Bulk,52.0,52.0,68.0,60.0
 2026-12-13,AUPHE,Dry Bulk,53.0,48.0,65.0,58.75
+2026-12-20,AUPHE,Dry Bulk,58.0,57.0,70.0,62.38
 2019-01-13,BRPMD,Dry Bulk,20.0,18.0,28.0,21.75
 2019-01-20,BRPMD,Dry Bulk,25.0,15.0,25.0,20.88
 2019-01-27,BRPMD,Dry Bulk,25.0,15.0,27.0,23.0
@@ -2110,7 +2115,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,BRPMD,Dry Bulk,28.0,27.0,35.0,29.88
 2019-12-08,BRPMD,Dry Bulk,28.0,18.0,33.0,25.12
 2019-12-15,BRPMD,Dry Bulk,25.0,25.0,37.0,29.0
-2019-12-22,BRPMD,Dry Bulk,27.0,24.0,28.0,26.0
+2019-12-22,BRPMD,Dry Bulk,27.0,24.0,28.0,26.12
 2019-12-29,BRPMD,Dry Bulk,29.0,22.0,35.0,28.71
 2020-01-05,BRPMD,Dry Bulk,20.0,16.0,28.0,21.86
 2020-01-12,BRPMD,Dry Bulk,20.0,18.0,28.0,21.75
@@ -2162,7 +2167,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,BRPMD,Dry Bulk,32.0,27.0,35.0,29.88
 2020-12-06,BRPMD,Dry Bulk,27.0,18.0,33.0,25.12
 2020-12-13,BRPMD,Dry Bulk,28.0,25.0,37.0,29.0
-2020-12-20,BRPMD,Dry Bulk,27.0,24.0,28.0,26.0
+2020-12-20,BRPMD,Dry Bulk,27.0,24.0,28.0,26.12
 2020-12-27,BRPMD,Dry Bulk,31.0,22.0,35.0,28.71
 2021-01-03,BRPMD,Dry Bulk,30.0,24.0,36.0,30.0
 2021-01-10,BRPMD,Dry Bulk,20.0,16.0,28.0,21.86
@@ -2215,7 +2220,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,BRPMD,Dry Bulk,28.0,27.0,35.0,29.88
 2021-12-12,BRPMD,Dry Bulk,21.0,18.0,33.0,25.12
 2021-12-19,BRPMD,Dry Bulk,28.0,25.0,37.0,29.0
-2021-12-26,BRPMD,Dry Bulk,24.0,24.0,28.0,26.0
+2021-12-26,BRPMD,Dry Bulk,24.0,24.0,28.0,26.12
 2022-01-02,BRPMD,Dry Bulk,22.0,22.0,35.0,28.71
 2022-01-09,BRPMD,Dry Bulk,28.0,16.0,28.0,21.86
 2022-01-16,BRPMD,Dry Bulk,24.0,18.0,28.0,21.75
@@ -2267,7 +2272,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,BRPMD,Dry Bulk,28.0,27.0,35.0,29.88
 2022-12-11,BRPMD,Dry Bulk,26.0,18.0,33.0,25.12
 2022-12-18,BRPMD,Dry Bulk,29.0,25.0,37.0,29.0
-2022-12-25,BRPMD,Dry Bulk,26.0,24.0,28.0,26.0
+2022-12-25,BRPMD,Dry Bulk,26.0,24.0,28.0,26.12
 2023-01-01,BRPMD,Dry Bulk,27.0,22.0,35.0,28.71
 2023-01-08,BRPMD,Dry Bulk,21.0,16.0,28.0,21.86
 2023-01-15,BRPMD,Dry Bulk,20.0,18.0,28.0,21.75
@@ -2319,7 +2324,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,BRPMD,Dry Bulk,35.0,27.0,35.0,29.88
 2023-12-10,BRPMD,Dry Bulk,33.0,18.0,33.0,25.12
 2023-12-17,BRPMD,Dry Bulk,29.0,25.0,37.0,29.0
-2023-12-24,BRPMD,Dry Bulk,28.0,24.0,28.0,26.0
+2023-12-24,BRPMD,Dry Bulk,28.0,24.0,28.0,26.12
 2023-12-31,BRPMD,Dry Bulk,28.0,22.0,35.0,28.71
 2024-01-07,BRPMD,Dry Bulk,16.0,16.0,28.0,21.86
 2024-01-14,BRPMD,Dry Bulk,25.0,18.0,28.0,21.75
@@ -2371,7 +2376,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,BRPMD,Dry Bulk,32.0,27.0,35.0,29.88
 2024-12-08,BRPMD,Dry Bulk,18.0,18.0,33.0,25.12
 2024-12-15,BRPMD,Dry Bulk,37.0,25.0,37.0,29.0
-2024-12-22,BRPMD,Dry Bulk,26.0,24.0,28.0,26.0
+2024-12-22,BRPMD,Dry Bulk,26.0,24.0,28.0,26.12
 2024-12-29,BRPMD,Dry Bulk,35.0,22.0,35.0,28.71
 2025-01-05,BRPMD,Dry Bulk,26.0,16.0,28.0,21.86
 2025-01-12,BRPMD,Dry Bulk,19.0,18.0,28.0,21.75
@@ -2423,7 +2428,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,BRPMD,Dry Bulk,27.0,27.0,35.0,29.88
 2025-12-07,BRPMD,Dry Bulk,30.0,18.0,33.0,25.12
 2025-12-14,BRPMD,Dry Bulk,27.0,25.0,37.0,29.0
-2025-12-21,BRPMD,Dry Bulk,24.0,24.0,28.0,26.0
+2025-12-21,BRPMD,Dry Bulk,24.0,24.0,28.0,26.12
 2025-12-28,BRPMD,Dry Bulk,29.0,22.0,35.0,28.71
 2026-01-04,BRPMD,Dry Bulk,22.0,16.0,28.0,21.86
 2026-01-11,BRPMD,Dry Bulk,18.0,18.0,28.0,21.75
@@ -2473,6 +2478,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,BRPMD,Dry Bulk,29.0,27.0,35.0,29.88
 2026-12-06,BRPMD,Dry Bulk,18.0,18.0,33.0,25.12
 2026-12-13,BRPMD,Dry Bulk,29.0,25.0,37.0,29.0
+2026-12-20,BRPMD,Dry Bulk,27.0,24.0,28.0,26.12
 2019-01-13,BRSSZ,Dry Bulk,23.0,16.0,28.0,22.0
 2019-01-20,BRSSZ,Dry Bulk,26.0,17.0,31.0,26.0
 2019-01-27,BRSSZ,Dry Bulk,27.0,15.0,31.0,23.75
@@ -2522,7 +2528,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,BRSSZ,Dry Bulk,28.0,24.0,50.0,34.12
 2019-12-08,BRSSZ,Dry Bulk,24.0,24.0,37.0,29.88
 2019-12-15,BRSSZ,Dry Bulk,21.0,21.0,41.0,29.88
-2019-12-22,BRSSZ,Dry Bulk,24.0,24.0,43.0,30.57
+2019-12-22,BRSSZ,Dry Bulk,24.0,24.0,43.0,30.5
 2019-12-29,BRSSZ,Dry Bulk,18.0,18.0,42.0,27.43
 2020-01-05,BRSSZ,Dry Bulk,14.0,14.0,31.0,23.14
 2020-01-12,BRSSZ,Dry Bulk,18.0,16.0,28.0,22.0
@@ -2574,7 +2580,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,BRSSZ,Dry Bulk,24.0,24.0,50.0,34.12
 2020-12-06,BRSSZ,Dry Bulk,29.0,24.0,37.0,29.88
 2020-12-13,BRSSZ,Dry Bulk,29.0,21.0,41.0,29.88
-2020-12-20,BRSSZ,Dry Bulk,29.0,24.0,43.0,30.57
+2020-12-20,BRSSZ,Dry Bulk,29.0,24.0,43.0,30.5
 2020-12-27,BRSSZ,Dry Bulk,23.0,18.0,42.0,27.43
 2021-01-03,BRSSZ,Dry Bulk,22.0,17.6,26.4,22.0
 2021-01-10,BRSSZ,Dry Bulk,23.0,14.0,31.0,23.14
@@ -2627,7 +2633,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,BRSSZ,Dry Bulk,32.0,24.0,50.0,34.12
 2021-12-12,BRSSZ,Dry Bulk,31.0,24.0,37.0,29.88
 2021-12-19,BRSSZ,Dry Bulk,29.0,21.0,41.0,29.88
-2021-12-26,BRSSZ,Dry Bulk,29.0,24.0,43.0,30.57
+2021-12-26,BRSSZ,Dry Bulk,29.0,24.0,43.0,30.5
 2022-01-02,BRSSZ,Dry Bulk,26.0,18.0,42.0,27.43
 2022-01-09,BRSSZ,Dry Bulk,23.0,14.0,31.0,23.14
 2022-01-16,BRSSZ,Dry Bulk,28.0,16.0,28.0,22.0
@@ -2679,7 +2685,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,BRSSZ,Dry Bulk,36.0,24.0,50.0,34.12
 2022-12-11,BRSSZ,Dry Bulk,28.0,24.0,37.0,29.88
 2022-12-18,BRSSZ,Dry Bulk,24.0,21.0,41.0,29.88
-2022-12-25,BRSSZ,Dry Bulk,27.0,24.0,43.0,30.57
+2022-12-25,BRSSZ,Dry Bulk,27.0,24.0,43.0,30.5
 2023-01-01,BRSSZ,Dry Bulk,30.0,18.0,42.0,27.43
 2023-01-08,BRSSZ,Dry Bulk,19.0,14.0,31.0,23.14
 2023-01-15,BRSSZ,Dry Bulk,27.0,16.0,28.0,22.0
@@ -2731,7 +2737,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,BRSSZ,Dry Bulk,50.0,24.0,50.0,34.12
 2023-12-10,BRSSZ,Dry Bulk,37.0,24.0,37.0,29.88
 2023-12-17,BRSSZ,Dry Bulk,38.0,21.0,41.0,29.88
-2023-12-24,BRSSZ,Dry Bulk,43.0,24.0,43.0,30.57
+2023-12-24,BRSSZ,Dry Bulk,43.0,24.0,43.0,30.5
 2023-12-31,BRSSZ,Dry Bulk,42.0,18.0,42.0,27.43
 2024-01-07,BRSSZ,Dry Bulk,31.0,14.0,31.0,23.14
 2024-01-14,BRSSZ,Dry Bulk,23.0,16.0,28.0,22.0
@@ -2783,7 +2789,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,BRSSZ,Dry Bulk,35.0,24.0,50.0,34.12
 2024-12-08,BRSSZ,Dry Bulk,26.0,24.0,37.0,29.88
 2024-12-15,BRSSZ,Dry Bulk,26.0,21.0,41.0,29.88
-2024-12-22,BRSSZ,Dry Bulk,25.0,24.0,43.0,30.57
+2024-12-22,BRSSZ,Dry Bulk,25.0,24.0,43.0,30.5
 2024-12-29,BRSSZ,Dry Bulk,20.0,18.0,42.0,27.43
 2025-01-05,BRSSZ,Dry Bulk,22.0,14.0,31.0,23.14
 2025-01-12,BRSSZ,Dry Bulk,22.0,16.0,28.0,22.0
@@ -2835,7 +2841,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,BRSSZ,Dry Bulk,43.0,24.0,50.0,34.12
 2025-12-07,BRSSZ,Dry Bulk,34.0,24.0,37.0,29.88
 2025-12-14,BRSSZ,Dry Bulk,31.0,21.0,41.0,29.88
-2025-12-21,BRSSZ,Dry Bulk,37.0,24.0,43.0,30.57
+2025-12-21,BRSSZ,Dry Bulk,37.0,24.0,43.0,30.5
 2025-12-28,BRSSZ,Dry Bulk,33.0,18.0,42.0,27.43
 2026-01-04,BRSSZ,Dry Bulk,30.0,14.0,31.0,23.14
 2026-01-11,BRSSZ,Dry Bulk,19.0,16.0,28.0,22.0
@@ -2885,6 +2891,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,BRSSZ,Dry Bulk,25.0,24.0,50.0,34.12
 2026-12-06,BRSSZ,Dry Bulk,30.0,24.0,37.0,29.88
 2026-12-13,BRSSZ,Dry Bulk,41.0,21.0,41.0,29.88
+2026-12-20,BRSSZ,Dry Bulk,30.0,24.0,43.0,30.5
 2019-01-13,BRTUB,Dry Bulk,26.0,11.0,26.0,15.0
 2019-01-20,BRTUB,Dry Bulk,27.0,8.0,27.0,14.0
 2019-01-27,BRTUB,Dry Bulk,22.0,11.0,22.0,15.25
@@ -2934,7 +2941,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,BRTUB,Dry Bulk,19.0,8.0,19.0,14.0
 2019-12-08,BRTUB,Dry Bulk,10.0,9.0,15.0,12.5
 2019-12-15,BRTUB,Dry Bulk,17.0,15.0,18.0,16.62
-2019-12-22,BRTUB,Dry Bulk,17.0,13.0,21.0,16.71
+2019-12-22,BRTUB,Dry Bulk,17.0,10.0,21.0,15.88
 2019-12-29,BRTUB,Dry Bulk,17.0,15.0,22.0,18.57
 2020-01-05,BRTUB,Dry Bulk,10.0,10.0,18.0,14.86
 2020-01-12,BRTUB,Dry Bulk,12.0,11.0,26.0,15.0
@@ -2986,7 +2993,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,BRTUB,Dry Bulk,11.0,8.0,19.0,14.0
 2020-12-06,BRTUB,Dry Bulk,13.0,9.0,15.0,12.5
 2020-12-13,BRTUB,Dry Bulk,15.0,15.0,18.0,16.62
-2020-12-20,BRTUB,Dry Bulk,15.0,13.0,21.0,16.71
+2020-12-20,BRTUB,Dry Bulk,15.0,10.0,21.0,15.88
 2020-12-27,BRTUB,Dry Bulk,21.0,15.0,22.0,18.57
 2021-01-03,BRTUB,Dry Bulk,15.0,12.0,18.0,15.0
 2021-01-10,BRTUB,Dry Bulk,14.0,10.0,18.0,14.86
@@ -3039,7 +3046,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,BRTUB,Dry Bulk,13.0,8.0,19.0,14.0
 2021-12-12,BRTUB,Dry Bulk,14.0,9.0,15.0,12.5
 2021-12-19,BRTUB,Dry Bulk,17.0,15.0,18.0,16.62
-2021-12-26,BRTUB,Dry Bulk,21.0,13.0,21.0,16.71
+2021-12-26,BRTUB,Dry Bulk,21.0,10.0,21.0,15.88
 2022-01-02,BRTUB,Dry Bulk,15.0,15.0,22.0,18.57
 2022-01-09,BRTUB,Dry Bulk,18.0,10.0,18.0,14.86
 2022-01-16,BRTUB,Dry Bulk,11.0,11.0,26.0,15.0
@@ -3091,7 +3098,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,BRTUB,Dry Bulk,8.0,8.0,19.0,14.0
 2022-12-11,BRTUB,Dry Bulk,13.0,9.0,15.0,12.5
 2022-12-18,BRTUB,Dry Bulk,16.0,15.0,18.0,16.62
-2022-12-25,BRTUB,Dry Bulk,13.0,13.0,21.0,16.71
+2022-12-25,BRTUB,Dry Bulk,13.0,10.0,21.0,15.88
 2023-01-01,BRTUB,Dry Bulk,21.0,15.0,22.0,18.57
 2023-01-08,BRTUB,Dry Bulk,12.0,10.0,18.0,14.86
 2023-01-15,BRTUB,Dry Bulk,15.0,11.0,26.0,15.0
@@ -3143,7 +3150,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,BRTUB,Dry Bulk,14.0,8.0,19.0,14.0
 2023-12-10,BRTUB,Dry Bulk,14.0,9.0,15.0,12.5
 2023-12-17,BRTUB,Dry Bulk,15.0,15.0,18.0,16.62
-2023-12-24,BRTUB,Dry Bulk,15.0,13.0,21.0,16.71
+2023-12-24,BRTUB,Dry Bulk,15.0,10.0,21.0,15.88
 2023-12-31,BRTUB,Dry Bulk,19.0,15.0,22.0,18.57
 2024-01-07,BRTUB,Dry Bulk,18.0,10.0,18.0,14.86
 2024-01-14,BRTUB,Dry Bulk,14.0,11.0,26.0,15.0
@@ -3195,7 +3202,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,BRTUB,Dry Bulk,14.0,8.0,19.0,14.0
 2024-12-08,BRTUB,Dry Bulk,9.0,9.0,15.0,12.5
 2024-12-15,BRTUB,Dry Bulk,17.0,15.0,18.0,16.62
-2024-12-22,BRTUB,Dry Bulk,17.0,13.0,21.0,16.71
+2024-12-22,BRTUB,Dry Bulk,17.0,10.0,21.0,15.88
 2024-12-29,BRTUB,Dry Bulk,15.0,15.0,22.0,18.57
 2025-01-05,BRTUB,Dry Bulk,15.0,10.0,18.0,14.86
 2025-01-12,BRTUB,Dry Bulk,14.0,11.0,26.0,15.0
@@ -3247,7 +3254,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,BRTUB,Dry Bulk,16.0,8.0,19.0,14.0
 2025-12-07,BRTUB,Dry Bulk,15.0,9.0,15.0,12.5
 2025-12-14,BRTUB,Dry Bulk,18.0,15.0,18.0,16.62
-2025-12-21,BRTUB,Dry Bulk,19.0,13.0,21.0,16.71
+2025-12-21,BRTUB,Dry Bulk,19.0,10.0,21.0,15.88
 2025-12-28,BRTUB,Dry Bulk,22.0,15.0,22.0,18.57
 2026-01-04,BRTUB,Dry Bulk,17.0,10.0,18.0,14.86
 2026-01-11,BRTUB,Dry Bulk,15.0,11.0,26.0,15.0
@@ -3297,6 +3304,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,BRTUB,Dry Bulk,17.0,8.0,19.0,14.0
 2026-12-06,BRTUB,Dry Bulk,12.0,9.0,15.0,12.5
 2026-12-13,BRTUB,Dry Bulk,18.0,15.0,18.0,16.62
+2026-12-20,BRTUB,Dry Bulk,10.0,10.0,21.0,15.88
 2019-01-13,CNJGT,Dry Bulk,57.0,34.0,65.0,54.25
 2019-01-20,CNJGT,Dry Bulk,74.0,37.0,74.0,55.62
 2019-01-27,CNJGT,Dry Bulk,72.0,36.0,72.0,58.5
@@ -3346,7 +3354,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNJGT,Dry Bulk,60.0,36.0,66.0,53.25
 2019-12-08,CNJGT,Dry Bulk,70.0,39.0,70.0,52.25
 2019-12-15,CNJGT,Dry Bulk,55.0,41.0,62.0,51.38
-2019-12-22,CNJGT,Dry Bulk,67.0,44.0,67.0,56.43
+2019-12-22,CNJGT,Dry Bulk,67.0,44.0,67.0,55.62
 2019-12-29,CNJGT,Dry Bulk,65.0,45.0,65.0,55.57
 2020-01-05,CNJGT,Dry Bulk,66.0,45.0,66.0,56.71
 2020-01-12,CNJGT,Dry Bulk,64.0,34.0,65.0,54.25
@@ -3398,7 +3406,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNJGT,Dry Bulk,66.0,36.0,66.0,53.25
 2020-12-06,CNJGT,Dry Bulk,65.0,39.0,70.0,52.25
 2020-12-13,CNJGT,Dry Bulk,62.0,41.0,62.0,51.38
-2020-12-20,CNJGT,Dry Bulk,62.0,44.0,67.0,56.43
+2020-12-20,CNJGT,Dry Bulk,62.0,44.0,67.0,55.62
 2020-12-27,CNJGT,Dry Bulk,61.0,45.0,65.0,55.57
 2021-01-03,CNJGT,Dry Bulk,48.0,38.4,57.6,48.0
 2021-01-10,CNJGT,Dry Bulk,46.0,45.0,66.0,56.71
@@ -3451,7 +3459,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNJGT,Dry Bulk,59.0,36.0,66.0,53.25
 2021-12-12,CNJGT,Dry Bulk,57.0,39.0,70.0,52.25
 2021-12-19,CNJGT,Dry Bulk,55.0,41.0,62.0,51.38
-2021-12-26,CNJGT,Dry Bulk,53.0,44.0,67.0,56.43
+2021-12-26,CNJGT,Dry Bulk,53.0,44.0,67.0,55.62
 2022-01-02,CNJGT,Dry Bulk,51.0,45.0,65.0,55.57
 2022-01-09,CNJGT,Dry Bulk,65.0,45.0,66.0,56.71
 2022-01-16,CNJGT,Dry Bulk,59.0,34.0,65.0,54.25
@@ -3503,7 +3511,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNJGT,Dry Bulk,36.0,36.0,66.0,53.25
 2022-12-11,CNJGT,Dry Bulk,51.0,39.0,70.0,52.25
 2022-12-18,CNJGT,Dry Bulk,44.0,41.0,62.0,51.38
-2022-12-25,CNJGT,Dry Bulk,48.0,44.0,67.0,56.43
+2022-12-25,CNJGT,Dry Bulk,48.0,44.0,67.0,55.62
 2023-01-01,CNJGT,Dry Bulk,56.0,45.0,65.0,55.57
 2023-01-08,CNJGT,Dry Bulk,61.0,45.0,66.0,56.71
 2023-01-15,CNJGT,Dry Bulk,34.0,34.0,65.0,54.25
@@ -3555,7 +3563,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNJGT,Dry Bulk,53.0,36.0,66.0,53.25
 2023-12-10,CNJGT,Dry Bulk,48.0,39.0,70.0,52.25
 2023-12-17,CNJGT,Dry Bulk,41.0,41.0,62.0,51.38
-2023-12-24,CNJGT,Dry Bulk,67.0,44.0,67.0,56.43
+2023-12-24,CNJGT,Dry Bulk,67.0,44.0,67.0,55.62
 2023-12-31,CNJGT,Dry Bulk,59.0,45.0,65.0,55.57
 2024-01-07,CNJGT,Dry Bulk,57.0,45.0,66.0,56.71
 2024-01-14,CNJGT,Dry Bulk,65.0,34.0,65.0,54.25
@@ -3607,7 +3615,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNJGT,Dry Bulk,38.0,36.0,66.0,53.25
 2024-12-08,CNJGT,Dry Bulk,49.0,39.0,70.0,52.25
 2024-12-15,CNJGT,Dry Bulk,55.0,41.0,62.0,51.38
-2024-12-22,CNJGT,Dry Bulk,44.0,44.0,67.0,56.43
+2024-12-22,CNJGT,Dry Bulk,44.0,44.0,67.0,55.62
 2024-12-29,CNJGT,Dry Bulk,45.0,45.0,65.0,55.57
 2025-01-05,CNJGT,Dry Bulk,45.0,45.0,66.0,56.71
 2025-01-12,CNJGT,Dry Bulk,50.0,34.0,65.0,54.25
@@ -3659,7 +3667,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNJGT,Dry Bulk,60.0,36.0,66.0,53.25
 2025-12-07,CNJGT,Dry Bulk,39.0,39.0,70.0,52.25
 2025-12-14,CNJGT,Dry Bulk,54.0,41.0,62.0,51.38
-2025-12-21,CNJGT,Dry Bulk,54.0,44.0,67.0,56.43
+2025-12-21,CNJGT,Dry Bulk,54.0,44.0,67.0,55.62
 2025-12-28,CNJGT,Dry Bulk,52.0,45.0,65.0,55.57
 2026-01-04,CNJGT,Dry Bulk,57.0,45.0,66.0,56.71
 2026-01-11,CNJGT,Dry Bulk,48.0,34.0,65.0,54.25
@@ -3709,6 +3717,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNJGT,Dry Bulk,54.0,36.0,66.0,53.25
 2026-12-06,CNJGT,Dry Bulk,39.0,39.0,70.0,52.25
 2026-12-13,CNJGT,Dry Bulk,45.0,41.0,62.0,51.38
+2026-12-20,CNJGT,Dry Bulk,50.0,44.0,67.0,55.62
 2019-01-13,CNNGB,Dry Bulk,41.0,22.0,53.0,39.62
 2019-01-20,CNNGB,Dry Bulk,35.0,22.0,49.0,39.0
 2019-01-27,CNNGB,Dry Bulk,49.0,30.0,49.0,40.25
@@ -3758,7 +3767,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNNGB,Dry Bulk,30.0,22.0,58.0,38.62
 2019-12-08,CNNGB,Dry Bulk,28.0,21.0,50.0,39.88
 2019-12-15,CNNGB,Dry Bulk,46.0,22.0,48.0,38.62
-2019-12-22,CNNGB,Dry Bulk,40.0,17.0,51.0,37.29
+2019-12-22,CNNGB,Dry Bulk,40.0,17.0,51.0,37.0
 2019-12-29,CNNGB,Dry Bulk,37.0,28.0,53.0,42.57
 2020-01-05,CNNGB,Dry Bulk,40.0,18.0,66.0,44.43
 2020-01-12,CNNGB,Dry Bulk,30.0,22.0,53.0,39.62
@@ -3810,7 +3819,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNNGB,Dry Bulk,22.0,22.0,58.0,38.62
 2020-12-06,CNNGB,Dry Bulk,21.0,21.0,50.0,39.88
 2020-12-13,CNNGB,Dry Bulk,22.0,22.0,48.0,38.62
-2020-12-20,CNNGB,Dry Bulk,17.0,17.0,51.0,37.29
+2020-12-20,CNNGB,Dry Bulk,17.0,17.0,51.0,37.0
 2020-12-27,CNNGB,Dry Bulk,28.0,28.0,53.0,42.57
 2021-01-03,CNNGB,Dry Bulk,19.0,15.2,22.8,19.0
 2021-01-10,CNNGB,Dry Bulk,18.0,18.0,66.0,44.43
@@ -3863,7 +3872,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNNGB,Dry Bulk,45.0,22.0,58.0,38.62
 2021-12-12,CNNGB,Dry Bulk,46.0,21.0,50.0,39.88
 2021-12-19,CNNGB,Dry Bulk,42.0,22.0,48.0,38.62
-2021-12-26,CNNGB,Dry Bulk,36.0,17.0,51.0,37.29
+2021-12-26,CNNGB,Dry Bulk,36.0,17.0,51.0,37.0
 2022-01-02,CNNGB,Dry Bulk,47.0,28.0,53.0,42.57
 2022-01-09,CNNGB,Dry Bulk,43.0,18.0,66.0,44.43
 2022-01-16,CNNGB,Dry Bulk,44.0,22.0,53.0,39.62
@@ -3915,7 +3924,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNNGB,Dry Bulk,29.0,22.0,58.0,38.62
 2022-12-11,CNNGB,Dry Bulk,46.0,21.0,50.0,39.88
 2022-12-18,CNNGB,Dry Bulk,43.0,22.0,48.0,38.62
-2022-12-25,CNNGB,Dry Bulk,35.0,17.0,51.0,37.29
+2022-12-25,CNNGB,Dry Bulk,35.0,17.0,51.0,37.0
 2023-01-01,CNNGB,Dry Bulk,53.0,28.0,53.0,42.57
 2023-01-08,CNNGB,Dry Bulk,66.0,18.0,66.0,44.43
 2023-01-15,CNNGB,Dry Bulk,33.0,22.0,53.0,39.62
@@ -3967,7 +3976,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNNGB,Dry Bulk,58.0,22.0,58.0,38.62
 2023-12-10,CNNGB,Dry Bulk,50.0,21.0,50.0,39.88
 2023-12-17,CNNGB,Dry Bulk,33.0,22.0,48.0,38.62
-2023-12-24,CNNGB,Dry Bulk,40.0,17.0,51.0,37.29
+2023-12-24,CNNGB,Dry Bulk,40.0,17.0,51.0,37.0
 2023-12-31,CNNGB,Dry Bulk,46.0,28.0,53.0,42.57
 2024-01-07,CNNGB,Dry Bulk,56.0,18.0,66.0,44.43
 2024-01-14,CNNGB,Dry Bulk,53.0,22.0,53.0,39.62
@@ -4019,7 +4028,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNNGB,Dry Bulk,46.0,22.0,58.0,38.62
 2024-12-08,CNNGB,Dry Bulk,42.0,21.0,50.0,39.88
 2024-12-15,CNNGB,Dry Bulk,48.0,22.0,48.0,38.62
-2024-12-22,CNNGB,Dry Bulk,51.0,17.0,51.0,37.29
+2024-12-22,CNNGB,Dry Bulk,51.0,17.0,51.0,37.0
 2024-12-29,CNNGB,Dry Bulk,43.0,28.0,53.0,42.57
 2025-01-05,CNNGB,Dry Bulk,50.0,18.0,66.0,44.43
 2025-01-12,CNNGB,Dry Bulk,50.0,22.0,53.0,39.62
@@ -4071,7 +4080,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNNGB,Dry Bulk,40.0,22.0,58.0,38.62
 2025-12-07,CNNGB,Dry Bulk,47.0,21.0,50.0,39.88
 2025-12-14,CNNGB,Dry Bulk,42.0,22.0,48.0,38.62
-2025-12-21,CNNGB,Dry Bulk,42.0,17.0,51.0,37.29
+2025-12-21,CNNGB,Dry Bulk,42.0,17.0,51.0,37.0
 2025-12-28,CNNGB,Dry Bulk,44.0,28.0,53.0,42.57
 2026-01-04,CNNGB,Dry Bulk,38.0,18.0,66.0,44.43
 2026-01-11,CNNGB,Dry Bulk,44.0,22.0,53.0,39.62
@@ -4121,6 +4130,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNNGB,Dry Bulk,39.0,22.0,58.0,38.62
 2026-12-06,CNNGB,Dry Bulk,39.0,21.0,50.0,39.88
 2026-12-13,CNNGB,Dry Bulk,33.0,22.0,48.0,38.62
+2026-12-20,CNNGB,Dry Bulk,35.0,17.0,51.0,37.0
 2019-01-13,CNQDG,Dry Bulk,30.0,19.0,35.0,27.12
 2019-01-20,CNQDG,Dry Bulk,30.0,22.0,42.0,27.25
 2019-01-27,CNQDG,Dry Bulk,22.0,14.0,31.0,22.5
@@ -4170,7 +4180,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNQDG,Dry Bulk,29.0,9.0,32.0,22.12
 2019-12-08,CNQDG,Dry Bulk,28.0,13.0,28.0,21.38
 2019-12-15,CNQDG,Dry Bulk,17.0,14.0,29.0,19.38
-2019-12-22,CNQDG,Dry Bulk,30.0,13.0,30.0,21.86
+2019-12-22,CNQDG,Dry Bulk,30.0,13.0,30.0,21.12
 2019-12-29,CNQDG,Dry Bulk,39.0,17.0,39.0,25.0
 2020-01-05,CNQDG,Dry Bulk,35.0,16.0,35.0,23.14
 2020-01-12,CNQDG,Dry Bulk,31.0,19.0,35.0,27.12
@@ -4222,7 +4232,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNQDG,Dry Bulk,32.0,9.0,32.0,22.12
 2020-12-06,CNQDG,Dry Bulk,25.0,13.0,28.0,21.38
 2020-12-13,CNQDG,Dry Bulk,28.0,14.0,29.0,19.38
-2020-12-20,CNQDG,Dry Bulk,25.0,13.0,30.0,21.86
+2020-12-20,CNQDG,Dry Bulk,25.0,13.0,30.0,21.12
 2020-12-27,CNQDG,Dry Bulk,22.0,17.0,39.0,25.0
 2021-01-03,CNQDG,Dry Bulk,25.0,20.0,30.0,25.0
 2021-01-10,CNQDG,Dry Bulk,19.0,16.0,35.0,23.14
@@ -4275,7 +4285,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNQDG,Dry Bulk,22.0,9.0,32.0,22.12
 2021-12-12,CNQDG,Dry Bulk,27.0,13.0,28.0,21.38
 2021-12-19,CNQDG,Dry Bulk,29.0,14.0,29.0,19.38
-2021-12-26,CNQDG,Dry Bulk,25.0,13.0,30.0,21.86
+2021-12-26,CNQDG,Dry Bulk,25.0,13.0,30.0,21.12
 2022-01-02,CNQDG,Dry Bulk,31.0,17.0,39.0,25.0
 2022-01-09,CNQDG,Dry Bulk,25.0,16.0,35.0,23.14
 2022-01-16,CNQDG,Dry Bulk,35.0,19.0,35.0,27.12
@@ -4327,7 +4337,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNQDG,Dry Bulk,22.0,9.0,32.0,22.12
 2022-12-11,CNQDG,Dry Bulk,23.0,13.0,28.0,21.38
 2022-12-18,CNQDG,Dry Bulk,18.0,14.0,29.0,19.38
-2022-12-25,CNQDG,Dry Bulk,23.0,13.0,30.0,21.86
+2022-12-25,CNQDG,Dry Bulk,23.0,13.0,30.0,21.12
 2023-01-01,CNQDG,Dry Bulk,28.0,17.0,39.0,25.0
 2023-01-08,CNQDG,Dry Bulk,25.0,16.0,35.0,23.14
 2023-01-15,CNQDG,Dry Bulk,24.0,19.0,35.0,27.12
@@ -4379,7 +4389,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNQDG,Dry Bulk,20.0,9.0,32.0,22.12
 2023-12-10,CNQDG,Dry Bulk,20.0,13.0,28.0,21.38
 2023-12-17,CNQDG,Dry Bulk,15.0,14.0,29.0,19.38
-2023-12-24,CNQDG,Dry Bulk,22.0,13.0,30.0,21.86
+2023-12-24,CNQDG,Dry Bulk,22.0,13.0,30.0,21.12
 2023-12-31,CNQDG,Dry Bulk,18.0,17.0,39.0,25.0
 2024-01-07,CNQDG,Dry Bulk,22.0,16.0,35.0,23.14
 2024-01-14,CNQDG,Dry Bulk,19.0,19.0,35.0,27.12
@@ -4431,7 +4441,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNQDG,Dry Bulk,22.0,9.0,32.0,22.12
 2024-12-08,CNQDG,Dry Bulk,22.0,13.0,28.0,21.38
 2024-12-15,CNQDG,Dry Bulk,17.0,14.0,29.0,19.38
-2024-12-22,CNQDG,Dry Bulk,13.0,13.0,30.0,21.86
+2024-12-22,CNQDG,Dry Bulk,13.0,13.0,30.0,21.12
 2024-12-29,CNQDG,Dry Bulk,17.0,17.0,39.0,25.0
 2025-01-05,CNQDG,Dry Bulk,20.0,16.0,35.0,23.14
 2025-01-12,CNQDG,Dry Bulk,25.0,19.0,35.0,27.12
@@ -4483,7 +4493,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNQDG,Dry Bulk,21.0,9.0,32.0,22.12
 2025-12-07,CNQDG,Dry Bulk,13.0,13.0,28.0,21.38
 2025-12-14,CNQDG,Dry Bulk,14.0,14.0,29.0,19.38
-2025-12-21,CNQDG,Dry Bulk,15.0,13.0,30.0,21.86
+2025-12-21,CNQDG,Dry Bulk,15.0,13.0,30.0,21.12
 2025-12-28,CNQDG,Dry Bulk,20.0,17.0,39.0,25.0
 2026-01-04,CNQDG,Dry Bulk,16.0,16.0,35.0,23.14
 2026-01-11,CNQDG,Dry Bulk,20.0,19.0,35.0,27.12
@@ -4535,6 +4545,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNQDG,Dry Bulk,9.0,9.0,32.0,22.12
 2026-12-06,CNQDG,Dry Bulk,13.0,13.0,28.0,21.38
 2026-12-13,CNQDG,Dry Bulk,17.0,14.0,29.0,19.38
+2026-12-20,CNQDG,Dry Bulk,16.0,13.0,30.0,21.12
 2019-01-13,CNRZH,Dry Bulk,32.0,29.0,41.0,33.62
 2019-01-20,CNRZH,Dry Bulk,44.0,33.0,47.0,39.25
 2019-01-27,CNRZH,Dry Bulk,37.0,25.0,41.0,34.25
@@ -4584,7 +4595,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNRZH,Dry Bulk,30.0,25.0,42.0,31.62
 2019-12-08,CNRZH,Dry Bulk,18.0,18.0,36.0,29.5
 2019-12-15,CNRZH,Dry Bulk,34.0,21.0,39.0,29.25
-2019-12-22,CNRZH,Dry Bulk,36.0,26.0,45.0,34.0
+2019-12-22,CNRZH,Dry Bulk,36.0,26.0,45.0,33.62
 2019-12-29,CNRZH,Dry Bulk,31.0,31.0,43.0,37.29
 2020-01-05,CNRZH,Dry Bulk,30.0,30.0,42.0,36.71
 2020-01-12,CNRZH,Dry Bulk,29.0,29.0,41.0,33.62
@@ -4636,7 +4647,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNRZH,Dry Bulk,42.0,25.0,42.0,31.62
 2020-12-06,CNRZH,Dry Bulk,26.0,18.0,36.0,29.5
 2020-12-13,CNRZH,Dry Bulk,26.0,21.0,39.0,29.25
-2020-12-20,CNRZH,Dry Bulk,31.0,26.0,45.0,34.0
+2020-12-20,CNRZH,Dry Bulk,31.0,26.0,45.0,33.62
 2020-12-27,CNRZH,Dry Bulk,35.0,31.0,43.0,37.29
 2021-01-03,CNRZH,Dry Bulk,25.0,20.0,30.0,25.0
 2021-01-10,CNRZH,Dry Bulk,41.0,30.0,42.0,36.71
@@ -4689,7 +4700,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNRZH,Dry Bulk,29.0,25.0,42.0,31.62
 2021-12-12,CNRZH,Dry Bulk,33.0,18.0,36.0,29.5
 2021-12-19,CNRZH,Dry Bulk,38.0,21.0,39.0,29.25
-2021-12-26,CNRZH,Dry Bulk,26.0,26.0,45.0,34.0
+2021-12-26,CNRZH,Dry Bulk,26.0,26.0,45.0,33.62
 2022-01-02,CNRZH,Dry Bulk,41.0,31.0,43.0,37.29
 2022-01-09,CNRZH,Dry Bulk,34.0,30.0,42.0,36.71
 2022-01-16,CNRZH,Dry Bulk,41.0,29.0,41.0,33.62
@@ -4741,7 +4752,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNRZH,Dry Bulk,26.0,25.0,42.0,31.62
 2022-12-11,CNRZH,Dry Bulk,33.0,18.0,36.0,29.5
 2022-12-18,CNRZH,Dry Bulk,26.0,21.0,39.0,29.25
-2022-12-25,CNRZH,Dry Bulk,33.0,26.0,45.0,34.0
+2022-12-25,CNRZH,Dry Bulk,33.0,26.0,45.0,33.62
 2023-01-01,CNRZH,Dry Bulk,41.0,31.0,43.0,37.29
 2023-01-08,CNRZH,Dry Bulk,42.0,30.0,42.0,36.71
 2023-01-15,CNRZH,Dry Bulk,33.0,29.0,41.0,33.62
@@ -4793,7 +4804,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNRZH,Dry Bulk,39.0,25.0,42.0,31.62
 2023-12-10,CNRZH,Dry Bulk,29.0,18.0,36.0,29.5
 2023-12-17,CNRZH,Dry Bulk,39.0,21.0,39.0,29.25
-2023-12-24,CNRZH,Dry Bulk,45.0,26.0,45.0,34.0
+2023-12-24,CNRZH,Dry Bulk,45.0,26.0,45.0,33.62
 2023-12-31,CNRZH,Dry Bulk,43.0,31.0,43.0,37.29
 2024-01-07,CNRZH,Dry Bulk,41.0,30.0,42.0,36.71
 2024-01-14,CNRZH,Dry Bulk,35.0,29.0,41.0,33.62
@@ -4845,7 +4856,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNRZH,Dry Bulk,34.0,25.0,42.0,31.62
 2024-12-08,CNRZH,Dry Bulk,36.0,18.0,36.0,29.5
 2024-12-15,CNRZH,Dry Bulk,28.0,21.0,39.0,29.25
-2024-12-22,CNRZH,Dry Bulk,28.0,26.0,45.0,34.0
+2024-12-22,CNRZH,Dry Bulk,28.0,26.0,45.0,33.62
 2024-12-29,CNRZH,Dry Bulk,36.0,31.0,43.0,37.29
 2025-01-05,CNRZH,Dry Bulk,39.0,30.0,42.0,36.71
 2025-01-12,CNRZH,Dry Bulk,32.0,29.0,41.0,33.62
@@ -4897,7 +4908,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNRZH,Dry Bulk,25.0,25.0,42.0,31.62
 2025-12-07,CNRZH,Dry Bulk,33.0,18.0,36.0,29.5
 2025-12-14,CNRZH,Dry Bulk,21.0,21.0,39.0,29.25
-2025-12-21,CNRZH,Dry Bulk,39.0,26.0,45.0,34.0
+2025-12-21,CNRZH,Dry Bulk,39.0,26.0,45.0,33.62
 2025-12-28,CNRZH,Dry Bulk,34.0,31.0,43.0,37.29
 2026-01-04,CNRZH,Dry Bulk,30.0,30.0,42.0,36.71
 2026-01-11,CNRZH,Dry Bulk,32.0,29.0,41.0,33.62
@@ -4949,6 +4960,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNRZH,Dry Bulk,28.0,25.0,42.0,31.62
 2026-12-06,CNRZH,Dry Bulk,28.0,18.0,36.0,29.5
 2026-12-13,CNRZH,Dry Bulk,22.0,21.0,39.0,29.25
+2026-12-20,CNRZH,Dry Bulk,31.0,26.0,45.0,33.62
 2019-01-13,GNKMR,Dry Bulk,5.0,1.0,6.0,4.5
 2019-01-20,GNKMR,Dry Bulk,3.0,0.0,7.0,4.38
 2019-01-27,GNKMR,Dry Bulk,5.0,0.0,6.0,4.25
@@ -4998,7 +5010,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,GNKMR,Dry Bulk,4.0,4.0,9.0,6.0
 2019-12-08,GNKMR,Dry Bulk,5.0,4.0,8.0,5.88
 2019-12-15,GNKMR,Dry Bulk,7.0,3.0,7.0,5.75
-2019-12-22,GNKMR,Dry Bulk,5.0,3.0,8.0,5.29
+2019-12-22,GNKMR,Dry Bulk,5.0,3.0,8.0,5.38
 2019-12-29,GNKMR,Dry Bulk,1.0,1.0,7.0,4.86
 2020-01-05,GNKMR,Dry Bulk,7.0,2.0,7.0,5.43
 2020-01-12,GNKMR,Dry Bulk,6.0,1.0,6.0,4.5
@@ -5050,7 +5062,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,GNKMR,Dry Bulk,6.0,4.0,9.0,6.0
 2020-12-06,GNKMR,Dry Bulk,6.0,4.0,8.0,5.88
 2020-12-13,GNKMR,Dry Bulk,6.0,3.0,7.0,5.75
-2020-12-20,GNKMR,Dry Bulk,5.0,3.0,8.0,5.29
+2020-12-20,GNKMR,Dry Bulk,5.0,3.0,8.0,5.38
 2020-12-27,GNKMR,Dry Bulk,4.0,1.0,7.0,4.86
 2021-01-03,GNKMR,Dry Bulk,4.0,3.2,4.8,4.0
 2021-01-10,GNKMR,Dry Bulk,5.0,2.0,7.0,5.43
@@ -5103,7 +5115,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,GNKMR,Dry Bulk,6.0,4.0,9.0,6.0
 2021-12-12,GNKMR,Dry Bulk,6.0,4.0,8.0,5.88
 2021-12-19,GNKMR,Dry Bulk,7.0,3.0,7.0,5.75
-2021-12-26,GNKMR,Dry Bulk,6.0,3.0,8.0,5.29
+2021-12-26,GNKMR,Dry Bulk,6.0,3.0,8.0,5.38
 2022-01-02,GNKMR,Dry Bulk,6.0,1.0,7.0,4.86
 2022-01-09,GNKMR,Dry Bulk,5.0,2.0,7.0,5.43
 2022-01-16,GNKMR,Dry Bulk,3.0,1.0,6.0,4.5
@@ -5155,7 +5167,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,GNKMR,Dry Bulk,6.0,4.0,9.0,6.0
 2022-12-11,GNKMR,Dry Bulk,5.0,4.0,8.0,5.88
 2022-12-18,GNKMR,Dry Bulk,3.0,3.0,7.0,5.75
-2022-12-25,GNKMR,Dry Bulk,3.0,3.0,8.0,5.29
+2022-12-25,GNKMR,Dry Bulk,3.0,3.0,8.0,5.38
 2023-01-01,GNKMR,Dry Bulk,5.0,1.0,7.0,4.86
 2023-01-08,GNKMR,Dry Bulk,2.0,2.0,7.0,5.43
 2023-01-15,GNKMR,Dry Bulk,6.0,1.0,6.0,4.5
@@ -5207,7 +5219,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,GNKMR,Dry Bulk,6.0,4.0,9.0,6.0
 2023-12-10,GNKMR,Dry Bulk,4.0,4.0,8.0,5.88
 2023-12-17,GNKMR,Dry Bulk,7.0,3.0,7.0,5.75
-2023-12-24,GNKMR,Dry Bulk,5.0,3.0,8.0,5.29
+2023-12-24,GNKMR,Dry Bulk,5.0,3.0,8.0,5.38
 2023-12-31,GNKMR,Dry Bulk,5.0,1.0,7.0,4.86
 2024-01-07,GNKMR,Dry Bulk,5.0,2.0,7.0,5.43
 2024-01-14,GNKMR,Dry Bulk,1.0,1.0,6.0,4.5
@@ -5259,7 +5271,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,GNKMR,Dry Bulk,9.0,4.0,9.0,6.0
 2024-12-08,GNKMR,Dry Bulk,8.0,4.0,8.0,5.88
 2024-12-15,GNKMR,Dry Bulk,4.0,3.0,7.0,5.75
-2024-12-22,GNKMR,Dry Bulk,5.0,3.0,8.0,5.29
+2024-12-22,GNKMR,Dry Bulk,5.0,3.0,8.0,5.38
 2024-12-29,GNKMR,Dry Bulk,6.0,1.0,7.0,4.86
 2025-01-05,GNKMR,Dry Bulk,7.0,2.0,7.0,5.43
 2025-01-12,GNKMR,Dry Bulk,5.0,1.0,6.0,4.5
@@ -5311,7 +5323,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,GNKMR,Dry Bulk,4.0,4.0,9.0,6.0
 2025-12-07,GNKMR,Dry Bulk,5.0,4.0,8.0,5.88
 2025-12-14,GNKMR,Dry Bulk,6.0,3.0,7.0,5.75
-2025-12-21,GNKMR,Dry Bulk,8.0,3.0,8.0,5.29
+2025-12-21,GNKMR,Dry Bulk,8.0,3.0,8.0,5.38
 2025-12-28,GNKMR,Dry Bulk,7.0,1.0,7.0,4.86
 2026-01-04,GNKMR,Dry Bulk,7.0,2.0,7.0,5.43
 2026-01-11,GNKMR,Dry Bulk,5.0,1.0,6.0,4.5
@@ -5359,6 +5371,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,GNKMR,Dry Bulk,7.0,4.0,9.0,6.0
 2026-12-06,GNKMR,Dry Bulk,8.0,4.0,8.0,5.88
 2026-12-13,GNKMR,Dry Bulk,6.0,3.0,7.0,5.75
+2026-12-20,GNKMR,Dry Bulk,6.0,3.0,8.0,5.38
 2019-01-13,NLRTM,Dry Bulk,16.0,11.0,27.0,18.88
 2019-01-20,NLRTM,Dry Bulk,24.0,18.0,24.0,20.0
 2019-01-27,NLRTM,Dry Bulk,24.0,10.0,26.0,18.88
@@ -5408,7 +5421,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,NLRTM,Dry Bulk,21.0,15.0,23.0,19.88
 2019-12-08,NLRTM,Dry Bulk,27.0,18.0,27.0,21.62
 2019-12-15,NLRTM,Dry Bulk,19.0,14.0,27.0,20.25
-2019-12-22,NLRTM,Dry Bulk,18.0,15.0,21.0,19.14
+2019-12-22,NLRTM,Dry Bulk,18.0,15.0,21.0,18.88
 2019-12-29,NLRTM,Dry Bulk,16.0,11.0,20.0,16.43
 2020-01-05,NLRTM,Dry Bulk,21.0,15.0,22.0,19.29
 2020-01-12,NLRTM,Dry Bulk,11.0,11.0,27.0,18.88
@@ -5460,7 +5473,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,NLRTM,Dry Bulk,18.0,15.0,23.0,19.88
 2020-12-06,NLRTM,Dry Bulk,20.0,18.0,27.0,21.62
 2020-12-13,NLRTM,Dry Bulk,20.0,14.0,27.0,20.25
-2020-12-20,NLRTM,Dry Bulk,20.0,15.0,21.0,19.14
+2020-12-20,NLRTM,Dry Bulk,20.0,15.0,21.0,18.88
 2020-12-27,NLRTM,Dry Bulk,11.0,11.0,20.0,16.43
 2021-01-03,NLRTM,Dry Bulk,13.0,10.4,15.6,13.0
 2021-01-10,NLRTM,Dry Bulk,22.0,15.0,22.0,19.29
@@ -5513,7 +5526,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,NLRTM,Dry Bulk,21.0,15.0,23.0,19.88
 2021-12-12,NLRTM,Dry Bulk,20.0,18.0,27.0,21.62
 2021-12-19,NLRTM,Dry Bulk,27.0,14.0,27.0,20.25
-2021-12-26,NLRTM,Dry Bulk,15.0,15.0,21.0,19.14
+2021-12-26,NLRTM,Dry Bulk,15.0,15.0,21.0,18.88
 2022-01-02,NLRTM,Dry Bulk,19.0,11.0,20.0,16.43
 2022-01-09,NLRTM,Dry Bulk,17.0,15.0,22.0,19.29
 2022-01-16,NLRTM,Dry Bulk,27.0,11.0,27.0,18.88
@@ -5565,7 +5578,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,NLRTM,Dry Bulk,23.0,15.0,23.0,19.88
 2022-12-11,NLRTM,Dry Bulk,24.0,18.0,27.0,21.62
 2022-12-18,NLRTM,Dry Bulk,23.0,14.0,27.0,20.25
-2022-12-25,NLRTM,Dry Bulk,20.0,15.0,21.0,19.14
+2022-12-25,NLRTM,Dry Bulk,20.0,15.0,21.0,18.88
 2023-01-01,NLRTM,Dry Bulk,19.0,11.0,20.0,16.43
 2023-01-08,NLRTM,Dry Bulk,22.0,15.0,22.0,19.29
 2023-01-15,NLRTM,Dry Bulk,20.0,11.0,27.0,18.88
@@ -5617,7 +5630,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,NLRTM,Dry Bulk,21.0,15.0,23.0,19.88
 2023-12-10,NLRTM,Dry Bulk,20.0,18.0,27.0,21.62
 2023-12-17,NLRTM,Dry Bulk,21.0,14.0,27.0,20.25
-2023-12-24,NLRTM,Dry Bulk,21.0,15.0,21.0,19.14
+2023-12-24,NLRTM,Dry Bulk,21.0,15.0,21.0,18.88
 2023-12-31,NLRTM,Dry Bulk,16.0,11.0,20.0,16.43
 2024-01-07,NLRTM,Dry Bulk,17.0,15.0,22.0,19.29
 2024-01-14,NLRTM,Dry Bulk,17.0,11.0,27.0,18.88
@@ -5669,7 +5682,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,NLRTM,Dry Bulk,19.0,15.0,23.0,19.88
 2024-12-08,NLRTM,Dry Bulk,21.0,18.0,27.0,21.62
 2024-12-15,NLRTM,Dry Bulk,22.0,14.0,27.0,20.25
-2024-12-22,NLRTM,Dry Bulk,21.0,15.0,21.0,19.14
+2024-12-22,NLRTM,Dry Bulk,21.0,15.0,21.0,18.88
 2024-12-29,NLRTM,Dry Bulk,14.0,11.0,20.0,16.43
 2025-01-05,NLRTM,Dry Bulk,21.0,15.0,22.0,19.29
 2025-01-12,NLRTM,Dry Bulk,22.0,11.0,27.0,18.88
@@ -5721,7 +5734,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,NLRTM,Dry Bulk,21.0,15.0,23.0,19.88
 2025-12-07,NLRTM,Dry Bulk,23.0,18.0,27.0,21.62
 2025-12-14,NLRTM,Dry Bulk,14.0,14.0,27.0,20.25
-2025-12-21,NLRTM,Dry Bulk,19.0,15.0,21.0,19.14
+2025-12-21,NLRTM,Dry Bulk,19.0,15.0,21.0,18.88
 2025-12-28,NLRTM,Dry Bulk,20.0,11.0,20.0,16.43
 2026-01-04,NLRTM,Dry Bulk,15.0,15.0,22.0,19.29
 2026-01-11,NLRTM,Dry Bulk,20.0,11.0,27.0,18.88
@@ -5771,6 +5784,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,NLRTM,Dry Bulk,15.0,15.0,23.0,19.88
 2026-12-06,NLRTM,Dry Bulk,18.0,18.0,27.0,21.62
 2026-12-13,NLRTM,Dry Bulk,16.0,14.0,27.0,20.25
+2026-12-20,NLRTM,Dry Bulk,17.0,15.0,21.0,18.88
 2019-01-13,ZARCB,Dry Bulk,29.0,17.0,29.0,21.38
 2019-01-20,ZARCB,Dry Bulk,28.0,17.0,28.0,23.38
 2019-01-27,ZARCB,Dry Bulk,32.0,16.0,32.0,23.5
@@ -5820,7 +5834,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,ZARCB,Dry Bulk,32.0,18.0,32.0,23.5
 2019-12-08,ZARCB,Dry Bulk,22.0,19.0,31.0,21.25
 2019-12-15,ZARCB,Dry Bulk,20.0,16.0,36.0,24.12
-2019-12-22,ZARCB,Dry Bulk,31.0,19.0,34.0,27.14
+2019-12-22,ZARCB,Dry Bulk,31.0,19.0,34.0,27.0
 2019-12-29,ZARCB,Dry Bulk,20.0,13.0,30.0,21.0
 2020-01-05,ZARCB,Dry Bulk,34.0,16.0,34.0,22.0
 2020-01-12,ZARCB,Dry Bulk,26.0,17.0,29.0,21.38
@@ -5872,7 +5886,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,ZARCB,Dry Bulk,30.0,18.0,32.0,23.5
 2020-12-06,ZARCB,Dry Bulk,31.0,19.0,31.0,21.25
 2020-12-13,ZARCB,Dry Bulk,22.0,16.0,36.0,24.12
-2020-12-20,ZARCB,Dry Bulk,32.0,19.0,34.0,27.14
+2020-12-20,ZARCB,Dry Bulk,32.0,19.0,34.0,27.0
 2020-12-27,ZARCB,Dry Bulk,22.0,13.0,30.0,21.0
 2021-01-03,ZARCB,Dry Bulk,20.0,16.0,24.0,20.0
 2021-01-10,ZARCB,Dry Bulk,17.0,16.0,34.0,22.0
@@ -5925,7 +5939,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,ZARCB,Dry Bulk,23.0,18.0,32.0,23.5
 2021-12-12,ZARCB,Dry Bulk,19.0,19.0,31.0,21.25
 2021-12-19,ZARCB,Dry Bulk,25.0,16.0,36.0,24.12
-2021-12-26,ZARCB,Dry Bulk,21.0,19.0,34.0,27.14
+2021-12-26,ZARCB,Dry Bulk,21.0,19.0,34.0,27.0
 2022-01-02,ZARCB,Dry Bulk,14.0,13.0,30.0,21.0
 2022-01-09,ZARCB,Dry Bulk,20.0,16.0,34.0,22.0
 2022-01-16,ZARCB,Dry Bulk,18.0,17.0,29.0,21.38
@@ -5977,7 +5991,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,ZARCB,Dry Bulk,22.0,18.0,32.0,23.5
 2022-12-11,ZARCB,Dry Bulk,20.0,19.0,31.0,21.25
 2022-12-18,ZARCB,Dry Bulk,16.0,16.0,36.0,24.12
-2022-12-25,ZARCB,Dry Bulk,19.0,19.0,34.0,27.14
+2022-12-25,ZARCB,Dry Bulk,19.0,19.0,34.0,27.0
 2023-01-01,ZARCB,Dry Bulk,13.0,13.0,30.0,21.0
 2023-01-08,ZARCB,Dry Bulk,16.0,16.0,34.0,22.0
 2023-01-15,ZARCB,Dry Bulk,22.0,17.0,29.0,21.38
@@ -6029,7 +6043,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,ZARCB,Dry Bulk,25.0,18.0,32.0,23.5
 2023-12-10,ZARCB,Dry Bulk,19.0,19.0,31.0,21.25
 2023-12-17,ZARCB,Dry Bulk,28.0,16.0,36.0,24.12
-2023-12-24,ZARCB,Dry Bulk,34.0,19.0,34.0,27.14
+2023-12-24,ZARCB,Dry Bulk,34.0,19.0,34.0,27.0
 2023-12-31,ZARCB,Dry Bulk,21.0,13.0,30.0,21.0
 2024-01-07,ZARCB,Dry Bulk,19.0,16.0,34.0,22.0
 2024-01-14,ZARCB,Dry Bulk,17.0,17.0,29.0,21.38
@@ -6081,7 +6095,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,ZARCB,Dry Bulk,18.0,18.0,32.0,23.5
 2024-12-08,ZARCB,Dry Bulk,19.0,19.0,31.0,21.25
 2024-12-15,ZARCB,Dry Bulk,23.0,16.0,36.0,24.12
-2024-12-22,ZARCB,Dry Bulk,30.0,19.0,34.0,27.14
+2024-12-22,ZARCB,Dry Bulk,30.0,19.0,34.0,27.0
 2024-12-29,ZARCB,Dry Bulk,27.0,13.0,30.0,21.0
 2025-01-05,ZARCB,Dry Bulk,24.0,16.0,34.0,22.0
 2025-01-12,ZARCB,Dry Bulk,17.0,17.0,29.0,21.38
@@ -6133,7 +6147,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,ZARCB,Dry Bulk,18.0,18.0,32.0,23.5
 2025-12-07,ZARCB,Dry Bulk,20.0,19.0,31.0,21.25
 2025-12-14,ZARCB,Dry Bulk,23.0,16.0,36.0,24.12
-2025-12-21,ZARCB,Dry Bulk,23.0,19.0,34.0,27.14
+2025-12-21,ZARCB,Dry Bulk,23.0,19.0,34.0,27.0
 2025-12-28,ZARCB,Dry Bulk,30.0,13.0,30.0,21.0
 2026-01-04,ZARCB,Dry Bulk,24.0,16.0,34.0,22.0
 2026-01-11,ZARCB,Dry Bulk,22.0,17.0,29.0,21.38
@@ -6181,6 +6195,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,ZARCB,Dry Bulk,20.0,18.0,32.0,23.5
 2026-12-06,ZARCB,Dry Bulk,20.0,19.0,31.0,21.25
 2026-12-13,ZARCB,Dry Bulk,36.0,16.0,36.0,24.12
+2026-12-20,ZARCB,Dry Bulk,26.0,19.0,34.0,27.0
 2019-01-13,ZASDB,Dry Bulk,10.0,6.0,10.0,8.75
 2019-01-20,ZASDB,Dry Bulk,12.0,7.0,14.0,10.38
 2019-01-27,ZASDB,Dry Bulk,11.0,7.0,12.0,9.88
@@ -6230,7 +6245,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,ZASDB,Dry Bulk,9.0,7.0,12.0,9.5
 2019-12-08,ZASDB,Dry Bulk,10.0,6.0,12.0,8.88
 2019-12-15,ZASDB,Dry Bulk,14.0,8.0,14.0,10.25
-2019-12-22,ZASDB,Dry Bulk,11.0,7.0,11.0,10.0
+2019-12-22,ZASDB,Dry Bulk,11.0,4.0,11.0,9.25
 2019-12-29,ZASDB,Dry Bulk,9.0,8.0,11.0,9.43
 2020-01-05,ZASDB,Dry Bulk,12.0,5.0,12.0,8.29
 2020-01-12,ZASDB,Dry Bulk,10.0,6.0,10.0,8.75
@@ -6282,7 +6297,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,ZASDB,Dry Bulk,12.0,7.0,12.0,9.5
 2020-12-06,ZASDB,Dry Bulk,8.0,6.0,12.0,8.88
 2020-12-13,ZASDB,Dry Bulk,10.0,8.0,14.0,10.25
-2020-12-20,ZASDB,Dry Bulk,10.0,7.0,11.0,10.0
+2020-12-20,ZASDB,Dry Bulk,10.0,4.0,11.0,9.25
 2020-12-27,ZASDB,Dry Bulk,9.0,8.0,11.0,9.43
 2021-01-03,ZASDB,Dry Bulk,9.0,7.2,10.8,9.0
 2021-01-10,ZASDB,Dry Bulk,11.0,5.0,12.0,8.29
@@ -6335,7 +6350,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,ZASDB,Dry Bulk,10.0,7.0,12.0,9.5
 2021-12-12,ZASDB,Dry Bulk,7.0,6.0,12.0,8.88
 2021-12-19,ZASDB,Dry Bulk,9.0,8.0,14.0,10.25
-2021-12-26,ZASDB,Dry Bulk,11.0,7.0,11.0,10.0
+2021-12-26,ZASDB,Dry Bulk,11.0,4.0,11.0,9.25
 2022-01-02,ZASDB,Dry Bulk,11.0,8.0,11.0,9.43
 2022-01-09,ZASDB,Dry Bulk,7.0,5.0,12.0,8.29
 2022-01-16,ZASDB,Dry Bulk,9.0,6.0,10.0,8.75
@@ -6387,7 +6402,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,ZASDB,Dry Bulk,7.0,7.0,12.0,9.5
 2022-12-11,ZASDB,Dry Bulk,6.0,6.0,12.0,8.88
 2022-12-18,ZASDB,Dry Bulk,9.0,8.0,14.0,10.25
-2022-12-25,ZASDB,Dry Bulk,10.0,7.0,11.0,10.0
+2022-12-25,ZASDB,Dry Bulk,10.0,4.0,11.0,9.25
 2023-01-01,ZASDB,Dry Bulk,8.0,8.0,11.0,9.43
 2023-01-08,ZASDB,Dry Bulk,7.0,5.0,12.0,8.29
 2023-01-15,ZASDB,Dry Bulk,7.0,6.0,10.0,8.75
@@ -6439,7 +6454,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,ZASDB,Dry Bulk,10.0,7.0,12.0,9.5
 2023-12-10,ZASDB,Dry Bulk,9.0,6.0,12.0,8.88
 2023-12-17,ZASDB,Dry Bulk,9.0,8.0,14.0,10.25
-2023-12-24,ZASDB,Dry Bulk,11.0,7.0,11.0,10.0
+2023-12-24,ZASDB,Dry Bulk,11.0,4.0,11.0,9.25
 2023-12-31,ZASDB,Dry Bulk,9.0,8.0,11.0,9.43
 2024-01-07,ZASDB,Dry Bulk,8.0,5.0,12.0,8.29
 2024-01-14,ZASDB,Dry Bulk,9.0,6.0,10.0,8.75
@@ -6491,7 +6506,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,ZASDB,Dry Bulk,8.0,7.0,12.0,9.5
 2024-12-08,ZASDB,Dry Bulk,10.0,6.0,12.0,8.88
 2024-12-15,ZASDB,Dry Bulk,8.0,8.0,14.0,10.25
-2024-12-22,ZASDB,Dry Bulk,10.0,7.0,11.0,10.0
+2024-12-22,ZASDB,Dry Bulk,10.0,4.0,11.0,9.25
 2024-12-29,ZASDB,Dry Bulk,10.0,8.0,11.0,9.43
 2025-01-05,ZASDB,Dry Bulk,8.0,5.0,12.0,8.29
 2025-01-12,ZASDB,Dry Bulk,6.0,6.0,10.0,8.75
@@ -6543,7 +6558,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,ZASDB,Dry Bulk,10.0,7.0,12.0,9.5
 2025-12-07,ZASDB,Dry Bulk,12.0,6.0,12.0,8.88
 2025-12-14,ZASDB,Dry Bulk,9.0,8.0,14.0,10.25
-2025-12-21,ZASDB,Dry Bulk,7.0,7.0,11.0,10.0
+2025-12-21,ZASDB,Dry Bulk,7.0,4.0,11.0,9.25
 2025-12-28,ZASDB,Dry Bulk,10.0,8.0,11.0,9.43
 2026-01-04,ZASDB,Dry Bulk,5.0,5.0,12.0,8.29
 2026-01-11,ZASDB,Dry Bulk,9.0,6.0,10.0,8.75
@@ -6591,6 +6606,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,ZASDB,Dry Bulk,10.0,7.0,12.0,9.5
 2026-12-06,ZASDB,Dry Bulk,9.0,6.0,12.0,8.88
 2026-12-13,ZASDB,Dry Bulk,14.0,8.0,14.0,10.25
+2026-12-20,ZASDB,Dry Bulk,4.0,4.0,11.0,9.25
 2019-01-13,AUDAM,LNG,10.0,6.0,10.0,8.12
 2019-01-20,AUDAM,LNG,7.0,5.0,9.0,7.25
 2019-01-27,AUDAM,LNG,5.0,5.0,10.0,7.75
@@ -6640,7 +6656,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUDAM,LNG,9.0,5.0,10.0,7.62
 2019-12-08,AUDAM,LNG,9.0,6.0,10.0,8.0
 2019-12-15,AUDAM,LNG,8.0,5.0,9.0,7.0
-2019-12-22,AUDAM,LNG,8.0,5.0,9.0,7.57
+2019-12-22,AUDAM,LNG,8.0,5.0,9.0,7.25
 2019-12-29,AUDAM,LNG,10.0,4.0,10.0,7.86
 2020-01-05,AUDAM,LNG,8.0,7.0,9.0,8.14
 2020-01-12,AUDAM,LNG,9.0,6.0,10.0,8.12
@@ -6692,7 +6708,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUDAM,LNG,7.0,5.0,10.0,7.62
 2020-12-06,AUDAM,LNG,8.0,6.0,10.0,8.0
 2020-12-13,AUDAM,LNG,9.0,5.0,9.0,7.0
-2020-12-20,AUDAM,LNG,9.0,5.0,9.0,7.57
+2020-12-20,AUDAM,LNG,9.0,5.0,9.0,7.25
 2020-12-27,AUDAM,LNG,10.0,4.0,10.0,7.86
 2021-01-03,AUDAM,LNG,10.0,8.0,12.0,10.0
 2021-01-10,AUDAM,LNG,8.0,7.0,9.0,8.14
@@ -6745,7 +6761,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUDAM,LNG,7.0,5.0,10.0,7.62
 2021-12-12,AUDAM,LNG,8.0,6.0,10.0,8.0
 2021-12-19,AUDAM,LNG,8.0,5.0,9.0,7.0
-2021-12-26,AUDAM,LNG,5.0,5.0,9.0,7.57
+2021-12-26,AUDAM,LNG,5.0,5.0,9.0,7.25
 2022-01-02,AUDAM,LNG,8.0,4.0,10.0,7.86
 2022-01-09,AUDAM,LNG,9.0,7.0,9.0,8.14
 2022-01-16,AUDAM,LNG,6.0,6.0,10.0,8.12
@@ -6797,7 +6813,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUDAM,LNG,8.0,5.0,10.0,7.62
 2022-12-11,AUDAM,LNG,10.0,6.0,10.0,8.0
 2022-12-18,AUDAM,LNG,8.0,5.0,9.0,7.0
-2022-12-25,AUDAM,LNG,9.0,5.0,9.0,7.57
+2022-12-25,AUDAM,LNG,9.0,5.0,9.0,7.25
 2023-01-01,AUDAM,LNG,8.0,4.0,10.0,7.86
 2023-01-08,AUDAM,LNG,9.0,7.0,9.0,8.14
 2023-01-15,AUDAM,LNG,9.0,6.0,10.0,8.12
@@ -6849,7 +6865,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUDAM,LNG,10.0,5.0,10.0,7.62
 2023-12-10,AUDAM,LNG,8.0,6.0,10.0,8.0
 2023-12-17,AUDAM,LNG,7.0,5.0,9.0,7.0
-2023-12-24,AUDAM,LNG,7.0,5.0,9.0,7.57
+2023-12-24,AUDAM,LNG,7.0,5.0,9.0,7.25
 2023-12-31,AUDAM,LNG,9.0,4.0,10.0,7.86
 2024-01-07,AUDAM,LNG,8.0,7.0,9.0,8.14
 2024-01-14,AUDAM,LNG,8.0,6.0,10.0,8.12
@@ -6901,7 +6917,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUDAM,LNG,8.0,5.0,10.0,7.62
 2024-12-08,AUDAM,LNG,8.0,6.0,10.0,8.0
 2024-12-15,AUDAM,LNG,5.0,5.0,9.0,7.0
-2024-12-22,AUDAM,LNG,7.0,5.0,9.0,7.57
+2024-12-22,AUDAM,LNG,7.0,5.0,9.0,7.25
 2024-12-29,AUDAM,LNG,6.0,4.0,10.0,7.86
 2025-01-05,AUDAM,LNG,7.0,7.0,9.0,8.14
 2025-01-12,AUDAM,LNG,7.0,6.0,10.0,8.12
@@ -6953,7 +6969,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUDAM,LNG,7.0,5.0,10.0,7.62
 2025-12-07,AUDAM,LNG,7.0,6.0,10.0,8.0
 2025-12-14,AUDAM,LNG,5.0,5.0,9.0,7.0
-2025-12-21,AUDAM,LNG,8.0,5.0,9.0,7.57
+2025-12-21,AUDAM,LNG,8.0,5.0,9.0,7.25
 2025-12-28,AUDAM,LNG,4.0,4.0,10.0,7.86
 2026-01-04,AUDAM,LNG,8.0,7.0,9.0,8.14
 2026-01-11,AUDAM,LNG,7.0,6.0,10.0,8.12
@@ -7003,6 +7019,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUDAM,LNG,5.0,5.0,10.0,7.62
 2026-12-06,AUDAM,LNG,6.0,6.0,10.0,8.0
 2026-12-13,AUDAM,LNG,6.0,5.0,9.0,7.0
+2026-12-20,AUDAM,LNG,5.0,5.0,9.0,7.25
 2019-01-13,AUDRW,LNG,3.0,3.0,6.0,4.38
 2019-01-20,AUDRW,LNG,6.0,3.0,7.0,5.12
 2019-01-27,AUDRW,LNG,3.0,3.0,7.0,4.88
@@ -7052,7 +7069,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUDRW,LNG,5.0,3.0,7.0,4.88
 2019-12-08,AUDRW,LNG,6.0,4.0,8.0,5.75
 2019-12-15,AUDRW,LNG,3.0,3.0,6.0,4.25
-2019-12-22,AUDRW,LNG,5.0,4.0,7.0,5.43
+2019-12-22,AUDRW,LNG,5.0,4.0,7.0,5.5
 2019-12-29,AUDRW,LNG,4.0,2.0,5.0,3.86
 2020-01-05,AUDRW,LNG,4.0,4.0,8.0,5.57
 2020-01-12,AUDRW,LNG,6.0,3.0,6.0,4.38
@@ -7104,7 +7121,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUDRW,LNG,7.0,3.0,7.0,4.88
 2020-12-06,AUDRW,LNG,5.0,4.0,8.0,5.75
 2020-12-13,AUDRW,LNG,3.0,3.0,6.0,4.25
-2020-12-20,AUDRW,LNG,7.0,4.0,7.0,5.43
+2020-12-20,AUDRW,LNG,7.0,4.0,7.0,5.5
 2020-12-27,AUDRW,LNG,4.0,2.0,5.0,3.86
 2021-01-03,AUDRW,LNG,5.0,4.0,6.0,5.0
 2021-01-10,AUDRW,LNG,6.0,4.0,8.0,5.57
@@ -7157,7 +7174,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUDRW,LNG,5.0,3.0,7.0,4.88
 2021-12-12,AUDRW,LNG,7.0,4.0,8.0,5.75
 2021-12-19,AUDRW,LNG,4.0,3.0,6.0,4.25
-2021-12-26,AUDRW,LNG,6.0,4.0,7.0,5.43
+2021-12-26,AUDRW,LNG,6.0,4.0,7.0,5.5
 2022-01-02,AUDRW,LNG,5.0,2.0,5.0,3.86
 2022-01-09,AUDRW,LNG,8.0,4.0,8.0,5.57
 2022-01-16,AUDRW,LNG,3.0,3.0,6.0,4.38
@@ -7209,7 +7226,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUDRW,LNG,3.0,3.0,7.0,4.88
 2022-12-11,AUDRW,LNG,6.0,4.0,8.0,5.75
 2022-12-18,AUDRW,LNG,5.0,3.0,6.0,4.25
-2022-12-25,AUDRW,LNG,6.0,4.0,7.0,5.43
+2022-12-25,AUDRW,LNG,6.0,4.0,7.0,5.5
 2023-01-01,AUDRW,LNG,2.0,2.0,5.0,3.86
 2023-01-08,AUDRW,LNG,5.0,4.0,8.0,5.57
 2023-01-15,AUDRW,LNG,4.0,3.0,6.0,4.38
@@ -7261,7 +7278,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUDRW,LNG,4.0,3.0,7.0,4.88
 2023-12-10,AUDRW,LNG,4.0,4.0,8.0,5.75
 2023-12-17,AUDRW,LNG,6.0,3.0,6.0,4.25
-2023-12-24,AUDRW,LNG,4.0,4.0,7.0,5.43
+2023-12-24,AUDRW,LNG,4.0,4.0,7.0,5.5
 2023-12-31,AUDRW,LNG,4.0,2.0,5.0,3.86
 2024-01-07,AUDRW,LNG,5.0,4.0,8.0,5.57
 2024-01-14,AUDRW,LNG,5.0,3.0,6.0,4.38
@@ -7313,7 +7330,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUDRW,LNG,4.0,3.0,7.0,4.88
 2024-12-08,AUDRW,LNG,5.0,4.0,8.0,5.75
 2024-12-15,AUDRW,LNG,4.0,3.0,6.0,4.25
-2024-12-22,AUDRW,LNG,4.0,4.0,7.0,5.43
+2024-12-22,AUDRW,LNG,4.0,4.0,7.0,5.5
 2024-12-29,AUDRW,LNG,4.0,2.0,5.0,3.86
 2025-01-05,AUDRW,LNG,5.0,4.0,8.0,5.57
 2025-01-12,AUDRW,LNG,5.0,3.0,6.0,4.38
@@ -7365,7 +7382,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUDRW,LNG,7.0,3.0,7.0,4.88
 2025-12-07,AUDRW,LNG,5.0,4.0,8.0,5.75
 2025-12-14,AUDRW,LNG,4.0,3.0,6.0,4.25
-2025-12-21,AUDRW,LNG,6.0,4.0,7.0,5.43
+2025-12-21,AUDRW,LNG,6.0,4.0,7.0,5.5
 2025-12-28,AUDRW,LNG,4.0,2.0,5.0,3.86
 2026-01-04,AUDRW,LNG,6.0,4.0,8.0,5.57
 2026-01-11,AUDRW,LNG,4.0,3.0,6.0,4.38
@@ -7415,6 +7432,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUDRW,LNG,4.0,3.0,7.0,4.88
 2026-12-06,AUDRW,LNG,8.0,4.0,8.0,5.75
 2026-12-13,AUDRW,LNG,5.0,3.0,6.0,4.25
+2026-12-20,AUDRW,LNG,6.0,4.0,7.0,5.5
 2019-01-13,AUGLT,LNG,11.0,7.0,13.0,10.38
 2019-01-20,AUGLT,LNG,11.0,8.0,14.0,10.75
 2019-01-27,AUGLT,LNG,7.0,7.0,13.0,10.12
@@ -7464,7 +7482,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AUGLT,LNG,9.0,8.0,14.0,9.88
 2019-12-08,AUGLT,LNG,10.0,9.0,12.0,10.62
 2019-12-15,AUGLT,LNG,9.0,8.0,12.0,10.12
-2019-12-22,AUGLT,LNG,12.0,10.0,12.0,10.43
+2019-12-22,AUGLT,LNG,12.0,8.0,12.0,10.12
 2019-12-29,AUGLT,LNG,9.0,8.0,11.0,9.57
 2020-01-05,AUGLT,LNG,12.0,7.0,13.0,10.43
 2020-01-12,AUGLT,LNG,7.0,7.0,13.0,10.38
@@ -7516,7 +7534,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AUGLT,LNG,8.0,8.0,14.0,9.88
 2020-12-06,AUGLT,LNG,12.0,9.0,12.0,10.62
 2020-12-13,AUGLT,LNG,11.0,8.0,12.0,10.12
-2020-12-20,AUGLT,LNG,10.0,10.0,12.0,10.43
+2020-12-20,AUGLT,LNG,10.0,8.0,12.0,10.12
 2020-12-27,AUGLT,LNG,9.0,8.0,11.0,9.57
 2021-01-03,AUGLT,LNG,8.0,6.4,9.6,8.0
 2021-01-10,AUGLT,LNG,11.0,7.0,13.0,10.43
@@ -7569,7 +7587,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AUGLT,LNG,10.0,8.0,14.0,9.88
 2021-12-12,AUGLT,LNG,10.0,9.0,12.0,10.62
 2021-12-19,AUGLT,LNG,9.0,8.0,12.0,10.12
-2021-12-26,AUGLT,LNG,10.0,10.0,12.0,10.43
+2021-12-26,AUGLT,LNG,10.0,8.0,12.0,10.12
 2022-01-02,AUGLT,LNG,10.0,8.0,11.0,9.57
 2022-01-09,AUGLT,LNG,13.0,7.0,13.0,10.43
 2022-01-16,AUGLT,LNG,11.0,7.0,13.0,10.38
@@ -7621,7 +7639,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AUGLT,LNG,9.0,8.0,14.0,9.88
 2022-12-11,AUGLT,LNG,11.0,9.0,12.0,10.62
 2022-12-18,AUGLT,LNG,9.0,8.0,12.0,10.12
-2022-12-25,AUGLT,LNG,10.0,10.0,12.0,10.43
+2022-12-25,AUGLT,LNG,10.0,8.0,12.0,10.12
 2023-01-01,AUGLT,LNG,11.0,8.0,11.0,9.57
 2023-01-08,AUGLT,LNG,9.0,7.0,13.0,10.43
 2023-01-15,AUGLT,LNG,9.0,7.0,13.0,10.38
@@ -7673,7 +7691,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AUGLT,LNG,8.0,8.0,14.0,9.88
 2023-12-10,AUGLT,LNG,10.0,9.0,12.0,10.62
 2023-12-17,AUGLT,LNG,12.0,8.0,12.0,10.12
-2023-12-24,AUGLT,LNG,11.0,10.0,12.0,10.43
+2023-12-24,AUGLT,LNG,11.0,8.0,12.0,10.12
 2023-12-31,AUGLT,LNG,8.0,8.0,11.0,9.57
 2024-01-07,AUGLT,LNG,11.0,7.0,13.0,10.43
 2024-01-14,AUGLT,LNG,13.0,7.0,13.0,10.38
@@ -7725,7 +7743,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AUGLT,LNG,14.0,8.0,14.0,9.88
 2024-12-08,AUGLT,LNG,9.0,9.0,12.0,10.62
 2024-12-15,AUGLT,LNG,12.0,8.0,12.0,10.12
-2024-12-22,AUGLT,LNG,10.0,10.0,12.0,10.43
+2024-12-22,AUGLT,LNG,10.0,8.0,12.0,10.12
 2024-12-29,AUGLT,LNG,9.0,8.0,11.0,9.57
 2025-01-05,AUGLT,LNG,10.0,7.0,13.0,10.43
 2025-01-12,AUGLT,LNG,10.0,7.0,13.0,10.38
@@ -7777,7 +7795,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AUGLT,LNG,13.0,8.0,14.0,9.88
 2025-12-07,AUGLT,LNG,11.0,9.0,12.0,10.62
 2025-12-14,AUGLT,LNG,11.0,8.0,12.0,10.12
-2025-12-21,AUGLT,LNG,10.0,10.0,12.0,10.43
+2025-12-21,AUGLT,LNG,10.0,8.0,12.0,10.12
 2025-12-28,AUGLT,LNG,11.0,8.0,11.0,9.57
 2026-01-04,AUGLT,LNG,7.0,7.0,13.0,10.43
 2026-01-11,AUGLT,LNG,13.0,7.0,13.0,10.38
@@ -7827,6 +7845,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AUGLT,LNG,8.0,8.0,14.0,9.88
 2026-12-06,AUGLT,LNG,12.0,9.0,12.0,10.62
 2026-12-13,AUGLT,LNG,8.0,8.0,12.0,10.12
+2026-12-20,AUGLT,LNG,8.0,8.0,12.0,10.12
 2019-01-13,DZAZW,LNG,11.0,9.0,16.0,13.12
 2019-01-20,DZAZW,LNG,11.0,8.0,17.0,12.12
 2019-01-27,DZAZW,LNG,6.0,2.0,19.0,12.75
@@ -7876,7 +7895,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,DZAZW,LNG,13.0,11.0,23.0,16.25
 2019-12-08,DZAZW,LNG,13.0,3.0,20.0,13.38
 2019-12-15,DZAZW,LNG,10.0,9.0,22.0,15.88
-2019-12-22,DZAZW,LNG,13.0,13.0,22.0,17.0
+2019-12-22,DZAZW,LNG,13.0,9.0,22.0,16.0
 2019-12-29,DZAZW,LNG,22.0,10.0,22.0,16.86
 2020-01-05,DZAZW,LNG,13.0,12.0,20.0,14.43
 2020-01-12,DZAZW,LNG,12.0,9.0,16.0,13.12
@@ -7928,7 +7947,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,DZAZW,LNG,13.0,11.0,23.0,16.25
 2020-12-06,DZAZW,LNG,3.0,3.0,20.0,13.38
 2020-12-13,DZAZW,LNG,9.0,9.0,22.0,15.88
-2020-12-20,DZAZW,LNG,15.0,13.0,22.0,17.0
+2020-12-20,DZAZW,LNG,15.0,9.0,22.0,16.0
 2020-12-27,DZAZW,LNG,16.0,10.0,22.0,16.86
 2021-01-03,DZAZW,LNG,16.0,12.8,19.2,16.0
 2021-01-10,DZAZW,LNG,12.0,12.0,20.0,14.43
@@ -7981,7 +8000,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,DZAZW,LNG,15.0,11.0,23.0,16.25
 2021-12-12,DZAZW,LNG,11.0,3.0,20.0,13.38
 2021-12-19,DZAZW,LNG,16.0,9.0,22.0,15.88
-2021-12-26,DZAZW,LNG,14.0,13.0,22.0,17.0
+2021-12-26,DZAZW,LNG,14.0,9.0,22.0,16.0
 2022-01-02,DZAZW,LNG,13.0,10.0,22.0,16.86
 2022-01-09,DZAZW,LNG,12.0,12.0,20.0,14.43
 2022-01-16,DZAZW,LNG,9.0,9.0,16.0,13.12
@@ -8033,7 +8052,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,DZAZW,LNG,15.0,11.0,23.0,16.25
 2022-12-11,DZAZW,LNG,13.0,3.0,20.0,13.38
 2022-12-18,DZAZW,LNG,18.0,9.0,22.0,15.88
-2022-12-25,DZAZW,LNG,22.0,13.0,22.0,17.0
+2022-12-25,DZAZW,LNG,22.0,9.0,22.0,16.0
 2023-01-01,DZAZW,LNG,20.0,10.0,22.0,16.86
 2023-01-08,DZAZW,LNG,20.0,12.0,20.0,14.43
 2023-01-15,DZAZW,LNG,16.0,9.0,16.0,13.12
@@ -8085,7 +8104,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,DZAZW,LNG,11.0,11.0,23.0,16.25
 2023-12-10,DZAZW,LNG,17.0,3.0,20.0,13.38
 2023-12-17,DZAZW,LNG,15.0,9.0,22.0,15.88
-2023-12-24,DZAZW,LNG,20.0,13.0,22.0,17.0
+2023-12-24,DZAZW,LNG,20.0,9.0,22.0,16.0
 2023-12-31,DZAZW,LNG,19.0,10.0,22.0,16.86
 2024-01-07,DZAZW,LNG,14.0,12.0,20.0,14.43
 2024-01-14,DZAZW,LNG,16.0,9.0,16.0,13.12
@@ -8137,7 +8156,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,DZAZW,LNG,20.0,11.0,23.0,16.25
 2024-12-08,DZAZW,LNG,17.0,3.0,20.0,13.38
 2024-12-15,DZAZW,LNG,19.0,9.0,22.0,15.88
-2024-12-22,DZAZW,LNG,18.0,13.0,22.0,17.0
+2024-12-22,DZAZW,LNG,18.0,9.0,22.0,16.0
 2024-12-29,DZAZW,LNG,18.0,10.0,22.0,16.86
 2025-01-05,DZAZW,LNG,15.0,12.0,20.0,14.43
 2025-01-12,DZAZW,LNG,13.0,9.0,16.0,13.12
@@ -8189,7 +8208,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,DZAZW,LNG,20.0,11.0,23.0,16.25
 2025-12-07,DZAZW,LNG,13.0,3.0,20.0,13.38
 2025-12-14,DZAZW,LNG,18.0,9.0,22.0,15.88
-2025-12-21,DZAZW,LNG,17.0,13.0,22.0,17.0
+2025-12-21,DZAZW,LNG,17.0,9.0,22.0,16.0
 2025-12-28,DZAZW,LNG,10.0,10.0,22.0,16.86
 2026-01-04,DZAZW,LNG,15.0,12.0,20.0,14.43
 2026-01-11,DZAZW,LNG,14.0,9.0,16.0,13.12
@@ -8239,6 +8258,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,DZAZW,LNG,23.0,11.0,23.0,16.25
 2026-12-06,DZAZW,LNG,20.0,3.0,20.0,13.38
 2026-12-13,DZAZW,LNG,22.0,9.0,22.0,15.88
+2026-12-20,DZAZW,LNG,9.0,9.0,22.0,16.0
 2019-01-13,MYBTU,LNG,1.0,1.0,16.0,7.88
 2019-01-20,MYBTU,LNG,4.0,2.0,15.0,8.12
 2019-01-27,MYBTU,LNG,2.0,2.0,16.0,8.62
@@ -8288,7 +8308,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,MYBTU,LNG,4.0,4.0,24.0,10.75
 2019-12-08,MYBTU,LNG,3.0,2.0,14.0,8.75
 2019-12-15,MYBTU,LNG,1.0,1.0,21.0,8.38
-2019-12-22,MYBTU,LNG,3.0,3.0,13.0,9.57
+2019-12-22,MYBTU,LNG,3.0,3.0,17.0,10.5
 2019-12-29,MYBTU,LNG,2.0,0.0,18.0,8.29
 2020-01-05,MYBTU,LNG,1.0,1.0,12.0,8.0
 2020-01-12,MYBTU,LNG,3.0,1.0,16.0,7.88
@@ -8340,7 +8360,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,MYBTU,LNG,6.0,4.0,24.0,10.75
 2020-12-06,MYBTU,LNG,3.0,2.0,14.0,8.75
 2020-12-13,MYBTU,LNG,5.0,1.0,21.0,8.38
-2020-12-20,MYBTU,LNG,4.0,3.0,13.0,9.57
+2020-12-20,MYBTU,LNG,4.0,3.0,17.0,10.5
 2020-12-27,MYBTU,LNG,0.0,0.0,18.0,8.29
 2021-01-03,MYBTU,LNG,3.0,2.4,3.6,3.0
 2021-01-10,MYBTU,LNG,1.0,1.0,12.0,8.0
@@ -8393,7 +8413,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,MYBTU,LNG,10.0,4.0,24.0,10.75
 2021-12-12,MYBTU,LNG,2.0,2.0,14.0,8.75
 2021-12-19,MYBTU,LNG,5.0,1.0,21.0,8.38
-2021-12-26,MYBTU,LNG,12.0,3.0,13.0,9.57
+2021-12-26,MYBTU,LNG,12.0,3.0,17.0,10.5
 2022-01-02,MYBTU,LNG,4.0,0.0,18.0,8.29
 2022-01-09,MYBTU,LNG,8.0,1.0,12.0,8.0
 2022-01-16,MYBTU,LNG,6.0,1.0,16.0,7.88
@@ -8445,7 +8465,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,MYBTU,LNG,12.0,4.0,24.0,10.75
 2022-12-11,MYBTU,LNG,14.0,2.0,14.0,8.75
 2022-12-18,MYBTU,LNG,15.0,1.0,21.0,8.38
-2022-12-25,MYBTU,LNG,13.0,3.0,13.0,9.57
+2022-12-25,MYBTU,LNG,13.0,3.0,17.0,10.5
 2023-01-01,MYBTU,LNG,18.0,0.0,18.0,8.29
 2023-01-08,MYBTU,LNG,12.0,1.0,12.0,8.0
 2023-01-15,MYBTU,LNG,16.0,1.0,16.0,7.88
@@ -8497,7 +8517,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,MYBTU,LNG,10.0,4.0,24.0,10.75
 2023-12-10,MYBTU,LNG,11.0,2.0,14.0,8.75
 2023-12-17,MYBTU,LNG,8.0,1.0,21.0,8.38
-2023-12-24,MYBTU,LNG,12.0,3.0,13.0,9.57
+2023-12-24,MYBTU,LNG,12.0,3.0,17.0,10.5
 2023-12-31,MYBTU,LNG,10.0,0.0,18.0,8.29
 2024-01-07,MYBTU,LNG,12.0,1.0,12.0,8.0
 2024-01-14,MYBTU,LNG,11.0,1.0,16.0,7.88
@@ -8549,7 +8569,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,MYBTU,LNG,12.0,4.0,24.0,10.75
 2024-12-08,MYBTU,LNG,9.0,2.0,14.0,8.75
 2024-12-15,MYBTU,LNG,10.0,1.0,21.0,8.38
-2024-12-22,MYBTU,LNG,11.0,3.0,13.0,9.57
+2024-12-22,MYBTU,LNG,11.0,3.0,17.0,10.5
 2024-12-29,MYBTU,LNG,13.0,0.0,18.0,8.29
 2025-01-05,MYBTU,LNG,12.0,1.0,12.0,8.0
 2025-01-12,MYBTU,LNG,14.0,1.0,16.0,7.88
@@ -8601,7 +8621,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,MYBTU,LNG,8.0,4.0,24.0,10.75
 2025-12-07,MYBTU,LNG,14.0,2.0,14.0,8.75
 2025-12-14,MYBTU,LNG,2.0,1.0,21.0,8.38
-2025-12-21,MYBTU,LNG,12.0,3.0,13.0,9.57
+2025-12-21,MYBTU,LNG,12.0,3.0,17.0,10.5
 2025-12-28,MYBTU,LNG,11.0,0.0,18.0,8.29
 2026-01-04,MYBTU,LNG,10.0,1.0,12.0,8.0
 2026-01-11,MYBTU,LNG,8.0,1.0,16.0,7.88
@@ -8649,6 +8669,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,MYBTU,LNG,24.0,4.0,24.0,10.75
 2026-12-06,MYBTU,LNG,14.0,2.0,14.0,8.75
 2026-12-13,MYBTU,LNG,21.0,1.0,21.0,8.38
+2026-12-20,MYBTU,LNG,17.0,3.0,17.0,10.5
 2019-01-13,NGBON,LNG,6.0,5.0,10.0,6.38
 2019-01-20,NGBON,LNG,7.0,5.0,8.0,6.5
 2019-01-27,NGBON,LNG,6.0,4.0,9.0,6.38
@@ -8698,7 +8719,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,NGBON,LNG,9.0,5.0,9.0,6.75
 2019-12-08,NGBON,LNG,8.0,4.0,10.0,6.25
 2019-12-15,NGBON,LNG,8.0,4.0,9.0,6.75
-2019-12-22,NGBON,LNG,8.0,5.0,8.0,6.71
+2019-12-22,NGBON,LNG,8.0,5.0,8.0,6.62
 2019-12-29,NGBON,LNG,8.0,5.0,8.0,6.57
 2020-01-05,NGBON,LNG,6.0,3.0,8.0,5.86
 2020-01-12,NGBON,LNG,10.0,5.0,10.0,6.38
@@ -8750,7 +8771,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,NGBON,LNG,8.0,5.0,9.0,6.75
 2020-12-06,NGBON,LNG,10.0,4.0,10.0,6.25
 2020-12-13,NGBON,LNG,6.0,4.0,9.0,6.75
-2020-12-20,NGBON,LNG,6.0,5.0,8.0,6.71
+2020-12-20,NGBON,LNG,6.0,5.0,8.0,6.62
 2020-12-27,NGBON,LNG,7.0,5.0,8.0,6.57
 2021-01-03,NGBON,LNG,7.0,5.6,8.4,7.0
 2021-01-10,NGBON,LNG,7.0,3.0,8.0,5.86
@@ -8803,7 +8824,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,NGBON,LNG,7.0,5.0,9.0,6.75
 2021-12-12,NGBON,LNG,5.0,4.0,10.0,6.25
 2021-12-19,NGBON,LNG,9.0,4.0,9.0,6.75
-2021-12-26,NGBON,LNG,7.0,5.0,8.0,6.71
+2021-12-26,NGBON,LNG,7.0,5.0,8.0,6.62
 2022-01-02,NGBON,LNG,6.0,5.0,8.0,6.57
 2022-01-09,NGBON,LNG,7.0,3.0,8.0,5.86
 2022-01-16,NGBON,LNG,6.0,5.0,10.0,6.38
@@ -8855,7 +8876,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,NGBON,LNG,5.0,5.0,9.0,6.75
 2022-12-11,NGBON,LNG,4.0,4.0,10.0,6.25
 2022-12-18,NGBON,LNG,7.0,4.0,9.0,6.75
-2022-12-25,NGBON,LNG,5.0,5.0,8.0,6.71
+2022-12-25,NGBON,LNG,5.0,5.0,8.0,6.62
 2023-01-01,NGBON,LNG,5.0,5.0,8.0,6.57
 2023-01-08,NGBON,LNG,4.0,3.0,8.0,5.86
 2023-01-15,NGBON,LNG,5.0,5.0,10.0,6.38
@@ -8907,7 +8928,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,NGBON,LNG,5.0,5.0,9.0,6.75
 2023-12-10,NGBON,LNG,5.0,4.0,10.0,6.25
 2023-12-17,NGBON,LNG,4.0,4.0,9.0,6.75
-2023-12-24,NGBON,LNG,6.0,5.0,8.0,6.71
+2023-12-24,NGBON,LNG,6.0,5.0,8.0,6.62
 2023-12-31,NGBON,LNG,6.0,5.0,8.0,6.57
 2024-01-07,NGBON,LNG,3.0,3.0,8.0,5.86
 2024-01-14,NGBON,LNG,6.0,5.0,10.0,6.38
@@ -8959,7 +8980,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,NGBON,LNG,7.0,5.0,9.0,6.75
 2024-12-08,NGBON,LNG,6.0,4.0,10.0,6.25
 2024-12-15,NGBON,LNG,6.0,4.0,9.0,6.75
-2024-12-22,NGBON,LNG,7.0,5.0,8.0,6.71
+2024-12-22,NGBON,LNG,7.0,5.0,8.0,6.62
 2024-12-29,NGBON,LNG,7.0,5.0,8.0,6.57
 2025-01-05,NGBON,LNG,6.0,3.0,8.0,5.86
 2025-01-12,NGBON,LNG,6.0,5.0,10.0,6.38
@@ -9011,7 +9032,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,NGBON,LNG,5.0,5.0,9.0,6.75
 2025-12-07,NGBON,LNG,6.0,4.0,10.0,6.25
 2025-12-14,NGBON,LNG,8.0,4.0,9.0,6.75
-2025-12-21,NGBON,LNG,8.0,5.0,8.0,6.71
+2025-12-21,NGBON,LNG,8.0,5.0,8.0,6.62
 2025-12-28,NGBON,LNG,7.0,5.0,8.0,6.57
 2026-01-04,NGBON,LNG,8.0,3.0,8.0,5.86
 2026-01-11,NGBON,LNG,6.0,5.0,10.0,6.38
@@ -9059,6 +9080,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,NGBON,LNG,8.0,5.0,9.0,6.75
 2026-12-06,NGBON,LNG,6.0,4.0,10.0,6.25
 2026-12-13,NGBON,LNG,6.0,4.0,9.0,6.75
+2026-12-20,NGBON,LNG,6.0,5.0,8.0,6.62
 2019-01-13,NOHFT,LNG,1.0,1.0,4.0,2.0
 2019-01-20,NOHFT,LNG,2.0,1.0,6.0,2.62
 2019-01-27,NOHFT,LNG,2.0,0.0,4.0,1.88
@@ -9108,7 +9130,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,NOHFT,LNG,2.0,1.0,7.0,3.0
 2019-12-08,NOHFT,LNG,3.0,1.0,4.0,2.5
 2019-12-15,NOHFT,LNG,3.0,1.0,8.0,3.0
-2019-12-22,NOHFT,LNG,2.0,0.0,4.0,2.29
+2019-12-22,NOHFT,LNG,2.0,0.0,4.0,2.5
 2019-12-29,NOHFT,LNG,3.0,0.0,4.0,2.43
 2020-01-05,NOHFT,LNG,3.0,2.0,4.0,2.86
 2020-01-12,NOHFT,LNG,3.0,1.0,4.0,2.0
@@ -9160,7 +9182,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,NOHFT,LNG,2.0,1.0,7.0,3.0
 2020-12-06,NOHFT,LNG,2.0,1.0,4.0,2.5
 2020-12-13,NOHFT,LNG,2.0,1.0,8.0,3.0
-2020-12-20,NOHFT,LNG,4.0,0.0,4.0,2.29
+2020-12-20,NOHFT,LNG,4.0,0.0,4.0,2.5
 2020-12-27,NOHFT,LNG,1.0,0.0,4.0,2.43
 2021-01-03,NOHFT,LNG,2.0,1.6,2.4,2.0
 2021-01-10,NOHFT,LNG,2.0,2.0,4.0,2.86
@@ -9213,7 +9235,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,NOHFT,LNG,2.0,1.0,7.0,3.0
 2021-12-12,NOHFT,LNG,1.0,1.0,4.0,2.5
 2021-12-19,NOHFT,LNG,1.0,1.0,8.0,3.0
-2021-12-26,NOHFT,LNG,0.0,0.0,4.0,2.29
+2021-12-26,NOHFT,LNG,0.0,0.0,4.0,2.5
 2022-01-02,NOHFT,LNG,0.0,0.0,4.0,2.43
 2022-01-09,NOHFT,LNG,2.0,2.0,4.0,2.86
 2022-01-16,NOHFT,LNG,1.0,1.0,4.0,2.0
@@ -9265,7 +9287,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,NOHFT,LNG,4.0,1.0,7.0,3.0
 2022-12-11,NOHFT,LNG,2.0,1.0,4.0,2.5
 2022-12-18,NOHFT,LNG,4.0,1.0,8.0,3.0
-2022-12-25,NOHFT,LNG,2.0,0.0,4.0,2.29
+2022-12-25,NOHFT,LNG,2.0,0.0,4.0,2.5
 2023-01-01,NOHFT,LNG,2.0,0.0,4.0,2.43
 2023-01-08,NOHFT,LNG,4.0,2.0,4.0,2.86
 2023-01-15,NOHFT,LNG,2.0,1.0,4.0,2.0
@@ -9317,7 +9339,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,NOHFT,LNG,1.0,1.0,7.0,3.0
 2023-12-10,NOHFT,LNG,3.0,1.0,4.0,2.5
 2023-12-17,NOHFT,LNG,8.0,1.0,8.0,3.0
-2023-12-24,NOHFT,LNG,2.0,0.0,4.0,2.29
+2023-12-24,NOHFT,LNG,2.0,0.0,4.0,2.5
 2023-12-31,NOHFT,LNG,4.0,0.0,4.0,2.43
 2024-01-07,NOHFT,LNG,3.0,2.0,4.0,2.86
 2024-01-14,NOHFT,LNG,2.0,1.0,4.0,2.0
@@ -9369,7 +9391,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,NOHFT,LNG,7.0,1.0,7.0,3.0
 2024-12-08,NOHFT,LNG,4.0,1.0,4.0,2.5
 2024-12-15,NOHFT,LNG,3.0,1.0,8.0,3.0
-2024-12-22,NOHFT,LNG,3.0,0.0,4.0,2.29
+2024-12-22,NOHFT,LNG,3.0,0.0,4.0,2.5
 2024-12-29,NOHFT,LNG,4.0,0.0,4.0,2.43
 2025-01-05,NOHFT,LNG,3.0,2.0,4.0,2.86
 2025-01-12,NOHFT,LNG,4.0,1.0,4.0,2.0
@@ -9421,7 +9443,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,NOHFT,LNG,4.0,1.0,7.0,3.0
 2025-12-07,NOHFT,LNG,4.0,1.0,4.0,2.5
 2025-12-14,NOHFT,LNG,1.0,1.0,8.0,3.0
-2025-12-21,NOHFT,LNG,3.0,0.0,4.0,2.29
+2025-12-21,NOHFT,LNG,3.0,0.0,4.0,2.5
 2025-12-28,NOHFT,LNG,3.0,0.0,4.0,2.43
 2026-01-04,NOHFT,LNG,3.0,2.0,4.0,2.86
 2026-01-11,NOHFT,LNG,2.0,1.0,4.0,2.0
@@ -9471,6 +9493,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,NOHFT,LNG,2.0,1.0,7.0,3.0
 2026-12-06,NOHFT,LNG,1.0,1.0,4.0,2.5
 2026-12-13,NOHFT,LNG,2.0,1.0,8.0,3.0
+2026-12-20,NOHFT,LNG,4.0,0.0,4.0,2.5
 2019-01-13,QARLF,LNG,22.0,21.0,35.0,25.38
 2019-01-20,QARLF,LNG,15.0,15.0,28.0,23.25
 2019-01-27,QARLF,LNG,32.0,19.0,37.0,28.75
@@ -9520,7 +9543,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,QARLF,LNG,22.0,4.0,40.0,21.25
 2019-12-08,QARLF,LNG,22.0,3.0,31.0,23.12
 2019-12-15,QARLF,LNG,22.0,1.0,34.0,18.75
-2019-12-22,QARLF,LNG,22.0,13.0,36.0,24.57
+2019-12-22,QARLF,LNG,22.0,6.0,36.0,22.25
 2019-12-29,QARLF,LNG,21.0,16.0,30.0,22.71
 2020-01-05,QARLF,LNG,25.0,16.0,26.0,22.57
 2020-01-12,QARLF,LNG,21.0,21.0,35.0,25.38
@@ -9572,7 +9595,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,QARLF,LNG,20.0,4.0,40.0,21.25
 2020-12-06,QARLF,LNG,20.0,3.0,31.0,23.12
 2020-12-13,QARLF,LNG,21.0,1.0,34.0,18.75
-2020-12-20,QARLF,LNG,27.0,13.0,36.0,24.57
+2020-12-20,QARLF,LNG,27.0,6.0,36.0,22.25
 2020-12-27,QARLF,LNG,16.0,16.0,30.0,22.71
 2021-01-03,QARLF,LNG,12.0,9.6,14.4,12.0
 2021-01-10,QARLF,LNG,16.0,16.0,26.0,22.57
@@ -9625,7 +9648,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,QARLF,LNG,40.0,4.0,40.0,21.25
 2021-12-12,QARLF,LNG,31.0,3.0,31.0,23.12
 2021-12-19,QARLF,LNG,34.0,1.0,34.0,18.75
-2021-12-26,QARLF,LNG,36.0,13.0,36.0,24.57
+2021-12-26,QARLF,LNG,36.0,6.0,36.0,22.25
 2022-01-02,QARLF,LNG,27.0,16.0,30.0,22.71
 2022-01-09,QARLF,LNG,22.0,16.0,26.0,22.57
 2022-01-16,QARLF,LNG,35.0,21.0,35.0,25.38
@@ -9677,7 +9700,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,QARLF,LNG,29.0,4.0,40.0,21.25
 2022-12-11,QARLF,LNG,26.0,3.0,31.0,23.12
 2022-12-18,QARLF,LNG,23.0,1.0,34.0,18.75
-2022-12-25,QARLF,LNG,23.0,13.0,36.0,24.57
+2022-12-25,QARLF,LNG,23.0,6.0,36.0,22.25
 2023-01-01,QARLF,LNG,20.0,16.0,30.0,22.71
 2023-01-08,QARLF,LNG,23.0,16.0,26.0,22.57
 2023-01-15,QARLF,LNG,21.0,21.0,35.0,25.38
@@ -9729,7 +9752,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,QARLF,LNG,19.0,4.0,40.0,21.25
 2023-12-10,QARLF,LNG,22.0,3.0,31.0,23.12
 2023-12-17,QARLF,LNG,18.0,1.0,34.0,18.75
-2023-12-24,QARLF,LNG,25.0,13.0,36.0,24.57
+2023-12-24,QARLF,LNG,25.0,6.0,36.0,22.25
 2023-12-31,QARLF,LNG,29.0,16.0,30.0,22.71
 2024-01-07,QARLF,LNG,24.0,16.0,26.0,22.57
 2024-01-14,QARLF,LNG,28.0,21.0,35.0,25.38
@@ -9781,7 +9804,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,QARLF,LNG,16.0,4.0,40.0,21.25
 2024-12-08,QARLF,LNG,31.0,3.0,31.0,23.12
 2024-12-15,QARLF,LNG,13.0,1.0,34.0,18.75
-2024-12-22,QARLF,LNG,26.0,13.0,36.0,24.57
+2024-12-22,QARLF,LNG,26.0,6.0,36.0,22.25
 2024-12-29,QARLF,LNG,30.0,16.0,30.0,22.71
 2025-01-05,QARLF,LNG,22.0,16.0,26.0,22.57
 2025-01-12,QARLF,LNG,30.0,21.0,35.0,25.38
@@ -9833,7 +9856,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,QARLF,LNG,20.0,4.0,40.0,21.25
 2025-12-07,QARLF,LNG,30.0,3.0,31.0,23.12
 2025-12-14,QARLF,LNG,18.0,1.0,34.0,18.75
-2025-12-21,QARLF,LNG,13.0,13.0,36.0,24.57
+2025-12-21,QARLF,LNG,13.0,6.0,36.0,22.25
 2025-12-28,QARLF,LNG,16.0,16.0,30.0,22.71
 2026-01-04,QARLF,LNG,26.0,16.0,26.0,22.57
 2026-01-11,QARLF,LNG,22.0,21.0,35.0,25.38
@@ -9881,6 +9904,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,QARLF,LNG,4.0,4.0,40.0,21.25
 2026-12-06,QARLF,LNG,3.0,3.0,31.0,23.12
 2026-12-13,QARLF,LNG,1.0,1.0,34.0,18.75
+2026-12-20,QARLF,LNG,6.0,6.0,36.0,22.25
 2019-01-13,USCMR,LNG,11.0,8.0,15.0,11.5
 2019-01-20,USCMR,LNG,10.0,10.0,16.0,13.25
 2019-01-27,USCMR,LNG,12.0,11.0,17.0,12.88
@@ -9930,7 +9954,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USCMR,LNG,13.0,12.0,16.0,13.62
 2019-12-08,USCMR,LNG,14.0,10.0,18.0,14.38
 2019-12-15,USCMR,LNG,8.0,8.0,16.0,12.25
-2019-12-22,USCMR,LNG,12.0,12.0,16.0,13.43
+2019-12-22,USCMR,LNG,12.0,12.0,16.0,13.75
 2019-12-29,USCMR,LNG,16.0,9.0,17.0,14.14
 2020-01-05,USCMR,LNG,8.0,8.0,14.0,12.43
 2020-01-12,USCMR,LNG,11.0,8.0,15.0,11.5
@@ -9982,7 +10006,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USCMR,LNG,16.0,12.0,16.0,13.62
 2020-12-06,USCMR,LNG,18.0,10.0,18.0,14.38
 2020-12-13,USCMR,LNG,16.0,8.0,16.0,12.25
-2020-12-20,USCMR,LNG,12.0,12.0,16.0,13.43
+2020-12-20,USCMR,LNG,12.0,12.0,16.0,13.75
 2020-12-27,USCMR,LNG,16.0,9.0,17.0,14.14
 2021-01-03,USCMR,LNG,14.0,11.2,16.8,14.0
 2021-01-10,USCMR,LNG,11.0,8.0,14.0,12.43
@@ -10035,7 +10059,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USCMR,LNG,14.0,12.0,16.0,13.62
 2021-12-12,USCMR,LNG,13.0,10.0,18.0,14.38
 2021-12-19,USCMR,LNG,16.0,8.0,16.0,12.25
-2021-12-26,USCMR,LNG,16.0,12.0,16.0,13.43
+2021-12-26,USCMR,LNG,16.0,12.0,16.0,13.75
 2022-01-02,USCMR,LNG,17.0,9.0,17.0,14.14
 2022-01-09,USCMR,LNG,14.0,8.0,14.0,12.43
 2022-01-16,USCMR,LNG,10.0,8.0,15.0,11.5
@@ -10087,7 +10111,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USCMR,LNG,15.0,12.0,16.0,13.62
 2022-12-11,USCMR,LNG,16.0,10.0,18.0,14.38
 2022-12-18,USCMR,LNG,11.0,8.0,16.0,12.25
-2022-12-25,USCMR,LNG,13.0,12.0,16.0,13.43
+2022-12-25,USCMR,LNG,13.0,12.0,16.0,13.75
 2023-01-01,USCMR,LNG,9.0,9.0,17.0,14.14
 2023-01-08,USCMR,LNG,14.0,8.0,14.0,12.43
 2023-01-15,USCMR,LNG,15.0,8.0,15.0,11.5
@@ -10139,7 +10163,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USCMR,LNG,13.0,12.0,16.0,13.62
 2023-12-10,USCMR,LNG,17.0,10.0,18.0,14.38
 2023-12-17,USCMR,LNG,11.0,8.0,16.0,12.25
-2023-12-24,USCMR,LNG,14.0,12.0,16.0,13.43
+2023-12-24,USCMR,LNG,14.0,12.0,16.0,13.75
 2023-12-31,USCMR,LNG,13.0,9.0,17.0,14.14
 2024-01-07,USCMR,LNG,14.0,8.0,14.0,12.43
 2024-01-14,USCMR,LNG,13.0,8.0,15.0,11.5
@@ -10191,7 +10215,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USCMR,LNG,14.0,12.0,16.0,13.62
 2024-12-08,USCMR,LNG,11.0,10.0,18.0,14.38
 2024-12-15,USCMR,LNG,14.0,8.0,16.0,12.25
-2024-12-22,USCMR,LNG,15.0,12.0,16.0,13.43
+2024-12-22,USCMR,LNG,15.0,12.0,16.0,13.75
 2024-12-29,USCMR,LNG,17.0,9.0,17.0,14.14
 2025-01-05,USCMR,LNG,13.0,8.0,14.0,12.43
 2025-01-12,USCMR,LNG,13.0,8.0,15.0,11.5
@@ -10243,7 +10267,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USCMR,LNG,12.0,12.0,16.0,13.62
 2025-12-07,USCMR,LNG,16.0,10.0,18.0,14.38
 2025-12-14,USCMR,LNG,13.0,8.0,16.0,12.25
-2025-12-21,USCMR,LNG,12.0,12.0,16.0,13.43
+2025-12-21,USCMR,LNG,12.0,12.0,16.0,13.75
 2025-12-28,USCMR,LNG,11.0,9.0,17.0,14.14
 2026-01-04,USCMR,LNG,13.0,8.0,14.0,12.43
 2026-01-11,USCMR,LNG,11.0,8.0,15.0,11.5
@@ -10293,6 +10317,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USCMR,LNG,12.0,12.0,16.0,13.62
 2026-12-06,USCMR,LNG,10.0,10.0,18.0,14.38
 2026-12-13,USCMR,LNG,9.0,8.0,16.0,12.25
+2026-12-20,USCMR,LNG,16.0,12.0,16.0,13.75
 2019-01-13,USCRP,LNG,25.0,25.0,33.0,29.75
 2019-01-20,USCRP,LNG,30.0,25.0,30.0,27.38
 2019-01-27,USCRP,LNG,25.0,20.0,38.0,27.5
@@ -10342,7 +10367,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USCRP,LNG,35.0,24.0,39.0,30.88
 2019-12-08,USCRP,LNG,33.0,25.0,36.0,29.88
 2019-12-15,USCRP,LNG,33.0,23.0,33.0,29.0
-2019-12-22,USCRP,LNG,31.0,25.0,34.0,29.57
+2019-12-22,USCRP,LNG,31.0,25.0,34.0,30.0
 2019-12-29,USCRP,LNG,32.0,26.0,34.0,29.86
 2020-01-05,USCRP,LNG,33.0,25.0,37.0,29.86
 2020-01-12,USCRP,LNG,29.0,25.0,33.0,29.75
@@ -10394,7 +10419,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USCRP,LNG,24.0,24.0,39.0,30.88
 2020-12-06,USCRP,LNG,28.0,25.0,36.0,29.88
 2020-12-13,USCRP,LNG,24.0,23.0,33.0,29.0
-2020-12-20,USCRP,LNG,34.0,25.0,34.0,29.57
+2020-12-20,USCRP,LNG,34.0,25.0,34.0,30.0
 2020-12-27,USCRP,LNG,27.0,26.0,34.0,29.86
 2021-01-03,USCRP,LNG,24.0,19.2,28.8,24.0
 2021-01-10,USCRP,LNG,26.0,25.0,37.0,29.86
@@ -10447,7 +10472,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USCRP,LNG,31.0,24.0,39.0,30.88
 2021-12-12,USCRP,LNG,30.0,25.0,36.0,29.88
 2021-12-19,USCRP,LNG,31.0,23.0,33.0,29.0
-2021-12-26,USCRP,LNG,25.0,25.0,34.0,29.57
+2021-12-26,USCRP,LNG,25.0,25.0,34.0,30.0
 2022-01-02,USCRP,LNG,34.0,26.0,34.0,29.86
 2022-01-09,USCRP,LNG,27.0,25.0,37.0,29.86
 2022-01-16,USCRP,LNG,32.0,25.0,33.0,29.75
@@ -10499,7 +10524,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USCRP,LNG,29.0,24.0,39.0,30.88
 2022-12-11,USCRP,LNG,27.0,25.0,36.0,29.88
 2022-12-18,USCRP,LNG,29.0,23.0,33.0,29.0
-2022-12-25,USCRP,LNG,28.0,25.0,34.0,29.57
+2022-12-25,USCRP,LNG,28.0,25.0,34.0,30.0
 2023-01-01,USCRP,LNG,27.0,26.0,34.0,29.86
 2023-01-08,USCRP,LNG,37.0,25.0,37.0,29.86
 2023-01-15,USCRP,LNG,33.0,25.0,33.0,29.75
@@ -10551,7 +10576,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USCRP,LNG,30.0,24.0,39.0,30.88
 2023-12-10,USCRP,LNG,36.0,25.0,36.0,29.88
 2023-12-17,USCRP,LNG,29.0,23.0,33.0,29.0
-2023-12-24,USCRP,LNG,28.0,25.0,34.0,29.57
+2023-12-24,USCRP,LNG,28.0,25.0,34.0,30.0
 2023-12-31,USCRP,LNG,34.0,26.0,34.0,29.86
 2024-01-07,USCRP,LNG,25.0,25.0,37.0,29.86
 2024-01-14,USCRP,LNG,31.0,25.0,33.0,29.75
@@ -10603,7 +10628,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USCRP,LNG,39.0,24.0,39.0,30.88
 2024-12-08,USCRP,LNG,25.0,25.0,36.0,29.88
 2024-12-15,USCRP,LNG,33.0,23.0,33.0,29.0
-2024-12-22,USCRP,LNG,29.0,25.0,34.0,29.57
+2024-12-22,USCRP,LNG,29.0,25.0,34.0,30.0
 2024-12-29,USCRP,LNG,29.0,26.0,34.0,29.86
 2025-01-05,USCRP,LNG,32.0,25.0,37.0,29.86
 2025-01-12,USCRP,LNG,30.0,25.0,33.0,29.75
@@ -10655,7 +10680,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USCRP,LNG,24.0,24.0,39.0,30.88
 2025-12-07,USCRP,LNG,29.0,25.0,36.0,29.88
 2025-12-14,USCRP,LNG,23.0,23.0,33.0,29.0
-2025-12-21,USCRP,LNG,32.0,25.0,34.0,29.57
+2025-12-21,USCRP,LNG,32.0,25.0,34.0,30.0
 2025-12-28,USCRP,LNG,26.0,26.0,34.0,29.86
 2026-01-04,USCRP,LNG,29.0,25.0,37.0,29.86
 2026-01-11,USCRP,LNG,33.0,25.0,33.0,29.75
@@ -10704,6 +10729,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USCRP,LNG,35.0,24.0,39.0,30.88
 2026-12-06,USCRP,LNG,31.0,25.0,36.0,29.88
 2026-12-13,USCRP,LNG,30.0,23.0,33.0,29.0
+2026-12-20,USCRP,LNG,33.0,25.0,34.0,30.0
 2019-01-13,USCVP,LNG,0.0,0.0,2.0,1.25
 2019-01-20,USCVP,LNG,1.0,0.0,3.0,1.38
 2019-01-27,USCVP,LNG,2.0,0.0,3.0,1.75
@@ -10753,7 +10779,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USCVP,LNG,1.0,1.0,1.0,1.0
 2019-12-08,USCVP,LNG,0.0,0.0,3.0,1.5
 2019-12-15,USCVP,LNG,0.0,0.0,3.0,1.75
-2019-12-22,USCVP,LNG,2.0,1.0,2.0,1.57
+2019-12-22,USCVP,LNG,2.0,1.0,2.0,1.5
 2019-12-29,USCVP,LNG,1.0,1.0,2.0,1.57
 2020-01-05,USCVP,LNG,2.0,1.0,2.0,1.43
 2020-01-12,USCVP,LNG,1.0,0.0,2.0,1.25
@@ -10805,7 +10831,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USCVP,LNG,1.0,1.0,1.0,1.0
 2020-12-06,USCVP,LNG,1.0,0.0,3.0,1.5
 2020-12-13,USCVP,LNG,0.0,0.0,3.0,1.75
-2020-12-20,USCVP,LNG,1.0,1.0,2.0,1.57
+2020-12-20,USCVP,LNG,1.0,1.0,2.0,1.5
 2020-12-27,USCVP,LNG,2.0,1.0,2.0,1.57
 2021-01-03,USCVP,LNG,1.0,0.8,1.2,1.0
 2021-01-10,USCVP,LNG,1.0,1.0,2.0,1.43
@@ -10858,7 +10884,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USCVP,LNG,1.0,1.0,1.0,1.0
 2021-12-12,USCVP,LNG,0.0,0.0,3.0,1.5
 2021-12-19,USCVP,LNG,3.0,0.0,3.0,1.75
-2021-12-26,USCVP,LNG,1.0,1.0,2.0,1.57
+2021-12-26,USCVP,LNG,1.0,1.0,2.0,1.5
 2022-01-02,USCVP,LNG,2.0,1.0,2.0,1.57
 2022-01-09,USCVP,LNG,1.0,1.0,2.0,1.43
 2022-01-16,USCVP,LNG,2.0,0.0,2.0,1.25
@@ -10910,7 +10936,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USCVP,LNG,1.0,1.0,1.0,1.0
 2022-12-11,USCVP,LNG,2.0,0.0,3.0,1.5
 2022-12-18,USCVP,LNG,3.0,0.0,3.0,1.75
-2022-12-25,USCVP,LNG,1.0,1.0,2.0,1.57
+2022-12-25,USCVP,LNG,1.0,1.0,2.0,1.5
 2023-01-01,USCVP,LNG,2.0,1.0,2.0,1.57
 2023-01-08,USCVP,LNG,1.0,1.0,2.0,1.43
 2023-01-15,USCVP,LNG,1.0,0.0,2.0,1.25
@@ -10962,7 +10988,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USCVP,LNG,1.0,1.0,1.0,1.0
 2023-12-10,USCVP,LNG,2.0,0.0,3.0,1.5
 2023-12-17,USCVP,LNG,2.0,0.0,3.0,1.75
-2023-12-24,USCVP,LNG,2.0,1.0,2.0,1.57
+2023-12-24,USCVP,LNG,2.0,1.0,2.0,1.5
 2023-12-31,USCVP,LNG,1.0,1.0,2.0,1.57
 2024-01-07,USCVP,LNG,2.0,1.0,2.0,1.43
 2024-01-14,USCVP,LNG,1.0,0.0,2.0,1.25
@@ -11014,7 +11040,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USCVP,LNG,1.0,1.0,1.0,1.0
 2024-12-08,USCVP,LNG,3.0,0.0,3.0,1.5
 2024-12-15,USCVP,LNG,2.0,0.0,3.0,1.75
-2024-12-22,USCVP,LNG,2.0,1.0,2.0,1.57
+2024-12-22,USCVP,LNG,2.0,1.0,2.0,1.5
 2024-12-29,USCVP,LNG,1.0,1.0,2.0,1.57
 2025-01-05,USCVP,LNG,2.0,1.0,2.0,1.43
 2025-01-12,USCVP,LNG,2.0,0.0,2.0,1.25
@@ -11066,7 +11092,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USCVP,LNG,1.0,1.0,1.0,1.0
 2025-12-07,USCVP,LNG,1.0,0.0,3.0,1.5
 2025-12-14,USCVP,LNG,3.0,0.0,3.0,1.75
-2025-12-21,USCVP,LNG,2.0,1.0,2.0,1.57
+2025-12-21,USCVP,LNG,2.0,1.0,2.0,1.5
 2025-12-28,USCVP,LNG,2.0,1.0,2.0,1.57
 2026-01-04,USCVP,LNG,1.0,1.0,2.0,1.43
 2026-01-11,USCVP,LNG,2.0,0.0,2.0,1.25
@@ -11114,6 +11140,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USCVP,LNG,1.0,1.0,1.0,1.0
 2026-12-06,USCVP,LNG,3.0,0.0,3.0,1.5
 2026-12-13,USCVP,LNG,1.0,0.0,3.0,1.75
+2026-12-20,USCVP,LNG,1.0,1.0,2.0,1.5
 2019-01-13,USSPG,LNG,9.0,9.0,15.0,10.62
 2019-01-20,USSPG,LNG,5.0,5.0,16.0,10.25
 2019-01-27,USSPG,LNG,10.0,9.0,17.0,12.75
@@ -11163,7 +11190,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USSPG,LNG,11.0,8.0,13.0,10.62
 2019-12-08,USSPG,LNG,8.0,8.0,14.0,11.25
 2019-12-15,USSPG,LNG,8.0,7.0,16.0,12.38
-2019-12-22,USSPG,LNG,11.0,11.0,16.0,13.14
+2019-12-22,USSPG,LNG,11.0,11.0,16.0,13.38
 2019-12-29,USSPG,LNG,14.0,8.0,15.0,10.71
 2020-01-05,USSPG,LNG,10.0,10.0,17.0,12.0
 2020-01-12,USSPG,LNG,10.0,9.0,15.0,10.62
@@ -11215,7 +11242,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USSPG,LNG,11.0,8.0,13.0,10.62
 2020-12-06,USSPG,LNG,9.0,8.0,14.0,11.25
 2020-12-13,USSPG,LNG,12.0,7.0,16.0,12.38
-2020-12-20,USSPG,LNG,11.0,11.0,16.0,13.14
+2020-12-20,USSPG,LNG,11.0,11.0,16.0,13.38
 2020-12-27,USSPG,LNG,10.0,8.0,15.0,10.71
 2021-01-03,USSPG,LNG,15.0,12.0,18.0,15.0
 2021-01-10,USSPG,LNG,10.0,10.0,17.0,12.0
@@ -11268,7 +11295,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USSPG,LNG,10.0,8.0,13.0,10.62
 2021-12-12,USSPG,LNG,12.0,8.0,14.0,11.25
 2021-12-19,USSPG,LNG,7.0,7.0,16.0,12.38
-2021-12-26,USSPG,LNG,15.0,11.0,16.0,13.14
+2021-12-26,USSPG,LNG,15.0,11.0,16.0,13.38
 2022-01-02,USSPG,LNG,9.0,8.0,15.0,10.71
 2022-01-09,USSPG,LNG,17.0,10.0,17.0,12.0
 2022-01-16,USSPG,LNG,10.0,9.0,15.0,10.62
@@ -11320,7 +11347,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USSPG,LNG,8.0,8.0,13.0,10.62
 2022-12-11,USSPG,LNG,14.0,8.0,14.0,11.25
 2022-12-18,USSPG,LNG,16.0,7.0,16.0,12.38
-2022-12-25,USSPG,LNG,11.0,11.0,16.0,13.14
+2022-12-25,USSPG,LNG,11.0,11.0,16.0,13.38
 2023-01-01,USSPG,LNG,8.0,8.0,15.0,10.71
 2023-01-08,USSPG,LNG,13.0,10.0,17.0,12.0
 2023-01-15,USSPG,LNG,15.0,9.0,15.0,10.62
@@ -11372,7 +11399,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USSPG,LNG,9.0,8.0,13.0,10.62
 2023-12-10,USSPG,LNG,14.0,8.0,14.0,11.25
 2023-12-17,USSPG,LNG,13.0,7.0,16.0,12.38
-2023-12-24,USSPG,LNG,14.0,11.0,16.0,13.14
+2023-12-24,USSPG,LNG,14.0,11.0,16.0,13.38
 2023-12-31,USSPG,LNG,9.0,8.0,15.0,10.71
 2024-01-07,USSPG,LNG,11.0,10.0,17.0,12.0
 2024-01-14,USSPG,LNG,10.0,9.0,15.0,10.62
@@ -11424,7 +11451,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USSPG,LNG,11.0,8.0,13.0,10.62
 2024-12-08,USSPG,LNG,13.0,8.0,14.0,11.25
 2024-12-15,USSPG,LNG,13.0,7.0,16.0,12.38
-2024-12-22,USSPG,LNG,14.0,11.0,16.0,13.14
+2024-12-22,USSPG,LNG,14.0,11.0,16.0,13.38
 2024-12-29,USSPG,LNG,15.0,8.0,15.0,10.71
 2025-01-05,USSPG,LNG,10.0,10.0,17.0,12.0
 2025-01-12,USSPG,LNG,11.0,9.0,15.0,10.62
@@ -11476,7 +11503,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USSPG,LNG,13.0,8.0,13.0,10.62
 2025-12-07,USSPG,LNG,12.0,8.0,14.0,11.25
 2025-12-14,USSPG,LNG,16.0,7.0,16.0,12.38
-2025-12-21,USSPG,LNG,16.0,11.0,16.0,13.14
+2025-12-21,USSPG,LNG,16.0,11.0,16.0,13.38
 2025-12-28,USSPG,LNG,10.0,8.0,15.0,10.71
 2026-01-04,USSPG,LNG,13.0,10.0,17.0,12.0
 2026-01-11,USSPG,LNG,10.0,9.0,15.0,10.62
@@ -11524,6 +11551,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USSPG,LNG,12.0,8.0,13.0,10.62
 2026-12-06,USSPG,LNG,8.0,8.0,14.0,11.25
 2026-12-13,USSPG,LNG,14.0,7.0,16.0,12.38
+2026-12-20,USSPG,LNG,15.0,11.0,16.0,13.38
 2019-01-13,CNNGB,LPG,99.0,48.0,131.0,87.88
 2019-01-20,CNNGB,LPG,91.0,35.0,137.0,95.0
 2019-01-27,CNNGB,LPG,98.0,59.0,112.0,92.62
@@ -11573,7 +11601,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNNGB,LPG,44.0,43.0,109.0,80.75
 2019-12-08,CNNGB,LPG,79.0,41.0,145.0,97.0
 2019-12-15,CNNGB,LPG,60.0,39.0,108.0,82.0
-2019-12-22,CNNGB,LPG,75.0,33.0,109.0,80.14
+2019-12-22,CNNGB,LPG,75.0,33.0,109.0,77.62
 2019-12-29,CNNGB,LPG,68.0,40.0,144.0,102.71
 2020-01-05,CNNGB,LPG,74.0,39.0,125.0,88.57
 2020-01-12,CNNGB,LPG,69.0,48.0,131.0,87.88
@@ -11625,7 +11653,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNNGB,LPG,43.0,43.0,109.0,80.75
 2020-12-06,CNNGB,LPG,41.0,41.0,145.0,97.0
 2020-12-13,CNNGB,LPG,39.0,39.0,108.0,82.0
-2020-12-20,CNNGB,LPG,33.0,33.0,109.0,80.14
+2020-12-20,CNNGB,LPG,33.0,33.0,109.0,77.62
 2020-12-27,CNNGB,LPG,40.0,40.0,144.0,102.71
 2021-01-03,CNNGB,LPG,39.0,31.2,46.8,39.0
 2021-01-10,CNNGB,LPG,39.0,39.0,125.0,88.57
@@ -11678,7 +11706,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNNGB,LPG,109.0,43.0,109.0,80.75
 2021-12-12,CNNGB,LPG,112.0,41.0,145.0,97.0
 2021-12-19,CNNGB,LPG,108.0,39.0,108.0,82.0
-2021-12-26,CNNGB,LPG,70.0,33.0,109.0,80.14
+2021-12-26,CNNGB,LPG,70.0,33.0,109.0,77.62
 2022-01-02,CNNGB,LPG,124.0,40.0,144.0,102.71
 2022-01-09,CNNGB,LPG,94.0,39.0,125.0,88.57
 2022-01-16,CNNGB,LPG,94.0,48.0,131.0,87.88
@@ -11730,7 +11758,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNNGB,LPG,79.0,43.0,109.0,80.75
 2022-12-11,CNNGB,LPG,145.0,41.0,145.0,97.0
 2022-12-18,CNNGB,LPG,107.0,39.0,108.0,82.0
-2022-12-25,CNNGB,LPG,91.0,33.0,109.0,80.14
+2022-12-25,CNNGB,LPG,91.0,33.0,109.0,77.62
 2023-01-01,CNNGB,LPG,144.0,40.0,144.0,102.71
 2023-01-08,CNNGB,LPG,125.0,39.0,125.0,88.57
 2023-01-15,CNNGB,LPG,92.0,48.0,131.0,87.88
@@ -11782,7 +11810,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNNGB,LPG,101.0,43.0,109.0,80.75
 2023-12-10,CNNGB,LPG,122.0,41.0,145.0,97.0
 2023-12-17,CNNGB,LPG,80.0,39.0,108.0,82.0
-2023-12-24,CNNGB,LPG,79.0,33.0,109.0,80.14
+2023-12-24,CNNGB,LPG,79.0,33.0,109.0,77.62
 2023-12-31,CNNGB,LPG,128.0,40.0,144.0,102.71
 2024-01-07,CNNGB,LPG,114.0,39.0,125.0,88.57
 2024-01-14,CNNGB,LPG,131.0,48.0,131.0,87.88
@@ -11834,7 +11862,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNNGB,LPG,86.0,43.0,109.0,80.75
 2024-12-08,CNNGB,LPG,104.0,41.0,145.0,97.0
 2024-12-15,CNNGB,LPG,104.0,39.0,108.0,82.0
-2024-12-22,CNNGB,LPG,104.0,33.0,109.0,80.14
+2024-12-22,CNNGB,LPG,104.0,33.0,109.0,77.62
 2024-12-29,CNNGB,LPG,95.0,40.0,144.0,102.71
 2025-01-05,CNNGB,LPG,106.0,39.0,125.0,88.57
 2025-01-12,CNNGB,LPG,82.0,48.0,131.0,87.88
@@ -11886,7 +11914,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNNGB,LPG,100.0,43.0,109.0,80.75
 2025-12-07,CNNGB,LPG,94.0,41.0,145.0,97.0
 2025-12-14,CNNGB,LPG,88.0,39.0,108.0,82.0
-2025-12-21,CNNGB,LPG,109.0,33.0,109.0,80.14
+2025-12-21,CNNGB,LPG,109.0,33.0,109.0,77.62
 2025-12-28,CNNGB,LPG,120.0,40.0,144.0,102.71
 2026-01-04,CNNGB,LPG,68.0,39.0,125.0,88.57
 2026-01-11,CNNGB,LPG,88.0,48.0,131.0,87.88
@@ -11936,6 +11964,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNNGB,LPG,84.0,43.0,109.0,80.75
 2026-12-06,CNNGB,LPG,79.0,41.0,145.0,97.0
 2026-12-13,CNNGB,LPG,70.0,39.0,108.0,82.0
+2026-12-20,CNNGB,LPG,60.0,33.0,109.0,77.62
 2019-01-13,CNZHA,LPG,13.0,7.0,20.0,13.25
 2019-01-20,CNZHA,LPG,24.0,2.0,28.0,18.12
 2019-01-27,CNZHA,LPG,13.0,0.0,26.0,14.0
@@ -11985,7 +12014,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNZHA,LPG,2.0,2.0,23.0,14.75
 2019-12-08,CNZHA,LPG,9.0,9.0,34.0,18.38
 2019-12-15,CNZHA,LPG,7.0,7.0,20.0,14.25
-2019-12-22,CNZHA,LPG,2.0,2.0,27.0,15.57
+2019-12-22,CNZHA,LPG,2.0,2.0,27.0,16.38
 2019-12-29,CNZHA,LPG,3.0,3.0,25.0,15.29
 2020-01-05,CNZHA,LPG,8.0,7.0,24.0,16.29
 2020-01-12,CNZHA,LPG,7.0,7.0,20.0,13.25
@@ -12037,7 +12066,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNZHA,LPG,18.0,2.0,23.0,14.75
 2020-12-06,CNZHA,LPG,24.0,9.0,34.0,18.38
 2020-12-13,CNZHA,LPG,20.0,7.0,20.0,14.25
-2020-12-20,CNZHA,LPG,21.0,2.0,27.0,15.57
+2020-12-20,CNZHA,LPG,21.0,2.0,27.0,16.38
 2020-12-27,CNZHA,LPG,17.0,3.0,25.0,15.29
 2021-01-03,CNZHA,LPG,24.0,19.2,28.8,24.0
 2021-01-10,CNZHA,LPG,23.0,7.0,24.0,16.29
@@ -12090,7 +12119,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNZHA,LPG,10.0,2.0,23.0,14.75
 2021-12-12,CNZHA,LPG,9.0,9.0,34.0,18.38
 2021-12-19,CNZHA,LPG,7.0,7.0,20.0,14.25
-2021-12-26,CNZHA,LPG,16.0,2.0,27.0,15.57
+2021-12-26,CNZHA,LPG,16.0,2.0,27.0,16.38
 2022-01-02,CNZHA,LPG,16.0,3.0,25.0,15.29
 2022-01-09,CNZHA,LPG,23.0,7.0,24.0,16.29
 2022-01-16,CNZHA,LPG,7.0,7.0,20.0,13.25
@@ -12142,7 +12171,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNZHA,LPG,14.0,2.0,23.0,14.75
 2022-12-11,CNZHA,LPG,18.0,9.0,34.0,18.38
 2022-12-18,CNZHA,LPG,20.0,7.0,20.0,14.25
-2022-12-25,CNZHA,LPG,21.0,2.0,27.0,15.57
+2022-12-25,CNZHA,LPG,21.0,2.0,27.0,16.38
 2023-01-01,CNZHA,LPG,18.0,3.0,25.0,15.29
 2023-01-08,CNZHA,LPG,16.0,7.0,24.0,16.29
 2023-01-15,CNZHA,LPG,15.0,7.0,20.0,13.25
@@ -12194,7 +12223,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNZHA,LPG,15.0,2.0,23.0,14.75
 2023-12-10,CNZHA,LPG,15.0,9.0,34.0,18.38
 2023-12-17,CNZHA,LPG,11.0,7.0,20.0,14.25
-2023-12-24,CNZHA,LPG,10.0,2.0,27.0,15.57
+2023-12-24,CNZHA,LPG,10.0,2.0,27.0,16.38
 2023-12-31,CNZHA,LPG,9.0,3.0,25.0,15.29
 2024-01-07,CNZHA,LPG,7.0,7.0,24.0,16.29
 2024-01-14,CNZHA,LPG,10.0,7.0,20.0,13.25
@@ -12246,7 +12275,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNZHA,LPG,13.0,2.0,23.0,14.75
 2024-12-08,CNZHA,LPG,9.0,9.0,34.0,18.38
 2024-12-15,CNZHA,LPG,16.0,7.0,20.0,14.25
-2024-12-22,CNZHA,LPG,12.0,2.0,27.0,15.57
+2024-12-22,CNZHA,LPG,12.0,2.0,27.0,16.38
 2024-12-29,CNZHA,LPG,19.0,3.0,25.0,15.29
 2025-01-05,CNZHA,LPG,13.0,7.0,24.0,16.29
 2025-01-12,CNZHA,LPG,16.0,7.0,20.0,13.25
@@ -12298,7 +12327,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNZHA,LPG,23.0,2.0,23.0,14.75
 2025-12-07,CNZHA,LPG,34.0,9.0,34.0,18.38
 2025-12-14,CNZHA,LPG,18.0,7.0,20.0,14.25
-2025-12-21,CNZHA,LPG,27.0,2.0,27.0,15.57
+2025-12-21,CNZHA,LPG,27.0,2.0,27.0,16.38
 2025-12-28,CNZHA,LPG,25.0,3.0,25.0,15.29
 2026-01-04,CNZHA,LPG,24.0,7.0,24.0,16.29
 2026-01-11,CNZHA,LPG,20.0,7.0,20.0,13.25
@@ -12348,6 +12377,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNZHA,LPG,23.0,2.0,23.0,14.75
 2026-12-06,CNZHA,LPG,29.0,9.0,34.0,18.38
 2026-12-13,CNZHA,LPG,15.0,7.0,20.0,14.25
+2026-12-20,CNZHA,LPG,22.0,2.0,27.0,16.38
 2019-01-13,JPCHB,LPG,187.0,146.0,206.0,173.38
 2019-01-20,JPCHB,LPG,175.0,153.0,203.0,175.25
 2019-01-27,JPCHB,LPG,187.0,167.0,205.0,185.88
@@ -12397,7 +12427,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,JPCHB,LPG,191.0,156.0,213.0,183.5
 2019-12-08,JPCHB,LPG,214.0,152.0,214.0,191.75
 2019-12-15,JPCHB,LPG,189.0,160.0,215.0,183.0
-2019-12-22,JPCHB,LPG,179.0,165.0,216.0,187.14
+2019-12-22,JPCHB,LPG,179.0,165.0,216.0,185.5
 2019-12-29,JPCHB,LPG,179.0,142.0,208.0,168.86
 2020-01-05,JPCHB,LPG,125.0,104.0,181.0,148.71
 2020-01-12,JPCHB,LPG,206.0,146.0,206.0,173.38
@@ -12449,7 +12479,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,JPCHB,LPG,213.0,156.0,213.0,183.5
 2020-12-06,JPCHB,LPG,213.0,152.0,214.0,191.75
 2020-12-13,JPCHB,LPG,179.0,160.0,215.0,183.0
-2020-12-20,JPCHB,LPG,196.0,165.0,216.0,187.14
+2020-12-20,JPCHB,LPG,196.0,165.0,216.0,185.5
 2020-12-27,JPCHB,LPG,208.0,142.0,208.0,168.86
 2021-01-03,JPCHB,LPG,129.0,103.2,154.8,129.0
 2021-01-10,JPCHB,LPG,171.0,104.0,181.0,148.71
@@ -12502,7 +12532,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,JPCHB,LPG,189.0,156.0,213.0,183.5
 2021-12-12,JPCHB,LPG,152.0,152.0,214.0,191.75
 2021-12-19,JPCHB,LPG,215.0,160.0,215.0,183.0
-2021-12-26,JPCHB,LPG,216.0,165.0,216.0,187.14
+2021-12-26,JPCHB,LPG,216.0,165.0,216.0,185.5
 2022-01-02,JPCHB,LPG,142.0,142.0,208.0,168.86
 2022-01-09,JPCHB,LPG,181.0,104.0,181.0,148.71
 2022-01-16,JPCHB,LPG,162.0,146.0,206.0,173.38
@@ -12554,7 +12584,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,JPCHB,LPG,189.0,156.0,213.0,183.5
 2022-12-11,JPCHB,LPG,201.0,152.0,214.0,191.75
 2022-12-18,JPCHB,LPG,172.0,160.0,215.0,183.0
-2022-12-25,JPCHB,LPG,169.0,165.0,216.0,187.14
+2022-12-25,JPCHB,LPG,169.0,165.0,216.0,185.5
 2023-01-01,JPCHB,LPG,162.0,142.0,208.0,168.86
 2023-01-08,JPCHB,LPG,180.0,104.0,181.0,148.71
 2023-01-15,JPCHB,LPG,173.0,146.0,206.0,173.38
@@ -12606,7 +12636,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,JPCHB,LPG,184.0,156.0,213.0,183.5
 2023-12-10,JPCHB,LPG,191.0,152.0,214.0,191.75
 2023-12-17,JPCHB,LPG,160.0,160.0,215.0,183.0
-2023-12-24,JPCHB,LPG,197.0,165.0,216.0,187.14
+2023-12-24,JPCHB,LPG,197.0,165.0,216.0,185.5
 2023-12-31,JPCHB,LPG,152.0,142.0,208.0,168.86
 2024-01-07,JPCHB,LPG,164.0,104.0,181.0,148.71
 2024-01-14,JPCHB,LPG,176.0,146.0,206.0,173.38
@@ -12658,7 +12688,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,JPCHB,LPG,174.0,156.0,213.0,183.5
 2024-12-08,JPCHB,LPG,189.0,152.0,214.0,191.75
 2024-12-15,JPCHB,LPG,192.0,160.0,215.0,183.0
-2024-12-22,JPCHB,LPG,165.0,165.0,216.0,187.14
+2024-12-22,JPCHB,LPG,165.0,165.0,216.0,185.5
 2024-12-29,JPCHB,LPG,181.0,142.0,208.0,168.86
 2025-01-05,JPCHB,LPG,104.0,104.0,181.0,148.71
 2025-01-12,JPCHB,LPG,146.0,146.0,206.0,173.38
@@ -12710,7 +12740,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,JPCHB,LPG,172.0,156.0,213.0,183.5
 2025-12-07,JPCHB,LPG,174.0,152.0,214.0,191.75
 2025-12-14,JPCHB,LPG,173.0,160.0,215.0,183.0
-2025-12-21,JPCHB,LPG,188.0,165.0,216.0,187.14
+2025-12-21,JPCHB,LPG,188.0,165.0,216.0,185.5
 2025-12-28,JPCHB,LPG,158.0,142.0,208.0,168.86
 2026-01-04,JPCHB,LPG,116.0,104.0,181.0,148.71
 2026-01-11,JPCHB,LPG,150.0,146.0,206.0,173.38
@@ -12760,6 +12790,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,JPCHB,LPG,156.0,156.0,213.0,183.5
 2026-12-06,JPCHB,LPG,200.0,152.0,214.0,191.75
 2026-12-13,JPCHB,LPG,184.0,160.0,215.0,183.0
+2026-12-20,JPCHB,LPG,174.0,165.0,216.0,185.5
 2019-01-13,JPYOK,LPG,70.0,44.0,77.0,61.5
 2019-01-20,JPYOK,LPG,67.0,45.0,67.0,57.5
 2019-01-27,JPYOK,LPG,72.0,58.0,72.0,66.88
@@ -12809,7 +12840,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,JPYOK,LPG,69.0,51.0,77.0,62.12
 2019-12-08,JPYOK,LPG,73.0,60.0,80.0,68.75
 2019-12-15,JPYOK,LPG,58.0,44.0,70.0,60.62
-2019-12-22,JPYOK,LPG,70.0,55.0,76.0,66.29
+2019-12-22,JPYOK,LPG,70.0,54.0,76.0,64.75
 2019-12-29,JPYOK,LPG,69.0,36.0,69.0,51.57
 2020-01-05,JPYOK,LPG,36.0,33.0,71.0,48.86
 2020-01-12,JPYOK,LPG,66.0,44.0,77.0,61.5
@@ -12861,7 +12892,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,JPYOK,LPG,57.0,51.0,77.0,62.12
 2020-12-06,JPYOK,LPG,60.0,60.0,80.0,68.75
 2020-12-13,JPYOK,LPG,59.0,44.0,70.0,60.62
-2020-12-20,JPYOK,LPG,76.0,55.0,76.0,66.29
+2020-12-20,JPYOK,LPG,76.0,54.0,76.0,64.75
 2020-12-27,JPYOK,LPG,65.0,36.0,69.0,51.57
 2021-01-03,JPYOK,LPG,37.0,29.6,44.4,37.0
 2021-01-10,JPYOK,LPG,71.0,33.0,71.0,48.86
@@ -12914,7 +12945,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,JPYOK,LPG,77.0,51.0,77.0,62.12
 2021-12-12,JPYOK,LPG,61.0,60.0,80.0,68.75
 2021-12-19,JPYOK,LPG,67.0,44.0,70.0,60.62
-2021-12-26,JPYOK,LPG,75.0,55.0,76.0,66.29
+2021-12-26,JPYOK,LPG,75.0,54.0,76.0,64.75
 2022-01-02,JPYOK,LPG,36.0,36.0,69.0,51.57
 2022-01-09,JPYOK,LPG,57.0,33.0,71.0,48.86
 2022-01-16,JPYOK,LPG,47.0,44.0,77.0,61.5
@@ -12966,7 +12997,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,JPYOK,LPG,56.0,51.0,77.0,62.12
 2022-12-11,JPYOK,LPG,80.0,60.0,80.0,68.75
 2022-12-18,JPYOK,LPG,66.0,44.0,70.0,60.62
-2022-12-25,JPYOK,LPG,57.0,55.0,76.0,66.29
+2022-12-25,JPYOK,LPG,57.0,54.0,76.0,64.75
 2023-01-01,JPYOK,LPG,59.0,36.0,69.0,51.57
 2023-01-08,JPYOK,LPG,57.0,33.0,71.0,48.86
 2023-01-15,JPYOK,LPG,77.0,44.0,77.0,61.5
@@ -13018,7 +13049,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,JPYOK,LPG,74.0,51.0,77.0,62.12
 2023-12-10,JPYOK,LPG,69.0,60.0,80.0,68.75
 2023-12-17,JPYOK,LPG,55.0,44.0,70.0,60.62
-2023-12-24,JPYOK,LPG,73.0,55.0,76.0,66.29
+2023-12-24,JPYOK,LPG,73.0,54.0,76.0,64.75
 2023-12-31,JPYOK,LPG,47.0,36.0,69.0,51.57
 2024-01-07,JPYOK,LPG,53.0,33.0,71.0,48.86
 2024-01-14,JPYOK,LPG,64.0,44.0,77.0,61.5
@@ -13070,7 +13101,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,JPYOK,LPG,51.0,51.0,77.0,62.12
 2024-12-08,JPYOK,LPG,72.0,60.0,80.0,68.75
 2024-12-15,JPYOK,LPG,44.0,44.0,70.0,60.62
-2024-12-22,JPYOK,LPG,58.0,55.0,76.0,66.29
+2024-12-22,JPYOK,LPG,58.0,54.0,76.0,64.75
 2024-12-29,JPYOK,LPG,43.0,36.0,69.0,51.57
 2025-01-05,JPYOK,LPG,33.0,33.0,71.0,48.86
 2025-01-12,JPYOK,LPG,44.0,44.0,77.0,61.5
@@ -13122,7 +13153,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,JPYOK,LPG,59.0,51.0,77.0,62.12
 2025-12-07,JPYOK,LPG,64.0,60.0,80.0,68.75
 2025-12-14,JPYOK,LPG,70.0,44.0,70.0,60.62
-2025-12-21,JPYOK,LPG,55.0,55.0,76.0,66.29
+2025-12-21,JPYOK,LPG,55.0,54.0,76.0,64.75
 2025-12-28,JPYOK,LPG,42.0,36.0,69.0,51.57
 2026-01-04,JPYOK,LPG,35.0,33.0,71.0,48.86
 2026-01-11,JPYOK,LPG,59.0,44.0,77.0,61.5
@@ -13174,6 +13205,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,JPYOK,LPG,54.0,51.0,77.0,62.12
 2026-12-06,JPYOK,LPG,71.0,60.0,80.0,68.75
 2026-12-13,JPYOK,LPG,66.0,44.0,70.0,60.62
+2026-12-20,JPYOK,LPG,54.0,54.0,76.0,64.75
 2019-01-13,KRUSN,LPG,234.0,89.0,279.0,174.25
 2019-01-20,KRUSN,LPG,242.0,84.0,242.0,141.5
 2019-01-27,KRUSN,LPG,210.0,74.0,251.0,139.75
@@ -13223,7 +13255,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,KRUSN,LPG,226.0,77.0,226.0,130.38
 2019-12-08,KRUSN,LPG,214.0,80.0,214.0,142.88
 2019-12-15,KRUSN,LPG,237.0,78.0,237.0,136.88
-2019-12-22,KRUSN,LPG,221.0,55.0,221.0,129.86
+2019-12-22,KRUSN,LPG,221.0,55.0,221.0,137.88
 2019-12-29,KRUSN,LPG,213.0,87.0,230.0,135.43
 2020-01-05,KRUSN,LPG,220.0,85.0,220.0,129.43
 2020-01-12,KRUSN,LPG,223.0,89.0,279.0,174.25
@@ -13275,7 +13307,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,KRUSN,LPG,194.0,77.0,226.0,130.38
 2020-12-06,KRUSN,LPG,207.0,80.0,214.0,142.88
 2020-12-13,KRUSN,LPG,218.0,78.0,237.0,136.88
-2020-12-20,KRUSN,LPG,217.0,55.0,221.0,129.86
+2020-12-20,KRUSN,LPG,217.0,55.0,221.0,137.88
 2020-12-27,KRUSN,LPG,230.0,87.0,230.0,135.43
 2021-01-03,KRUSN,LPG,179.0,143.2,214.8,179.0
 2021-01-10,KRUSN,LPG,200.0,85.0,220.0,129.43
@@ -13328,7 +13360,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,KRUSN,LPG,110.0,77.0,226.0,130.38
 2021-12-12,KRUSN,LPG,118.0,80.0,214.0,142.88
 2021-12-19,KRUSN,LPG,84.0,78.0,237.0,136.88
-2021-12-26,KRUSN,LPG,81.0,55.0,221.0,129.86
+2021-12-26,KRUSN,LPG,81.0,55.0,221.0,137.88
 2022-01-02,KRUSN,LPG,116.0,87.0,230.0,135.43
 2022-01-09,KRUSN,LPG,85.0,85.0,220.0,129.43
 2022-01-16,KRUSN,LPG,279.0,89.0,279.0,174.25
@@ -13380,7 +13412,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,KRUSN,LPG,78.0,77.0,226.0,130.38
 2022-12-11,KRUSN,LPG,80.0,80.0,214.0,142.88
 2022-12-18,KRUSN,LPG,78.0,78.0,237.0,136.88
-2022-12-25,KRUSN,LPG,55.0,55.0,221.0,129.86
+2022-12-25,KRUSN,LPG,55.0,55.0,221.0,137.88
 2023-01-01,KRUSN,LPG,87.0,87.0,230.0,135.43
 2023-01-08,KRUSN,LPG,87.0,85.0,220.0,129.43
 2023-01-15,KRUSN,LPG,89.0,89.0,279.0,174.25
@@ -13432,7 +13464,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,KRUSN,LPG,77.0,77.0,226.0,130.38
 2023-12-10,KRUSN,LPG,104.0,80.0,214.0,142.88
 2023-12-17,KRUSN,LPG,105.0,78.0,237.0,136.88
-2023-12-24,KRUSN,LPG,104.0,55.0,221.0,129.86
+2023-12-24,KRUSN,LPG,104.0,55.0,221.0,137.88
 2023-12-31,KRUSN,LPG,92.0,87.0,230.0,135.43
 2024-01-07,KRUSN,LPG,100.0,85.0,220.0,129.43
 2024-01-14,KRUSN,LPG,117.0,89.0,279.0,174.25
@@ -13484,7 +13516,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,KRUSN,LPG,89.0,77.0,226.0,130.38
 2024-12-08,KRUSN,LPG,89.0,80.0,214.0,142.88
 2024-12-15,KRUSN,LPG,88.0,78.0,237.0,136.88
-2024-12-22,KRUSN,LPG,119.0,55.0,221.0,129.86
+2024-12-22,KRUSN,LPG,119.0,55.0,221.0,137.88
 2024-12-29,KRUSN,LPG,108.0,87.0,230.0,135.43
 2025-01-05,KRUSN,LPG,94.0,85.0,220.0,129.43
 2025-01-12,KRUSN,LPG,97.0,89.0,279.0,174.25
@@ -13536,7 +13568,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,KRUSN,LPG,93.0,77.0,226.0,130.38
 2025-12-07,KRUSN,LPG,166.0,80.0,214.0,142.88
 2025-12-14,KRUSN,LPG,95.0,78.0,237.0,136.88
-2025-12-21,KRUSN,LPG,112.0,55.0,221.0,129.86
+2025-12-21,KRUSN,LPG,112.0,55.0,221.0,137.88
 2025-12-28,KRUSN,LPG,102.0,87.0,230.0,135.43
 2026-01-04,KRUSN,LPG,120.0,85.0,220.0,129.43
 2026-01-11,KRUSN,LPG,97.0,89.0,279.0,174.25
@@ -13584,6 +13616,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,KRUSN,LPG,176.0,77.0,226.0,130.38
 2026-12-06,KRUSN,LPG,165.0,80.0,214.0,142.88
 2026-12-13,KRUSN,LPG,190.0,78.0,237.0,136.88
+2026-12-20,KRUSN,LPG,194.0,55.0,221.0,137.88
 2019-01-13,KWMFA,LPG,11.0,6.0,11.0,8.38
 2019-01-20,KWMFA,LPG,9.0,1.0,12.0,8.62
 2019-01-27,KWMFA,LPG,12.0,3.0,12.0,8.25
@@ -13633,7 +13666,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,KWMFA,LPG,13.0,0.0,13.0,7.75
 2019-12-08,KWMFA,LPG,7.0,0.0,11.0,7.0
 2019-12-15,KWMFA,LPG,11.0,0.0,11.0,7.38
-2019-12-22,KWMFA,LPG,7.0,7.0,11.0,8.86
+2019-12-22,KWMFA,LPG,7.0,0.0,11.0,7.75
 2019-12-29,KWMFA,LPG,8.0,7.0,9.0,8.0
 2020-01-05,KWMFA,LPG,7.0,6.0,13.0,9.14
 2020-01-12,KWMFA,LPG,6.0,6.0,11.0,8.38
@@ -13685,7 +13718,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,KWMFA,LPG,7.0,0.0,13.0,7.75
 2020-12-06,KWMFA,LPG,9.0,0.0,11.0,7.0
 2020-12-13,KWMFA,LPG,9.0,0.0,11.0,7.38
-2020-12-20,KWMFA,LPG,11.0,7.0,11.0,8.86
+2020-12-20,KWMFA,LPG,11.0,0.0,11.0,7.75
 2020-12-27,KWMFA,LPG,9.0,7.0,9.0,8.0
 2021-01-03,KWMFA,LPG,11.0,8.8,13.2,11.0
 2021-01-10,KWMFA,LPG,13.0,6.0,13.0,9.14
@@ -13738,7 +13771,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,KWMFA,LPG,10.0,0.0,13.0,7.75
 2021-12-12,KWMFA,LPG,4.0,0.0,11.0,7.0
 2021-12-19,KWMFA,LPG,10.0,0.0,11.0,7.38
-2021-12-26,KWMFA,LPG,11.0,7.0,11.0,8.86
+2021-12-26,KWMFA,LPG,11.0,0.0,11.0,7.75
 2022-01-02,KWMFA,LPG,7.0,7.0,9.0,8.0
 2022-01-09,KWMFA,LPG,12.0,6.0,13.0,9.14
 2022-01-16,KWMFA,LPG,11.0,6.0,11.0,8.38
@@ -13790,7 +13823,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,KWMFA,LPG,9.0,0.0,13.0,7.75
 2022-12-11,KWMFA,LPG,10.0,0.0,11.0,7.0
 2022-12-18,KWMFA,LPG,7.0,0.0,11.0,7.38
-2022-12-25,KWMFA,LPG,8.0,7.0,11.0,8.86
+2022-12-25,KWMFA,LPG,8.0,0.0,11.0,7.75
 2023-01-01,KWMFA,LPG,8.0,7.0,9.0,8.0
 2023-01-08,KWMFA,LPG,9.0,6.0,13.0,9.14
 2023-01-15,KWMFA,LPG,10.0,6.0,11.0,8.38
@@ -13842,7 +13875,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,KWMFA,LPG,7.0,0.0,13.0,7.75
 2023-12-10,KWMFA,LPG,8.0,0.0,11.0,7.0
 2023-12-17,KWMFA,LPG,5.0,0.0,11.0,7.38
-2023-12-24,KWMFA,LPG,9.0,7.0,11.0,8.86
+2023-12-24,KWMFA,LPG,9.0,0.0,11.0,7.75
 2023-12-31,KWMFA,LPG,8.0,7.0,9.0,8.0
 2024-01-07,KWMFA,LPG,6.0,6.0,13.0,9.14
 2024-01-14,KWMFA,LPG,7.0,6.0,11.0,8.38
@@ -13894,7 +13927,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,KWMFA,LPG,8.0,0.0,13.0,7.75
 2024-12-08,KWMFA,LPG,11.0,0.0,11.0,7.0
 2024-12-15,KWMFA,LPG,8.0,0.0,11.0,7.38
-2024-12-22,KWMFA,LPG,8.0,7.0,11.0,8.86
+2024-12-22,KWMFA,LPG,8.0,0.0,11.0,7.75
 2024-12-29,KWMFA,LPG,9.0,7.0,9.0,8.0
 2025-01-05,KWMFA,LPG,10.0,6.0,13.0,9.14
 2025-01-12,KWMFA,LPG,8.0,6.0,11.0,8.38
@@ -13946,7 +13979,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,KWMFA,LPG,8.0,0.0,13.0,7.75
 2025-12-07,KWMFA,LPG,7.0,0.0,11.0,7.0
 2025-12-14,KWMFA,LPG,9.0,0.0,11.0,7.38
-2025-12-21,KWMFA,LPG,8.0,7.0,11.0,8.86
+2025-12-21,KWMFA,LPG,8.0,0.0,11.0,7.75
 2025-12-28,KWMFA,LPG,7.0,7.0,9.0,8.0
 2026-01-04,KWMFA,LPG,7.0,6.0,13.0,9.14
 2026-01-11,KWMFA,LPG,8.0,6.0,11.0,8.38
@@ -13998,6 +14031,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,KWMFA,LPG,0.0,0.0,13.0,7.75
 2026-12-06,KWMFA,LPG,0.0,0.0,11.0,7.0
 2026-12-13,KWMFA,LPG,0.0,0.0,11.0,7.38
+2026-12-20,KWMFA,LPG,0.0,0.0,11.0,7.75
 2019-01-13,QARLF,LPG,22.0,21.0,35.0,25.38
 2019-01-20,QARLF,LPG,15.0,15.0,28.0,23.25
 2019-01-27,QARLF,LPG,32.0,19.0,37.0,28.75
@@ -14047,7 +14081,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,QARLF,LPG,22.0,4.0,40.0,21.25
 2019-12-08,QARLF,LPG,22.0,3.0,31.0,23.12
 2019-12-15,QARLF,LPG,22.0,1.0,34.0,18.75
-2019-12-22,QARLF,LPG,22.0,13.0,36.0,24.57
+2019-12-22,QARLF,LPG,22.0,6.0,36.0,22.25
 2019-12-29,QARLF,LPG,21.0,16.0,30.0,22.71
 2020-01-05,QARLF,LPG,25.0,16.0,26.0,22.57
 2020-01-12,QARLF,LPG,21.0,21.0,35.0,25.38
@@ -14099,7 +14133,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,QARLF,LPG,20.0,4.0,40.0,21.25
 2020-12-06,QARLF,LPG,20.0,3.0,31.0,23.12
 2020-12-13,QARLF,LPG,21.0,1.0,34.0,18.75
-2020-12-20,QARLF,LPG,27.0,13.0,36.0,24.57
+2020-12-20,QARLF,LPG,27.0,6.0,36.0,22.25
 2020-12-27,QARLF,LPG,16.0,16.0,30.0,22.71
 2021-01-03,QARLF,LPG,12.0,9.6,14.4,12.0
 2021-01-10,QARLF,LPG,16.0,16.0,26.0,22.57
@@ -14152,7 +14186,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,QARLF,LPG,40.0,4.0,40.0,21.25
 2021-12-12,QARLF,LPG,31.0,3.0,31.0,23.12
 2021-12-19,QARLF,LPG,34.0,1.0,34.0,18.75
-2021-12-26,QARLF,LPG,36.0,13.0,36.0,24.57
+2021-12-26,QARLF,LPG,36.0,6.0,36.0,22.25
 2022-01-02,QARLF,LPG,27.0,16.0,30.0,22.71
 2022-01-09,QARLF,LPG,22.0,16.0,26.0,22.57
 2022-01-16,QARLF,LPG,35.0,21.0,35.0,25.38
@@ -14204,7 +14238,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,QARLF,LPG,29.0,4.0,40.0,21.25
 2022-12-11,QARLF,LPG,26.0,3.0,31.0,23.12
 2022-12-18,QARLF,LPG,23.0,1.0,34.0,18.75
-2022-12-25,QARLF,LPG,23.0,13.0,36.0,24.57
+2022-12-25,QARLF,LPG,23.0,6.0,36.0,22.25
 2023-01-01,QARLF,LPG,20.0,16.0,30.0,22.71
 2023-01-08,QARLF,LPG,23.0,16.0,26.0,22.57
 2023-01-15,QARLF,LPG,21.0,21.0,35.0,25.38
@@ -14256,7 +14290,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,QARLF,LPG,19.0,4.0,40.0,21.25
 2023-12-10,QARLF,LPG,22.0,3.0,31.0,23.12
 2023-12-17,QARLF,LPG,18.0,1.0,34.0,18.75
-2023-12-24,QARLF,LPG,25.0,13.0,36.0,24.57
+2023-12-24,QARLF,LPG,25.0,6.0,36.0,22.25
 2023-12-31,QARLF,LPG,29.0,16.0,30.0,22.71
 2024-01-07,QARLF,LPG,24.0,16.0,26.0,22.57
 2024-01-14,QARLF,LPG,28.0,21.0,35.0,25.38
@@ -14308,7 +14342,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,QARLF,LPG,16.0,4.0,40.0,21.25
 2024-12-08,QARLF,LPG,31.0,3.0,31.0,23.12
 2024-12-15,QARLF,LPG,13.0,1.0,34.0,18.75
-2024-12-22,QARLF,LPG,26.0,13.0,36.0,24.57
+2024-12-22,QARLF,LPG,26.0,6.0,36.0,22.25
 2024-12-29,QARLF,LPG,30.0,16.0,30.0,22.71
 2025-01-05,QARLF,LPG,22.0,16.0,26.0,22.57
 2025-01-12,QARLF,LPG,30.0,21.0,35.0,25.38
@@ -14360,7 +14394,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,QARLF,LPG,20.0,4.0,40.0,21.25
 2025-12-07,QARLF,LPG,30.0,3.0,31.0,23.12
 2025-12-14,QARLF,LPG,18.0,1.0,34.0,18.75
-2025-12-21,QARLF,LPG,13.0,13.0,36.0,24.57
+2025-12-21,QARLF,LPG,13.0,6.0,36.0,22.25
 2025-12-28,QARLF,LPG,16.0,16.0,30.0,22.71
 2026-01-04,QARLF,LPG,26.0,16.0,26.0,22.57
 2026-01-11,QARLF,LPG,22.0,21.0,35.0,25.38
@@ -14408,6 +14442,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,QARLF,LPG,4.0,4.0,40.0,21.25
 2026-12-06,QARLF,LPG,3.0,3.0,31.0,23.12
 2026-12-13,QARLF,LPG,1.0,1.0,34.0,18.75
+2026-12-20,QARLF,LPG,6.0,6.0,36.0,22.25
 2019-01-13,SAJUA,LPG,8.0,6.0,22.0,12.75
 2019-01-20,SAJUA,LPG,10.0,8.0,18.0,11.5
 2019-01-27,SAJUA,LPG,18.0,12.0,18.0,15.5
@@ -14457,7 +14492,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,SAJUA,LPG,16.0,0.0,25.0,14.0
 2019-12-08,SAJUA,LPG,9.0,0.0,22.0,12.0
 2019-12-15,SAJUA,LPG,13.0,0.0,18.0,11.0
-2019-12-22,SAJUA,LPG,12.0,4.0,19.0,12.86
+2019-12-22,SAJUA,LPG,12.0,0.0,19.0,11.25
 2019-12-29,SAJUA,LPG,11.0,8.0,22.0,12.86
 2020-01-05,SAJUA,LPG,16.0,5.0,18.0,13.43
 2020-01-12,SAJUA,LPG,6.0,6.0,22.0,12.75
@@ -14509,7 +14544,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,SAJUA,LPG,7.0,0.0,25.0,14.0
 2020-12-06,SAJUA,LPG,9.0,0.0,22.0,12.0
 2020-12-13,SAJUA,LPG,4.0,0.0,18.0,11.0
-2020-12-20,SAJUA,LPG,4.0,4.0,19.0,12.86
+2020-12-20,SAJUA,LPG,4.0,0.0,19.0,11.25
 2020-12-27,SAJUA,LPG,9.0,8.0,22.0,12.86
 2021-01-03,SAJUA,LPG,6.0,4.8,7.2,6.0
 2021-01-10,SAJUA,LPG,12.0,5.0,18.0,13.43
@@ -14562,7 +14597,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,SAJUA,LPG,18.0,0.0,25.0,14.0
 2021-12-12,SAJUA,LPG,22.0,0.0,22.0,12.0
 2021-12-19,SAJUA,LPG,18.0,0.0,18.0,11.0
-2021-12-26,SAJUA,LPG,18.0,4.0,19.0,12.86
+2021-12-26,SAJUA,LPG,18.0,0.0,19.0,11.25
 2022-01-02,SAJUA,LPG,12.0,8.0,22.0,12.86
 2022-01-09,SAJUA,LPG,18.0,5.0,18.0,13.43
 2022-01-16,SAJUA,LPG,14.0,6.0,22.0,12.75
@@ -14614,7 +14649,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,SAJUA,LPG,25.0,0.0,25.0,14.0
 2022-12-11,SAJUA,LPG,9.0,0.0,22.0,12.0
 2022-12-18,SAJUA,LPG,12.0,0.0,18.0,11.0
-2022-12-25,SAJUA,LPG,9.0,4.0,19.0,12.86
+2022-12-25,SAJUA,LPG,9.0,0.0,19.0,11.25
 2023-01-01,SAJUA,LPG,13.0,8.0,22.0,12.86
 2023-01-08,SAJUA,LPG,5.0,5.0,18.0,13.43
 2023-01-15,SAJUA,LPG,12.0,6.0,22.0,12.75
@@ -14666,7 +14701,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,SAJUA,LPG,11.0,0.0,25.0,14.0
 2023-12-10,SAJUA,LPG,12.0,0.0,22.0,12.0
 2023-12-17,SAJUA,LPG,9.0,0.0,18.0,11.0
-2023-12-24,SAJUA,LPG,12.0,4.0,19.0,12.86
+2023-12-24,SAJUA,LPG,12.0,0.0,19.0,11.25
 2023-12-31,SAJUA,LPG,8.0,8.0,22.0,12.86
 2024-01-07,SAJUA,LPG,8.0,5.0,18.0,13.43
 2024-01-14,SAJUA,LPG,11.0,6.0,22.0,12.75
@@ -14718,7 +14753,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,SAJUA,LPG,15.0,0.0,25.0,14.0
 2024-12-08,SAJUA,LPG,21.0,0.0,22.0,12.0
 2024-12-15,SAJUA,LPG,17.0,0.0,18.0,11.0
-2024-12-22,SAJUA,LPG,19.0,4.0,19.0,12.86
+2024-12-22,SAJUA,LPG,19.0,0.0,19.0,11.25
 2024-12-29,SAJUA,LPG,15.0,8.0,22.0,12.86
 2025-01-05,SAJUA,LPG,17.0,5.0,18.0,13.43
 2025-01-12,SAJUA,LPG,22.0,6.0,22.0,12.75
@@ -14770,7 +14805,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,SAJUA,LPG,20.0,0.0,25.0,14.0
 2025-12-07,SAJUA,LPG,14.0,0.0,22.0,12.0
 2025-12-14,SAJUA,LPG,15.0,0.0,18.0,11.0
-2025-12-21,SAJUA,LPG,16.0,4.0,19.0,12.86
+2025-12-21,SAJUA,LPG,16.0,0.0,19.0,11.25
 2025-12-28,SAJUA,LPG,22.0,8.0,22.0,12.86
 2026-01-04,SAJUA,LPG,18.0,5.0,18.0,13.43
 2026-01-11,SAJUA,LPG,19.0,6.0,22.0,12.75
@@ -14820,6 +14855,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,SAJUA,LPG,0.0,0.0,25.0,14.0
 2026-12-06,SAJUA,LPG,0.0,0.0,22.0,12.0
 2026-12-13,SAJUA,LPG,0.0,0.0,18.0,11.0
+2026-12-20,SAJUA,LPG,0.0,0.0,19.0,11.25
 2019-01-13,USBPT,LPG,27.0,16.0,27.0,23.25
 2019-01-20,USBPT,LPG,24.0,13.0,35.0,21.62
 2019-01-27,USBPT,LPG,27.0,14.0,28.0,21.88
@@ -14869,7 +14905,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USBPT,LPG,13.0,11.0,32.0,22.38
 2019-12-08,USBPT,LPG,22.0,14.0,29.0,21.88
 2019-12-15,USBPT,LPG,15.0,15.0,31.0,23.38
-2019-12-22,USBPT,LPG,23.0,16.0,31.0,22.57
+2019-12-22,USBPT,LPG,23.0,16.0,31.0,23.0
 2019-12-29,USBPT,LPG,16.0,15.0,28.0,19.0
 2020-01-05,USBPT,LPG,22.0,16.0,27.0,21.0
 2020-01-12,USBPT,LPG,19.0,16.0,27.0,23.25
@@ -14921,7 +14957,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USBPT,LPG,11.0,11.0,32.0,22.38
 2020-12-06,USBPT,LPG,14.0,14.0,29.0,21.88
 2020-12-13,USBPT,LPG,16.0,15.0,31.0,23.38
-2020-12-20,USBPT,LPG,16.0,16.0,31.0,22.57
+2020-12-20,USBPT,LPG,16.0,16.0,31.0,23.0
 2020-12-27,USBPT,LPG,15.0,15.0,28.0,19.0
 2021-01-03,USBPT,LPG,15.0,12.0,18.0,15.0
 2021-01-10,USBPT,LPG,18.0,16.0,27.0,21.0
@@ -14974,7 +15010,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USBPT,LPG,30.0,11.0,32.0,22.38
 2021-12-12,USBPT,LPG,23.0,14.0,29.0,21.88
 2021-12-19,USBPT,LPG,18.0,15.0,31.0,23.38
-2021-12-26,USBPT,LPG,28.0,16.0,31.0,22.57
+2021-12-26,USBPT,LPG,28.0,16.0,31.0,23.0
 2022-01-02,USBPT,LPG,16.0,15.0,28.0,19.0
 2022-01-09,USBPT,LPG,17.0,16.0,27.0,21.0
 2022-01-16,USBPT,LPG,16.0,16.0,27.0,23.25
@@ -15026,7 +15062,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USBPT,LPG,18.0,11.0,32.0,22.38
 2022-12-11,USBPT,LPG,23.0,14.0,29.0,21.88
 2022-12-18,USBPT,LPG,28.0,15.0,31.0,23.38
-2022-12-25,USBPT,LPG,16.0,16.0,31.0,22.57
+2022-12-25,USBPT,LPG,16.0,16.0,31.0,23.0
 2023-01-01,USBPT,LPG,15.0,15.0,28.0,19.0
 2023-01-08,USBPT,LPG,16.0,16.0,27.0,21.0
 2023-01-15,USBPT,LPG,24.0,16.0,27.0,23.25
@@ -15078,7 +15114,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USBPT,LPG,23.0,11.0,32.0,22.38
 2023-12-10,USBPT,LPG,29.0,14.0,29.0,21.88
 2023-12-17,USBPT,LPG,28.0,15.0,31.0,23.38
-2023-12-24,USBPT,LPG,31.0,16.0,31.0,22.57
+2023-12-24,USBPT,LPG,31.0,16.0,31.0,23.0
 2023-12-31,USBPT,LPG,28.0,15.0,28.0,19.0
 2024-01-07,USBPT,LPG,27.0,16.0,27.0,21.0
 2024-01-14,USBPT,LPG,25.0,16.0,27.0,23.25
@@ -15130,7 +15166,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USBPT,LPG,22.0,11.0,32.0,22.38
 2024-12-08,USBPT,LPG,21.0,14.0,29.0,21.88
 2024-12-15,USBPT,LPG,22.0,15.0,31.0,23.38
-2024-12-22,USBPT,LPG,20.0,16.0,31.0,22.57
+2024-12-22,USBPT,LPG,20.0,16.0,31.0,23.0
 2024-12-29,USBPT,LPG,26.0,15.0,28.0,19.0
 2025-01-05,USBPT,LPG,21.0,16.0,27.0,21.0
 2025-01-12,USBPT,LPG,27.0,16.0,27.0,23.25
@@ -15182,7 +15218,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USBPT,LPG,30.0,11.0,32.0,22.38
 2025-12-07,USBPT,LPG,20.0,14.0,29.0,21.88
 2025-12-14,USBPT,LPG,31.0,15.0,31.0,23.38
-2025-12-21,USBPT,LPG,24.0,16.0,31.0,22.57
+2025-12-21,USBPT,LPG,24.0,16.0,31.0,23.0
 2025-12-28,USBPT,LPG,17.0,15.0,28.0,19.0
 2026-01-04,USBPT,LPG,26.0,16.0,27.0,21.0
 2026-01-11,USBPT,LPG,26.0,16.0,27.0,23.25
@@ -15232,6 +15268,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USBPT,LPG,32.0,11.0,32.0,22.38
 2026-12-06,USBPT,LPG,23.0,14.0,29.0,21.88
 2026-12-13,USBPT,LPG,29.0,15.0,31.0,23.38
+2026-12-20,USBPT,LPG,26.0,16.0,31.0,23.0
 2019-01-13,USHOU,LPG,117.0,79.0,117.0,99.0
 2019-01-20,USHOU,LPG,101.0,43.0,106.0,88.0
 2019-01-27,USHOU,LPG,106.0,78.0,115.0,92.25
@@ -15281,7 +15318,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USHOU,LPG,86.0,79.0,109.0,91.88
 2019-12-08,USHOU,LPG,99.0,82.0,100.0,91.0
 2019-12-15,USHOU,LPG,95.0,83.0,116.0,100.0
-2019-12-22,USHOU,LPG,98.0,80.0,98.0,91.43
+2019-12-22,USHOU,LPG,98.0,80.0,98.0,90.25
 2019-12-29,USHOU,LPG,80.0,72.0,103.0,90.0
 2020-01-05,USHOU,LPG,101.0,78.0,117.0,96.29
 2020-01-12,USHOU,LPG,99.0,79.0,117.0,99.0
@@ -15333,7 +15370,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USHOU,LPG,79.0,79.0,109.0,91.88
 2020-12-06,USHOU,LPG,86.0,82.0,100.0,91.0
 2020-12-13,USHOU,LPG,87.0,83.0,116.0,100.0
-2020-12-20,USHOU,LPG,80.0,80.0,98.0,91.43
+2020-12-20,USHOU,LPG,80.0,80.0,98.0,90.25
 2020-12-27,USHOU,LPG,101.0,72.0,103.0,90.0
 2021-01-03,USHOU,LPG,98.0,78.4,117.6,98.0
 2021-01-10,USHOU,LPG,87.0,78.0,117.0,96.29
@@ -15386,7 +15423,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USHOU,LPG,102.0,79.0,109.0,91.88
 2021-12-12,USHOU,LPG,94.0,82.0,100.0,91.0
 2021-12-19,USHOU,LPG,83.0,83.0,116.0,100.0
-2021-12-26,USHOU,LPG,92.0,80.0,98.0,91.43
+2021-12-26,USHOU,LPG,92.0,80.0,98.0,90.25
 2022-01-02,USHOU,LPG,94.0,72.0,103.0,90.0
 2022-01-09,USHOU,LPG,78.0,78.0,117.0,96.29
 2022-01-16,USHOU,LPG,93.0,79.0,117.0,99.0
@@ -15438,7 +15475,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USHOU,LPG,87.0,79.0,109.0,91.88
 2022-12-11,USHOU,LPG,82.0,82.0,100.0,91.0
 2022-12-18,USHOU,LPG,105.0,83.0,116.0,100.0
-2022-12-25,USHOU,LPG,80.0,80.0,98.0,91.43
+2022-12-25,USHOU,LPG,80.0,80.0,98.0,90.25
 2023-01-01,USHOU,LPG,72.0,72.0,103.0,90.0
 2023-01-08,USHOU,LPG,102.0,78.0,117.0,96.29
 2023-01-15,USHOU,LPG,109.0,79.0,117.0,99.0
@@ -15490,7 +15527,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USHOU,LPG,98.0,79.0,109.0,91.88
 2023-12-10,USHOU,LPG,98.0,82.0,100.0,91.0
 2023-12-17,USHOU,LPG,116.0,83.0,116.0,100.0
-2023-12-24,USHOU,LPG,97.0,80.0,98.0,91.43
+2023-12-24,USHOU,LPG,97.0,80.0,98.0,90.25
 2023-12-31,USHOU,LPG,101.0,72.0,103.0,90.0
 2024-01-07,USHOU,LPG,89.0,78.0,117.0,96.29
 2024-01-14,USHOU,LPG,79.0,79.0,117.0,99.0
@@ -15542,7 +15579,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USHOU,LPG,109.0,79.0,109.0,91.88
 2024-12-08,USHOU,LPG,100.0,82.0,100.0,91.0
 2024-12-15,USHOU,LPG,104.0,83.0,116.0,100.0
-2024-12-22,USHOU,LPG,96.0,80.0,98.0,91.43
+2024-12-22,USHOU,LPG,96.0,80.0,98.0,90.25
 2024-12-29,USHOU,LPG,103.0,72.0,103.0,90.0
 2025-01-05,USHOU,LPG,117.0,78.0,117.0,96.29
 2025-01-12,USHOU,LPG,95.0,79.0,117.0,99.0
@@ -15594,7 +15631,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USHOU,LPG,90.0,79.0,109.0,91.88
 2025-12-07,USHOU,LPG,85.0,82.0,100.0,91.0
 2025-12-14,USHOU,LPG,108.0,83.0,116.0,100.0
-2025-12-21,USHOU,LPG,97.0,80.0,98.0,91.43
+2025-12-21,USHOU,LPG,97.0,80.0,98.0,90.25
 2025-12-28,USHOU,LPG,79.0,72.0,103.0,90.0
 2026-01-04,USHOU,LPG,100.0,78.0,117.0,96.29
 2026-01-11,USHOU,LPG,103.0,79.0,117.0,99.0
@@ -15643,6 +15680,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USHOU,LPG,84.0,79.0,109.0,91.88
 2026-12-06,USHOU,LPG,84.0,82.0,100.0,91.0
 2026-12-13,USHOU,LPG,102.0,83.0,116.0,100.0
+2026-12-20,USHOU,LPG,82.0,80.0,98.0,90.25
 2019-01-13,USPOA,LPG,21.0,12.0,27.0,17.62
 2019-01-20,USPOA,LPG,18.0,11.0,21.0,16.25
 2019-01-27,USPOA,LPG,24.0,13.0,24.0,17.38
@@ -15692,7 +15730,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USPOA,LPG,11.0,11.0,19.0,15.5
 2019-12-08,USPOA,LPG,16.0,10.0,32.0,18.25
 2019-12-15,USPOA,LPG,12.0,12.0,25.0,18.38
-2019-12-22,USPOA,LPG,17.0,16.0,22.0,19.86
+2019-12-22,USPOA,LPG,17.0,16.0,22.0,19.5
 2019-12-29,USPOA,LPG,20.0,15.0,21.0,17.71
 2020-01-05,USPOA,LPG,13.0,13.0,24.0,19.57
 2020-01-12,USPOA,LPG,12.0,12.0,27.0,17.62
@@ -15744,7 +15782,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USPOA,LPG,13.0,11.0,19.0,15.5
 2020-12-06,USPOA,LPG,14.0,10.0,32.0,18.25
 2020-12-13,USPOA,LPG,21.0,12.0,25.0,18.38
-2020-12-20,USPOA,LPG,21.0,16.0,22.0,19.86
+2020-12-20,USPOA,LPG,21.0,16.0,22.0,19.5
 2020-12-27,USPOA,LPG,20.0,15.0,21.0,17.71
 2021-01-03,USPOA,LPG,15.0,12.0,18.0,15.0
 2021-01-10,USPOA,LPG,23.0,13.0,24.0,19.57
@@ -15797,7 +15835,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USPOA,LPG,16.0,11.0,19.0,15.5
 2021-12-12,USPOA,LPG,32.0,10.0,32.0,18.25
 2021-12-19,USPOA,LPG,18.0,12.0,25.0,18.38
-2021-12-26,USPOA,LPG,22.0,16.0,22.0,19.86
+2021-12-26,USPOA,LPG,22.0,16.0,22.0,19.5
 2022-01-02,USPOA,LPG,15.0,15.0,21.0,17.71
 2022-01-09,USPOA,LPG,24.0,13.0,24.0,19.57
 2022-01-16,USPOA,LPG,17.0,12.0,27.0,17.62
@@ -15849,7 +15887,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USPOA,LPG,16.0,11.0,19.0,15.5
 2022-12-11,USPOA,LPG,26.0,10.0,32.0,18.25
 2022-12-18,USPOA,LPG,25.0,12.0,25.0,18.38
-2022-12-25,USPOA,LPG,20.0,16.0,22.0,19.86
+2022-12-25,USPOA,LPG,20.0,16.0,22.0,19.5
 2023-01-01,USPOA,LPG,15.0,15.0,21.0,17.71
 2023-01-08,USPOA,LPG,18.0,13.0,24.0,19.57
 2023-01-15,USPOA,LPG,27.0,12.0,27.0,17.62
@@ -15901,7 +15939,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USPOA,LPG,16.0,11.0,19.0,15.5
 2023-12-10,USPOA,LPG,16.0,10.0,32.0,18.25
 2023-12-17,USPOA,LPG,19.0,12.0,25.0,18.38
-2023-12-24,USPOA,LPG,22.0,16.0,22.0,19.86
+2023-12-24,USPOA,LPG,22.0,16.0,22.0,19.5
 2023-12-31,USPOA,LPG,16.0,15.0,21.0,17.71
 2024-01-07,USPOA,LPG,24.0,13.0,24.0,19.57
 2024-01-14,USPOA,LPG,15.0,12.0,27.0,17.62
@@ -15953,7 +15991,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USPOA,LPG,19.0,11.0,19.0,15.5
 2024-12-08,USPOA,LPG,17.0,10.0,32.0,18.25
 2024-12-15,USPOA,LPG,20.0,12.0,25.0,18.38
-2024-12-22,USPOA,LPG,16.0,16.0,22.0,19.86
+2024-12-22,USPOA,LPG,16.0,16.0,22.0,19.5
 2024-12-29,USPOA,LPG,21.0,15.0,21.0,17.71
 2025-01-05,USPOA,LPG,13.0,13.0,24.0,19.57
 2025-01-12,USPOA,LPG,16.0,12.0,27.0,17.62
@@ -16005,7 +16043,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USPOA,LPG,19.0,11.0,19.0,15.5
 2025-12-07,USPOA,LPG,15.0,10.0,32.0,18.25
 2025-12-14,USPOA,LPG,17.0,12.0,25.0,18.38
-2025-12-21,USPOA,LPG,21.0,16.0,22.0,19.86
+2025-12-21,USPOA,LPG,21.0,16.0,22.0,19.5
 2025-12-28,USPOA,LPG,17.0,15.0,21.0,17.71
 2026-01-04,USPOA,LPG,22.0,13.0,24.0,19.57
 2026-01-11,USPOA,LPG,14.0,12.0,27.0,17.62
@@ -16055,6 +16093,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USPOA,LPG,14.0,11.0,19.0,15.5
 2026-12-06,USPOA,LPG,10.0,10.0,32.0,18.25
 2026-12-13,USPOA,LPG,15.0,12.0,25.0,18.38
+2026-12-20,USPOA,LPG,17.0,16.0,22.0,19.5
 2019-01-13,AEFJR,Tankers,53.0,51.0,67.0,57.12
 2019-01-20,AEFJR,Tankers,45.0,45.0,72.0,59.25
 2019-01-27,AEFJR,Tankers,53.0,52.0,72.0,58.12
@@ -16104,7 +16143,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,AEFJR,Tankers,62.0,31.0,67.0,55.62
 2019-12-08,AEFJR,Tankers,56.0,29.0,76.0,57.88
 2019-12-15,AEFJR,Tankers,61.0,26.0,74.0,59.0
-2019-12-22,AEFJR,Tankers,57.0,54.0,66.0,58.57
+2019-12-22,AEFJR,Tankers,57.0,28.0,66.0,54.75
 2019-12-29,AEFJR,Tankers,76.0,44.0,76.0,59.57
 2020-01-05,AEFJR,Tankers,62.0,53.0,67.0,60.57
 2020-01-12,AEFJR,Tankers,51.0,51.0,67.0,57.12
@@ -16156,7 +16195,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,AEFJR,Tankers,48.0,31.0,67.0,55.62
 2020-12-06,AEFJR,Tankers,48.0,29.0,76.0,57.88
 2020-12-13,AEFJR,Tankers,55.0,26.0,74.0,59.0
-2020-12-20,AEFJR,Tankers,57.0,54.0,66.0,58.57
+2020-12-20,AEFJR,Tankers,57.0,28.0,66.0,54.75
 2020-12-27,AEFJR,Tankers,55.0,44.0,76.0,59.57
 2021-01-03,AEFJR,Tankers,49.0,39.2,58.8,49.0
 2021-01-10,AEFJR,Tankers,60.0,53.0,67.0,60.57
@@ -16209,7 +16248,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,AEFJR,Tankers,58.0,31.0,67.0,55.62
 2021-12-12,AEFJR,Tankers,58.0,29.0,76.0,57.88
 2021-12-19,AEFJR,Tankers,65.0,26.0,74.0,59.0
-2021-12-26,AEFJR,Tankers,54.0,54.0,66.0,58.57
+2021-12-26,AEFJR,Tankers,54.0,28.0,66.0,54.75
 2022-01-02,AEFJR,Tankers,44.0,44.0,76.0,59.57
 2022-01-09,AEFJR,Tankers,58.0,53.0,67.0,60.57
 2022-01-16,AEFJR,Tankers,56.0,51.0,67.0,57.12
@@ -16261,7 +16300,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,AEFJR,Tankers,61.0,31.0,67.0,55.62
 2022-12-11,AEFJR,Tankers,65.0,29.0,76.0,57.88
 2022-12-18,AEFJR,Tankers,61.0,26.0,74.0,59.0
-2022-12-25,AEFJR,Tankers,57.0,54.0,66.0,58.57
+2022-12-25,AEFJR,Tankers,57.0,28.0,66.0,54.75
 2023-01-01,AEFJR,Tankers,69.0,44.0,76.0,59.57
 2023-01-08,AEFJR,Tankers,61.0,53.0,67.0,60.57
 2023-01-15,AEFJR,Tankers,53.0,51.0,67.0,57.12
@@ -16313,7 +16352,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,AEFJR,Tankers,62.0,31.0,67.0,55.62
 2023-12-10,AEFJR,Tankers,60.0,29.0,76.0,57.88
 2023-12-17,AEFJR,Tankers,64.0,26.0,74.0,59.0
-2023-12-24,AEFJR,Tankers,66.0,54.0,66.0,58.57
+2023-12-24,AEFJR,Tankers,66.0,28.0,66.0,54.75
 2023-12-31,AEFJR,Tankers,58.0,44.0,76.0,59.57
 2024-01-07,AEFJR,Tankers,53.0,53.0,67.0,60.57
 2024-01-14,AEFJR,Tankers,59.0,51.0,67.0,57.12
@@ -16365,7 +16404,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,AEFJR,Tankers,67.0,31.0,67.0,55.62
 2024-12-08,AEFJR,Tankers,76.0,29.0,76.0,57.88
 2024-12-15,AEFJR,Tankers,74.0,26.0,74.0,59.0
-2024-12-22,AEFJR,Tankers,63.0,54.0,66.0,58.57
+2024-12-22,AEFJR,Tankers,63.0,28.0,66.0,54.75
 2024-12-29,AEFJR,Tankers,59.0,44.0,76.0,59.57
 2025-01-05,AEFJR,Tankers,67.0,53.0,67.0,60.57
 2025-01-12,AEFJR,Tankers,67.0,51.0,67.0,57.12
@@ -16417,7 +16456,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,AEFJR,Tankers,56.0,31.0,67.0,55.62
 2025-12-07,AEFJR,Tankers,71.0,29.0,76.0,57.88
 2025-12-14,AEFJR,Tankers,66.0,26.0,74.0,59.0
-2025-12-21,AEFJR,Tankers,56.0,54.0,66.0,58.57
+2025-12-21,AEFJR,Tankers,56.0,28.0,66.0,54.75
 2025-12-28,AEFJR,Tankers,56.0,44.0,76.0,59.57
 2026-01-04,AEFJR,Tankers,63.0,53.0,67.0,60.57
 2026-01-11,AEFJR,Tankers,62.0,51.0,67.0,57.12
@@ -16467,6 +16506,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,AEFJR,Tankers,31.0,31.0,67.0,55.62
 2026-12-06,AEFJR,Tankers,29.0,29.0,76.0,57.88
 2026-12-13,AEFJR,Tankers,26.0,26.0,74.0,59.0
+2026-12-20,AEFJR,Tankers,28.0,28.0,66.0,54.75
 2019-01-13,CNQDG,Tankers,19.0,18.0,40.0,25.62
 2019-01-20,CNQDG,Tankers,32.0,20.0,45.0,29.62
 2019-01-27,CNQDG,Tankers,39.0,22.0,39.0,29.5
@@ -16516,7 +16556,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,CNQDG,Tankers,30.0,21.0,34.0,27.75
 2019-12-08,CNQDG,Tankers,21.0,17.0,37.0,26.25
 2019-12-15,CNQDG,Tankers,34.0,15.0,35.0,25.5
-2019-12-22,CNQDG,Tankers,37.0,25.0,37.0,30.0
+2019-12-22,CNQDG,Tankers,37.0,25.0,37.0,29.38
 2019-12-29,CNQDG,Tankers,32.0,18.0,42.0,29.0
 2020-01-05,CNQDG,Tankers,26.0,24.0,31.0,26.43
 2020-01-12,CNQDG,Tankers,35.0,18.0,40.0,25.62
@@ -16568,7 +16608,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,CNQDG,Tankers,29.0,21.0,34.0,27.75
 2020-12-06,CNQDG,Tankers,25.0,17.0,37.0,26.25
 2020-12-13,CNQDG,Tankers,15.0,15.0,35.0,25.5
-2020-12-20,CNQDG,Tankers,33.0,25.0,37.0,30.0
+2020-12-20,CNQDG,Tankers,33.0,25.0,37.0,29.38
 2020-12-27,CNQDG,Tankers,31.0,18.0,42.0,29.0
 2021-01-03,CNQDG,Tankers,18.0,14.4,21.6,18.0
 2021-01-10,CNQDG,Tankers,25.0,24.0,31.0,26.43
@@ -16621,7 +16661,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,CNQDG,Tankers,34.0,21.0,34.0,27.75
 2021-12-12,CNQDG,Tankers,37.0,17.0,37.0,26.25
 2021-12-19,CNQDG,Tankers,35.0,15.0,35.0,25.5
-2021-12-26,CNQDG,Tankers,29.0,25.0,37.0,30.0
+2021-12-26,CNQDG,Tankers,29.0,25.0,37.0,29.38
 2022-01-02,CNQDG,Tankers,42.0,18.0,42.0,29.0
 2022-01-09,CNQDG,Tankers,31.0,24.0,31.0,26.43
 2022-01-16,CNQDG,Tankers,40.0,18.0,40.0,25.62
@@ -16673,7 +16713,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,CNQDG,Tankers,33.0,21.0,34.0,27.75
 2022-12-11,CNQDG,Tankers,28.0,17.0,37.0,26.25
 2022-12-18,CNQDG,Tankers,29.0,15.0,35.0,25.5
-2022-12-25,CNQDG,Tankers,26.0,25.0,37.0,30.0
+2022-12-25,CNQDG,Tankers,26.0,25.0,37.0,29.38
 2023-01-01,CNQDG,Tankers,31.0,18.0,42.0,29.0
 2023-01-08,CNQDG,Tankers,25.0,24.0,31.0,26.43
 2023-01-15,CNQDG,Tankers,19.0,18.0,40.0,25.62
@@ -16725,7 +16765,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,CNQDG,Tankers,24.0,21.0,34.0,27.75
 2023-12-10,CNQDG,Tankers,21.0,17.0,37.0,26.25
 2023-12-17,CNQDG,Tankers,19.0,15.0,35.0,25.5
-2023-12-24,CNQDG,Tankers,28.0,25.0,37.0,30.0
+2023-12-24,CNQDG,Tankers,28.0,25.0,37.0,29.38
 2023-12-31,CNQDG,Tankers,23.0,18.0,42.0,29.0
 2024-01-07,CNQDG,Tankers,28.0,24.0,31.0,26.43
 2024-01-14,CNQDG,Tankers,18.0,18.0,40.0,25.62
@@ -16777,7 +16817,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,CNQDG,Tankers,26.0,21.0,34.0,27.75
 2024-12-08,CNQDG,Tankers,30.0,17.0,37.0,26.25
 2024-12-15,CNQDG,Tankers,25.0,15.0,35.0,25.5
-2024-12-22,CNQDG,Tankers,25.0,25.0,37.0,30.0
+2024-12-22,CNQDG,Tankers,25.0,25.0,37.0,29.38
 2024-12-29,CNQDG,Tankers,18.0,18.0,42.0,29.0
 2025-01-05,CNQDG,Tankers,24.0,24.0,31.0,26.43
 2025-01-12,CNQDG,Tankers,21.0,18.0,40.0,25.62
@@ -16829,7 +16869,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,CNQDG,Tankers,25.0,21.0,34.0,27.75
 2025-12-07,CNQDG,Tankers,31.0,17.0,37.0,26.25
 2025-12-14,CNQDG,Tankers,28.0,15.0,35.0,25.5
-2025-12-21,CNQDG,Tankers,32.0,25.0,37.0,30.0
+2025-12-21,CNQDG,Tankers,32.0,25.0,37.0,29.38
 2025-12-28,CNQDG,Tankers,26.0,18.0,42.0,29.0
 2026-01-04,CNQDG,Tankers,26.0,24.0,31.0,26.43
 2026-01-11,CNQDG,Tankers,27.0,18.0,40.0,25.62
@@ -16881,6 +16921,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,CNQDG,Tankers,21.0,21.0,34.0,27.75
 2026-12-06,CNQDG,Tankers,17.0,17.0,37.0,26.25
 2026-12-13,CNQDG,Tankers,19.0,15.0,35.0,25.5
+2026-12-20,CNQDG,Tankers,25.0,25.0,37.0,29.38
 2019-01-13,INSIK,Tankers,7.0,6.0,13.0,9.0
 2019-01-20,INSIK,Tankers,6.0,4.0,13.0,8.25
 2019-01-27,INSIK,Tankers,5.0,5.0,13.0,8.88
@@ -16930,7 +16971,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,INSIK,Tankers,3.0,3.0,20.0,9.25
 2019-12-08,INSIK,Tankers,11.0,5.0,17.0,9.25
 2019-12-15,INSIK,Tankers,8.0,2.0,12.0,8.12
-2019-12-22,INSIK,Tankers,11.0,4.0,11.0,7.0
+2019-12-22,INSIK,Tankers,11.0,4.0,16.0,8.12
 2019-12-29,INSIK,Tankers,9.0,6.0,9.0,8.0
 2020-01-05,INSIK,Tankers,10.0,6.0,11.0,8.14
 2020-01-12,INSIK,Tankers,8.0,6.0,13.0,9.0
@@ -16982,7 +17023,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,INSIK,Tankers,10.0,3.0,20.0,9.25
 2020-12-06,INSIK,Tankers,15.0,5.0,17.0,9.25
 2020-12-13,INSIK,Tankers,9.0,2.0,12.0,8.12
-2020-12-20,INSIK,Tankers,9.0,4.0,11.0,7.0
+2020-12-20,INSIK,Tankers,9.0,4.0,16.0,8.12
 2020-12-27,INSIK,Tankers,8.0,6.0,9.0,8.0
 2021-01-03,INSIK,Tankers,10.0,8.0,12.0,10.0
 2021-01-10,INSIK,Tankers,8.0,6.0,11.0,8.14
@@ -17035,7 +17076,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,INSIK,Tankers,14.0,3.0,20.0,9.25
 2021-12-12,INSIK,Tankers,5.0,5.0,17.0,9.25
 2021-12-19,INSIK,Tankers,6.0,2.0,12.0,8.12
-2021-12-26,INSIK,Tankers,4.0,4.0,11.0,7.0
+2021-12-26,INSIK,Tankers,4.0,4.0,16.0,8.12
 2022-01-02,INSIK,Tankers,9.0,6.0,9.0,8.0
 2022-01-09,INSIK,Tankers,6.0,6.0,11.0,8.14
 2022-01-16,INSIK,Tankers,12.0,6.0,13.0,9.0
@@ -17087,7 +17128,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,INSIK,Tankers,9.0,3.0,20.0,9.25
 2022-12-11,INSIK,Tankers,7.0,5.0,17.0,9.25
 2022-12-18,INSIK,Tankers,8.0,2.0,12.0,8.12
-2022-12-25,INSIK,Tankers,9.0,4.0,11.0,7.0
+2022-12-25,INSIK,Tankers,9.0,4.0,16.0,8.12
 2023-01-01,INSIK,Tankers,7.0,6.0,9.0,8.0
 2023-01-08,INSIK,Tankers,11.0,6.0,11.0,8.14
 2023-01-15,INSIK,Tankers,12.0,6.0,13.0,9.0
@@ -17139,7 +17180,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,INSIK,Tankers,4.0,3.0,20.0,9.25
 2023-12-10,INSIK,Tankers,5.0,5.0,17.0,9.25
 2023-12-17,INSIK,Tankers,11.0,2.0,12.0,8.12
-2023-12-24,INSIK,Tankers,4.0,4.0,11.0,7.0
+2023-12-24,INSIK,Tankers,4.0,4.0,16.0,8.12
 2023-12-31,INSIK,Tankers,9.0,6.0,9.0,8.0
 2024-01-07,INSIK,Tankers,8.0,6.0,11.0,8.14
 2024-01-14,INSIK,Tankers,6.0,6.0,13.0,9.0
@@ -17191,7 +17232,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,INSIK,Tankers,8.0,3.0,20.0,9.25
 2024-12-08,INSIK,Tankers,5.0,5.0,17.0,9.25
 2024-12-15,INSIK,Tankers,9.0,2.0,12.0,8.12
-2024-12-22,INSIK,Tankers,5.0,4.0,11.0,7.0
+2024-12-22,INSIK,Tankers,5.0,4.0,16.0,8.12
 2024-12-29,INSIK,Tankers,8.0,6.0,9.0,8.0
 2025-01-05,INSIK,Tankers,7.0,6.0,11.0,8.14
 2025-01-12,INSIK,Tankers,8.0,6.0,13.0,9.0
@@ -17243,7 +17284,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,INSIK,Tankers,6.0,3.0,20.0,9.25
 2025-12-07,INSIK,Tankers,9.0,5.0,17.0,9.25
 2025-12-14,INSIK,Tankers,2.0,2.0,12.0,8.12
-2025-12-21,INSIK,Tankers,7.0,4.0,11.0,7.0
+2025-12-21,INSIK,Tankers,7.0,4.0,16.0,8.12
 2025-12-28,INSIK,Tankers,6.0,6.0,9.0,8.0
 2026-01-04,INSIK,Tankers,7.0,6.0,11.0,8.14
 2026-01-11,INSIK,Tankers,6.0,6.0,13.0,9.0
@@ -17291,6 +17332,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,INSIK,Tankers,20.0,3.0,20.0,9.25
 2026-12-06,INSIK,Tankers,17.0,5.0,17.0,9.25
 2026-12-13,INSIK,Tankers,12.0,2.0,12.0,8.12
+2026-12-20,INSIK,Tankers,16.0,4.0,16.0,8.12
 2019-01-13,NGBON,Tankers,6.0,5.0,10.0,6.38
 2019-01-20,NGBON,Tankers,7.0,5.0,8.0,6.5
 2019-01-27,NGBON,Tankers,6.0,4.0,9.0,6.38
@@ -17340,7 +17382,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,NGBON,Tankers,9.0,5.0,9.0,6.75
 2019-12-08,NGBON,Tankers,8.0,4.0,10.0,6.25
 2019-12-15,NGBON,Tankers,8.0,4.0,9.0,6.75
-2019-12-22,NGBON,Tankers,8.0,5.0,8.0,6.71
+2019-12-22,NGBON,Tankers,8.0,5.0,8.0,6.62
 2019-12-29,NGBON,Tankers,8.0,5.0,8.0,6.57
 2020-01-05,NGBON,Tankers,6.0,3.0,8.0,5.86
 2020-01-12,NGBON,Tankers,10.0,5.0,10.0,6.38
@@ -17392,7 +17434,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,NGBON,Tankers,8.0,5.0,9.0,6.75
 2020-12-06,NGBON,Tankers,10.0,4.0,10.0,6.25
 2020-12-13,NGBON,Tankers,6.0,4.0,9.0,6.75
-2020-12-20,NGBON,Tankers,6.0,5.0,8.0,6.71
+2020-12-20,NGBON,Tankers,6.0,5.0,8.0,6.62
 2020-12-27,NGBON,Tankers,7.0,5.0,8.0,6.57
 2021-01-03,NGBON,Tankers,7.0,5.6,8.4,7.0
 2021-01-10,NGBON,Tankers,7.0,3.0,8.0,5.86
@@ -17445,7 +17487,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,NGBON,Tankers,7.0,5.0,9.0,6.75
 2021-12-12,NGBON,Tankers,5.0,4.0,10.0,6.25
 2021-12-19,NGBON,Tankers,9.0,4.0,9.0,6.75
-2021-12-26,NGBON,Tankers,7.0,5.0,8.0,6.71
+2021-12-26,NGBON,Tankers,7.0,5.0,8.0,6.62
 2022-01-02,NGBON,Tankers,6.0,5.0,8.0,6.57
 2022-01-09,NGBON,Tankers,7.0,3.0,8.0,5.86
 2022-01-16,NGBON,Tankers,6.0,5.0,10.0,6.38
@@ -17497,7 +17539,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,NGBON,Tankers,5.0,5.0,9.0,6.75
 2022-12-11,NGBON,Tankers,4.0,4.0,10.0,6.25
 2022-12-18,NGBON,Tankers,7.0,4.0,9.0,6.75
-2022-12-25,NGBON,Tankers,5.0,5.0,8.0,6.71
+2022-12-25,NGBON,Tankers,5.0,5.0,8.0,6.62
 2023-01-01,NGBON,Tankers,5.0,5.0,8.0,6.57
 2023-01-08,NGBON,Tankers,4.0,3.0,8.0,5.86
 2023-01-15,NGBON,Tankers,5.0,5.0,10.0,6.38
@@ -17549,7 +17591,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,NGBON,Tankers,5.0,5.0,9.0,6.75
 2023-12-10,NGBON,Tankers,5.0,4.0,10.0,6.25
 2023-12-17,NGBON,Tankers,4.0,4.0,9.0,6.75
-2023-12-24,NGBON,Tankers,6.0,5.0,8.0,6.71
+2023-12-24,NGBON,Tankers,6.0,5.0,8.0,6.62
 2023-12-31,NGBON,Tankers,6.0,5.0,8.0,6.57
 2024-01-07,NGBON,Tankers,3.0,3.0,8.0,5.86
 2024-01-14,NGBON,Tankers,6.0,5.0,10.0,6.38
@@ -17601,7 +17643,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,NGBON,Tankers,7.0,5.0,9.0,6.75
 2024-12-08,NGBON,Tankers,6.0,4.0,10.0,6.25
 2024-12-15,NGBON,Tankers,6.0,4.0,9.0,6.75
-2024-12-22,NGBON,Tankers,7.0,5.0,8.0,6.71
+2024-12-22,NGBON,Tankers,7.0,5.0,8.0,6.62
 2024-12-29,NGBON,Tankers,7.0,5.0,8.0,6.57
 2025-01-05,NGBON,Tankers,6.0,3.0,8.0,5.86
 2025-01-12,NGBON,Tankers,6.0,5.0,10.0,6.38
@@ -17653,7 +17695,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,NGBON,Tankers,5.0,5.0,9.0,6.75
 2025-12-07,NGBON,Tankers,6.0,4.0,10.0,6.25
 2025-12-14,NGBON,Tankers,8.0,4.0,9.0,6.75
-2025-12-21,NGBON,Tankers,8.0,5.0,8.0,6.71
+2025-12-21,NGBON,Tankers,8.0,5.0,8.0,6.62
 2025-12-28,NGBON,Tankers,7.0,5.0,8.0,6.57
 2026-01-04,NGBON,Tankers,8.0,3.0,8.0,5.86
 2026-01-11,NGBON,Tankers,6.0,5.0,10.0,6.38
@@ -17701,6 +17743,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,NGBON,Tankers,8.0,5.0,9.0,6.75
 2026-12-06,NGBON,Tankers,6.0,4.0,10.0,6.25
 2026-12-13,NGBON,Tankers,6.0,4.0,9.0,6.75
+2026-12-20,NGBON,Tankers,6.0,5.0,8.0,6.62
 2019-01-13,NLRTM,Tankers,368.0,295.0,368.0,328.12
 2019-01-20,NLRTM,Tankers,361.0,289.0,361.0,324.38
 2019-01-27,NLRTM,Tankers,351.0,280.0,356.0,327.75
@@ -17750,7 +17793,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,NLRTM,Tankers,346.0,286.0,346.0,317.88
 2019-12-08,NLRTM,Tankers,335.0,282.0,350.0,312.62
 2019-12-15,NLRTM,Tankers,357.0,282.0,371.0,326.75
-2019-12-22,NLRTM,Tankers,349.0,260.0,356.0,313.29
+2019-12-22,NLRTM,Tankers,349.0,260.0,356.0,310.0
 2019-12-29,NLRTM,Tankers,363.0,264.0,363.0,313.57
 2020-01-05,NLRTM,Tankers,319.0,257.0,368.0,306.43
 2020-01-12,NLRTM,Tankers,349.0,295.0,368.0,328.12
@@ -17802,7 +17845,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,NLRTM,Tankers,345.0,286.0,346.0,317.88
 2020-12-06,NLRTM,Tankers,350.0,282.0,350.0,312.62
 2020-12-13,NLRTM,Tankers,371.0,282.0,371.0,326.75
-2020-12-20,NLRTM,Tankers,356.0,260.0,356.0,313.29
+2020-12-20,NLRTM,Tankers,356.0,260.0,356.0,310.0
 2020-12-27,NLRTM,Tankers,337.0,264.0,363.0,313.57
 2021-01-03,NLRTM,Tankers,333.0,266.4,399.6,333.0
 2021-01-10,NLRTM,Tankers,327.0,257.0,368.0,306.43
@@ -17855,7 +17898,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,NLRTM,Tankers,330.0,286.0,346.0,317.88
 2021-12-12,NLRTM,Tankers,321.0,282.0,350.0,312.62
 2021-12-19,NLRTM,Tankers,335.0,282.0,371.0,326.75
-2021-12-26,NLRTM,Tankers,338.0,260.0,356.0,313.29
+2021-12-26,NLRTM,Tankers,338.0,260.0,356.0,310.0
 2022-01-02,NLRTM,Tankers,329.0,264.0,363.0,313.57
 2022-01-09,NLRTM,Tankers,368.0,257.0,368.0,306.43
 2022-01-16,NLRTM,Tankers,332.0,295.0,368.0,328.12
@@ -17907,7 +17950,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,NLRTM,Tankers,321.0,286.0,346.0,317.88
 2022-12-11,NLRTM,Tankers,311.0,282.0,350.0,312.62
 2022-12-18,NLRTM,Tankers,348.0,282.0,371.0,326.75
-2022-12-25,NLRTM,Tankers,314.0,260.0,356.0,313.29
+2022-12-25,NLRTM,Tankers,314.0,260.0,356.0,310.0
 2023-01-01,NLRTM,Tankers,306.0,264.0,363.0,313.57
 2023-01-08,NLRTM,Tankers,319.0,257.0,368.0,306.43
 2023-01-15,NLRTM,Tankers,306.0,295.0,368.0,328.12
@@ -17959,7 +18002,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,NLRTM,Tankers,307.0,286.0,346.0,317.88
 2023-12-10,NLRTM,Tankers,288.0,282.0,350.0,312.62
 2023-12-17,NLRTM,Tankers,318.0,282.0,371.0,326.75
-2023-12-24,NLRTM,Tankers,285.0,260.0,356.0,313.29
+2023-12-24,NLRTM,Tankers,285.0,260.0,356.0,310.0
 2023-12-31,NLRTM,Tankers,305.0,264.0,363.0,313.57
 2024-01-07,NLRTM,Tankers,291.0,257.0,368.0,306.43
 2024-01-14,NLRTM,Tankers,304.0,295.0,368.0,328.12
@@ -18011,7 +18054,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,NLRTM,Tankers,318.0,286.0,346.0,317.88
 2024-12-08,NLRTM,Tankers,306.0,282.0,350.0,312.62
 2024-12-15,NLRTM,Tankers,282.0,282.0,371.0,326.75
-2024-12-22,NLRTM,Tankers,291.0,260.0,356.0,313.29
+2024-12-22,NLRTM,Tankers,291.0,260.0,356.0,310.0
 2024-12-29,NLRTM,Tankers,264.0,264.0,363.0,313.57
 2025-01-05,NLRTM,Tankers,257.0,257.0,368.0,306.43
 2025-01-12,NLRTM,Tankers,295.0,295.0,368.0,328.12
@@ -18063,7 +18106,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,NLRTM,Tankers,286.0,286.0,346.0,317.88
 2025-12-07,NLRTM,Tankers,282.0,282.0,350.0,312.62
 2025-12-14,NLRTM,Tankers,302.0,282.0,371.0,326.75
-2025-12-21,NLRTM,Tankers,260.0,260.0,356.0,313.29
+2025-12-21,NLRTM,Tankers,260.0,260.0,356.0,310.0
 2025-12-28,NLRTM,Tankers,291.0,264.0,363.0,313.57
 2026-01-04,NLRTM,Tankers,264.0,257.0,368.0,306.43
 2026-01-11,NLRTM,Tankers,316.0,295.0,368.0,328.12
@@ -18113,6 +18156,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,NLRTM,Tankers,290.0,286.0,346.0,317.88
 2026-12-06,NLRTM,Tankers,308.0,282.0,350.0,312.62
 2026-12-13,NLRTM,Tankers,301.0,282.0,371.0,326.75
+2026-12-20,NLRTM,Tankers,287.0,260.0,356.0,310.0
 2019-01-13,RUPRI,Tankers,19.0,18.0,27.0,21.5
 2019-01-20,RUPRI,Tankers,22.0,16.0,26.0,21.0
 2019-01-27,RUPRI,Tankers,21.0,7.0,24.0,19.88
@@ -18162,7 +18206,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,RUPRI,Tankers,20.0,9.0,26.0,19.0
 2019-12-08,RUPRI,Tankers,18.0,7.0,21.0,14.75
 2019-12-15,RUPRI,Tankers,19.0,9.0,19.0,14.62
-2019-12-22,RUPRI,Tankers,12.0,12.0,22.0,17.86
+2019-12-22,RUPRI,Tankers,12.0,10.0,22.0,16.88
 2019-12-29,RUPRI,Tankers,19.0,18.0,26.0,21.71
 2020-01-05,RUPRI,Tankers,17.0,15.0,29.0,20.29
 2020-01-12,RUPRI,Tankers,21.0,18.0,27.0,21.5
@@ -18214,7 +18258,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,RUPRI,Tankers,22.0,9.0,26.0,19.0
 2020-12-06,RUPRI,Tankers,12.0,7.0,21.0,14.75
 2020-12-13,RUPRI,Tankers,12.0,9.0,19.0,14.62
-2020-12-20,RUPRI,Tankers,18.0,12.0,22.0,17.86
+2020-12-20,RUPRI,Tankers,18.0,10.0,22.0,16.88
 2020-12-27,RUPRI,Tankers,19.0,18.0,26.0,21.71
 2021-01-03,RUPRI,Tankers,18.0,14.4,21.6,18.0
 2021-01-10,RUPRI,Tankers,20.0,15.0,29.0,20.29
@@ -18267,7 +18311,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,RUPRI,Tankers,22.0,9.0,26.0,19.0
 2021-12-12,RUPRI,Tankers,11.0,7.0,21.0,14.75
 2021-12-19,RUPRI,Tankers,18.0,9.0,19.0,14.62
-2021-12-26,RUPRI,Tankers,19.0,12.0,22.0,17.86
+2021-12-26,RUPRI,Tankers,19.0,10.0,22.0,16.88
 2022-01-02,RUPRI,Tankers,23.0,18.0,26.0,21.71
 2022-01-09,RUPRI,Tankers,15.0,15.0,29.0,20.29
 2022-01-16,RUPRI,Tankers,21.0,18.0,27.0,21.5
@@ -18319,7 +18363,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,RUPRI,Tankers,26.0,9.0,26.0,19.0
 2022-12-11,RUPRI,Tankers,20.0,7.0,21.0,14.75
 2022-12-18,RUPRI,Tankers,14.0,9.0,19.0,14.62
-2022-12-25,RUPRI,Tankers,18.0,12.0,22.0,17.86
+2022-12-25,RUPRI,Tankers,18.0,10.0,22.0,16.88
 2023-01-01,RUPRI,Tankers,23.0,18.0,26.0,21.71
 2023-01-08,RUPRI,Tankers,21.0,15.0,29.0,20.29
 2023-01-15,RUPRI,Tankers,27.0,18.0,27.0,21.5
@@ -18371,7 +18415,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,RUPRI,Tankers,18.0,9.0,26.0,19.0
 2023-12-10,RUPRI,Tankers,21.0,7.0,21.0,14.75
 2023-12-17,RUPRI,Tankers,18.0,9.0,19.0,14.62
-2023-12-24,RUPRI,Tankers,22.0,12.0,22.0,17.86
+2023-12-24,RUPRI,Tankers,22.0,10.0,22.0,16.88
 2023-12-31,RUPRI,Tankers,26.0,18.0,26.0,21.71
 2024-01-07,RUPRI,Tankers,29.0,15.0,29.0,20.29
 2024-01-14,RUPRI,Tankers,22.0,18.0,27.0,21.5
@@ -18423,7 +18467,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,RUPRI,Tankers,20.0,9.0,26.0,19.0
 2024-12-08,RUPRI,Tankers,13.0,7.0,21.0,14.75
 2024-12-15,RUPRI,Tankers,15.0,9.0,19.0,14.62
-2024-12-22,RUPRI,Tankers,21.0,12.0,22.0,17.86
+2024-12-22,RUPRI,Tankers,21.0,10.0,22.0,16.88
 2024-12-29,RUPRI,Tankers,24.0,18.0,26.0,21.71
 2025-01-05,RUPRI,Tankers,19.0,15.0,29.0,20.29
 2025-01-12,RUPRI,Tankers,23.0,18.0,27.0,21.5
@@ -18475,7 +18519,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,RUPRI,Tankers,15.0,9.0,26.0,19.0
 2025-12-07,RUPRI,Tankers,16.0,7.0,21.0,14.75
 2025-12-14,RUPRI,Tankers,12.0,9.0,19.0,14.62
-2025-12-21,RUPRI,Tankers,15.0,12.0,22.0,17.86
+2025-12-21,RUPRI,Tankers,15.0,10.0,22.0,16.88
 2025-12-28,RUPRI,Tankers,18.0,18.0,26.0,21.71
 2026-01-04,RUPRI,Tankers,21.0,15.0,29.0,20.29
 2026-01-11,RUPRI,Tankers,18.0,18.0,27.0,21.5
@@ -18525,6 +18569,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,RUPRI,Tankers,9.0,9.0,26.0,19.0
 2026-12-06,RUPRI,Tankers,7.0,7.0,21.0,14.75
 2026-12-13,RUPRI,Tankers,9.0,9.0,19.0,14.62
+2026-12-20,RUPRI,Tankers,10.0,10.0,22.0,16.88
 2019-01-13,SARRT,Tankers,11.0,6.0,19.0,11.75
 2019-01-20,SARRT,Tankers,9.0,7.0,14.0,10.12
 2019-01-27,SARRT,Tankers,15.0,6.0,15.0,9.88
@@ -18574,7 +18619,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,SARRT,Tankers,6.0,1.0,17.0,10.38
 2019-12-08,SARRT,Tankers,7.0,5.0,13.0,9.0
 2019-12-15,SARRT,Tankers,6.0,2.0,17.0,8.62
-2019-12-22,SARRT,Tankers,4.0,4.0,16.0,10.14
+2019-12-22,SARRT,Tankers,4.0,4.0,16.0,9.38
 2019-12-29,SARRT,Tankers,10.0,7.0,14.0,11.0
 2020-01-05,SARRT,Tankers,10.0,5.0,14.0,9.57
 2020-01-12,SARRT,Tankers,10.0,6.0,19.0,11.75
@@ -18626,7 +18671,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,SARRT,Tankers,12.0,1.0,17.0,10.38
 2020-12-06,SARRT,Tankers,8.0,5.0,13.0,9.0
 2020-12-13,SARRT,Tankers,4.0,2.0,17.0,8.62
-2020-12-20,SARRT,Tankers,7.0,4.0,16.0,10.14
+2020-12-20,SARRT,Tankers,7.0,4.0,16.0,9.38
 2020-12-27,SARRT,Tankers,11.0,7.0,14.0,11.0
 2021-01-03,SARRT,Tankers,7.0,5.6,8.4,7.0
 2021-01-10,SARRT,Tankers,14.0,5.0,14.0,9.57
@@ -18679,7 +18724,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,SARRT,Tankers,14.0,1.0,17.0,10.38
 2021-12-12,SARRT,Tankers,13.0,5.0,13.0,9.0
 2021-12-19,SARRT,Tankers,17.0,2.0,17.0,8.62
-2021-12-26,SARRT,Tankers,16.0,4.0,16.0,10.14
+2021-12-26,SARRT,Tankers,16.0,4.0,16.0,9.38
 2022-01-02,SARRT,Tankers,14.0,7.0,14.0,11.0
 2022-01-09,SARRT,Tankers,9.0,5.0,14.0,9.57
 2022-01-16,SARRT,Tankers,19.0,6.0,19.0,11.75
@@ -18731,7 +18776,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,SARRT,Tankers,16.0,1.0,17.0,10.38
 2022-12-11,SARRT,Tankers,9.0,5.0,13.0,9.0
 2022-12-18,SARRT,Tankers,12.0,2.0,17.0,8.62
-2022-12-25,SARRT,Tankers,16.0,4.0,16.0,10.14
+2022-12-25,SARRT,Tankers,16.0,4.0,16.0,9.38
 2023-01-01,SARRT,Tankers,7.0,7.0,14.0,11.0
 2023-01-08,SARRT,Tankers,11.0,5.0,14.0,9.57
 2023-01-15,SARRT,Tankers,11.0,6.0,19.0,11.75
@@ -18783,7 +18828,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,SARRT,Tankers,7.0,1.0,17.0,10.38
 2023-12-10,SARRT,Tankers,7.0,5.0,13.0,9.0
 2023-12-17,SARRT,Tankers,2.0,2.0,17.0,8.62
-2023-12-24,SARRT,Tankers,8.0,4.0,16.0,10.14
+2023-12-24,SARRT,Tankers,8.0,4.0,16.0,9.38
 2023-12-31,SARRT,Tankers,11.0,7.0,14.0,11.0
 2024-01-07,SARRT,Tankers,5.0,5.0,14.0,9.57
 2024-01-14,SARRT,Tankers,6.0,6.0,19.0,11.75
@@ -18835,7 +18880,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,SARRT,Tankers,10.0,1.0,17.0,10.38
 2024-12-08,SARRT,Tankers,13.0,5.0,13.0,9.0
 2024-12-15,SARRT,Tankers,10.0,2.0,17.0,8.62
-2024-12-22,SARRT,Tankers,9.0,4.0,16.0,10.14
+2024-12-22,SARRT,Tankers,9.0,4.0,16.0,9.38
 2024-12-29,SARRT,Tankers,10.0,7.0,14.0,11.0
 2025-01-05,SARRT,Tankers,7.0,5.0,14.0,9.57
 2025-01-12,SARRT,Tankers,14.0,6.0,19.0,11.75
@@ -18887,7 +18932,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,SARRT,Tankers,17.0,1.0,17.0,10.38
 2025-12-07,SARRT,Tankers,10.0,5.0,13.0,9.0
 2025-12-14,SARRT,Tankers,15.0,2.0,17.0,8.62
-2025-12-21,SARRT,Tankers,11.0,4.0,16.0,10.14
+2025-12-21,SARRT,Tankers,11.0,4.0,16.0,9.38
 2025-12-28,SARRT,Tankers,14.0,7.0,14.0,11.0
 2026-01-04,SARRT,Tankers,11.0,5.0,14.0,9.57
 2026-01-11,SARRT,Tankers,9.0,6.0,19.0,11.75
@@ -18937,6 +18982,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,SARRT,Tankers,1.0,1.0,17.0,10.38
 2026-12-06,SARRT,Tankers,5.0,5.0,13.0,9.0
 2026-12-13,SARRT,Tankers,3.0,2.0,17.0,8.62
+2026-12-20,SARRT,Tankers,4.0,4.0,16.0,9.38
 2019-01-13,SAYNB,Tankers,25.0,13.0,30.0,22.12
 2019-01-20,SAYNB,Tankers,23.0,18.0,25.0,21.12
 2019-01-27,SAYNB,Tankers,16.0,16.0,30.0,22.75
@@ -18986,7 +19032,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,SAYNB,Tankers,30.0,0.0,30.0,19.88
 2019-12-08,SAYNB,Tankers,15.0,0.0,25.0,16.38
 2019-12-15,SAYNB,Tankers,29.0,0.0,30.0,19.88
-2019-12-22,SAYNB,Tankers,22.0,19.0,28.0,23.0
+2019-12-22,SAYNB,Tankers,22.0,0.0,28.0,20.12
 2019-12-29,SAYNB,Tankers,30.0,17.0,33.0,23.29
 2020-01-05,SAYNB,Tankers,18.0,17.0,26.0,20.14
 2020-01-12,SAYNB,Tankers,20.0,13.0,30.0,22.12
@@ -19038,7 +19084,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,SAYNB,Tankers,17.0,0.0,30.0,19.88
 2020-12-06,SAYNB,Tankers,19.0,0.0,25.0,16.38
 2020-12-13,SAYNB,Tankers,30.0,0.0,30.0,19.88
-2020-12-20,SAYNB,Tankers,20.0,19.0,28.0,23.0
+2020-12-20,SAYNB,Tankers,20.0,0.0,28.0,20.12
 2020-12-27,SAYNB,Tankers,20.0,17.0,33.0,23.29
 2021-01-03,SAYNB,Tankers,21.0,16.8,25.2,21.0
 2021-01-10,SAYNB,Tankers,17.0,17.0,26.0,20.14
@@ -19091,7 +19137,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,SAYNB,Tankers,25.0,0.0,30.0,19.88
 2021-12-12,SAYNB,Tankers,18.0,0.0,25.0,16.38
 2021-12-19,SAYNB,Tankers,26.0,0.0,30.0,19.88
-2021-12-26,SAYNB,Tankers,25.0,19.0,28.0,23.0
+2021-12-26,SAYNB,Tankers,25.0,0.0,28.0,20.12
 2022-01-02,SAYNB,Tankers,18.0,17.0,33.0,23.29
 2022-01-09,SAYNB,Tankers,26.0,17.0,26.0,20.14
 2022-01-16,SAYNB,Tankers,21.0,13.0,30.0,22.12
@@ -19143,7 +19189,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,SAYNB,Tankers,22.0,0.0,30.0,19.88
 2022-12-11,SAYNB,Tankers,25.0,0.0,25.0,16.38
 2022-12-18,SAYNB,Tankers,20.0,0.0,30.0,19.88
-2022-12-25,SAYNB,Tankers,27.0,19.0,28.0,23.0
+2022-12-25,SAYNB,Tankers,27.0,0.0,28.0,20.12
 2023-01-01,SAYNB,Tankers,26.0,17.0,33.0,23.29
 2023-01-08,SAYNB,Tankers,21.0,17.0,26.0,20.14
 2023-01-15,SAYNB,Tankers,30.0,13.0,30.0,22.12
@@ -19195,7 +19241,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,SAYNB,Tankers,25.0,0.0,30.0,19.88
 2023-12-10,SAYNB,Tankers,22.0,0.0,25.0,16.38
 2023-12-17,SAYNB,Tankers,22.0,0.0,30.0,19.88
-2023-12-24,SAYNB,Tankers,20.0,19.0,28.0,23.0
+2023-12-24,SAYNB,Tankers,20.0,0.0,28.0,20.12
 2023-12-31,SAYNB,Tankers,33.0,17.0,33.0,23.29
 2024-01-07,SAYNB,Tankers,20.0,17.0,26.0,20.14
 2024-01-14,SAYNB,Tankers,22.0,13.0,30.0,22.12
@@ -19247,7 +19293,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,SAYNB,Tankers,22.0,0.0,30.0,19.88
 2024-12-08,SAYNB,Tankers,15.0,0.0,25.0,16.38
 2024-12-15,SAYNB,Tankers,25.0,0.0,30.0,19.88
-2024-12-22,SAYNB,Tankers,28.0,19.0,28.0,23.0
+2024-12-22,SAYNB,Tankers,28.0,0.0,28.0,20.12
 2024-12-29,SAYNB,Tankers,19.0,17.0,33.0,23.29
 2025-01-05,SAYNB,Tankers,20.0,17.0,26.0,20.14
 2025-01-12,SAYNB,Tankers,26.0,13.0,30.0,22.12
@@ -19299,7 +19345,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,SAYNB,Tankers,18.0,0.0,30.0,19.88
 2025-12-07,SAYNB,Tankers,17.0,0.0,25.0,16.38
 2025-12-14,SAYNB,Tankers,7.0,0.0,30.0,19.88
-2025-12-21,SAYNB,Tankers,19.0,19.0,28.0,23.0
+2025-12-21,SAYNB,Tankers,19.0,0.0,28.0,20.12
 2025-12-28,SAYNB,Tankers,17.0,17.0,33.0,23.29
 2026-01-04,SAYNB,Tankers,19.0,17.0,26.0,20.14
 2026-01-11,SAYNB,Tankers,13.0,13.0,30.0,22.12
@@ -19349,6 +19395,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,SAYNB,Tankers,0.0,0.0,30.0,19.88
 2026-12-06,SAYNB,Tankers,0.0,0.0,25.0,16.38
 2026-12-13,SAYNB,Tankers,0.0,0.0,30.0,19.88
+2026-12-20,SAYNB,Tankers,0.0,0.0,28.0,20.12
 2019-01-13,SGSIN,Tankers,476.0,476.0,546.0,505.5
 2019-01-20,SGSIN,Tankers,474.0,468.0,542.0,508.38
 2019-01-27,SGSIN,Tankers,468.0,468.0,544.0,513.0
@@ -19398,7 +19445,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,SGSIN,Tankers,500.0,456.0,511.0,492.5
 2019-12-08,SGSIN,Tankers,519.0,480.0,523.0,500.25
 2019-12-15,SGSIN,Tankers,526.0,453.0,544.0,512.0
-2019-12-22,SGSIN,Tankers,514.0,479.0,514.0,495.86
+2019-12-22,SGSIN,Tankers,514.0,458.0,514.0,491.12
 2019-12-29,SGSIN,Tankers,523.0,481.0,529.0,503.43
 2020-01-05,SGSIN,Tankers,515.0,473.0,529.0,507.86
 2020-01-12,SGSIN,Tankers,546.0,476.0,546.0,505.5
@@ -19450,7 +19497,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,SGSIN,Tankers,503.0,456.0,511.0,492.5
 2020-12-06,SGSIN,Tankers,486.0,480.0,523.0,500.25
 2020-12-13,SGSIN,Tankers,495.0,453.0,544.0,512.0
-2020-12-20,SGSIN,Tankers,491.0,479.0,514.0,495.86
+2020-12-20,SGSIN,Tankers,491.0,458.0,514.0,491.12
 2020-12-27,SGSIN,Tankers,496.0,481.0,529.0,503.43
 2021-01-03,SGSIN,Tankers,477.0,381.6,572.4,477.0
 2021-01-10,SGSIN,Tankers,511.0,473.0,529.0,507.86
@@ -19503,7 +19550,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,SGSIN,Tankers,503.0,456.0,511.0,492.5
 2021-12-12,SGSIN,Tankers,491.0,480.0,523.0,500.25
 2021-12-19,SGSIN,Tankers,453.0,453.0,544.0,512.0
-2021-12-26,SGSIN,Tankers,492.0,479.0,514.0,495.86
+2021-12-26,SGSIN,Tankers,492.0,458.0,514.0,491.12
 2022-01-02,SGSIN,Tankers,492.0,481.0,529.0,503.43
 2022-01-09,SGSIN,Tankers,473.0,473.0,529.0,507.86
 2022-01-16,SGSIN,Tankers,494.0,476.0,546.0,505.5
@@ -19555,7 +19602,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,SGSIN,Tankers,497.0,456.0,511.0,492.5
 2022-12-11,SGSIN,Tankers,485.0,480.0,523.0,500.25
 2022-12-18,SGSIN,Tankers,533.0,453.0,544.0,512.0
-2022-12-25,SGSIN,Tankers,479.0,479.0,514.0,495.86
+2022-12-25,SGSIN,Tankers,479.0,458.0,514.0,491.12
 2023-01-01,SGSIN,Tankers,481.0,481.0,529.0,503.43
 2023-01-08,SGSIN,Tankers,499.0,473.0,529.0,507.86
 2023-01-15,SGSIN,Tankers,516.0,476.0,546.0,505.5
@@ -19607,7 +19654,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,SGSIN,Tankers,475.0,456.0,511.0,492.5
 2023-12-10,SGSIN,Tankers,509.0,480.0,523.0,500.25
 2023-12-17,SGSIN,Tankers,518.0,453.0,544.0,512.0
-2023-12-24,SGSIN,Tankers,479.0,479.0,514.0,495.86
+2023-12-24,SGSIN,Tankers,479.0,458.0,514.0,491.12
 2023-12-31,SGSIN,Tankers,493.0,481.0,529.0,503.43
 2024-01-07,SGSIN,Tankers,529.0,473.0,529.0,507.86
 2024-01-14,SGSIN,Tankers,486.0,476.0,546.0,505.5
@@ -19659,7 +19706,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,SGSIN,Tankers,495.0,456.0,511.0,492.5
 2024-12-08,SGSIN,Tankers,509.0,480.0,523.0,500.25
 2024-12-15,SGSIN,Tankers,544.0,453.0,544.0,512.0
-2024-12-22,SGSIN,Tankers,508.0,479.0,514.0,495.86
+2024-12-22,SGSIN,Tankers,508.0,458.0,514.0,491.12
 2024-12-29,SGSIN,Tankers,529.0,481.0,529.0,503.43
 2025-01-05,SGSIN,Tankers,505.0,473.0,529.0,507.86
 2025-01-12,SGSIN,Tankers,507.0,476.0,546.0,505.5
@@ -19711,7 +19758,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,SGSIN,Tankers,511.0,456.0,511.0,492.5
 2025-12-07,SGSIN,Tankers,523.0,480.0,523.0,500.25
 2025-12-14,SGSIN,Tankers,514.0,453.0,544.0,512.0
-2025-12-21,SGSIN,Tankers,508.0,479.0,514.0,495.86
+2025-12-21,SGSIN,Tankers,508.0,458.0,514.0,491.12
 2025-12-28,SGSIN,Tankers,510.0,481.0,529.0,503.43
 2026-01-04,SGSIN,Tankers,523.0,473.0,529.0,507.86
 2026-01-11,SGSIN,Tankers,513.0,476.0,546.0,505.5
@@ -19759,6 +19806,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,SGSIN,Tankers,456.0,456.0,511.0,492.5
 2026-12-06,SGSIN,Tankers,480.0,480.0,523.0,500.25
 2026-12-13,SGSIN,Tankers,513.0,453.0,544.0,512.0
+2026-12-20,SGSIN,Tankers,458.0,458.0,514.0,491.12
 2019-01-13,USCRP,Tankers,25.0,25.0,33.0,29.75
 2019-01-20,USCRP,Tankers,30.0,25.0,30.0,27.38
 2019-01-27,USCRP,Tankers,25.0,20.0,38.0,27.5
@@ -19808,7 +19856,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USCRP,Tankers,35.0,24.0,39.0,30.88
 2019-12-08,USCRP,Tankers,33.0,25.0,36.0,29.88
 2019-12-15,USCRP,Tankers,33.0,23.0,33.0,29.0
-2019-12-22,USCRP,Tankers,31.0,25.0,34.0,29.57
+2019-12-22,USCRP,Tankers,31.0,25.0,34.0,30.0
 2019-12-29,USCRP,Tankers,32.0,26.0,34.0,29.86
 2020-01-05,USCRP,Tankers,33.0,25.0,37.0,29.86
 2020-01-12,USCRP,Tankers,29.0,25.0,33.0,29.75
@@ -19860,7 +19908,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USCRP,Tankers,24.0,24.0,39.0,30.88
 2020-12-06,USCRP,Tankers,28.0,25.0,36.0,29.88
 2020-12-13,USCRP,Tankers,24.0,23.0,33.0,29.0
-2020-12-20,USCRP,Tankers,34.0,25.0,34.0,29.57
+2020-12-20,USCRP,Tankers,34.0,25.0,34.0,30.0
 2020-12-27,USCRP,Tankers,27.0,26.0,34.0,29.86
 2021-01-03,USCRP,Tankers,24.0,19.2,28.8,24.0
 2021-01-10,USCRP,Tankers,26.0,25.0,37.0,29.86
@@ -19913,7 +19961,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USCRP,Tankers,31.0,24.0,39.0,30.88
 2021-12-12,USCRP,Tankers,30.0,25.0,36.0,29.88
 2021-12-19,USCRP,Tankers,31.0,23.0,33.0,29.0
-2021-12-26,USCRP,Tankers,25.0,25.0,34.0,29.57
+2021-12-26,USCRP,Tankers,25.0,25.0,34.0,30.0
 2022-01-02,USCRP,Tankers,34.0,26.0,34.0,29.86
 2022-01-09,USCRP,Tankers,27.0,25.0,37.0,29.86
 2022-01-16,USCRP,Tankers,32.0,25.0,33.0,29.75
@@ -19965,7 +20013,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USCRP,Tankers,29.0,24.0,39.0,30.88
 2022-12-11,USCRP,Tankers,27.0,25.0,36.0,29.88
 2022-12-18,USCRP,Tankers,29.0,23.0,33.0,29.0
-2022-12-25,USCRP,Tankers,28.0,25.0,34.0,29.57
+2022-12-25,USCRP,Tankers,28.0,25.0,34.0,30.0
 2023-01-01,USCRP,Tankers,27.0,26.0,34.0,29.86
 2023-01-08,USCRP,Tankers,37.0,25.0,37.0,29.86
 2023-01-15,USCRP,Tankers,33.0,25.0,33.0,29.75
@@ -20017,7 +20065,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USCRP,Tankers,30.0,24.0,39.0,30.88
 2023-12-10,USCRP,Tankers,36.0,25.0,36.0,29.88
 2023-12-17,USCRP,Tankers,29.0,23.0,33.0,29.0
-2023-12-24,USCRP,Tankers,28.0,25.0,34.0,29.57
+2023-12-24,USCRP,Tankers,28.0,25.0,34.0,30.0
 2023-12-31,USCRP,Tankers,34.0,26.0,34.0,29.86
 2024-01-07,USCRP,Tankers,25.0,25.0,37.0,29.86
 2024-01-14,USCRP,Tankers,31.0,25.0,33.0,29.75
@@ -20069,7 +20117,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USCRP,Tankers,39.0,24.0,39.0,30.88
 2024-12-08,USCRP,Tankers,25.0,25.0,36.0,29.88
 2024-12-15,USCRP,Tankers,33.0,23.0,33.0,29.0
-2024-12-22,USCRP,Tankers,29.0,25.0,34.0,29.57
+2024-12-22,USCRP,Tankers,29.0,25.0,34.0,30.0
 2024-12-29,USCRP,Tankers,29.0,26.0,34.0,29.86
 2025-01-05,USCRP,Tankers,32.0,25.0,37.0,29.86
 2025-01-12,USCRP,Tankers,30.0,25.0,33.0,29.75
@@ -20121,7 +20169,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USCRP,Tankers,24.0,24.0,39.0,30.88
 2025-12-07,USCRP,Tankers,29.0,25.0,36.0,29.88
 2025-12-14,USCRP,Tankers,23.0,23.0,33.0,29.0
-2025-12-21,USCRP,Tankers,32.0,25.0,34.0,29.57
+2025-12-21,USCRP,Tankers,32.0,25.0,34.0,30.0
 2025-12-28,USCRP,Tankers,26.0,26.0,34.0,29.86
 2026-01-04,USCRP,Tankers,29.0,25.0,37.0,29.86
 2026-01-11,USCRP,Tankers,33.0,25.0,33.0,29.75
@@ -20170,6 +20218,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USCRP,Tankers,35.0,24.0,39.0,30.88
 2026-12-06,USCRP,Tankers,31.0,25.0,36.0,29.88
 2026-12-13,USCRP,Tankers,30.0,23.0,33.0,29.0
+2026-12-20,USCRP,Tankers,33.0,25.0,34.0,30.0
 2019-01-13,USHOU,Tankers,117.0,79.0,117.0,99.0
 2019-01-20,USHOU,Tankers,101.0,43.0,106.0,88.0
 2019-01-27,USHOU,Tankers,106.0,78.0,115.0,92.25
@@ -20219,7 +20268,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2019-12-01,USHOU,Tankers,86.0,79.0,109.0,91.88
 2019-12-08,USHOU,Tankers,99.0,82.0,100.0,91.0
 2019-12-15,USHOU,Tankers,95.0,83.0,116.0,100.0
-2019-12-22,USHOU,Tankers,98.0,80.0,98.0,91.43
+2019-12-22,USHOU,Tankers,98.0,80.0,98.0,90.25
 2019-12-29,USHOU,Tankers,80.0,72.0,103.0,90.0
 2020-01-05,USHOU,Tankers,101.0,78.0,117.0,96.29
 2020-01-12,USHOU,Tankers,99.0,79.0,117.0,99.0
@@ -20271,7 +20320,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2020-11-29,USHOU,Tankers,79.0,79.0,109.0,91.88
 2020-12-06,USHOU,Tankers,86.0,82.0,100.0,91.0
 2020-12-13,USHOU,Tankers,87.0,83.0,116.0,100.0
-2020-12-20,USHOU,Tankers,80.0,80.0,98.0,91.43
+2020-12-20,USHOU,Tankers,80.0,80.0,98.0,90.25
 2020-12-27,USHOU,Tankers,101.0,72.0,103.0,90.0
 2021-01-03,USHOU,Tankers,98.0,78.4,117.6,98.0
 2021-01-10,USHOU,Tankers,87.0,78.0,117.0,96.29
@@ -20324,7 +20373,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2021-12-05,USHOU,Tankers,102.0,79.0,109.0,91.88
 2021-12-12,USHOU,Tankers,94.0,82.0,100.0,91.0
 2021-12-19,USHOU,Tankers,83.0,83.0,116.0,100.0
-2021-12-26,USHOU,Tankers,92.0,80.0,98.0,91.43
+2021-12-26,USHOU,Tankers,92.0,80.0,98.0,90.25
 2022-01-02,USHOU,Tankers,94.0,72.0,103.0,90.0
 2022-01-09,USHOU,Tankers,78.0,78.0,117.0,96.29
 2022-01-16,USHOU,Tankers,93.0,79.0,117.0,99.0
@@ -20376,7 +20425,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2022-12-04,USHOU,Tankers,87.0,79.0,109.0,91.88
 2022-12-11,USHOU,Tankers,82.0,82.0,100.0,91.0
 2022-12-18,USHOU,Tankers,105.0,83.0,116.0,100.0
-2022-12-25,USHOU,Tankers,80.0,80.0,98.0,91.43
+2022-12-25,USHOU,Tankers,80.0,80.0,98.0,90.25
 2023-01-01,USHOU,Tankers,72.0,72.0,103.0,90.0
 2023-01-08,USHOU,Tankers,102.0,78.0,117.0,96.29
 2023-01-15,USHOU,Tankers,109.0,79.0,117.0,99.0
@@ -20428,7 +20477,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2023-12-03,USHOU,Tankers,98.0,79.0,109.0,91.88
 2023-12-10,USHOU,Tankers,98.0,82.0,100.0,91.0
 2023-12-17,USHOU,Tankers,116.0,83.0,116.0,100.0
-2023-12-24,USHOU,Tankers,97.0,80.0,98.0,91.43
+2023-12-24,USHOU,Tankers,97.0,80.0,98.0,90.25
 2023-12-31,USHOU,Tankers,101.0,72.0,103.0,90.0
 2024-01-07,USHOU,Tankers,89.0,78.0,117.0,96.29
 2024-01-14,USHOU,Tankers,79.0,79.0,117.0,99.0
@@ -20480,7 +20529,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2024-12-01,USHOU,Tankers,109.0,79.0,109.0,91.88
 2024-12-08,USHOU,Tankers,100.0,82.0,100.0,91.0
 2024-12-15,USHOU,Tankers,104.0,83.0,116.0,100.0
-2024-12-22,USHOU,Tankers,96.0,80.0,98.0,91.43
+2024-12-22,USHOU,Tankers,96.0,80.0,98.0,90.25
 2024-12-29,USHOU,Tankers,103.0,72.0,103.0,90.0
 2025-01-05,USHOU,Tankers,117.0,78.0,117.0,96.29
 2025-01-12,USHOU,Tankers,95.0,79.0,117.0,99.0
@@ -20532,7 +20581,7 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2025-11-30,USHOU,Tankers,90.0,79.0,109.0,91.88
 2025-12-07,USHOU,Tankers,85.0,82.0,100.0,91.0
 2025-12-14,USHOU,Tankers,108.0,83.0,116.0,100.0
-2025-12-21,USHOU,Tankers,97.0,80.0,98.0,91.43
+2025-12-21,USHOU,Tankers,97.0,80.0,98.0,90.25
 2025-12-28,USHOU,Tankers,79.0,72.0,103.0,90.0
 2026-01-04,USHOU,Tankers,100.0,78.0,117.0,96.29
 2026-01-11,USHOU,Tankers,103.0,79.0,117.0,99.0
@@ -20581,3 +20630,4 @@ date,port_locode,asset_class,live_calls,hist_min,hist_max,hist_mean
 2026-11-29,USHOU,Tankers,84.0,79.0,109.0,91.88
 2026-12-06,USHOU,Tankers,84.0,82.0,100.0,91.0
 2026-12-13,USHOU,Tankers,102.0,83.0,116.0,100.0
+2026-12-20,USHOU,Tankers,82.0,80.0,98.0,90.25
