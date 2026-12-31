@@ -7,13 +7,13 @@
     },
     {
       "path": "corpus/02-hellenic",
-      "untracked_files": 4057,
-      "untracked_bytes": 2389108169
+      "untracked_files": 4063,
+      "untracked_bytes": 2389364626
     },
     {
       "path": "corpus/03-breakwave",
-      "untracked_files": 9,
-      "untracked_bytes": 2035986
+      "untracked_files": 16,
+      "untracked_bytes": 2280201
     },
     {
       "path": "corpus/04-poten",
@@ -20663,6 +20663,21 @@
       "sha256": "94fe795675127664dd244b56e6220edc2549f31123d5660b14bc632eec0a1395"
     },
     {
+      "path": "corpus/02-hellenic/dry_charter/2026/2026-12-30_weekly-dry-time-charter-estimates-december-30-2026.html",
+      "bytes": 2639,
+      "sha256": "2552707e3815e86e1f70d2558a5d831c11b1ba0add62b136844ad1c0b63e5bef"
+    },
+    {
+      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-30_weekly-dry-time-charter-estimates-december-30-2026_3012DRY.jpg",
+      "bytes": 58732,
+      "sha256": "410aeac7748294cd6e723a249d4775aa3fc914eea2281004d27409e826856002"
+    },
+    {
+      "path": "corpus/02-hellenic/dry_charter/2026/assets/2026-12-30_weekly-dry-time-charter-estimates-december-30-2026_3012dry_66171bc8d998.jpg",
+      "bytes": 58732,
+      "sha256": "410aeac7748294cd6e723a249d4775aa3fc914eea2281004d27409e826856002"
+    },
+    {
       "path": "corpus/02-hellenic/iron_ore/2024/assets/2024-07-12_mmi-daily-iron-ore-index-report-july-12-2024_img1_1207202\u03b4\u03c3_e133c3395525.jpg",
       "bytes": 469290,
       "sha256": "e757ecbd71d56008a1f8334ba8f6a5d99b40e2733eba2fe68923a232f1f0249f"
@@ -35483,9 +35498,44 @@
       "sha256": "5c5179782527d5b5d012add55657c36a653c42ef6af6b1216b205122d751e410"
     },
     {
+      "path": "corpus/02-hellenic/tanker_charter/2026/2026-12-30_weekly-tanker-time-charter-estimates-december-30-2026.html",
+      "bytes": 2666,
+      "sha256": "66d4918905e62187319d1bdc9c5efbb38c1b171bec2e04c08049117ea158225b"
+    },
+    {
+      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-30_weekly-tanker-time-charter-estimates-december-30-2026_3012tanker.jpg",
+      "bytes": 66844,
+      "sha256": "d7ec595ff5b1bef2103851f08afa3624ee6b81cebe0b6749016ec648b5b8c157"
+    },
+    {
+      "path": "corpus/02-hellenic/tanker_charter/2026/assets/2026-12-30_weekly-tanker-time-charter-estimates-december-30-2026_3012tanker_2915e6585d66.jpg",
+      "bytes": 66844,
+      "sha256": "d7ec595ff5b1bef2103851f08afa3624ee6b81cebe0b6749016ec648b5b8c157"
+    },
+    {
       "path": "corpus/02-hellenic/vessel_valuations/2022/assets/2022-02-15_weekly-vessel-valuations-report-february-15-2022_\u03ba\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae-4_8c0794a8805a.jpg",
       "bytes": 52460,
       "sha256": "066582db56bbda3fc184d7f0879b3c2f90d81558cb1f1296a1a3ab485ad21f66"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-31_thermal-coal-for-christmas-in-china.html",
+      "bytes": 4298,
+      "sha256": "8c9fc951aa9e73c5374335d979ba00b2730fa8c65f3765411201829038b6d03c"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-31_thermal-coal-for-christmas-in-china.md",
+      "bytes": 2754,
+      "sha256": "6a3c6474a4ae8cfa645f4cef9898aea1af590e39727e13e85489dd4d706fc9ed"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-31_venezuelan-crude-has-returned-to-the-us-with-exports-ending-the-year-firmer.html",
+      "bytes": 7466,
+      "sha256": "3dbb6073d5562f39694995bbf295ef2d8d60731292bbe94b443d2953cdefd531"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/2026-12-31_venezuelan-crude-has-returned-to-the-us-with-exports-ending-the-year-firmer.md",
+      "bytes": 5697,
+      "sha256": "e6ebf80390e46b6552e798856bba9991a961d7759879ad9728b0c31f77ce119e"
     },
     {
       "path": "corpus/03-breakwave/insights/2026/assets/2026-09-21_vlccs-rewrite-the-record-books_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_55d694cfa169.png",
@@ -35531,6 +35581,21 @@
       "path": "corpus/03-breakwave/insights/2026/assets/2026-10-05_running-out-of-room_img_cea3cf84ceb9ceb3cebcceb9cf8ccf84cf85_8d22e0173100.png",
       "bytes": 42299,
       "sha256": "a830e87a5263e40fc2f82fafdc9f3102ee9a4edbff2d7ea7e0258d547c5fd776"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-31_thermal-coal-for-christmas-in-china_img_chart1_2225ec523f34.jpg",
+      "bytes": 92659,
+      "sha256": "2251e6320c929f015f0888c14f98c2b5e8d9fa21a03893e947c2bd45107db0e4"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-31_thermal-coal-for-christmas-in-china_img_chart2_415b9904e9b1.jpg",
+      "bytes": 94192,
+      "sha256": "559ba16a419f0efcde9bddf88bbd184e18746dc8c9258ffc5e18a78619643308"
+    },
+    {
+      "path": "corpus/03-breakwave/insights/2026/assets/2026-12-31_thermal-coal-for-christmas-in-china_img_chart3_b7ce454fdf9d.jpg",
+      "bytes": 37149,
+      "sha256": "09d6e4fa860aca77e990722fd2d5cbceed555dec909ff92bba2570077496299c"
     },
     {
       "path": "corpus/04-poten/pdfs/2004/Tanker_Opinion_20040102.pdf",

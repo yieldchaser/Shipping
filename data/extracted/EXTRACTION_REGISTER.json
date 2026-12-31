@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 15:49:58Z",
+  "updated_at": "2026-12-31 17:39:18Z",
   "llamaparse_status": {
     "total_accounts": 11,
     "current_account": 10,
@@ -1214,7 +1214,7 @@
     {
       "file": "breakwave_insights_metadata.csv",
       "target_metric": "Breakwave Insights articles catalog, image references, tags, and full text metadata",
-      "rows": 3309,
+      "rows": 3311,
       "columns": [
         "issue_date",
         "year",
@@ -2070,7 +2070,7 @@
     {
       "file": "hellenic_alibra_dry_tc_series.csv",
       "target_metric": "Hellenic Alibra Dry Tc",
-      "rows": 6803,
+      "rows": 6827,
       "columns": [
         "issue_date",
         "vessel_class",
@@ -2085,7 +2085,7 @@
     {
       "file": "hellenic_alibra_tanker_tc_series.csv",
       "target_metric": "Hellenic Alibra Tanker Tc",
-      "rows": 7756,
+      "rows": 7784,
       "columns": [
         "issue_date",
         "vessel_class",
@@ -3945,13 +3945,13 @@
       "status": "Verified"
     }
   ],
-  "total_master_stacked_rows": 721951,
+  "total_master_stacked_rows": 722005,
   "total_master_series_csvs": 166,
-  "total_stacked_rows": 721951,
+  "total_stacked_rows": 722005,
   "total_series_csvs": 166,
   "total_master_workbooks": 1,
   "total_series_count": 166,
-  "total_rows_extracted": 722256,
+  "total_rows_extracted": 722310,
   "series_inventory": {
     "advanced_shipping_demo_sales_series.csv": 615,
     "advanced_shipping_demolition_series.csv": 2104,
@@ -3983,7 +3983,7 @@
     "best_oasis_exchange_rates_series.csv": 180,
     "best_oasis_market_commentary_series.csv": 1088,
     "breakwave_fundamentals_series.csv": 3482,
-    "breakwave_insights_metadata.csv": 3309,
+    "breakwave_insights_metadata.csv": 3311,
     "carriers_bda_series.csv": 426,
     "carriers_bspa_series.csv": 871,
     "carriers_demolition_series.csv": 175,
@@ -4022,8 +4022,8 @@
     "gms_demolition_sales_series.csv": 161,
     "gms_market_commentary_series.csv": 1326,
     "gms_port_positions_series.csv": 3065,
-    "hellenic_alibra_dry_tc_series.csv": 6803,
-    "hellenic_alibra_tanker_tc_series.csv": 7756,
+    "hellenic_alibra_dry_tc_series.csv": 6827,
+    "hellenic_alibra_tanker_tc_series.csv": 7784,
     "hellenic_best_oasis_deals_series.csv": 951,
     "hellenic_best_oasis_demolition_series.csv": 906,
     "hellenic_capesize_c3_c5_series.csv": 1164,
