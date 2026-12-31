@@ -293,7 +293,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Dossiers:** 274 Markdown files + 274 .tables.json sidecars
 - **Chart Extraction:** No (weekly MDs are commentary; rates come from the Fearnpulse API)
 - **Chart Engine / Technique:** Fearnpulse API (no card parse: it was ~7% wrong against the PDFs, removed 2026-11-01)
-- **Stacked Series CSVs:** [`fearnpulse_rates_full.csv`](../data/reference/fearnpulse_rates_full.csv) (312,756 rows), [`fearnpulse_dry_routes_full.csv`](../data/derived/fearnpulse_dry_routes_full.csv) (35,804 rows)
+- **Stacked Series CSVs:** [`fearnpulse_rates_full.csv`](../data/derived/fearnpulse_rates_full.csv) (312,756 rows), [`fearnpulse_dry_routes_full.csv`](../data/derived/fearnpulse_dry_routes_full.csv) (35,804 rows)
 - **Extraction Script:** [`run_fearnleys_normalized.py`](../scripts/extract/publishers/run_fearnleys_normalized.py)
 - **Notes & Rules Applied:** Ingested live for Week 40. 419 weekly commentary reports generated across all 9 years (2018-2026) in reports/fearnleys/commentary/<year>/ and data/reports/fearnleys/commentary/<year>/. 182 bespoke research reports mirrored into reports/fearnleys/<year>/.
 
@@ -302,8 +302,8 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/fearnleys/voice`](../data/extracted/md/fearnleys/voice)
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
 - **Coverage Span:** `2018-09-16` to `2026-12-30`
-- **Latest Ingested Document:** `2026-12-30_aframax_1c040b0b.md` (Status: **CURRENT (1d)**)
-- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
+- **Latest Ingested Document:** `2026-12-30_panamax_eef4909c.md` (Status: **CURRENT (1d)**)
+- **Sample Ingested Report (Corpus):** [`2026-12-30_vlcc_bc85a1bd.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-30_vlcc_bc85a1bd.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,862 Native Markdown files
 - **Extracted Markdown Dossiers:** 4,872 Markdown files
@@ -398,7 +398,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/ssy`](../data/extracted/md/ssy)
 - **Publication Cadence:** Weekly (Monday) (Expected day: Monday)
 - **Coverage Span:** `2021-07-05` to `2026-12-18`
-- **Latest Ingested Document:** `ssy_2026_20261218-Atlantic-Capesize-Report.pdf` (Status: **DUE (13d, cadence weekly)**)
+- **Latest Ingested Document:** `ssy_2026_20261218-Pacific-Capesize-Report.pdf` (Status: **DUE (13d, cadence weekly)**)
 - **Sample Ingested Report (Corpus):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf`](../corpus/01-brokers/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md`](../data/extracted/md/ssy/2026/ssy_30_11_2026_ssy_pacific_capesize_index_30_november_2026.md)
 - **Raw Corpus Inventory:** 558 PDFs
@@ -478,7 +478,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/iron_ore_pdf`](../data/extracted/md/hellenic/iron_ore_pdf)
 - **Publication Cadence:** Daily (Mon-Fri) (Expected day: Daily)
 - **Coverage Span:** `2021-07-14` to `2026-12-30`
-- **Latest Ingested Document:** `2026-12-30_mmi-daily-iron-ore-index-report-december-30-2026_mmi-daily-iron-ore-report-for-30th-d_cdfc07a2b2db.pdf` (Status: **CURRENT (1d)**)
+- **Latest Ingested Document:** `2026-12-30_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-30th-December-2026.pdf` (Status: **CURRENT (1d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-30_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-30th-December-2026.pdf`](../corpus/02-hellenic/iron_ore/pdfs/2026/2026-12-30_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-30th-December-2026.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-30_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-30th-December-2026.md`](../data/extracted/md/hellenic/iron_ore_pdf/2026/2026-12-30_mmi-daily-iron-ore-index-report-december_MMi-Daily-Iron-Ore-Report-for-30th-December-2026.md)
 - **Raw Corpus Inventory:** 3,644 PDFs
@@ -542,7 +542,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/breakwave`](../data/extracted/md/breakwave)
 - **Publication Cadence:** Weekly (Tuesday) & Daily Insights (Expected day: Tuesday / Daily)
 - **Coverage Span:** `2018-07-03` to `2026-12-31`
-- **Latest Ingested Document:** `2026-12-31_venezuelan-crude-has-returned-to-the-us-with-exports-ending-the-year-firmer.html` (Status: **CURRENT (0d)**)
+- **Latest Ingested Document:** `2026-12-31_thermal-coal-for-christmas-in-china.html` (Status: **CURRENT (0d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-15_Breakwave_Tankers.pdf`](../corpus/03-breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.pdf)
 - **Sample Extracted Markdown (Digest):** [`2026-12-15_Breakwave_Tankers.md`](../data/extracted/md/breakwave/tankers/2026/2026-12-15_Breakwave_Tankers.md)
 - **Raw Corpus Inventory:** 318 PDFs, 3,340 HTML files, 15,292 Images, 3,311 Native Markdown files

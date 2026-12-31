@@ -6,7 +6,7 @@ week: 43
 date_range: "2024-10-23 to 2024-10-25"
 comments_count: 11
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-31 15:28:50"
+generated_at: "2026-12-31 22:46:32"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 43, 2024
