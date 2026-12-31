@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "last_updated_utc": "2026-12-30T20:43:28.831845+00:00",
+  "last_updated_utc": "2026-12-31T12:57:31.435323+00:00",
   "records": {
     "BDRY": {
       "2026-08-13": {
@@ -3337,9 +3337,9 @@
             "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
             "status": "VERIFIED_OFFICIAL_ARCHIVE",
             "record_id": "pub:BDRY:2026-12-30:1c904d76f071e33d68b5a5fb005ee567ce22fbc115ae32d622ae6875522ea77a",
-            "snapshot_content_sha256": "854723924e421424fd226d3ed33a1f801c9d5fc646e00c0c2adf3d4e5df4a527",
-            "snapshot_sha256": "854723924e421424fd226d3ed33a1f801c9d5fc646e00c0c2adf3d4e5df4a527",
-            "manifest_snapshot_sha256": "854723924e421424fd226d3ed33a1f801c9d5fc646e00c0c2adf3d4e5df4a527",
+            "snapshot_content_sha256": "ca29881fce8a042cb885161cc97b08dc667d05020deb3006ac37191765d6a376",
+            "snapshot_sha256": "ca29881fce8a042cb885161cc97b08dc667d05020deb3006ac37191765d6a376",
+            "manifest_snapshot_sha256": "ca29881fce8a042cb885161cc97b08dc667d05020deb3006ac37191765d6a376",
             "expected_sha256": "1c904d76f071e33d68b5a5fb005ee567ce22fbc115ae32d622ae6875522ea77a",
             "local_archive_path": "data/etf/raw_holdings/BDRY/2026-12-30.csv"
           }
@@ -6702,9 +6702,9 @@
             "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE",
             "status": "VERIFIED_OFFICIAL_ARCHIVE",
             "record_id": "pub:BWET:2026-12-30:6c59acc8d2f8245b9277528a8a36f592c51420535cfdb8ed299f1fd5d100acef",
-            "snapshot_content_sha256": "b6ec7391ca2e4ba5d021fe237d25aaed92694852efe2c5da0dcdef1249b3ba2c",
-            "snapshot_sha256": "b6ec7391ca2e4ba5d021fe237d25aaed92694852efe2c5da0dcdef1249b3ba2c",
-            "manifest_snapshot_sha256": "b6ec7391ca2e4ba5d021fe237d25aaed92694852efe2c5da0dcdef1249b3ba2c",
+            "snapshot_content_sha256": "acf632857a872464255bb90d0a1eff36088d6cf1f927e4db77345b0c2db96785",
+            "snapshot_sha256": "acf632857a872464255bb90d0a1eff36088d6cf1f927e4db77345b0c2db96785",
+            "manifest_snapshot_sha256": "acf632857a872464255bb90d0a1eff36088d6cf1f927e4db77345b0c2db96785",
             "expected_sha256": "6c59acc8d2f8245b9277528a8a36f592c51420535cfdb8ed299f1fd5d100acef",
             "local_archive_path": "data/etf/raw_holdings/BWET/2026-12-30.csv"
           }
@@ -15049,6 +15049,24 @@
       "as_of_date": "2026-12-30",
       "archive_sha256": "6c59acc8d2f8245b9277528a8a36f592c51420535cfdb8ed299f1fd5d100acef",
       "snapshot_content_sha256": "b6ec7391ca2e4ba5d021fe237d25aaed92694852efe2c5da0dcdef1249b3ba2c",
+      "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
+    },
+    {
+      "record_id": "pub:BDRY:2026-12-30:1c904d76f071e33d68b5a5fb005ee567ce22fbc115ae32d622ae6875522ea77a",
+      "timestamp_utc": "2026-12-30T20:43:27.973220+00:00",
+      "fund": "BDRY",
+      "as_of_date": "2026-12-30",
+      "archive_sha256": "1c904d76f071e33d68b5a5fb005ee567ce22fbc115ae32d622ae6875522ea77a",
+      "snapshot_content_sha256": "ca29881fce8a042cb885161cc97b08dc667d05020deb3006ac37191765d6a376",
+      "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
+    },
+    {
+      "record_id": "pub:BWET:2026-12-30:6c59acc8d2f8245b9277528a8a36f592c51420535cfdb8ed299f1fd5d100acef",
+      "timestamp_utc": "2026-12-30T20:43:28.023744+00:00",
+      "fund": "BWET",
+      "as_of_date": "2026-12-30",
+      "archive_sha256": "6c59acc8d2f8245b9277528a8a36f592c51420535cfdb8ed299f1fd5d100acef",
+      "snapshot_content_sha256": "acf632857a872464255bb90d0a1eff36088d6cf1f927e4db77345b0c2db96785",
       "provenance_status": "VERIFIED_OFFICIAL_ARCHIVE"
     }
   ],
