@@ -1,12 +1,12 @@
 {
   "metadata": {
     "source_authority": "Fearnleys Weekly Report (fearnpulse.com/api/marketapi/TS)",
-    "updated_at_utc": "2026-12-30T21:47:23.299841+00:00",
+    "updated_at_utc": "2026-12-31T15:49:48.543955+00:00",
     "date_span": [
       "1985-01-04",
-      "2026-12-30"
+      "2026-12-31"
     ],
-    "total_dates": 14361,
+    "total_dates": 14362,
     "total_series": 34,
     "description": "Authoritative continuous dry bulk and tanker benchmark rates at full historical depth."
   },
@@ -199,8 +199,8 @@
       "unit": "usd/bbl",
       "status": "LIVE",
       "first_date": "2020-04-17",
-      "last_date": "2026-12-29",
-      "row_count": 2256,
+      "last_date": "2026-12-30",
+      "row_count": 2257,
       "notes": "Brent crude front-month price ($59-$114/bbl)."
     },
     "5001": {
@@ -211,8 +211,8 @@
       "unit": "krw_per_usd",
       "status": "LIVE",
       "first_date": "1993-07-10",
-      "last_date": "2026-12-30",
-      "row_count": 10432,
+      "last_date": "2026-12-31",
+      "row_count": 10433,
       "notes": "Korean Won foreign exchange rate."
     },
     "5002": {
@@ -223,8 +223,8 @@
       "unit": "nok_per_usd",
       "status": "LIVE",
       "first_date": "1993-07-10",
-      "last_date": "2026-12-30",
-      "row_count": 12048,
+      "last_date": "2026-12-31",
+      "row_count": 12049,
       "notes": "Norwegian Krone foreign exchange rate."
     },
     "5003": {
@@ -235,8 +235,8 @@
       "unit": "usd_per_eur",
       "status": "LIVE",
       "first_date": "1993-07-10",
-      "last_date": "2026-12-30",
-      "row_count": 11989,
+      "last_date": "2026-12-31",
+      "row_count": 11990,
       "notes": "Euro foreign exchange rate."
     },
     "10001": {
@@ -343,8 +343,8 @@
       "unit": "percent",
       "status": "LIVE",
       "first_date": "2024-01-23",
-      "last_date": "2026-12-29",
-      "row_count": 542,
+      "last_date": "2026-12-30",
+      "row_count": 543,
       "notes": "Benchmark interest rates in percent (3.6% - 4.5%)."
     },
     "120129": {
