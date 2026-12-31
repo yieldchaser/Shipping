@@ -1,7 +1,7 @@
 {
   "dry_reports": 279,
-  "dry_observations": 24,
+  "dry_observations": 0,
   "wet_reports": 278,
-  "wet_observations": 28,
-  "elapsed_seconds": 5.9
+  "wet_observations": 0,
+  "elapsed_seconds": 0.4
 }
