@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-30T18:08:30.644101+00:00",
-  "brief_date": "2026-12-30",
+  "generated_at": "2026-12-31T18:05:44.712963+00:00",
+  "brief_date": "2026-12-31",
   "constituent_holdings": {
     "bdry": {
       "prompt_contract": {
         "name": "Capesize 5TC 180kt Timecharter Average M Jan 27",
         "ticker": "C5TCM F27 FISF INDEX",
         "lots": 160.0,
-        "price": 34329.0,
-        "market_value": 5492640.0,
-        "weight": 17.71
+        "price": 35996.0,
+        "market_value": 5759360.0,
+        "weight": 17.89
       },
       "next_contract": {
         "name": "Capesize 5TC 180kt Timecharter Average M Feb 27",
         "ticker": "C5TCM G27 GFII INDEX",
         "lots": 160.0,
-        "price": 28489.0,
-        "market_value": 4558240.0,
-        "weight": 14.7
+        "price": 30000.0,
+        "market_value": 4800000.0,
+        "weight": 14.91
       },
-      "implied_roll_yield_pct": 17.01,
+      "implied_roll_yield_pct": 16.66,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC 180kt Timecharter Average M Jan 27 settling above $34,329/day (17.0% monthly backwardation carry between the nearest same-class expiries).",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 17.0% per month, if the curve stays unchanged.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on Capesize 5TC 180kt Timecharter Average M Jan 27 settling above $35,996/day (16.7% monthly backwardation carry between the nearest same-class expiries).",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 16.7% per month, if the curve stays unchanged.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap 3.50%/yr per the SEC prospectus).",
       "total_active_contracts": 9
     },
@@ -31,22 +31,22 @@
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27",
         "ticker": "DD3CM F27 INDEX",
         "lots": 170.0,
-        "price": 154.389,
-        "market_value": 26246130.0,
-        "weight": 27.46
+        "price": 156.763,
+        "market_value": 26649710.0,
+        "weight": 27.63
       },
       "next_contract": {
         "name": "TD3C FFA 270kt Middle East Gulf to China USD/MT M Feb 27",
         "ticker": "DD3CM G27 INDEX",
         "lots": 180.0,
-        "price": 144.3,
-        "market_value": 25974000.0,
-        "weight": 27.18
+        "price": 144.6,
+        "market_value": 26028000.0,
+        "weight": 26.98
       },
-      "implied_roll_yield_pct": 6.53,
+      "implied_roll_yield_pct": 7.76,
       "curve_regime": "BACKWARDATION_CARRY",
-      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27 settling above 154.389 USD/MT (6.5% monthly backwardation carry between the nearest same-class expiries).",
-      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 6.5% per month, if the curve stays unchanged.",
+      "holding_bet_summary_30d": "30-Day Hold: Direct bet on TD3C FFA 270kt Middle East Gulf to China USD/MT M Jan 27 settling above 156.763 USD/MT (7.8% monthly backwardation carry between the nearest same-class expiries).",
+      "holding_bet_summary_90d": "90-Day Hold: Traverses prompt through Q-strip. Roll gain (backwardation) accrues 7.8% per month, if the curve stays unchanged.",
       "holding_bet_summary_180d": "180-Day Hold: Seasonal cycle traversal. Requires seasonal demand peak to overcome cumulative roll friction and fund expenses (expense cap 3.50%/yr per the SEC prospectus).",
       "total_active_contracts": 6
     }
