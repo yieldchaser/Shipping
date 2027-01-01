@@ -6,7 +6,7 @@ week: 8
 date_range: "2022-02-21 to 2022-02-23"
 comments_count: 14
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2027-01-01 15:56:38"
+generated_at: "2027-01-01 22:51:50"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 08, 2022

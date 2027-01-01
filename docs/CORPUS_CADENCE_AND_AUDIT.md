@@ -306,7 +306,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Publication Cadence:** Weekly (Wednesday-Friday) (Expected day: Friday)
 - **Coverage Span:** `2018-09-16` to `2026-12-30`
 - **Latest Ingested Document:** `2026-12-30_panamax_eef4909c.md` (Status: **CURRENT (2d)**)
-- **Sample Ingested Report (Corpus):** [`2026-09-30_vlcc_weekly_comment.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-09-30_vlcc_weekly_comment.md)
+- **Sample Ingested Report (Corpus):** [`2026-12-30_vlcc_bc85a1bd.md`](../corpus/01-brokers/fearnleys/voice/vlcc/2026/2026-12-30_vlcc_bc85a1bd.md)
 - **Sample Extracted Markdown (Digest):** N/A
 - **Raw Corpus Inventory:** 4,862 Native Markdown files
 - **Extracted Markdown Dossiers:** 4,872 Markdown files
@@ -449,7 +449,7 @@ This table tracks sectors where the pipeline inspects and extracts numerical dat
 - **Extracted Markdown Path (Normalized Dossiers):** [`data/extracted/md/hellenic/demolition`](../data/extracted/md/hellenic/demolition)
 - **Publication Cadence:** Weekly (Saturday/Sunday) (Expected day: Saturday)
 - **Coverage Span:** `2021-07-02` to `2026-12-29`
-- **Latest Ingested Document:** `2026-12-29_athenian-shipbrokers-s-a-demolition-quick-update-week-52-2026_week-52-athenian-demolition-report-2_5fc947e7e879.pdf` (Status: **CURRENT (3d)**)
+- **Latest Ingested Document:** `2026-12-29_athenian-shipbrokers-s-a-demolition-quic_Week_52_Athenian_Demolition_Report_2026.pdf` (Status: **CURRENT (3d)**)
 - **Sample Ingested Report (Corpus):** [`2026-12-29_athenian-shipbrokers-s-a-demolition-quick-update-week-52-2026.html`](../corpus/02-hellenic/demolition/2026/2026-12-29_athenian-shipbrokers-s-a-demolition-quick-update-week-52-2026.html)
 - **Sample Extracted Markdown (Digest):** [`gms_2026-12-25_week-52_another-year-older-not-another-year-closer.md`](../data/extracted/md/hellenic/demolition/gms/2026/gms_2026-12-25_week-52_another-year-older-not-another-year-closer.md)
 - **Raw Corpus Inventory:** 2,007 PDFs, 849 HTML files, 1,223 Images
