@@ -6,7 +6,7 @@ week: 17
 date_range: "2023-04-26 to 2023-04-27"
 comments_count: 4
 sectors: ["Dry Bulk", "Tankers", "Gas & LNG", "Sale and Purchase (S&P)"]
-generated_at: "2026-12-31 22:46:30"
+generated_at: "2027-01-01 15:56:39"
 ---
 
 # Fearnleys Weekly Broker Commentary - Week 17, 2023
