@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T13:30:44.397452+00:00",
+  "generated_at": "2027-01-02T12:02:04.714480+00:00",
   "status_mapping_reference": "data/reference/signal_orderbook_status_map.json",
   "signal_ocean_computed_fleet_metrics": {
     "total_commercial_tracked_hulls": 57270,

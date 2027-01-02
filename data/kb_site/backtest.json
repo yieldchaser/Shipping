@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01 13:31:29.232954",
+ "generated_utc": "2027-01-02 12:03:03.079276",
  "method": "score vs forward rate returns since 2010; spearman rank corr; regime-bucket hit rates; score-quantile cut calibration; tilt read off sign of fwd13 rho",
  "horizons_weeks": [
   4,
@@ -1375,13 +1375,13 @@
    "playbook": "Historically, Distress scores saw the best fwd 13w returns (113.2% avg, 78% positive), while Expansion scores saw the worst (-10.8% avg, 43% positive). Expansion: fwd13w avg -10.8% hit 43% (n=108); Firm: fwd13w avg 2.9% hit 42% (n=231); Neutral: fwd13w avg 12.8% hit 44% (n=184); Soft: fwd13w avg 34.0% hit 60% (n=166); Distress: fwd13w avg 113.2% hit 78% (n=162)"
   },
   "container": {
-   "n_weeks": 111,
+   "n_weeks": 112,
    "first": "2023-06-23",
-   "last": "2026-12-18",
+   "last": "2027-01-01",
    "spearman_fwd": {
-    "fwd4": -0.092,
-    "fwd13": -0.239,
-    "fwd26": -0.619
+    "fwd4": -0.074,
+    "fwd13": -0.218,
+    "fwd26": -0.574
    },
    "tilt": "mean-reversion",
    "calibrated_cuts": {
@@ -1410,17 +1410,17 @@
     },
     {
      "regime": "Firm",
-     "n": 12,
-     "mean_fwd": 21.97,
-     "median_fwd": 1.8,
-     "hit_rate": 58.3
+     "n": 13,
+     "mean_fwd": 21.07,
+     "median_fwd": 2.42,
+     "hit_rate": 61.5
     },
     {
      "regime": "Neutral",
-     "n": 26,
-     "mean_fwd": 30.19,
-     "median_fwd": 23.24,
-     "hit_rate": 53.8
+     "n": 25,
+     "mean_fwd": 32.53,
+     "median_fwd": 40.41,
+     "hit_rate": 56.0
     },
     {
      "regime": "Soft",
@@ -1431,13 +1431,13 @@
     },
     {
      "regime": "Distress",
-     "n": 23,
-     "mean_fwd": 59.29,
-     "median_fwd": 78.66,
-     "hit_rate": 78.3
+     "n": 24,
+     "mean_fwd": 55.65,
+     "median_fwd": 50.91,
+     "hit_rate": 75.0
     }
    ],
-   "playbook": "Historically, Distress scores saw the best fwd 13w returns (59.3% avg, 78% positive), while Expansion scores saw the worst (1.4% avg, 53% positive). Expansion: fwd13w avg 1.4% hit 53% (n=17); Firm: fwd13w avg 22.0% hit 58% (n=12); Neutral: fwd13w avg 30.2% hit 54% (n=26); Soft: fwd13w avg 13.9% hit 50% (n=20); Distress: fwd13w avg 59.3% hit 78% (n=23)"
+   "playbook": "Historically, Distress scores saw the best fwd 13w returns (55.6% avg, 75% positive), while Expansion scores saw the worst (1.4% avg, 53% positive). Expansion: fwd13w avg 1.4% hit 53% (n=17); Firm: fwd13w avg 21.1% hit 62% (n=13); Neutral: fwd13w avg 32.5% hit 56% (n=25); Soft: fwd13w avg 13.9% hit 50% (n=20); Distress: fwd13w avg 55.6% hit 75% (n=24)"
   },
   "dry_bulk": {
    "n_weeks": 887,
@@ -1854,7 +1854,7 @@
    "spearman_fwd": {
     "fwd4": 0.027,
     "fwd13": 0.001,
-    "fwd26": -0.011
+    "fwd26": -0.01
    },
    "tilt": "weak",
    "calibrated_cuts": {
@@ -1890,14 +1890,14 @@
       "decile": 3,
       "score_min": 43.7,
       "score_max": 48.0,
-      "mean_fwd13": 3.66,
+      "mean_fwd13": 3.33,
       "n": 87
      },
      {
       "decile": 4,
       "score_min": 48.0,
       "score_max": 52.1,
-      "mean_fwd13": 5.76,
+      "mean_fwd13": 6.09,
       "n": 88
      },
      {
