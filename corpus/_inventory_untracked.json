@@ -32,8 +32,8 @@
     },
     {
       "path": "corpus/07-signal",
-      "untracked_files": 298,
-      "untracked_bytes": 174706385
+      "untracked_files": 331,
+      "untracked_bytes": 179389048
     },
     {
       "path": "corpus/09-ppa",
@@ -42403,6 +42403,11 @@
       "sha256": "cfb74c938d015edb12df749489317f64447354fc874abe5b10dbd3e604116a9e"
     },
     {
+      "path": "corpus/07-signal/html/dry-bulk-360deg---2026-annual-review.html",
+      "bytes": 257908,
+      "sha256": "42debe507296628c3ef037ff692df1b33982b3c7cb6623091f566791cc8fe1bd"
+    },
+    {
       "path": "corpus/07-signal/images/61ee8a276c973711129956ad_image (90).png",
       "bytes": 298514,
       "sha256": "11bbc769a2164d34cbb31e7e4795412aeb91dc285fb7ee3376aa33bacc388c3b"
@@ -43891,6 +43896,166 @@
       "path": "corpus/07-signal/images/6aab9b1af1afff7802ecc95b_Weeklies (Tanker & Dry).png",
       "bytes": 1548138,
       "sha256": "85b4a55553187dc53bebf16853fd14f226ba445c55f28d3b698e48b7abf032de"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fb659370ce49ab75b379_17f53965.png",
+      "bytes": 85677,
+      "sha256": "d7103d5f1b9ae1c767967dd35b5ecdc100f84302d9a0ecbb137e44ab9b2b70c6"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fbd03456256c2636f277_4211879d.png",
+      "bytes": 94878,
+      "sha256": "5aee60f479b5e59ea973740e26cc44394e5e62410f79c22b74a804eae2e3fda0"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fbf6f0c66e2aa53939dd_00882933.png",
+      "bytes": 52721,
+      "sha256": "87d5b2bf3aec5c6df853f04504be891936eb441752f8b8103e9ae85f052d171f"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fc190d8e0d6b8d7c6da9_d04eefa8.png",
+      "bytes": 132894,
+      "sha256": "3607944fb248990ec33bf20e7b12bf621c5b84d0f311ea7bc41d7eb63dffe218"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fc300d65e3e8209822ab_9a87fd47.png",
+      "bytes": 294852,
+      "sha256": "0d94922b335f1ecb3377823fe88ef0b37be0cef8bf2b54adb54d17ec8be39376"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fc5f8b81cc71e5156fbb_acaac04b.png",
+      "bytes": 63067,
+      "sha256": "0c1a65db1601171e5cb2e6b2ad3414c874fff3c0869e2576619c52d7f65fcd01"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fc81e6cdf07e8eaa3a76_1d2e002d.png",
+      "bytes": 120057,
+      "sha256": "08eef9581807c3b199582b3e572edbd694395d251989b57dcd8ee36c45ec812d"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fc9a65e82f3decb9efad_3fc145d6.png",
+      "bytes": 106263,
+      "sha256": "74be93d2e41f83dc12ba0507e556a5a5305d6fa231123e906777d17a63fe9fdd"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fda125163c797ee4495b_0e9f0ae2.png",
+      "bytes": 65771,
+      "sha256": "7b5e4bb9b5ea01be6e65d699538b2c5bca1e7f1bd205f64f65da79b575475efe"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fdd8641391df82fcf52f_1ef0d625.png",
+      "bytes": 196913,
+      "sha256": "bc7e9e19723f0d17db780005d934106c767e962568ac8ca684849862cdf2f066"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fe37e6cdf07e8eaa7131_260c2f60.png",
+      "bytes": 114781,
+      "sha256": "c46172df1e956fc462ae6dbccc85c1357bdaa1295be6087ea14c4854b8e060d2"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fe4e1e8ab6c2b4b29901_48121083.png",
+      "bytes": 107012,
+      "sha256": "0d8c0fc535637acc68a43eeb40c244410ccb75c6e93117c8c6d545620db6c1e6"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fe648b81cc71e515abd2_568ffd15.png",
+      "bytes": 145933,
+      "sha256": "bd0823f86da672880520051cbf20ee0db068d1f0bdcf66225046058f1b379574"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fe7cf0c66e2aa5397735_b5a29783.png",
+      "bytes": 126133,
+      "sha256": "fb18d29bcb811088fc047034b86cc0905946081abd8e6e85b3a96f7eba95f71c"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fe8746be3fe30bf23e39_91e248de.png",
+      "bytes": 119910,
+      "sha256": "8d9c6012b482f8e62b553befe6b793cc052295861fd94077c12645b228124532"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fe9de252e3e6382e3264_f6cf006e.png",
+      "bytes": 121851,
+      "sha256": "55921daf1d06d11a054c2fd7548af37fa1e257c0207d2f23d622858114dc63e4"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34feb3c8b168d5d9a4f9c2_b425c4bc.png",
+      "bytes": 121526,
+      "sha256": "f1208dbb780f0735b942c8dbeab6af37ca55e710c20fcd634d95d08ba4b9017a"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34fed5200ea41ad283cc4d_4beff03f.png",
+      "bytes": 136507,
+      "sha256": "7c0ec07acde51ade8e2ef59927978b37d11cc5bc4e4875b616743825510a2af1"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34feecc4338e92c4dd3067_c2371f46.png",
+      "bytes": 108625,
+      "sha256": "d03d6169df3b68bf98691cdbeabf67d95fbc1dae9bfcff1012c9410450f0416d"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ff115bf5d91cd6561002_260acdae.png",
+      "bytes": 26918,
+      "sha256": "1b482d4dffd36ecce782fd05e4c531a889f8813033eb4cdf69620973f94290ab"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ff1d4d30db8339f9b5df_5993fdc6.png",
+      "bytes": 181668,
+      "sha256": "121417fbab60f283fd60eafdfbfade4f35ad1129df075f12825afbc7fd26389d"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ff4b8d2982cf30d13917_d5473043.png",
+      "bytes": 39561,
+      "sha256": "5ac7d01ba6d0780459c586f9e14598d448b6c7d65df6839f84e8152feb5030dd"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ff62287ef065b5e679a8_bb0b7831.png",
+      "bytes": 49959,
+      "sha256": "d3f768e8cfdf01b5ac12a2ac30525bafd897e865546914bf404438e47aa16c81"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ff85523fcb8f94178212_94f64e6e.png",
+      "bytes": 75643,
+      "sha256": "c32bcb6a3f8fdbc8ca2272aa82099658e66dde8188b6a8b213db46934a96a587"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ffa5d1103b3ddfb1d89c_53e3bf5e.png",
+      "bytes": 199711,
+      "sha256": "a054d614c07db92e876e43266e586a4ec901aac4e37eb15c88909ba94ab9820a"
+    },
+    {
+      "path": "corpus/07-signal/images/6b34ffc20d65e3e82098802a_b2c95af2.png",
+      "bytes": 28740,
+      "sha256": "c1715399108d42cf47d47ac9f8756d18f479d53242681af2bb26794b9436d27d"
+    },
+    {
+      "path": "corpus/07-signal/images/6b350010ad815d2f8b4f776d_67bda44d.png",
+      "bytes": 195349,
+      "sha256": "f1c47edc9aef9f35dfe3f518e0e1c5d3706e493318463a8e5a090fcfdad3191b"
+    },
+    {
+      "path": "corpus/07-signal/images/6b350035b1fac2ea7774637d_5fb2ac90.png",
+      "bytes": 33748,
+      "sha256": "33f75dc2837c3ae8099906ab7445fedc0f505846e16e7c509cced97249d520ab"
+    },
+    {
+      "path": "corpus/07-signal/images/6b35009f13bd88f12f61ac45_71ab795c.png",
+      "bytes": 58532,
+      "sha256": "1cfc8a69bffc46a05483fcdd0d96e2fc8b2fbab3cbb086b7f44f7ef091b2621b"
+    },
+    {
+      "path": "corpus/07-signal/images/6b35144685a7ace9118248c4_4170c3a1.png",
+      "bytes": 62918,
+      "sha256": "f0a920f56d801b0ba10d1b6855b1284eab539b3d23482d95f79de3acfd15e410"
+    },
+    {
+      "path": "corpus/07-signal/images/6b35152e7056071c40127ce4_Image from iOS.jpg",
+      "bytes": 1121953,
+      "sha256": "d0341d6899d00fa0ee1439c3bf25b13796caf0a9a99e502e021ea1e3d0f9d25c"
+    },
+    {
+      "path": "corpus/07-signal/newsroom/2026/dry-bulk-360deg---2026-annual-review.md",
+      "bytes": 34684,
+      "sha256": "0b951540dfab9f8d8815a32a76c9327e068663383f99334ec652cb97391ee41b"
     },
     {
       "path": "corpus/09-ppa/_root_pdfs/dampier_2026_june.pdf",
